@@ -1,6 +1,6 @@
 # Mathematical results
 
-Each entry pairs a mathematical argument with a standalone Lean 4 proof. The index links directly to the precise statements and to the evidence for prior work.
+Each entry pairs a mathematical argument with a standalone Lean 4 proof. The index links to the precise statements and prior work. Vincent Zhu directs the research. Each result documents how AI contributed.
 
 ## Results
 

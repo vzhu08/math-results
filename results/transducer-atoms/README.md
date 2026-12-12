@@ -1,6 +1,8 @@
 # Continuum many noncomputable atoms in the transducer degrees
 
-**Preprint v1 · 12 December 2026**
+**Vincent Zhu** · Research direction
+
+**[Preprint v1.1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1.1) · 12 December 2026**
 
 [Two-page paper](note.pdf) · [LaTeX source](note.tex) · [Lean theorem](proof/Atoms/Noncomputable.lean) · [Verification](#verification)
 
@@ -40,4 +42,4 @@ The [entry file](proof/Atoms.lean) reports the axioms of all four results. The l
 
 ## Provenance and review
 
-OpenAI Codex developed the construction, proof, Lean formalization and text under human direction. The kernel check covers the formal statements. Independent review of their correspondence to the published question and of historical priority is pending. Corrections and references to earlier work are welcome.
+Vincent Zhu directed the research. OpenAI Codex developed the construction, proof, Lean formalization and text. The kernel check covers the formal statements. Independent review of their correspondence to the published question and of historical priority is pending. Corrections and references to earlier work are welcome.

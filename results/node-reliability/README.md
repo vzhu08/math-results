@@ -1,6 +1,6 @@
 # Three inflection points in the node reliability of a tree
 
-*December 12, 2026*
+**Vincent Zhu** · Research direction · 12 December 2026
 
 [Illustrated PDF](note.pdf) · [Lean theorems](../../NodeReliability.lean) · [Build instructions](../../README.md#checking-a-proof)
 
@@ -136,4 +136,4 @@ The first two ranges use positivity of the quadratic bracket in $D_m$ up to $z$.
 
 If two zeros lay to the right of $z$, the mean value theorem would give a negative slope before the first zero and a zero slope between the two. Starting with $D_m'(z)>0$, the slope would have to decrease and then increase. That would require a negative value of $D_m''$ followed by a positive one, which the quadratic factor excludes. The remaining cases $m=1,2$ follow by direct algebra.
 
-This research note and its formalization were developed with AI assistance. The literature assessment is separate from the mathematical proof.
+Vincent Zhu directed the research. Codex contributed to the mathematical investigation, Lean formalization and write-up. The literature assessment is separate from the mathematical proof.
