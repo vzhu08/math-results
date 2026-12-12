@@ -6,9 +6,16 @@ Each entry pairs a mathematical argument with a standalone Lean 4 proof. The ind
 
 | Area | Result | Proof and sources | Lean |
 | --- | --- | --- | --- |
+| Automata theory | Continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees. Proposed solution to both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Research note](results/transducer-atoms/README.md) · [PDF](results/transducer-atoms/note.pdf) · [Prior work](results/transducer-atoms/README.md#prior-work) | [Main theorem](results/transducer-atoms/proof/Atoms/Noncomputable.lean) |
 | Graph theory | A tree on 33 vertices has three inflection points in its node reliability. The same holds for every larger singly subdivided star. | [Research note](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) · [Prior work](results/node-reliability/README.md#prior-work) | [Main theorems](NodeReliability.lean) |
 
 ## Checking a proof
+
+### Transducer degrees
+
+This result has a [standalone Lean project](results/transducer-atoms/proof). Follow the [build and kernel replay instructions](results/transducer-atoms/README.md#verification) in the research note.
+
+### Node reliability
 
 With [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. The toolchain and Mathlib revision are pinned.
 
