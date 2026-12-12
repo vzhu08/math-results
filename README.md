@@ -1,0 +1,50 @@
+# Mathematical results
+
+Each entry pairs a mathematical argument with a standalone Lean 4 proof. The index links directly to the precise statements and to the evidence for prior work.
+
+## Results
+
+| Area | Result | Proof and sources | Lean |
+| --- | --- | --- | --- |
+| Graph theory | A tree on 33 vertices has three inflection points in its node reliability. The same holds for every larger singly subdivided star. | [Research note](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) · [Prior work](results/node-reliability/README.md#prior-work) | [Main theorems](NodeReliability.lean) |
+
+## Checking a proof
+
+With [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. The toolchain and Mathlib revision are pinned.
+
+The following shell commands fetch only the relevant Mathlib cache entries and build the graph theory result.
+
+```sh
+lake exe cache get \
+  Mathlib.Combinatorics.SimpleGraph.Acyclic \
+  Mathlib.Algebra.BigOperators.Group.Finset.Powerset \
+  Mathlib.Basic.Real.Basic \
+  Mathlib.Analysis.Calculus.Deriv.Pow \
+  Mathlib.Analysis.Calculus.Deriv.Mul \
+  Mathlib.Analysis.Calculus.MeanValue \
+  Mathlib.Analysis.Calculus.Deriv.MeanValue \
+  Mathlib.Analysis.Calculus.LocalExtr.Rolle \
+  Mathlib.Analysis.Complex.ExponentialBounds \
+  Mathlib.Tactic.Linarith \
+  Mathlib.Tactic.FieldSimp \
+  Mathlib.Tactic.Positivity \
+  Mathlib.Tactic.Ring \
+  Mathlib.Tactic.IntervalCases
+lake build NodeReliability
+```
+
+For a separate kernel replay, export the four statements with their transitive dependencies and check the export in an empty Lean environment.
+
+```sh
+lake env leanexport NodeReliability -- \
+  NodeReliability.tree_one NodeReliability.tree_three \
+  NodeReliability.counterexample NodeReliability.brown_mol_false \
+  > .lake/node-reliability.export
+lake env leanchecker --from-export .lake/node-reliability.export
+```
+
+The expected message is `Lean default kernel accepts the solution`. The [entry module](NodeReliability.lean) prints the axioms of the main results. They use only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Reading the results
+
+The Lean statements specify exactly what was verified. Each write-up identifies the source question, explains the argument, and distinguishes the mathematical result from what the literature search establishes about priority. The proofs and write-ups were developed with AI assistance.
