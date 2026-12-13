@@ -2,11 +2,15 @@
 
 **Vincent Zhu (research direction) and OpenAI Codex (mathematical construction and writing)**
 
-v1 · 13 December 2026 · Proposed proof for review
+v2 · 13 December 2026 · Proposed proof for review
 
 [Uniform-set consequence](UNIFORM.md) · [Scope of the Lean proof and finite checks](VERIFICATION.md)
 
-## Theorem
+The [unequal-radius proof](ADAPTIVE.md) sharpens the log palette bound to $`O_H((\log N)^{7/8}(\log\log N)^{5/8})`$ and improves the density consequence. The first construction below supplies its digit argument.
+
+An independent AI review of the new proof supported the bound and the substitution into the cited transfer. See the [first version](https://github.com/vzhu08/math-results/tree/73bd7c28417b3803f3b8db7ba9a2aaf309c4bd1e/results/progression-coloring) for the earlier estimate.
+
+## First theorem
 
 For every fixed $`H\ge3`$ and all sufficiently large $`N`$ there is a coloring of $`[1,N]`$ using at most
 

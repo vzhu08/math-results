@@ -35,4 +35,4 @@ Take $`M=\lfloor\exp(\eta T^{10/9}/(\log T)^{5/9})\rfloor`$ with $`\eta>0`$ smal
 
 for all sufficiently large $`T`$, with $`C_{\mathcal A}`$ independent of $`\eta\in(0,1)`$. Thus $`\log J\le T/2`$ on reducing $`\eta`$ and increasing the cutoff. The admissibility condition follows. The bound $`2/M`$ proves the claim, for example with $`c_{\mathcal A}=\eta/2`$.
 
-This is a written corollary. No uniformity as $`\alpha`$ varies with $`N`$ is asserted.
+The [unequal-radius proof](ADAPTIVE.md) improves the exponent in this corollary to $`T^{8/7}/(\log T)^{5/7}`$ up to a constant. Both are written arguments. No uniformity as $`\alpha`$ varies with $`N`$ is asserted.

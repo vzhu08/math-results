@@ -88,6 +88,41 @@ def scores():
     return rising
 
 
+def unequal_radii():
+    # Each unit is 1/(32*m) of a period. Test the shift rule for
+    # all multisets of m points, then the no-wrap implication at
+    # either endpoint for all possible choices of that shift.
+    from itertools import combinations_with_replacement
+    m = 3
+    period = 32*m
+    grid = range(0, period, 4)
+    dist = [min(j, period-j) for j in range(period)]
+    unit = factorial(period//2)
+    cost = [period*unit//max(t, 1) for t in dist]
+    # Rotating the whole multiset by a grid spacing preserves costs.
+    families = 0
+    for first in range(4):
+        for rest in combinations_with_replacement(range(first, period), m-1):
+            points = (first,) + rest
+            choices = []
+            for s in grid:
+                offsets = [(z-s) % period for z in points]
+                if min(dist[z] for z in offsets) <= 2:
+                    continue
+                choices.append(sum(cost[z] for z in offsets))
+            assert len(choices) >= 6*m
+            assert min(choices) <= 16*m*unit
+            families += 1
+    tests = 0
+    for s, a in product(grid, range(period)):
+        for step in range(1, period//8+1):
+            x, y = (a-s) % period, (a+step-s) % period
+            if 4*step <= max(dist[x], dist[y]):
+                assert y-x == step
+                tests += 1
+    return families, tests
+
+
 def orientation():
     # Binary scores, two different tests. Each left or right list
     # selects at most two of the four available positions. Check
@@ -127,4 +162,5 @@ if __name__ == "__main__":
         print("Span, affine cases, wraps excluded", H, *digit_tests(H, base))
     print("Squared norm identities", norm_tests())
     print("Rising increments", scores())
+    print("Shift multisets, no-wrap tests", *unequal_radii())
     print("Compatible edges, different tests", *orientation())
