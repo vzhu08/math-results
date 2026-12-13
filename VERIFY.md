@@ -15,7 +15,7 @@ Python checkers use the standard library. Run them from the directory containing
 
 ## Progression colorings
 
-The [Lean theorem](results/progression-coloring/VERIFICATION.md) checks what two selected lists detect under explicit hypotheses. Existence of the lists, the [coloring bound](results/progression-coloring/README.md) and the [density consequence](results/progression-coloring/UNIFORM.md) have written proofs. The finite tests run with `python3 -B check.py` in `results/progression-coloring`.
+The [Lean theorem](results/progression-coloring/VERIFICATION.md) checks what two selected lists detect under explicit hypotheses. Existence of the lists, the [first bound](results/progression-coloring/README.md), the [sharpening by unequal radii](results/progression-coloring/ADAPTIVE.md) and the [density consequence](results/progression-coloring/UNIFORM.md) have written proofs. The finite tests run with `python3 -B check.py` in `results/progression-coloring`.
 
 ## Sums from an additive basis
 

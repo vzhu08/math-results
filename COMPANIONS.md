@@ -37,6 +37,7 @@ This index links directly to extensions and partial findings. The evidence colum
 
 | Result | Evidence |
 |---|---|
+| [A smaller palette from unequal block radii](results/progression-coloring/ADAPTIVE.md) | Written |
 | [Detecting changes with different tests on the two words](results/progression-coloring/SELECTION.md) | Written, Lean for the deterministic implication |
 | [A stronger bound on pattern counts in uniform cyclic sets](results/progression-coloring/UNIFORM.md) | Written |
 
