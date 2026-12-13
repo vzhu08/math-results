@@ -2,9 +2,16 @@
 
 **Vincent Zhu** (research direction) and **OpenAI Codex** (algorithm, proof and implementation)
 
-13 December 2026 · Version 1 · Proposed proof
+13 December 2026 · Version 2 · Proposed proofs
 
 [Algorithm and running time](ALGORITHM.md) · [Reference implementation](match.py) · [Verification](CHECKS.md)
+
+### Companion results
+
+* [The critical window](THRESHOLD.md) gives the first-order optimum and the exponential count of high-scoring alignments. It also covers dense inputs, including constant edge probabilities.
+* [Online matching](ONLINE.md) determines the performance lost when the first graph arrives one vertex at a time.
+* [Stability](STABILITY.md) shows that resampling a fixed positive fraction of one graph changes almost every vertex image of near-optimal matchings.
+* [Checking these claims](TRIMMING.md) describes the finite Lean lemma and numerical examples.
 
 ### Result
 
@@ -27,7 +34,7 @@ M=(1+o_{\mathbb P}(1))\,\frac{nL}{b}.
 
 In particular for fixed $`1/2<\alpha<1`$ and $`p=n^{-\alpha}`$, it finds $`(1+o_{\mathbb P}(1))n/(2\alpha-1)`$ common edges. The runtime bound holds on **every** input. The success guarantee is for the random model.
 
-[Ding, Du and Gong](https://arxiv.org/pdf/2210.07823v1#page=6) established the optimal scale in that power-law range and gave an approximation scheme. On page 6 they ask if one fixed polynomial exponent can suffice as the approximation approaches one. This gives a positive answer. [Du, Gong and Huang](https://arxiv.org/abs/2307.06590) give the sparse optimum in Theorem 1.1(i) for $`p\ge\log n/n`$ and a polynomial-time scheme in Theorem 1.2. Their Proposition 3.1 uses an online greedy algorithm near the upper boundary. Our procedure is offline and also covers $`np\to\infty`$ below $`\log n`$. There is no assertion at $`np^2\asymp \log n`$.
+[Ding, Du and Gong](https://arxiv.org/pdf/2210.07823v1#page=6) established the optimal scale in that power-law range and gave an approximation scheme. On page 6 they ask if one fixed polynomial exponent can suffice as the approximation approaches one. This gives a positive answer. [Du, Gong and Huang](https://arxiv.org/abs/2307.06590) give the sparse optimum in Theorem 1.1(i) for $`p\ge\log n/n`$ and a polynomial-time scheme in Theorem 1.2. Their Proposition 3.1 uses an online greedy algorithm near the upper boundary. Our procedure is offline and also covers $`np\to\infty`$ below $`\log n`$. At $`np^2\asymp \log n`$ the algorithmic guarantee above no longer applies. See [the critical result](THRESHOLD.md).
 
 ### The idea
 
