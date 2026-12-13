@@ -27,7 +27,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | [Asymmetry in separating words](results/word-separation/README.md) | For equal-length binary words, swapping which word an NFA must accept can cost exponentially many states. | [Lean](results/word-separation/VERIFICATION.md) |
 | [Degrees of infinite streams](results/stream-extensions/README.md) | A transducer atom in every Turing degree, restricted minimal covers and a prime-set obstruction. | Written |
 | [Polynomial transducer degrees](results/polynomial-streams/README.md) | Decision procedures for polynomial equivalence in every order and for comparison below a pure power. | Written · [Checks](results/polynomial-streams/compare.py) |
-| [Shifted Hankel determinants](results/hankel-folding/README.md) | A seven-letter construction for arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](results/hankel-folding/check.py) |
+| [Shifted Hankel determinants](results/hankel-folding/README.md) | An extension of the regular seven-letter result to arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](results/hankel-folding/check.py) |
 
 ## Additive number theory
 
@@ -47,7 +47,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | [Unitary perfect numbers](results/unitary-perfect/README.md) | A search through 10¹⁰⁰, an exclusion for two repeated squares, a sieve and a partial certificate at exponent 18 (Erdős 1052). | [Partial Lean](results/unitary-perfect/VERIFICATION.md) · [Searches](results/unitary-perfect/SIZE.md#verification) |
 | [Weird numbers with two odd primes](results/weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](results/weird-numbers/VERIFICATION.md) · [Counts](results/weird-numbers/counts.csv) |
 | [Finite Pierce expansions](results/pierce-expansions/README.md) | A proposed uniform exponent of 19/65 plus epsilon, using per-pattern estimates from Davies. | [Partial Lean](results/pierce-expansions/VERIFICATION.md) |
-| [A finite-prime tangent test](results/totient-tangents/README.md) | A proposed converse to a finite-prime test for a derivative of the totient-ratio distribution (Erdős 50). | Written |
+| [A finite-prime tangent test](results/totient-tangents/README.md) | Alternative derivation of a previously stated criterion for the derivative of the totient-ratio distribution (Erdős 50). | Written |
 | [Function-field Littlewood exceptional sets](results/littlewood/README.md) | Infinite logarithmic Hausdorff dimension for every odd finite field by descent from extensions. | [Lean](results/littlewood/VERIFICATION.md) |
 
 ## Analysis and quadrature

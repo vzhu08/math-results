@@ -2,6 +2,8 @@
 
 [Results index](README.md) · [Version history](VERSIONS.md)
 
+The [finite-prime test](results/totient-tangents/README.md) is a written rederivation. The [Hankel note](results/hankel-folding/README.md) distinguishes the regular and variable cases. From its directory, run `python3 -B check.py` with Python 3.9 or later to test 543,744 shifted determinants. Both notes state their prior work.
+
 Each new Lean project has its own directory under `results/`. Open the note’s verification link for the exact exported theorem names. With [elan](https://github.com/leanprover/elan) installed, run the following in the selected project directory. Littlewood additionally needs `python3 fetch.py` first to retrieve and hash-check its credited upstream sources.
 
 ```sh
