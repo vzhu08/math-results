@@ -42,6 +42,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 | Note | Contribution | Evidence |
 |---|---|---|
+| [Sums of adjacent products](results/sun-products/README.md) | Exact scores for every prescribed final entry. Sun’s unique power of two occurs for all sufficiently large orders and from 5 through 2^1000000. | [Partial Lean](results/sun-products/VERIFICATION.md) · [Checks](results/sun-products/check.py) |
 | [Unitary perfect numbers](results/unitary-perfect/README.md) | A search through 10¹⁰⁰, an exclusion for two repeated squares, a sieve and a partial certificate at exponent 18 (Erdős 1052). | [Partial Lean](results/unitary-perfect/VERIFICATION.md) · [Searches](results/unitary-perfect/SIZE.md#verification) |
 | [Weird numbers with two odd primes](results/weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](results/weird-numbers/VERIFICATION.md) · [Counts](results/weird-numbers/counts.csv) |
 | [Finite Pierce expansions](results/pierce-expansions/README.md) | A proposed uniform exponent of 19/65 plus epsilon, using per-pattern estimates from Davies. | [Partial Lean](results/pierce-expansions/VERIFICATION.md) |

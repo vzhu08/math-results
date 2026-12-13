@@ -13,6 +13,10 @@ The script builds with the project's pinned toolchain, exports the designated pr
 
 Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. The unitary perfect number searches require the accompanying prime certificates and factor hints. Numerical examples can check a formula at a cutoff without establishing it for every input.
 
+## Sums of adjacent products
+
+[The Lean theorems](results/sun-products/VERIFICATION.md) give the score bounds and uniqueness when the last entry is the maximum. The [spectrum proof](results/sun-products/README.md) and [application of Ridout’s theorem](results/sun-products/POWERS.md) are written. From the project directory, run `python -B check.py --limit 15` for the induction bases and the million-exponent check.
+
 ## Monotone binary trees
 
 [The formal lemma](results/monotone-tree/VERIFICATION.md) bounds the probability of an open path when labels can recur between branches. The [dimension theorem](results/monotone-tree/README.md) is written. For both variants through depth 20, follow the [C++17 check](results/monotone-tree/FINITE.md) with assertions enabled.

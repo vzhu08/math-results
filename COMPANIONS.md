@@ -61,6 +61,12 @@ This index links directly to extensions and partial findings. The evidence colum
 | [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written |
 | [Why the convolution identity must include zero](results/representation-profiles/ORIGIN.md) | Written counterexample to the weaker test |
 
+## [Sums of adjacent products](results/sun-products/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Sun’s Conjecture 4.8(ii), an explicit range, eventual existence and other choices of last entry](results/sun-products/POWERS.md) | Lean for uniqueness, computation and written proof for existence in the stated ranges |
+
 ## [Unitary perfect numbers](results/unitary-perfect/README.md)
 
 | Result | Evidence |
