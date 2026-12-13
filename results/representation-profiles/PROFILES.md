@@ -29,6 +29,8 @@ $$
 $$
 is completely monotone on $s>0$, meaning its $k$th derivative multiplied by $(-1)^k$ is nonnegative for every $k\ge0$.
 
+The [endpoint example](ORIGIN.md) shows why condition 2 includes zero. Allowing the root to charge zero while testing its square only on $(0,\infty)$ gives false positives for every $0\le\rho<1$.
+
 For periodic $F$ only $F$ itself needs to be tested, by scaling. Condition 3 is an analytic criterion involving only the specified target. The theorem allows convolution roots with no assumed density. If $F$ is bounded below by a positive constant the error is also a vanishing relative error, and $A$ is an asymptotic basis. For background, [Táfula](https://onlinelibrary.wiley.com/doi/10.1002/rsa.70088) treats prescribed growth rates including regularly varying asymptotics above the logarithm. Nonconstant positive periodic factors $F(\log n)$ in general take the target outside regular variation. The logarithmic construction depends on the recent work credited in [the main note](README.md).
 
 ## 1. Rounding probabilities and the quantitative error

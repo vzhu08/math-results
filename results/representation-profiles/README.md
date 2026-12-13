@@ -4,7 +4,7 @@
 
 **Written.** This proposal concerns relative asymptotics. The notes distinguish two-sided estimates and credit earlier results on those scales.
 
-[Results index](../../README.md) · [Which varying representation counts can be prescribed?](PROFILES.md)
+[Results index](../../README.md) · [Which varying representation counts can be prescribed?](PROFILES.md) · [Why the convolution identity must include zero](ORIGIN.md)
 
 All counts are ordered and include the diagonal once. Write $\log_1 x=\log x$ and $\log_{i+1}x=\log(\log_i x)$, using only sufficiently large arguments.
 
