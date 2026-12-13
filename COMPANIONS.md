@@ -17,12 +17,27 @@ This index links directly to extensions and partial findings. The evidence colum
 | [Polynomial differences and prescribed reliability intersections](results/subtree-polynomials/crossings.md) | Lean and written corollaries |
 | [The 30-vertex pair, its extensions and exponential decay of reconstruction ratios](results/subtree-polynomials/reconstruction.md) | Lean for the pair, written extensions |
 
+## [Asymmetry in separating words](results/word-separation/README.md)
+
+| Result | Evidence |
+|---|---|
+| [A stronger lower bound on the exponent using permutation groups](results/word-separation/PERMUTATIONS.md) | Written |
+| [The separation ratio for deterministic and nondeterministic automata at fixed length](results/word-separation/LENGTH.md) | Written |
+| [A shorter witness to the deterministic reversal gap](results/word-separation/REVERSAL.md) | Written |
+| [A single-exponential length threshold for that gap](results/word-separation/GROUPS.md) | Written |
+
 ## [Degrees of infinite streams](results/stream-extensions/README.md)
 
 | Result | Evidence |
 |---|---|
 | [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written |
 | [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written |
+
+## [A range obstruction for representation functions](results/representation-range/README.md)
+
+| Result | Evidence |
+|---|---|
+| [A criterion for the enlarged range with a fixed number of summands](results/representation-range/CRITERION.md) | Written |
 
 ## [Prescribed representation profiles](results/representation-profiles/README.md)
 

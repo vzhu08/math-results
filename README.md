@@ -21,6 +21,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | Note | Contribution | Evidence |
 |---|---|---|
 | [Transducer atoms](results/transducer-atoms/README.md) · [PDF](results/transducer-atoms/note.pdf) | A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Lean](results/transducer-atoms/proof/Atoms/Noncomputable.lean) |
+| [Asymmetry in separating words](results/word-separation/README.md) | For equal-length binary words, exchanging which word must be accepted can cost exponentially many states. | [Lean](results/word-separation/VERIFICATION.md) |
 | [Degrees of infinite streams](results/stream-extensions/README.md) | An effective family of atoms, restricted minimal covers and a prime-set obstruction. | Written |
 | [Polynomial transducer degrees](results/polynomial-streams/README.md) | Deciding polynomial equivalence and comparing degrees below a pure power. | Written · [Checks](results/polynomial-streams/compare.py) |
 | [Shifted Hankel determinants](results/hankel-folding/README.md) | A seven-letter construction for arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](results/hankel-folding/check.py) |
@@ -29,6 +30,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 | Note | Contribution | Evidence |
 |---|---|---|
+| [A range obstruction for representation functions](results/representation-range/README.md) | Three summands suffice for a counterexample to the proposed range extension after Táfula’s Theorem 1.4. | [Lean](results/representation-range/VERIFICATION.md) |
 | [Prescribed representation profiles](results/representation-profiles/README.md) | Relative asymptotics for slowly varying counts strictly above log n divided by the third iterated logarithm, up to logarithmic order. | Written |
 | [Cyclic sums and progression tests](results/cyclic-sum-counts/README.md) | A finite construction combining nearly flat sum counts with simultaneous upper bounds for progressions. | Written |
 
