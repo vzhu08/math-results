@@ -40,6 +40,7 @@ This index links directly to extensions and partial findings. The evidence colum
 | [A smaller palette from unequal block radii](results/progression-coloring/ADAPTIVE.md) | Written |
 | [Detecting changes with different tests on the two words](results/progression-coloring/SELECTION.md) | Written, Lean for the deterministic implication |
 | [A stronger bound on pattern counts in uniform cyclic sets](results/progression-coloring/UNIFORM.md) | Written |
+| [Progression-free partitions with small Fourier coefficients and random-scale cube counts](results/progression-coloring/PARTITIONS.md) | Written, Lean for the rank bound |
 
 ## [Sums from an additive basis](results/additive-basis/README.md)
 

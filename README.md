@@ -31,7 +31,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 | Note | Contribution | Evidence |
 |---|---|---|
-| [Progression colorings](results/progression-coloring/README.md) | A proposed upper bound of $\exp(C(\log N)^{7/8}(\log\log N)^{5/8})$ colors for Erdős 160, also covering all fixed spans. | [Partial Lean](results/progression-coloring/VERIFICATION.md) · [Checks](results/progression-coloring/check.py) |
+| [Progression colorings](results/progression-coloring/README.md) | A proposed upper bound of $\exp(C(\log N)^{7/8}(\log\log N)^{5/8})$ colors for Erdős 160 and all fixed spans. A separate construction partitions cyclic groups into uniform sets free of four-term progressions. | [Partial Lean](results/progression-coloring/VERIFICATION.md) · [Checks](results/progression-coloring/check.py) |
 | [Sums from an additive basis](results/additive-basis/README.md) | A proposed basis with at most $C\log n/(\log\log n)^2$ ordered representations of every sufficiently large integer. Erdős 28 remains open. | [Partial Lean](results/additive-basis/VERIFICATION.md) · [Checks](results/additive-basis/check.py) |
 | [A range obstruction for representation functions](results/representation-range/README.md) | Three summands suffice for a counterexample to the proposed range extension after Táfula’s Theorem 1.4. | [Lean](results/representation-range/VERIFICATION.md) |
 | [Prescribed representation profiles](results/representation-profiles/README.md) | Prescribed relative asymptotics for slowly varying $g$ with $\log n/\log_3 n=o(g(n))$ and $g(n)=O(\log n)$. Here $\log_3$ is the third iterated logarithm. | Written |
