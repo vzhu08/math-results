@@ -2,7 +2,7 @@
 
 **Vincent Zhu** · Research direction · 12 December 2026
 
-[Illustrated PDF](note.pdf) · [Lean theorems](../../NodeReliability.lean) · [Build instructions](../../README.md#checking-a-proof)
+[Illustrated PDF](note.pdf) · [Lean theorems](../../NodeReliability.lean) · [Exact checks](#reproducing-the-tables) · [Build instructions](../../VERIFY.md#node-reliability)
 
 Each vertex operates independently with probability $p$, and edges are perfectly reliable. Write $R_T(p)$ for the probability that the operating vertices form a nonempty connected induced subgraph. Immediately after Theorem 3.2 of [The shape of node reliability, p. 13](https://arxiv.org/pdf/1703.10573#page=13), Brown and Mol conjectured that $R_T$ has exactly one inflection point in $(0,1)$ for every tree on at least four vertices. Their theorem establishes the lower bound of one.
 
@@ -92,6 +92,26 @@ To reproduce the table, write $D_m(q)=\sum_{i=0}^n c_i q^i$, combining terms of 
 
 Since $D_m(0)>0$ and $D_m(1)<0$, there is at least one sign change. The table and Descartes' rule permit only one root. This completes the proof.
 
+## Reproducing the tables
+
+Verification supplement v1 · 13 December 2026
+
+Run these commands independently from the repository root. The [Python checker](check.py) uses the standard library in Python 3.7 or later. The [arithmetic certificate](Certificate.lean) needs only Lean 4.36.0.
+
+```sh
+python3 -B results/node-reliability/check.py
+lean results/node-reliability/Certificate.lean
+```
+
+The checker constructs the tree from its parent list. It counts connected sets by their size and their unique vertex closest to the root. At each vertex, each child contributes either the empty set or a connected set containing that child. From these counts the checker expands the reliability polynomial, differentiates twice and compares every coefficient with the formula for $D_m$. It then checks the signs and root bounds using exact arithmetic.
+
+```text
+m=1..29: split table and endpoint signs verified
+m=30: four strict bounds verified, three roots in (0,1)
+```
+
+Lean reports no axiom dependencies for `NodeReliability.fourBounds` and `NodeReliability.uniformBase`. The first checks the four integer comparisons for the witness. The second checks the base case for $F_m$. The [full Lean proof](../../NodeReliability.lean) independently establishes the result for every $m\ge 1$.
+
 ## Prior work
 
 The conjecture also appears in [Lucas Mol's thesis, printed p. 71](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/42938e10-2ef1-4c00-a222-139c7449c91b/content#page=80). [Brown's later construction](https://arxiv.org/pdf/2103.13923#page=5) gives unboundedly many inflections among connected graphs by operations including clique substitution. Those operations can create cycles. The maximum possible number for arbitrary trees is a separate question.
@@ -136,4 +156,4 @@ The first two ranges use positivity of the quadratic bracket in $D_m$ up to $z$.
 
 If two zeros lay to the right of $z$, the mean value theorem would give a negative slope before the first zero and a zero slope between the two. Starting with $D_m'(z)>0$, the slope would have to decrease and then increase. That would require a negative value of $D_m''$ followed by a positive one, which the quadratic factor excludes. The remaining cases $m=1,2$ follow by direct algebra.
 
-Vincent Zhu directed the research. Codex contributed to the mathematical investigation, Lean formalization and write-up. The literature assessment is separate from the mathematical proof.
+Vincent Zhu directed the research. OpenAI Codex contributed to the mathematical investigation, Lean formalization, exact checks and write-up. Sol 6.2 assisted with the literature review, estimates, finite calculations and Lean proof. The literature assessment is separate from the mathematical proof.
