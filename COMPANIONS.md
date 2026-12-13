@@ -33,6 +33,13 @@ This index links directly to extensions and partial findings. The evidence colum
 | [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written |
 | [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written |
 
+## [Progression colorings](results/progression-coloring/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Detecting changes with different tests on the two words](results/progression-coloring/SELECTION.md) | Written, Lean for the deterministic implication |
+| [A stronger bound on pattern counts in uniform cyclic sets](results/progression-coloring/UNIFORM.md) | Written |
+
 ## [Sums from an additive basis](results/additive-basis/README.md)
 
 | Result | Evidence |
