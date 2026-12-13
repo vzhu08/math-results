@@ -23,6 +23,8 @@ Python checkers use the standard library. Run them from the directory containing
 
 [The critical-window checks](results/graph-alignment/TRIMMING.md) include a second Lean theorem for discarding duplicate edge images and numerical examples via `python -B constants.py`. The claims about optimal overlap, online performance and stability have written proofs.
 
+[The forest checks](results/graph-alignment/MERGES.md) give the exact formal scope of the merge bound. Run `python -B check-forest.py` for the direct algorithm. The local matching and quantitative error arguments are written.
+
 ## Monotone binary trees
 
 [The formal lemma](results/monotone-tree/VERIFICATION.md) bounds the probability of an open path when labels can recur between branches. The [dimension theorem](results/monotone-tree/README.md) is written. For both variants through depth 20, follow the [C++17 check](results/monotone-tree/FINITE.md) with assertions enabled.

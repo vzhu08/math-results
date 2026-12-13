@@ -8,6 +8,8 @@ This index links directly to extensions and partial findings. The evidence colum
 
 | Result | Evidence |
 |---|---|
+| [Edit distance at constant average degree and matching forests via local statistics](results/graph-alignment/FORESTS.md) | Written proof and Lean bound for skipped merges |
+| [A quadratic algorithm and an expected error bound for independent copies](results/graph-alignment/RANK.md) | Written proof with tested implementation |
 | [Optimum and number of good alignments in the critical and dense regimes](results/graph-alignment/THRESHOLD.md) | Written proof and Lean trimming inequality |
 | [Sharp online limit in the critical window and the dense regime](results/graph-alignment/ONLINE.md) | Written proof with numerical examples |
 | [Agreement gap, sensitivity and a stability obstruction](results/graph-alignment/STABILITY.md) | Written proof |
