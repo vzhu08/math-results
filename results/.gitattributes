@@ -1,0 +1,3 @@
+# Preserve POSIX replay scripts and the byte-exact enumeration table.
+check-lean.sh text eol=lf
+counts.csv text eol=lf
