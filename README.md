@@ -48,6 +48,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 | Note | Contribution | Evidence |
 |---|---|---|
+| [Derivative sampling at Gauss nodes](results/gauss-sampling/README.md) | A sharp bound for polynomials with derivative samples at Gauss nodes and an inequality for two evaluation points. | [Lean](results/gauss-sampling/VERIFICATION.md) · [Checks](results/gauss-sampling/check_moments.py) |
 | [Gauss–Legendre nodes and weights](results/legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Checks](results/legendre-bounds/check.py) |
 
 ## Checking a proof

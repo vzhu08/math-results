@@ -22,4 +22,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 | [Weird numbers with two odd primes](https://github.com/vzhu08/math-results/tree/2a2e4589ca94d2844664ab7d0a55b7fdcb3882fd/results/weird-numbers) | v1 | 2026-12-12 |
 | [Finite Pierce expansions](https://github.com/vzhu08/math-results/tree/cc663463cb7e50e6055d33a4cf3f056caa922ee5/results/pierce-expansions) | v1 | 2026-12-12 |
 | [A finite-prime tangent test](https://github.com/vzhu08/math-results/tree/1ce9b3a76093861155a2aec5c157731317290a0f/results/totient-tangents) | v1 | 2026-12-12 |
-| [Gauss–Legendre nodes and weights](https://github.com/vzhu08/math-results/tree/67c26c746d89cdc5efcac2a47f1e5acfc11f2e77/results/legendre-bounds) | v1 | 2026-12-12 |
+| [Derivative sampling at Gauss nodes](https://github.com/vzhu08/math-results/tree/fed31bd4cdcdeb896fd8eee057a6dab6b71114e9/results/gauss-sampling) | v1 | 2026-12-12 |
+| [Gauss–Legendre nodes and weights](https://github.com/vzhu08/math-results/tree/0f12e92ca0b3068142a263f58b5c49398cdea9c8/results/legendre-bounds) | v1 · checker path corrected · [original](https://github.com/vzhu08/math-results/blob/67c26c746d89cdc5efcac2a47f1e5acfc11f2e77/results/legendre-bounds/check.py) | 2026-12-12 |

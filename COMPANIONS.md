@@ -67,3 +67,9 @@ This index links directly to extensions and partial findings. The evidence colum
 |---|---|
 | [Refinement using curvature, giving the exponent 816/2789 plus epsilon](results/pierce-expansions/CURVATURE.md) | Written |
 | [Projected directions, giving the exponent 19/65 plus epsilon](results/pierce-expansions/DIRECTIONS.md) | Written |
+
+## [Derivative sampling at Gauss nodes](results/gauss-sampling/README.md)
+
+| Result | Evidence |
+|---|---|
+| [The extremal point for higher derivatives and the cases of equality](results/gauss-sampling/HIGHER.md) | Written |
