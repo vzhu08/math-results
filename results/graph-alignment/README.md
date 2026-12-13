@@ -2,11 +2,14 @@
 
 **Vincent Zhu** (research direction) and **OpenAI Codex** (algorithm, proof and implementation)
 
-13 December 2026 · Version 4 · Proposed proofs
+13 December 2026 · Version 5 · Proposed proofs
 
 [Algorithm and running time](ALGORITHM.md) · [Reference implementation](match.py) · [Verification](CHECKS.md)
 
 ### Companion results
+
+* [Canonical labeling](CANONICAL.md) gives an [exact finite theorem in Lean](LABEL-CHECKS.md) and a common leading loss for every rule on independent uniform graphs. In the [worst case](WORST.md), nearly identical inputs can look almost as different as independent random graphs after labeling.
+* [Labeling lists](DENSE.md) determine the benefit of comparing several separately chosen representatives. [The square-root boundary](LABEL-BOUNDARY.md) and [sparse paired lists](LABEL-SPARSE.md) give the corresponding transition laws.
 
 * [Matching spanning forests](FORESTS.md) determines the leading edit distance at bounded expected degree. It includes a [direct quadratic algorithm](RANK.md), [code](forest.py) and [verification](MERGES.md).
 * [The critical window](THRESHOLD.md) gives the first-order optimum and the exponential count of high-scoring alignments. It also covers dense inputs, including constant edge probabilities.
