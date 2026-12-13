@@ -1,8 +1,10 @@
 # Exact dimensions through depth 20
 
-Vincent Zhu (research direction) and OpenAI Codex (constructions and checks) · v1 · 13 December 2026
+Vincent Zhu (research direction) and OpenAI Codex (constructions and checks) · v2 · 13 December 2026
 
 For [the tree question](README.md), the dimensions through depth 20 equal the following simple lower bounds. These are finite results, independent of the asymptotic construction.
+
+**Earlier finite cases.** On 29 November 2026, vjdad4m posted Lean files giving [the exact weak dimension 10 at depth seven](https://github.com/vjdad4m/maths/blob/f7cb18238199cf0c8325b2fab150491d3fd45f21/binary-tree-boolean-embedding/DepthSevenOptimal.lean) and [the two-mark bound](https://github.com/vjdad4m/maths/blob/8d4484e08807498e0f0de839997d7d37a322ca6c/binary-tree-boolean-embedding/MarkedLeaves.lean) for weak embeddings, including exclusions at depths 14, 27 and 87. The bound below uses the same observation. Our table checks both variants through depth 20. We inspected the earlier files without replaying them.
 
 Given an embedding, select a newly added bit from each of the two edges out of the root. Every leaf has at least $`d`$ bits and meets the set of these two selected bits. If the selected bits coincide, the restriction only gets stronger. For $`n\ge2`$ the available count is thus at most
 

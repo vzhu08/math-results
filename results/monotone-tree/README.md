@@ -2,7 +2,7 @@
 
 **Vincent Zhu (research direction) and OpenAI Codex (mathematical construction and writing)**
 
-v1 · 13 December 2026 · Proposed proof for review
+v2 · 13 December 2026 · Proposed proof for review
 
 [Prefix weights](PREFIX.md) · [Rounding](ROUNDING.md) · [Construction](CONSTRUCTION.md) · [Exact dimensions through depth 20](FINITE.md) · [Lean scope](VERIFICATION.md)
 
@@ -11,6 +11,8 @@ v1 · 13 December 2026 · Proposed proof for review
 Write $`T_d`$ for the binary strings of lengths $`0`$ through $`d`$, with edges from each string of length less than $`d`$ to its two one-bit extensions. Let $`m(d)`$ be the least $`n`$ for which there is an injection into subsets of $`[n]`$ that strictly increases by inclusion on every edge. Incomparable vertices may have comparable images. Let $`m_1(d)`$ ask in addition that the root have empty image and every edge add exactly one element. In the one-element version we can always subtract the root image, so the extra root convention is harmless.
 
 [Dömötör Pálvölgyi's question on MathOverflow](https://mathoverflow.net/questions/168099) (2014, edited 26 January 2015) asks for the dimension and suggests a leading coefficient of about $`1.29`$ and an answer within one of the obvious counting bound. See also [Pálvölgyi, *Weak embeddings of posets to the Boolean lattice*, p. 2](https://arxiv.org/pdf/1606.08226v4#page=2). We address the embedding question directly.
+
+**Earlier results.** The one-bit problem has also been called oriented embedding. [Sergej L. Bezrukov (1994)](https://doi.org/10.1017/S0963548300000948) improved Ivan Havel's 1982 upper bound of 3/2 to 4/3 plus a vanishing error for dimension divided by the number of levels. Counting the root adds one level to the depth and leaves the limiting ratio unchanged. The proposed result here gives the smaller limiting coefficient 1.293815... and a bounded difference from the leaf count. [Earlier finite results](FINITE.md) include an exact depth-seven proof.
 
 Define
 
