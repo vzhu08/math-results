@@ -43,6 +43,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | [Weird numbers with two odd primes](results/weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](results/weird-numbers/VERIFICATION.md) · [Counts](results/weird-numbers/counts.csv) |
 | [Finite Pierce expansions](results/pierce-expansions/README.md) | A proposed uniform exponent of 19/65 plus epsilon, using per-pattern estimates from Davies. | [Partial Lean](results/pierce-expansions/VERIFICATION.md) |
 | [A finite-prime tangent test](results/totient-tangents/README.md) | A proposed converse to a finite-prime test for a derivative of the totient-ratio distribution (Erdős 50). | Written |
+| [Function-field Littlewood exceptional sets](results/littlewood/README.md) | Infinite logarithmic Hausdorff dimension for every odd finite field by descent from extensions. | [Lean](results/littlewood/VERIFICATION.md) |
 
 ## Analysis and quadrature
 
