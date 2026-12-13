@@ -12,6 +12,7 @@ This index links directly to extensions and partial findings. The evidence colum
 | [A quadratic algorithm and an expected error bound for independent copies](results/graph-alignment/RANK.md) | Written proof with tested implementation |
 | [Optimum and number of good alignments in the critical and dense regimes](results/graph-alignment/THRESHOLD.md) | Written proof and Lean trimming inequality |
 | [Sharp online limit in the critical window and the dense regime](results/graph-alignment/ONLINE.md) | Written proof with numerical examples |
+| [Online performance at sparse power laws and two conditional upper-tail rates](results/graph-alignment/STAIRCASE.md) | Written proof |
 | [Agreement gap, sensitivity and a stability obstruction](results/graph-alignment/STABILITY.md) | Written proof |
 
 ## [Independent sets in caterpillars and trees](results/independent-set-counts/README.md)

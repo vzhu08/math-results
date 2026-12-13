@@ -25,6 +25,8 @@ Python checkers use the standard library. Run them from the directory containing
 
 [The forest checks](results/graph-alignment/MERGES.md) give the exact formal scope of the merge bound. Run `python -B check-forest.py` for the direct algorithm. The local matching and quantitative error arguments are written.
 
+[Sparse online thresholds](results/graph-alignment/STAIRCASE.md) are proved on paper. The numerical example uses the eighth and ninth partial sums of an alternating series. The exponential rates condition on a typical second input.
+
 ## Monotone binary trees
 
 [The formal lemma](results/monotone-tree/VERIFICATION.md) bounds the probability of an open path when labels can recur between branches. The [dimension theorem](results/monotone-tree/README.md) is written. For both variants through depth 20, follow the [C++17 check](results/monotone-tree/FINITE.md) with assertions enabled.
