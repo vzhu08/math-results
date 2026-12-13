@@ -4,6 +4,8 @@
 
 **Written.** The regular example is due to the Shallits. Blake Stone gave an earlier proof for that example. The finite checks test the extension. The unrestricted minimum remains open here.
 
+**Novelty.** We believe the extension to arbitrary folding signs is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#hankel-determinants)
+
 [Results index](../../README.md) · [Finite checks](check.py)
 
 [Cora and Jeffrey Shallit, §6, v2](https://arxiv.org/pdf/2612.10148v2#page=8) announce a sequence on seven positive integers with every shifted Hankel determinant nonzero. They credit ChatGPT 6.2 Astra for the construction and defer the proof. We give a proof for arbitrary folding instructions, including their regular paperfold as a special case. **The seven-letter alphabet and the regular example are theirs.** We have not reduced the alphabet to six or proved the different four-letter [prize problem](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=35).

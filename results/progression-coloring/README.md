@@ -4,6 +4,8 @@
 
 v3 · 13 December 2026 · Proposed proof for review
 
+**Novelty.** We believe the quantitative bound on the log palette size from unequal radii is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#progression-colorings)
+
 [Uniform-set consequence](UNIFORM.md) · [Scope of the Lean proof and finite checks](VERIFICATION.md)
 
 The [unequal-radius proof](ADAPTIVE.md) sharpens the log palette bound to $`O_H((\log N)^{7/8}(\log\log N)^{5/8})`$ and improves the density consequence. The first construction below supplies its digit argument.

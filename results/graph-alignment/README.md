@@ -4,6 +4,8 @@
 
 13 December 2026 · Version 7 · Proposed proofs
 
+**Novelty.** We believe the single deterministic near-quadratic algorithm with vanishing relative loss in the stated sparse regime is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#sparse-graph-alignment)
+
 [Algorithm and running time](ALGORITHM.md) · [Reference implementation](match.py) · [Verification](CHECKS.md)
 
 ### Companion results

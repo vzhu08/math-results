@@ -4,6 +4,8 @@
 
 13 December 2026 · Graph alignment, version 2 · Proposed proof
 
+**Novelty.** We believe the leading optimum in the critical window is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#critical-graph-alignment)
+
 [Du, Gong and Huang, v2, pp. 6–7](https://arxiv.org/pdf/2307.06590v2#page=6) ask what happens at the transition between sparse and dense graph alignment, and discuss constant edge probabilities. Here is a first-order formula at every fixed point of that transition. The same proof strategy gives a count of good permutations for typical inputs. We treat online performance in a [second note](ONLINE.md) and sensitivity to perturbations in a [third](STABILITY.md). We do not determine the optimum achievable by arbitrary polynomial-time algorithms in the critical window.
 
 ## Statements

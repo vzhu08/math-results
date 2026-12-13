@@ -4,6 +4,8 @@
 
 v2 · 13 December 2026 · Proposed proof for review
 
+**Novelty.** We believe the eventual bound within one dimension of the counting bound for both embedding conventions is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#monotone-binary-trees)
+
 [Prefix weights](PREFIX.md) · [Rounding](ROUNDING.md) · [Construction](CONSTRUCTION.md) · [Exact dimensions through depth 20](FINITE.md) · [Lean scope](VERIFICATION.md)
 
 ## The problem

@@ -4,6 +4,8 @@
 
 v2 · 13 December 2026 · Proposed sharpening of [the progression coloring](README.md)
 
+**Novelty.** We believe the quantitative bound on the log palette size from unequal radii is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#progression-colorings)
+
 ## Theorem
 
 For every fixed integer $`H\ge3`$, one can color $`[1,N]`$ with at most

@@ -4,6 +4,8 @@
 
 13 December 2026 · Proposed strengthening of the [pointwise bound](README.md)
 
+**Novelty.** We believe the squared log-log denominator with eventual coverage is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#additive-bases)
+
 ## Statement
 
 There is a set $`A`$ of positive integers with

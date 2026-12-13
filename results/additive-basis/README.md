@@ -4,6 +4,8 @@
 
 v1 · 13 December 2026 · Written proof for review
 
+**Novelty.** We believe the squared log-log denominator with eventual coverage is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#additive-bases)
+
 ## Main result
 
 We propose an asymptotic basis with at most $`C\log n/(\log\log n)^2`$ ordered representations at every sufficiently large $`n`$. The [grouping argument](GROUPS.md) gives this bound by modifying two parts of the construction below. Both versions use the same external coloring theorem. The [Lean replay](VERIFICATION.md) covers one algebraic lemma.
