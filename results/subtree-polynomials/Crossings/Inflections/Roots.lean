@@ -1,6 +1,6 @@
 module
 
-public import NodeReliability.Basic
+public import Crossings.Inflections.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 public import Mathlib.Analysis.Calculus.MeanValue
 

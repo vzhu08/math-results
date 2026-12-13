@@ -1,6 +1,6 @@
 module
 
-public import NodeReliability.Basic
+public import Crossings.Inflections.Basic
 
 @[expose] public section
 

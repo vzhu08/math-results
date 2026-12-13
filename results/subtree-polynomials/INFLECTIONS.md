@@ -2,7 +2,7 @@
 
 **Vincent Zhu** · Research direction · 12 December 2026
 
-[Illustrated PDF](note.pdf) · [Lean theorems](../../NodeReliability.lean) · [Exact checks](#reproducing-the-tables) · [Build instructions](../../VERIFY.md#node-reliability)
+[Project overview](README.md) · [Illustrated PDF](inflections.pdf) · [Lean theorems](Crossings/Inflections.lean) · [Exact checks](#reproducing-the-tables) · [Lean replay](VERIFICATION.md#inflection-points)
 
 Each vertex operates independently with probability $p$, and edges are perfectly reliable. Write $R_T(p)$ for the probability that the operating vertices form a nonempty connected induced subgraph. Immediately after Theorem 3.2 of [The shape of node reliability, p. 13](https://arxiv.org/pdf/1703.10573#page=13), Brown and Mol conjectured that $R_T$ has exactly one inflection point in $(0,1)$ for every tree on at least four vertices. Their theorem establishes the lower bound of one.
 
@@ -96,11 +96,11 @@ Since $D_m(0)>0$ and $D_m(1)<0$, there is at least one sign change. The table an
 
 Verification supplement v1 · 13 December 2026
 
-Run these commands independently from the repository root. The [Python checker](check.py) uses the standard library in Python 3.7 or later. The [arithmetic certificate](Certificate.lean) needs only Lean 4.36.0.
+Run these commands from this directory. The [Python checker](check-inflections.py) uses the standard library in Python 3.7 or later. The [arithmetic certificate](InflectionCertificate.lean) uses Lean 4.36.0.
 
 ```sh
-python3 -B results/node-reliability/check.py
-lean results/node-reliability/Certificate.lean
+python3 -B check-inflections.py
+lean InflectionCertificate.lean
 ```
 
 The checker constructs the tree from its parent list. It counts connected sets by their size and their unique vertex closest to the root. At each vertex, each child contributes either the empty set or a connected set containing that child. From these counts the checker expands the reliability polynomial, differentiates twice and compares every coefficient with the formula for $D_m$. It then checks the signs and root bounds using exact arithmetic.
@@ -110,7 +110,7 @@ m=1..29: split table and endpoint signs verified
 m=30: four strict bounds verified, three roots in (0,1)
 ```
 
-Lean reports no axiom dependencies for `NodeReliability.fourBounds` and `NodeReliability.uniformBase`. The first checks the four integer comparisons for the witness. The second checks the base case for $F_m$. The [full Lean proof](../../NodeReliability.lean) independently establishes the result for every $m\ge 1$.
+Lean reports no axiom dependencies for `NodeReliability.fourBounds` and `NodeReliability.uniformBase`. The first checks the four integer comparisons for the witness. The second checks the base case for $F_m$. The [full Lean proof](Crossings/Inflections.lean) independently establishes the result for every $m\ge 1$.
 
 ## Prior work
 

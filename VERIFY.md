@@ -4,14 +4,14 @@
 
 The [finite-prime test](results/totient-tangents/README.md) is a written rederivation. The [Hankel note](results/hankel-folding/README.md) distinguishes the regular and variable cases. From its directory, run `python3 -B check.py` with Python 3.9 or later to test 543,744 shifted determinants. Both notes state their prior work.
 
-Each new Lean project has its own directory under `results/`. Open the note’s verification link for the exact exported theorem names. With [elan](https://github.com/leanprover/elan) installed, run the following in the selected project directory. Littlewood additionally needs `python3 fetch.py` first to retrieve and hash-check its credited upstream sources.
+Open each project's verification link for its exported theorem names and pinned toolchain. Most projects use the following commands from the project directory with [elan](https://github.com/leanprover/elan) installed. Littlewood first needs `python3 fetch.py` to retrieve and hash-check its upstream sources.
 
 ```sh
 lake exe cache get
 sh check-lean.sh
 ```
 
-The script builds with the project's pinned toolchain, exports the designated proofs and checks them with the default Lean kernel. The expected message is `Lean default kernel accepts the solution`. Each verification page separates formal statements from any written corollaries. For a previously published project, use the original instructions below.
+The script builds the project, exports the designated proofs and checks them with the default Lean kernel. The expected message is `Lean default kernel accepts the solution`.
 
 Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. The unitary perfect number searches require the accompanying prime certificates and factor hints. Numerical examples can check a formula at a cutoff without establishing it for every input.
 
@@ -45,49 +45,12 @@ The [Lean proofs](results/progression-coloring/VERIFICATION.md) check what two s
 
 The [formal implication](results/additive-basis/VERIFICATION.md) recovers the two inputs of a mixed pair of parabolas under a coloring hypothesis. The progression coloring is a cited input. The [infinite construction](results/additive-basis/README.md) and [grouped bound](results/additive-basis/GROUPS.md) are written arguments. To reproduce the finite examples, use `python3 -B check.py` in `results/additive-basis`.
 
-## Original projects
+<a name="node-reliability"></a>
 
-### Transducer degrees
+## Subtree polynomials and tree reliability
 
-This result has a [standalone Lean project](results/transducer-atoms/proof). Follow the [build and kernel replay instructions](results/transducer-atoms/README.md#verification) in the research note.
+The [project verification page](results/subtree-polynomials/VERIFICATION.md) gives the commands for [crossings and reconstruction](results/subtree-polynomials/VERIFICATION.md#crossings-and-reconstruction) and for [the exact inflection counts](results/subtree-polynomials/VERIFICATION.md#inflection-points). Both use the same pinned project directory.
 
-### Node reliability
+## Transducer degrees
 
-For a quick check, run `python3 -B results/node-reliability/check.py` from the repository root with Python 3.7 or later. This reproduces the polynomial coefficients and both tables. Run `lean results/node-reliability/Certificate.lean` with Lean 4.36.0 for the four witness inequalities and the base of the uniform estimate. The [expected output](results/node-reliability/README.md#reproducing-the-tables) explains the scope of each check.
-
-#### Full theorem
-
-With [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. The toolchain and Mathlib revision are pinned.
-
-The following shell commands fetch only the relevant Mathlib cache entries and build the graph theory result.
-
-```sh
-lake exe cache get \
-  Mathlib.Combinatorics.SimpleGraph.Acyclic \
-  Mathlib.Algebra.BigOperators.Group.Finset.Powerset \
-  Mathlib.Basic.Real.Basic \
-  Mathlib.Analysis.Calculus.Deriv.Pow \
-  Mathlib.Analysis.Calculus.Deriv.Mul \
-  Mathlib.Analysis.Calculus.MeanValue \
-  Mathlib.Analysis.Calculus.Deriv.MeanValue \
-  Mathlib.Analysis.Calculus.LocalExtr.Rolle \
-  Mathlib.Analysis.Complex.ExponentialBounds \
-  Mathlib.Tactic.Linarith \
-  Mathlib.Tactic.FieldSimp \
-  Mathlib.Tactic.Positivity \
-  Mathlib.Tactic.Ring \
-  Mathlib.Tactic.IntervalCases
-lake build NodeReliability
-```
-
-For a separate kernel replay, export the four statements with their transitive dependencies and check the export in an empty Lean environment.
-
-```sh
-lake env leanexport NodeReliability -- \
-  NodeReliability.tree_one NodeReliability.tree_three \
-  NodeReliability.counterexample NodeReliability.brown_mol_false \
-  > .lake/node-reliability.export
-lake env leanchecker --from-export .lake/node-reliability.export
-```
-
-The expected message is `Lean default kernel accepts the solution`. The [entry module](NodeReliability.lean) prints the axioms of the main results. They use only `propext`, `Classical.choice` and `Quot.sound`.
+Follow the [build and kernel replay instructions](results/transducer-atoms/README.md#verification) for the [standalone Lean project](results/transducer-atoms/proof).

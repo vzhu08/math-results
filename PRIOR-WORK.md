@@ -96,7 +96,7 @@ The [finite question](https://mathoverflow.net/questions/221066) has earlier pro
 
 ### Node reliability
 
-**Screened** · 2026-12-13 · [Project](results/node-reliability/README.md)\
+**Screened** · 2026-12-13 · [Inflection theorem](results/subtree-polynomials/INFLECTIONS.md)\
 [Brown and Mol](https://arxiv.org/pdf/1703.10573#page=13) ask about tree inflections. The threshold of 33 vertices concerns singly subdivided stars. Earlier fixed-point results address a different property.
 
 ### Four cycles and stars

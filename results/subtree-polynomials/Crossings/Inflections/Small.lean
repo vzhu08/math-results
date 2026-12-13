@@ -1,6 +1,6 @@
 module
 
-public import NodeReliability.Roots
+public import Crossings.Inflections.Roots
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Tactic.IntervalCases
 

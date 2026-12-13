@@ -1,22 +1,22 @@
-# Subtree counts and node reliability
+# Subtree polynomials and tree reliability
 
-**Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
+**Vincent Zhu** · Research direction
 
-**Lean.** The nine Lean statements cover the polynomial realizations, prescribed intersections and the 30-vertex counterexample. Further asymptotic claims have written arguments.
+[Results by subject](../README.md) · [Lean replay and exact checks](VERIFICATION.md) · [Prior work and claim boundaries](prior-work.md) · [Versions and citation](../../VERSIONS.md)
 
-[Results index](../../README.md) · [Verification](VERIFICATION.md) · [Finite checks](verify.py) · [Prescribing node-reliability crossings with bounded-degree trees](crossings.md) · [Prior work and claim boundaries](prior-work.md) · [What all the local subtree counts miss](reconstruction.md)
-
-| Result | Evidence |
-|---|---|
-| Two nonisomorphic trees on 30 vertices have the same global subtree counts and the same counts at every matched vertex. This answers a 2014 question of Bartha and Burcsi negatively. | [Proof and construction](reconstruction.md) · [Lean statement](Crossings.lean) |
-| The proportion of distinct rooted subtree vectors among unlabelled rooted trees tends to zero exponentially. This gives a proposed proof of Bartha's 2019 limiting conjecture. The same conclusion holds for the full collection of local vectors on unrooted trees. | [Mathematical proof](reconstruction.md#why-the-proportions-decay-exponentially) |
-| Any integer polynomial times the cube of the variable occurs as a subtree polynomial difference of equal-order trees of maximum degree at most four. Their node reliability curves can cross at exactly any prescribed finite set of rational probabilities. | [Proof and examples](crossings.md) · [Lean construction](Crossings/TreeRealize.lean) · [Exact number of intersections](Crossings.lean) |
+| Note | Result | Evidence |
+|---|---|---|
+| [Prescribed reliability intersections](crossings.md) | Any integer polynomial times the cube of the variable occurs as a subtree polynomial difference of equal-order trees of maximum degree at most four. Their reliability curves can meet at exactly any prescribed finite set of rational probabilities in (0,1). | [Lean](VERIFICATION.md#crossings-and-reconstruction) · [Finite checks](verify.py) |
+| [Reconstruction from local subtree counts](reconstruction.md) | Two nonisomorphic 30-vertex trees have identical global counts and matched local counts, answering a question of Bartha and Burcsi. A written argument gives an exponential decay bound for the proportion of distinct data sets, for both rooted subtree vectors and full local data on unrooted trees. | [Lean for the pair](VERIFICATION.md#crossings-and-reconstruction) · [Written asymptotics](reconstruction.md#why-the-proportions-decay-exponentially) |
+| [Inflection points of a single reliability curve](INFLECTIONS.md) | A singly subdivided star has exactly three interior inflection points from order 33 onward and one at orders 4 through 32. The first example refutes Brown and Mol's conjecture. | [Lean and exact checks](VERIFICATION.md#inflection-points) · [Illustrated PDF](inflections.pdf) |
 
 The [prior-work record](prior-work.md) credits the previously known seven-vertex pair and explains why the 2022 claim for intersections of general graphs needs care. It includes the checks of public AI-assisted work. These are proposed results. The notes have not been peer reviewed.
 
-## Formal scope
+<a name="formal-scope"></a>
 
-[Crossings.lean](Crossings.lean) imports the full project and audits the following nine statements in namespace `Crossings`.
+## Formal scope for crossings and reconstruction
+
+[Crossings.lean](Crossings.lean) imports the crossings and reconstruction modules and audits the following nine statements in namespace `Crossings`.
 
 | Statement | Content |
 |---|---|
@@ -31,7 +31,9 @@ The [underlying definitions](Crossings/Basic.lean) count connected induced verte
 
 The exponential estimates, extension of the reconstruction example to all orders at least 30, necessity of the first three zero coefficients, algebraic conjugacy classification and interpretations in terms of multiplicity are proved in the notes. These have no separate Lean statements here.
 
-## Checking the proofs
+<a name="checking-the-proofs"></a>
+
+## Checking crossings and reconstruction
 
 The build uses Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. From this directory, with elan installed, run the following in a POSIX shell. On a fresh installation the cache step fetches Mathlib artifacts.
 

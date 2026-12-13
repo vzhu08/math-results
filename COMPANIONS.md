@@ -31,12 +31,13 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [A lower growth exponent of 13/20, already with at most four leaves per spine vertex](results/independent-set-counts/LOWER.md) | Lean | [Screened](PRIOR-WORK.md#independent-sets) |
 
-## [Subtree polynomials and node reliability](results/subtree-polynomials/README.md)
+## [Subtree polynomials and tree reliability](results/subtree-polynomials/README.md)
 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Polynomial differences and prescribed reliability intersections](results/subtree-polynomials/crossings.md) | Lean and written corollaries | [Screened](PRIOR-WORK.md#subtree-polynomials) |
 | [The 30-vertex pair, its extensions and exponential decay of reconstruction ratios](results/subtree-polynomials/reconstruction.md) | Lean for the pair, written extensions | [Screened](PRIOR-WORK.md#subtree-polynomials) |
+| [Three inflection points in a singly subdivided star](results/subtree-polynomials/INFLECTIONS.md) | [Lean and exact checks](results/subtree-polynomials/VERIFICATION.md#inflection-points) | [Screened](PRIOR-WORK.md#node-reliability) |
 
 ## [Asymmetry in separating words](results/word-separation/README.md)
 

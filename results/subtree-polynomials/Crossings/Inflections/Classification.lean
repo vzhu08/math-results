@@ -1,8 +1,8 @@
 module
 
-public import NodeReliability.Inflections
-public import NodeReliability.Family
-public import NodeReliability.Small
+public import Crossings.Inflections.Inflections
+public import Crossings.Inflections.Family
+public import Crossings.Inflections.Small
 
 @[expose] public section
 

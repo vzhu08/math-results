@@ -1,6 +1,6 @@
 module
 
-public import NodeReliability.Basic
+public import Crossings.Inflections.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Complex.ExponentialBounds
 

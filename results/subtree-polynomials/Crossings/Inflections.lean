@@ -1,7 +1,7 @@
 module
 
-public import NodeReliability.Classification
-public import NodeReliability.Tree
+public import Crossings.Inflections.Classification
+public import Crossings.Inflections.Tree
 
 @[expose] public section
 
