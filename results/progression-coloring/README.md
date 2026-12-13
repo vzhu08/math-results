@@ -2,13 +2,15 @@
 
 **Vincent Zhu (research direction) and OpenAI Codex (mathematical construction and writing)**
 
-v2 · 13 December 2026 · Proposed proof for review
+v3 · 13 December 2026 · Proposed proof for review
 
 [Uniform-set consequence](UNIFORM.md) · [Scope of the Lean proof and finite checks](VERIFICATION.md)
 
 The [unequal-radius proof](ADAPTIVE.md) sharpens the log palette bound to $`O_H((\log N)^{7/8}(\log\log N)^{5/8})`$ and improves the density consequence. The first construction below supplies its digit argument.
 
-An independent AI review of the new proof supported the bound and the substitution into the cited transfer. See the [first version](https://github.com/vzhu08/math-results/tree/73bd7c28417b3803f3b8db7ba9a2aaf309c4bd1e/results/progression-coloring) for the earlier estimate.
+The paper [Progression-free partitions](PARTITIONS.md) uses this bound to divide a cyclic group into nearly equal cells. Each cell avoids four-term progressions of nonzero step, with Fourier maximum at most the square root of its size times $`\exp(O(\sqrt{\log N\log\log N}))`$ off zero. The centered fourth Fourier moment has the leading term of an independent random set. The extension to longer patterns gives higher Gowers estimates over primes. These are written results, with a [Lean proof of one rank bound](VERIFICATION.md).
+
+An independent AI review of the unequal-radius proof supported the bound and the substitution into the cited transfer. See the [first version](https://github.com/vzhu08/math-results/tree/73bd7c28417b3803f3b8db7ba9a2aaf309c4bd1e/results/progression-coloring) for the earlier estimate.
 
 ## First theorem
 
