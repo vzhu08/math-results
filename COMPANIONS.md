@@ -4,6 +4,14 @@
 
 This index links directly to extensions and partial findings. The evidence column applies to the linked claim. Each project’s main note gives the assumptions, sources and remaining questions.
 
+## [Random graph alignment](results/graph-alignment/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Optimum and number of good alignments in the critical and dense regimes](results/graph-alignment/THRESHOLD.md) | Written proof and Lean trimming inequality |
+| [Sharp online limit in the critical window and the dense regime](results/graph-alignment/ONLINE.md) | Written proof with numerical examples |
+| [Agreement gap, sensitivity and a stability obstruction](results/graph-alignment/STABILITY.md) | Written proof |
+
 ## [Independent sets in caterpillars and trees](results/independent-set-counts/README.md)
 
 | Result | Evidence |

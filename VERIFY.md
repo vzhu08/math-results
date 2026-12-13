@@ -21,6 +21,8 @@ Python checkers use the standard library. Run them from the directory containing
 
 [The formal result](results/graph-alignment/CHECKS.md) bounds the cost of simultaneous edge coincidences in anchored forests. The [probability proof](results/graph-alignment/README.md) and [work bound](results/graph-alignment/ALGORITHM.md) are written. From the project directory, run `python -B check.py` for tests of the [implementation](results/graph-alignment/match.py), including the deletion invariant and work limits.
 
+[The critical-window checks](results/graph-alignment/TRIMMING.md) include a second Lean theorem for discarding duplicate edge images and numerical examples via `python -B constants.py`. The claims about optimal overlap, online performance and stability have written proofs.
+
 ## Monotone binary trees
 
 [The formal lemma](results/monotone-tree/VERIFICATION.md) bounds the probability of an open path when labels can recur between branches. The [dimension theorem](results/monotone-tree/README.md) is written. For both variants through depth 20, follow the [C++17 check](results/monotone-tree/FINITE.md) with assertions enabled.
