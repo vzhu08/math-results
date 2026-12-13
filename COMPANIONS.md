@@ -1,0 +1,31 @@
+# Companion results
+
+[Results index](README.md) · [Verification guide](VERIFY.md) · [Versions](VERSIONS.md)
+
+This index links directly to extensions and partial findings. The evidence column applies to the linked claim. Each project’s main note gives the assumptions, sources and remaining questions.
+
+## [Independent sets in caterpillars and trees](results/independent-set-counts/README.md)
+
+| Result | Evidence |
+|---|---|
+| [A lower growth exponent of 13/20, already with at most four leaves per spine vertex](results/independent-set-counts/LOWER.md) | Lean |
+
+## [Subtree polynomials and node reliability](results/subtree-polynomials/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Polynomial differences and prescribed reliability intersections](results/subtree-polynomials/crossings.md) | Lean and written corollaries |
+| [The 30-vertex pair, its extensions and exponential decay of reconstruction ratios](results/subtree-polynomials/reconstruction.md) | Lean for the pair, written extensions |
+
+## [Degrees of infinite streams](results/stream-extensions/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written |
+| [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written |
+
+## [Prescribed representation profiles](results/representation-profiles/README.md)
+
+| Result | Evidence |
+|---|---|
+| [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written |

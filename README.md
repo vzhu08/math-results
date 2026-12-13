@@ -6,7 +6,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 **Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem.
 
-[Verification guide](VERIFY.md) · [Version history and citation](VERSIONS.md)
+[Companion results](COMPANIONS.md) · [Verification guide](VERIFY.md) · [Version history and citation](VERSIONS.md)
 
 ## Graph theory
 
@@ -14,6 +14,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 |---|---|---|
 | [Node reliability](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) | A 33-vertex tree has three inflection points. This holds for every larger singly subdivided star. | [Lean](NodeReliability.lean) |
 | [Independent sets in caterpillars and trees](results/independent-set-counts/README.md) | The caterpillar counts have natural density zero. For all finite trees the lower growth exponent is at least 13/20. | [Lean](results/independent-set-counts/VERIFICATION.md) · [Checks](results/independent-set-counts/check.py) |
+| [Subtree polynomials and node reliability](results/subtree-polynomials/README.md) | Prescribe the rational intersections of two bounded-degree trees. A separate pair of 30-vertex trees defeats reconstruction from local counts. | [Lean](results/subtree-polynomials/VERIFICATION.md) · [Checks](results/subtree-polynomials/verify.py) |
 
 ## Automata and sequences
 
@@ -21,6 +22,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 |---|---|---|
 | [Transducer atoms](results/transducer-atoms/README.md) · [PDF](results/transducer-atoms/note.pdf) | A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Lean](results/transducer-atoms/proof/Atoms/Noncomputable.lean) |
 | [Degrees of infinite streams](results/stream-extensions/README.md) | An effective family of atoms, restricted minimal covers and a prime-set obstruction. | Written |
+| [Polynomial transducer degrees](results/polynomial-streams/README.md) | Deciding polynomial equivalence and comparing degrees below a pure power. | Written · [Checks](results/polynomial-streams/compare.py) |
 | [Shifted Hankel determinants](results/hankel-folding/README.md) | A seven-letter construction for arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](results/hankel-folding/check.py) |
 
 ## Additive number theory
@@ -41,6 +43,10 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | Note | Contribution | Evidence |
 |---|---|---|
 | [Gauss–Legendre nodes and weights](results/legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Checks](results/legendre-bounds/check.py) |
+
+## Checking a proof
+
+The [verification guide](VERIFY.md) includes the original instructions for [node reliability](VERIFY.md#node-reliability) and [transducer degrees](VERIFY.md#transducer-degrees). The other Lean projects each include a replay script and a list of exported statements.
 
 ## Review and corrections
 

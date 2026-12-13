@@ -9,7 +9,9 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 | [Transducer atoms](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/transducer-atoms) | [v1.1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1.1) · [v1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1) | 2026-12-12 |
 | [Node reliability](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/node-reliability) | Attribution update | 2026-12-12 |
 | [Independent sets in caterpillars and trees](https://github.com/vzhu08/math-results/tree/7f1b679b570645f18cafb6f9a31b6a28820d74c4/results/independent-set-counts) | v1 | 2026-12-12 |
+| [Subtree polynomials and node reliability](https://github.com/vzhu08/math-results/tree/4b743c05ce72dd7f42f2a84f8163c09d3eb7ae43/results/subtree-polynomials) | v1 | 2026-12-12 |
 | [Degrees of infinite streams](https://github.com/vzhu08/math-results/tree/ad3809acd9916dde99d4afac948b1f6acc019c68/results/stream-extensions) | v1 | 2026-12-12 |
+| [Polynomial transducer degrees](https://github.com/vzhu08/math-results/tree/665bd7aa6f8f71f710b6005661bb9d0d4908eee4/results/polynomial-streams) | v1 | 2026-12-12 |
 | [Shifted Hankel determinants](https://github.com/vzhu08/math-results/tree/2ab1d7d2ae45c3d9d7ce088d46d830d8758aa9f5/results/hankel-folding) | v1 | 2026-12-12 |
 | [Prescribed representation profiles](https://github.com/vzhu08/math-results/tree/1cabd783f9ecfe1920576f085caa42c5b2c83626/results/representation-profiles) | v1 | 2026-12-12 |
 | [Cyclic sums and progression tests](https://github.com/vzhu08/math-results/tree/e9eef251865e5380d5850e392d1636c2a7d00743/results/cyclic-sum-counts) | v1 | 2026-12-12 |
