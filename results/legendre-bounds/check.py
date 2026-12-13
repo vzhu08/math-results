@@ -1,4 +1,4 @@
-"""High-precision checks for the phase proof in research/legendre/README.md."""
+"""High-precision checks for the phase proof in the accompanying README.md."""
 
 from decimal import Decimal as D, localcontext
 from math import cos, factorial, pi as float_pi
