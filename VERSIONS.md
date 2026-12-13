@@ -8,6 +8,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 |---|---|---|
 | [Transducer atoms](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/transducer-atoms) | [v1.1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1.1) · [v1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1) | 2026-12-12 |
 | [Node reliability](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/node-reliability) | Attribution update | 2026-12-12 |
+| [Monotone binary trees](https://github.com/vzhu08/math-results/tree/eb7c69292464d7d627acb1b24f62ee744fbc8451/results/monotone-tree) | v1 | 2026-12-13 |
 | [Independent sets in caterpillars and trees](https://github.com/vzhu08/math-results/tree/7f1b679b570645f18cafb6f9a31b6a28820d74c4/results/independent-set-counts) | v1 | 2026-12-12 |
 | [Subtree polynomials and node reliability](https://github.com/vzhu08/math-results/tree/4b743c05ce72dd7f42f2a84f8163c09d3eb7ae43/results/subtree-polynomials) | v1 | 2026-12-12 |
 | [Four-cycles versus stars](https://github.com/vzhu08/math-results/tree/eca72c27f409cb83cb41ee888618768abd8f18ed/results/cycle-star) | v1 | 2026-12-12 |
