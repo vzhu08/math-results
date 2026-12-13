@@ -11,7 +11,7 @@ sh check-lean.sh
 
 The script builds with the project's pinned toolchain, exports the designated proofs and checks them with the default Lean kernel. The expected message is `Lean default kernel accepts the solution`. Each verification page separates formal statements from any written corollaries. For a previously published project, use the original instructions below.
 
-Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. Numerical examples can check a formula at a cutoff without establishing it for every input.
+Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. Numerical examples can check a formula at a cutoff without establishing it for every input.
 
 ## Original projects
 

@@ -44,3 +44,10 @@ This index links directly to extensions and partial findings. The evidence colum
 | Result | Evidence |
 |---|---|
 | [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written |
+
+## [Weird numbers with two odd primes](results/weird-numbers/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Enumeration through k = 23](results/weird-numbers/COUNTING.md) | C++ and tabulated counts |
+| [Sieve bounds for the two-odd-prime family](results/weird-numbers/SIEVE.md) | Written |

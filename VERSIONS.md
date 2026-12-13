@@ -10,6 +10,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 | [Node reliability](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/node-reliability) | Attribution update | 2026-12-12 |
 | [Independent sets in caterpillars and trees](https://github.com/vzhu08/math-results/tree/7f1b679b570645f18cafb6f9a31b6a28820d74c4/results/independent-set-counts) | v1 | 2026-12-12 |
 | [Subtree polynomials and node reliability](https://github.com/vzhu08/math-results/tree/4b743c05ce72dd7f42f2a84f8163c09d3eb7ae43/results/subtree-polynomials) | v1 | 2026-12-12 |
+| [Four-cycles versus stars](https://github.com/vzhu08/math-results/tree/eca72c27f409cb83cb41ee888618768abd8f18ed/results/cycle-star) | v1 | 2026-12-12 |
 | [Asymmetry in separating words](https://github.com/vzhu08/math-results/tree/25b5c4278f4b215a0fd8f82d6b5f19386736befa/results/word-separation) | v1 | 2026-12-12 |
 | [Degrees of infinite streams](https://github.com/vzhu08/math-results/tree/ad3809acd9916dde99d4afac948b1f6acc019c68/results/stream-extensions) | v1 | 2026-12-12 |
 | [Polynomial transducer degrees](https://github.com/vzhu08/math-results/tree/665bd7aa6f8f71f710b6005661bb9d0d4908eee4/results/polynomial-streams) | v1 | 2026-12-12 |
@@ -17,5 +18,6 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 | [A range obstruction for representation functions](https://github.com/vzhu08/math-results/tree/ed5ba6802f714ccdd691e21ef26c1b8ba720858e/results/representation-range) | v1 | 2026-12-12 |
 | [Prescribed representation profiles](https://github.com/vzhu08/math-results/tree/1cabd783f9ecfe1920576f085caa42c5b2c83626/results/representation-profiles) | v1 | 2026-12-12 |
 | [Cyclic sums and progression tests](https://github.com/vzhu08/math-results/tree/e9eef251865e5380d5850e392d1636c2a7d00743/results/cyclic-sum-counts) | v1 | 2026-12-12 |
+| [Weird numbers with two odd primes](https://github.com/vzhu08/math-results/tree/2a2e4589ca94d2844664ab7d0a55b7fdcb3882fd/results/weird-numbers) | v1 | 2026-12-12 |
 | [A finite-prime tangent test](https://github.com/vzhu08/math-results/tree/1ce9b3a76093861155a2aec5c157731317290a0f/results/totient-tangents) | v1 | 2026-12-12 |
 | [Gauss–Legendre nodes and weights](https://github.com/vzhu08/math-results/tree/67c26c746d89cdc5efcac2a47f1e5acfc11f2e77/results/legendre-bounds) | v1 | 2026-12-12 |

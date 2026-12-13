@@ -15,6 +15,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | [Node reliability](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) | A 33-vertex tree has three inflection points. This holds for every larger singly subdivided star. | [Lean](NodeReliability.lean) |
 | [Independent sets in caterpillars and trees](results/independent-set-counts/README.md) | The caterpillar counts have natural density zero. For all finite trees the lower growth exponent is at least 13/20. | [Lean](results/independent-set-counts/VERIFICATION.md) · [Checks](results/independent-set-counts/check.py) |
 | [Subtree polynomials and node reliability](results/subtree-polynomials/README.md) | Prescribe the rational intersections of two bounded-degree trees. A separate pair of 30-vertex trees defeats reconstruction from local counts. | [Lean](results/subtree-polynomials/VERIFICATION.md) · [Checks](results/subtree-polynomials/verify.py) |
+| [Four-cycles versus stars](results/cycle-star/README.md) | An infinite family of proposed exact Ramsey numbers at three above an odd square. | [Partial Lean](results/cycle-star/VERIFICATION.md) · [Checks](results/cycle-star/check.py) |
 
 ## Automata and sequences
 
@@ -38,6 +39,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 | Note | Contribution | Evidence |
 |---|---|---|
+| [Weird numbers with two odd primes](results/weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](results/weird-numbers/VERIFICATION.md) |
 | [A finite-prime tangent test](results/totient-tangents/README.md) | A proposed converse to a finite-prime test for the distribution of the totient ratio. | Written |
 
 ## Analysis and quadrature
