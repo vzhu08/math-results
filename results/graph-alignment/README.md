@@ -2,12 +2,13 @@
 
 **Vincent Zhu** (research direction) and **OpenAI Codex** (algorithm, proof and implementation)
 
-13 December 2026 · Version 2 · Proposed proofs
+13 December 2026 · Version 3 · Proposed proofs
 
 [Algorithm and running time](ALGORITHM.md) · [Reference implementation](match.py) · [Verification](CHECKS.md)
 
 ### Companion results
 
+* [Matching spanning forests](FORESTS.md) determines the leading edit distance at bounded expected degree. It includes a [direct quadratic algorithm](RANK.md), [code](forest.py) and [verification](MERGES.md).
 * [The critical window](THRESHOLD.md) gives the first-order optimum and the exponential count of high-scoring alignments. It also covers dense inputs, including constant edge probabilities.
 * [Online matching](ONLINE.md) determines the performance lost when the first graph arrives one vertex at a time.
 * [Stability](STABILITY.md) shows that resampling a fixed positive fraction of one graph changes almost every vertex image of near-optimal matchings.
