@@ -27,7 +27,7 @@ Python checkers use the standard library. Run them from the directory containing
 
 [Sparse online thresholds](results/graph-alignment/STAIRCASE.md) are proved on paper. The numerical example uses the eighth and ninth partial sums of an alternating series. The exponential rates condition on a typical second input.
 
-[The labeling checks](results/graph-alignment/LABEL-CHECKS.md) describe the full Lean proof of the finite edit-distance theorem and a separate sign-bias inequality, exported by the same script. Run `python -B check-labels.py` for the five-graph example and nested trees. The asymptotic labeling, list and worst-case results are written proofs.
+[The labeling checks](results/graph-alignment/LABEL-CHECKS.md) credit two earlier proofs and describe our Lean proof of the finite edit-distance theorem and a separate sign-bias inequality, exported by the same script. Run `python -B check-labels.py` for the five-graph example and nested trees. The asymptotic labeling, list and worst-case results are written proofs.
 
 [The regular graph checks](results/graph-alignment/REGULAR-CHECKS.md) specify code, assumptions and probability guarantees. Run `python -B check-regular.py` for path, cycle and full trial tests. These results are written proofs.
 
