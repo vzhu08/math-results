@@ -51,3 +51,10 @@ This index links directly to extensions and partial findings. The evidence colum
 |---|---|
 | [Enumeration through k = 23](results/weird-numbers/COUNTING.md) | C++ and tabulated counts |
 | [Sieve bounds for the two-odd-prime family](results/weird-numbers/SIEVE.md) | Written |
+
+## [Finite Pierce expansions](results/pierce-expansions/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Refinement using curvature, giving the exponent 816/2789 plus epsilon](results/pierce-expansions/CURVATURE.md) | Written |
+| [Projected directions, giving the exponent 19/65 plus epsilon](results/pierce-expansions/DIRECTIONS.md) | Written |

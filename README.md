@@ -13,18 +13,18 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | Note | Contribution | Evidence |
 |---|---|---|
 | [Node reliability](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) | A 33-vertex tree has three inflection points. This holds for every larger singly subdivided star. | [Lean](NodeReliability.lean) |
-| [Independent sets in caterpillars and trees](results/independent-set-counts/README.md) | The caterpillar counts have natural density zero. For all finite trees the lower growth exponent is at least 13/20. | [Lean](results/independent-set-counts/VERIFICATION.md) · [Checks](results/independent-set-counts/check.py) |
-| [Subtree polynomials and node reliability](results/subtree-polynomials/README.md) | Prescribe the rational intersections of two bounded-degree trees. A separate pair of 30-vertex trees defeats reconstruction from local counts. | [Lean](results/subtree-polynomials/VERIFICATION.md) · [Checks](results/subtree-polynomials/verify.py) |
-| [Four-cycles versus stars](results/cycle-star/README.md) | An infinite family of proposed exact Ramsey numbers at three above an odd square. | [Partial Lean](results/cycle-star/VERIFICATION.md) · [Checks](results/cycle-star/check.py) |
+| [Independent sets in caterpillars and trees](results/independent-set-counts/README.md) | Distinct independent-set counts have density zero for caterpillars. For all trees, their lower growth exponent is at least 13/20. | [Lean](results/independent-set-counts/VERIFICATION.md) · [Checks](results/independent-set-counts/check.py) |
+| [Subtree polynomials and node reliability](results/subtree-polynomials/README.md) | Two trees of maximum degree at most four can realize any finite set of rational reliability intersections in (0,1). A pair of 30-vertex trees defeats reconstruction from local counts. | [Lean](results/subtree-polynomials/VERIFICATION.md) · [Checks](results/subtree-polynomials/verify.py) |
+| [Four-cycles versus stars](results/cycle-star/README.md) | Proposed exact Ramsey numbers for infinitely many stars with three more leaves than an odd square (Erdős 552). | [Partial Lean](results/cycle-star/VERIFICATION.md) · [Checks](results/cycle-star/check.py) |
 
 ## Automata and sequences
 
 | Note | Contribution | Evidence |
 |---|---|---|
 | [Transducer atoms](results/transducer-atoms/README.md) · [PDF](results/transducer-atoms/note.pdf) | A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Lean](results/transducer-atoms/proof/Atoms/Noncomputable.lean) |
-| [Asymmetry in separating words](results/word-separation/README.md) | For equal-length binary words, exchanging which word must be accepted can cost exponentially many states. | [Lean](results/word-separation/VERIFICATION.md) |
-| [Degrees of infinite streams](results/stream-extensions/README.md) | An effective family of atoms, restricted minimal covers and a prime-set obstruction. | Written |
-| [Polynomial transducer degrees](results/polynomial-streams/README.md) | Deciding polynomial equivalence and comparing degrees below a pure power. | Written · [Checks](results/polynomial-streams/compare.py) |
+| [Asymmetry in separating words](results/word-separation/README.md) | For equal-length binary words, swapping which word an NFA must accept can cost exponentially many states. | [Lean](results/word-separation/VERIFICATION.md) |
+| [Degrees of infinite streams](results/stream-extensions/README.md) | A transducer atom in every Turing degree, restricted minimal covers and a prime-set obstruction. | Written |
+| [Polynomial transducer degrees](results/polynomial-streams/README.md) | Decision procedures for polynomial equivalence in every order and for comparison below a pure power. | Written · [Checks](results/polynomial-streams/compare.py) |
 | [Shifted Hankel determinants](results/hankel-folding/README.md) | A seven-letter construction for arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](results/hankel-folding/check.py) |
 
 ## Additive number theory
@@ -32,15 +32,16 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 | Note | Contribution | Evidence |
 |---|---|---|
 | [A range obstruction for representation functions](results/representation-range/README.md) | Three summands suffice for a counterexample to the proposed range extension after Táfula’s Theorem 1.4. | [Lean](results/representation-range/VERIFICATION.md) |
-| [Prescribed representation profiles](results/representation-profiles/README.md) | Relative asymptotics for slowly varying counts strictly above log n divided by the third iterated logarithm, up to logarithmic order. | Written |
-| [Cyclic sums and progression tests](results/cyclic-sum-counts/README.md) | A finite construction combining nearly flat sum counts with simultaneous upper bounds for progressions. | Written |
+| [Prescribed representation profiles](results/representation-profiles/README.md) | Prescribed relative asymptotics for slowly varying $g$ with $\log n/\log_3 n=o(g(n))$ and $g(n)=O(\log n)$. Here $\log_3$ is the third iterated logarithm. | Written |
+| [Cyclic sums and progression tests](results/cyclic-sum-counts/README.md) | A finite lemma for Erdős 66 combining nearly flat sum counts with simultaneous progression bounds. | Written |
 
 ## Arithmetic and Diophantine approximation
 
 | Note | Contribution | Evidence |
 |---|---|---|
-| [Weird numbers with two odd primes](results/weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](results/weird-numbers/VERIFICATION.md) |
-| [A finite-prime tangent test](results/totient-tangents/README.md) | A proposed converse to a finite-prime test for the distribution of the totient ratio. | Written |
+| [Weird numbers with two odd primes](results/weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](results/weird-numbers/VERIFICATION.md) · [Counts](results/weird-numbers/counts.csv) |
+| [Finite Pierce expansions](results/pierce-expansions/README.md) | A proposed uniform exponent of 19/65 plus epsilon, using per-pattern estimates from Davies. | [Partial Lean](results/pierce-expansions/VERIFICATION.md) |
+| [A finite-prime tangent test](results/totient-tangents/README.md) | A proposed converse to a finite-prime test for a derivative of the totient-ratio distribution (Erdős 50). | Written |
 
 ## Analysis and quadrature
 
