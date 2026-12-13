@@ -27,6 +27,8 @@ Python checkers use the standard library. Run them from the directory containing
 
 [Sparse online thresholds](results/graph-alignment/STAIRCASE.md) are proved on paper. The numerical example uses the eighth and ninth partial sums of an alternating series. The exponential rates condition on a typical second input.
 
+[The labeling checks](results/graph-alignment/LABEL-CHECKS.md) describe the full Lean proof of the finite edit-distance theorem and a separate sign-bias inequality, exported by the same script. Run `python -B check-labels.py` for the five-graph example and nested trees. The asymptotic labeling, list and worst-case results are written proofs.
+
 ## Monotone binary trees
 
 [The formal lemma](results/monotone-tree/VERIFICATION.md) bounds the probability of an open path when labels can recur between branches. The [dimension theorem](results/monotone-tree/README.md) is written. For both variants through depth 20, follow the [C++17 check](results/monotone-tree/FINITE.md) with assertions enabled.

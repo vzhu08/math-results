@@ -13,6 +13,11 @@ This index links directly to extensions and partial findings. The evidence colum
 | [Optimum and number of good alignments in the critical and dense regimes](results/graph-alignment/THRESHOLD.md) | Written proof and Lean trimming inequality |
 | [Sharp online limit in the critical window and the dense regime](results/graph-alignment/ONLINE.md) | Written proof with numerical examples |
 | [Online performance at sparse power laws and two conditional upper-tail rates](results/graph-alignment/STAIRCASE.md) | Written proof |
+| [Canonical graph labeling and expected edit distance](results/graph-alignment/CANONICAL.md) | [Lean proof of the full finite theorem](results/graph-alignment/LABEL-CHECKS.md) and written asymptotics |
+| [Near-maximal loss on nearly identical inputs](results/graph-alignment/WORST.md) | Written proof using a cyclic group action |
+| [Sharp gain from choosing a rule or comparing lists](results/graph-alignment/DENSE.md) | Written proof for one comparison and small tilts |
+| [Labeling lists at the square-root boundary](results/graph-alignment/LABEL-BOUNDARY.md) | Written proof for all list sizes |
+| [Sparse paired lists and nested tree patterns](results/graph-alignment/LABEL-SPARSE.md) | Written proof and [finite checks](results/graph-alignment/check-labels.py) |
 | [Agreement gap, sensitivity and a stability obstruction](results/graph-alignment/STABILITY.md) | Written proof |
 
 ## [Independent sets in caterpillars and trees](results/independent-set-counts/README.md)
