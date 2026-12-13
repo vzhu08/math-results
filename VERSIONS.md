@@ -1,6 +1,8 @@
 # Versions and citation
 
-[Results index](README.md) · [Verification guide](VERIFY.md)
+[Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Verification guide](VERIFY.md) · [Novelty and prior work](PRIOR-WORK.md)
+
+**Collection update, 13 December 2026.** The home page now highlights selected work. The subject index and [companion index](COMPANIONS.md) cover the existing projects. The conjecture and observation indexes link questions and finite evidence back to those projects. The [novelty review](PRIOR-WORK.md) distinguishes six claims we believe are new from earlier results and work still under comparison. The mathematical statements, proof files and [previous project paths](https://github.com/vzhu08/math-results/tree/c1395f0d1312afcafe2ae0e57fdc3d6f02acdf6f/results) are unchanged.
 
 **Verification supplement, 13 December 2026.** [Node reliability](results/node-reliability/README.md#reproducing-the-tables) now includes an exact Python calculation for both tables and a standalone Lean certificate for the integer bounds. The theorem and full Lean proof are unchanged.
 

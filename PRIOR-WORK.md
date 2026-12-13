@@ -1,0 +1,175 @@
+# Novelty and prior work
+
+[Featured results](README.md) · [Results by subject](results/README.md) · [Companions](COMPANIONS.md) · [Versions](VERSIONS.md)
+
+**Believed novel** means we found no equivalent or stronger prior result for the specific claim described below and believe that claim is new. Confidence reflects the literature comparison alone. See the [verification guide](VERIFY.md) for proof status. A written argument can still contain errors.
+
+**Known** credits an earlier result. **Known in part** distinguishes the earlier theorem from separate extensions. **Screened** means we compared related work and reserve judgment on novelty.
+
+The 13 December 2026 review covered papers, source repositories, formal proofs and public announcements. Some discussions and databases were inaccessible, and equivalent results may appear under other names. The review was AI-assisted under Vincent Zhu’s research direction. We welcome references to earlier work via [GitHub issues](https://github.com/vzhu08/math-results/issues).
+
+[Claims we believe are new](#claims-we-believe-are-new) · [Prior results and corrections](#prior-results-and-corrections) · [Further comparisons](#further-comparisons)
+
+## Claims we believe are new
+
+### Sparse graph alignment
+
+**Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)
+
+We believe the new step is a single deterministic $O(n^2\log n)$ algorithm with vanishing relative loss for two independent $G(n,p)$ graphs when $np\to\infty$ and $np^2=o(\log n)$. The running-time exponent in the [Ding–Du–Gong scheme](https://arxiv.org/pdf/2210.07823v1#page=6) can depend on the requested accuracy. See also the [sparse estimates of Du, Gong and Huang](https://arxiv.org/pdf/2307.06590v2#page=3). The guarantee is a proposed proof.
+
+### Monotone binary trees
+
+**Believed novel** · 2026-12-13 · High confidence · [Project](results/monotone-tree/README.md)
+
+We believe the eventual bound within one dimension of the counting bound for **both** embedding conventions is new. [Bezrukov](https://doi.org/10.1017/S0963548300000948) gave an earlier one-bit bound. [Depth seven](https://github.com/vjdad4m/maths/blob/f7cb18238199cf0c8325b2fab150491d3fd45f21/binary-tree-boolean-embedding/DepthSevenOptimal.lean) and [other finite restrictions](https://github.com/vjdad4m/maths/blob/8d4484e08807498e0f0de839997d7d37a322ca6c/binary-tree-boolean-embedding/MarkedLeaves.lean) have prior proofs. The written argument applies at sufficiently large depths.
+
+### Critical graph alignment
+
+**Believed novel** · 2026-12-13 · Moderately high confidence · [Threshold](results/graph-alignment/THRESHOLD.md)
+
+We believe the proposed leading optimum when $np^2/\log n\to\lambda\in(0,\infty)$ is new. [Du, Gong and Huang](https://arxiv.org/pdf/2307.06590v2#page=6) describe the transition as a further question. Their dense optimum for $p\to0$ is prior work. The assessment concerns the critical window alone.
+
+### Additive bases
+
+**Believed novel** · 2026-12-13 · Moderate confidence · [Project](results/additive-basis/README.md) · [Groups](results/additive-basis/GROUPS.md)
+
+For Erdős 28 we believe the proposed upper bound $C\log n/(\log\log n)^2$ with eventual coverage is new. [Astronage](https://hexagonmath.org/pdf/2612.00888v1) and [Davis](https://itsdavis.com/solved-conjectures/results/ruzsa-slow-bases/) reach one power of the denominator with additional properties. We claim neither thinness nor a growing lower bound. Bounded representations remain open here.
+
+### Progression colorings
+
+**Believed novel** · 2026-12-13 · Moderate confidence · [Project](results/progression-coloring/README.md) · [Adaptive](results/progression-coloring/ADAPTIVE.md)
+
+For Erdős 160 we believe the proposed bound $O_H((\log N)^{7/8}(\log\log N)^{5/8})$ on the logarithm of the palette size is new. [Davis](https://github.com/1337isnot1337/solved-conjectures/issues/1360#issuecomment-7649449946) had already announced a subpolynomial palette for every fixed span. The improvement is quantitative.
+
+### Hankel determinants
+
+**Believed novel** · 2026-12-13 · Moderate confidence · [Project](results/hankel-folding/README.md)
+
+We believe the extension to independently chosen folding signs is new. The seven-letter regular construction was announced by [Cora and Jeffrey Shallit](https://arxiv.org/pdf/2612.10148v2#page=8). [Blake Stone](https://github.com/blakestone-x/math/blob/3db429c650ceb1102d8e09b7d6909ab5815d7883/Shallit-Hankel/extensions/README.md) gave an earlier proof for that case. The unrestricted minimum remains open here.
+
+## Prior results and corrections
+
+### Canonical graph distance
+
+**Known in part** · 2026-12-13 · [Canonical](results/graph-alignment/CANONICAL.md)
+
+[Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/83f1bdc3730d172b83cad9b5ce7b45c01c08fb98/proofs/mo-221066.lean#L334-L350) and [Musemath](https://github.com/Allknowingroger/Musemath/blob/6463058e9b8322cbd194755a95239a8c4e1a7ecf/proofs/mo-221066.lean) already proved the finite theorem. Our Lean proof gives a different obstruction. The sharp 4/25 example for a particular law and the proposed fixed-density asymptotic are separate written claims.
+
+### Totient tangents
+
+**Known** · 2026-12-13 · [Project](results/totient-tangents/README.md)
+
+The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
+
+## Further comparisons
+
+### Common forests
+
+**Screened** · 2026-12-13 · [Forests](results/graph-alignment/FORESTS.md) · [Rank](results/graph-alignment/RANK.md)\
+[Bollobás and Riordan](https://arxiv.org/pdf/0812.2656v3#page=8) give the separation threshold. The notes seek a leading constant via common forests and give an algorithm at bounded expected degree.
+
+### Regular graphs
+
+**Screened** · 2026-12-13 · [Regular](results/graph-alignment/REGULAR.md) · [Regular range](results/graph-alignment/REGULAR-RANGE.md) · [Regular template](results/graph-alignment/REGULAR-TEMPLATE.md)\
+[D’Ascenzo and Michielan](https://arxiv.org/pdf/2610.41735v1#page=27) establish the order of the fixed-degree surplus. The proposed refinements concern growing degrees, algorithms and a fixed template. The cubic case remains open here.
+
+### Online alignment and stability
+
+**Screened** · 2026-12-13 · [Online](results/graph-alignment/ONLINE.md) · [Staircase](results/graph-alignment/STAIRCASE.md) · [Stability](results/graph-alignment/STABILITY.md)\
+[Du, Gong and Huang](https://arxiv.org/pdf/2307.06590v2#page=32) supply dense benchmarks and a stability obstruction. The notes study the critical online curve, sparse steps and sensitivity under resampling. General computational hardness remains separate.
+
+### Labeling rules
+
+**Screened** · 2026-12-13 · [Worst](results/graph-alignment/WORST.md) · [Dense](results/graph-alignment/DENSE.md) · [Label boundary](results/graph-alignment/LABEL-BOUNDARY.md) · [Label sparse](results/graph-alignment/LABEL-SPARSE.md)\
+The [finite question](https://mathoverflow.net/questions/221066) has earlier proofs. The extensions change the comparison rules, using multiple labelings or worst-case families of similar inputs.
+
+### Independent sets
+
+**Screened** · 2026-12-13 · [Project](results/independent-set-counts/README.md) · [Lower](results/independent-set-counts/LOWER.md)\
+[Chan, Heilman and Panova](https://arxiv.org/abs/2604.19094) report a tree exponent of 0.1966. The notes give 13/20 for trees and density zero for caterpillars.
+
+### Subtree polynomials
+
+**Screened** · 2026-12-13 · [Project](results/subtree-polynomials/README.md) · [Crossings](results/subtree-polynomials/crossings.md) · [Reconstruction](results/subtree-polynomials/reconstruction.md)\
+[Bartha and Burcsi](https://www.cs.ubbcluj.ro/journal/studia-mathematica/archive/2014-4/03-bartha-burcsi-final.pdf#page=8) ask about matched vertices. The counterexample preserves those local counts. Prescribing the exact rational set of crossings is a separate result.
+
+### Node reliability
+
+**Screened** · 2026-12-13 · [Project](results/node-reliability/README.md)\
+[Brown and Mol](https://arxiv.org/pdf/1703.10573#page=13) ask about tree inflections. The threshold of 33 vertices concerns singly subdivided stars. Earlier fixed-point results address a different property.
+
+### Four cycles and stars
+
+**Screened** · 2026-12-13 · [Project](results/cycle-star/README.md)\
+The [Kawane abstract](https://isitsolved.com/claims/4306) concerns even square roots. The family here has odd roots of the form $2^k-1$ subject to an interval condition.
+
+### Transducer atoms
+
+**Screened** · 2026-12-13 · [Project](results/transducer-atoms/README.md)\
+We found no earlier continuum of incomparable noncomputable atoms in the sources screened for [Endrullis’s questions](https://joerg.endrullis.de/research/finite-state-transducers/). Thue–Morse is a separate question.
+
+### Other stream degrees
+
+**Screened** · 2026-12-13 · [Project](results/stream-extensions/README.md) · [Covers](results/stream-extensions/COVERS.md) · [Primes](results/stream-extensions/PRIMES.md) · [Project](results/polynomial-streams/README.md)\
+Compare the [October note](https://joerg.endrullis.de/assets/research/transducer-degrees-note.pdf) and [weighted-product theory](https://arxiv.org/abs/1803.03158) separately for degree coding, restricted covers, prime-set obstructions and polynomial equivalence. General one-way comparison remains open here.
+
+### Separating words
+
+**Screened** · 2026-12-13 · [Project](results/word-separation/README.md) · [Permutations](results/word-separation/PERMUTATIONS.md) · [Length](results/word-separation/LENGTH.md) · [Reversal](results/word-separation/REVERSAL.md) · [Groups](results/word-separation/GROUPS.md)\
+[Nicol](https://arxiv.org/abs/2608.30928) already established directional asymmetry. The main claim concerns exponential cost at equal lengths. The length-sensitive ratios and shorter reversal witnesses require separate comparisons.
+
+### Other coloring results
+
+**Screened** · 2026-12-13 · [Selection](results/progression-coloring/SELECTION.md) · [Uniform](results/progression-coloring/UNIFORM.md) · [Partitions](results/progression-coloring/PARTITIONS.md)\
+[Deng, Tidor and Zhao](https://arxiv.org/abs/2307.06914) and [Davis](https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/) give the background. The partition construction imposes simultaneous conditions on every cell at potentially decaying density.
+
+### Representation ranges
+
+**Screened** · 2026-12-13 · [Project](results/representation-range/README.md) · [Criterion](results/representation-range/CRITERION.md)\
+The counterexample concerns the suggestion following [Táfula’s Theorem 1.4](https://arxiv.org/pdf/2405.01530v3#page=3). The theorem stands. The replacement criterion needs a separate comparison with earlier scale bounds.
+
+### Prescribed profiles
+
+**Screened** · 2026-12-13 · [Project](results/representation-profiles/README.md) · [Profiles](results/representation-profiles/PROFILES.md) · [Origin](results/representation-profiles/ORIGIN.md)\
+[Davis](https://itsdavis.com/solved-conjectures/results/ruzsa-slow-bases/) reaches smaller scales up to constants. The notes concern relative asymptotics, convolution roots and the failure of a relaxed condition at zero.
+
+### Cyclic sums
+
+**Screened** · 2026-12-13 · [Project](results/cyclic-sum-counts/README.md)\
+[MathLab](https://hexagonmath.org/pdf/2612.01081v1#page=11) already uses the planar construction. The contribution under consideration is the simultaneous finite test. The infinite limit is prior work.
+
+### Adjacent products
+
+**Screened** · 2026-12-13 · [Project](results/sun-products/README.md) · [Powers](results/sun-products/POWERS.md)\
+[Ayre](https://github.com/LuminaBench/solved-conjectures/blob/09eb9091bf8ae5dbb4cb2c6a731d872f6af44541/solves/neighboring-products-plus-one/paper.tex) proves Sun 4.8(i). Here the exact spectrum depends on the last entry. The finite and eventual ranges for 4.8(ii) could leave exceptions.
+
+### Unitary perfect numbers
+
+**Screened** · 2026-12-13 · [Project](results/unitary-perfect/README.md) · [R1](results/unitary-perfect/R1.md) · [Size](results/unitary-perfect/SIZE.md) · [Sieve](results/unitary-perfect/SIEVE.md) · [Partial split](results/unitary-perfect/README.md#a-partial-split-at-exponent-18)\
+[Hargrave](https://zenodo.org/records/24734755) and [Maciejewski](https://github.com/tommac/unitary-perfect-numbers) use other restrictions. The size search, repeated-prime exclusions, sieve and partial exponent-18 certificate require separate comparisons as computations advance.
+
+### Weird numbers
+
+**Screened** · 2026-12-13 · [Project](results/weird-numbers/README.md) · [Counting](results/weird-numbers/COUNTING.md) · [Sieve](results/weird-numbers/SIEVE.md)\
+[Yi Yu](https://zenodo.org/records/24721868) gives the key inequality. The strengthening, sieve and enumeration are separate. We could not confirm the latest coverage of [OEIS A258333](https://oeis.org/A258333).
+
+### Pierce expansions
+
+**Screened** · 2026-12-13 · [Project](results/pierce-expansions/README.md) · [Curvature](results/pierce-expansions/CURVATURE.md) · [Directions](results/pierce-expansions/DIRECTIONS.md)\
+[Davies](https://github.com/jasondavies/pierce-length-bound) provides per-pattern estimates. The proposed exponent is 19/65 plus epsilon, compared with [49/167](https://github.com/Gh0stBlock/pierce-expansion-bound).
+
+### Function field Littlewood
+
+**Screened** · 2026-12-13 · [Project](results/littlewood/README.md)\
+[Badziahin, Pavlenkov and Zorin](https://arxiv.org/abs/2608.22078) supply the uniform estimate. The deduction concerns unbounded logarithmic dimension in each fixed odd field. It may already follow as a short corollary elsewhere.
+
+### Derivative sampling
+
+**Screened** · 2026-12-13 · [Project](results/gauss-sampling/README.md) · [Higher](results/gauss-sampling/HIGHER.md)\
+[Hager](https://people.clas.ufl.edu/hager/papers-and-software/) credits Xiang-Sheng Wang for the earlier prize result. The endpoint, two-point and higher-order estimates require comparison under the exact norm and quadrature assumptions.
+
+### Gauss Legendre inequalities
+
+**Screened** · 2026-12-13 · [Project](results/legendre-bounds/README.md)\
+[Davis](https://itsdavis.com/solved-conjectures/results/lopez-pouso-segura-quadrature/proof/) already disproved two upper bounds. The claims here concern corrected constants and proposed proofs of Conjectures 1 and 6.

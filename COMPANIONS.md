@@ -1,116 +1,118 @@
 # Companion results
 
-[Results index](README.md) · [Verification guide](VERIFY.md) · [Versions](VERSIONS.md)
+[Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Verification guide](VERIFY.md) · [Versions](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 
 This index links directly to extensions and partial findings. The evidence column applies to the linked claim. Each project’s main note gives the assumptions, sources and remaining questions.
 
+Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
+
 ## [Random graph alignment](results/graph-alignment/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Edit distance at constant average degree and matching forests via local statistics](results/graph-alignment/FORESTS.md) | Written proof and Lean bound for skipped merges |
-| [A quadratic algorithm and an expected error bound for independent copies](results/graph-alignment/RANK.md) | Written proof with tested implementation |
-| [Sharp surplus and a polynomial algorithm on regular graphs](results/graph-alignment/REGULAR.md) | Written proof, [implementation](results/graph-alignment/regular.py) and [checks](results/graph-alignment/REGULAR-CHECKS.md) |
-| [Alignment thresholds across growing regular degrees](results/graph-alignment/REGULAR-RANGE.md) | Written proof |
-| [A fixed template capturing half the surplus](results/graph-alignment/REGULAR-TEMPLATE.md) | Written proof |
-| [Optimum and number of good alignments in the critical and dense regimes](results/graph-alignment/THRESHOLD.md) | Written proof and Lean trimming inequality |
-| [Sharp online limit in the critical window and the dense regime](results/graph-alignment/ONLINE.md) | Written proof with numerical examples |
-| [Online performance at sparse power laws and two conditional upper-tail rates](results/graph-alignment/STAIRCASE.md) | Written proof |
-| [Canonical graph labeling and expected edit distance](results/graph-alignment/CANONICAL.md) | [Alternative Lean proof of the known finite theorem](results/graph-alignment/LABEL-CHECKS.md) and written asymptotics |
-| [Near-maximal loss on nearly identical inputs](results/graph-alignment/WORST.md) | Written proof using a cyclic group action |
-| [Sharp gain from choosing a rule or comparing lists](results/graph-alignment/DENSE.md) | Written proof for one comparison and small tilts |
-| [Labeling lists at the square-root boundary](results/graph-alignment/LABEL-BOUNDARY.md) | Written proof for all list sizes |
-| [Sparse paired lists and nested tree patterns](results/graph-alignment/LABEL-SPARSE.md) | Written proof and [finite checks](results/graph-alignment/check-labels.py) |
-| [Agreement gap, sensitivity and a stability obstruction](results/graph-alignment/STABILITY.md) | Written proof |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Edit distance at constant average degree and matching forests via local statistics](results/graph-alignment/FORESTS.md) | Written proof and Lean bound for skipped merges | [Screened](PRIOR-WORK.md#common-forests) |
+| [A quadratic algorithm and an expected error bound for independent copies](results/graph-alignment/RANK.md) | Written proof with tested implementation | [Screened](PRIOR-WORK.md#common-forests) |
+| [Sharp surplus and a polynomial algorithm on regular graphs](results/graph-alignment/REGULAR.md) | Written proof, [implementation](results/graph-alignment/regular.py) and [checks](results/graph-alignment/REGULAR-CHECKS.md) | [Screened](PRIOR-WORK.md#regular-graphs) |
+| [Alignment thresholds across growing regular degrees](results/graph-alignment/REGULAR-RANGE.md) | Written proof | [Screened](PRIOR-WORK.md#regular-graphs) |
+| [A fixed template capturing half the surplus](results/graph-alignment/REGULAR-TEMPLATE.md) | Written proof | [Screened](PRIOR-WORK.md#regular-graphs) |
+| [Optimum and number of good alignments in the critical and dense regimes](results/graph-alignment/THRESHOLD.md) | Written proof and Lean trimming inequality | [Believed novel](PRIOR-WORK.md#critical-graph-alignment) |
+| [Sharp online limit in the critical window and the dense regime](results/graph-alignment/ONLINE.md) | Written proof with numerical examples | [Screened](PRIOR-WORK.md#online-alignment-and-stability) |
+| [Online performance at sparse power laws and two conditional upper-tail rates](results/graph-alignment/STAIRCASE.md) | Written proof | [Screened](PRIOR-WORK.md#online-alignment-and-stability) |
+| [Canonical graph labeling and expected edit distance](results/graph-alignment/CANONICAL.md) | [Alternative Lean proof of the known finite theorem](results/graph-alignment/LABEL-CHECKS.md) and written asymptotics | [Known in part](PRIOR-WORK.md#canonical-graph-distance) |
+| [Near-maximal loss on nearly identical inputs](results/graph-alignment/WORST.md) | Written proof using a cyclic group action | [Screened](PRIOR-WORK.md#labeling-rules) |
+| [Sharp gain from choosing a rule or comparing lists](results/graph-alignment/DENSE.md) | Written proof for one comparison and small tilts | [Screened](PRIOR-WORK.md#labeling-rules) |
+| [Labeling lists at the square-root boundary](results/graph-alignment/LABEL-BOUNDARY.md) | Written proof for all list sizes | [Screened](PRIOR-WORK.md#labeling-rules) |
+| [Sparse paired lists and nested tree patterns](results/graph-alignment/LABEL-SPARSE.md) | Written proof and [finite checks](results/graph-alignment/check-labels.py) | [Screened](PRIOR-WORK.md#labeling-rules) |
+| [Agreement gap, sensitivity and a stability obstruction](results/graph-alignment/STABILITY.md) | Written proof | [Screened](PRIOR-WORK.md#online-alignment-and-stability) |
 
 ## [Independent sets in caterpillars and trees](results/independent-set-counts/README.md)
 
-| Result | Evidence |
-|---|---|
-| [A lower growth exponent of 13/20, already with at most four leaves per spine vertex](results/independent-set-counts/LOWER.md) | Lean |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A lower growth exponent of 13/20, already with at most four leaves per spine vertex](results/independent-set-counts/LOWER.md) | Lean | [Screened](PRIOR-WORK.md#independent-sets) |
 
 ## [Subtree polynomials and node reliability](results/subtree-polynomials/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Polynomial differences and prescribed reliability intersections](results/subtree-polynomials/crossings.md) | Lean and written corollaries |
-| [The 30-vertex pair, its extensions and exponential decay of reconstruction ratios](results/subtree-polynomials/reconstruction.md) | Lean for the pair, written extensions |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Polynomial differences and prescribed reliability intersections](results/subtree-polynomials/crossings.md) | Lean and written corollaries | [Screened](PRIOR-WORK.md#subtree-polynomials) |
+| [The 30-vertex pair, its extensions and exponential decay of reconstruction ratios](results/subtree-polynomials/reconstruction.md) | Lean for the pair, written extensions | [Screened](PRIOR-WORK.md#subtree-polynomials) |
 
 ## [Asymmetry in separating words](results/word-separation/README.md)
 
-| Result | Evidence |
-|---|---|
-| [A stronger lower bound on the exponent using permutation groups](results/word-separation/PERMUTATIONS.md) | Written |
-| [The separation ratio for deterministic and nondeterministic automata at fixed length](results/word-separation/LENGTH.md) | Written |
-| [A shorter witness to the deterministic reversal gap](results/word-separation/REVERSAL.md) | Written |
-| [A single-exponential length threshold for that gap](results/word-separation/GROUPS.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A stronger lower bound on the exponent using permutation groups](results/word-separation/PERMUTATIONS.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
+| [The separation ratio for deterministic and nondeterministic automata at fixed length](results/word-separation/LENGTH.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
+| [A shorter witness to the deterministic reversal gap](results/word-separation/REVERSAL.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
+| [A single-exponential length threshold for that gap](results/word-separation/GROUPS.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
 
 ## [Degrees of infinite streams](results/stream-extensions/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written |
-| [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written | [Screened](PRIOR-WORK.md#other-stream-degrees) |
+| [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written | [Screened](PRIOR-WORK.md#other-stream-degrees) |
 
 ## [Progression colorings](results/progression-coloring/README.md)
 
-| Result | Evidence |
-|---|---|
-| [A smaller palette from unequal block radii](results/progression-coloring/ADAPTIVE.md) | Written |
-| [Detecting changes with different tests on the two words](results/progression-coloring/SELECTION.md) | Written, Lean for the deterministic implication |
-| [A stronger bound on pattern counts in uniform cyclic sets](results/progression-coloring/UNIFORM.md) | Written |
-| [Progression-free partitions with small Fourier coefficients and random-scale cube counts](results/progression-coloring/PARTITIONS.md) | Written, Lean for the rank bound |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A smaller palette from unequal block radii](results/progression-coloring/ADAPTIVE.md) | Written | [Believed novel](PRIOR-WORK.md#progression-colorings) |
+| [Detecting changes with different tests on the two words](results/progression-coloring/SELECTION.md) | Written, Lean for the deterministic implication | [Screened](PRIOR-WORK.md#other-coloring-results) |
+| [A stronger bound on pattern counts in uniform cyclic sets](results/progression-coloring/UNIFORM.md) | Written | [Screened](PRIOR-WORK.md#other-coloring-results) |
+| [Progression-free partitions with small Fourier coefficients and random-scale cube counts](results/progression-coloring/PARTITIONS.md) | Written, Lean for the rank bound | [Screened](PRIOR-WORK.md#other-coloring-results) |
 
 ## [Sums from an additive basis](results/additive-basis/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Grouping the labels to save a full second factor of log log n](results/additive-basis/GROUPS.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Grouping the labels to save a full second factor of log log n](results/additive-basis/GROUPS.md) | Written | [Believed novel](PRIOR-WORK.md#additive-bases) |
 
 ## [A range obstruction for representation functions](results/representation-range/README.md)
 
-| Result | Evidence |
-|---|---|
-| [A criterion for the enlarged range with a fixed number of summands](results/representation-range/CRITERION.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A criterion for the enlarged range with a fixed number of summands](results/representation-range/CRITERION.md) | Written | [Screened](PRIOR-WORK.md#representation-ranges) |
 
 ## [Prescribed representation profiles](results/representation-profiles/README.md)
 
-| Result | Evidence |
-|---|---|
-| [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written |
-| [Why the convolution identity must include zero](results/representation-profiles/ORIGIN.md) | Written counterexample to the weaker test |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written | [Screened](PRIOR-WORK.md#prescribed-profiles) |
+| [Why the convolution identity must include zero](results/representation-profiles/ORIGIN.md) | Written counterexample to the weaker test | [Screened](PRIOR-WORK.md#prescribed-profiles) |
 
 ## [Sums of adjacent products](results/sun-products/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Sun’s Conjecture 4.8(ii), an explicit range, eventual existence and other choices of last entry](results/sun-products/POWERS.md) | Lean for uniqueness, computation and written proof for existence in the stated ranges |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Sun’s Conjecture 4.8(ii), an explicit range, eventual existence and other choices of last entry](results/sun-products/POWERS.md) | Lean for uniqueness, computation and written proof for existence in the stated ranges | [Screened](PRIOR-WORK.md#adjacent-products) |
 
 ## [Unitary perfect numbers](results/unitary-perfect/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Exclusion of a family with two repeated odd prime squares](results/unitary-perfect/R1.md) | Searches and Lean lemmas |
-| [An exhaustive search through 10¹⁰⁰](results/unitary-perfect/SIZE.md) | Searches and Lean lemmas |
-| [Bounds for repeated prime factors](results/unitary-perfect/SIEVE.md) | Written |
-| [A partial certificate at exponent 18 with one unresolved prefix](results/unitary-perfect/README.md#a-partial-split-at-exponent-18) | Finite check |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Exclusion of a family with two repeated odd prime squares](results/unitary-perfect/R1.md) | Searches and Lean lemmas | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
+| [An exhaustive search through 10¹⁰⁰](results/unitary-perfect/SIZE.md) | Searches and Lean lemmas | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
+| [Bounds for repeated prime factors](results/unitary-perfect/SIEVE.md) | Written | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
+| [A partial certificate at exponent 18 with one unresolved prefix](results/unitary-perfect/README.md#a-partial-split-at-exponent-18) | Finite check | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
 
 ## [Weird numbers with two odd primes](results/weird-numbers/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Enumeration through k = 23](results/weird-numbers/COUNTING.md) | C++ and tabulated counts |
-| [Sieve bounds for the two-odd-prime family](results/weird-numbers/SIEVE.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Enumeration through k = 23](results/weird-numbers/COUNTING.md) | C++ and tabulated counts | [Screened](PRIOR-WORK.md#weird-numbers) |
+| [Sieve bounds for the two-odd-prime family](results/weird-numbers/SIEVE.md) | Written | [Screened](PRIOR-WORK.md#weird-numbers) |
 
 ## [Finite Pierce expansions](results/pierce-expansions/README.md)
 
-| Result | Evidence |
-|---|---|
-| [Refinement using curvature, giving the exponent 816/2789 plus epsilon](results/pierce-expansions/CURVATURE.md) | Written |
-| [Projected directions, giving the exponent 19/65 plus epsilon](results/pierce-expansions/DIRECTIONS.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Refinement using curvature, giving the exponent 816/2789 plus epsilon](results/pierce-expansions/CURVATURE.md) | Written | [Screened](PRIOR-WORK.md#pierce-expansions) |
+| [Projected directions, giving the exponent 19/65 plus epsilon](results/pierce-expansions/DIRECTIONS.md) | Written | [Screened](PRIOR-WORK.md#pierce-expansions) |
 
 ## [Derivative sampling at Gauss nodes](results/gauss-sampling/README.md)
 
-| Result | Evidence |
-|---|---|
-| [The extremal point for higher derivatives and the cases of equality](results/gauss-sampling/HIGHER.md) | Written |
+| Result | Evidence | Novelty |
+|---|---|---|
+| [The extremal point for higher derivatives and the cases of equality](results/gauss-sampling/HIGHER.md) | Written | [Screened](PRIOR-WORK.md#derivative-sampling) |

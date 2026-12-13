@@ -1,0 +1,58 @@
+# Results by subject
+
+[Featured results](../README.md) · [Companion results](../COMPANIONS.md) · [Conjectures](../conjectures/README.md) · [Observations](../observations/README.md) · [Versions](../VERSIONS.md) · [Novelty and prior work](../PRIOR-WORK.md)
+
+[Graph theory](#graph-theory) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature)
+
+**Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem. See the [verification guide](../VERIFY.md) for instructions.
+
+Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
+
+## Graph theory
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Node reliability](node-reliability/README.md) · [PDF](node-reliability/note.pdf) | A 33-vertex tree has three inflection points. This holds for every larger singly subdivided star. | [Lean](../NodeReliability.lean) · [Exact checks](node-reliability/README.md#reproducing-the-tables) | [Screened](../PRIOR-WORK.md#node-reliability) |
+| [Random graph alignment](graph-alignment/README.md) | **Proposed proof.** One deterministic O(n² log n) algorithm achieves asymptotically optimal edge overlap with high probability for independent G(n,p) when np tends to infinity and np² = o(log n). Separate results cover [constant average degree](graph-alignment/FORESTS.md), [regular graph surplus](graph-alignment/REGULAR.md), [critical and dense thresholds](graph-alignment/THRESHOLD.md), and [canonical labeling](graph-alignment/CANONICAL.md) including [worst-case loss](graph-alignment/WORST.md). | [Partial Lean](graph-alignment/CHECKS.md) · [Checks](graph-alignment/check.py) · [Alternative Lean proof of the known finite labeling theorem](graph-alignment/LABEL-CHECKS.md) | [Believed novel](../PRIOR-WORK.md#sparse-graph-alignment) |
+| [Monotone binary trees](monotone-tree/README.md) | The minimum dimension is within one of the counting bound at all sufficiently large depths, even with one bit per edge. Exact dimensions through depth 20. | [Partial Lean](monotone-tree/VERIFICATION.md) · [Checks](monotone-tree/FINITE.md) | [Believed novel](../PRIOR-WORK.md#monotone-binary-trees) |
+| [Independent sets in caterpillars and trees](independent-set-counts/README.md) | Distinct independent-set counts have density zero for caterpillars. For all trees, their lower growth exponent is at least 13/20. | [Lean](independent-set-counts/VERIFICATION.md) · [Checks](independent-set-counts/check.py) | [Screened](../PRIOR-WORK.md#independent-sets) |
+| [Subtree polynomials and node reliability](subtree-polynomials/README.md) | Two trees of maximum degree at most four can realize any finite set of rational reliability intersections in (0,1). A pair of 30-vertex trees defeats reconstruction from local counts. | [Lean](subtree-polynomials/VERIFICATION.md) · [Checks](subtree-polynomials/verify.py) | [Screened](../PRIOR-WORK.md#subtree-polynomials) |
+| [Four-cycles versus stars](cycle-star/README.md) | Proposed exact Ramsey numbers for infinitely many stars with three more leaves than an odd square (Erdős 552). | [Partial Lean](cycle-star/VERIFICATION.md) · [Checks](cycle-star/check.py) | [Screened](../PRIOR-WORK.md#four-cycles-and-stars) |
+
+## Automata and sequences
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Transducer atoms](transducer-atoms/README.md) · [PDF](transducer-atoms/note.pdf) | A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Lean](transducer-atoms/proof/Atoms/Noncomputable.lean) | [Screened](../PRIOR-WORK.md#transducer-atoms) |
+| [Asymmetry in separating words](word-separation/README.md) | For equal-length binary words, swapping which word an NFA must accept can cost exponentially many states. | [Lean](word-separation/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#separating-words) |
+| [Degrees of infinite streams](stream-extensions/README.md) | A transducer atom in every Turing degree, restricted minimal covers and a prime-set obstruction. | Written | [Screened](../PRIOR-WORK.md#other-stream-degrees) |
+| [Polynomial transducer degrees](polynomial-streams/README.md) | Decision procedures for polynomial equivalence in every order and for comparison below a pure power. | Written · [Checks](polynomial-streams/compare.py) | [Screened](../PRIOR-WORK.md#other-stream-degrees) |
+| [Shifted Hankel determinants](hankel-folding/README.md) | An extension of the regular seven-letter result to arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](hankel-folding/check.py) | [Believed novel](../PRIOR-WORK.md#hankel-determinants) |
+
+## Additive number theory
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Progression colorings](progression-coloring/README.md) | A proposed upper bound of $\exp(C(\log N)^{7/8}(\log\log N)^{5/8})$ colors for Erdős 160 and all fixed spans. A separate construction partitions cyclic groups into uniform sets free of four-term progressions. | [Partial Lean](progression-coloring/VERIFICATION.md) · [Checks](progression-coloring/check.py) | [Believed novel](../PRIOR-WORK.md#progression-colorings) |
+| [Sums from an additive basis](additive-basis/README.md) | A proposed basis with at most $C\log n/(\log\log n)^2$ ordered representations of every sufficiently large integer. Erdős 28 remains open. | [Partial Lean](additive-basis/VERIFICATION.md) · [Checks](additive-basis/check.py) | [Believed novel](../PRIOR-WORK.md#additive-bases) |
+| [A range obstruction for representation functions](representation-range/README.md) | Three summands suffice for a counterexample to the proposed range extension after Táfula’s Theorem 1.4. | [Lean](representation-range/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#representation-ranges) |
+| [Prescribed representation profiles](representation-profiles/README.md) | Prescribed relative asymptotics for slowly varying $g$ with $\log n/\log_3 n=o(g(n))$ and $g(n)=O(\log n)$. Here $\log_3$ is the third iterated logarithm. | Written | [Screened](../PRIOR-WORK.md#prescribed-profiles) |
+| [Cyclic sums and progression tests](cyclic-sum-counts/README.md) | A finite lemma for Erdős 66 combining nearly flat sum counts with simultaneous progression bounds. | Written | [Screened](../PRIOR-WORK.md#cyclic-sums) |
+
+## Arithmetic and Diophantine approximation
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Sums of adjacent products](sun-products/README.md) | Exact scores for every prescribed final entry. Sun’s unique power of two occurs for all sufficiently large orders and from 5 through 2^1000000. | [Partial Lean](sun-products/VERIFICATION.md) · [Checks](sun-products/check.py) | [Screened](../PRIOR-WORK.md#adjacent-products) |
+| [Unitary perfect numbers](unitary-perfect/README.md) | A search through 10¹⁰⁰, an exclusion for two repeated squares, a sieve and a partial certificate at exponent 18 (Erdős 1052). | [Partial Lean](unitary-perfect/VERIFICATION.md) · [Searches](unitary-perfect/SIZE.md#verification) | [Screened](../PRIOR-WORK.md#unitary-perfect-numbers) |
+| [Weird numbers with two odd primes](weird-numbers/README.md) | A formal proof of a strengthened Iannucci bound, an enumeration through k = 23 and sieve estimates. | [Lean](weird-numbers/VERIFICATION.md) · [Counts](weird-numbers/counts.csv) | [Screened](../PRIOR-WORK.md#weird-numbers) |
+| [Finite Pierce expansions](pierce-expansions/README.md) | A proposed uniform exponent of 19/65 plus epsilon, using per-pattern estimates from Davies. | [Partial Lean](pierce-expansions/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#pierce-expansions) |
+| [A finite-prime tangent test](totient-tangents/README.md) | Alternative derivation of a previously stated criterion for the derivative of the totient-ratio distribution (Erdős 50). | Written | [Known](../PRIOR-WORK.md#totient-tangents) |
+| [Function-field Littlewood exceptional sets](littlewood/README.md) | Infinite logarithmic Hausdorff dimension for every odd finite field by descent from extensions. | [Lean](littlewood/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#function-field-littlewood) |
+
+## Analysis and quadrature
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Derivative sampling at Gauss nodes](gauss-sampling/README.md) | A sharp bound for polynomials with derivative samples at Gauss nodes and an inequality for two evaluation points. | [Lean](gauss-sampling/VERIFICATION.md) · [Checks](gauss-sampling/check_moments.py) | [Screened](../PRIOR-WORK.md#derivative-sampling) |
+| [Gauss–Legendre nodes and weights](legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Checks](legendre-bounds/check.py) | [Screened](../PRIOR-WORK.md#gauss-legendre-inequalities) |
