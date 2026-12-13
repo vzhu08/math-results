@@ -1,57 +1,40 @@
 # Mathematical results
 
-Each entry pairs a mathematical argument with a standalone Lean 4 proof. The index links to the precise statements and prior work. Vincent Zhu directs the research. Each result documents how AI contributed.
+Research directed by **Vincent Zhu**. These AI-assisted research notes include proofs, counterexamples, partial results and computational evidence. Each note identifies the question, the contribution and its limits.
 
-## Results
+[Graph theory](#graph-theory) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation)
 
-| Area | Result | Proof and sources | Lean |
-| --- | --- | --- | --- |
-| Automata theory | Continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees. Proposed solution to both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Research note](results/transducer-atoms/README.md) · [PDF](results/transducer-atoms/note.pdf) · [Prior work](results/transducer-atoms/README.md#prior-work) | [Main theorem](results/transducer-atoms/proof/Atoms/Noncomputable.lean) |
-| Graph theory | A tree on 33 vertices has three inflection points in its node reliability. The same holds for every larger singly subdivided star. | [Research note](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) · [Prior work](results/node-reliability/README.md#prior-work) | [Main theorems](NodeReliability.lean) |
+**Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem.
 
-## Checking a proof
+[Verification guide](VERIFY.md) · [Version history and citation](VERSIONS.md)
 
-### Transducer degrees
+## Graph theory
 
-This result has a [standalone Lean project](results/transducer-atoms/proof). Follow the [build and kernel replay instructions](results/transducer-atoms/README.md#verification) in the research note.
+| Note | Contribution | Evidence |
+|---|---|---|
+| [Node reliability](results/node-reliability/README.md) · [PDF](results/node-reliability/note.pdf) | A 33-vertex tree has three inflection points. This holds for every larger singly subdivided star. | [Lean](NodeReliability.lean) |
 
-### Node reliability
+## Automata and sequences
 
-With [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. The toolchain and Mathlib revision are pinned.
+| Note | Contribution | Evidence |
+|---|---|---|
+| [Transducer atoms](results/transducer-atoms/README.md) · [PDF](results/transducer-atoms/note.pdf) | A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi. | [Lean](results/transducer-atoms/proof/Atoms/Noncomputable.lean) |
+| [Degrees of infinite streams](results/stream-extensions/README.md) | An effective family of atoms, restricted minimal covers and a prime-set obstruction. | Written |
+| [Shifted Hankel determinants](results/hankel-folding/README.md) | A seven-letter construction for arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](results/hankel-folding/check.py) |
 
-The following shell commands fetch only the relevant Mathlib cache entries and build the graph theory result.
+## Additive number theory
 
-```sh
-lake exe cache get \
-  Mathlib.Combinatorics.SimpleGraph.Acyclic \
-  Mathlib.Algebra.BigOperators.Group.Finset.Powerset \
-  Mathlib.Basic.Real.Basic \
-  Mathlib.Analysis.Calculus.Deriv.Pow \
-  Mathlib.Analysis.Calculus.Deriv.Mul \
-  Mathlib.Analysis.Calculus.MeanValue \
-  Mathlib.Analysis.Calculus.Deriv.MeanValue \
-  Mathlib.Analysis.Calculus.LocalExtr.Rolle \
-  Mathlib.Analysis.Complex.ExponentialBounds \
-  Mathlib.Tactic.Linarith \
-  Mathlib.Tactic.FieldSimp \
-  Mathlib.Tactic.Positivity \
-  Mathlib.Tactic.Ring \
-  Mathlib.Tactic.IntervalCases
-lake build NodeReliability
-```
+| Note | Contribution | Evidence |
+|---|---|---|
+| [Prescribed representation profiles](results/representation-profiles/README.md) | Relative asymptotics for slowly varying counts strictly above log n divided by the third iterated logarithm, up to logarithmic order. | Written |
+| [Cyclic sums and progression tests](results/cyclic-sum-counts/README.md) | A finite construction combining nearly flat sum counts with simultaneous upper bounds for progressions. | Written |
 
-For a separate kernel replay, export the four statements with their transitive dependencies and check the export in an empty Lean environment.
+## Arithmetic and Diophantine approximation
 
-```sh
-lake env leanexport NodeReliability -- \
-  NodeReliability.tree_one NodeReliability.tree_three \
-  NodeReliability.counterexample NodeReliability.brown_mol_false \
-  > .lake/node-reliability.export
-lake env leanchecker --from-export .lake/node-reliability.export
-```
+| Note | Contribution | Evidence |
+|---|---|---|
+| [A finite-prime tangent test](results/totient-tangents/README.md) | A proposed converse to a finite-prime test for the distribution of the totient ratio. | Written |
 
-The expected message is `Lean default kernel accepts the solution`. The [entry module](NodeReliability.lean) prints the axioms of the main results. They use only `propext`, `Classical.choice` and `Quot.sound`.
+## Review and corrections
 
-## Reading the results
-
-The Lean statements specify exactly what was verified. Each write-up identifies the source question, explains the argument, and distinguishes the mathematical result from what the literature search establishes about priority. The proofs and write-ups were developed with AI assistance.
+These are research notes. A formal proof checks the stated definitions and hypotheses. The literature comparisons do not establish priority or peer review. To report an error, please identify the note, version and exact statement in a [GitHub issue](https://github.com/vzhu08/math-results/issues).
