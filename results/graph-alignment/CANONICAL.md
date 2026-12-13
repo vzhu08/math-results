@@ -2,13 +2,15 @@
 
 **Vincent Zhu** (research direction) and **OpenAI Codex** (mathematics and verification)
 
-13 December 2026 · Graph alignment, version 5 · Proposed proof
+13 December 2026 · Graph alignment, version 7 · Proposed proof
 
 [Mathias on MathOverflow](https://mathoverflow.net/questions/221066) asks about expected edit distance versus distance after canonical labeling, specifically for Nauty. The question does not specify the graph law. We take graph edit distance up to vertex relabeling, with unit cost for each edge insertion or deletion. The matrix distance uses half the **entrywise** $`\ell^1`$ difference of symmetric adjacency matrices. Other norms need not count unordered edges. A canonical rule $`C`$ chooses one labeled representative of each isomorphism class.
 
 There is a law-independent identity, and for independent uniform graphs there is a universal leading term that applies to every canonical rule. We also determine the best possible improvement from choosing the rule. No assumption on how Nauty breaks ties is needed. The optimum over rules does not specify the lower-order performance of a particular implementation.
 
 ## Any law
+
+**Priority correction, 13 December 2026.** The finite theorem was already proved. On 2 December [Open Math Agents credited @alireza-karimi](https://github.com/lefttosolve2/open-math-agents/commit/83f1bdc3730d172b83cad9b5ce7b45c01c08fb98) with [a Lean solution](https://github.com/lefttosolve2/open-math-agents/blob/83f1bdc3730d172b83cad9b5ce7b45c01c08fb98/proofs/mo-221066.lean#L334-L350). [Musemath posted another proof on 8 December](https://github.com/Allknowingroger/Musemath/blob/6463058e9b8322cbd194755a95239a8c4e1a7ecf/proofs/mo-221066.lean). Our [version 5](https://github.com/vzhu08/math-results/blob/7ddb870be87b72c861a0e3189345ff7e269b112b/results/graph-alignment/LABEL-CHECKS.md) missed both. Our Lean file is an alternative proof. See [the scope comparison](LABEL-CHECKS.md#earlier-proofs-of-the-finite-theorem).
 
 Write $`O(X,Y)`$ for the number of common edges in the displayed labels and $`M`$ for its maximum over relabelings. Each displayed distance is $`|E(X)|+|E(Y)|-2O`$. Hence for **any** joint law,
 

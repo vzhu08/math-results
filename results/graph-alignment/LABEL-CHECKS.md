@@ -2,9 +2,15 @@
 
 **Vincent Zhu** (research direction) and **OpenAI Codex** (mathematics and verification)
 
-13 December 2026 · Graph alignment, version 5
+13 December 2026 · Graph alignment, version 7
 
-## Full finite theorem
+## Earlier proofs of the finite theorem
+
+**Priority correction, 13 December 2026.** The finite theorem was already proved. On 2 December [Open Math Agents credited @alireza-karimi](https://github.com/lefttosolve2/open-math-agents/commit/83f1bdc3730d172b83cad9b5ce7b45c01c08fb98) with [a Lean solution](https://github.com/lefttosolve2/open-math-agents/blob/83f1bdc3730d172b83cad9b5ce7b45c01c08fb98/proofs/mo-221066.lean#L334-L350). [Musemath posted another proof on 8 December](https://github.com/Allknowingroger/Musemath/blob/6463058e9b8322cbd194755a95239a8c4e1a7ecf/proofs/mo-221066.lean). Our [version 5](https://github.com/vzhu08/math-results/blob/7ddb870be87b72c861a0e3189345ff7e269b112b/results/graph-alignment/LABEL-CHECKS.md) missed both. Our Lean file is an alternative proof.
+
+The [2 December statement](https://github.com/lefttosolve2/open-math-agents/blob/83f1bdc3730d172b83cad9b5ce7b45c01c08fb98/statements/mo-221066.lean#L66-L73) has Git blob `56cf84df1ccee0f5ab104abc94996120fef9b1d3`, identical to the one used here. The earlier proofs use a single edge and a matching among their five graphs. Our proof uses two incident edges and a three-edge path instead. The sharp minimum of 4/25 for the specific uniform example and the asymptotic estimates below are separate written claims. We checked the earlier sources by inspection. The kernel checks reported here concern our files.
+
+## Our formal verification
 
 [The question by Mathias](https://mathoverflow.net/questions/221066) (16 October 2015 edit) leaves the probability law unspecified. We use ordinary undirected simple graphs, unit insertion and deletion costs, and half the entrywise matrix distance. See [the proof and interpretation](CANONICAL.md).
 
@@ -35,4 +41,4 @@ Run `python -B check-labels.py` from the graph alignment directory with Python 3
 
 Separate AI reviews examined the obstruction, the entropy bound, [the small-tilt result](DENSE.md), [the boundary argument](LABEL-BOUNDARY.md), [the sparse paired construction](LABEL-SPARSE.md) and [the worst-case law](WORST.md). The fixed-list observation in the last note follows by summing the fixed-origin bound. The list equivalents are first-order statements for the total gain, with no separate precision for a negligible summand. The sparse paired construction does not cover arbitrary Cartesian splits. The worst-case law is chosen after the rules. These reviews and numerical checks do not constitute peer review or formal verification of those arguments.
 
-Searches through 13 December 2026 included the MathOverflow thread, the Open Math Agents statement, graph edit distance and canonical labeling, random graph alignment, graph compression, and stability of canonicalization. We did not locate these combined quantitative conclusions. This is no claim of priority. The source question concerns an expected difference. The list problems and the sharp worst-case extension are additional questions posed here.
+For the extensions we searched the MathOverflow thread, the Open Math Agents statement, graph edit distance and canonical labeling, random graph alignment, graph compression, and stability of canonicalization. We did not locate these combined quantitative conclusions. This is no claim of priority. The source question concerns an expected difference. The list problems and the sharp worst-case extension are additional questions posed here.
