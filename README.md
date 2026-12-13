@@ -31,6 +31,7 @@ Research directed by **Vincent Zhu**. These AI-assisted research notes include p
 
 | Note | Contribution | Evidence |
 |---|---|---|
+| [Sums from an additive basis](results/additive-basis/README.md) | A proposed basis with at most $C\log n/(\log\log n)^2$ ordered representations of every sufficiently large integer. Erdős 28 remains open. | [Partial Lean](results/additive-basis/VERIFICATION.md) · [Checks](results/additive-basis/check.py) |
 | [A range obstruction for representation functions](results/representation-range/README.md) | Three summands suffice for a counterexample to the proposed range extension after Táfula’s Theorem 1.4. | [Lean](results/representation-range/VERIFICATION.md) |
 | [Prescribed representation profiles](results/representation-profiles/README.md) | Prescribed relative asymptotics for slowly varying $g$ with $\log n/\log_3 n=o(g(n))$ and $g(n)=O(\log n)$. Here $\log_3$ is the third iterated logarithm. | Written |
 | [Cyclic sums and progression tests](results/cyclic-sum-counts/README.md) | A finite lemma for Erdős 66 combining nearly flat sum counts with simultaneous progression bounds. | Written |

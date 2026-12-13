@@ -33,6 +33,12 @@ This index links directly to extensions and partial findings. The evidence colum
 | [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written |
 | [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written |
 
+## [Sums from an additive basis](results/additive-basis/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Grouping the labels to save a full second factor of log log n](results/additive-basis/GROUPS.md) | Written |
+
 ## [A range obstruction for representation functions](results/representation-range/README.md)
 
 | Result | Evidence |

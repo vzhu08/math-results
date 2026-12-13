@@ -13,6 +13,10 @@ The script builds with the project's pinned toolchain, exports the designated pr
 
 Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. The unitary perfect number searches require the accompanying prime certificates and factor hints. Numerical examples can check a formula at a cutoff without establishing it for every input.
 
+## Sums from an additive basis
+
+The [formal implication](results/additive-basis/VERIFICATION.md) recovers the two inputs of a mixed pair of parabolas under a coloring hypothesis. The progression coloring is a cited input. The [infinite construction](results/additive-basis/README.md) and [grouped bound](results/additive-basis/GROUPS.md) are written arguments. To reproduce the finite examples, use `python3 -B check.py` in `results/additive-basis`.
+
 ## Original projects
 
 ### Transducer degrees
