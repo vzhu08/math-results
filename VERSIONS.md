@@ -2,6 +2,8 @@
 
 [Results index](README.md) · [Verification guide](VERIFY.md)
 
+**Verification supplement, 13 December 2026.** [Node reliability](results/node-reliability/README.md#reproducing-the-tables) now includes an exact Python calculation for both tables and a standalone Lean certificate for the integer bounds. The theorem and full Lean proof are unchanged.
+
 **Additional corrections, 13 December 2026.** [Totient tangents v2](results/totient-tangents/README.md) credits the earlier equivalence and lower-tail argument. [Hankel folding v2](results/hankel-folding/README.md) credits the earlier modular proof for the regular word. Both are written notes.
 
 **Attribution update, 13 December 2026.** [Graph alignment v7](results/graph-alignment/LABEL-CHECKS.md#earlier-proofs-of-the-finite-theorem) credits the previous Lean proofs of the finite theorem. [Monotone trees v2](results/monotone-tree/README.md) adds the earlier oriented embedding bound and [finite Lean results](results/monotone-tree/FINITE.md). The mathematical statements, proof files and programs are unchanged.
@@ -11,7 +13,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 | Research note | Version | Date |
 |---|---|---|
 | [Transducer atoms](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/transducer-atoms) | [v1.1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1.1) · [v1](https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1) | 2026-12-12 |
-| [Node reliability](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/node-reliability) | Attribution update | 2026-12-12 |
+| [Node reliability](https://github.com/vzhu08/math-results/tree/86e9925c23a5804ed10e50a57bda7c3b89d6601b/results/node-reliability) | Verification supplement v1 · [Attribution update](https://github.com/vzhu08/math-results/tree/1e1acef6cf309a7117d1ff255854bca076fb5247/results/node-reliability) | 2026-12-13 |
 | [Random graph alignment](https://github.com/vzhu08/math-results/tree/88e9130e34715aa5c065d088691e503530105830/results/graph-alignment) | v7 · [v6](https://github.com/vzhu08/math-results/blob/465dc94d5302f8f3bbaa1c7a8cbca551771053a4/results/graph-alignment/README.md) · [v5](https://github.com/vzhu08/math-results/blob/7ddb870be87b72c861a0e3189345ff7e269b112b/results/graph-alignment/README.md) · [v4](https://github.com/vzhu08/math-results/blob/f251f301981c10af20f5c51b975a23a193ac6186/results/graph-alignment/README.md) · [v3](https://github.com/vzhu08/math-results/blob/b694ec26ee90166aa20b17a1c9f4ab71acb36138/results/graph-alignment/README.md) · [v2](https://github.com/vzhu08/math-results/blob/4091869251042d5ada09766e5a963c01a6c910a7/results/graph-alignment/README.md) · [v1](https://github.com/vzhu08/math-results/blob/d968718a7ca9e4d50a476ef0abaf074b1663f82d/results/graph-alignment/README.md) | 2026-12-13 |
 | [Monotone binary trees](https://github.com/vzhu08/math-results/tree/282e8564598e31665e947c650d2569bcdfabb7c0/results/monotone-tree) | v2 · [v1](https://github.com/vzhu08/math-results/blob/eb7c69292464d7d627acb1b24f62ee744fbc8451/results/monotone-tree/README.md) | 2026-12-13 |
 | [Independent sets in caterpillars and trees](https://github.com/vzhu08/math-results/tree/7f1b679b570645f18cafb6f9a31b6a28820d74c4/results/independent-set-counts) | v1 | 2026-12-12 |

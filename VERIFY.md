@@ -53,6 +53,10 @@ This result has a [standalone Lean project](results/transducer-atoms/proof). Fol
 
 ### Node reliability
 
+For a quick check, run `python3 -B results/node-reliability/check.py` from the repository root with Python 3.7 or later. This reproduces the polynomial coefficients and both tables. Run `lean results/node-reliability/Certificate.lean` with Lean 4.36.0 for the four witness inequalities and the base of the uniform estimate. The [expected output](results/node-reliability/README.md#reproducing-the-tables) explains the scope of each check.
+
+#### Full theorem
+
 With [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. The toolchain and Mathlib revision are pinned.
 
 The following shell commands fetch only the relevant Mathlib cache entries and build the graph theory result.
