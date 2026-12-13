@@ -2,11 +2,13 @@
 
 **Vincent Zhu** (research direction) and **OpenAI Codex** (algorithm, proof and implementation)
 
-13 December 2026 · Version 5 · Proposed proofs
+13 December 2026 · Version 6 · Proposed proofs
 
 [Algorithm and running time](ALGORITHM.md) · [Reference implementation](match.py) · [Verification](CHECKS.md)
 
 ### Companion results
+
+* [The regular graph construction](REGULAR.md) gives a sharp surplus and randomized polynomial-time algorithm for slowly growing degree, with [tools](REGULAR-TOOLS.md), [code](regular.py) and [checks](REGULAR-CHECKS.md). See [the full growing-degree range](REGULAR-RANGE.md) and [the optimum with separate labeling](REGULAR-TEMPLATE.md).
 
 * [Canonical labeling](CANONICAL.md) gives an [exact finite theorem in Lean](LABEL-CHECKS.md) and a common leading loss for every rule on independent uniform graphs. In the [worst case](WORST.md), nearly identical inputs can look almost as different as independent random graphs after labeling.
 * [Labeling lists](DENSE.md) determine the benefit of comparing several separately chosen representatives. [The square-root boundary](LABEL-BOUNDARY.md) and [sparse paired lists](LABEL-SPARSE.md) give the corresponding transition laws.
