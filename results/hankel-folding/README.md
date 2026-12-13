@@ -1,12 +1,14 @@
 # A seven-letter Hankel construction for arbitrary folding instructions
 
-**Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
+**Vincent Zhu** · Research direction · Research note v2 · 13 December 2026
 
-**Written.** The regular example is due to the Shallits. The finite checks test the extension. The unrestricted minimum remains open here.
+**Written.** The regular example is due to the Shallits. Blake Stone gave an earlier proof for that example. The finite checks test the extension. The unrestricted minimum remains open here.
 
 [Results index](../../README.md) · [Finite checks](check.py)
 
 [Cora and Jeffrey Shallit, §6, v2](https://arxiv.org/pdf/2612.10148v2#page=8) announce a sequence on seven positive integers with every shifted Hankel determinant nonzero. They credit ChatGPT 6.2 Astra for the construction and defer the proof. We give a proof for arbitrary folding instructions, including their regular paperfold as a special case. **The seven-letter alphabet and the regular example are theirs.** We have not reduced the alphabet to six or proved the different four-letter [prize problem](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=35).
+
+**Prior work added 13 December 2026.** [Blake Stone with OpenAI Codex, 12 December](https://github.com/blakestone-x/math/blob/3db429c650ceb1102d8e09b7d6909ab5815d7883/Shallit-Hankel/extensions/README.md) proved the same divisibility bounds for the regular word, using the same four rows, before our [first public revision](https://github.com/vzhu08/math-results/blob/2ab1d7d2ae45c3d9d7ce088d46d830d8758aa9f5/results/hankel-folding/README.md). Stone also gives stronger prime bounds at even orders. The regular recursion fixes every folding instruction at +1. The claims to compare here are the extension to independently chosen signs at every level and minimality within the specified class. We make no claim of priority for the regular proof or the parity method.
 
 Let $\sigma_i\in\{-1,1\}$ be completely arbitrary for $i\ge0$. Define paperfolds $L^{(i)}$ by
 $$
