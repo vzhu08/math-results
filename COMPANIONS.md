@@ -44,6 +44,7 @@ This index links directly to extensions and partial findings. The evidence colum
 | Result | Evidence |
 |---|---|
 | [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written |
+| [Why the convolution identity must include zero](results/representation-profiles/ORIGIN.md) | Written counterexample to the weaker test |
 
 ## [Unitary perfect numbers](results/unitary-perfect/README.md)
 

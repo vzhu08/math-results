@@ -16,7 +16,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 | [Polynomial transducer degrees](https://github.com/vzhu08/math-results/tree/665bd7aa6f8f71f710b6005661bb9d0d4908eee4/results/polynomial-streams) | v1 | 2026-12-12 |
 | [Shifted Hankel determinants](https://github.com/vzhu08/math-results/tree/2ab1d7d2ae45c3d9d7ce088d46d830d8758aa9f5/results/hankel-folding) | v1 | 2026-12-12 |
 | [A range obstruction for representation functions](https://github.com/vzhu08/math-results/tree/ed5ba6802f714ccdd691e21ef26c1b8ba720858e/results/representation-range) | v1 | 2026-12-12 |
-| [Prescribed representation profiles](https://github.com/vzhu08/math-results/tree/1cabd783f9ecfe1920576f085caa42c5b2c83626/results/representation-profiles) | v1 | 2026-12-12 |
+| [Prescribed representation profiles](https://github.com/vzhu08/math-results/tree/19d2af535bcf3cbaee42359cfef4b0944b672e65/results/representation-profiles) | [Original notes](https://github.com/vzhu08/math-results/blob/1cabd783f9ecfe1920576f085caa42c5b2c83626/results/representation-profiles/README.md) · [Endpoint supplement v1](https://github.com/vzhu08/math-results/blob/19d2af535bcf3cbaee42359cfef4b0944b672e65/results/representation-profiles/ORIGIN.md) | 2026-12-12 |
 | [Cyclic sums and progression tests](https://github.com/vzhu08/math-results/tree/e9eef251865e5380d5850e392d1636c2a7d00743/results/cyclic-sum-counts) | v1 | 2026-12-12 |
 | [Unitary perfect numbers](https://github.com/vzhu08/math-results/tree/13e71667f264c22e15a9a81be812d0a550feade2/results/unitary-perfect) | v1 | 2026-12-12 |
 | [Weird numbers with two odd primes](https://github.com/vzhu08/math-results/tree/2a2e4589ca94d2844664ab7d0a55b7fdcb3882fd/results/weird-numbers) | v1 | 2026-12-12 |
