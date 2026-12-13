@@ -45,6 +45,15 @@ This index links directly to extensions and partial findings. The evidence colum
 |---|---|
 | [A quantitative error bound and an inverse theorem using convolution roots](results/representation-profiles/PROFILES.md) | Written |
 
+## [Unitary perfect numbers](results/unitary-perfect/README.md)
+
+| Result | Evidence |
+|---|---|
+| [Exclusion of a family with two repeated odd prime squares](results/unitary-perfect/R1.md) | Searches and Lean lemmas |
+| [An exhaustive search through 10¹⁰⁰](results/unitary-perfect/SIZE.md) | Searches and Lean lemmas |
+| [Bounds for repeated prime factors](results/unitary-perfect/SIEVE.md) | Written |
+| [A partial certificate at exponent 18 with one unresolved prefix](results/unitary-perfect/README.md#a-partial-split-at-exponent-18) | Finite check |
+
 ## [Weird numbers with two odd primes](results/weird-numbers/README.md)
 
 | Result | Evidence |
