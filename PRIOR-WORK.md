@@ -18,6 +18,24 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Srimani, Verstraete and Yang, v1](https://arxiv.org/pdf/2611.29726v1#page=4) obtain a polynomial improvement for simple regular graphs and propose a numerical lower bound for regular pseudographs. Their [first concluding question](https://arxiv.org/pdf/2611.29726v1#page=26) asks for the same square-root order with any positive constant. Version 1 addressed that question. We believe the uniform lower bound in version 2 with coefficient √(d/2) times the one in Conjecture A is new. The proof is a proposal. It uses their spectral estimate, the classical circuit-partition identity and the circle-of-zeros and graph-limit approach of [Bencs, Borbényi and Csikvári](https://arxiv.org/pdf/2205.06565). We reserve judgment on separate priority for the general moment and variable-degree extensions. The universal optimum could still exceed our bound.
 
+### Greedy orientation bound
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Upper examples](results/eulerian-orientations/GREEDY.md)
+
+[Srimani, Verstraete and Yang, Theorem 6.1](https://arxiv.org/pdf/2611.29726v1#page=23) compute the conditional first moment through a girth threshold asymptotic to half the base-(d−1) logarithm of the order. [Linial and Simkin](https://arxiv.org/abs/1911.09640) already construct graphs of large girth by a random greedy process. We believe the improvement of the upper example coefficient for Eulerian orientations by a factor of √2 is new. It comes from controlling the chance of closing a circuit throughout another greedy process. This leaves a factor of √2 between the proposed universal lower bound and these examples.
+
+### Orientation concentration
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Concentration and equality](results/eulerian-orientations/SATURATION.md)
+
+[SVY, §6](https://arxiv.org/pdf/2611.29726v1#page=23) credit Creed for the fixed-length orientation-weighted moments and give the conditional mean for their growing cutoff. We believe concentration in mean absolute relative error for their growing-girth law and for the successful greedy construction is new. The proof also gives an arcsine law for marking circuits at equality in a deterministic packing estimate. We reserve judgment about separate priority for the marking criterion. No concentration is asserted here for a fixed girth threshold.
+
+### Conditional circuit sizes
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Routing limits](results/eulerian-orientations/ROUTING.md)
+
+The two Poisson–Dirichlet laws are classical for unconstrained permutations and pairs of matchings. [Benassi and Ueltschi, §§4–5](https://arxiv.org/pdf/1807.06564#page=9) discuss related predictions and correlation results for random wire models. We believe the conditional limit of the whole ranked list for the stated regular graph laws, including greedy graphs, is new. The graph is held fixed when resampling the local transitions. The directed result after sampling a uniform orientation also holds with that orientation fixed, under the indicated girth conditions. The proof uses the [Larsen–Shalev character bound](https://arxiv.org/pdf/2411.04347v4#page=5) and the classical [perfect matching scheme](https://arxiv.org/pdf/2510.17135v2#page=1). This does not settle the corresponding problems on a lattice.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)

@@ -4,7 +4,7 @@ Vincent Zhu · Research direction
 
 Mathematical development and writing with OpenAI GPT-6.3 Astra · 14 December 2026
 
-**Version 2 · Proposed proof.** For each fixed even $d\ge4$, the
+**Version 3 · Proposed proofs.** For each fixed even $d\ge4$, the
 [new numerical bound](CONJECTURE-A.md) gives every $d$-regular
 pseudograph a factor of at least
 
@@ -16,6 +16,17 @@ above Schrijver’s lower bound. We believe this uniform coefficient,
 $\sqrt{d/2}$ times that in [Conjecture A](https://arxiv.org/pdf/2611.29726v1#page=4),
 is new. See the [dated comparison](../../PRIOR-WORK.md#eulerian-orientations)
 and [scope of the checks](#verification). The best coefficient is open.
+
+Version 3 adds [greedy upper examples](GREEDY.md) with a coefficient
+$\sqrt2$ times our lower bound. For high-girth random graphs,
+[concentration](SATURATION.md) identifies the typical number and
+[the routing theorem](ROUTING.md) gives two Poisson–Dirichlet
+limits for the ranked lengths of circuits on a typical fixed
+graph. The laws of the graph and the allowed girth ranges are
+specified separately in those statements. See the comparisons for
+[upper examples](../../PRIOR-WORK.md#greedy-orientation-bound),
+[concentration](../../PRIOR-WORK.md#orientation-concentration)
+and [conditional circuit sizes](../../PRIOR-WORK.md#conditional-circuit-sizes).
 
 The [numerical argument](CONJECTURE-A.md) uses a [length penalty](PENALTY.md)
 and a [two-color calculation](COLORS.md) with a [tree limit](PRESSURE.md).
@@ -337,6 +348,15 @@ Two further lemmas are in [CircuitChecks.lean](CircuitChecks.lean).
 
 The graph estimates and the identification of the limiting
 differential inequality are written arguments.
+
+For version 3 run `python3 -B check_greedy.py` and
+`python3 -B check_routing.py`. The [path checker](check_greedy.py)
+enumerates 150,500 partial matchings and checks open path tails,
+closability and the unrestricted moment recurrence. The
+[routing checker](check_routing.py) tests the projection and
+internal-edge identities on 10,503 matchings and the sign formula
+on 46,232 permutations. The limiting estimates and the
+concentration and routing theorems have written proofs only.
 
 With [elan](https://github.com/leanprover/elan) installed, use the
 [pinned Lean 4.36.0 toolchain](lean-toolchain) and

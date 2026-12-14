@@ -12,6 +12,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [A stronger coefficient than Conjecture A](results/eulerian-orientations/CONJECTURE-A.md) | Proposed proof, [formal lemmas](results/eulerian-orientations/README.md#verification) and [finite tests](results/eulerian-orientations/check_colors.py) | [Believed novel](PRIOR-WORK.md#eulerian-orientations) |
 | [Correlations at free ports](results/eulerian-orientations/PORTS.md) | Written argument and [exact tests](results/eulerian-orientations/check_ports.py) | [Screened](PRIOR-WORK.md#free-eulerian-ports) |
+| [Smaller upper examples by greedy pairing](results/eulerian-orientations/GREEDY.md) | Written argument and [partial matching tests](results/eulerian-orientations/check_greedy.py) | [Believed novel](PRIOR-WORK.md#greedy-orientation-bound) |
+| [Orientation concentration and marked lengths](results/eulerian-orientations/SATURATION.md) | Written argument using the numerical bound and the first moments | [Believed novel](PRIOR-WORK.md#orientation-concentration) |
+| [Conditional limits for ranked circuit sizes](results/eulerian-orientations/ROUTING.md) | Written argument and [projection tests](results/eulerian-orientations/check_routing.py) | [Believed novel](PRIOR-WORK.md#conditional-circuit-sizes) |
 
 ## [Random graph alignment](results/graph-alignment/README.md)
 

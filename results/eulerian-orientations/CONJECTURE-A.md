@@ -35,8 +35,9 @@ $$
 Here $\gamma$ is Euler's constant. The coefficient is $\sqrt{d/2}$
 times the proposed coefficient in Conjecture A. The [upper examples
 in Theorem 6.1 of the same paper](https://arxiv.org/pdf/2611.29726v1#page=23)
-have an upper bound with twice the coefficient in (1). We do not
-determine the best universal coefficient.
+have an upper bound with twice the coefficient in (1). Our later
+[greedy construction](GREEDY.md) reduces that factor to $\sqrt2$.
+The best universal coefficient remains open.
 
 The argument is stronger when many short cycles are available. For
 $L=\lfloor n^{1/10}\rfloor$ and $M=\lceil(\log n)^2\rceil$, write

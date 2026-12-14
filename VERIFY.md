@@ -1,6 +1,6 @@
 # Checking the results
 
-The [Eulerian orientation checks](results/eulerian-orientations/README.md#verification) cover finite marking, color and port identities. Lean checks an induction, a disk contraction and a differential comparison. The graph estimates and the proposed proof of Conjecture A are written.
+The [Eulerian orientation checks](results/eulerian-orientations/README.md#verification) cover finite marking, color, port, path and routing identities. Lean checks an induction, a disk contraction and a differential comparison. The graph estimates including the conditional limit theorems and the proposed proof of Conjecture A are written.
 
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Version history](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 
