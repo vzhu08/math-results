@@ -48,6 +48,36 @@ The two Poisson–Dirichlet laws are classical for unconstrained permutations an
 
 The [linear restriction in CMN](https://arxiv.org/pdf/2610.32789v1#page=17) leaves affine-line triangles. Finite-field constructions for [daisies](https://arxiv.org/abs/2401.16289) suggest testing transversality in other cubes. The note excludes two specific shortcuts by a binary rank computation and a three-coordinate example. We reserve judgment on independent novelty for these tests.
 
+### Lucas index bound
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Lucas terms in prescribed square classes](results/residue-orbits/README.md) · [Index proof](results/residue-orbits/INDICES.md)
+
+[Bremner and Tzanakis, Problem 1 and Theorem 2.1](https://www.impan.pl/shop/publication/transaction/download/product/83425#page=4) study prescribed prime support of the index multiplier and give finiteness at each fixed index from eight on. [McDaniel and Ribenboim's restrictions](https://publi.math.unideb.hu/paper/512/download/10_5486_PMD_1999_1988.pdf#page=5) concern squares and terms in the same square class within a sequence. For [unit parameters](https://arxiv.org/pdf/2106.04523v4#page=4), strong restrictions are also known for prime times square terms. We believe the uniform bound of twelve times the squarefree part squared is new, including the finiteness consequence with no prescribed prime support of the index in the two families stated. This leaves general parameters and the optimal growth in the squarefree part unresolved.
+
+### Seventh term counts
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Recurrence and fixed class](results/residue-orbits/SEVENTH.md) · [Different classes](results/residue-orbits/SIEVE.md)
+
+[Bremner and Tzanakis, §2](https://www.math.uoc.gr/~tzanakis/Papers/jntsub_50706.pdf#page=3) already give the elliptic model and infinitely many square cases with unrestricted parity and discriminant. [Hajdu and Tijdeman, Theorems 2.3–2.5](https://arxiv.org/pdf/2408.04982#page=5) count Lucas values, including the order of growth at index seven. [Stewart and Xiao](https://arxiv.org/abs/1612.00487) treat power-free values of binary forms on the full lattice. [Petit, Theorem 1](https://arxiv.org/pdf/2004.02500v3#page=3) counts twists with a point of almost minimal canonical height. The present ratios have square denominator and a restricted real range. We believe the distribution law for each represented odd-parameter class and the distinct-class asymptotics at these height cutoffs are new. The arithmetic of the elliptic group and the uniform plane curve estimate are classical.
+
+### Shifted Lucas terms
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Shifted families](results/residue-orbits/SHIFTS.md)
+
+[Cherukupally, v2, §5](https://arxiv.org/pdf/2603.17434v2#page=7) treats twin primes and the comparison of degrees two and three. [Dujella and Tichy, Theorem 3](https://dujella.github.io/pdf/dutichy.pdf#page=10) give effective finiteness with the higher degree fixed. For odd parameters [Ribenboim, (5.3) and (5.4)](https://publi.math.unideb.hu/paper/512/download/10_5486_PMD_1999_1988.pdf#page=14) already restrict the same-parity shifts and cover the odd indices here up to small cases. We believe the simultaneous all-index exclusion for both shifts with second parameter 1, and hence the two exact residue formulas for every x at least three, are new. We use known quartic and Lucas square theorems. The separate omission in a printed solution list is documented with two numerical witnesses and is not an input.
+
+### Residue multiplicities
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Counting collisions](results/residue-orbits/COUNTING.md)
+
+[Cherukupally, Corollary 3.5 and §4](https://arxiv.org/pdf/2603.17434v2#page=5) give a logarithmic upper bound and a limiting mean of two. We believe the sublogarithmic bound for simultaneous residue sets is new. It uses [Matveev's estimate](https://ami.uni-eszterhazy.hu/uploads/papers/finalpdf/AMI_50_from131to144.pdf#page=3). The additional sparsity and counting results combine [Dujella and Tichy's fixed-degree theorem](https://dujella.github.io/pdf/dutichy.pdf#page=4) with a degree cutoff. We reserve judgment on their independent novelty. Finiteness for fixed degrees does not settle the conjecture.
+
+### Prime multiple filter
+
+**Screened** · 2026-12-14 · [Square and prime times square cases](results/residue-orbits/FILTER.md)
+
+The square statement is a direct application of the [classical square lists](https://www.impan.pl/shop/publication/transaction/download/product/83425#page=2) to [the residue parametrization](https://arxiv.org/pdf/2603.17434v2#page=4). The least-prime tests combine [Tzanakis and Voutier, Theorem 2.2](https://arxiv.org/pdf/2106.04523v4#page=4) with the shifted exclusion, rank restrictions and a finite congruence check. We reserve judgment on separate novelty.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)

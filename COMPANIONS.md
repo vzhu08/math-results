@@ -22,6 +22,16 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Two construction tests](results/ternary-triangles/OBSTRUCTIONS.md) | Finite obstruction and [exact checker](results/ternary-triangles/check_obstructions.py) | [Screened](PRIOR-WORK.md#ternary-construction-tests) |
 
+## [Lucas terms in prescribed square classes](results/residue-orbits/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Recurring classes through index seven](results/residue-orbits/SEVENTH.md) | Written proof with the height law of the associated elliptic twist | [Believed novel](PRIOR-WORK.md#seventh-term-counts) |
+| [Counting different seventh-term classes](results/residue-orbits/SIEVE.md) | Written proof and [finite checks](results/residue-orbits/check_seventh.py) | [Believed novel](PRIOR-WORK.md#seventh-term-counts) |
+| [Two shifted families of simultaneous residue sets](results/residue-orbits/SHIFTS.md) | Written proof and [Lean reduction under two inputs](results/residue-orbits/ResidueChecks.lean) | [Believed novel](PRIOR-WORK.md#shifted-lucas-terms) |
+| [Sublogarithmic multiplicity and sparse collisions](results/residue-orbits/COUNTING.md) | Written proof using linear forms in logarithms and fixed-degree finiteness | [Believed novel](PRIOR-WORK.md#residue-multiplicities) |
+| [Square and prime times square cases](results/residue-orbits/FILTER.md) | Written deductions and [local divisor checks](results/residue-orbits/check_filter.py) | [Screened](PRIOR-WORK.md#prime-multiple-filter) |
+
 ## [Random graph alignment](results/graph-alignment/README.md)
 
 | Result | Evidence | Novelty |
