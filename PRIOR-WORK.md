@@ -50,7 +50,7 @@ The [linear restriction in CMN](https://arxiv.org/pdf/2610.32789v1#page=17) leav
 
 ### Lucas index bound
 
-**Believed novel** · 2026-12-14 · Moderate confidence · [Lucas terms in prescribed square classes](results/residue-orbits/README.md) · [Index proof](results/residue-orbits/INDICES.md)
+**Believed novel** · 2026-12-14 · Moderate confidence · [Lucas terms in prescribed square classes](results/residue-orbits/README.md)
 
 [Bremner and Tzanakis, Problem 1 and Theorem 2.1](https://www.impan.pl/shop/publication/transaction/download/product/83425#page=4) study prescribed prime support of the index multiplier and give finiteness at each fixed index from eight on. [McDaniel and Ribenboim's restrictions](https://publi.math.unideb.hu/paper/512/download/10_5486_PMD_1999_1988.pdf#page=5) concern squares and terms in the same square class within a sequence. For [unit parameters](https://arxiv.org/pdf/2106.04523v4#page=4), strong restrictions are also known for prime times square terms. We believe the uniform bound of twelve times the squarefree part squared is new, including the finiteness consequence with no prescribed prime support of the index in the two families stated. This leaves general parameters and the optimal growth in the squarefree part unresolved.
 
