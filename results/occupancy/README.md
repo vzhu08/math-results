@@ -40,6 +40,8 @@ discoveries even when the linear variance vanishes.
 - [Local vertex counts](PARITY.md) have a parity correction for
   fixed laws with bounded components after removal of finitely many
   vertices. Even span one permits two different central weights.
+  A [quantitative extension](ACTIVE.md) applies to bounded components
+  at sampling scale, including some infinite connected supports.
 - [A separate martingale estimate](MARTINGALE.md) gives a rate for
   general sums of bounded scores when each independent input is used
   a bounded number of times. Its bound depends on the sum of the
