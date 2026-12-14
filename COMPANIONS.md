@@ -118,6 +118,13 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Counting square inputs up to exponential height](results/lucas-values/TAIL.md) | Written proof and [Pell and Fourier checks](results/lucas-values/check_tail.py). Only the unrestricted extension assumes abc. | [Believed novel](PRIOR-WORK.md#square-coordinate-tail) |
 
+## [Exceptional small terms in binary recurrences](results/binary-growth/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Uniform growth near rational directions](results/binary-growth/WINDING.md) | Written bound on the common divisor of the index minus one and the winding number. | [Believed novel](PRIOR-WORK.md#rational-directions-in-a-binary-recurrence) |
+| [An abc criterion for growth](results/binary-growth/ABC.md) | Conditional deduction with a [Lean norm estimate](results/binary-growth/NormBound.lean). | [Screened](PRIOR-WORK.md#an-abc-criterion-for-growth) |
+
 ## [Sums of adjacent products](results/sun-products/README.md)
 
 | Result | Evidence | Novelty |

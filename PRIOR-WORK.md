@@ -90,6 +90,24 @@ The square statement is a direct application of the [classical square lists](htt
 
 The [Lucas paper, §5](https://dea.lib.unideb.hu/server/api/core/bitstreams/e470e865-75d8-4a19-b6e4-afaba9292a3c/content#page=13) treats all indices, with an interval-counting difficulty for the upper estimate in the fifth-term case. [Voutier](https://arxiv.org/abs/2610.35158) studies how many squares occur in individual Pell-type recurrences under additional hypotheses. [Heath-Brown's square sieve](https://ora.ox.ac.uk/objects/uuid%3A4d2b6b75-64f4-4c6a-ad4d-b931628aa2d7) is classical. We believe the asymptotic through the stated exponential height range for indefinite nonsplit quadratic forms with one square coordinate is new. We count distinct absolute values as the right side varies. We make no priority claim for definite forms or for the conditional implication from abc.
 
+### Small terms with nonreal roots
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Exceptional small terms in binary recurrences](results/binary-growth/README.md)
+
+[Hajdu and Tijdeman, Theorems 2.1 and 2.3](https://link.springer.com/article/10.1007/s11139-025-01269-2) bound zero indices and give growth after a threshold involving the second recurrence coefficient and an iterated logarithm. The [earlier Lucas estimate](https://arxiv.org/pdf/2408.04982v1) treats the special start $(0,1)$. The improved cutoff uses [Bugeaud, Theorem 1.1 (1.3)](https://arxiv.org/pdf/2209.00275v1#page=2). The [determinant method](https://arxiv.org/abs/2312.12890) is classical. We believe simultaneous uniqueness over the initial slopes and the squared-logarithm count of normalized exceptions are new. Neither excludes a single isolated exception.
+
+### Rational directions in a binary recurrence
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Uniform growth near rational directions](results/binary-growth/WINDING.md)
+
+The nonreal argument in [Hajdu and Tijdeman, §5](https://arxiv.org/pdf/2408.04986v1#page=12) uses linear forms in logarithms. We believe the restriction on the common divisor of the winding and the shifted index is new. It yields an unconditional uniform result near each fixed rational direction by controlling the first omitted term of a binomial expansion. Coprime winding survives this test.
+
+### An abc criterion for growth
+
+**Screened** · 2026-12-14 · [An abc criterion for growth](results/binary-growth/ABC.md)
+
+The [growth question after Theorem 2.3](https://link.springer.com/article/10.1007/s11139-025-01269-2) is unconditional. Here an instance of the [classical abc conjecture](https://www.math.columbia.edu/~goldfeld/ABC-Conjecture.pdf) at exponent $7/6$ suffices. The norm identity is elementary. We reserve judgment on priority for the conditional implication and give explicit exponents and a Lean proof of the common-factor descent.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)
