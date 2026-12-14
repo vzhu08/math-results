@@ -15,6 +15,10 @@ The script builds the project, exports the designated proofs and checks them wit
 
 Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. The unitary perfect number searches require the accompanying prime certificates and factor hints. Numerical examples can check a formula at a cutoff without establishing it for every input.
 
+## Prime-generated streams
+
+[The clock checks](results/stream-extensions/CLOCKS.md) give the exact statements of the two Lean lemmas, one about differences across cuts and one about walks with few residues. The [cycle test](results/stream-extensions/FIBERS.md), [nilpotent-group case](results/stream-extensions/NILPOTENT.md) and [three-state result](results/stream-extensions/SWITCHES.md) are written arguments.
+
 ## Sums of adjacent products
 
 [The Lean theorems](results/sun-products/VERIFICATION.md) give the score bounds and uniqueness when the last entry is the maximum. The [spectrum proof](results/sun-products/README.md) and [application of Ridout’s theorem](results/sun-products/POWERS.md) are written. From the project directory, run `python -B check.py --limit 15` for the induction bases and the million-exponent check.

@@ -69,6 +69,6 @@ A separate question concerning the Thue–Morse degree was already answered nega
 
 ## Related questions
 
-Two companion notes concern [minimal covers for rapidly growing gaps](COVERS.md) and [the obstruction to introducing a new prime](PRIMES.md). Both address restricted cases of wider questions.
+Other notes concern [minimal covers for rapidly growing gaps](COVERS.md) and [the obstruction to introducing a new prime](PRIMES.md). The latter also leads to a [cycle test for recurrent states](FIBERS.md), an [application to nilpotent groups](NILPOTENT.md) and a [three-state theorem with a discrepancy threshold](SWITCHES.md). These are written proofs with [two formal lemmas](CLOCKS.md).
 
 **Contributions.** Vincent Zhu directed the research. AI systems developed the arguments, prepared this text and assisted with checks. Prior results are credited where used.

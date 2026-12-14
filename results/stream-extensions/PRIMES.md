@@ -13,7 +13,7 @@ For a finite nonempty set $A$ of primes put $x_A(t)=\sum_{p\in A}v_p(t)\bmod2$ f
 * Necessarily $B\subseteq A$. Thus incomparable finite sets give incomparable degrees, and two finite sets give the same degree only if they are equal.
 * Suppose the output length after $t$ inputs is $\lambda t+O(1)$, with any fixed real $\lambda$. Then $B=A$. This includes synchronous machines. It also includes machines with a synchronizing word occurring in the input, as proved below.
 
-The open case for finite sets is a strict inclusion $B\subsetneq A$ with an unbounded discrepancy from every linear output schedule. The argument does not settle infinite sets.
+**Follow-up, 14 December 2026.** The [cycle test](FIBERS.md), [group argument](NILPOTENT.md) and [three-state proof](SWITCHES.md) exclude further machines. The [power threshold](SWITCHES.md#small-uniform-errors-are-bounded) weakens the discrepancy assumption. Strict inclusion with large discrepancy remains unresolved here for arbitrary machines. These results concern finite sets.
 
 ## 1. Finite windows and positions
 

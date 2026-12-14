@@ -109,6 +109,11 @@ The [Kawane abstract](https://isitsolved.com/claims/4306) concerns even square r
 **Screened** · 2026-12-13 · [Project](results/transducer-atoms/README.md)\
 We found no earlier continuum of incomparable noncomputable atoms in the sources screened for [Endrullis’s questions](https://joerg.endrullis.de/research/finite-state-transducers/). Thue–Morse is a separate question.
 
+### Prime stream clocks
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Cycle condition](results/stream-extensions/FIBERS.md) · [Nilpotent groups](results/stream-extensions/NILPOTENT.md) · [Three states and the gap](results/stream-extensions/SWITCHES.md)\
+We believe these restrictions on deleting a prime from a finite nonempty set are new. Our [earlier note](https://github.com/vzhu08/math-results/blob/0703db23b8b26df85476008732b5b489dd2a1fb1/results/stream-extensions/PRIMES.md) assumed bounded discrepancy to deduce equality after proving inclusion. The new arguments derive that bound from a cycle condition on single-bit switches, nilpotent transition groups, three physical states, or a uniform little-oh error with exponent $1/|A|$. [Claude and Endrullis, Theorem 8.3](https://joerg.endrullis.de/assets/research/transducer-degrees-note.pdf#page=14) covers a different range, including singleton sources and a morphic family. We use standard [invariable generation](https://pages.uoregon.edu/kantor/PAPERS/InvariableGeneration.pdf#page=4) and a special case of [known sign discrepancy](https://arxiv.org/abs/1911.06265). The [general question](https://joerg.endrullis.de/research/finite-state-transducers/) remains open here. The Lean proofs cover two finite implications.
+
 ### Other stream degrees
 
 **Screened** · 2026-12-13 · [Project](results/stream-extensions/README.md) · [Covers](results/stream-extensions/COVERS.md) · [Primes](results/stream-extensions/PRIMES.md) · [Project](results/polynomial-streams/README.md)\

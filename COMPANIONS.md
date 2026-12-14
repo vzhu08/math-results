@@ -54,6 +54,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Continuum many minimal covers under rapid gap growth and periodicity hypotheses](results/stream-extensions/COVERS.md) | Written | [Screened](PRIOR-WORK.md#other-stream-degrees) |
 | [A necessary inclusion between prime sets and equality under bounded discrepancy](results/stream-extensions/PRIMES.md) | Written | [Screened](PRIOR-WORK.md#other-stream-degrees) |
+| [Output lengths and the cycle test for recurrent states](results/stream-extensions/FIBERS.md) | Written proof and [Lean clock lemma](results/stream-extensions/CLOCKS.md) | [Believed novel](PRIOR-WORK.md#prime-stream-clocks) |
+| [Prime-set equality for nilpotent transition groups](results/stream-extensions/NILPOTENT.md) | Written proof using the clock lemma | [Believed novel](PRIOR-WORK.md#prime-stream-clocks) |
+| [Three-state machines and the discrepancy gap](results/stream-extensions/SWITCHES.md) | Written proof and [Lean walk bound](results/stream-extensions/CLOCKS.md) | [Believed novel](PRIOR-WORK.md#prime-stream-clocks) |
 
 ## [Progression colorings](results/progression-coloring/README.md)
 
