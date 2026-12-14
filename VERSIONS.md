@@ -1,5 +1,7 @@
 # Versions and citation
 
+**Editorial update, 14 December 2026.** The [attributed proof notes](https://github.com/vzhu08/math-results/tree/4a9710321e0a66f6eda8ff39d2bf9d71bb88fc05/results) repeat the research and AI credits on individual proofs in binary growth, sliding windows, higher FKG, rare events, rare counts and group occupancy. Several proofs now link directly to the existing priority comparisons. The [limiting operator](results/sliding-windows/SPECTRUM.md#the-limiting-operator-on-polynomial-tests) has a corrected equation display. The mathematical statements, arguments, checks and original version links are unchanged.
+
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Verification guide](VERIFY.md) · [Novelty and prior work](PRIOR-WORK.md)
 
 **Catalog update, 13 December 2026.** The [subtree polynomials and tree reliability project](results/subtree-polynomials/README.md) now houses the [inflection theorem](results/subtree-polynomials/INFLECTIONS.md), its illustrated note, and both sets of [replay instructions](results/subtree-polynomials/VERIFICATION.md). Earlier citations remain available at the permanent revisions below.
