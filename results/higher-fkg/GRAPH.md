@@ -1,5 +1,10 @@
 # Higher FKG inequalities on sparse graphs
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 We believe [the all-order graph theorem](../../PRIOR-WORK.md#higher-correlations-on-sparse-graphs) is new.
 
 Lieb and Sahi, [arXiv:2107.09838v2, Conjecture 1.1](https://arxiv.org/pdf/2107.09838v2),

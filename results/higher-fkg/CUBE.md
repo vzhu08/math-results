@@ -1,5 +1,13 @@
 # A counterexample to the neighborhood criterion for realizability
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the open set of nonrealizable laws with strictly positive Gram factors is new.
+See the [dated comparison](../../PRIOR-WORK.md#neighborhood-realizability).
+
 Nikita Gladkov's UCLA dissertation
 [*Inequalities for connectivity events in Bernoulli percolation*
 (2025), pp. 106–108](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=120)

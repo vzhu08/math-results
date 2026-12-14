@@ -1,5 +1,10 @@
 # Quantitative independence for limits of increasing maps
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 We believe [the dimension-free estimate](../../PRIOR-WORK.md#independence-in-the-ui-closure) is new.
 
 For increasing events $A,B,C$ use lower-case letters for

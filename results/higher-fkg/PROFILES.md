@@ -1,5 +1,10 @@
 # A three-replica induction that does not close
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 See the [prior-work comparison](../../PRIOR-WORK.md#three-replica-obstruction). We reserve priority.
 
 For three events the conjecture in

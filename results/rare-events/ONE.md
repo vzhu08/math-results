@@ -1,5 +1,13 @@
 # Exactly one rare increasing event with controlled false certificates
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the weighted pivot estimate and its sharp clause-width consequence are new.
+See the [dated comparison](../../PRIOR-WORK.md#one-rare-increasing-event).
+
 Jeff Kahn's problem, recorded as [Conjecture 5.5.2 in Gladkov's
 2025 dissertation](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=122),
 asks whether the probability of exactly one of a family of rare

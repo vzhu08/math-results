@@ -1,5 +1,10 @@
 # Thinning an increasing event under a decreasing test
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Let $X$ have independent coordinates with probabilities $p_j$ on a finite
 Boolean cube. For $v\ge1$ make $X(v)\le X=X(1)$ by independently keeping
 each positive bit with probability $p_j^{v-1}$. Deterministic coordinates
