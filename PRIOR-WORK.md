@@ -108,6 +108,36 @@ The nonreal argument in [Hajdu and Tijdeman, §5](https://arxiv.org/pdf/2408.049
 
 The [growth question after Theorem 2.3](https://link.springer.com/article/10.1007/s11139-025-01269-2) is unconditional. Here an instance of the [classical abc conjecture](https://www.math.columbia.edu/~goldfeld/ABC-Conjecture.pdf) at exponent $7/6$ suffices. The norm identity is elementary. We reserve judgment on priority for the conditional implication and give explicit exponents and a Lean proof of the common-factor descent.
 
+### Uniform window gaps
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Sliding occupation counts](results/sliding-windows/README.md)
+
+[Xiang and Zhang, Theorems 1.2 and 1.5](https://arxiv.org/pdf/2609.27836v3#page=5) give the order, the factor 1080 and the exact two-state constant. The [earlier paper](https://arxiv.org/abs/2608.08678) treats fixed strictly positive kernels. We believe the factor 20 for all irreducible reversible kernels is new. We use the authors’ short-window estimate, hitting bound and excursion transformations. Tilting the endpoint law by the squared function, a martingale interval bound and summation of square roots of return tails improve the comparison. We do not determine the optimal constant in three or more states.
+
+### Fixed window spectrum
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Low spectrum for a fixed chain](results/sliding-windows/SPECTRUM.md)
+
+[Xiang and Zhang, §8](https://arxiv.org/pdf/2609.27836v3#page=33) give the order of the gap and linear tests implying the upper bound on the limiting constant. We believe the matching limit and the full low spectrum for each fixed kernel are new. Closing paths to cycles rules out low-energy functions supported far from typical counts. The Gaussian eigenvalues and Hermite basis are classical. No uniformity towards a reducible kernel is claimed.
+
+### Window eigenvalue expansions
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Eigenvalue expansions](results/sliding-windows/EXPANSIONS.md)
+
+The exact finite-window quotient of a linear test in [Xiang and Zhang, Proposition 8.3](https://arxiv.org/pdf/2609.27836v3#page=34) already gives one part of the two-state correction. We believe the all-order expansions of the ordered low eigenvalues and the additional skewness term for the binary gap are new. The latter changes the sign for some chains. The expansion is asymptotic.
+
+### Rare block optimum
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Exact optimum in the rare-block limit](results/sliding-windows/RARE.md)
+
+[Xiang and Zhang, §9](https://arxiv.org/pdf/2609.27836v3#page=35) construct the nested rare-state examples, find the scalar recursion and use it for an upper bound. We believe the matching lower bound over all reversible rare blocks under the stated ordered limits is new, as is the refinement at fixed limiting base gap. Separating the orders of stationary mass retains count vectors requiring several runs. The unrestricted comparison problem allows different relative limits.
+
+### Stopped chain inequality
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Sharp stopped inequality](results/sliding-windows/STOPPED.md)
+
+The stopped Carleson–Hardy estimate of [Xiang and Zhang, §6](https://arxiv.org/pdf/2609.27836v3#page=21) uses a bound on the conditional remaining time. We believe the sharp coefficient at prescribed transient dimension and survival spectral radius is new. This statement concerns an adapted process evaluated at killing and allows nonreversible transitions. The Lean theorem covers existence of the finite potential under explicit hypotheses.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)

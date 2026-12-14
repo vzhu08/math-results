@@ -125,6 +125,15 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Uniform growth near rational directions](results/binary-growth/WINDING.md) | Written bound on the common divisor of the index minus one and the winding number. | [Believed novel](PRIOR-WORK.md#rational-directions-in-a-binary-recurrence) |
 | [An abc criterion for growth](results/binary-growth/ABC.md) | Conditional deduction with a [Lean norm estimate](results/binary-growth/NormBound.lean). | [Screened](PRIOR-WORK.md#an-abc-criterion-for-growth) |
 
+## [Sliding occupation counts](results/sliding-windows/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Low spectrum for a fixed chain](results/sliding-windows/SPECTRUM.md) | Written proof with a [cycle closure estimate](results/sliding-windows/CLOSING.md). | [Believed novel](PRIOR-WORK.md#fixed-window-spectrum) |
+| [Eigenvalue expansions](results/sliding-windows/EXPANSIONS.md) | Written proof and [numerical checks](results/sliding-windows/check_spectrum.py). | [Believed novel](PRIOR-WORK.md#window-eigenvalue-expansions) |
+| [Exact optimum in the rare-block limit](results/sliding-windows/RARE.md) | Written proof for ordered limits and [finite layers](results/sliding-windows/check_rare.py). | [Believed novel](PRIOR-WORK.md#rare-block-optimum) |
+| [Sharp stopped inequality](results/sliding-windows/STOPPED.md) | Written proof with [Lean potential theorem](results/sliding-windows/Window.lean). | [Believed novel](PRIOR-WORK.md#stopped-chain-inequality) |
+
 ## [Sums of adjacent products](results/sun-products/README.md)
 
 | Result | Evidence | Novelty |

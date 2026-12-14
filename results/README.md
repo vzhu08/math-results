@@ -2,7 +2,7 @@
 
 [Featured results](../README.md) · [Companion results](../COMPANIONS.md) · [Conjectures](../conjectures/README.md) · [Observations](../observations/README.md) · [Versions](../VERSIONS.md) · [Novelty and prior work](../PRIOR-WORK.md)
 
-[Graph theory](#graph-theory) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature)
+[Graph theory](#graph-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature)
 
 **Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem. See the [verification guide](../VERIFY.md) for instructions.
 
@@ -19,6 +19,12 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Independent sets in caterpillars and trees](independent-set-counts/README.md) | Distinct independent-set counts have density zero for caterpillars. For all trees, their lower growth exponent is at least 13/20. | [Lean](independent-set-counts/VERIFICATION.md) · [Checks](independent-set-counts/check.py) | [Screened](../PRIOR-WORK.md#independent-sets) |
 | [Subtree polynomials and tree reliability](subtree-polynomials/README.md) | Trees of maximum degree at most four can realize any finite set of rational reliability intersections in (0,1). A 30-vertex pair defeats reconstruction from local counts. A [33-vertex tree](subtree-polynomials/INFLECTIONS.md) refutes the Brown–Mol inflection conjecture. | [Lean and exact checks](subtree-polynomials/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#subtree-polynomials) |
 | [Four-cycles versus stars](cycle-star/README.md) | Proposed exact Ramsey numbers for infinitely many stars with three more leaves than an odd square (Erdős 552). | [Partial Lean](cycle-star/VERIFICATION.md) · [Checks](cycle-star/check.py) | [Screened](../PRIOR-WORK.md#four-cycles-and-stars) |
+
+## Probability
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Sliding occupation counts](sliding-windows/README.md) | Uniform lower bound $\gamma/(20mn)$ on the projected count gap. Includes sparse and periodic kernels. The exact infimum remains open for three or more states. | [Proof](sliding-windows/UNIVERSAL.md) and [partial Lean and checks](sliding-windows/README.md#verification) | [Believed novel](../PRIOR-WORK.md#uniform-window-gaps) |
 
 ## Automata and sequences
 
