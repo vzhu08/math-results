@@ -134,6 +134,14 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Exact optimum in the rare-block limit](results/sliding-windows/RARE.md) | Written proof for ordered limits and [finite layers](results/sliding-windows/check_rare.py). | [Believed novel](PRIOR-WORK.md#rare-block-optimum) |
 | [Sharp stopped inequality](results/sliding-windows/STOPPED.md) | Written proof with [Lean potential theorem](results/sliding-windows/Window.lean). | [Believed novel](PRIOR-WORK.md#stopped-chain-inequality) |
 
+## [Limits of covariance tests](results/higher-fkg/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Quantitative independence in the UI closure](results/higher-fkg/KAHN.md) | Written proof with [Lean curvature estimate](results/higher-fkg/Higher.lean). | [Believed novel](PRIOR-WORK.md#independence-in-the-ui-closure) |
+| [Higher correlations on sparse graphs](results/higher-fkg/GRAPH.md) | Written induction with [formal switch algebra](results/higher-fkg/Higher.lean) and [exact checks](results/higher-fkg/check_graph.py). | [Believed novel](PRIOR-WORK.md#higher-correlations-on-sparse-graphs) |
+| [Failure of a three-replica induction](results/higher-fkg/PROFILES.md) | [Integer enumeration](results/higher-fkg/check_profiles.py) for an exchangeable test law. | [Screened](PRIOR-WORK.md#three-replica-obstruction) |
+
 ## [Sums of adjacent products](results/sun-products/README.md)
 
 | Result | Evidence | Novelty |

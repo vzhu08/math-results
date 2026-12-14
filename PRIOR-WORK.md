@@ -138,6 +138,30 @@ The exact finite-window quotient of a linear test in [Xiang and Zhang, Propositi
 
 The stopped Carleson–Hardy estimate of [Xiang and Zhang, §6](https://arxiv.org/pdf/2609.27836v3#page=21) uses a bound on the conditional remaining time. We believe the sharp coefficient at prescribed transient dimension and survival spectral radius is new. This statement concerns an adapted process evaluated at killing and allows nonreversible transitions. The Lean theorem covers existence of the finite potential under explicit hypotheses.
 
+### Neighborhood realizability
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Three-bit counterexample](results/higher-fkg/README.md)
+
+[Gladkov's dissertation, Theorem 5.4.2 and Conjecture 5.5.1](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=120) asks whether a neighborhood passing the positive semidefinite and entrywise nonnegative lift test implies realizability. [Gladkov, Theorem 3.5](https://arxiv.org/pdf/2305.02653#page=5) separates positive association from UI using a law which already fails the multiple-event inequality. [Gladkov and Zimin](https://www.math.ucla.edu/~gladkovna/Papers/Induction_hypercube_inequalities.pdf#page=3) give necessary matrix inequalities. We believe the open set passing even a positive definite lift with strictly positive Gram factors while failing UI is new. The proof uses quantitative independence, eight orbits of squares and a perturbation toward the top element.
+
+### Independence in the UI closure
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Quantitative independence](results/higher-fkg/KAHN.md)
+
+[Kahn, Theorem 2](https://arxiv.org/pdf/2210.08653#page=2) gives the exact implication for finite increasing representations using disjoint sets of influential variables. [Gladkov](https://arxiv.org/pdf/2305.02653#page=5) resolves the general separation question by another inequality. We believe the extension of this particular implication to limits, with the dimension-free cubic and logarithmic estimate, is new. A separate-convexity argument controls two covariance defects simultaneously. The stronger linear inequality in [Kahn, Conjecture 5](https://arxiv.org/pdf/2210.08653#page=3) remains open.
+
+### Higher correlations on sparse graphs
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Higher correlations on graphs](results/higher-fkg/GRAPH.md)
+
+[Sahi](https://sites.math.rutgers.edu/~sahi/Reprints/08highercorrelation.pdf), [Blinovsky](https://arxiv.org/pdf/1306.0862) and [Lieb and Sahi](https://arxiv.org/pdf/2107.09838v2#page=2) treat special cases including principal events or rectangular level sets and the two-dimensional product. The latter paper explains concerns about earlier low-order proofs by Richards. We believe the all-order result for arbitrary increasing functions on edges of a 2-degenerate multigraph, with nonnegative coefficients in the cleared bias polynomial, is new. Two-input disjunctions are generally outside the principal class. The proof uses the known series and a shared-bit identity.
+
+### Three-replica obstruction
+
+**Screened** · 2026-12-14 · [Three-replica obstruction](results/higher-fkg/PROFILES.md)
+
+[Gladkov and Zimin](https://www.math.ucla.edu/~gladkovna/Papers/Induction_hypercube_inequalities.pdf) study induction via pair comparisons on product cubes. [Lieb and Sahi](https://arxiv.org/pdf/2107.09838v2) give a different induction for two coordinates. We found no earlier instance of this nine-orbit obstruction. The failed closure property is a proposed intermediate step specific to this investigation. We reserve priority on this observation.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)

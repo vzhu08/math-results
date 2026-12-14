@@ -12,6 +12,8 @@ For [exceptional terms in binary recurrences](results/binary-growth/README.md#ve
 
 For [sliding occupation counts](results/sliding-windows/README.md#verification), the Lean module verifies the finite potential and scalar interval estimates. Exact tests cover excursion deletion, reversal and rare count layers. Numerical tests check the spectra of endpoint-weighted matrices. The universal comparison, fixed-kernel spectrum and rare-block limit are written proofs.
 
+For [limits of covariance tests](results/higher-fkg/README.md#verification), the formal proofs cover the integral covariance identity, a scalar curvature estimate and an ordered-ring expansion. The probability, neighborhood and sparse-graph arguments are written. The profile obstruction uses exhaustive integer tests.
+
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Version history](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 
 The [finite-prime test](results/totient-tangents/README.md) is a written rederivation. The [Hankel note](results/hankel-folding/README.md) distinguishes the regular and variable cases. From its directory, run `python3 -B check.py` with Python 3.9 or later to test 543,744 shifted determinants. Both notes state their prior work.
