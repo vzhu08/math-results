@@ -1,5 +1,13 @@
 # Counting exceptional recurrences on a short arc
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the squared-logarithm bound on normalized exceptions is new.
+See the [dated comparison](../../PRIOR-WORK.md#small-terms-with-nonreal-roots).
+
 Use [GROWTH](GROWTH.md) and increase its absolute constant $C$
 as needed. We prove
 

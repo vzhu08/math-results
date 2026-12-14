@@ -1,5 +1,13 @@
 # Large terms of a binary recurrence with nonreal roots
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the uniqueness statement across all initial slopes is new.
+See the [dated comparison](../../PRIOR-WORK.md#small-terms-with-nonreal-roots).
+
 Consider the conjecture after Theorem 2.3 of
 [Hajdu and Tijdeman, 2025](https://link.springer.com/article/10.1007/s11139-025-01269-2)
 ([arXiv v1](https://arxiv.org/pdf/2408.04986v1#page=3)).

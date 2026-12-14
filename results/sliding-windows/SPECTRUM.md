@@ -150,12 +150,12 @@ $$
 
 with the starting classes averaged if they yield the same layer.
 For a distinct layer of class $s$ the leading operator is
-$
+$$
 \mathcal A_s f
  =(B_s\Sigma^{-1}x)\cdot\nabla f
  -\tfrac12(C_s+C_w):\nabla^2 f,
 \quad C_s=\mathbb E_{\pi_s}gg^T .
-$
+$$
 
 Here $B_s=\lim_n\mathbb E_s[(g(X_0)-g(X_n))
 (\sum_{t<n}g(X_t))^T]$ at the given parity.

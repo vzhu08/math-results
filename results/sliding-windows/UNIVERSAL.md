@@ -1,5 +1,13 @@
 # A universal comparison for sliding occupation counts
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the universal comparison with factor 20 is new.
+See the [dated comparison](../../PRIOR-WORK.md#uniform-window-gaps).
+
 For every stationary finite irreducible reversible Markov chain
 on $m\ge2$ states, with right gap $\gamma=1-\lambda_2$, the
 projected count kernel of a length-$n$ window satisfies
