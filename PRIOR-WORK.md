@@ -78,6 +78,18 @@ The [linear restriction in CMN](https://arxiv.org/pdf/2610.32789v1#page=17) leav
 
 The square statement is a direct application of the [classical square lists](https://www.impan.pl/shop/publication/transaction/download/product/83425#page=2) to [the residue parametrization](https://arxiv.org/pdf/2603.17434v2#page=4). The least-prime tests combine [Tzanakis and Voutier, Theorem 2.2](https://arxiv.org/pdf/2106.04523v4#page=4) with the shifted exclusion, rank restrictions and a finite congruence check. We reserve judgment on separate novelty.
 
+### Counting Lucas values
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Counting distinct Lucas values](results/lucas-values/README.md)
+
+[Hajdu and Tijdeman, Theorems 2.4–2.5 and Remark 4](https://arxiv.org/pdf/2408.04982v1#page=5) give the expected lower order at odd indices at least seven and a weaker estimate at index five and at even indices. The expectation is Remark 3 in the [6 January 2025 manuscript](https://dea.lib.unideb.hu/server/api/core/bitstreams/e470e865-75d8-4a19-b6e4-afaba9292a3c/content#page=6), associated with the [Ramanujan Journal article](https://doi.org/10.1007/s11139-025-01041-6). The [follow-up on binary recurrences](https://arxiv.org/abs/2408.04986) treats zero terms and growth. We believe the lower order at the missing indices, the asymptotic constants from index six and the expansion of the union are new. The proof uses [Pila's plane curve bound](https://people.maths.ox.ac.uk/pila/alcurves.pdf) and the authors' separate growth theorem. The two counterexamples to steps in the manuscript's upper-bound proof leave open the unrestricted upper estimate at index five here.
+
+### Square coordinate tail
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [An exponential-height asymptotic](results/lucas-values/TAIL.md)
+
+The [Lucas paper, §5](https://dea.lib.unideb.hu/server/api/core/bitstreams/e470e865-75d8-4a19-b6e4-afaba9292a3c/content#page=13) treats all indices, with an interval-counting difficulty for the upper estimate in the fifth-term case. [Voutier](https://arxiv.org/abs/2610.35158) studies how many squares occur in individual Pell-type recurrences under additional hypotheses. [Heath-Brown's square sieve](https://ora.ox.ac.uk/objects/uuid%3A4d2b6b75-64f4-4c6a-ad4d-b931628aa2d7) is classical. We believe the asymptotic through the stated exponential height range for indefinite nonsplit quadratic forms with one square coordinate is new. We count distinct absolute values as the right side varies. We make no priority claim for definite forms or for the conditional implication from abc.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)
