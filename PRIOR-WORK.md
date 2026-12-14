@@ -198,6 +198,48 @@ The stopped Carleson–Hardy estimate of [Xiang and Zhang, §6](https://arxiv.or
 
 [The read-$k$ tail bound](https://arxiv.org/abs/1205.1478) and [classical uniform convexity](https://www.researchwithrutgers.org/en/publications/sharp-uniform-convexity-and-smoothness-inequalities-for-trace-nor/) supply background. The earlier projection argument in this project fixes inputs one color group at a time. We believe the recursive split, which preserves the original upper bounds on marginals, gives a new growth range for the exactly-one estimate and a new compound Poisson description even with possible escape to infinity. This addresses a restricted case of [Kahn’s problem](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=122).
 
+### Group occupancy rates
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Normal approximation for group counts](results/occupancy/README.md)
+
+[Janson, Problem 6.9](https://arxiv.org/pdf/1702.06396#page=18) concerns the vertex count in edge-exchangeable graphs. See [Eriksson](https://arxiv.org/abs/2501.09511v2) for a sufficient condition. [Evidence Press, 11 December 2026, Theorems 1 and 2](https://www.evidencepress.org/releases/when-discoveries-come-in-groups/) reports a general central limit theorem including this case and explicitly identifies a rate as future work. [Hwang and Janson](https://arxiv.org/abs/math/0604397) obtain a local theorem in ordinary urns. We believe the Kolmogorov bound $CB^2/\sigma$ for iid sets of size at most $B$, uniform in the law and in fixed or Poisson sample size, is new. The assertion of optimality concerns the dependence on $\sigma$ at fixed $B$.
+
+### Vacancy polynomials
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Vacancy polynomials](results/occupancy/ZERO.md)
+
+Complex zeros as a tool for normal approximation are established. See [Michelen and Sahasrabudhe](https://arxiv.org/abs/1908.09020) and [the cumulant survey](https://arxiv.org/abs/2102.01459). We believe the specific nonvanishing polydisc of order $1/B$ for vacancy indicators of arbitrary independent set-valued observations, including different row laws, is new. The proof controls the complex conditional probability of avoiding a label one row at a time.
+
+### Frequencies in groups
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Frequency counts](results/occupancy/FREQUENCIES.md)
+
+[Barbour and Gnedin](https://arxiv.org/abs/0809.4387) study joint small counts in ordinary infinite urns. [Barbour](https://arxiv.org/abs/0902.0879) gives translated Poisson approximations there, including point probability estimates. See also [the uniform multinomial result](https://arxiv.org/abs/1202.0909). We believe the inverse-standard-deviation bound for arbitrary fixed signed combinations with iid bounded groups is new. The key extra issue is cancellation between different labels when each group contains several labels.
+
+### Joint occupancy approximation
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Joint frequency counts](results/occupancy/JOINT.md)
+
+[Barbour and Gnedin](https://arxiv.org/abs/0809.4387) prove joint approximation for several individual frequencies in the ordinary infinite urn scheme. The [group central limit theorem](https://www.evidencepress.org/releases/when-discoveries-come-in-groups/) concerns the distinct count and separately a prediction statistic. We believe the uniform convex-set estimate for the joint distinct and frequency vector in the group model, including all projections with positive minimum variance, is new. The constants depend on the maximum frequency and row size. This is a distribution-function estimate with no lattice hypothesis.
+
+### Predictable variation under limited reuse
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Read-$k$ sums](results/occupancy/MARTINGALE.md)
+
+[Evidence Press, Theorem 8](https://www.evidencepress.org/releases/when-discoveries-come-in-groups/) reports a qualitative Lindeberg theorem with bounded reuse and a comparison of variances. The martingale approximation theorem we use is classical, as stated by [Mourrat, Theorem 1.1](https://arxiv.org/pdf/1103.5050#page=2). We believe the quantitative estimate from deleting all users of each input in the predictable quadratic variation is new. It is for bounded scores and can be ineffective under strong cancellation.
+
+### Parity in local vertex counts
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Local vertex counts](results/occupancy/PARITY.md)
+
+[Evidence Press, Proposition 3](https://www.evidencepress.org/releases/when-discoveries-come-in-groups/) exhibits an always-even vertex count and proposes a lattice adjustment as further work. [Dolgopyat and Hafouta](https://arxiv.org/abs/2011.14852) already treat modular terms for independent bounded integer summands. We believe the parity-only formula for fixed-size samples from fixed edge laws with bounded components after finitely many vertex deletions, and the span-one edge law with two persistent positive weights, are new. The conditioning step compares point probabilities by splitting the tail variance. General unbounded components remain outside the result.
+
+### Components at sampling scale
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Components at sampling scale](results/occupancy/ACTIVE.md)
+
+The [lattice question](https://www.evidencepress.org/releases/when-discoveries-come-in-groups/) concerns a fixed edge law. The [independent summand results](https://arxiv.org/abs/2011.14852) do not directly condition on the total sample size. We believe the quantitative reduction by removing high-intensity vertices and negligible edges gives a new sufficient condition for parity-adjusted local limits. It can apply to a connected graph even when no finite vertex deletion leaves bounded components.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)

@@ -18,6 +18,8 @@ For [exactly one rare label](results/rare-events/README.md#verification), the Le
 
 For [rare counts with limited input reuse](results/rare-counts/README.md#verification), the Lean module proves a finite estimate for summing projected martingale energies. The probability and limit arguments are written. The two exact scripts exercise the projections, the orthogonal graph expansion and its matching terms.
 
+For [group counts](results/occupancy/README.md#verification), the formal result is the one-row contraction for complex weights. Three scripts check the tilt, variance terms and frequency estimates on finite examples. The zero-free induction, variance comparisons, martingale and normal approximation results are written.
+
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Version history](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 
 The [finite-prime test](results/totient-tangents/README.md) is a written rederivation. The [Hankel note](results/hankel-folding/README.md) distinguishes the regular and variable cases. From its directory, run `python3 -B check.py` with Python 3.9 or later to test 543,744 shifted determinants. Both notes state their prior work.

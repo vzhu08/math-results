@@ -156,6 +156,17 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Strong FKG equality and approximate separation](results/rare-counts/EQUALITY.md) | Written proof for finite products. | [Believed novel](PRIOR-WORK.md#branches-at-equality) |
 | [Growing reuse by recursive splitting](results/rare-counts/SPLIT.md) | Written proof using relative entropy and a stronger projection estimate. | [Believed novel](PRIOR-WORK.md#recursive-splitting-of-rare-indicators) |
 
+## [Normal approximation for group counts](results/occupancy/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Vacancy polynomials](results/occupancy/ZERO.md) | Written induction and [Lean row contraction](results/occupancy/Tilt.lean). | [Believed novel](PRIOR-WORK.md#vacancy-polynomials) |
+| [Frequency counts](results/occupancy/FREQUENCIES.md) | Written proof and [variance checks](results/occupancy/check_frequencies.py). | [Believed novel](PRIOR-WORK.md#frequencies-in-groups) |
+| [Joint frequency counts](results/occupancy/JOINT.md) | Written proof and [projection checks](results/occupancy/check_joint.py). | [Believed novel](PRIOR-WORK.md#joint-occupancy-approximation) |
+| [Read-$k$ scores](results/occupancy/MARTINGALE.md) | Written proof using a predictable covariance estimate. | [Believed novel](PRIOR-WORK.md#predictable-variation-under-limited-reuse) |
+| [Local vertex counts](results/occupancy/PARITY.md) | Written Fourier proof and span-one example. | [Believed novel](PRIOR-WORK.md#parity-in-local-vertex-counts) |
+| [Components at sampling scale](results/occupancy/ACTIVE.md) | Written quantitative reduction and infinite path example. | [Believed novel](PRIOR-WORK.md#components-at-sampling-scale) |
+
 ## [Sums of adjacent products](results/sun-products/README.md)
 
 | Result | Evidence | Novelty |
