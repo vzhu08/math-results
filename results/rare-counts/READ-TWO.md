@@ -1,5 +1,10 @@
 # Rare indicators with at most two uses of each input
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Let $I_1,\ldots,I_n$ be indicators on a finite product of independent
 inputs. Each input may enter at most two of the functions. No
 monotonicity is required. Write

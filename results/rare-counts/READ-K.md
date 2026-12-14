@@ -1,5 +1,13 @@
 # A law of small numbers with bounded input multiplicity
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the classification of the count limits under bounded input reuse is new.
+See the [dated comparison](../../PRIOR-WORK.md#limits-under-bounded-reuse).
+
 Suppose $I_1,\dots,I_n$ are indicators of functions of independent
 inputs. Each input is read by at most $k$ indicators. There is no
 restriction on the number of inputs of one function, on the number of

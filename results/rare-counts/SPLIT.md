@@ -1,5 +1,10 @@
 # A larger range of input multiplicities by recursive splitting
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Keep the setting of [the count limit theorem](READ-K.md). In particular
 the indicators are arbitrary functions of independent inputs, and each
 input is read by at most $k$ labels. Let $L=\log(1/\epsilon)$ where

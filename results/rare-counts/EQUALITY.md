@@ -1,5 +1,10 @@
 # Equality and approximate separation in the strong FKG inequality
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Use a partition of the Boolean cube into bottom $D$, top $U$ and
 branches $S_i$, with a monotone map to this order. In particular
 distinct branches are incomparable. Use independent coordinates
