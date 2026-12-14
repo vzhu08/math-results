@@ -238,3 +238,6 @@ proving the third assertion.
 The [exact finite checks](check_seventh.py) test local roots,
 twists, Möbius counts and repeated classes. The asymptotics
 and the [fixed-class count](SEVENTH.md) are written proofs.
+
+We believe the count of different classes at these height cutoffs
+is new. See the [comparison](../../PRIOR-WORK.md#seventh-term-counts).

@@ -268,3 +268,6 @@ least five in $k$. The large-prime injection is a proof obligation
 even if no examples need it. The check includes the rank-14
 witness and excludes $U_7(2,-1)$ from the largest-prime assertion,
 which was made only for $d>1$.
+
+We believe the uniform index bound is new. See the
+[dated comparison](../../PRIOR-WORK.md#lucas-index-bound).

@@ -154,3 +154,6 @@ infinite exceptional set. The pointwise argument only bounds the
 second-largest degree in terms of the target. Both arguments here
 are written proofs, with the named literature inputs. The shifted
 square verification is separate.
+
+We believe the sublogarithmic multiplicity bound is new. See the
+[comparison](../../PRIOR-WORK.md#residue-multiplicities).

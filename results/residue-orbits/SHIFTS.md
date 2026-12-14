@@ -150,3 +150,7 @@ Run `python3 check_shifts.py` with Python 3.8 or newer. It checks
 50,000 terms, 597 whole residue sets by direct divisibility, both
 exceptional square terms and the two omitted triples. These are
 finite tests separate from the proof.
+
+We believe the exclusion of both shifts at all indices from four
+on, for this parameter family, is new. See the [prior work](../../PRIOR-WORK.md#shifted-lucas-terms)
+and the [formal checks](README.md#verification).

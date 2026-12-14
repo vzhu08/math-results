@@ -191,3 +191,6 @@ Restricting to subintervals gives the asserted distribution.
 The proof is conditional only on the existence of a seed in
 the specified class. It supplies no test of positive rank for
 an arbitrary twist and no uniform estimate in $d$.
+
+We believe the distribution law for each represented class in
+this family is new. See the [comparison](../../PRIOR-WORK.md#seventh-term-counts).
