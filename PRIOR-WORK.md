@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Eulerian orientations
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Project](results/eulerian-orientations/README.md)
+
+[Srimani, Verstraete and Yang, v1](https://arxiv.org/pdf/2611.29726v1#page=4) give a polynomial correction for simple regular graphs with exponent at most 1/4 via their simple-cycle bound. Their [concluding question](https://arxiv.org/pdf/2611.29726v1#page=26) asks for the order √(n/log n) on all regular pseudographs with any positive constant for each fixed even degree at least four. We believe this uniform order bound is new. The proposed proof uses their spectral estimate and the classical circuit-partition identity, carrying disjoint marked cycles across several scales. We reserve judgment on separate priority for the general moment and variable-degree extensions. The specific constant in Conjecture A is still missing.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)
