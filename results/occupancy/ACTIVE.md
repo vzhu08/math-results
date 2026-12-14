@@ -18,7 +18,7 @@ Then $\delta_n\to0$. With the notation of the parity theorem the
 error on the left of (1), for fixed sample size, is
 
 $$
- O_{C,K}\left(\sigma^{-1}+\sqrt{\delta_n}+n^{-1/2}\right)
+ O_{C,K}\left(\sigma^{-1}+\delta_n+n^{-1}\right)
 $$
 
 as $\sigma\to\infty$. For Poisson samples it is $O_{C,K}(1/\sigma)$.
@@ -30,7 +30,7 @@ For a fixed law every edge of positive probability eventually has
 both endpoints removed, so dominated convergence gives the assertion
 about $\delta_n$. Use the number removed as a deterministic offset.
 In both sampling designs this modified count agrees with the actual
-one except with probability $O_C(n^{-3})$: at most $2n$ removed
+one except with probability $O_C(n^{-3})$. At most $2n$ removed
 vertices each have miss probability at most $n^{-8}$, and the
 expected number of discarded observations is at most $C n^{-3}$.
 The difference also has $L^2$ norm $O_C(n^{-3/2})$, by summing the
@@ -47,13 +47,33 @@ restoring the small error. The count's variance can even be bounded
 by $2Kn\delta_n$ before restoring the error.
 
 For the modified fixed count take the empty outcome as the entire
-core in equation (4) of [the parity proof](PARITY.md). The weight
-has bounded supremum and its difference from one has $L^2$ norm
-$O(\sqrt{\delta_n}+n^{-1/2})$. Bounded supremum ensures divergent
-fixed variance implies divergent Poisson variance, by centering at
+core in equation (4) of [the parity proof](PARITY.md). We can sharpen
+that estimate at the mode. With $M$ the Poisson number of nonempty
+outcomes of mean $n\delta_n$, the weight has bounded supremum and
+
+$$
+ |w(M)-1|\le C\left(\delta_n+
+                \frac{1+|M-n\delta_n|^2}{n}\right).
+$$
+
+Indeed set $h=n(1-\delta_n)$, which is at least $n/2$ eventually.
+For the Poisson mass $p_h$ the first difference at the integer
+nearest $h$ is $O(n^{-3/2})$ by the adjacent mass ratio and the
+maximum mass bound. All second differences are $O(n^{-3/2})$ by
+integrating $|1-e^{it}|^2 e^{-h(1-\cos t)}$ on $[-\pi,\pi]$.
+Sum these bounds from the nearest integer and use the same Stirling
+estimate at that integer and denominator of order $n^{-1/2}$ as
+before. Thus $\|w-1\|_2=O(\delta_n+n^{-1})$ by the central fourth
+moment $3(n\delta_n)^2+n\delta_n$.
+
+Since the weight is bounded, divergent fixed variance implies
+divergent Poisson variance, by centering at
 the Poisson mean. The same split into two variance blocks shows
 that the pointwise difference times the Poisson standard deviation
-is $O_K(\sqrt{\delta_n}+n^{-1/2})$. Cauchy–Schwarz and the fourth
+is $O_K(\delta_n+n^{-1})$. Use
+$|M-\mathbb E M|^2\le2\sum_{j=1}^2|M_j-\mathbb E M_j|^2$,
+the point mass bound on the other block, and the sum of the
+two block variances $n\delta_n$. Cauchy–Schwarz and the fourth
 moment bound there give that same order for the change of parity
 probabilities, the standardized mean shift and the relative change
 in standard deviation. The normal density is uniformly Lipschitz
