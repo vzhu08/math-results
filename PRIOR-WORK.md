@@ -14,9 +14,9 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ### Eulerian orientations
 
-**Believed novel** · 2026-12-14 · Moderate confidence · [Project](results/eulerian-orientations/README.md)
+**Believed novel** · 2026-12-14 · Moderate confidence · [Project](results/eulerian-orientations/README.md) · [Numerical bound](results/eulerian-orientations/CONJECTURE-A.md)
 
-[Srimani, Verstraete and Yang, v1](https://arxiv.org/pdf/2611.29726v1#page=4) give a polynomial correction for simple regular graphs with exponent at most 1/4 via their simple-cycle bound. Their [concluding question](https://arxiv.org/pdf/2611.29726v1#page=26) asks for the order √(n/log n) on all regular pseudographs with any positive constant for each fixed even degree at least four. We believe this uniform order bound is new. The proposed proof uses their spectral estimate and the classical circuit-partition identity, carrying disjoint marked cycles across several scales. We reserve judgment on separate priority for the general moment and variable-degree extensions. The specific constant in Conjecture A is still missing.
+[Srimani, Verstraete and Yang, v1](https://arxiv.org/pdf/2611.29726v1#page=4) obtain a polynomial improvement for simple regular graphs and propose a numerical lower bound for regular pseudographs. Their [first concluding question](https://arxiv.org/pdf/2611.29726v1#page=26) asks for the same square-root order with any positive constant. Version 1 addressed that question. We believe the uniform lower bound in version 2 with coefficient √(d/2) times the one in Conjecture A is new. The proof is a proposal. It uses their spectral estimate, the classical circuit-partition identity and the circle-of-zeros and graph-limit approach of [Bencs, Borbényi and Csikvári](https://arxiv.org/pdf/2205.06565). We reserve judgment on separate priority for the general moment and variable-degree extensions. The universal optimum could still exceed our bound.
 
 ### Sparse graph alignment
 
@@ -69,6 +69,12 @@ We believe the extension to independently chosen folding signs is new. The seven
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Free Eulerian ports
+
+**Screened** · 2026-12-14 · [Port correlations](results/eulerian-orientations/PORTS.md)
+
+The proof uses a two-copy correlation argument in the spirit of [Ginibre inequalities](https://link.springer.com/article/10.1007/s10955-024-03378-6) and the pairing expansion in [Srimani, Verstraete and Yang](https://arxiv.org/pdf/2611.29726v1#page=8). It gives log-supermodularity in the edge strengths of a balanced port model and a finite obstruction to replacing one product by a sum of three. We reserve judgment on priority. This is a separate result from the lower bound on orientations.
 
 ### Common forests
 

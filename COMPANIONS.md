@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Eulerian orientations](results/eulerian-orientations/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A stronger coefficient than Conjecture A](results/eulerian-orientations/CONJECTURE-A.md) | Proposed proof, [formal lemmas](results/eulerian-orientations/README.md#verification) and [finite tests](results/eulerian-orientations/check_colors.py) | [Believed novel](PRIOR-WORK.md#eulerian-orientations) |
+| [Correlations at free ports](results/eulerian-orientations/PORTS.md) | Written argument and [exact tests](results/eulerian-orientations/check_ports.py) | [Screened](PRIOR-WORK.md#free-eulerian-ports) |
+
 ## [Random graph alignment](results/graph-alignment/README.md)
 
 | Result | Evidence | Novelty |

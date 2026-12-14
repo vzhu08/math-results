@@ -4,13 +4,26 @@ Vincent Zhu · Research direction
 
 Mathematical development and writing with OpenAI GPT-6.3 Astra · 14 December 2026
 
-**Version 1 · Proposed proof.** The bound below gives the order
-asked for in the first concluding question of Srimani, Verstraete
-and Yang. Their proposed numerical constant remains open here.
-We believe the universal square-root correction up to a positive
-constant is new. See the [dated comparison](../../PRIOR-WORK.md#eulerian-orientations)
-and the [scope of the checks](#verification).
+**Version 2 · Proposed proof.** For each fixed even $d\ge4$, the
+[new numerical bound](CONJECTURE-A.md) gives every $d$-regular
+pseudograph a factor of at least
 
+$$
+(1-o(1))e^{-\gamma/2}\sqrt{\frac{\pi d n}{4\log_{d-1}n}}
+$$
+
+above Schrijver’s lower bound. We believe this uniform coefficient,
+$\sqrt{d/2}$ times that in [Conjecture A](https://arxiv.org/pdf/2611.29726v1#page=4),
+is new. See the [dated comparison](../../PRIOR-WORK.md#eulerian-orientations)
+and [scope of the checks](#verification). The best coefficient is open.
+
+The [numerical argument](CONJECTURE-A.md) uses a [length penalty](PENALTY.md)
+and a [two-color calculation](COLORS.md) with a [tree limit](PRESSURE.md).
+A separate [port correlation inequality](PORTS.md) has its own
+[comparison](../../PRIOR-WORK.md#free-eulerian-ports).
+
+The proof below is the first version’s general moment argument.
+It applies even to graphs with varying degrees.
 A local pairing can close a circuit or leave it visible in a
 smaller graph. Our argument keeps track of both possibilities.
 It transmits an entire family of short cycle packings to the
@@ -276,7 +289,7 @@ would require a sharper estimate, particularly for the final scales.
 ## Verification
 
 The graph theorem is a written argument. The finite checks and
-the formal lemma below provide separate tests of two steps.
+the formal lemmas below test individual steps.
 Vincent Zhu directed the research. OpenAI GPT-6.3 Astra developed
 the proof, wrote the note and checkers and performed the local
 checks. There has been no independent peer review.
@@ -302,6 +315,29 @@ quantity $F(n)\exp(-4C/\log n)$ is bounded below by its value at $t$.
 Lean assumes positivity and this proof's one-step estimate for $F$.
 The pairing, spectral and packing estimates are outside that lemma.
 
+For version 2, also run `python3 -B check_colors.py` and
+`python3 -B check_ports.py`. The [color check](check_colors.py)
+compares exact sums for 88,200 assignments on ten graphs.
+The [port check](check_ports.py) tests 61,983 inequalities in
+948 systems and gives the four-point counterexample.
+
+Two further lemmas are in [CircuitChecks.lean](CircuitChecks.lean).
+
+* `CircuitDisk.contract` proves the scalar Asano contraction used
+  to [locate zeros](PRESSURE.md#a-circle-argument). It tests
+  opposite interior points and uses the parallelogram identity.
+* `CircuitBessel.ratio_antitone` compares the two functions in
+  [the limit argument](COLORS.md#passing-to-the-limit). For a
+  subsolution $f$ and a positive solution $g$ of
+  $xg''+g'=xg$, the derivative of $x(f'g-fg')$ is nonpositive.
+  It follows that $f/g$ is nonincreasing on the positive ray,
+  including zero by continuity. With $g=I_0$, the series in
+  the note gives the differential equation and positivity.
+  The formal statement assumes the derivative relations.
+
+The graph estimates and the identification of the limiting
+differential inequality are written arguments.
+
 With [elan](https://github.com/leanprover/elan) installed, use the
 [pinned Lean 4.36.0 toolchain](lean-toolchain) and
 [mathlib revision](lakefile.toml). Both commands should exit successfully.
@@ -311,5 +347,5 @@ lake exe cache get
 sh check-lean.sh
 ```
 
-The [script](check-lean.sh) builds the module, exports the theorem
-and replays it in the Lean kernel.
+The [script](check-lean.sh) builds the modules, exports the three
+theorems and replays them in the Lean kernel.
