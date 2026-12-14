@@ -16,6 +16,12 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Orientation concentration and marked lengths](results/eulerian-orientations/SATURATION.md) | Written argument using the numerical bound and the first moments | [Believed novel](PRIOR-WORK.md#orientation-concentration) |
 | [Conditional limits for ranked circuit sizes](results/eulerian-orientations/ROUTING.md) | Written argument and [projection tests](results/eulerian-orientations/check_routing.py) | [Believed novel](PRIOR-WORK.md#conditional-circuit-sizes) |
 
+## [Ternary distance-three triangles](results/ternary-triangles/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Two construction tests](results/ternary-triangles/OBSTRUCTIONS.md) | Finite obstruction and [exact checker](results/ternary-triangles/check_obstructions.py) | [Screened](PRIOR-WORK.md#ternary-construction-tests) |
+
 ## [Random graph alignment](results/graph-alignment/README.md)
 
 | Result | Evidence | Novelty |

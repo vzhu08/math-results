@@ -36,6 +36,18 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 The two Poisson–Dirichlet laws are classical for unconstrained permutations and pairs of matchings. [Benassi and Ueltschi, §§4–5](https://arxiv.org/pdf/1807.06564#page=9) discuss related predictions and correlation results for random wire models. We believe the conditional limit of the whole ranked list for the stated regular graph laws, including greedy graphs, is new. The graph is held fixed when resampling the local transitions. The directed result after sampling a uniform orientation also holds with that orientation fixed, under the indicated girth conditions. The proof uses the [Larsen–Shalev character bound](https://arxiv.org/pdf/2411.04347v4#page=5) and the classical [perfect matching scheme](https://arxiv.org/pdf/2510.17135v2#page=1). This does not settle the corresponding problems on a lattice.
 
+### Ternary triangles
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Ternary distance-three triangles](results/ternary-triangles/README.md)
+
+[Csajbók, Mukkamala and Nagy, v1, Proposition 2.6](https://arxiv.org/pdf/2610.32789v1#page=7) give the asymptotic density upper bound 5/27 using a nine-word clique and counts near coordinate lines. We believe the improved coefficient 311/1944 is new. We use their clique, matching structure in typical sections and a finite certificate that scores triples of coordinate labels. This is a partial step toward the [vanishing-density question](https://arxiv.org/pdf/2610.32789v1#page=18). The paper's logarithmic lower construction is compatible with both upper bounds.
+
+### Ternary construction tests
+
+**Screened** · 2026-12-14 · [Construction tests](results/ternary-triangles/OBSTRUCTIONS.md)
+
+The [linear restriction in CMN](https://arxiv.org/pdf/2610.32789v1#page=17) leaves affine-line triangles. Finite-field constructions for [daisies](https://arxiv.org/abs/2401.16289) suggest testing transversality in other cubes. The note excludes two specific shortcuts by a binary rank computation and a three-coordinate example. We reserve judgment on independent novelty for these tests.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)

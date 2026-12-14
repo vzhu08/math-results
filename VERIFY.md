@@ -2,6 +2,8 @@
 
 The [Eulerian orientation checks](results/eulerian-orientations/README.md#verification) cover finite marking, color, port, path and routing identities. Lean checks an induction, a disk contraction and a differential comparison. The graph estimates including the conditional limit theorems and the proposed proof of Conjecture A are written.
 
+The [ternary density certificate](results/ternary-triangles/README.md#verification) checks two inequalities on finite sections using integers. The proof also supplies two Lean lemmas, on paths in coordinate graphs and on the polynomial for independent labels. The enumeration and the remaining asymptotic argument are outside Lean.
+
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Version history](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 
 The [finite-prime test](results/totient-tangents/README.md) is a written rederivation. The [Hankel note](results/hankel-folding/README.md) distinguishes the regular and variable cases. From its directory, run `python3 -B check.py` with Python 3.9 or later to test 543,744 shifted determinants. Both notes state their prior work.
