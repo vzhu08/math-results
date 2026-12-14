@@ -1,5 +1,10 @@
 # Joint normal approximation for group occupancy counts
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Use the [group model and notation](FREQUENCIES.md). Fix $B$ and
 $r\ge1$. Form the vector $Y$ consisting of **minus** the number
 of distinct labels and the counts of labels occurring exactly

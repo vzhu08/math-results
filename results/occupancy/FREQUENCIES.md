@@ -1,5 +1,10 @@
 # Counts at specified frequencies in group samples
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Take iid random subsets of a countable alphabet, each of size at most
 a fixed $B$. Let $N_i$ be the number of sampled rows containing label
 $i$. Use $n$ rows or an independent Poisson number of rows of mean $n$.

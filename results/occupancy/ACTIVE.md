@@ -1,5 +1,10 @@
 # Reducing to the components at the sampling scale
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 The [parity-corrected local theorem](PARITY.md) extends to some
 connected graphs of unbounded size even when every finite vertex
 deletion leaves an infinite component. Here is a test for a fixed

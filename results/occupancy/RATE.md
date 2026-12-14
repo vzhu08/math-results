@@ -1,5 +1,13 @@
 # Optimal normal approximation for the number of distinct labels
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
+We believe the uniform inverse-standard-deviation rate for bounded groups is new.
+See the [dated comparison](../../PRIOR-WORK.md#group-occupancy-rates).
+
 Each observation is a random subset of a countable alphabet with
 at most $B\ge1$ elements. Take $n$ independent observations from
 a single law, or an independent Poisson number of observations of

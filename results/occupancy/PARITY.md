@@ -1,5 +1,10 @@
 # A parity correction for local vertex counts
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Sample iid edges from a **fixed** probability law on unordered pairs
 of distinct vertices of a countable graph. Suppose each connected
 component of the support graph has at most $K$ vertices. Write $S$

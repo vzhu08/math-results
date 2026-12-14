@@ -1,5 +1,10 @@
 # A quantitative martingale bound for read-$k$ sums
 
+**Vincent Zhu** · Research direction · 14 December 2026
+
+OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
+See the [project page](README.md) for the scope of verification.
+
 Let centered bounded real scores $f_i$ depend on sets $S_i$ of
 independent inputs with each input used at most $k$ times. Write
 $|f_i|\le b$, $F=\sum_i f_i$, $\sigma^2=\operatorname{Var} F>0$
