@@ -1,5 +1,7 @@
 # A three-replica induction that does not close
 
+See the [prior-work comparison](../../PRIOR-WORK.md#three-replica-obstruction). We reserve priority.
+
 For three events the conjecture in
 [Lieb–Sahi](https://arxiv.org/pdf/2107.09838v2) is equivalent
 to nonnegativity of

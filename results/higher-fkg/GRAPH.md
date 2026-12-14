@@ -1,5 +1,7 @@
 # Higher FKG inequalities on sparse graphs
 
+We believe [the all-order graph theorem](../../PRIOR-WORK.md#higher-correlations-on-sparse-graphs) is new.
+
 Lieb and Sahi, [arXiv:2107.09838v2, Conjecture 1.1](https://arxiv.org/pdf/2107.09838v2),
 ask for nonnegativity of
 $$

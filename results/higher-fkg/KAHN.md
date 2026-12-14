@@ -1,5 +1,7 @@
 # Quantitative independence for limits of increasing maps
 
+We believe [the dimension-free estimate](../../PRIOR-WORK.md#independence-in-the-ui-closure) is new.
+
 For increasing events $A,B,C$ use lower-case letters for
 probabilities and put
 $$
