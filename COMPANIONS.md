@@ -142,6 +142,12 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Higher correlations on sparse graphs](results/higher-fkg/GRAPH.md) | Written induction with [formal switch algebra](results/higher-fkg/Higher.lean) and [exact checks](results/higher-fkg/check_graph.py). | [Believed novel](PRIOR-WORK.md#higher-correlations-on-sparse-graphs) |
 | [Failure of a three-replica induction](results/higher-fkg/PROFILES.md) | [Integer enumeration](results/higher-fkg/check_profiles.py) for an exchangeable test law. | [Screened](PRIOR-WORK.md#three-replica-obstruction) |
 
+## [Exactly one rare label](results/rare-events/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Directed thinning](results/rare-events/THINNING.md) | [Lean induction](results/rare-events/Thinning.lean) and written extension by composition. | [Believed novel](PRIOR-WORK.md#directed-thinning) |
+
 ## [Sums of adjacent products](results/sun-products/README.md)
 
 | Result | Evidence | Novelty |

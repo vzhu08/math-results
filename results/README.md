@@ -26,6 +26,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 |---|---|---|---|
 | [Sliding occupation counts](sliding-windows/README.md) | Uniform lower bound $\gamma/(20mn)$ on the projected count gap. Includes sparse and periodic kernels. The exact infimum remains open for three or more states. | [Proof](sliding-windows/UNIVERSAL.md) and [partial Lean and checks](sliding-windows/README.md#verification) | [Believed novel](../PRIOR-WORK.md#uniform-window-gaps) |
 | [Limits of covariance tests](higher-fkg/README.md) | A neighborhood of three-bit laws passes the matrix test but contains no limit of increasing images of independent bits. Proposed counterexample to Gladkov's Conjecture 5.5.1. | [Argument](higher-fkg/CUBE.md) and [partial Lean and checks](higher-fkg/README.md#verification) | [Believed novel](../PRIOR-WORK.md#neighborhood-realizability) |
+| [Exactly one rare label](rare-events/README.md) | Kahn’s sharp asymptotic for monotone CNFs of sublogarithmic clause width, with a bound in terms of the probability of avoiding all labels. | [Argument](rare-events/ONE.md) and [Lean thinning and checks](rare-events/README.md#verification) | [Believed novel](../PRIOR-WORK.md#one-rare-increasing-event) |
 
 ## Automata and sequences
 

@@ -162,6 +162,18 @@ The stopped Carleson–Hardy estimate of [Xiang and Zhang, §6](https://arxiv.or
 
 [Gladkov and Zimin](https://www.math.ucla.edu/~gladkovna/Papers/Induction_hypercube_inequalities.pdf) study induction via pair comparisons on product cubes. [Lieb and Sahi](https://arxiv.org/pdf/2107.09838v2) give a different induction for two coordinates. We found no earlier instance of this nine-orbit obstruction. The failed closure property is a proposed intermediate step specific to this investigation. We reserve priority on this observation.
 
+### One rare increasing event
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Exactly one rare label](results/rare-events/README.md)
+
+[Zhao, EMS Problem 242](https://euromathsoc.org/magazine/articles/38) gives an elementary bound tending to one half. [Gladkov's dissertation, Conjecture 5.5.2](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=122) records Kahn's sharp conjecture. [Fox, Kwan and Sauermann, Theorem 1.10 and Lemma 3.4](https://arxiv.org/pdf/1905.12142#page=9) already give the limiting constant for counting individual monomials on iid inputs of vanishing bias. Their exposure argument inspired the use of deferred coordinates. We believe the weighted pivot bound with the sharp limiting avoidance curve for sublogarithmic clause width, arbitrary input biases and overlapping labels is new. The new step controls multiple marks for a single label using its first activation. The unrestricted conjecture remains open.
+
+### Directed thinning
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Thinning under a decreasing test](results/rare-events/THINNING.md)
+
+[Ellis, Keller and Lifshitz, §1](https://arxiv.org/pdf/1702.01675#page=4) review the classical biased edge-isoperimetric bound, which gives the homogeneous unconditioned power comparison by integration. We believe the estimate retaining the original joint mass with a decreasing test on the unthinned vector for arbitrary biases is new. Harris applied just to the two levels would generally give a weaker product bound.
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)
