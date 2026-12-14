@@ -16,6 +16,8 @@ For [limits of covariance tests](results/higher-fkg/README.md#verification), the
 
 For [exactly one rare label](results/rare-events/README.md#verification), the Lean proof covers directed thinning with exponent between one and two. Composition to arbitrary exponents and the Poisson exposure argument are written. Rational checks test small products.
 
+For [rare counts with limited input reuse](results/rare-counts/README.md#verification), the Lean module proves a finite estimate for summing projected martingale energies. The probability and limit arguments are written. The two exact scripts exercise the projections, the orthogonal graph expansion and its matching terms.
+
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Version history](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 
 The [finite-prime test](results/totient-tangents/README.md) is a written rederivation. The [Hankel note](results/hankel-folding/README.md) distinguishes the regular and variable cases. From its directory, run `python3 -B check.py` with Python 3.9 or later to test 543,744 shifted determinants. Both notes state their prior work.

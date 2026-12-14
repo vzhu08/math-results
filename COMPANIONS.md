@@ -148,6 +148,14 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Directed thinning](results/rare-events/THINNING.md) | [Lean induction](results/rare-events/Thinning.lean) and written extension by composition. | [Believed novel](PRIOR-WORK.md#directed-thinning) |
 
+## [Rare counts with limited input reuse](results/rare-counts/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Poisson approximation of the read-two vector](results/rare-counts/READ-TWO.md) | Written proof and [exact Walsh checks](results/rare-counts/check_read_two.py). | [Believed novel](PRIOR-WORK.md#poisson-approximation-of-the-vector) |
+| [Strong FKG equality and approximate separation](results/rare-counts/EQUALITY.md) | Written proof for finite products. | [Believed novel](PRIOR-WORK.md#branches-at-equality) |
+| [Growing reuse by recursive splitting](results/rare-counts/SPLIT.md) | Written proof using relative entropy and a stronger projection estimate. | [Believed novel](PRIOR-WORK.md#recursive-splitting-of-rare-indicators) |
+
 ## [Sums of adjacent products](results/sun-products/README.md)
 
 | Result | Evidence | Novelty |

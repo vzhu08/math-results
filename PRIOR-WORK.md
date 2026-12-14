@@ -174,6 +174,30 @@ The stopped Carleson–Hardy estimate of [Xiang and Zhang, §6](https://arxiv.or
 
 [Ellis, Keller and Lifshitz, §1](https://arxiv.org/pdf/1702.01675#page=4) review the classical biased edge-isoperimetric bound, which gives the homogeneous unconditioned power comparison by integration. We believe the estimate retaining the original joint mass with a decreasing test on the unthinned vector for arbitrary biases is new. Harris applied just to the two levels would generally give a weaker product bound.
 
+### Limits under bounded reuse
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Rare counts with limited input reuse](results/rare-counts/README.md)
+
+[Gavinsky, Lovett, Saks and Srinivasan](https://arxiv.org/pdf/1205.1478v1#page=2) study large deviations for read-$k$ families. The standard Hölder bound also limits the jump sizes once compound Poisson convergence is available. [The compound Poisson survey](https://doi.org/10.1214/22-PS8) reviews approximation and limits for dependent summands. [Evidence Press, 11 December 2026, Theorem 8](https://www.evidencepress.org/releases/when-discoveries-come-in-groups/) reports a read-$k$ central limit theorem under a Lindeberg condition. The bounded-mean rare regime here permits persistent jumps. We believe the classification from bounded input multiplicity alone, arbitrary indicators with vanishing largest probability and bounded total mean, is new. The proof separates a group of inputs through conditional generating functions. The resulting [Kahn bound](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=122) also allows slowly growing multiplicity. It needs no bound on the number of inputs of a function or on its number of neighbors. [Our clause-width bound](results/rare-events/ONE.md) instead requires monotonicity and controls the false boundary.
+
+### Poisson approximation of the vector
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [The read-two vector](results/rare-counts/READ-TWO.md)
+
+[Arratia, Goldstein and Gordon](https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/pacs-1.pdf) discuss approximating the collection of indicators using dependence neighborhoods. [Barbour, Chen and Loh](https://user.math.uzh.ch/barbour/pub/Barbour/BChenLoh.pdf) develop compound Poisson approximation by Stein's method. We believe the total variation bound for the whole vector from two uses per input, including explicit rates from pair covariances and a power of the largest marginal, is new. A dependency graph can be complete here. Orthogonal projections isolate the weighted matching terms.
+
+### Branches at equality
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Equality and separation](results/rare-counts/EQUALITY.md)
+
+[Gladkov, Theorem 2.1](https://arxiv.org/pdf/2305.02653#page=2) proves the multi-event inequality and supplies the section identity. [Chan and Pak](https://arxiv.org/abs/2607.06275v1) study equality in Ahlswede–Daykin and ordinary FKG. The two-branch independence criterion is classical. We believe the exclusion of three occupied branches at finite-product equality by assigning minimal witnesses, together with the disjoint-projection error bound, is new. This gives no equality classification on the closure.
+
+### Recursive splitting of rare indicators
+
+**Believed novel** · 2026-12-14 · Moderate confidence · [Growing input reuse](results/rare-counts/SPLIT.md)
+
+[The read-$k$ tail bound](https://arxiv.org/abs/1205.1478) and [classical uniform convexity](https://www.researchwithrutgers.org/en/publications/sharp-uniform-convexity-and-smoothness-inequalities-for-trace-nor/) supply background. The earlier projection argument in this project fixes inputs one color group at a time. We believe the recursive split, which preserves the original upper bounds on marginals, gives a new growth range for the exactly-one estimate and a new compound Poisson description even with possible escape to infinity. This addresses a restricted case of [Kahn’s problem](https://www.math.ucla.edu/~pak/papers/Gladkov-thesis.pdf#page=122).
+
 ### Sparse graph alignment
 
 **Believed novel** · 2026-12-13 · High confidence · [Project](results/graph-alignment/README.md)
