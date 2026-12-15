@@ -86,7 +86,9 @@ The square statement is a direct application of the [classical square lists](htt
 
 ### Square coordinate tail
 
-**Believed novel** · 2026-12-14 · Moderate confidence · [An exponential-height asymptotic](results/lucas-values/TAIL.md)
+**Believed novel** · 2026-12-15 · Moderate confidence · [An exponential-height asymptotic](results/lucas-values/TAIL.md)
+
+The height-restricted estimate uses no abc input. The extension to arbitrary heights uses [OpenAI's explicit abc bound](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60) at exponent $7/6$. We checked the specialization to signed triples without replaying the external proof.
 
 The [Lucas paper, §5](https://dea.lib.unideb.hu/server/api/core/bitstreams/e470e865-75d8-4a19-b6e4-afaba9292a3c/content#page=13) treats all indices, with an interval-counting difficulty for the upper estimate in the fifth-term case. [Voutier](https://arxiv.org/abs/2610.35158) studies how many squares occur in individual Pell-type recurrences under additional hypotheses. [Heath-Brown's square sieve](https://ora.ox.ac.uk/objects/uuid%3A4d2b6b75-64f4-4c6a-ad4d-b931628aa2d7) is classical. We believe the asymptotic through the stated exponential height range for indefinite nonsplit quadratic forms with one square coordinate is new. We count distinct absolute values as the right side varies. We make no priority claim for definite forms or for the conditional implication from abc.
 

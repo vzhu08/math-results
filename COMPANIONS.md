@@ -116,7 +116,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Counting square inputs up to exponential height](results/lucas-values/TAIL.md) | Written proof and [Pell and Fourier checks](results/lucas-values/check_tail.py). Only the unrestricted extension assumes abc. | [Believed novel](PRIOR-WORK.md#square-coordinate-tail) |
+| [Counting square inputs up to exponential height](results/lucas-values/TAIL.md) | Written proof and [Pell and Fourier checks](results/lucas-values/check_tail.py). The unrestricted extension uses an external abc bound. | [Believed novel](PRIOR-WORK.md#square-coordinate-tail) |
 
 ## [Exceptional small terms in binary recurrences](results/binary-growth/README.md)
 

@@ -18,9 +18,8 @@ $$
 Thus for any fixed $\eta<1/6$, $\eta>0$, the asymptotic holds
 with a power saving up to $H=\exp(N^\eta)$. Adding **all**
 higher Lucas terms costs $O(N^{3/5})$ by [the union theorem](COUNT.md).
-The cutoff may be dropped assuming the abc conjecture, as shown
-below. An unconditional upper bound of order $N^{3/4}$ with
-no cutoff remains outside this argument.
+The last paragraph explains how the [external abc estimate](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60)
+would remove the cutoff. The sieve alone uses the stated height restriction.
 
 ## A linear square sieve with large coefficients
 
@@ -212,7 +211,7 @@ $x^2\pm y^2=\Delta(A^4\pm R^4)$ with nonzero right side. The
 [quadratic count](ROWS.md) gives $O_\epsilon(N^{2/3+\epsilon})$
 other coincidences. The bound just proved handles the rest.
 
-For clarity on the remaining issue, assume the abc conjecture
+For the unrestricted extension, use the abc estimate
 over $\mathbb Q$ in the form
 $\max(|r|,|s|,|t|)\ll_\delta\operatorname{rad}(rst)^{1+\delta}$
 for coprime nonzero $r+s=t$, for any $\delta>0$. In the only
@@ -227,11 +226,15 @@ $$
 
 since every prime of $A^2/g$ divides $A$. Thus
 $A^4/g^2\ll_{G,\delta}(A^3 N/g^3)^{1+\delta}$.
-Choosing $\delta<1/3$ gives a polynomial upper bound for $A$.
-The unconditional sieve with that polynomial cutoff would
-then give an error $O_{G,\epsilon}(N^{2/3+\epsilon})$ for
-the unrestricted count. We use this conjectural step only
-in this paragraph.
+With $\delta=1/6$, taking sixth powers gives $A^3g^9\ll_G N^7$.
+Since $g\ge1$, the sieve with this polynomial cutoff would
+give an error $O_{G,\epsilon}(N^{2/3+\epsilon})$ for the unrestricted count.
+
+**Source check, 15 December 2026.** OpenAI's [explicit abc bound](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60)
+uses positive summands. In a nonzero signed triple, rearrange the absolute
+values with the largest as the sum of the other two. This preserves
+coprimality and the radical. The unrestricted extension relies on the
+external result, which we have not replayed. The estimate (1) uses no abc input.
 
 We believe the exponential-height asymptotic for the indefinite
 nonsplit case is new. See the [dated comparison](../../PRIOR-WORK.md#square-coordinate-tail)

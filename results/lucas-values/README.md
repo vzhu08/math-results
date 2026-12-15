@@ -49,7 +49,8 @@ needs to remove exact reflections and count points on conics.
 The [two issues with an earlier upper-bound argument](COUNT.md#why-the-tail-needs-care)
 concern intermediate estimates. They do not disprove the stated
 global upper bound. Our fifth-term asymptotic without a cutoff
-uses the abc conjecture. The lower-bound expectation has no
+uses [OpenAI's abc estimate](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60), whose proof we have not replayed.
+The lower-bound expectation has no
 such dependency.
 
 We believe the [lower order for the remaining indices and the
