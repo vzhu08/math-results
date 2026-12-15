@@ -1,5 +1,9 @@
 # Checking the results
 
+## Squares of cubes
+
+In [the cube directory](results/cube-diagonals/README.md), run `python -B cube_square.py` with Python 3.8 or later. It checks the integer example, both diagonal errors of 3100545 and sample tangent identities. The density and limiting statements have written proofs only.
+
 ## Inversions and upward lengths
 
 In [the walk directory](results/kimberling-coverage/ORDER.md), run `python -B order_check.py` with Python 3.9 or later and [rises.py](results/kimberling-coverage/rises.py) alongside it. Expect 177485361 inversions at 50000 rises. This checks the rational comparisons and finite counts. The limiting arguments are written proofs.
