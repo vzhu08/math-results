@@ -1,5 +1,7 @@
 # Versions and citation
 
+**Kimberling coverage, version 1, 15 December 2026.** The [rise-sum criterion](https://github.com/vzhu08/math-results/blob/e478d6e6c60ab2bb6063edc70baf659b33b7040f/results/kimberling-coverage/README.md) gives a finite estimate on missing positions. Three Lean lemmas check the inequalities under explicit counting hypotheses. The required liminf bound remains open. See the [comparison](PRIOR-WORK.md#rise-sums).
+
 **December 15 studies, version 1, 15 December 2026.** The [permanent study index](https://github.com/vzhu08/math-results/blob/15a032b2b407c50d6aef7a54ca239827e2f16e26/VERIFY.md#december-15-studies) links nine results pages, eleven companions and three observations from the eight-hour investigation. The [verification guide](https://github.com/vzhu08/math-results/blob/15a032b2b407c50d6aef7a54ca239827e2f16e26/VERIFY.md#december-15-proof-projects) identifies subsequent formal work and the limits of all five Lean projects. The [source comparisons](https://github.com/vzhu08/math-results/blob/15a032b2b407c50d6aef7a54ca239827e2f16e26/PRIOR-WORK.md#december-15-studies) credit earlier proofs. The two restricted-run tableau conclusions remain proposed proofs.
 
 **Comparison update, 15 December 2026.** The [progression coloring comparison](PRIOR-WORK.md#progression-colorings) records a stronger unverified claim and revises the assessment to screened. The [unequal-radius proof](https://github.com/vzhu08/math-results/blob/ecc3411298c6e5b203a184712b41661cb3d7d774/results/progression-coloring/ADAPTIVE.md) is unchanged.
