@@ -123,7 +123,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Uniform growth near rational directions](results/binary-growth/WINDING.md) | Written bound on the common divisor of the index minus one and the winding number. | [Believed novel](PRIOR-WORK.md#rational-directions-in-a-binary-recurrence) |
-| [An abc criterion for growth](results/binary-growth/ABC.md) | Conditional deduction with a [Lean norm estimate](results/binary-growth/NormBound.lean). | [Screened](PRIOR-WORK.md#an-abc-criterion-for-growth) |
+| [An abc criterion for growth](results/binary-growth/ABC.md) | [External abc input](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60) and local conditional [Lean norm estimate](results/binary-growth/NormBound.lean). | [Screened](PRIOR-WORK.md#an-abc-criterion-for-growth) |
 
 ## [Sliding occupation counts](results/sliding-windows/README.md)
 

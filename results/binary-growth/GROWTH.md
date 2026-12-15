@@ -41,10 +41,10 @@ constants below are absolute and effectively computable.
 
 The third assertion is proved in [ARCS](ARCS.md). The conjecture
 would exclude strict failures beyond a threshold depending only
-on the initial pair. We count equality too. The general question
-remains open. See [WINDING](WINDING.md) for a uniform bound near
+on the initial pair. We count equality too. This argument allows
+one exception. See [WINDING](WINDING.md) for a uniform bound near
 rational directions and [the abc reduction](ABC.md)
-for a conditional result. Zero terms alone are already covered
+for a deduction using an external result. Zero terms alone are already covered
 by Theorem 2.1 of the source.
 
 ## Cutting off the index

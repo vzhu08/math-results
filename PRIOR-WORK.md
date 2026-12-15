@@ -104,7 +104,9 @@ The nonreal argument in [Hajdu and Tijdeman, §5](https://arxiv.org/pdf/2408.049
 
 ### An abc criterion for growth
 
-**Screened** · 2026-12-14 · [An abc criterion for growth](results/binary-growth/ABC.md)
+**Screened** · 2026-12-15 · [An abc criterion for growth](results/binary-growth/ABC.md)
+
+OpenAI's [December 11 manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/README.md) and [Lean theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60) state a bound for all positive exponent increments. Taking $1/6$ supplies the required input. The application to binary recurrences is a separate deduction. The external development has not been replayed here.
 
 The [growth question after Theorem 2.3](https://link.springer.com/article/10.1007/s11139-025-01269-2) is unconditional. Here an instance of the [classical abc conjecture](https://www.math.columbia.edu/~goldfeld/ABC-Conjecture.pdf) at exponent $7/6$ suffices. The norm identity is elementary. We reserve judgment on priority for the conditional implication and give explicit exponents and a Lean proof of the common-factor descent.
 
@@ -395,7 +397,10 @@ The counterexample concerns the suggestion following [Táfula’s Theorem 1.4](h
 
 ### Pierce expansions
 
-**Screened** · 2026-12-13 · [Project](results/pierce-expansions/README.md) · [Curvature](results/pierce-expansions/CURVATURE.md) · [Directions](results/pierce-expansions/DIRECTIONS.md)\
+**Screened** · 2026-12-15 · [Project](results/pierce-expansions/README.md) · [Curvature](results/pierce-expansions/CURVATURE.md) · [Directions](results/pierce-expansions/DIRECTIONS.md)
+
+[Davies, Theorem 1.1](https://hexagonmath.org/pdf/2612.01539v1#page=1), dated 13 December, gives $1/4+o(1)$ uniformly for $0<b<a$. This is stronger than all three exponents in our [December 12 notes](https://github.com/vzhu08/math-results/tree/cc663463cb7e50e6055d33a4cf3f056caa922ee5/results/pierce-expansions). We retain the pattern argument and make no priority claim.
+
 [Davies](https://github.com/jasondavies/pierce-length-bound) provides per-pattern estimates. The proposed exponent is 19/65 plus epsilon, compared with [49/167](https://github.com/Gh0stBlock/pierce-expansion-bound).
 
 ### Function field Littlewood

@@ -15,6 +15,8 @@ $$
 (a+b)^6\le K\,\mathrm{rad}(ab(a+b))^7.
 $$
 
+**External input, 15 December 2026.** OpenAI's [explicit abc theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60) states that $a+b\le C_\delta\,\mathrm{rad}(ab(a+b))^{1+\delta}$ for every $\delta>0$ under the hypotheses above. Set $\delta=1/6$, raise to the sixth power and take $K=\max(1,\lceil C_{1/6}^6\rceil)$. When $ab(a+b)$ divides $L^m$ for positive $L$, its radical divides $L$, giving precisely the input of [the norm estimate](NormBound.lean). We checked the statement and this specialization. We have not replayed the external proof or formalized the combined argument.
+
 In fact, for a nonzero exception $0<|u_n|\le B^{n/3}$ at $n>3$
 we get the necessary bound
 

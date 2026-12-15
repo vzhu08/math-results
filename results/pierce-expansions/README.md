@@ -2,6 +2,8 @@
 
 **Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
 
+**Comparison updated 15 December 2026.** [Jason Davies, Theorem 1.1](https://hexagonmath.org/pdf/2612.01539v1#page=1) gives the stronger uniform bound $P(a,b)\le a^{1/4+o(1)}$. See the [comparison](../../PRIOR-WORK.md#pierce-expansions) for the dates and scope.
+
 **Partial Lean.** Lean checks selected separation, transition and optimization steps. The final exponent depends on the written arguments and the cited estimates.
 
 [Results index](../../README.md) · [Verification](VERIFICATION.md) · [A curvature refinement for the Pierce pattern count](CURVATURE.md) · [Counting projected directions in the Pierce problem](DIRECTIONS.md)

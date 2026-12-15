@@ -53,9 +53,9 @@ term in this range.
   upper root approaches a rational multiple of $\pi$ sufficiently
   fast, even this last exception disappears. In particular the
   uniform bound holds for $|A|\le c\sqrt B/\log B$.
-- [A weak abc criterion](ABC.md) gives the conjecture
-  conditionally. An isolated exceptional index in the general
-  case remains possible unconditionally.
+- [A weak abc criterion](ABC.md) gives the conjecture assuming a
+  bound stated in [OpenAI's external Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L60).
+  The 15 December comparison explains the specialization.
 
 We believe the [simultaneous exception and counting bounds](../../PRIOR-WORK.md#small-terms-with-nonreal-roots)
 are new. The comparison distinguishes the existing theorem on
@@ -88,6 +88,7 @@ The [script](check-lean.sh) checks the export of
 Success gives exit code zero. For $X^2+D U^2=H B^n$, $U^3\le B^n$
 with positive $X,D,U,H,B$, Lean verifies the conclusion
 $B^n\le K^6 D^{78} B^{42} H^{27}$ under the explicit abc
-hypothesis with exponent $7/6$ and constant $K$. The premise
-remains unproved. The application to the recurrence, as well as
-all the unconditional analytic estimates, is outside Lean.
+hypothesis with exponent $7/6$ and constant $K$. This local proof
+assumes that premise. The external proof has not been replayed
+here. The application to the recurrence and the analytic estimates
+are outside this formalization.
