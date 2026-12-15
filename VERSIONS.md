@@ -1,5 +1,9 @@
 # Versions and citation
 
+**Squares of cubes, version 1, 15 December 2026.** The [product construction](https://github.com/vzhu08/math-results/blob/09126cade851b6b67448918e5084bb2ee277a79f/results/cube-diagonals/README.md) gives complementary diagonal limits. It leaves exact equality unresolved. See the [comparison](PRIOR-WORK.md#cube-diagonals).
+
+**Inversions and upward lengths, version 1, 15 December 2026.** The [ordering condition and growth estimates](https://github.com/vzhu08/math-results/blob/5d664a73269fd4e45b2eb6fde6a68ebfa6643663/results/kimberling-coverage/ORDER.md) give further conditions for coverage. The needed hypotheses remain open. See the [comparison](PRIOR-WORK.md#inversions).
+
 **Shared substitutions, version 1, 15 December 2026.** [Matching bounds for a restricted family](https://github.com/vzhu08/math-results/blob/716ceb8e42f885e6308f6ba4b4c8fd94e2f02c08/results/word-separation/GRAMMARS.md) includes a fixed pair for the lower bound and an obstruction for local window counts. See the [comparison](PRIOR-WORK.md#shared-substitutions). The unrestricted question remains open in this work.
 
 **Kimberling coverage, version 1, 15 December 2026.** The [rise-sum criterion](https://github.com/vzhu08/math-results/blob/e478d6e6c60ab2bb6063edc70baf659b33b7040f/results/kimberling-coverage/README.md) gives a finite estimate on missing positions. Three Lean lemmas check the inequalities under explicit counting hypotheses. The required liminf bound remains open. See the [comparison](PRIOR-WORK.md#rise-sums).
