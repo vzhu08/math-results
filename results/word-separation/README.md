@@ -6,7 +6,7 @@
 
 **Lean.** The exponential lower bound for nondeterministic automata is formalized. Stronger rates, word lengths and deterministic reversal are separate written arguments.
 
-[Results index](../../README.md) · [Verification](VERIFICATION.md) · [A single-exponential length bound for the reversal gap](GROUPS.md) · [A length-dependent separation bound from common minimum-rank words](LENGTH.md) · [A larger lower bound from permutations](PERMUTATIONS.md) · [Shorter witnesses for the deterministic reversal gap](REVERSAL.md)
+[Results index](../../README.md) · [Verification](VERIFICATION.md) · [A single-exponential length bound for the reversal gap](GROUPS.md) · [A length-dependent separation bound from common minimum-rank words](LENGTH.md) · [A larger lower bound from permutations](PERMUTATIONS.md) · [Shorter witnesses for the deterministic reversal gap](REVERSAL.md) · [Grammar separation for shared substitutions](GRAMMARS.md)
 
 The lower bound, including a binary alphabet and equal word lengths, has a Lean proof. The upper bound is the standard subset construction.
 

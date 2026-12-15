@@ -1,5 +1,9 @@
 # Checking the results
 
+## Grammars for shared substitutions
+
+[Read the argument](results/word-separation/GRAMMARS.md) and run `python -B substitutions.py` from its directory using Python 3.8 or later. The parser checks 5,334 short pairs and 750 generated examples. The upper and lower bounds and the obstruction for local counts have written proofs. There is no Lean claim.
+
 ## Rise sums in the greedy walk
 
 [The finite check](results/kimberling-coverage/README.md#verification) compares two generators through 1,000 and tests the coverage criterion through 100,000. Run `lake build Check` in the [Lean directory](results/kimberling-coverage/lean/Check.lean) to audit three rational inequalities. The counting arguments and the passage to a limit are written. No unconditional coverage conclusion follows.

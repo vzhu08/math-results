@@ -510,6 +510,11 @@ Compare [Shallit 9](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=35), the
 
 For [Kimberling 13](https://faculty.evansville.edu/ck6/integer/unsolved.html) we follow the positive-position convention of [A131388](https://oeis.org/A131388). The failed sign-balance bound is an auxiliary hypothesis. The computation through index 250 million leaves all four original questions open here.
 
+### Shared substitutions
+**Screened** · 2026-12-15 · [Separation under shared substitutions](results/word-separation/GRAMMARS.md)
+
+[Shallit's problem 2](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=19) concerns the worst case over all pairs. We checked the [Currie et al. abstract](https://jalc.de/issues/1999/issue_4_2/abs-101.pdf) and slides, without access to the full journal text. [PPL146, sections 3 and 4](https://github.com/nil-commits/Arithmetica4/blob/7761646c406726d6cff80b04037c7420577545fa/RHDirect/PPL146_Partial.lean) includes modular isolation and a lower bound for one grammar forced to isolate a position against every other. We adapt the typed-tree idea to a **single pair** fixed before choosing the grammar. Our upper bound uses a determinant of position polynomials for nonuniform replacements, complementing the [sparse criterion](results/word-separation/CFG.md). [Bathie](https://arxiv.org/abs/2612.13417) uses successive markers and [Xu and Regan](https://arxiv.org/abs/2612.21244) report a superpolylogarithmic lower bound for deterministic automata. Their measure counts states. Our matching production bounds concern a restricted class. We reserve judgment on novelty.
+
 ### Sparse separation
 
 **Screened** · 2026-12-15 · [Sparse multiples and grammar separation](results/word-separation/CFG.md)
