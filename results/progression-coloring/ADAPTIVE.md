@@ -4,7 +4,7 @@
 
 v2 · 13 December 2026 · Proposed sharpening of [the progression coloring](README.md)
 
-**Novelty.** We believe the quantitative bound on the log palette size from unequal radii is new. [Comparison with prior work, 13 December 2026](../../PRIOR-WORK.md#progression-colorings)
+**Comparison, 15 December 2026.** A [separate discussion](https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550265) proposes a stronger exponent for the same fixed-span question. We have not verified it or established priority. [Scope and timeline](../../PRIOR-WORK.md#progression-colorings)
 
 ## Theorem
 

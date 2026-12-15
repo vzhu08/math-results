@@ -270,9 +270,11 @@ For Erdős 28 we believe the proposed upper bound $C\log n/(\log\log n)^2$ with 
 
 ### Progression colorings
 
-**Believed novel** · 2026-12-13 · Moderate confidence · [Project](results/progression-coloring/README.md) · [Adaptive](results/progression-coloring/ADAPTIVE.md)
+**Screened** · 2026-12-15 · [Project](results/progression-coloring/README.md) · [Adaptive](results/progression-coloring/ADAPTIVE.md)
 
-For Erdős 160 we believe the proposed bound $O_H((\log N)^{7/8}(\log\log N)^{5/8})$ on the logarithm of the palette size is new. [Davis](https://github.com/1337isnot1337/solved-conjectures/issues/1360#issuecomment-7649449946) had already announced a subpolynomial palette for every fixed span. The improvement is quantitative.
+[Davis](https://github.com/1337isnot1337/solved-conjectures/issues/1360#issuecomment-7649449946) had already announced a subpolynomial palette for every fixed span. Our [unequal-radius revision](https://github.com/vzhu08/math-results/commit/e3871fbca302e92908fbe703949c0bcc714e9991) of 13 December gives a proposed bound of $O_H((\log N)^{7/8}(\log\log N)^{5/8})$ for the logarithm of the palette size.
+
+[Research log 32 in the 555tery discussion](https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550265), posted later on 13 December, describes an argument for $O_H((\log N)^{3/4}(\log\log N)^{1/4})$ with the same fixed-span requirement and a corresponding density estimate. It cites earlier packets. We have not established the dates of those arguments or verified them. We reserve judgment on priority. The separate partition theorem requires simultaneous properties of every cell.
 
 ### Hankel determinants
 

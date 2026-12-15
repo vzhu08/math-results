@@ -78,7 +78,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [A smaller palette from unequal block radii](results/progression-coloring/ADAPTIVE.md) | Written | [Believed novel](PRIOR-WORK.md#progression-colorings) |
+| [A smaller palette from unequal block radii](results/progression-coloring/ADAPTIVE.md) | Written | [Screened](PRIOR-WORK.md#progression-colorings) |
 | [Detecting changes with different tests on the two words](results/progression-coloring/SELECTION.md) | Written, Lean for the deterministic implication | [Screened](PRIOR-WORK.md#other-coloring-results) |
 | [A stronger bound on pattern counts in uniform cyclic sets](results/progression-coloring/UNIFORM.md) | Written | [Screened](PRIOR-WORK.md#other-coloring-results) |
 | [Progression-free partitions with small Fourier coefficients and random-scale cube counts](results/progression-coloring/PARTITIONS.md) | Written, Lean for the rank bound | [Screened](PRIOR-WORK.md#other-coloring-results) |

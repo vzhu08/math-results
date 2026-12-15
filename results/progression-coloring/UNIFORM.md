@@ -1,5 +1,7 @@
 # A quantitative consequence for uniform subsets of cyclic groups
 
+**Comparison, 15 December 2026.** [Research log 32](https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550265) proposes a stronger estimate from a different palette bound. We have not verified that claim. The comparison below is with the cited Davis and Codex result.
+
 **Vincent Zhu (research direction) and OpenAI Codex (quantitative application and writing)** · 13 December 2026
 
 This is a consequence of the [coloring estimate](README.md) using the written transfer in [Cinna Davis and GPT-6.2 Astra's project](https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/), [density proof at revision febd5dbf0](https://github.com/1337isnot1337/solved-conjectures/blob/febd5dbf0bf18e458ef4bc6325478e9316073ca8/results/ruzsa-uniform-progressions/density.md), based on [Deng, Tidor and Zhao](https://doi.org/10.1017/S0305004125000106). The contribution here is a stronger rate in the density. The qualitative resolution of [Ruzsa's question](https://ecroot.math.gatech.edu/E2S-01-11.pdf) and the simultaneous transfer belong to the earlier work.
