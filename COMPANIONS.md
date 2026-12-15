@@ -201,3 +201,19 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [The extremal point for higher derivatives and the cases of equality](results/gauss-sampling/HIGHER.md) | Written | [Screened](PRIOR-WORK.md#derivative-sampling) |
+
+## December 15 studies
+
+| Companion | Evidence | Novelty |
+|---|---|---|
+| [Minimal real sup-norm orbits](results/ternary-periods/REAL.md) | Written reduction | [Screened](PRIOR-WORK.md#ternary-periods) |
+| [A110128 minimum order](results/absolute-gap/MINIMAL.md) | Written · checks | [Known in part](PRIOR-WORK.md#absolute-gap-permutations) |
+| [A110128 order, degree and dimension](results/absolute-gap/CURVE.md) | Written · exact certificates | [Known in part](PRIOR-WORK.md#absolute-gap-permutations) |
+| [Special numbers in algebraic bases](results/kimberling-23/CATALOGUE.md) | Written | [Known in part](PRIOR-WORK.md#special-numbers) |
+| [Binary test and size of the special set](results/kimberling-23/BINARY.md) | Written | [Known in part](PRIOR-WORK.md#special-numbers) |
+| [Simultaneous subproduct law](results/kimberling-12/LAW.md) | Written · conditional | [Screened](PRIOR-WORK.md#prime-separator-array) |
+| [Joint concentration at a fixed time](results/random-collatz/DEPTH.md) | Written | [Screened](PRIOR-WORK.md#random-signs) |
+| [Stopped contraction in selected classes](results/random-collatz/ZERO.md) | Written · checks | [Screened](PRIOR-WORK.md#random-signs) |
+| [Sparse multiples and grammar separation](results/word-separation/CFG.md) | Written | [Screened](PRIOR-WORK.md#sparse-separation) |
+| [Primitive words with fixed markers](results/word-separation/MARKERS.md) | Written · checks | [Screened](PRIOR-WORK.md#fixed-markers) |
+| [Conditional prime bands](results/totient-tangents/SMOOTH.md) | Written · conditional | [Screened](PRIOR-WORK.md#conditional-prime-bands) |

@@ -20,3 +20,11 @@ These selected computations, examples and partial reductions sit alongside the p
 |---|---|---|
 | Unitary perfect numbers | When the exact power of two is $2^{18}$, the search leaves Wall’s example and one unresolved prefix of odd components, 3, 5, 7, 13. | [Partial certificate](../results/unitary-perfect/README.md#a-partial-split-at-exponent-18) · [Split data](../results/unitary-perfect/split.json) · [Verifier](../results/unitary-perfect/verify.py) |
 | Prime-generated streams | For finite nonempty sets of primes, the output set must be a subset of the input set. Bounded discrepancy forces equality. | [Written obstruction](../results/stream-extensions/PRIMES.md). Strict inclusion with unbounded discrepancy is unresolved here. |
+
+## December 15 studies
+
+| Study | Scope | Evidence | Novelty |
+|---|---|---|---|
+| [Complementary columns of magic squares](paired-columns/README.md) | No order-six example in a fixed-pair family with normalized 19-smooth entries. | Finite search · external table | [Screened](../PRIOR-WORK.md#paired-columns) |
+| [Shifted Hankel determinants](hankel-shifts/README.md) | For the specified word every shift gives nonzero determinants at orders 1 through 8,192. | Modular computation | [Screened](../PRIOR-WORK.md#shifted-hankel-determinants) |
+| [Kimberling’s greedy walk](kimberling-walk/README.md) | The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million. | Finite computation | [Screened](../PRIOR-WORK.md#greedy-walk) |

@@ -430,3 +430,95 @@ The counterexample concerns the suggestion following [Táfula’s Theorem 1.4](h
 
 **Screened** · 2026-12-13 · [Project](results/legendre-bounds/README.md)\
 [Davis](https://itsdavis.com/solved-conjectures/results/lopez-pouso-segura-quadrature/proof/) already disproved two upper bounds. The claims here concern corrected constants and proposed proofs of Conjectures 1 and 6.
+
+## December 15 studies
+
+### Restricted tableau runs
+
+**Screened** · 2026-12-15 · [Restricted runs in three-row tableaux](results/young-runs/README.md)
+
+[Kauers and Zeilberger, Conjectures 1a and 1b](https://arxiv.org/pdf/2006.10205v2#page=7) concern polynomial recurrences for the full sequences. The [authors’ update](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/cyt.html) credits [Padhi](https://arxiv.org/abs/2608.11290) for 2a and 2b, which concern leading asymptotics. Those asymptotics allow polynomial recurrences. Compare [logarithmic expansions for quadrant walks](https://arxiv.org/abs/2309.15209). Our proposed argument derives unbounded logarithmic degrees from the two run restrictions. The identification of the analytic expansion with the counts remains a written argument.
+
+### Ternary periods
+
+**Screened** · 2026-12-15 · [Ternary formula periods](results/ternary-periods/README.md) · [Minimal real sup-norm orbits](results/ternary-periods/REAL.md)
+
+[Rutgers, item 2](https://sites.math.rutgers.edu/~zeilberg/math640_10.html) records Myers’s sharpness example. [Davis](https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/bounty-continuation-2026-11-21/nussbaum/prime-power-periods.md) established special cases including prime powers. The face argument here treats arbitrary finite abelian groups, giving the upper bound for every period in the ternary problem. For [real sup-norm actions](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf), the companion restricts equality patterns in a minimizing orbit. The general real case remains unresolved here.
+
+### Absolute gap permutations
+
+**Known in part** · 2026-12-15 · [Absolute two-step gaps in permutations](results/absolute-gap/README.md) · [A110128 minimum order](results/absolute-gap/MINIMAL.md) · [A110128 order, degree and dimension](results/absolute-gap/CURVE.md)
+
+[Spahn and Zeilberger’s Challenge 2′](https://ecajournal.haifa.ac.il/Volume2023/ECA2023_S2A10.pdf#page=8) asks for the recurrence proof. [Mapika’s December 1 comment](https://github.com/lefttosolve2/open-math-agents/pull/166465#issuecomment-7311469263) links an [earlier proof](https://github.com/Mapika/open-math-agents/blob/93a2a9d0201ab94e5f5265dd0b4cba918f9d3863/Kauers.pdf). We verified that certificate. The operator file has order 24 and degree 64. Our alternative derivation uses two arcsine averages. Mapika also gave particular order–degree pairs. Our extensions address all orders and degrees, including minimality among eventual recurrences and the dimensions of the spaces. We reserve judgment on their originality.
+
+### Special numbers
+
+**Known in part** · 2026-12-15 · [Kimberling 23 and recurrent subsequences](results/kimberling-23/README.md) · [Special numbers in algebraic bases](results/kimberling-23/CATALOGUE.md) · [Binary test and size of the special set](results/kimberling-23/BINARY.md)
+
+[Kimberling’s Problem 23](https://faculty.evansville.edu/ck6/integer/unsolved.html) already has a [December 12 solution by z0lw](https://github.com/z0lw/kimberling-23/blob/3dcdfa8222dcacb7bf039f4974e475f19fb152be/SHORT.md). The earlier solution also has a Lean proof. Our classification uses integer lattice data. We include an algebraic-base catalogue and a binary test with a measure and dimension calculation. We claim no priority for the classification or these additional descriptions.
+
+### Prime separator array
+
+**Screened** · 2026-12-15 · [Kimberling 12 and the product table](results/kimberling-12/README.md) · [Simultaneous subproduct law](results/kimberling-12/LAW.md)
+
+[Kimberling 12](https://faculty.evansville.edu/ck6/integer/unsolved.html) asks whether axis gaps are bounded. Compare [A129259](https://oeis.org/A129259). The density bound applies to both axes. The simultaneous law for random subproducts assumes upper logarithmic density greater than a quarter. Neither conclusion decides the gap question.
+
+### Sun series
+
+**Known** · 2026-12-15 · [Sun’s series for $90/\pi$](results/sun-series/README.md)
+
+[Sun’s equation (5.9)](https://arxiv.org/html/1102.5649v47) has [October](https://github.com/the-heart-of-karenin/sun-1044/blob/f814f3ad017ac8025ffb8c72439f70d2df15c8fd/proofs/proof-series.md) and [December](https://github.com/jvvk/mathematics/blob/75e8352c3bc542498444737ee84031d7ca1f3af9/sun-series-one-over-pi/paper/sun-series-one-over-pi.tex) proofs. This alternative uses the [October 9 reduction](https://github.com/wryan2986/General-math/blob/main/research/sun90.md). The computation verifies rational differential identities. The residue argument is written.
+
+### Game certificates
+
+**Screened** · 2026-12-15 · [Finite certificates for the Collatz game](results/collatz-game/README.md)
+
+For the alternating game in [Althöfer’s Prize 3](https://althofer.de/collatz-prizes.html) we use [Wang’s reduction](https://github.com/zianyan233/althofer-3npm1-collatz/blob/8d396bbc4e2d57db555bad1642eb0ac4ff014af5/lean/Barrier.lean). We bound the peak and depth required in a finite certificate, even with free smaller labels. This does not establish the existence of certificates for all starts.
+
+### Random signs
+
+**Screened** · 2026-12-15 · [Random signs and excess halvings](results/random-collatz/README.md) · [Joint concentration at a fixed time](results/random-collatz/DEPTH.md) · [Stopped contraction in selected classes](results/random-collatz/ZERO.md)
+
+[Althöfer’s Prize 0](https://althofer.de/collatz-prizes.html) concerns random independent signs. Compare the [deep-return estimate](https://github.com/1337isnot1337/solved-conjectures/blob/40a16837a082861ff01fd298eca79215671cfdaa/research/althofer-stochastic-collatz/deep-return.md) and the [phase discussion](https://github.com/1337isnot1337/solved-conjectures/issues/220#issuecomment-7653375045). We bound cumulative excess on nonabsorbed paths, concentration at deterministic times and stopped drift on selected congruence classes. We do not establish how often those classes are reached or prove almost-sure absorption.
+
+### Solid tableau parity
+
+**Screened** · 2026-12-15 · [Solid tableaux of shape $(3,1)$ times a chain](results/solid-tableaux/README.md)
+
+[Ekhad and Zeilberger’s alternative second challenge](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/ssyt.pdf#page=5) concerns nonholonomicity. Compare their [computations](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/ssytAppendix.html). The parity criterion here holds at every index, but is shared by a hypergeometric sequence. The prime-block ranks provide only finite evidence.
+
+### Paired columns
+
+**Screened** · 2026-12-15 · [Complementary columns of magic squares](observations/paired-columns/README.md)
+
+[Boyer’s 6a](https://plus.maths.org/comment/8496) does not impose paired columns or smoothness. We use the classification from [Theorem A](https://arxiv.org/pdf/1605.06079#page=7) to rule out a fixed complementary pairing of columns with normalized 19-smooth rational entries. We impose no height cutoff within that family.
+
+### Shifted Hankel determinants
+
+**Screened** · 2026-12-15 · [Shifted Hankel determinants](observations/hankel-shifts/README.md)
+
+Compare [Shallit 9](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=35), the [calculation through 4,000](https://arxiv.org/pdf/2612.10148v2#page=8) and [discussion of 4,096](https://github.com/1337isnot1337/solved-conjectures/issues/216). The check covers all shifts through order 8,192. It makes no record claim and has no implication for arbitrarily large orders.
+
+### Greedy walk
+
+**Screened** · 2026-12-15 · [Kimberling’s greedy walk](observations/kimberling-walk/README.md)
+
+For [Kimberling 13](https://faculty.evansville.edu/ck6/integer/unsolved.html) we follow the positive-position convention of [A131388](https://oeis.org/A131388). The failed sign-balance bound is an auxiliary hypothesis. The computation through index 250 million leaves all four original questions open here.
+
+### Sparse separation
+
+**Screened** · 2026-12-15 · [Sparse multiples and grammar separation](results/word-separation/CFG.md)
+
+For [Shallit 2](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=19), compare the [small Hamming distance bound](https://github.com/nil-commits/Arithmetica4/blob/7761646c406726d6cff80b04037c7420577545fa/RHDirect/PPL146_Partial.lean). A sparse multiple of polynomial degree allows large Hamming distance, including long runs with constant difference. We give no bound of that strength for arbitrary words.
+
+### Fixed markers
+
+**Screened** · 2026-12-15 · [Primitive words with fixed markers](results/word-separation/MARKERS.md)
+
+Compare the exponent patterns in the [1997 paper](https://publi.math.unideb.hu/paper/376/download/10_5486_PMD_1997_1707.pdf#page=6) and the tests in the [R6 report](https://github.com/ajax711/Primitive-words-problem-/blob/a43501c831cb0a2a6ae061bdfeb4c11493cd3a72/infinite-ambiguity/claude_round4-5_2026-11-18/reports/r6.md). We allow arbitrary intervening strings, for a fixed positive number of markers with at most two distinct prime divisors. [Shallit 7](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=29) concerns the unrestricted language.
+
+### Conditional prime bands
+
+**Screened** · 2026-12-15 · [Conditional prime bands](results/totient-tangents/SMOOTH.md)
+
+The [discussion of Erdős 50](https://www.erdosproblems.com/50) and [finite-prime comparison](#totient-tangents) give context for the conditional distribution. The present estimate uses a positive finite local density and controls powers $q>3$ in a band of primes. The needed first power remains out of reach.

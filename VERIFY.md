@@ -78,3 +78,49 @@ The [project verification page](results/subtree-polynomials/VERIFICATION.md) giv
 ## Transducer degrees
 
 Follow the [build and kernel replay instructions](results/transducer-atoms/README.md#verification) for the [standalone Lean project](results/transducer-atoms/proof).
+
+## December 15 studies
+
+**Eight-hour investigation, 15 December 2026 · Version 1**
+
+Research direction by Vincent Zhu. AI developed proofs, formalizations and computations and carried out internal reviews. These notes have not been peer reviewed. The record includes subsequent Lean work on the two tableau conjectures. See the [dated source comparisons](PRIOR-WORK.md#december-15-studies) for earlier solutions and the limits of the novelty assessment. No prize submission, sponsor ruling or first-solver credit is claimed.
+
+**Reading the evidence.** The ternary period bound and the Kimberling 23 classification have Lean proofs. For Kauers and Zeilberger 1a and 1b the final conclusions are proposed written proofs. Lean checks parts of the argument. Both Collatz studies concern variants with a choice of sign. Neither proves convergence, and neither settles the classical Collatz conjecture.
+
+| Study and supplements | Main conclusion or limitation | Evidence for the main claim |
+|---|---|---|
+| [Restricted runs in three-row tableaux](results/young-runs/README.md) | Proposed proofs of non-P-recursiveness for both the no-singleton and the odd-run counts. | Proposed proofs · partial Lean · checks |
+| [Ternary formula periods](results/ternary-periods/README.md) · [Minimal real sup-norm orbits](results/ternary-periods/REAL.md) | Every cycle has length at most $2^n$. The proof also gives a face packing theorem for finite abelian groups. | Lean |
+| [Absolute two-step gaps in permutations](results/absolute-gap/README.md) · [A110128 minimum order](results/absolute-gap/MINIMAL.md) · [A110128 order, degree and dimension](results/absolute-gap/CURVE.md) | A second derivation of the known order-24 recurrence for A110128. | Written · Lean transfer lemma · checks |
+| [Kimberling 23 and recurrent subsequences](results/kimberling-23/README.md) · [Special numbers in algebraic bases](results/kimberling-23/CATALOGUE.md) · [Binary test and size of the special set](results/kimberling-23/BINARY.md) | Characterization for all real slopes, allowing complex recurrence coefficients. Earlier solution credited. | Lean · checks |
+| [Kimberling 12 and the product table](results/kimberling-12/README.md) · [Simultaneous subproduct law](results/kimberling-12/LAW.md) | Each axis has upper logarithmic density at most $13/42$. Bounded gaps remain undecided. | Written |
+| [Sun’s series for $90/\pi$](results/sun-series/README.md) | An alternative residue proof with two rational certificates. | Written · checks |
+| [Finite certificates for the Collatz game](results/collatz-game/README.md) | Forced peak and depth for a family of roots under a label hypothesis, with explicit examples. | Lean inequalities · written interpretation |
+| [Random signs and excess halvings](results/random-collatz/README.md) · [Joint concentration at a fixed time](results/random-collatz/DEPTH.md) · [Stopped contraction in selected classes](results/random-collatz/ZERO.md) | On paths avoiding 1, cumulative excess almost surely outgrows every power of the logarithm. | Written |
+| [Solid tableaux of shape $(3,1)$ times a chain](results/solid-tableaux/README.md) | The count is odd exactly when $3(n+1)$ has two ones in binary. Nonholonomicity remains unsettled. | Written induction · finite certificate |
+| [Complementary columns of magic squares](observations/paired-columns/README.md) | No order-six example in a fixed-pair family with normalized 19-smooth entries. | Finite search · external table |
+| [Shifted Hankel determinants](observations/hankel-shifts/README.md) | For the specified word every shift gives nonzero determinants at orders 1 through 8,192. | Modular computation |
+| [Kimberling’s greedy walk](observations/kimberling-walk/README.md) | The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million. | Finite computation |
+| [Sparse multiples and grammar separation](results/word-separation/CFG.md) | Small grammars from sparse multiples of polynomial degree. | Written |
+| [Primitive words with fixed markers](results/word-separation/MARKERS.md) | Context-freeness for a fixed marker count with at most two distinct prime factors. | Written · checks |
+| [Conditional prime bands](results/totient-tangents/SMOOTH.md) | A conditional estimate for powers above three in the totient model. | Written · conditional |
+
+## December 15 proof projects
+
+In each of the five projects, open the directory containing the linked `Check.lean`. With Elan, Git and access to the dependencies, run `lake build Check` there. The `lean-toolchain` files select Lean 4.36.0. The Lake files pin [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). For a fresh build, expect the named declarations to elaborate and the axiom lists to be subsets of `propext`, `Classical.choice` and `Quot.sound`.
+
+| Entry point | Declarations inspected | Scope |
+|---|---:|---|
+| [Tableau runs](results/young-runs/lean/Check.lean) | 35 | Counting and Euler-equation reductions, selected analytic steps and a formal logarithmic obstruction under expansion hypotheses. The analytic bridge to the actual counts is missing from Lean. |
+| [Ternary periods](results/ternary-periods/lean/Check.lean) | 4 | Period bounds, attainment with constants and abelian face packing. Elimination of neutral constants is explained in the text. |
+| [Special numbers](results/kimberling-23/lean/Check.lean) | 3 | Full classification and two supplementary lemmas. The dimension calculation is written. |
+| [Permutation recurrence](results/absolute-gap/lean/Check.lean) | 1 | A general transfer lemma. The specific operator and optimality results use separate calculations and arguments. |
+| [Collatz game](results/collatz-game/lean/Check.lean) | 2 | Peak and depth bounds for finite certificates under the stated assumptions. |
+
+The release checks used the exported sources with local copies of the pinned dependencies. The tableau entry points were also compared against separately stated types. The critical weighted inverse estimates and the identification of the corner terms warrant further scrutiny.
+
+### Reproducing the computations
+
+Run the commands in each note from its own directory. The release checks used Python 3.12 with assertions enabled, SymPy 1.14.0, python-flint 0.8.0 and NumPy 2.3.5 as applicable. The C++ checks used Linux and `g++ -O3 -std=c++17`. External tables and coefficient files are linked in the notes. Check file hashes where given.
+
+The replays included all 400 restricted tableau counts supplied by the authors, 27 determinant tests for A110128, the walk through 250 million, the Hankel calculation through 8,192 and the solid-tableau tests. For the [paired-column search](observations/paired-columns/README.md) we rebuilt the program, regenerated the keys and rechecked all 94,465 saved hits from the original enumeration. All 1,296 candidate rows failed. The release check did not repeat that full enumeration. The linked instructions allow an independent run from the source table.

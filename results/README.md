@@ -70,3 +70,17 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 |---|---|---|---|
 | [Derivative sampling at Gauss nodes](gauss-sampling/README.md) | A sharp bound for polynomials with derivative samples at Gauss nodes and an inequality for two evaluation points. | [Lean](gauss-sampling/VERIFICATION.md) · [Checks](gauss-sampling/check_moments.py) | [Screened](../PRIOR-WORK.md#derivative-sampling) |
 | [Gauss–Legendre nodes and weights](legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Checks](legendre-bounds/check.py) | [Screened](../PRIOR-WORK.md#gauss-legendre-inequalities) |
+
+## December 15 studies
+
+| Study | Scope | Evidence | Novelty |
+|---|---|---|---|
+| [Restricted runs in three-row tableaux](young-runs/README.md) | Proposed proofs of non-P-recursiveness for both the no-singleton and the odd-run counts. | Proposed proofs · partial Lean · checks | [Screened](../PRIOR-WORK.md#restricted-tableau-runs) |
+| [Ternary formula periods](ternary-periods/README.md) | Every cycle has length at most $2^n$. The proof also gives a face packing theorem for finite abelian groups. | Lean | [Screened](../PRIOR-WORK.md#ternary-periods) |
+| [Absolute two-step gaps in permutations](absolute-gap/README.md) | A second derivation of the known order-24 recurrence for A110128. | Written · Lean transfer lemma · checks | [Known in part](../PRIOR-WORK.md#absolute-gap-permutations) |
+| [Kimberling 23 and recurrent subsequences](kimberling-23/README.md) | Characterization for all real slopes, allowing complex recurrence coefficients. Earlier solution credited. | Lean · checks | [Known in part](../PRIOR-WORK.md#special-numbers) |
+| [Kimberling 12 and the product table](kimberling-12/README.md) | Each axis has upper logarithmic density at most $13/42$. Bounded gaps remain undecided. | Written | [Screened](../PRIOR-WORK.md#prime-separator-array) |
+| [Sun’s series for $90/\pi$](sun-series/README.md) | An alternative residue proof with two rational certificates. | Written · checks | [Known](../PRIOR-WORK.md#sun-series) |
+| [Finite certificates for the Collatz game](collatz-game/README.md) | Forced peak and depth for a family of roots under a label hypothesis, with explicit examples. | Lean inequalities · written interpretation | [Screened](../PRIOR-WORK.md#game-certificates) |
+| [Random signs and excess halvings](random-collatz/README.md) | On paths avoiding 1, cumulative excess almost surely outgrows every power of the logarithm. | Written | [Screened](../PRIOR-WORK.md#random-signs) |
+| [Solid tableaux of shape $(3,1)$ times a chain](solid-tableaux/README.md) | The count is odd exactly when $3(n+1)$ has two ones in binary. Nonholonomicity remains unsettled. | Written induction · finite certificate | [Screened](../PRIOR-WORK.md#solid-tableau-parity) |
