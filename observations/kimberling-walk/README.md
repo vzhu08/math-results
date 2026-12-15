@@ -31,7 +31,7 @@ $$
 $$
 For any set of missing positive targets the union of their positive
 differences from past rise sources must be contained in the used fall
-magnitudes. The estimates do not bound consecutive run lengths.
+magnitudes. The estimates do not bound consecutive run lengths. See also the [rise-sum criterion for position coverage](../../results/kimberling-coverage/README.md).
 
 ## Reproduction
 

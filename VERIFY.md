@@ -1,5 +1,11 @@
 # Checking the results
 
+## Rise sums in the greedy walk
+
+[The finite check](results/kimberling-coverage/README.md#verification) compares two generators through 1,000 and tests the coverage criterion through 100,000. Run `lake build Check` in the [Lean directory](results/kimberling-coverage/lean/Check.lean) to audit three rational inequalities. The counting arguments and the passage to a limit are written. No unconditional coverage conclusion follows.
+
+## Proofs and computations
+
 The [Eulerian orientation checks](results/eulerian-orientations/README.md#verification) cover finite marking, color, port, path and routing identities. Lean checks an induction, a disk contraction and a differential comparison. The graph estimates including the conditional limit theorems and the proposed proof of Conjecture A are written.
 
 The [ternary density certificate](results/ternary-triangles/README.md#verification) checks two inequalities on finite sections using integers. The proof also supplies two Lean lemmas, on paths in coordinate graphs and on the polynomial for independent labels. The enumeration and the remaining asymptotic argument are outside Lean.

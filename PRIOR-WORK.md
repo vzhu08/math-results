@@ -499,6 +499,11 @@ For the alternating game in [Althöfer’s Prize 3](https://althofer.de/collatz-
 
 Compare [Shallit 9](https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=35), the [calculation through 4,000](https://arxiv.org/pdf/2612.10148v2#page=8) and [discussion of 4,096](https://github.com/1337isnot1337/solved-conjectures/issues/216). The check covers all shifts through order 8,192. It makes no record claim and has no implication for arbitrarily large orders.
 
+### Rise sums
+**Screened** · 2026-12-15 · [Rise sums in Kimberling’s walk](results/kimberling-coverage/README.md)
+
+[Problem 13(1)](https://faculty.evansville.edu/ck6/integer/unsolved.html) starts at 1. The [arbitrary-start counterexample](https://github.com/NOELOO6/lean-conjecture-proofs/blob/a789be0cca15c426cdeed12977d227b77093e986/Conjectures/A131388.lean) starts at 2. [Davis](https://github.com/1337isnot1337/solved-conjectures/blob/3a38bb3d/research/kimberling-differences/README.md) gives a sufficient condition using rises near the running maximum. Our [earlier note](observations/kimberling-walk/README.md) charges rises to fall lengths. The additional argument controls the joint sum of the first fall sources, allowing runs of either sign, to give a quantitative bound involving total upward length. Neither the example nor these criteria decide coverage. We reserve judgment on novelty.
+
 ### Greedy walk
 
 **Screened** · 2026-12-15 · [Kimberling’s greedy walk](observations/kimberling-walk/README.md)
