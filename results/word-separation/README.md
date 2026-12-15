@@ -2,6 +2,8 @@
 
 **Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
 
+**Priority correction, 15 December 2026.** [Vadim Borisov, Theorem 8](https://github.com/numaro-tech/nsep-word-separation/blob/5470f1d029ea1d76501f06275f6de7b55ac8552c/paper/main.tex#L353-L370) already gives the exponential order on equal-length binary words. His December 2 manuscript uses pair preservation as well. The contribution here is a stronger exponent with a Lean proof. See the [comparison](../../PRIOR-WORK.md#separating-words).
+
 **Lean.** The exponential lower bound for nondeterministic automata is formalized. Stronger rates, word lengths and deterministic reversal are separate written arguments.
 
 [Results index](../../README.md) · [Verification](VERIFICATION.md) · [A single-exponential length bound for the reversal gap](GROUPS.md) · [A length-dependent separation bound from common minimum-rank words](LENGTH.md) · [A larger lower bound from permutations](PERMUTATIONS.md) · [Shorter witnesses for the deterministic reversal gap](REVERSAL.md)

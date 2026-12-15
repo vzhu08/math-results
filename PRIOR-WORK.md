@@ -359,8 +359,17 @@ Compare the [October note](https://joerg.endrullis.de/assets/research/transducer
 
 ### Separating words
 
-**Screened** · 2026-12-13 · [Project](results/word-separation/README.md) · [Permutations](results/word-separation/PERMUTATIONS.md) · [Length](results/word-separation/LENGTH.md) · [Reversal](results/word-separation/REVERSAL.md) · [Groups](results/word-separation/GROUPS.md)\
-[Nicol](https://arxiv.org/abs/2608.30928) already established directional asymmetry. The main claim concerns exponential cost at equal lengths. The length-sensitive ratios and shorter reversal witnesses require separate comparisons.
+**Known in part** · 2026-12-15 · [Project](results/word-separation/README.md) · [Permutations](results/word-separation/PERMUTATIONS.md)
+
+[Nicol](https://arxiv.org/abs/2608.30928) established directional asymmetry. [Vadim Borisov, Theorem 8](https://github.com/numaro-tech/nsep-word-separation/blob/5470f1d029ea1d76501f06275f6de7b55ac8552c/paper/main.tex#L353-L370), in a revision dated 2 December, already gives exponential growth on equal-length binary words. His [construction](https://github.com/numaro-tech/nsep-word-separation/blob/5470f1d029ea1d76501f06275f6de7b55ac8552c/paper/main.tex#L588-L623) uses pair preservation and a finite semigroup, then codes the third symbol into binary. The [formalization discussion](https://github.com/numaro-tech/nsep-word-separation/blob/5470f1d029ea1d76501f06275f6de7b55ac8552c/paper/main.tex#L695-L699) distinguishes the supporting lemmas from the written theorem. We have not independently verified his proof.
+
+The exponential order and the pair-preservation idea therefore have an earlier source. Our Lean construction raises the coefficient in the exponent from $1/8$ to $1/2$, up to an additive constant in the exponent. The further permutation improvement is a written proposal. We make no claim of priority for the optimal rate.
+
+### Word length and reversal
+
+**Screened** · 2026-12-15 · [Length](results/word-separation/LENGTH.md) · [Reversal](results/word-separation/REVERSAL.md) · [Groups](results/word-separation/GROUPS.md)
+
+[Borisov](https://github.com/numaro-tech/nsep-word-separation/blob/5470f1d029ea1d76501f06275f6de7b55ac8552c/paper/main.tex#L709-L718) asks whether the full reversal construction can have length at most exponential in the state count. Shortening the replacement word alone does not give that conclusion. Our proposed length bound for every sufficiently large length and our separation ratio are separate written results.
 
 ### Other coloring results
 

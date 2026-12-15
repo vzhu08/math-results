@@ -1,5 +1,7 @@
 # Versions and citation
 
+**Priority correction, 15 December 2026.** The [word-separation comparison](PRIOR-WORK.md#separating-words) credits Borisov's earlier exponential bound and related method. The [earlier account](https://github.com/vzhu08/math-results/tree/ecc3411298c6e5b203a184712b41661cb3d7d774/results/word-separation) overlooked this paper. Our stronger bound and Lean sources stand. The separate [length comparison](PRIOR-WORK.md#word-length-and-reversal) explains the remaining differences.
+
 **Source supplement, 15 December 2026.** The [Lucas tail note](results/lucas-values/TAIL.md) records the same external abc input for signed triples and gives the resulting polynomial height cutoff. The [earlier version](https://github.com/vzhu08/math-results/blob/ecc3411298c6e5b203a184712b41661cb3d7d774/results/lucas-values/TAIL.md) used an explicit assumption. The comparison makes no new priority claim.
 
 **Literature update, 15 December 2026.** The [Pierce comparison](PRIOR-WORK.md#pierce-expansions) records Davies's stronger uniform exponent. The [recurrence comparison](PRIOR-WORK.md#an-abc-criterion-for-growth) identifies the external abc estimate and explains its relation to the local hypothesis. See the [earlier collection](https://github.com/vzhu08/math-results/tree/ecc3411298c6e5b203a184712b41661cb3d7d774/results). Local proof files and verification status are unchanged.

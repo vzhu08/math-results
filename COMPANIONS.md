@@ -59,10 +59,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [A stronger lower bound on the exponent using permutation groups](results/word-separation/PERMUTATIONS.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
-| [The separation ratio for deterministic and nondeterministic automata at fixed length](results/word-separation/LENGTH.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
-| [A shorter witness to the deterministic reversal gap](results/word-separation/REVERSAL.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
-| [A single-exponential length threshold for that gap](results/word-separation/GROUPS.md) | Written | [Screened](PRIOR-WORK.md#separating-words) |
+| [A stronger lower bound on the exponent using permutation groups](results/word-separation/PERMUTATIONS.md) | Written | [Known in part](PRIOR-WORK.md#separating-words) |
+| [The separation ratio for deterministic and nondeterministic automata at fixed length](results/word-separation/LENGTH.md) | Written | [Screened](PRIOR-WORK.md#word-length-and-reversal) |
+| [A shorter witness to the deterministic reversal gap](results/word-separation/REVERSAL.md) | Written | [Screened](PRIOR-WORK.md#word-length-and-reversal) |
+| [A single-exponential length threshold for that gap](results/word-separation/GROUPS.md) | Written | [Screened](PRIOR-WORK.md#word-length-and-reversal) |
 
 ## [Degrees of infinite streams](results/stream-extensions/README.md)
 
