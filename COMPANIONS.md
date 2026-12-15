@@ -218,3 +218,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Separation under shared substitutions](results/word-separation/GRAMMARS.md) | Written bounds and grammar checks | [Screened](PRIOR-WORK.md#shared-substitutions) |
 | [Primitive words with fixed markers](results/word-separation/MARKERS.md) | Written · checks | [Screened](PRIOR-WORK.md#fixed-markers) |
 | [Conditional prime bands](results/totient-tangents/SMOOTH.md) | Written · conditional | [Screened](PRIOR-WORK.md#conditional-prime-bands) |
+
+## [Kimberling coverage](results/kimberling-coverage/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Inversions and upward lengths](results/kimberling-coverage/ORDER.md) | Written arguments, constant and inversion checks | [Screened](PRIOR-WORK.md#inversions) |

@@ -532,3 +532,8 @@ Compare the exponent patterns in the [1997 paper](https://publi.math.unideb.hu/p
 **Screened** · 2026-12-15 · [Conditional prime bands](results/totient-tangents/SMOOTH.md)
 
 The [discussion of Erdős 50](https://www.erdosproblems.com/50) and [finite-prime comparison](#totient-tangents) give context for the conditional distribution. The present estimate uses a positive finite local density and controls powers $q>3$ in a band of primes. The needed first power remains out of reach.
+
+### Inversions
+**Screened** · 2026-12-15 · [Inversions and upward lengths](results/kimberling-coverage/ORDER.md)
+
+We compared [Kimberling 13(1)](https://faculty.evansville.edu/ck6/integer/unsolved.html), [A131388](https://oeis.org/A131388), the [near-record criterion](https://github.com/1337isnot1337/solved-conjectures/blob/3a38bb3d/research/kimberling-differences/README.md), the [different starting convention](https://github.com/lefttosolve2/open-math-agents/issues/117823) and our [finite estimate](results/kimberling-coverage/README.md). [Floros](https://arxiv.org/abs/2610.15860) studies distinct absolute differences with a different selection rule. Here we give a sufficient condition involving only the relative ordering of rise sources, and a necessary lower bound on maximal growth over long multiplicative intervals if a position is permanently missing. We have no proof the condition holds in this walk and reserve judgment on novelty.

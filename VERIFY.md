@@ -1,5 +1,9 @@
 # Checking the results
 
+## Inversions and upward lengths
+
+In [the walk directory](results/kimberling-coverage/ORDER.md), run `python -B order_check.py` with Python 3.9 or later and [rises.py](results/kimberling-coverage/rises.py) alongside it. Expect 177485361 inversions at 50000 rises. This checks the rational comparisons and finite counts. The limiting arguments are written proofs.
+
 ## Grammars for shared substitutions
 
 [Read the argument](results/word-separation/GRAMMARS.md) and run `python -B substitutions.py` from its directory using Python 3.8 or later. The parser checks 5,334 short pairs and 750 generated examples. The upper and lower bounds and the obstruction for local counts have written proofs. There is no Lean claim.
