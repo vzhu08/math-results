@@ -1,0 +1,552 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[paper=letterpaper,left=0.98in,right=0.98in,top=0.98in,bottom=0.97in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,hyperref,microtype}
+\definecolor{teal}{HTML}{006D71}
+\definecolor{navy}{HTML}{172E45}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\geometry{heightrounded}
+\raggedbottom
+
+\setlength{\emergencystretch}{1.2em}
+\interfootnotelinepenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\mytitle}[1]{{\color{navy}\fontsize{23}{26}\selectfont\bfseries #1\par}}
+\newcommand{\heading}[1]{\par\addvspace{8pt}\noindent{\sffamily\color{navy}\large\bfseries #1}\par\nobreak}
+\newcommand{\subheading}[1]{\par\addvspace{5pt}\noindent{\sffamily\bfseries\color{teal} #1}\par\nobreak}
+\newcommand{\cmd}[1]{{\small\texttt{#1}}}
+\newcommand{\refrow}[1]{\par\begingroup\hangindent=1.3em \hangafter=1 #1\par\endgroup}
+\newcommand{\aside}[1]{{\small #1\par}}
+\hypersetup{pdftitle={Non-P-recursiveness of two restricted-run tableau sequences},pdfauthor={Vincent Zhu (research direction)},pdfsubject={Kauers and Zeilberger, Conjectures 1a and 1b}}
+\newcommand{\filelink}[2]{\href{https://github.com/vzhu08/math-results/blob/main/results/young-runs/#1}{#2}}
+\begin{document}
+\color{navy}
+\mytitle{Non-P-recursiveness of two restricted-run\\tableau sequences}
+\vspace{2pt}
+{\normalsize\sffamily\bfseries\color{teal}Vincent Zhu\quad}{\small Research direction\hfill 15 December 2026\par}
+{\small OpenAI Codex developed the arguments, calculations and Lean proofs under Vincent Zhu's direction.\par}
+\vspace{3pt}
+{\color{teal}\hrule height 0.75pt}
+\vspace{3pt}
+
+\textbf{Theorem (Conjectures 1a and 1b).} In a standard Young tableau of shape $(n,n,n)$ call a
+maximal interval of consecutive integers in one row a run. Let $G(n)$
+count the tableaux with every run of length at least two, and $H(n)$
+those with every run of odd length. Neither sequence satisfies a
+nontrivial homogeneous linear recurrence with polynomial coefficients,
+even eventually, over $\mathbb C$. This proves the two nonrecurrence conjectures of \href{https://arxiv.org/pdf/2006.10205v2#page=7}{Kauers and Zeilberger}.
+
+The leading exponent in both cases is compatible with a recurrence.
+We look deeper into the expansion of the generating function. We
+construct waves respecting the two walls separately. The residual
+from combining them is localized near the corner. Repeated interaction
+with that corner produces arbitrarily high powers of a logarithm.
+
+Sections 1--3 construct the waves. Sections 4--6 derive the expansion to all orders. Sections 7--8 verify two nonvanishing conditions. \hyperref[lean]{Section 9} explains the separate Lean proofs and how to check them.
+
+\heading{1. A scalar operator on the quadrant}
+
+Write the row of each successive integer as a letter. Standardness
+is equivalent to the three counts in every prefix being weakly
+decreasing. Indeed the first $k$ occurrences of any row fill its first
+$k$ columns in order, and the prefix inequalities are exactly what
+makes the columns increasing. Use consecutive differences of counts
+as coordinates $X=(i,j)$ in $Q=\mathbb N_0^2$. Letters take steps
+\[d_1=(1,0),\qquad d_2=(-1,1),\qquad d_3=(0,-1).\]
+Equal final counts mean return to $o=(0,0)$. On $\ell^2(Q)$ let
+$S_b u(X)=u(X+d_b)$ with zero extension. Put
+\[r=f/(1+f)=N/D,\qquad L(t)=I-\sum_{b=1}^3r(t S_b).\]
+The data, with $t_*$ the positive point $f(t_*)=1/2$, are
+
+\begin{center}
+\renewcommand\arraystretch{1.2}
+\small\begin{tabular}{lcccc}\toprule
+sequence & $f(z)$ & $N(z)$ & $D(z)$ & $t_*$\\
+\midrule
+$G$ & $z^2/(1-z)$ & $z^2$ & $1-z+z^2$ & $1/2$\\
+$H$ & $z/(1-z^2)$ & $z$ & $1+z-z^2$ & $\sqrt2-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For either sequence $a$, with $a(0)=1$,
+\[\sum_{n\ge0}a(n)t^{3n}=(L(t)^{-1})_{oo}.\tag{1}\]
+Formally expand the inverse. A maximal block of successive factors in
+one direction has series $r+r^2+\cdots=f$. This imposes exactly the
+given lengths. Each run is straight, so its endpoints suffice to test
+that it stays in $Q$. This also shows $S_b^k$ is the compression of
+the full translation by $kd_b$.
+
+Take angles $\theta_1+\theta_2+\theta_3=0$ modulo $2\pi$ and write
+$\lambda(t,\theta)=1-\sum_b r(t e^{i\theta_b})$. Thus $L$ is the
+compression of the full lattice multiplier $\lambda$ in the plane-wave
+convention $\exp(\mathrm i(i\theta_1-j\theta_3))$ with $\mathrm i=\sqrt{-1}$. Both denominators have roots outside
+$|z|\le t_*$. For $0\le t<t_*$,
+$\Re r(te^{i\theta})\le r(t)$ since $|f(te^{i\theta})|\le f(t)<1/2$
+and the maximum real part of $w/(1+w)$ on $|w|\le a<1$ is $a/(1+a)$.
+In particular $L$ and its adjoint are bounded below by
+$\delta=1-3r(t)>0$ in real part. Hence $L$ is invertible there and
+(1) holds by continuation. The scalar unrestricted word series
+$1/(1-3r(t))$ bounds convergence.
+
+Let $J u(i,j)=u(j,i)$. Then $L^T=J L J$. Write $L_*=L(t_*)$.
+For $q=\cos\theta$, direct substitution gives
+\[\frac{1/3-\Re r(t_*e^{i\theta})}{1-q}
+=\begin{cases}
+(q+11/4)/(6(q^2-5q/4+13/16))&G,\\
+(q+3/2)/(3(-q^2+q+9/4))&H .
+\end{cases}\]
+On $[-1,1]$ these are at least $2/21$ and $1/6$, respectively, by
+clearing denominators. Thus, writing $\nabla_b$ for the full-lattice
+first difference along $d_b$ on zero extensions,
+\[\Re\langle u,L_*u\rangle\ \ge\ C^{-1}\sum_b\|\nabla_b u\|_2^2,
+\qquad C=21\ (G),\quad C=12\ (H).\tag{2}\]
+By continuity, $\Re\lambda\ge\delta+c\sum_b(1-\cos\theta_b)$ near
+$t_*$ for some $c>0$. The quotient with $r(t)$ in place of $1/3$
+has a continuous extension at $\theta=0$. Use $\delta$ as a parameter
+near zero, with $t=t(\delta)$ analytic since $r'(t_*)>0$.
+
+\heading{2. Reflection at one wall}
+
+Take $x,y,z$ near 1 with $xyz=1$. The untruncated wave $x^i z^{-j}$
+has multipliers $x,y,z$. For a pair $(u,v)$ among these let
+$p=uv,\ e=r(tu)+r(tv)$. Define $a,b$ as the inner and outer roots
+of $w^2-\ell w+p=0$, where
+\[\ell=\begin{cases}
+(e+pt^2(e-1))/(t(e-1))-u-v&G,\\
+(1-e)(pt^2-1)/(et)-u-v&H .
+\end{cases}\]
+Thus $ab=p$ and $r(ta)+r(tb)=e$. Indeed clearing denominators at
+fixed product gives a quadratic for the sum, with roots $u+v,\ell$.
+At $t=t_*, u=v=1$, the values of $b$ are $(-11-\sqrt{105})/4$
+and $(-3-\sqrt5)/2$. In both cases $a=1/b$, $|a|<1<|b|$.
+These are analytic branches and none of $ta,tb$ is a pole locally.
+
+Let $d(u)=u/D(tu)$ and put
+\[F(u,v)=d(u)(u-b),\qquad
+C(u,v)=d(u)d(v)(v-u)/d(b).\]
+Here $b=b(u,v)$ is symmetric. Decompose
+$r(\zeta)=\sum_\rho c_\rho\zeta/(\rho-\zeta)$ over the two roots of
+$D$, with $c_\rho=-N(\rho)/(\rho D'(\rho))$.
+For $h_\rho(u)=tu/(\rho-tu)$ we have
+\[F(u,v)h_\rho(v)-F(v,u)h_\rho(u)+C(u,v)h_\rho(b)=0.\tag{3}\]
+In fact $h_\rho(u)/d(u)$ is affine in $u$. This identity cancels
+the effect of deleting steps through one wall.
+
+\newpage\heading{3. Combining the reflections}
+
+For $u_1,u_2,u_3$ near 1 of product 1, sum the next three rows over
+permutations $(l,m,n)$ of $(1,2,3)$, with $(x,y,z)=(u_l,u_m,u_n)$.
+Multiply each row by the permutation sign divided by $F(1,1)^3$.
+Evaluate the normalization at the same $t$ as the wave.
+The resulting sum is $\Phi(i,j)$.
+
+\begin{center}
+\renewcommand\arraystretch{1.2}
+\small\begin{tabular}{lll}\toprule
+include & amplitude & wave\\
+\midrule
+always & $F(x,y)F(x,z)F(y,z)$ & $x^i z^{-j}$\\
+$l<m$ & $C(x,y)F(x,z)F(y,z)$ & $a(x,y)^i z^{-j}$\\
+$m<n$ & $F(x,y)F(x,z)C(y,z)$ & $x^i b(y,z)^{-j}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two rows are each half a full signed sum, by antisymmetry
+of $C$. Thus $\Phi$ alternates in the three inputs. For
+$u_l=e^{\mathrm i\theta_l}$, let $E=(L-\lambda)\Phi$. Compute $E$ from \textbf{only}
+the last two rows, retaining the same signed amplitudes and replacing
+their waves respectively by
+\[\sum_\rho c_\rho h_\rho(z)a(x,y)^i(t/\rho)^j,\qquad
+\sum_\rho c_\rho h_\rho(a(y,z))
+        (t/(\rho b(y,z)))^i b(y,z)^{-j}.\tag{4}\]
+In particular $E$ decays exponentially in $i+j$, uniformly even in
+a complex neighborhood, and is alternating.
+
+To verify this, for any row with multipliers $(X,Y,Z)$ the difference
+between the truncated and bulk operators comes from directions 2 and
+3. For each pole their corrections to the result of applying $L$ are
+\[c_\rho h_\rho(Y)(t/\rho)^i Z^{-i-j},\qquad
+c_\rho h_\rho(Z)X^i(t/\rho)^j.\]
+These follow by finite geometric summation. They hold also for large
+$Y$ or $Z$ since the truncation is finite in precisely those directions.
+Direction 1 always has $|tX|$ inside the disk of convergence.
+Every row has the same bulk eigenvalue. At the first wall pair the
+ordinary waves indexed by $(x,y,z),(y,x,z)$ with the second row.
+Their first corrections cancel by (3). At the second wall use
+$(x,y,z),(x,z,y)$ and the third row. The two corrections left over
+are exactly (4).
+
+All real-part and norm estimates use the
+Hermitian inner product. An explicit transpose in a kernel or pairing
+is bilinear, without conjugation. Write $o=(0,0)$. We show
+how a rank-one logarithmic term in an integral gives arbitrarily high
+logarithmic powers of the excursion series.
+
+\heading{4. A bounded correction to the inverse}
+
+Use Haar probability measure on the two-dimensional torus
+$\theta_1+\theta_2+\theta_3=0$ and let $d\mu$ be this measure divided
+by 6. In a small ball about zero let $\Phi_\theta,E_\theta$ be the
+columns of Section 3, suppressing $\delta$, and set $\Psi_\theta=-J\Phi_\theta$.
+A smooth radial cutoff $\chi$ is one for $|\theta|\le\epsilon/2$, zero for
+$|\theta|\ge\epsilon$, and between zero and one elsewhere.
+All estimates in this section are uniform for real $\delta\ge0$
+sufficiently small. Put
+\[\begin{aligned}
+K &= M I+\int \chi\,\Phi_\theta\Psi_\theta^T/\lambda\,d\mu,\\
+A &= M L+\int \chi\,\Phi_\theta\Psi_\theta^T\,d\mu,\\
+B &= \int \chi\, E_\theta\Psi_\theta^T/\lambda\,d\mu,\qquad T=A+B.
+\end{aligned}\tag{5}\]
+Here $M>0$ will be large and fixed. For $\delta>0$ these are bounded
+operators on $\ell^2$ and $LK=T$. At zero we use $K$ on rapidly
+decreasing inputs only. We prove that for sufficiently small fixed
+$\epsilon$ and then sufficiently large $M$, $T$ is uniformly invertible
+through $\delta=0$ and $T^{-1}$ preserves rapid decrease there.
+
+Compare with the elementary column
+\[U_\theta(i,j)=\sum_{\rm perms}\mathrm{sgn}\, x^{i+1}z^{-j-1}.\]
+We have $\int U_\theta\overline U_\theta^T d\mu=I$ over the full torus,
+by Fourier orthogonality. The exponent triple $(i+1,0,-j-1)$ is
+strictly ordered, so an exponent orbit identifies both gaps and
+all six permutations are distinct even up to common translation.
+Also $-J U_\theta=\overline U_\theta$.
+
+On the cutoff ball the maps $f\mapsto\Phi_\theta^T f,\Psi_\theta^T f$
+into $L^2(d\mu)$ are bounded. Their differences from the maps for
+$U_\theta,\overline U_\theta$ have norms $O(\epsilon)$. For the first
+row of the table this follows by Plancherel, since each amplitude
+differs from the shifted one by $O(|\theta|)$. For the second row the
+amplitude is $O(|\theta|)$, the $i$ dependence is bounded by $r_0^i$
+for some $r_0<1$, and the $j$ dependence is a pure Fourier mode.
+Use one-dimensional Plancherel in $j$, triangle inequality over $i$,
+then Cauchy--Schwarz with $r_0^i$. The third row interchanges the roles.
+The transposed synthesis maps are bounded by duality. This proves the
+boundedness assertions for $\delta>0$, and justifies applying $L$
+under the integral by density, or by testing against finitely supported
+vectors and using the exponentially decreasing rows of $L$.
+
+Write $W=\sum_b(1-\cos\theta_b)$. For every $f$,
+\[\int W | \overline U_\theta^T f|^2\,d\mu
+\le 3\sum_b\|\nabla_b f\|_2^2 .\]
+Indeed bound the squared sum by six times the sum of squares and use
+permutation invariance of $W$ and Plancherel for the zero extension.
+Off the inner ball $W\ge c_1\epsilon^2$. Thus the real part of the
+integral term in $A$, tested on $f$, is at least
+\[(1-O(\epsilon))\|f\|_2^2
+-O(\epsilon^{-2})\sum_b\|\nabla_b f\|_2^2.\]
+Moreover $\|B\|=O(\epsilon^2)$. Alternation and analyticity give
+$\|E_\theta\|_2=O(|\theta|^3)$ since an alternating analytic function
+is divisible by the Vandermonde product. One may extend the inputs
+off the product-one surface by dividing all three by the local cube
+root of their product. Divide by $|\lambda|\ge c_2|\theta|^2$ and
+use Cauchy--Schwarz on the ball with the analysis bound for $\Psi$.
+The same estimate holds into any fixed polynomially weighted $\ell^2$
+space, by (4), with constants depending on the weight. Now use (2)
+and its uniform counterpart near $t_*$. Choose $\epsilon$ small to
+absorb both norm errors, then $M$ large to absorb the difference term.
+Both $A,T$ have real part at least $I/2$, so their inverses on $\ell^2$
+exist with norm at most 2. This uses the identical real-part bound for
+the adjoints, giving dense as well as closed range.
+
+For an integer $m\ge0$ let $\mathcal H_m$ have norm
+$\|(1+i+j)^m f\|_2$. Write $\mathcal S=\bigcap_m\mathcal H_m$.
+For fixed cutoff the entries of $A$ decay faster than any power of
+$1+|X-Y|$, uniformly also for any fixed number of $\delta$ derivatives.
+Here are details. The $L$ term has exponential decay. In the integral
+write each row of $\Phi$ as a Fourier mode from the exponent triple
+$(i,0,-j)$ or a permutation thereof. In an evanescent row first
+replace the decaying coordinate by zero in that triple. Derivatives
+of its amplitude of any fixed order remain exponentially decreasing in
+the removed coordinate. For $\Psi(Y)$ the exponents are the negatives
+of such permutations for $Y$, since the gaps are interchanged. The
+frequency of their product controls the distance between the reduced
+points. Indeed project triples orthogonally onto the sum-zero plane,
+where distance is equivalent to the norm of torus frequencies.
+Of all permutations the sorted pairing minimizes distance by the
+rearrangement inequality. For sorted triples the gaps are linear
+functions of the projection. The removed coordinates cost only their
+exponential factors. Now integrate by parts arbitrarily often on the
+fixed smooth support, proving the assertion.
+
+Consequently $A$ is smooth on each $\mathcal H_m$ and $A^{-1}$ is
+uniformly bounded there. For the latter claim put $w_R(X)=\min(1+i+j,R)$.
+The commutator $[A,w_R^m]$ maps $\mathcal H_{m-1}$ to $\ell^2$
+uniformly in $R$ for $m\ge1$. Indeed
+$|w_R(X)^m-w_R(Y)^m|\le c_m(1+|X-Y|)^m(1+Y_1+Y_2)^{m-1}$,
+so the kernel after weighting is summable in rows and columns.
+Apply the unweighted inverse bound to $w_R^m A^{-1}f$, induct and
+let $R$ increase. Finally $T^{-1}=A^{-1}(I-B T^{-1})$ gives uniform
+bounds for $T^{-1}$ on all $\mathcal H_m$, since $B$ maps $\ell^2$
+to each of these spaces. In particular $T(0)$ is a bijection of
+$\mathcal S$.
+
+\heading{5. One logarithm before inversion}
+
+Define real sequences $P,e$ by evaluating the waves at
+$(u_1,u_2,u_3)=(1+s,1,(1+s)^{-1})$, $t=t_*$, and taking $[s^3]$
+of $\Phi,E$ respectively. Then $P$ has at most cubic growth, $e$
+decreases exponentially, and $e=L_*P$ since $\lambda(0,0)=0$
+and $\Phi$ vanishes to third order. With
+$\Delta(\theta)=\frac12\prod_{l<m}(\mathrm i\theta_l-\mathrm i\theta_m)$
+the leading terms at $\delta=0$ are
+\[\Phi_\theta=\Delta P+O(|\theta|^4),\qquad
+E_\theta=\Delta e+O(|\theta|^4).\]
+This normalization follows by restricting the Vandermonde product
+to the indicated curve. Taylor estimates are componentwise with
+polynomial growth in the index for $\Phi$, and in every $\mathcal H_m$
+for $E$.
+
+In the sense specified below, $K,T$ have expansions to all orders in
+nonnegative integral powers of $\delta$ and at most one power of
+$\log\delta$. No logarithm occurs below order 3. The coefficients of
+$\delta^3\log\delta$ are, with the \textbf{same} constant $\kappa>0$,
+\[K_{3,1}=\kappa P(JP)^T,\qquad T_{3,1}=\kappa e(JP)^T.\tag{6}\]
+For $T$ this holds on each input in $\mathcal S$, with errors measured
+in any $\mathcal H_m$. For $K$ we test on $\mathcal S$ on both sides.
+Indeed every fixed number of derivatives of the paired amplitudes
+exists and is bounded, because the inputs have all polynomial
+moments. For $T$ use also (4) and smoothness of $A$.
+
+Here is the local integration argument. Write
+$\lambda=\delta+Q_2(\theta)+R$, where $Q_2$ is a positive definite
+real quadratic form and $R=O(|\theta|^3+\delta|\theta|^2)$.
+The linear term vanishes by the sum of the angles. In polar coordinates
+$\theta=r\omega$ use the finite geometric expansion about
+$\delta+r^2 Q_2(\omega)$, then Taylor expand smooth numerators.
+These operations give an expansion through any order $N$ with error
+$o(\delta^N)$. To see this, a remainder with $k$ factors of
+$R/(\delta+Q_2)$ and a final $1/\lambda$ has its $j$th parameter
+derivative bounded by $C(r+\sqrt\delta)^{k-2-2j}$, including smooth
+amplitudes, for $j\le N$. This follows by the product rule, assigning
+weight two to $\delta$ and one to $r$. Choose $k>2N+2$ so the
+integrated remainder is $C^N$ up to zero. For each retained denominator
+power $h$, a Taylor remainder in the numerator vanishing to weighted
+order greater than $2h+2N$ works in the same way. One may use ordinary
+Taylor polynomials of sufficiently high degree. Away from a small
+round disk the integrals are smooth.
+
+Odd homogeneous angular terms integrate to zero. The remaining radial
+integrals, after $u=r^2$, are multiples of
+$\delta^d\int_0^{b}u^a(\delta+Q_2(\omega)u)^{-h}\,du$.
+Elementary integration gives at most one logarithm. In the term
+with $k$ copies of $R$ the numerator has weighted order at least
+$6+3k$, by alternation of both factors, and $h=k+1$. Hence
+$d+a+1-h\ge3+k/2$ for every surviving monomial, a lower bound for
+its singular order. The first logarithm comes solely from the leading
+product $-\Delta^2$ at $k=0$. In fact the $\delta^3\log\delta$
+coefficient of $\int_0^{\sqrt b}r^7/(\delta+c r^2)\,dr$ is $1/(2c^4)$.
+Since $-\Delta^2$ is nonnegative and not identically zero on the unit
+circle, this proves (6).
+
+\newpage\heading{6. Successive logarithms}
+
+For $\delta>0$ set $R_\delta=L(t)^{-1}=K T^{-1}$. At zero put
+$R_0=K(0) T(0)^{-1}$ on $\mathcal S$. This maps to $\ell^2$
+and $L_* R_0=I$ there. Indeed $\Psi_\theta^T f=O(|\theta|^3)$ on
+rapidly decreasing inputs, so the quotient by $\lambda$ is in
+$L^2(d\mu)$, and the synthesis bound applies. The same argument gives
+a uniform bound $K:\mathcal H_5\to\ell^2$. Indeed
+$|\Psi_\theta(i,j)|\le c|\theta|^3(1+i+j)^3$ by three differentiations
+and alternation, and $\sum_{i,j}(1+i+j)^{-4}<\infty$. Apply
+Cauchy--Schwarz. To check $L_*K(0)=T(0)$ on rapid inputs, interchange
+each exponentially summable row of $L_*$ with the integral. The wave
+columns are uniformly bounded pointwise and the integrated multiplier
+$\chi\Psi_\theta^T f/\lambda$ is integrable.
+
+Invert the series for $T$ recursively on $\mathcal S$, with constant
+inverse $T(0)^{-1}$. Through order $N$ the resulting vector on any
+fixed input has residual $o(\delta^N)$ in every $\mathcal H_m$ upon
+multiplication by $T$. This follows by using the expansions one
+extra order wherever necessary to absorb logarithms. The uniform
+inverse bounds thus justify the formal expansion of $T^{-1}$.
+Multiplication by $K$ gives the corresponding expansion of
+$R_\delta$ in every pairing of rapidly decreasing vectors.
+
+At order $n$ there are at most $\lfloor n/3\rfloor$ logarithms.
+Let $D_m$ denote the coefficient of $\delta^{3m}\log^m\delta$ in
+$R_\delta$, so $D_0=R_0$. From $R_\delta T=K$, or the formal inverse,
+\[D_1=\kappa u v^T,\qquad
+u=P-R_0e,\quad v^T=(JP)^T T(0)^{-1},
+\qquad
+D_m=-\kappa D_{m-1}e v^T\quad(m\ge2).\tag{7}\]
+The functional $v^T$ is nonzero provided $P\ne0$, by bijectivity on
+$\mathcal S$. Since $R_\delta^T=J R_\delta J$, this symmetry holds
+coefficientwise. Once $u\ne0$, symmetry of $J D_1$ makes $v$ a
+nonzero multiple of $Ju$. Thus if
+\[u(o)\ne0,\qquad (Ju)^T e\ne0,\tag{8}\]
+every $D_m(o,o)$ for $m\ge1$ is nonzero. Notice $u\ne0$ implies
+$P\ne0$ since $e=L_*P$.
+
+\subheading{Why polynomial recurrences are excluded} A polynomial recurrence, even from a later index, gives a
+linear differential equation for (1) by writing index powers as
+Euler derivatives, shifting by monomials, and differentiating away
+a polynomial remainder. Distinct shifts give distinct powers of
+$t^3$, so the operator is nonzero. Analytically changing variable to
+$\delta$ and clearing a common power gives an equation
+$\sum_{k\ge0}\delta^k p_k(\delta\,d/d\delta)F=0$ with $p_0\ne0$
+and uniformly bounded polynomial degrees. One can compare the series
+formally even without differentiated error bounds. Substitute
+$\delta=\eta x$ for $1<x<2$ and let $\eta\downarrow0$. The remainders
+are uniform there. Apply Euler derivatives distributionally in $x$
+by moving them onto the analytic coefficients times smooth compactly
+supported test functions. Every fixed number of $x$ derivatives of
+the rescaled coefficients is uniformly bounded, so even after this
+operation the integrated remainder is $o(\eta^N)$.
+Uniqueness of expansions in powers and logarithms of $\eta$ now
+gives the formal coefficient identities, since a polynomial in
+$\log\eta+\log x$ vanishing in this sense vanishes identically.
+
+At order $n$ the log polynomial is acted on by $p_0(n+d/dz)$ where
+$z=\log\delta$. For all large $n$, $p_0(n)\ne0$ and this action
+preserves the degree of a nonzero polynomial. The right side comes
+from lower orders and cannot increase their maximum degree. Hence the
+log degrees must be bounded. This contradicts (7) once (8) holds.
+
+\newpage Recall that $e=L_*P$, $u=P-R_0e$ and $L_*u=0$ pointwise. The
+polynomial growth of $P$ and exponential summability of the kernel
+justify this last assertion. All sequences here are real, since the
+inverse preserves reality by the symmetry $\theta\mapsto-\theta$
+with a radial cutoff.
+
+\heading{7. The energy estimate}
+
+For $G$ take $w=(\mathbf1_{(0,0)}+\mathbf1_{(0,1)})/2$ where each
+indicator denotes a unit vector. For $H$ take $w=0$. Write
+\[p=P-w,\qquad z=e-L_* w,\qquad h=R_0 z .\]
+Since $L_*$ is injective on $\ell^2$ by (2) and $R_0$ is a right
+inverse on rapidly decreasing inputs, $u=p-h$. Moreover
+$(Ju)^T e=(Ju)^T z$ since $L_*^T Ju=0$ and $w$ has finite support.
+
+Define
+\[B^2=\sum_{i,j\ge0}\left(\sum_{a\ge i}z(a,j)\right)^2,\qquad
+D(h)^2=\sum_b\|\nabla_b h\|_2^2,\qquad
+g=(Jp)^T z.\]
+Summation by parts in the first coordinate gives
+$|z^T f|\le B D(f)$ for every $f\in\ell^2$. Indeed the inner sums
+pair with $f(i,j)-f(i-1,j)$ with zero boundary values.
+By (2), $D(h)^2\le C h^T z\le C B D(h)$, so $D(h)\le C B$.
+Also $D(Jh)=D(h)$ and $2|h(o)|^2\le D(h)^2$ by the two coordinate
+boundary edges. Consequently
+\[|u(o)-p(o)|\le C B/\sqrt2,\qquad
+|(Ju)^T e-g|\le C B^2.\tag{9}\]
+
+
+The following strict bounds suffice. They are exact comparisons.
+
+\begin{center}
+\renewcommand\arraystretch{1.2}
+\small\begin{tabular}{lcccc}\toprule
+model & $C$ & $p(o)$ & $g$ & $B^2$\\
+\midrule
+$G$ & 21 & $(7.7,7.8)$ & $(9.1,9.2)$ & $(0.147,0.148)$\\
+$H$ & 12 & $(2.9,3.0)$ & $(0.146,0.147)$ & $(0.009,0.010)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each case $p(o)^2>C^2 B^2/2$ and $g>C B^2$. For example, even in the smaller of the two bounds for the coupling we have $0.146-12(0.010)=0.026>0$. Both differences in (9) are therefore strictly smaller than the main terms. This proves (8) once we verify the table.
+
+\subheading{How the two tests enter the proof}
+Write $v=\alpha Ju$ with $\alpha\ne0$ as in Section~6. Iterating (7) gives
+\[
+D_m(o,o)=\kappa\alpha\,u(o)^2
+\bigl(-\kappa\alpha\,(Ju)^T e\bigr)^{m-1},\qquad m\ge1.
+\]
+The origin test ensures that the logarithm at order three survives in the tableau count. The coupling test ensures that each subsequent multiplication produces another nonzero leading power of the logarithm. Thus the same six enclosures cover all positive integers $m$.
+
+\newpage\heading{8. Computing the table with truncated polynomials}
+
+The \filelink{corner.py}{auxiliary calculation} requires Python 3.12 and SymPy 1.14.0. Run it in the directory containing \cmd{corner.py}. It uses no external data.
+
+{\small\begin{verbatim}
+python -B corner.py
+\end{verbatim}}
+
+Take coefficients modulo $s^4$ in
+$\mathbb Q(\sqrt{105},\sqrt{-3})$ for $G$ and
+$\mathbb Q(\sqrt{2},\sqrt{5})$ for $H$. The exterior root $b$ with
+constant specified in Section 2 is found by two Newton steps, checked by
+substitution. The pole pairs are $(1\pm\sqrt{-3})/2$ and
+$(1\pm\sqrt5)/2$. Each row in Section 3, including (4), is a sum
+of terms $c(s)X(s)^iY(s)^j$. Extract the cubic coefficient after
+substitution at $(1+s,1,(1+s)^{-1})$.
+
+For $G$ include one extra term
+$-s^2(1+s)0^i s^j/2$ in the field, with $0^0=1$. This subtracts $w$.
+Since $[z]r(z)=0$, only the third direction contributes to
+$(I-L_*)w$. Hence $-L_*w$ is supported at $i=0$ with generating
+function in $j$ equal to $-(1+v)(1-r(t_*v))/2$.
+Using $\sum_\rho c_\rho=-1$ gives its coefficient at $j$ as
+\[\tfrac12\sum_{\rho} c_\rho
+\left((1+1/a_\rho)a_\rho^j -0^j/a_\rho\right),\qquad a_\rho=t_*/\rho.\]
+The script multiplies by $s^3$ to include it in the error.
+
+To sum over $a\ge i$ in $B^2$ replace each amplitude $c$ of the error
+by $c/(1-X)$. To apply $J$ to a field interchange $X,Y$.
+For two terms with independent variables $s,h$, their pairing is
+\[[s^3 h^3]\frac{c(s)d(h)}
+{(1-X(s)U(h))(1-Y(s)V(h))}.\]
+This sums all lattice points exactly. The constant ratios in the
+error terms have modulus less than one and those in the field have
+modulus at most one, so the operations are justified also by absolute
+convergence after differentiation. In the first denominator expand
+in $X(s)-X(0)$, giving coefficients
+$U(h)^k/(1-X(0)U(h))^{k+1}$ for $k\le3$, and likewise in the second.
+This is the loop in \cmd{paired}. After exact field arithmetic the remaining
+real square roots are enclosed by integer square roots at scale $10^{12}$.
+These six enclosures give the stated strict inequalities. The separate Lean proofs establish the corner estimates internally.
+
+\heading{Related work}
+Kauers and Zeilberger posed both questions in
+\href{https://arxiv.org/abs/2006.10205}{\emph{Counting Standard Young Tableaux With Restricted Runs}} (2020), pp.~6--7.
+\href{https://arxiv.org/abs/2608.11290}{J. S. Padhi} treats the asymptotic conjectures 2a and 2b in Section~9 of his 2026 paper. The present proof is independent of those asymptotic results.
+
+A. Elvey Price, A. Nessmann and K. Raschel study logarithms for other quadrant walks by elliptic parametrization in \href{https://arxiv.org/abs/2309.15209}{\emph{Logarithmic terms in discrete heat kernel expansions in the quadrant}}. Here the obstruction comes from an unbounded sequence of logarithmic degrees for the two excursion series.
+
+\newpage
+\phantomsection\label{lean}
+\heading{9. Reading and checking the formal proofs}
+
+For either sequence $a=G,H$, both proofs establish the following statement. For every order $d\ge0$, every threshold $N\ge0$ and all $p_0,\ldots,p_d\in\mathbb C[X]$ with at least one nonzero polynomial, there is an $n\ge N$ such that
+\[
+\sum_{j=0}^{d} p_j(n)\,a(n+j)\ne0 .
+\]
+The two Lean projects are independent builds. Each includes all local dependencies. Both number the entries from zero, so the correspondence with the paper adds one to every label.
+
+\subheading{Conjecture 1a \quad No singleton runs}
+In \filelink{1a/AstraLive/YoungRuns1a/Definitions.lean}{Definitions}, a label must have a neighbor in its row differing by one. \filelink{1a/AstraLive/YoungRuns1a/SourceScope.lean}{SourceScope} proves this is equivalent to the maximal-interval condition with one-based labels and identifies the two counts. The proof in \filelink{1a/AstraLive/YoungRuns1a/TargetProof.lean}{TargetProof} specializes the corner estimates. \filelink{1a/AstraLive/YoungRuns1a/IntervalTheorem.lean}{IntervalTheorem} gives the quantified statement above.
+
+\smallskip
+\cmd{YoungRuns1a.kauers\_zeilberger\_conjecture\_1a}\\
+\cmd{YoungRuns1a.maximal\_interval\_nonrecurrence}
+
+\subheading{Conjecture 1b \quad Odd runs}
+In \filelink{1b/AstraLive/OddRunTableaux.lean}{OddRunTableaux}, a run is a nonempty interval of labels in a row that cannot be extended at either end. A singleton is permitted. \filelink{1b/AstraLive/HConclusion.lean}{HConclusion} constructs the required data, proves the conjecture and expands it into a statement about the cardinality of the tableau type.
+
+\smallskip
+\cmd{YoungRuns.conjecture1b}\\
+\cmd{YoungRuns.odd\_tableau\_count\_not\_p\_recursive}
+
+\subheading{Comparison with the written argument}
+The formal proofs use $s=t_*-t$ as the local coordinate. Since $\delta=3r'(t_*)s+O(s^2)$, changing coordinates preserves the first occurrence of each logarithmic degree. In the integral construction the formal proofs use the elementary alternating column on the input side. They invert the constant product on rapidly decreasing vectors, then control the truncated expansion with an $O(1/s)$ bound for the subcritical inverse. This route avoids assuming that the critical walk operator itself is invertible on all of $\ell^2$. The Python calculation in Section~8 is independent of both builds.
+
+\subheading{Reproduction}
+From the \href{https://github.com/vzhu08/math-results/tree/main/results/young-runs}{source directory}, open \filelink{1a/Check.lean}{\cmd{1a}} and \filelink{1b/Check.lean}{\cmd{1b}} in turn. With Elan and Git installed, run the following in each directory. The toolchain and dependency revisions are pinned.
+
+{\small\begin{verbatim}
+lake build Check
+lake env lean Check.lean
+\end{verbatim}}
+The four declarations above report only \cmd{propext}, \cmd{Classical.choice} and \cmd{Quot.sound}. The \filelink{VERIFICATION.md}{verification guide} locates the auxiliary results. The translation of the questions into Lean remains open to inspection. No independent human review is claimed.
+
+\end{document}

@@ -4,7 +4,7 @@ Research directed by **Vincent Zhu**. These AI-assisted notes give the precise c
 
 [Results by subject](results/README.md) · [Companion results](COMPANIONS.md) · [Conjectures and open questions](conjectures/README.md) · [Observations](observations/README.md)
 
-[December 15 studies](VERIFY.md#december-15-studies) collects the eight-hour investigation, including proposed proofs for two tableau conjectures, a formal ternary period bound, partial results and finite checks.
+[December 15 studies](VERIFY.md#december-15-studies) includes the [complete Lean proofs of Kauers and Zeilberger 1a and 1b](results/young-runs/README.md), the ternary period bound, partial results and finite checks.
 
 ## Featured results
 

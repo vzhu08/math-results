@@ -435,9 +435,13 @@ The counterexample concerns the suggestion following [Táfula’s Theorem 1.4](h
 
 ### Restricted tableau runs
 
-**Screened** · 2026-12-15 · [Restricted runs in three-row tableaux](results/young-runs/README.md)
+**Believed novel** · 2026-12-15 · Moderate confidence · [Restricted runs in three-row tableaux](results/young-runs/README.md)
 
-[Kauers and Zeilberger, Conjectures 1a and 1b](https://arxiv.org/pdf/2006.10205v2#page=7) concern polynomial recurrences for the full sequences. The [authors’ update](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/cyt.html) credits [Padhi](https://arxiv.org/abs/2608.11290) for 2a and 2b, which concern leading asymptotics. Those asymptotics allow polynomial recurrences. Compare [logarithmic expansions for quadrant walks](https://arxiv.org/abs/2309.15209). Our proposed argument derives unbounded logarithmic degrees from the two run restrictions. The identification of the analytic expansion with the counts remains a written argument.
+We believe the non-P-recursiveness of both specific three-row counts in [Kauers and Zeilberger’s Conjectures 1a and 1b](https://arxiv.org/pdf/2006.10205v2#page=7) is new. The proof rules out every order and degree, even with finitely many exceptions. The original finite computation rules out only a bounded range.
+
+The [authors’ update](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/cyt.html) credits [Padhi](https://arxiv.org/pdf/2608.11290#page=27) for the leading asymptotics in 2a and 2b. His paper discusses the remaining obstacle for 1a and 1b. A [separate formalization effort](https://github.com/DomTheDeveloper/math/pull/85) also targets 2a. The leading exponent allows a polynomial recurrence. The [first-descent paper](https://arxiv.org/pdf/2610.03038#page=11) constrains just the first run. It obtains a P-recursive count in that case.
+
+[Elvey Price, Nessmann and Raschel](https://arxiv.org/abs/2309.15209) analyze logarithms for other quadrant walks. Here the obstruction is an unbounded sequence of logarithmic degrees for these two tableau series. A single logarithm would not suffice. We rechecked citations, related walk formulations, GitHub discussions and the authors’ page. The comparison cannot exclude unpublished work or an equivalent result under different terminology. The [formal checks](results/young-runs/VERIFICATION.md) concern the mathematical conclusions alone.
 
 ### Ternary periods
 
