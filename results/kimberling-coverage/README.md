@@ -2,7 +2,7 @@
 
 Vincent Zhu (research direction) · 15 December 2026 · Version 1
 
-AI developed the proof, programs and Lean lemmas. A second AI session reviewed the finite argument. [Prior work](../../PRIOR-WORK.md#rise-sums) · [Earlier computation](../../observations/kimberling-walk/README.md) · [Inversions and a stronger limsup bound](ORDER.md)
+AI developed the proof, programs and Lean lemmas. A second AI session reviewed the finite argument. [Prior work](../../PRIOR-WORK.md#rise-sums) · [Earlier computation](../../observations/kimberling-walk/README.md) · [Inversions and a stronger limsup bound](ORDER.md) · [Position profiles](PROFILE.md)
 
 [Kimberling 13(1)](https://faculty.evansville.edu/ck6/integer/unsolved.html)
 asks about the positive positions of [A131388](https://oeis.org/A131388).

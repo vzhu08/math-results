@@ -228,3 +228,4 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Inversions and upward lengths](results/kimberling-coverage/ORDER.md) | Written arguments, constant and inversion checks | [Screened](PRIOR-WORK.md#inversions) |
+| [Coverage from the position distribution](results/kimberling-coverage/PROFILE.md) | Written proof · finite comparisons | [Screened](PRIOR-WORK.md#position-profiles) |

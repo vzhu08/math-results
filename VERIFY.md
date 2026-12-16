@@ -1,5 +1,10 @@
 # Checking the results
 
+## Position profiles in Kimberling's walk
+
+Read the [argument](results/kimberling-coverage/PROFILE.md), in particular the differentiation of the lengths at their essential supremum, the integral slack and the choice of a single unused length. The last section gives a C++17 test with exact integer values for both cumulative distribution distances multiplied by the number of rises. It checks selected prefixes only. No Lean verification or proof of convergence.
+
+
 ## Balanced six-cycles
 
 Read the [reduction](results/sum-product-cycles/README.md). Check simultaneous relabeling of the two diagonals, elimination of the six pair products, the reciprocal parameter and the use of the adjugate at singular values. Run `python3 -B results/sum-product-cycles/cycles.py` with CPython 3.12, SymPy 1.14.0 and assertions enabled. Expect six layouts with 374 disjoint pairs each, 2,238 regular tests and six quadratic tests. Written argument with exact computation. No Lean verification or general impossibility claim.
