@@ -1,5 +1,13 @@
 # Checking the results
 
+## Quartic Freud recurrence
+
+In [the Nevai project](results/nevai/CHECKS.md), run `lake build` and `python -B check.py` with Python 3.12. [FreudShooting.three](results/nevai/AstraLive/Shooting.lean) verifies three positive infinite sequences for one fixed boundary and parameter. [FreudArrays](results/nevai/AstraLive/Arrays.lean) covers two steps of the zero-boundary argument. The general classification and multiplicity bound are written proofs.
+
+## Soifer's six class
+
+In [the Soifer project](results/soifer/CHECKS.md), run `lake build`, then `python -B check.py` and `python -B crosscheck.py` with Python 3.12 and `z3-solver==4.13.4.0`. [ThreeChords](results/soifer/AstraLive/Solution.lean) checks four parts of the geometric argument. The full criterion and polygon reduction are written proofs.
+
 ## Co-training from low-rank pairs
 
 In [the project](results/cotrain/README.md#proof-status-and-reproducibility) run `lake build` and `python -B check.py`. [PairLaw.query and PairLaw.packing](results/cotrain/AstraLive/Solution.lean) check two arithmetic inequalities. The [query learner](results/cotrain/SQ.md), simulation and [label complexity](results/cotrain/LABELS.md) have written proofs. Finite checks exercise the bounds and transfer identity on small distributions.

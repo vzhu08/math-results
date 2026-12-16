@@ -22,7 +22,7 @@ Research directed by **Vincent Zhu**. These AI-assisted notes give the precise c
 
 <a name="graph-theory"></a><a name="probability"></a><a name="automata-and-sequences"></a><a name="additive-number-theory"></a><a name="arithmetic-and-diophantine-approximation"></a><a name="analysis-and-quadrature"></a>
 
-[Graph theory](results/README.md#graph-theory) · [Probability](results/README.md#probability) · [Automata and sequences](results/README.md#automata-and-sequences) · [Additive number theory](results/README.md#additive-number-theory) · [Arithmetic and Diophantine approximation](results/README.md#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](results/README.md#analysis-and-quadrature)
+[Graph theory](results/README.md#graph-theory) · [Probability](results/README.md#probability) · [Automata and sequences](results/README.md#automata-and-sequences) · [Additive number theory](results/README.md#additive-number-theory) · [Arithmetic and Diophantine approximation](results/README.md#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](results/README.md#analysis-and-quadrature) · [Convex geometry](results/README.md#convex-geometry)
 
 <a name="checking-a-proof"></a>
 

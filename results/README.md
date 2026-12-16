@@ -2,7 +2,7 @@
 
 [Featured results](../README.md) · [Companion results](../COMPANIONS.md) · [Conjectures](../conjectures/README.md) · [Observations](../observations/README.md) · [Versions](../VERSIONS.md) · [Novelty and prior work](../PRIOR-WORK.md)
 
-[Graph theory](#graph-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature)
+[Graph theory](#graph-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Convex geometry](#convex-geometry)
 
 **Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem. See the [verification guide](../VERIFY.md) for instructions.
 
@@ -71,9 +71,16 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Quartic Freud recurrence](nevai/README.md) | Uniqueness for every real parameter holds exactly at nonpositive starting boundaries. At boundary 1 and parameter −150, three positive solutions coexist. | Written classification · [Lean counterexample](nevai/AstraLive/Shooting.lean) · [Checks](nevai/CHECKS.md) | [Believed novel](../PRIOR-WORK.md#the-quartic-freud-recurrence) |
 | [Alternating least squares with fixed ties](slice-als/README.md) | Proposed solution to [COLT 2026 Problem 2](https://proceedings.mlr.press/v336/arvanitakis26a.html) for scheduled ALS. A structured random start and fixed tie rules give exact tensor recovery at width 5r−1. | Written · [Lean step](slice-als/AstraLive/Transfer.lean) · [Lean interpolation](slice-als/AstraLive/Diagonal.lean) · [Checks](slice-als/check.py) | [Believed novel](../PRIOR-WORK.md#alternating-least-squares-with-fixed-ties) |
 | [Derivative sampling at Gauss nodes](gauss-sampling/README.md) | A sharp bound for polynomials with derivative samples at Gauss nodes and an inequality for two evaluation points. | [Lean](gauss-sampling/VERIFICATION.md) · [Checks](gauss-sampling/check_moments.py) | [Screened](../PRIOR-WORK.md#derivative-sampling) |
 | [Gauss–Legendre nodes and weights](legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Checks](legendre-bounds/check.py) | [Screened](../PRIOR-WORK.md#gauss-legendre-inequalities) |
+
+## Convex geometry
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Soifer's six class](soifer/README.md) | A three-chord criterion for a given convex figure to admit five points with all ten triangle areas greater than one quarter of the figure's area. | Written · [Partial Lean](soifer/AstraLive/Solution.lean) · [Checks](soifer/CHECKS.md) | [Screened](../PRIOR-WORK.md#soifers-six-class) |
 
 ## December 15 studies
 

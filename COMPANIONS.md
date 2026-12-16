@@ -6,6 +6,19 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Quartic Freud recurrence](results/nevai/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Logarithmic multiplicity at fixed positive boundary](results/nevai/MULTIPLICITY.md) | Written · [Interval checks](results/nevai/check.py) | [Believed novel](PRIOR-WORK.md#the-quartic-freud-recurrence) |
+| [Finite-array proof at zero boundary](results/nevai/ELEMENTARY.md) | Written · [Two Lean lemmas](results/nevai/AstraLive/Arrays.lean) | [Known in part](PRIOR-WORK.md#zero-boundary-uniqueness) |
+
+## [Soifer's six class](results/soifer/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Three-variable decision for rational polygons](results/soifer/POLYGONS.md) | Written · [Solver](results/soifer/allchords.py) · [Cross-check](results/soifer/crosscheck.py) | [Screened](PRIOR-WORK.md#soifers-six-class) |
+
 ## [Co-training from low-rank pairs](results/cotrain/README.md)
 
 | Result | Evidence | Novelty |

@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### The quartic Freud recurrence
+
+**Believed novel** · 2026-12-16 · Moderate confidence · [Classification and counterexample](results/nevai/README.md) · [Multiplicity](results/nevai/MULTIPLICITY.md)
+
+We believe the classification of starting boundaries giving uniqueness for every parameter and the logarithmic lower bound on multiplicity at each fixed positive boundary are new. [Nevai's 2013 lecture](https://www-user.tu-chemnitz.de/~potts/cms/cms13/slides/chemnitz_09_2013%3Dnevai%3Dtalk2.pdf#page=78) distinguishes zero and nonzero boundary values. [Alsulami, Nevai, Szabados and Van Assche (2014)](https://arxiv.org/pdf/1312.2370) prove more general existence results and give uniqueness under coefficient inequalities. Their Theorem 2.2 for unrestricted real parameter has boundary zero. Our counterexample keeps both the positive boundary and the negative parameter fixed.
+
 ### Co-training from low-rank pairs
 
 **Believed novel** · 2026-12-16 · Moderate confidence · [Co-training algorithm](results/cotrain/README.md) · [Optimal passive label dependence](results/cotrain/LABELS.md)
@@ -316,6 +322,12 @@ We believe the extension to independently chosen folding signs is new. The seven
 
 ## Prior results and corrections
 
+### Zero-boundary uniqueness
+
+**Known in part** · 2026-12-16 · [Finite-array proof](results/nevai/ELEMENTARY.md)
+
+[Bonan and Nevai (1984)](https://doi.org/10.1016/0021-9045%2884%2990023-6) proved the zero-boundary theorem, as reported in [Theorem 2.2 of the 2014 paper](https://arxiv.org/pdf/1312.2370#page=3). [Adler and Suleimanov (2026), §6](https://arxiv.org/pdf/2611.27906) discuss the use of Volterra evolution to transfer uniqueness. Our proof controls defects and preserves a gap using finite updates. We reserve priority for this particular argument.
+
 ### Canonical graph distance
 
 **Known in part** · 2026-12-13 · [Canonical](results/graph-alignment/CANONICAL.md)
@@ -329,6 +341,14 @@ We believe the extension to independently chosen folding signs is new. The seven
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Soifer's six class
+
+**Screened** · 2026-12-16 · [Membership criterion](results/soifer/README.md) · [Polygon decision](results/soifer/POLYGONS.md)
+
+[Soifer's Problem 8.6.6](https://doi.org/10.1007/978-0-387-74652-4_8) asks which convex figures have S(F) = 6. [Chapter 14](https://doi.org/10.1007/978-0-387-74652-4_14) credits Karabash with a construction generating the entire class and distinguishes deciding membership for a given figure. We checked Soifer's account and the [journal index](https://geombina.uccs.edu/author-index/dmytro-karabash). The full 2007 and 2008 articles were unavailable for direct comparison.
+
+[The convex five-point optimum](https://math.tejstead.com/heilbronn/convex/5/) concerns maximization over bodies. Here the threshold depends on the area of the given body. The proposed test uses three parallel sections and reduces the rational polygon case to degree at most four in three variables. Fixed-dimensional real algebraic decision already applies to the ten point coordinates, so we claim no priority for polynomial-time decidability.
 
 ### Two stochastic Weiss conditions
 
