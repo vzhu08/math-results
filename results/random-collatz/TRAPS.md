@@ -172,16 +172,16 @@ For a residue $x$ and each sign $\eta$ take $w=(3x+\eta)\bmod M$.
 Induction gives an outer bound, even when the two child choices cannot
 be realized by the same integer. The surviving class counts at depths
 one through fifteen are
-$
+$$
  2048,2048,2048,1572,608,128,34,24,20,20,20,18,14,8,4.
-$
+$$
 The last four are $1,819,3277,4095$ modulo 4096. None is a visit.
 This bound for positive odd integers uses the fact that all branches
 continue. It would fail with stopping at a two-adic zero, for example
 at $x=z=-1/3$. For the other direction use
-$
+$$
  X_0=16432898159795316839954494602590462827900841126773.
-$
+$$
 It is a visit. For an exact integer use the actual children recursively,
 with the same linear pullbacks and no hulls. At depth 14 the exact
 allowed real interval is $[262477,311629]/3^{14}$ and contains $5/81$.
