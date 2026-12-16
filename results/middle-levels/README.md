@@ -20,7 +20,7 @@ word per index, excluding decimal formatting. The complete C++17 program
 both interfaces and the command line driver.
 
 This addresses the ordinary alternative of [Mütze's survey, P24](https://tmuetze.de/papers/survey.pdf#page=29)
-and [Merino, Mička and Mütze, `1.4](https://tmuetze.de/papers/knuth.pdf#page=3).
+and [Merino, Mička and Mütze, §1.4](https://tmuetze.de/papers/knuth.pdf#page=3).
 No extra symmetry of the flip sequence is claimed. We use the rotation,
 pull and six-cycle of [Mütze's book proof, Figs. 2–4](https://tmuetze.de/papers/book.pdf).
 The key choices here are a smallest-branch rule on unrooted plane trees
