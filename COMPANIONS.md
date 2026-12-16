@@ -6,6 +6,12 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Co-training from low-rank pairs](results/cotrain/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Optimal passive label dependence](results/cotrain/LABELS.md) | Written proof by localized packing and two lower bounds | [Believed novel](PRIOR-WORK.md#co-training-from-low-rank-pairs) |
+
 ## [Two stochastic Weiss conditions](results/weiss/README.md)
 
 | Result | Evidence | Novelty |

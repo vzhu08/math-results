@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Co-training from low-rank pairs
+
+**Believed novel** · 2026-12-16 · Moderate confidence · [Co-training algorithm](results/cotrain/README.md) · [Optimal passive label dependence](results/cotrain/LABELS.md)
+
+We believe the efficient learner on fixed-rank positive semidefinite pair laws with matching passive label order is new. [Blum and Balcan (2007), §3.2](https://home.ttic.edu/~avrim/Papers/openproblems.pdf#page=3) ask for a nontrivial weakening of conditional independence. [Balcan and Blum, Theorem 21](https://home.ttic.edu/~avrim/Papers/labeled_unlabeled-2009.pdf#page=32) treat independence. [Blum and Mansour (2017)](https://proceedings.mlr.press/v65/blum17a.html) already relax it with margin, balance and geometric assumptions. [Diakonikolas et al. (2024)](https://proceedings.mlr.press/v235/diakonikolas24b.html) give an active guarantee with dimension dependence. Our algorithm allows disconnected latent groups, uses no margin and does not address arbitrary dependent views. We claim no priority on the general idea of relaxing independence or on [statistical query learning of halfspaces](https://www.math.cmu.edu/~af1p/Texfiles/learn.pdf#page=3).
+
 ### Spectral bands in the stochastic Weiss test
 
 **Believed novel** · 2026-12-16 · Moderate confidence · [Band criterion and converse](results/weiss/BANDS.md)

@@ -1,5 +1,9 @@
 # Checking the results
 
+## Co-training from low-rank pairs
+
+In [the project](results/cotrain/README.md#proof-status-and-reproducibility) run `lake build` and `python -B check.py`. [PairLaw.query and PairLaw.packing](results/cotrain/AstraLive/Solution.lean) check two arithmetic inequalities. The [query learner](results/cotrain/SQ.md), simulation and [label complexity](results/cotrain/LABELS.md) have written proofs. Finite checks exercise the bounds and transfer identity on small distributions.
+
 ## Two stochastic Weiss conditions
 
 Run `lake build` in [results/weiss](results/weiss/README.md#proof-status-and-reproducibility) for [Weiss.separation](results/weiss/AstraLive/Separation.lean) and [Weiss.band_weights](results/weiss/AstraLive/Bands.lean). These check the weighted finite estimate, the divergent diagonal terms via finite identities and the pointwise spectral bounds. The stationary laws and the [operator criterion](results/weiss/BANDS.md) have written arguments.
