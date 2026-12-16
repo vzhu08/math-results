@@ -1,5 +1,7 @@
 # Versions and citation
 
+**Prime dilation and gap tests, version 1, 15 December 2026.** The [dilation theorem](https://github.com/vzhu08/math-results/blob/018d72d95029b17ba4d7f634726822231b935a42/results/kimberling-12/DILATION.md) and [spectral and prediction inequalities](https://github.com/vzhu08/math-results/blob/018d72d95029b17ba4d7f634726822231b935a42/results/kimberling-12/SPECTRUM.md) restrict the behavior of the separator array. Its gap question remains open in these arguments. See the [comparison](PRIOR-WORK.md#prime-dilation).
+
 **Squares of cubes, version 1, 15 December 2026.** The [product construction](https://github.com/vzhu08/math-results/blob/09126cade851b6b67448918e5084bb2ee277a79f/results/cube-diagonals/README.md) gives complementary diagonal limits. It leaves exact equality unresolved. See the [comparison](PRIOR-WORK.md#cube-diagonals).
 
 **Inversions and upward lengths, version 1, 15 December 2026.** The [ordering condition and growth estimates](https://github.com/vzhu08/math-results/blob/5d664a73269fd4e45b2eb6fde6a68ebfa6643663/results/kimberling-coverage/ORDER.md) give further conditions for coverage. The needed hypotheses remain open. See the [comparison](PRIOR-WORK.md#inversions).
