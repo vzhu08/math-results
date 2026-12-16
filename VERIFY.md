@@ -1,5 +1,10 @@
 # Checking the results
 
+## Bounded real trajectories
+
+Read the stopping convention and the distinction between two-adic and integer starts in [the proof](results/random-collatz/TRAPS.md). Run `python3 -B results/random-collatz/traps.py` with Python 3.8 or newer and assertions enabled. Expect 24,998 deep transitions, four surviving residue classes after fifteen steps and an exact fourteen-step witness. The probabilistic argument uses separation before selecting disjoint trials. No Lean verification or general absorption claim.
+
+
 ## Position profiles in Kimberling's walk
 
 Read the [argument](results/kimberling-coverage/PROFILE.md), in particular the differentiation of the lengths at their essential supremum, the integral slack and the choice of a single unused length. The last section gives a C++17 test with exact integer values for both cumulative distribution distances multiplied by the number of rises. It checks selected prefixes only. No Lean verification or proof of convergence.
