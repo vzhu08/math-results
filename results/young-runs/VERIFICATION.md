@@ -1,10 +1,16 @@
 # Checking both restricted-run tableau conjectures in Lean
 
-Vincent Zhu (research direction) · 15 December 2026 · Version 2
+Vincent Zhu (research direction) · 15 December 2026 · Version 3
 
-[Paper](KZ-1a-1b.pdf) · [Statement and argument](README.md) · [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs) · [Original questions, pp. 6–7](https://arxiv.org/pdf/2006.10205v2#page=7)
+[Revised paper (PDF)](KZ-1a-1b.pdf) · [LaTeX source](KZ-1a-1b.tex) · [Statement and argument](README.md) · [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs) · [Original questions, pp. 6–7](https://arxiv.org/pdf/2006.10205v2#page=7)
 
 OpenAI Codex developed the proofs, computations and formalizations. Lean checks the two final conclusions with no mathematical premises. The definitions below make it possible to audit their correspondence with the paper. The correspondence, priority and any recognition by the authors require separate judgments.
+
+## Paper and proof versions
+
+[Version 2](https://github.com/vzhu08/math-results/blob/d23ccfb209580785e86ebab49893e41150255f46/results/young-runs/KZ-1a-1b.pdf) placed the formal comparison in Section 9. In the revised note, Theorem 1 gives the quantified statement, Proposition 2 gives the logarithmic expansion and [Appendix A](KZ-1a-1b.pdf#page=10) compares the two arguments with their formalizations. To typeset the paper, run `tectonic KZ-1a-1b.tex` in this directory.
+
+Both Lean source trees, including their manifests, are identical to those built for version 2. The Git tree IDs are `1da2ddf179d48c5fb57a557045fe1d439a25b001` for 1a and `e2199a9d39e36f4051cd14bb6db3de8ee02108da` for 1b.
 
 ## Reproduce the results
 
@@ -75,4 +81,4 @@ The [written inverse construction](RESOLVENT.md) uses $\delta=1-3r(t)$ and a ref
 
 Before packaging, the pinned Lean verifier accepted the original 1a target and a second comparison with seven declarations, including literal intervals and the log-degree formula. The complete 1b comparison covered 150 declarations including the expanded theorem. The broader comparisons used separately named copies of the proof modules and explicit type checks. They test reproducibility and scope, and provide no independent translation of the source paper.
 
-For this release we reconstructed the original comparison inputs and matched their source digests. The public projects omit the duplicate comparison snapshots, normalize line endings and remove local revision identifiers from comments. Each has its own Lake configuration and a short entry point. We built both from source with the pinned dependencies and checked the seven displayed declarations in 1a and the two in 1b. The [earlier 35-declaration project](lean/Check.lean) is retained to document the partial stage of the argument.
+For version 2 we reconstructed the original comparison inputs and matched their source digests. The public projects omit the duplicate comparison snapshots, normalize line endings and remove local revision identifiers from comments. Each has its own Lake configuration and a short entry point. We built both from source with the pinned dependencies and checked the seven displayed declarations in 1a and the two in 1b. The [earlier 35-declaration project](lean/Check.lean) is retained to document the partial stage of the argument.
