@@ -4,7 +4,7 @@ Research directed by **Vincent Zhu**. These AI-assisted notes give the precise c
 
 [Results by subject](results/README.md) · [Companion results](COMPANIONS.md) · [Conjectures and open questions](conjectures/README.md) · [Observations](observations/README.md)
 
-[December 15 studies](VERIFY.md#december-15-studies) includes the [complete Lean proofs of Kauers and Zeilberger 1a and 1b](results/young-runs/README.md), the ternary period bound, partial results and finite checks.
+[Two non-P-recursive counts of standard Young tableaux with restricted runs](results/young-runs/KZ-1a-1b.pdf) · [LaTeX source](results/young-runs/KZ-1a-1b.tex) · [Lean proofs of Kauers and Zeilberger 1a and 1b](results/young-runs/VERIFICATION.md) · [Other December 15 studies](VERIFY.md#december-15-studies)
 
 ## Featured results
 

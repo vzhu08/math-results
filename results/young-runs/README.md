@@ -1,10 +1,10 @@
-# Non-P-recursiveness of two restricted-run tableau sequences
+# Two non-P-recursive counts of standard Young tableaux with restricted runs
 
-Vincent Zhu (research direction) · 15 December 2026 · Version 2
+Vincent Zhu (research direction) · 15 December 2026 · Version 3
 
-[Paper (PDF, 9 pages)](KZ-1a-1b.pdf) · [Lean verification](VERIFICATION.md) · [1a](1a/Check.lean) · [1b](1b/Check.lean) · [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs)
+[Research note (PDF, 10 pages)](KZ-1a-1b.pdf) · [LaTeX source](KZ-1a-1b.tex) · [Lean verification](VERIFICATION.md) · [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs) · [Versions](../../VERSIONS.md)
 
-**Both Conjectures 1a and 1b of Kauers and Zeilberger have unconditional Lean proofs here.** For each of the two counts, every proposed nontrivial recurrence with complex polynomial coefficients fails at arbitrarily large indices. OpenAI Codex developed the proofs, computations and formalizations under Vincent Zhu’s direction.
+The two counts in Kauers and Zeilberger’s Conjectures 1a and 1b satisfy no nontrivial linear recurrence with polynomial coefficients, even on a tail. The paper proves this by locating the first term of each logarithmic degree in the two generating functions. Version 3 revises the exposition. The [1a](1a/Check.lean) and [1b](1b/Check.lean) proof projects are unchanged from [version 2](https://github.com/vzhu08/math-results/tree/d23ccfb209580785e86ebab49893e41150255f46/results/young-runs). OpenAI Codex developed the arguments, computations and formalizations under Vincent Zhu’s direction.
 
 We believe the non-P-recursiveness of these two specific sequences is new. Our [dated comparison](../../PRIOR-WORK.md#restricted-tableau-runs) gives the evidence and limitations. We claim no adjudication of priority, peer review or award.
 
@@ -175,7 +175,7 @@ Continue to [the inverse and logarithmic expansion](RESOLVENT.md) and [the corne
 
 ## Verification
 
-[Section 9 of the paper](KZ-1a-1b.pdf#page=9) and the [reproduction guide](VERIFICATION.md) describe the exact statements and the differences between the written and formal arguments.
+[Appendix A of the paper](KZ-1a-1b.pdf#page=10) and the [reproduction guide](VERIFICATION.md) describe the exact statements and the differences between the written and formal arguments.
 
 | Count | Final proof | Explicit statement |
 |---|---|---|
