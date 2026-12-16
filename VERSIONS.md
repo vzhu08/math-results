@@ -1,5 +1,7 @@
 # Versions and citation
 
+15 December 2026 · [Six cycles in a sum-product square](https://github.com/vzhu08/math-results/blob/18387dcde2a734700468eebca3eab24f87f24fca/results/sum-product-cycles/README.md) · [Exact checker](https://github.com/vzhu08/math-results/blob/18387dcde2a734700468eebca3eab24f87f24fca/results/sum-product-cycles/cycles.py). Version 1 covers all positive real labels and pair factors under per-line balance. Written proof and exact computation. Boyer 6a remains open here.
+
 **Fresh entrances, version 1, 15 December 2026.** The [rational estimate and counterexamples](https://github.com/vzhu08/math-results/blob/33579e054d448569e14c75d9d9385fe7d187c867/results/random-collatz/CHARGING.md) yield a [comparison in the integer chain](https://github.com/vzhu08/math-results/blob/33579e054d448569e14c75d9d9385fe7d187c867/results/random-collatz/ENTRANCE.md). The weight depends on the preceding excess. The argument leaves absorption open. See the [comparison](PRIOR-WORK.md#fresh-entrances).
 
 **Prime dilation and gap tests, version 1, 15 December 2026.** The [dilation theorem](https://github.com/vzhu08/math-results/blob/018d72d95029b17ba4d7f634726822231b935a42/results/kimberling-12/DILATION.md) and [spectral and prediction inequalities](https://github.com/vzhu08/math-results/blob/018d72d95029b17ba4d7f634726822231b935a42/results/kimberling-12/SPECTRUM.md) restrict the behavior of the separator array. Its gap question remains open in these arguments. See the [comparison](PRIOR-WORK.md#prime-dilation).
