@@ -1,5 +1,9 @@
 # Checking the results
 
+## Middle levels in equal blocks
+
+In `results/middle-levels` follow the [C++17 commands](results/middle-levels/README.md#reproduce). The complete generator and successor occupy 3,355 ASCII bytes with LF line endings. The checker compares both interfaces over 3,660,538 visits through n = 11 and exercises larger blocks, including symmetric pairs. Run `lake build` for [MiddleBlocks.join](results/middle-levels/AstraLive/Solution.lean) in Lean 4.36.0. The [written application](results/middle-levels/README.md#what-the-formal-theorem-proves) verifies the hypotheses. The formal theorem concerns permutations only.
+
 ## Finite searches for squares of cubes
 
 In `results/cube-diagonals` compile [center.cpp](results/cube-diagonals/center.cpp) and [diagonals.cpp](results/cube-diagonals/diagonals.cpp) separately with GCC or Clang, C++17 and optimization. Run `./center 200` and `./diagonals 48`. Compare all counts in [the progression argument](results/cube-diagonals/CENTER.md) and [the diagonal argument](results/cube-diagonals/DIAGONALS.md). Both checks finish with zero survivors under their respective hypotheses. These are finite computations, without Lean verification.
