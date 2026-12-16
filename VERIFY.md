@@ -1,5 +1,10 @@
 # Checking the results
 
+## Balanced six-cycles
+
+Read the [reduction](results/sum-product-cycles/README.md). Check simultaneous relabeling of the two diagonals, elimination of the six pair products, the reciprocal parameter and the use of the adjugate at singular values. Run `python3 -B results/sum-product-cycles/cycles.py` with CPython 3.12, SymPy 1.14.0 and assertions enabled. Expect six layouts with 374 disjoint pairs each, 2,238 regular tests and six quadratic tests. Written argument with exact computation. No Lean verification or general impossibility claim.
+
+
 ## Fresh entrances in the random-sign process
 
 Read [the rational estimate](results/random-collatz/CHARGING.md) before [the integer argument](results/random-collatz/ENTRANCE.md). Check the tilt at a fixed eligible prefix, then the integer first-hit bound after the rational denominator expires. Run `python3 -B results/random-collatz/charging.py` with Python 3.8 or newer for the two counts and 28,187 common-sign checks. These finite checks supplement written proofs. No Lean verification or general absorption claim.
