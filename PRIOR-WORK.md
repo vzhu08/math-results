@@ -12,6 +12,18 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Middle levels in equal blocks
+
+**Believed novel** · 2026-12-16 · Moderate confidence · [Proof and algorithm](results/middle-levels/README.md)
+
+We believe the rule combining a circular signature of matched positions, equal-length blocks and a stateless successor in one short implementation is new. The [3,355-byte program](results/middle-levels/middle.cpp) addresses the ordinary alternative of [P24](https://arxiv.org/pdf/2202.01280#page=29) and [Merino, Mička and Mütze, §1.4](https://tmuetze.de/papers/knuth.pdf#page=3). It makes no claim to the additional symmetry or to a prize decision.
+
+[Mütze and Nummenpalo](https://arxiv.org/abs/1506.07898) already computed successors. [Their later algorithm, Theorem 3 and §3.4](https://arxiv.org/pdf/1606.06172), already attains linear setup and constant amortized time. It roots at the tree center and prioritizes thin leaves, with terminal stars in the remaining cases. The two C++ packages on the [Combinatorial Object Server](https://combos.org/middle) exceed the stated size limit as distributed. We do not infer a lower bound on how compactly other algorithms could be implemented.
+
+For a concrete difference between the rules, let B and A be arms of lengths one and two. Give the center the cyclic list BBABAA. The old center rule starts with BB and scans to the first A, selecting ABAABB. The new signature selects AABBAB since each A contributes (3,19,17,15) and each B contributes (19,17). The two long arms left after the pull are adjacent under the center rule and separated under ours.
+
+[Mütze's book proof](https://tmuetze.de/papers/book.pdf) supplies the rotation, pull and six-cycle. Here one canonical swap per nonstar orbit determines a spanning tree, and only a fixed prefix of the exchanged continuations needs repair. The [symmetric algorithm](https://arxiv.org/abs/2007.07164) and [Dejter’s alternate formulation](https://doi.org/10.61091/ars-160-06) use centroids and additional switches. We did not find the short combined rule in these works or later literature. Unindexed implementations may exist.
+
 ### Eulerian orientations
 
 **Believed novel** · 2026-12-14 · Moderate confidence · [Project](results/eulerian-orientations/README.md) · [Numerical bound](results/eulerian-orientations/CONJECTURE-A.md)
