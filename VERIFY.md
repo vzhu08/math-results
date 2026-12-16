@@ -113,15 +113,15 @@ Follow the [build and kernel replay instructions](results/transducer-atoms/READM
 
 ## December 15 studies
 
-**Eight-hour investigation, 15 December 2026 · Version 1**
+**Eight-hour investigation, 15 December 2026 · Updated for the completed tableau proofs**
 
 Research direction by Vincent Zhu. AI developed proofs, formalizations and computations and carried out internal reviews. These notes have not been peer reviewed. The record includes subsequent Lean work on the two tableau conjectures. See the [dated source comparisons](PRIOR-WORK.md#december-15-studies) for earlier solutions and the limits of the novelty assessment. No prize submission, sponsor ruling or first-solver credit is claimed.
 
-**Reading the evidence.** The ternary period bound and the Kimberling 23 classification have Lean proofs. For Kauers and Zeilberger 1a and 1b the final conclusions are proposed written proofs. Lean checks parts of the argument. Both Collatz studies concern variants with a choice of sign. Neither proves convergence, and neither settles the classical Collatz conjecture.
+**Reading the evidence.** The ternary period bound, the Kimberling 23 classification and the two restricted-run tableau conjectures have Lean proofs. The tableau proofs were completed after the initial study. Both Collatz studies concern variants with a choice of sign. Neither proves convergence or settles the classical Collatz conjecture.
 
 | Study and supplements | Main conclusion or limitation | Evidence for the main claim |
 |---|---|---|
-| [Restricted runs in three-row tableaux](results/young-runs/README.md) | Proposed proofs of non-P-recursiveness for both the no-singleton and the odd-run counts. | Proposed proofs · partial Lean · checks |
+| [Restricted runs in three-row tableaux](results/young-runs/README.md) | Non-P-recursiveness for the no-singleton and odd-run counts, including eventual recurrences. | [Lean proofs](results/young-runs/VERIFICATION.md) · [Paper](results/young-runs/KZ-1a-1b.pdf) |
 | [Ternary formula periods](results/ternary-periods/README.md) · [Minimal real sup-norm orbits](results/ternary-periods/REAL.md) | Every cycle has length at most $2^n$. The proof also gives a face packing theorem for finite abelian groups. | Lean |
 | [Absolute two-step gaps in permutations](results/absolute-gap/README.md) · [A110128 minimum order](results/absolute-gap/MINIMAL.md) · [A110128 order, degree and dimension](results/absolute-gap/CURVE.md) | A second derivation of the known order-24 recurrence for A110128. | Written · Lean transfer lemma · checks |
 | [Kimberling 23 and recurrent subsequences](results/kimberling-23/README.md) · [Special numbers in algebraic bases](results/kimberling-23/CATALOGUE.md) · [Binary test and size of the special set](results/kimberling-23/BINARY.md) | Characterization for all real slopes, allowing complex recurrence coefficients. Earlier solution credited. | Lean · checks |
@@ -139,17 +139,18 @@ Research direction by Vincent Zhu. AI developed proofs, formalizations and compu
 
 ## December 15 proof projects
 
-In each of the five projects, open the directory containing the linked `Check.lean`. With Elan, Git and access to the dependencies, run `lake build Check` there. The `lean-toolchain` files select Lean 4.36.0. The Lake files pin [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). For a fresh build, expect the named declarations to elaborate and the axiom lists to be subsets of `propext`, `Classical.choice` and `Quot.sound`.
+For each project, open the directory containing the linked `Check.lean`. With Elan, Git and access to the dependencies, run `lake build Check` there. The `lean-toolchain` files select Lean 4.36.0. The Lake files pin [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). For a fresh build, expect the named declarations to elaborate and the axiom lists to be subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
 | Entry point | Declarations inspected | Scope |
 |---|---:|---|
-| [Tableau runs](results/young-runs/lean/Check.lean) | 35 | Counting and Euler-equation reductions, selected analytic steps and a formal logarithmic obstruction under expansion hypotheses. The analytic bridge to the actual counts is missing from Lean. |
+| [Tableau runs, 1a](results/young-runs/1a/Check.lean) | 7 | Unconditional nonrecurrence, literal maximal intervals and unbounded logarithmic degrees. |
+| [Tableau runs, 1b](results/young-runs/1b/Check.lean) | 2 | Unconditional nonrecurrence in named and expanded form. The broader comparison covered 150 declarations. |
 | [Ternary periods](results/ternary-periods/lean/Check.lean) | 4 | Period bounds, attainment with constants and abelian face packing. Elimination of neutral constants is explained in the text. |
 | [Special numbers](results/kimberling-23/lean/Check.lean) | 3 | Full classification and two supplementary lemmas. The dimension calculation is written. |
 | [Permutation recurrence](results/absolute-gap/lean/Check.lean) | 1 | A general transfer lemma. The specific operator and optimality results use separate calculations and arguments. |
 | [Collatz game](results/collatz-game/lean/Check.lean) | 2 | Peak and depth bounds for finite certificates under the stated assumptions. |
 
-The release checks used the exported sources with local copies of the pinned dependencies. The tableau entry points were also compared against separately stated types. The critical weighted inverse estimates and the identification of the corner terms warrant further scrutiny.
+The release checks used the exported sources with local copies of the pinned dependencies. The [earlier 35-declaration project](results/young-runs/lean/README.md) checked selected tableau lemmas. The [current guide](results/young-runs/VERIFICATION.md) explains how the two full proofs establish the remaining steps.
 
 ### Reproducing the computations
 

@@ -75,7 +75,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Study | Scope | Evidence | Novelty |
 |---|---|---|---|
-| [Restricted runs in three-row tableaux](young-runs/README.md) | Proposed proofs of non-P-recursiveness for both the no-singleton and the odd-run counts. | Proposed proofs · partial Lean · checks | [Screened](../PRIOR-WORK.md#restricted-tableau-runs) |
+| [Restricted runs in three-row tableaux](young-runs/README.md) | Neither the no-singleton count nor the odd-run count satisfies any eventual polynomial recurrence. Conjectures 1a and 1b of Kauers and Zeilberger. | [Lean](young-runs/VERIFICATION.md) · [Paper](young-runs/KZ-1a-1b.pdf) | [Believed novel](../PRIOR-WORK.md#restricted-tableau-runs) |
 | [Ternary formula periods](ternary-periods/README.md) | Every cycle has length at most $2^n$. The proof also gives a face packing theorem for finite abelian groups. | Lean | [Screened](../PRIOR-WORK.md#ternary-periods) |
 | [Absolute two-step gaps in permutations](absolute-gap/README.md) | A second derivation of the known order-24 recurrence for A110128. | Written · Lean transfer lemma · checks | [Known in part](../PRIOR-WORK.md#absolute-gap-permutations) |
 | [Kimberling 23 and recurrent subsequences](kimberling-23/README.md) | Characterization for all real slopes, allowing complex recurrence coefficients. Earlier solution credited. | Lean · checks | [Known in part](../PRIOR-WORK.md#special-numbers) |

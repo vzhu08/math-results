@@ -1,18 +1,20 @@
-# Logarithmic powers in two restricted-run tableau series
+# Non-P-recursiveness of two restricted-run tableau sequences
 
-Vincent Zhu (research direction) · 15 December 2026 · Version 1
+Vincent Zhu (research direction) · 15 December 2026 · Version 2
 
-AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs) · [Study index](../../VERIFY.md#december-15-studies)
+[Paper (PDF, 9 pages)](KZ-1a-1b.pdf) · [Lean verification](VERIFICATION.md) · [1a](1a/Check.lean) · [1b](1b/Check.lean) · [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs)
 
-**Proposed proofs of Conjectures 1a and 1b.** The argument below and in [Part II](RESOLVENT.md) and [Part III](CORNER.md) is a written proof proposal. Both final nonrecurrence conclusions still require independent mathematical scrutiny. Lean checks the counting reductions and specific analytic components. The argument that connects them remains outside Lean.
+**Both Conjectures 1a and 1b of Kauers and Zeilberger have unconditional Lean proofs here.** For each of the two counts, every proposed nontrivial recurrence with complex polynomial coefficients fails at arbitrarily large indices. OpenAI Codex developed the proofs, computations and formalizations under Vincent Zhu’s direction.
 
-[What Lean establishes](#verification) · [Reflection checks](WALLS.md) · [Second corner calculation](SHIFTS.md)
+We believe the non-P-recursiveness of these two specific sequences is new. Our [dated comparison](../../PRIOR-WORK.md#restricted-tableau-runs) gives the evidence and limitations. We claim no adjudication of priority, peer review or award.
 
-**Claim.** In a standard Young tableau of shape $(n,n,n)$ call a
+## Statement
+
+In a standard Young tableau of shape $(n,n,n)$ call a
 maximal interval of consecutive integers in one row a run. Let $G(n)$
 count the tableaux with every run of length at least two, and $H(n)$
 those with every run of odd length. Neither sequence satisfies a
-nontrivial homogeneous linear recurrence with polynomial coefficients,
+nontrivial homogeneous linear recurrence with complex polynomial coefficients,
 even eventually. These are [Conjectures 1a and 1b of Kauers and
 Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/cyt.pdf#page=7).
 
@@ -169,19 +171,20 @@ Their first corrections cancel by (3). At the second wall use
 $(x,y,z),(x,z,y)$ and the third row. The two corrections left over
 are exactly (4).
 
-Continue to [the inverse and logarithmic expansion](RESOLVENT.md).
+Continue to [the inverse and logarithmic expansion](RESOLVENT.md) and [the corner estimates](CORNER.md).
 
 ## Verification
 
-Two preliminary AI reviews examined the reflection and inversion arguments. They are not peer review. The two-wall remainder and the estimates for the weighted inverse in Part II are especially important to check.
+[Section 9 of the paper](KZ-1a-1b.pdf#page=9) and the [reproduction guide](VERIFICATION.md) describe the exact statements and the differences between the written and formal arguments.
 
-The [Lean entry point](lean/Check.lean) contains the formal logarithmic obstruction from the initial study and additional lemmas checked on December 15. See [the replay instructions](../../VERIFY.md#december-15-proof-projects).
+| Count | Final proof | Explicit statement |
+|---|---|---|
+| $G(n)$, no singleton runs | [TargetProof](1a/AstraLive/YoungRuns1a/TargetProof.lean) | [Maximal intervals on one-based labels](1a/AstraLive/YoungRuns1a/IntervalTheorem.lean) |
+| $H(n)$, all runs odd | [HConclusion](1b/AstraLive/HConclusion.lean) | [Cardinality of the odd-run tableau type](1b/AstraLive/HConclusion.lean) |
 
-* For $G$, the [run-excursion equivalence](lean/AstraLive/YoungRuns1a/RunExcursions.lean) and [Euler implication](lean/AstraLive/YoungRuns1a/TableauEquation.lean) concern the actual count. A recurrence would force a nonzero formal Euler equation.
-* For $H$, the [reduction](lean/AstraLive/KauersZeilberger1bReduction.lean) has an explicit `NoBallotEuler` hypothesis. The [analytic implication](lean/AstraLive/KauersZeilberger1bAnalytic.lean) holds initially on $|z|<1/3$.
-* For both series, [the formal obstruction](lean/AstraLive/Solution.lean) assumes [expansion data](lean/AstraLive/LogSeries.lean) with symmetry, coupling and nonvanishing. It gives exact growth of the logarithmic degrees and rules out a nonzero Euler equation for those data. The formal proof does **not** construct this expansion for the two tableau series.
+In each of [1a](1a/Check.lean) and [1b](1b/Check.lean), run `lake build Check` and then `lake env lean Check.lean`. Both final proofs use only `propext`, `Classical.choice` and `Quot.sound`. The [earlier partial project](lean/README.md) is retained for comparison.
 
-The missing steps include identifying the walk series with the inverse operator, proving the wave and weighted estimates, identifying the computed radical expressions with the true corner pairings, and passing from the analytic equation at the critical point to its log coefficients.
+## Separate calculations
 
 Use Python 3.12, SymPy 1.14.0 and python-flint 0.8.0 with assertions enabled. From this directory run
 

@@ -1,6 +1,6 @@
 # Part III. A finite test for a nonzero corner contribution
 
-Vincent Zhu (research direction) · 15 December 2026 · Version 1
+Vincent Zhu (research direction) · 15 December 2026 · Version 2
 
 AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#restricted-tableau-runs) · [Study index](../../VERIFY.md#december-15-studies)
 
@@ -46,9 +46,14 @@ The following strict bounds suffice. They are exact comparisons.
 | $G$ | 21 | $(7.7,7.8)$ | $(9.1,9.2)$ | $(0.147,0.148)$ |
 | $H$ | 12 | $(2.9,3.0)$ | $(0.146,0.147)$ | $(0.009,0.010)$ |
 
-In each case $p(o)^2>C^2 B^2/2$ and $g>C B^2$. This proves (8)
-and completes the proof of both conclusions, subject to the explicit
-arithmetic below.
+In each case $p(o)^2>C^2 B^2/2$ and $g>C B^2$. For instance the coupling margin for $H$ is greater than $0.146-12(0.010)=0.026$. Thus (9) proves (8) once we verify the table.
+
+With $v=\alpha Ju$ from [Part II](RESOLVENT.md), the origin entry at the first appearance of each logarithmic power is
+$$
+D_m(o,o)=\kappa\alpha\,u(o)^2
+\bigl(-\kappa\alpha\,(Ju)^T e\bigr)^{m-1},\qquad m\ge1.
+$$
+The first test ensures that the logarithm at order three survives. The second ensures that every subsequent multiplication produces a nonzero leading log power.
 
 ## 8. Computing the table with truncated polynomials
 
@@ -95,4 +100,4 @@ in $X(s)-X(0)$, giving coefficients
 $U(h)^k/(1-X(0)U(h))^{k+1}$ for $k\le3$, and likewise in the second.
 This is the loop in `paired`. After exact field arithmetic the remaining
 real square roots are enclosed by integer square roots at scale $10^{12}$.
-The [Lean proofs](README.md#verification) check enclosures of the resulting expressions and the conditional formal obstruction. The passage from the wave to those expressions and the analytic expansion remain written arguments.
+The [two complete Lean proofs](VERIFICATION.md) establish the corner estimates internally. The Python script is an independent arithmetic check of the written argument.
