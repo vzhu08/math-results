@@ -28,3 +28,9 @@ These selected computations, examples and partial reductions sit alongside the p
 | [Complementary columns of magic squares](paired-columns/README.md) | No order-six example in a fixed-pair family with normalized 19-smooth entries. | Finite search · external table | [Screened](../PRIOR-WORK.md#paired-columns) |
 | [Shifted Hankel determinants](hankel-shifts/README.md) | For the specified word every shift gives nonzero determinants at orders 1 through 8,192. | Modular computation | [Screened](../PRIOR-WORK.md#shifted-hankel-determinants) |
 | [Kimberling’s greedy walk](kimberling-walk/README.md) | The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million. | Finite computation | [Screened](../PRIOR-WORK.md#greedy-walk) |
+
+## December 16 studies
+
+| Study | Scope | Evidence | Novelty |
+|---|---|---|---|
+| [Seven-symbol cycle splicing](superperm7/README.md) | A single kernel with budget at most 48 cannot reach length 5904 or less by ordinary six-way splices. | Finite computation | [Screened](../PRIOR-WORK.md#seven-symbol-cycle-splicing) |
