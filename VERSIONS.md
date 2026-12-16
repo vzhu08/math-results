@@ -1,5 +1,7 @@
 # Versions and citation
 
+**Fresh entrances, version 1, 15 December 2026.** The [rational estimate and counterexamples](https://github.com/vzhu08/math-results/blob/33579e054d448569e14c75d9d9385fe7d187c867/results/random-collatz/CHARGING.md) yield a [comparison in the integer chain](https://github.com/vzhu08/math-results/blob/33579e054d448569e14c75d9d9385fe7d187c867/results/random-collatz/ENTRANCE.md). The weight depends on the preceding excess. The argument leaves absorption open. See the [comparison](PRIOR-WORK.md#fresh-entrances).
+
 **Prime dilation and gap tests, version 1, 15 December 2026.** The [dilation theorem](https://github.com/vzhu08/math-results/blob/018d72d95029b17ba4d7f634726822231b935a42/results/kimberling-12/DILATION.md) and [spectral and prediction inequalities](https://github.com/vzhu08/math-results/blob/018d72d95029b17ba4d7f634726822231b935a42/results/kimberling-12/SPECTRUM.md) restrict the behavior of the separator array. Its gap question remains open in these arguments. See the [comparison](PRIOR-WORK.md#prime-dilation).
 
 **Squares of cubes, version 1, 15 December 2026.** The [product construction](https://github.com/vzhu08/math-results/blob/09126cade851b6b67448918e5084bb2ee277a79f/results/cube-diagonals/README.md) gives complementary diagonal limits. It leaves exact equality unresolved. See the [comparison](PRIOR-WORK.md#cube-diagonals).
