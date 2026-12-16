@@ -1,5 +1,9 @@
 # Checking the results
 
+## Prime dilation and gap tests
+
+The [recurrence proof](results/kimberling-12/DILATION.md) checks the extra assumptions for the prime progression joining and the congruence filter in the shifted-prime estimate. The [quantitative tests](results/kimberling-12/SPECTRUM.md) also treat nonergodic limits. Check the dilation norm identity and disintegration over the cutoff pasts. These are written arguments using the linked theorems. No program or formal verification is claimed.
+
 ## Squares of cubes
 
 In [the cube directory](results/cube-diagonals/README.md), run `python -B cube_square.py` with Python 3.8 or later. It checks the integer example, both diagonal errors of 3100545 and sample tangent identities. The density and limiting statements have written proofs only.

@@ -2,7 +2,7 @@
 
 Vincent Zhu (research direction) · 15 December 2026 · Version 1
 
-AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#prime-separator-array) · [Study index](../../VERIFY.md#december-15-studies)
+AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#prime-separator-array) · [Study index](../../VERIFY.md#december-15-studies) · [Prime dilation](DILATION.md) · [Spectral and prediction tests](SPECTRUM.md)
 
 For [Kimberling’s Problem 12](https://faculty.evansville.edu/ck6/integer/unsolved.html), start both axes at 1. At each stage append to the first row and first column, in that order, the two smallest positive integers missing from the current square product table. Are the gaps along the first row bounded? We give a density bound and a [conditional law for simultaneous products](LAW.md). The gap question remains open in this work.
 

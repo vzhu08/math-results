@@ -212,6 +212,8 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Special numbers in algebraic bases](results/kimberling-23/CATALOGUE.md) | Written | [Known in part](PRIOR-WORK.md#special-numbers) |
 | [Binary test and size of the special set](results/kimberling-23/BINARY.md) | Written | [Known in part](PRIOR-WORK.md#special-numbers) |
 | [Simultaneous subproduct law](results/kimberling-12/LAW.md) | Written · conditional | [Screened](PRIOR-WORK.md#prime-separator-array) |
+| [A prime dilation test](results/kimberling-12/DILATION.md) | Written · conditional application | [Screened](PRIOR-WORK.md#prime-dilation) |
+| [Spectral and prediction tests](results/kimberling-12/SPECTRUM.md) | Written · necessary conditions | [Screened](PRIOR-WORK.md#prime-dilation) |
 | [Joint concentration at a fixed time](results/random-collatz/DEPTH.md) | Written | [Screened](PRIOR-WORK.md#random-signs) |
 | [Stopped contraction in selected classes](results/random-collatz/ZERO.md) | Written · checks | [Screened](PRIOR-WORK.md#random-signs) |
 | [Sparse multiples and grammar separation](results/word-separation/CFG.md) | Written | [Screened](PRIOR-WORK.md#sparse-separation) |
