@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Alternating least squares with fixed ties
+
+**Believed novel** · 2026-12-16 · Moderate confidence · [Proof, schedule and tests](results/slice-als/README.md)
+
+We believe the linear-width optimization trajectory with fixed tie rules is new. [Arvanitakis, Srinivas and Vijayaraghavan](https://proceedings.mlr.press/v336/arvanitakis26a.html) ask for subquadratic width on smoothed inputs. Their [NeurIPS 2025 analysis](https://openreview.net/pdf/35250db2c82e736cc930ee8778921886a3e9cd06.pdf) treats a different, parallel update at quadratic width. [VALG, §4.1.1](https://arxiv.org/abs/2608.13060) assumes additional balance and interference bounds. The [November TR-09 result](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-09/README.md) covers centers near scaled orthogonal frames.
+
+[Holden, 13 September 2026, Theorem 7.1 and §9](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-tr09-2026-09-13/report.pdf) already obtains exact algebraic recovery with 2r−1 terms. Here the original squared error is minimized over a whole factor matrix at every step from a structured random start. Keeping two slices fitted and moving between minimizers produces paired rational features at width 5r−1. The [fixed-input guarantee](results/slice-als/README.md#random-initialization-for-every-fixed-input-in-a-larger-class) also covers Holden's input class. The proof uses exact arithmetic and permits flat moves. It leaves ordinary cyclic ALS with dense iid starts open. No priority is claimed for interpolation or linear width alone.
+
 ### Middle levels in equal blocks
 
 **Believed novel** · 2026-12-16 · Moderate confidence · [Proof and algorithm](results/middle-levels/README.md)

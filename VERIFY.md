@@ -1,5 +1,9 @@
 # Checking the results
 
+## Alternating least squares with fixed ties
+
+In [results/slice-als](results/slice-als/README.md#checks-and-proof-status), run `lake build` for [SliceALS.transfer](results/slice-als/AstraLive/Transfer.lean) and [SliceALS.diagonal](results/slice-als/AstraLive/Diagonal.lean). Run `python -B check.py` with Python 3.12 and SymPy 1.14.0 for [244 full-mode checks](results/slice-als/check.py) on ten tensors. The update equations and interpolation lemma have Lean proofs. The algorithmic guarantee and the random-start argument are written proofs.
+
 ## Middle levels in equal blocks
 
 In `results/middle-levels` follow the [C++17 commands](results/middle-levels/README.md#reproduce). The complete generator and successor occupy 3,355 ASCII bytes with LF line endings. The checker compares both interfaces over 3,660,538 visits through n = 11 and exercises larger blocks, including symmetric pairs. Run `lake build` for [MiddleBlocks.join](results/middle-levels/AstraLive/Solution.lean) in Lean 4.36.0. The [written application](results/middle-levels/README.md#what-the-formal-theorem-proves) verifies the hypotheses. The formal theorem concerns permutations only.
