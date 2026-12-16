@@ -6,6 +6,12 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Two stochastic Weiss conditions](results/weiss/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Spectral bands in the stochastic Weiss test](results/weiss/BANDS.md) | Written proof and [scalar Lean estimates](results/weiss/AstraLive/Bands.lean) | [Believed novel](PRIOR-WORK.md#spectral-bands-in-the-stochastic-weiss-test) |
+
 ## [Eulerian orientations](results/eulerian-orientations/README.md)
 
 | Result | Evidence | Novelty |

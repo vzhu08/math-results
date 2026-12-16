@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Spectral bands in the stochastic Weiss test
+
+**Believed novel** · 2026-12-16 · Moderate confidence · [Band criterion and converse](results/weiss/BANDS.md)
+
+We believe the characterization by a common positive trace-class majorant of the band squares and the sufficient condition on overlapping input spaces are new for the [2012 uniform test](https://files.ele-math.com/articles/oam-06-50.pdf#page=23). The argument covers injective nonnegative self-adjoint operators on separable Hilbert spaces with infinite-dimensional noise space. The original special case on p. 790 uses simultaneous diagonalization. Here the spectral bands can use nonorthogonal noise spaces if their projections have a finite Bessel bound. We use [Pietsch domination](https://web.math.princeton.edu/~naor/homepage%20files/localban.pdf#page=50) and claim no priority for that principle. The [later equivalence](https://arxiv.org/pdf/1206.3656#page=2) tests a different scale sum.
+
 ### Alternating least squares with fixed ties
 
 **Believed novel** · 2026-12-16 · Moderate confidence · [Proof, schedule and tests](results/slice-als/README.md)
@@ -317,6 +323,14 @@ We believe the extension to independently chosen folding signs is new. The seven
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Two stochastic Weiss conditions
+
+**Screened** · 2026-12-16 · [Counterexample and compact variant](results/weiss/README.md)
+
+[Haak and van Neerven (2012), Definition 2.1](https://files.ele-math.com/articles/oam-06-50.pdf#page=3) allow one operator per vector in any orthonormal basis. In [Conjecture 5.3](https://files.ele-math.com/articles/oam-06-50.pdf#page=23) this becomes a uniform resolvent test. One noise direction distributed over dyadic rates separates that test from the existence of an invariant probability. The difference persists with relatively compact scaled resolvents.
+
+[Haak’s 28 November 2012 habilitation, Theorem 18](https://www.math.u-bordeaux.fr/~bhaak/cv/dossier/memoire-hdr.pdf#page=25) and the [13 March 2013 journal abstract of Abreu, Haak and van Neerven](https://academic.oup.com/jlms/article-abstract/88/1/181/840348) describe a solution using square summability over scales. [Equation (1.2) in the authors’ manuscript](https://arxiv.org/pdf/1206.3656#page=2) sums every scale on each direction. That theorem is consistent with this counterexample. We checked the manuscript and journal abstract. The full journal text was inaccessible, and we reserve judgment on priority for the distinction.
 
 ### Free Eulerian ports
 
