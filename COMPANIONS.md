@@ -216,6 +216,8 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Spectral and prediction tests](results/kimberling-12/SPECTRUM.md) | Written · necessary conditions | [Screened](PRIOR-WORK.md#prime-dilation) |
 | [Joint concentration at a fixed time](results/random-collatz/DEPTH.md) | Written | [Screened](PRIOR-WORK.md#random-signs) |
 | [Stopped contraction in selected classes](results/random-collatz/ZERO.md) | Written · checks | [Screened](PRIOR-WORK.md#random-signs) |
+| [Rational comparisons and a counterexample](results/random-collatz/CHARGING.md) | Written · checks | [Screened](PRIOR-WORK.md#fresh-entrances) |
+| [Fresh entrances near a sign](results/random-collatz/ENTRANCE.md) | Written · checks | [Screened](PRIOR-WORK.md#fresh-entrances) |
 | [Sparse multiples and grammar separation](results/word-separation/CFG.md) | Written | [Screened](PRIOR-WORK.md#sparse-separation) |
 | [Separation under shared substitutions](results/word-separation/GRAMMARS.md) | Written bounds and grammar checks | [Screened](PRIOR-WORK.md#shared-substitutions) |
 | [Primitive words with fixed markers](results/word-separation/MARKERS.md) | Written · checks | [Screened](PRIOR-WORK.md#fixed-markers) |

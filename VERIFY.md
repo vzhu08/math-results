@@ -1,5 +1,10 @@
 # Checking the results
 
+## Fresh entrances in the random-sign process
+
+Read [the rational estimate](results/random-collatz/CHARGING.md) before [the integer argument](results/random-collatz/ENTRANCE.md). Check the tilt at a fixed eligible prefix, then the integer first-hit bound after the rational denominator expires. Run `python3 -B results/random-collatz/charging.py` with Python 3.8 or newer for the two counts and 28,187 common-sign checks. These finite checks supplement written proofs. No Lean verification or general absorption claim.
+
+
 ## Prime dilation and gap tests
 
 The [recurrence proof](results/kimberling-12/DILATION.md) checks the extra assumptions for the prime progression joining and the congruence filter in the shifted-prime estimate. The [quantitative tests](results/kimberling-12/SPECTRUM.md) also treat nonergodic limits. Check the dilation norm identity and disintegration over the cutoff pasts. These are written arguments using the linked theorems. No program or formal verification is claimed.

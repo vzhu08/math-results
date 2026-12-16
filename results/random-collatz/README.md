@@ -2,7 +2,7 @@
 
 Vincent Zhu (research direction) · 15 December 2026 · Version 1
 
-AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#random-signs) · [Study index](../../VERIFY.md#december-15-studies)
+AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#random-signs) · [Study index](../../VERIFY.md#december-15-studies) · [Rational comparison](CHARGING.md) · [Fresh entrances](ENTRANCE.md)
 
 [Althöfer’s random-sign question](https://althofer.de/collatz-prizes.html) asks whether the chain reaches 1 almost surely from each positive odd start. The lower bound here restricts trajectories avoiding 1. It leaves that convergence question open. Related results give a [fixed-time probability bound](DEPTH.md) and [contraction for certain starting classes](ZERO.md). All three arguments are written.
 
