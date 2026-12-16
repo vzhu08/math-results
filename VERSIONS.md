@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 16 December 2026 · [Seven-symbol cycle splicing, version 1](https://github.com/vzhu08/math-results/blob/b32648b6736cd69c47b3f39e2e972aa2f07904c4/observations/superperm7/README.md) and [checker](https://github.com/vzhu08/math-results/blob/b32648b6736cd69c47b3f39e2e972aa2f07904c4/observations/superperm7/kernel.cpp). Finite exclusion through budget 48 for a single kernel. Shorter words remain open.
+
 - 15 December 2026 · [Opposite roots, version 1](https://github.com/vzhu08/math-results/blob/ade9c101dad7c5f3311cbbb14e7949a1f30e565a/results/cube-diagonals/CENTER.md) and [small positive roots, version 1](https://github.com/vzhu08/math-results/blob/ade9c101dad7c5f3311cbbb14e7949a1f30e565a/results/cube-diagonals/DIAGONALS.md). Two finite checks with different hypotheses. Unrestricted existence remains open. [Display correction](https://github.com/vzhu08/math-results/commit/b3ecce16d02369edf572d1e9286184fa67ea3b1c) for two formulas in the bounded trajectory proof. No mathematical change.
 
 - 15 December 2026 · [Bounded real trajectories, version 1](https://github.com/vzhu08/math-results/blob/74bd48b78db0b20b4c39f15b79c323d7b24d709f/results/random-collatz/TRAPS.md) and [checker](https://github.com/vzhu08/math-results/blob/74bd48b78db0b20b4c39f15b79c323d7b24d709f/results/random-collatz/traps.py). Written classification, sharp 15-step horizon on selected integer classes and a return estimate with a restriction on large real excursions. The general absorption question is open here.
