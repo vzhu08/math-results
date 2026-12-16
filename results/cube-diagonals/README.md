@@ -2,7 +2,7 @@
 
 Vincent Zhu (research direction) · 15 December 2026 · Version 1
 
-AI developed the construction, argument and checks. A second AI session suggested using chords to vary one pair and a third reviewed the proof. [Prior work](../../PRIOR-WORK.md#cube-diagonals) · [Example checker](cube_square.py)
+AI developed the construction, argument and checks. A second AI session suggested using chords to vary one pair and a third reviewed the proof. [Prior work](../../PRIOR-WORK.md#cube-diagonals) · [Example checker](cube_square.py) · [Opposite roots](CENTER.md) · [Small roots](DIAGONALS.md)
 
 This is a partial
 result for [Boyer's small enigma 4b](https://plus.maths.org/comment/8496).

@@ -1,5 +1,10 @@
 # Checking the results
 
+## Finite searches for squares of cubes
+
+In `results/cube-diagonals` compile [center.cpp](results/cube-diagonals/center.cpp) and [diagonals.cpp](results/cube-diagonals/diagonals.cpp) separately with GCC or Clang, C++17 and optimization. Run `./center 200` and `./diagonals 48`. Compare all counts in [the progression argument](results/cube-diagonals/CENTER.md) and [the diagonal argument](results/cube-diagonals/DIAGONALS.md). Both checks finish with zero survivors under their respective hypotheses. These are finite computations, without Lean verification.
+
+
 ## Bounded real trajectories
 
 Read the stopping convention and the distinction between two-adic and integer starts in [the proof](results/random-collatz/TRAPS.md). Run `python3 -B results/random-collatz/traps.py` with Python 3.8 or newer and assertions enabled. Expect 24,998 deep transitions, four surviving residue classes after fifteen steps and an exact fourteen-step witness. The probabilistic argument uses separation before selecting disjoint trials. No Lean verification or general absorption claim.

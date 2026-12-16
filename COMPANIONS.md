@@ -230,3 +230,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Inversions and upward lengths](results/kimberling-coverage/ORDER.md) | Written arguments, constant and inversion checks | [Screened](PRIOR-WORK.md#inversions) |
 | [Coverage from the position distribution](results/kimberling-coverage/PROFILE.md) | Written proof · finite comparisons | [Screened](PRIOR-WORK.md#position-profiles) |
+
+## [Squares of cubes](results/cube-diagonals/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Opposite roots in a progression](results/cube-diagonals/CENTER.md) | Written reduction · exact search | [Screened](PRIOR-WORK.md#two-cube-square-exclusions) |
+| [Positive integer roots through 48](results/cube-diagonals/DIAGONALS.md) | Exhaustive search | [Screened](PRIOR-WORK.md#two-cube-square-exclusions) |
