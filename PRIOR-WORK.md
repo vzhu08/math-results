@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Distance one and ordinal ranks
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Hereditary families](results/hereditary-packing/README.md)
+
+We believe the single-term rank characterization for all infinite sets and the finite packing characterization for a fixed set answer [Araújo et al., Question 11.4](https://arxiv.org/pdf/2612.17760v1#page=39) for the first time. Theorem 8.3 gives the supremum. Remark 8.4 discusses attainment in the classical Schreier case. See also [Harmand, Werner and Werner](https://page.mi.fu-berlin.de/werner99/mbuch/buch3.pdf#page=48) on the classical space.
+
+[Gasparis](https://doi.org/10.1090/S0002-9939-00-05594-5) compares hereditary families after restriction. [López-Abad and Manoussakis, Lemma 4.11](https://arxiv.org/pdf/math/0510410#page=25) separate regular families of different leading rank exponents by convex means. We track the rank left after each selected support. The obstruction distinguishes ranks with the same leading term and different remainders.
+
+Searches by source, citations, regular families, repeated averages, quotient norms and fractional covers included arXiv, the web, GitHub and [Is It Solved](https://isitsolved.com/posed). The [paper on Question 11.1](https://isitsolved.com/journal/5b63fc9f6242) deals with a different class of spaces. We found no competing answer to Question 11.4. Concurrent work may be unindexed.
+
 ### Complementary hyperpfaffian minors
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Negative summand](results/hyperpfaffian-duality/README.md)
