@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Distance one without concavity
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Marcinkiewicz blocks](results/marcinkiewicz-weights/README.md)
+
+We believe the explicit recursion using half the slack, its application to [Araújo et al., Question 11.1](https://arxiv.org/pdf/2612.17760v1#page=38) and the resulting construction for arbitrary independent block functionals are new. The source treats concave weights in Theorem 3.3. Our construction works in the given norm for every nondecreasing unbounded normalized weight. The weak nullity test separates the role of the lower growth rate.
+
+Kamińska and Lee (*M-ideal properties in Marcinkiewicz spaces*, 2004, Section 3) study scalar Marcinkiewicz sequence spaces, order continuity and concave majorants. [Plichko and Wójtowicz, Theorems 4 and 5](https://aplichko.orgfree.com/pdf/104.pdf#page=7) give general criteria for isometric copies in real lattice quotients. We make no priority claim for the abstract scalar quotient phenomenon or the classical majorant bound. Our paper supplies explicit original-space maps for the prescribed evaluations and identifies the entire quotient with the scalar one.
+
+Searches by source, author, normal sequences, summability domains and isometric quotients covered arXiv, citations, the web, GitHub and [Is It Solved](https://isitsolved.com/posed). The registry matches concern other problems involving intervals, summability or distance. We found no earlier answer to Question 11.1. The paper is recent and concurrent work may be unindexed.
+
 ### Removing weights from uniform recurrence
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Weighted uniform recurrence](results/weighted-uniform-recurrence/README.md)
