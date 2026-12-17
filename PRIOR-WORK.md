@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Numerical radius of subdiagonal algebras
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Zero-mean ideal](results/subdiagonal-radius/README.md)
+
+We believe the formula in [Pokhriyal, Question 6.6](https://arxiv.org/pdf/2612.25008#page=10) for general semifinite subdiagonal algebras with trace-preserving expectation is new. Theorem 6.4 there uses finite-dimensional finite-trace corners. Theorem A already supplies the conversion to a Bohr bound. The [triangular Wiener result](results/triangular-wiener/README.md) answers a separate Question 7.7.
+
+[Haagerup and de la Harpe](https://doi.org/10.1090/S0002-9939-1992-1072339-6) give the nilpotent upper bound. We use the trace pairing to construct a shift that attains it. For infinite index we combine [finite factorization](https://arxiv.org/pdf/math/0205159#page=22), [Rota's similarity principle](https://doi.org/10.1002/cpa.3160130309), Berger's power inequality and Nagata–Higman. The scaling argument gives a zero-or-one supremum for each power norm in any ideal of a factorization algebra. We make no separate priority claim for this general lemma.
+
+We searched by title, source identifier, nilpotency index, numerical radius, factorization and similarity of contractions. The [Is It Solved](https://isitsolved.com/posed) matches include [Ji's example](https://arxiv.org/abs/2611.17636), which concerns the existence of other expectations, and results on similarity through inner functions and on Crouzeix's theorem. None of these addresses the radius under the stated tracial hypotheses. An earlier citing-paper query succeeded before a rate limit on refresh. Simultaneous work may be unindexed.
+
 ### Graph matrix products with a prescribed factor
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Degree threshold](results/prescribed-factor/README.md)
