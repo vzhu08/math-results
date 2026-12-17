@@ -2,11 +2,17 @@
 
 [Featured results](../README.md) · [Companion results](../COMPANIONS.md) · [Conjectures](../conjectures/README.md) · [Observations](../observations/README.md) · [Versions](../VERSIONS.md) · [Novelty and prior work](../PRIOR-WORK.md)
 
-[Graph theory](#graph-theory) · [Coding theory](#coding-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Convex geometry](#convex-geometry) · [Computational complexity](#computational-complexity)
+[Algebraic combinatorics](#algebraic-combinatorics) · [Graph theory](#graph-theory) · [Coding theory](#coding-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Convex geometry](#convex-geometry) · [Computational complexity](#computational-complexity)
 
 **Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem. See the [verification guide](../VERIFY.md) for instructions.
 
 Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
+
+## Algebraic combinatorics
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Hyperpfaffian minors](hyperpfaffian-duality/README.md) | **Aboud, Belbachir and Luque, Conjecture 4.4.** A negative term at eight families and blocks of size two refutes the proposed square identity. | [Partial Lean](hyperpfaffian-duality/AstraLive/Solution.lean) · [Checks](hyperpfaffian-duality/check.py) · [Paper](hyperpfaffian-duality/paper.pdf) | [Believed novel](../PRIOR-WORK.md#complementary-hyperpfaffian-minors) |
 
 ## Graph theory
 

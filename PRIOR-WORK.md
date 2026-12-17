@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Complementary hyperpfaffian minors
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Negative summand](results/hyperpfaffian-duality/README.md)
+
+We believe the explicit negative term at eight families with blocks of size two and the resulting strict gap are new. [Aboud, Belbachir and Luque](https://arxiv.org/pdf/2612.21942v1#page=16) ask for a termwise identity in Conjecture 4.4. They give positive cases for two and four families and settle the case of equal complementary type counts in [Proposition 4.14](https://arxiv.org/pdf/2612.21942v1#page=21). Their [Section 7](https://arxiv.org/pdf/2612.21942v1#page=32) already gives the non-strict square bound and the interpretation by self-duality. Our example has unequal complementary counts. A determinant coefficient gives the two signed minors, and relabeling quantifies the gap. We make no claim on positivity of the full sum.
+
+Searches by paper, conjecture, complementary minors, semi-Latin squares and Hodge self-duality covered arXiv, citations, GitHub and [Is It Solved](https://isitsolved.com/posed). Registry hits on other signed enumeration and matching problems did not address this conjecture. The same-day citation check completed before a later rate limit. We found no earlier disproof. The preprint is recent and concurrent work may be unindexed.
+
 ### Distance one without concavity
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Marcinkiewicz blocks](results/marcinkiewicz-weights/README.md)
