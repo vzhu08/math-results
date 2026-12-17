@@ -71,7 +71,7 @@ In [the walk directory](results/kimberling-coverage/ORDER.md), run `python -B or
 
 ## Proofs and computations
 
-The [Eulerian orientation checks](results/eulerian-orientations/README.md#verification) cover finite marking, color, port, path and routing identities. Lean checks an induction, a disk contraction and a differential comparison. The graph estimates including the conditional limit theorems and the proposed proof of Conjecture A are written.
+The [Eulerian orientation checks](results/eulerian-orientations/README.md#verification) cover finite marking, color, port, path and routing identities. The [standalone Lean project](results/eulerian-orientations/uniform/README.md) proves the uniform coefficient in [equation (1)](results/eulerian-orientations/CONJECTURE-A.md), strengthening Conjecture A. The three earlier Lean helpers check an induction, a disk contraction and a differential comparison. The additional packing gain, greedy construction and conditional limit theorems have written proofs.
 
 The [ternary density certificate](results/ternary-triangles/README.md#verification) checks two inequalities on finite sections using integers. The proof also supplies two Lean lemmas, on paths in coordinate graphs and on the polynomial for independent labels. The enumeration and the remaining asymptotic argument are outside Lean.
 
