@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Persistence of linear operators
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Persistence and finite dimension](results/operator-persistence/README.md)
+
+We believe the exclusion of every persistent linear isomorphism in infinite dimension and the stronger perturbation theorem for operators with shadowing are new. [Morales and Villavicencio, Conjecture 1](https://arxiv.org/pdf/2612.23589v1#page=8) ask for the equivalence. We use their Lemma 3, which gives shadowing, and extend the conjugacy argument of Lemma 2 from a single fixed point to the entire set of bounded two-sided orbits. Their Theorem 1 excludes expansive, equicontinuous and normal cases under the respective hypotheses.
+
+[Lee and Morales](https://doi.org/10.1007/s12346-022-00588-9) characterize hyperbolicity among operators with shadowing by closedness of the set of bounded orbits. Our proof works even when it is not closed. Shadowing a slowly growing multiple of a bounded orbit produces an endpoint error. Using a hypothetical obstruction to translation on that error forces compactness of every affected slice. This gives the missing hypothesis for the classical removal theorem in [Sakai, Theorems 3.4.8 and 3.5.17](https://doi.org/10.1007/978-981-15-7575-4_3).
+
+The dated search included [Is It Solved](https://isitsolved.com/posed), arXiv, GitHub, citing records and equivalent formulations involving inverse shadowing and homeomorphisms without bounded orbits. One bibliographic query was rate limited on refresh. The earlier search and separate title and method searches identified no matching proof. The conjecture is recent and concurrent work may be unindexed.
+
 ### Surjectivity onto the plane
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Two-output ReLU networks](results/relu-plane/README.md)
