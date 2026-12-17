@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Binary propelinear subgroup codes
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Strict improvement](results/propelinear-codes/README.md)
+
+We believe the proof of [Bailera, Crnković and Švob, Conjecture 5.5](https://arxiv.org/pdf/2612.24104#page=17) for every permitted triple and the quantitative augmentation bound are new. The exact overlap formula gives the application requested by [Problem 8.3](https://arxiv.org/pdf/2612.24104#page=33). We claim no priority for the underlying elementary orbit count. The first four-coordinate group is from Table 4 of the source. The paper establishes several individual parameter ranges, including length four.
+
+The [public proposal for Question 8.1](https://github.com/the-omega-institute/trureturing/issues/44849) already combines edge-disjoint matchings, fixed spaces and scalar labels at maximum distance, and uses transverse products for asymptotically large lengths. We use that matching idea with [rank-metric maps](https://arxiv.org/pdf/1806.05853#page=27), in the spirit of [rank-metric lifting](https://arxiv.org/abs/0711.0708), to add codewords to any translation code. We also give two disjoint regular subgroups at every length from four onward by following a single alternating path. We do not claim Question 8.1 or the numerical optima of Problem 8.2.
+
+The review covered [Is It Solved](https://isitsolved.com/posed), arXiv, GitHub, the source identifier, common supports, regular subgroups of the binary cube and rank-metric augmentation. Registry matches concerned other group actions, codes, matching or overlap questions. Earlier citation queries completed before a rate limit on refresh. We found no competing proof of the all-parameter comparison. Simultaneous work may be unindexed.
+
 ### Numerical radius of subdiagonal algebras
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Zero-mean ideal](results/subdiagonal-radius/README.md)
