@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Strict primality for graph matrix products
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [DP-completeness](results/strict-prime-mpf/README.md)
+
+We believe the two independent factorization tests in one graph, and thus the DP-completeness theorem for connected triangle-free graphs of four distinct degrees, are new. [Bose et al., Corollary 4.6 and Open Problem 1](https://arxiv.org/pdf/2612.22408#page=14) give DP membership and separate NP-hardness and coNP-hardness. We use their preprocessing and factor degree facts, the [matching criterion](https://arxiv.org/pdf/2512.24864#page=5) and [hardness of free involutions](https://arxiv.org/pdf/2603.26006#page=14). The new construction uses degree propagation and two kinds of fibers joined through a cycle of length twelve to control the two existential questions independently.
+
+A search by arXiv identifier, Strict-Prime-MPF, equivalent formulations with two nonmatching factors, involutions and graph matrix products covered arXiv, citations, GitHub and [Is It Solved](https://isitsolved.com/posed). The registry returned [our prescribed-factor result](https://isitsolved.com/journal/46ece7710a1b) on Open Problem 8, which fixes one input matrix, and unrelated parity and graph product questions. No earlier solution of [Open Problem 1](https://arxiv.org/pdf/2612.22408#page=24) was identified. The source is recent and parallel work may not be indexed.
+
 ### Binary propelinear subgroup codes
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Strict improvement](results/propelinear-codes/README.md)
