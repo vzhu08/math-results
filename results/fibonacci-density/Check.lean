@@ -1,0 +1,12 @@
+import AstraLive.Solution
+
+#check FibSums.symmetric_extension
+#print axioms FibSums.symmetric_extension
+#check FibSums.excess_one
+#print axioms FibSums.excess_one
+#check FibSums.size_bounds
+#print axioms FibSums.size_bounds
+#check FibSums.star_deficit
+#print axioms FibSums.star_deficit
+#check FibSums.difference_gap
+#print axioms FibSums.difference_gap
