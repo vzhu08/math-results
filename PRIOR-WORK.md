@@ -562,8 +562,11 @@ The exponential order and the pair-preservation idea therefore have an earlier s
 
 ### Representation ranges
 
-**Screened** · 2026-12-13 · [Project](results/representation-range/README.md) · [Criterion](results/representation-range/CRITERION.md)\
-The counterexample concerns the suggestion following [Táfula’s Theorem 1.4](https://arxiv.org/pdf/2405.01530v3#page=3). The theorem stands. The replacement criterion needs a separate comparison with earlier scale bounds.
+**Screened** · 2026-12-17 · [Project](results/representation-range/README.md) · [Criterion](results/representation-range/CRITERION.md)
+
+The [preprint](results/representation-range/paper.pdf) answers the question after [Táfula’s Theorem 1.4](https://arxiv.org/pdf/2405.01530v3#page=3) in the negative. The [published theorem](https://doi.org/10.1002/rsa.70088) stands. Its upper range prevents the linear peaks in our example. Theorem 1.3 assumes an increasing representation target, whereas our target drops by an unbounded factor. The [earlier propagation argument](https://arxiv.org/pdf/1807.10200v3#page=24) controls counts across orders under its own hypotheses. Our translation argument rules out even the triple-count estimate in the enlarged range.
+
+On 17 December we checked [the catalog entry](https://isitsolved.com/posed/3933), the registry, citing papers and searches for oscillating representation counts. Work on [bounded bases for linear forms](https://arxiv.org/abs/2609.11848) and [Waring subbases](https://arxiv.org/abs/2501.08371) addresses different restrictions. We found no earlier matching counterexample in these sources. We reserve judgment on priority, including for the separate all-orders criterion.
 
 ### Prescribed profiles
 

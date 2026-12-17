@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,needspace}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A three-summand obstruction to prescribed representation growth},
+ pdfauthor={Vincent Zhu},pdfsubject={The range question following Theorem 1.4 of Tafula}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb Z_{\geq 0}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[An obstruction to prescribed representation growth]{A three-summand obstruction to prescribed\\ representation growth}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+argument, prepared the manuscript and formalized the counterexample in Lean.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+T\'afula asked whether an integral regularity condition suffices for
+prescribing the order of an additive representation function throughout
+an enlarged range. We give a negative answer for three summands.
+Our increasing continuous function $f$ satisfies
+$(x\log x)^{1/3}\ll f(x)\le x$ and
+$\int_1^x f(t)\,dt/t\asymp f(x)$, yet no set of nonnegative integers
+has ordered triple count comparable to $f(n)^3/n$.
+The obstruction comes from translating pairs that occur in a large
+triple count to an interval where every triple count must be small.
+\end{abstract}
+\maketitle
+
+\section{The range question}
+
+For $A\subseteq\N$ and a vector $\mathbf b=(b_1,\ldots,b_h)$ of positive
+integers with greatest common divisor one, put
+\[
+ r_{A,\mathbf b}(n)=\#\{(a_1,\ldots,a_h)\in A^h:
+                   b_1a_1+\cdots+b_ha_h=n\}.
+\]
+Representations are ordered and repetitions are allowed. With $A$ fixed
+we write $r_k$ for the count with $k$ coefficients all equal to one.
+All comparisons are eventual, and $u\asymp v$ means that $u\ll v$
+and $v\ll u$ with constants independent of the argument.
+
+T\'afula's Theorem~1.4 in \cite{Tafula} prescribes two orders of growth
+simultaneously,
+\begin{equation}\label{goal}
+ |A\cap[1,x]|\asymp f(x),\qquad
+ r_{A,\mathbf b}(n)\asymp f(n)^h/n .
+\end{equation}
+For a positive locally integrable $f$ one assumes
+\begin{equation}\label{regular}
+ \int_1^x f(t)\,\frac{dt}{t}\asymp f(x)
+\end{equation}
+and, for some increasing slowly varying $\psi(x)\gg\log x$,
+\[
+ (x\psi(x))^{1/h}\ll f(x)
+ \ll \min\{(x\psi(x))^{1/(h-1)},x\}.
+\]
+The problem immediately following that theorem asks whether one can
+keep \eqref{regular} and replace the range by
+$(x\log x)^{1/h}\ll f(x)\ll x$. The case $h=2$ follows by taking
+$\psi(x)=\log x$ for large $x$. We show that the next case already fails.
+
+\begin{theorem}\label{main}
+There is a continuous increasing function $f:[1,\infty)\to(0,\infty)$
+such that
+\begin{align}
+ f(x)&\le x,\qquad x\log x\le 8 f(x)^3 &&(x\ge 1),\label{range}\\
+ \tfrac14 f(x)&\le\int_1^x f(t)\,\frac{dt}{t}\le 8 f(x) &&(x\ge 2),\label{bounds}
+\end{align}
+for which no $A\subseteq\N$ satisfies $r_3(n)\asymp f(n)^3/n$.
+\end{theorem}
+
+In particular, the representation estimate in \eqref{goal} alone
+can fail. The example will have $f(m)=m$ at arbitrarily large $m$.
+The original upper bound for $h=3$ excludes such peaks, since it
+would give $m\ll\psi(m)$ along that sequence.
+
+\section{Translating pair counts}
+
+A peak at $m$ forces many representations of at least one integer
+$t\le m$ as a sum of two elements of $A$. Each element $a$ of $A$
+can then move all those representations to $a+t$.
+
+\begin{lemma}\label{shift}
+If $a\in A$ and $m\in\N$, then
+\[
+ r_3(m)\le (m+1)\max_{0\le t\le m} r_3(a+t).
+\]
+If $r_3(N)>0$, one can choose $a\in A\cap[N/3,N]$.
+\end{lemma}
+\begin{proof}
+Prefixing $a$ to an ordered pair gives $r_2(t)\le r_3(a+t)$.
+Sum this inequality with $t=m-u$ over $u\in A\cap[0,m]$.
+The left side sums to $r_3(m)$, and there are at most $m+1$ terms.
+The last assertion follows by taking a largest summand of a
+representation of $N$.
+\end{proof}
+
+We will arrange that $r_3(m)$ would have order $m^2$, whereas all
+the counts on $[N/3,N+m]$ would be $O(\sqrt m)$ for $N=m^4$.
+Lemma~\ref{shift} makes these two requirements incompatible.
+
+\section{The function at the two scales}
+
+Let $m_0=4$ and $m_{i+1}=m_i^8$ for $i\ge0$. Define $f(x)$ by
+the positive eighth root of
+\begin{equation}\label{envelope}
+ f(x)^8=\max\left\{x^3,\ \sup_{i\ge0}
+                 \min\{m_i^7 x,\ x^{16}/m_i^8\}\right\}
+ \qquad(x\ge1).
+\end{equation}
+The eighth power keeps the exponents integral. Each term indexed by $i$
+changes its growth rate at $m_i$. Indeed, it equals $x^{16}/m_i^8$
+below that point and $m_i^7x$ above it. Both pieces are bounded by
+$x^8$ on their respective intervals. Hence $x^{3/8}\le f(x)\le x$,
+and the $i$th term gives $f(m_i)=m_i$.
+
+\begin{lemma}\label{scaling}
+The function $f$ is continuous and strictly increasing. It satisfies
+\eqref{range} and \eqref{bounds}.
+\end{lemma}
+\begin{proof}
+For $u\ge1$ each monomial in \eqref{envelope} increases by a factor
+between $u$ and $u^{16}$ under $x\mapsto ux$. Taking minima and
+suprema preserves these inequalities. Thus
+\[
+ u^{1/8} f(x)\le f(ux)\le u^2 f(x).
+\]
+This gives strict increase and continuity from both sides on the
+domain. Also $\log x\le 8x^{1/8}$, so $x\log x\le 8x^{9/8}\le8f(x)^3$.
+For $1\le t\le x$ the same scaling inequalities give
+\[
+ (t/x)^2 f(x)\le f(t)\le (t/x)^{1/8} f(x).
+\]
+Integrating against $dt/t$ bounds the integral between
+$(1-x^{-2})f(x)/2$ and $8(1-x^{-1/8})f(x)$. This implies
+\eqref{bounds}.
+\end{proof}
+
+\begin{lemma}\label{valley}
+If $m=m_i$ and $N=m^4$, then $f(x)\le 4m^{3/2}$ for $1\le x\le 2N$.
+\end{lemma}
+\begin{proof}
+For $j\le i$, use $m_j^7x\le2m^{11}$. For $j>i$, use
+$x^{16}/m_j^8\le (2m^4)^{16}/(m^8)^8=2^{16}$. The remaining
+term $x^3$ is at most $8m^{12}$. Each bound is at most $4^8m^{12}$.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{scaling} it remains to exclude a set $A$ and constants
+$c,C>0$ such that
+\[
+ c f(n)^3\le n r_3(n)\le C f(n)^3
+\]
+for all sufficiently large $n$. Choose $m=m_i$ arbitrarily large and
+set $N=m^4$. We have $r_3(m)\ge c m^2$ and $r_3(N)>0$.
+Choose $a$ as in Lemma~\ref{shift}. For $0\le t\le m$ we have
+$N/3\le a+t\le 2N$, so Lemma~\ref{valley} gives
+\[
+ r_3(a+t)\le \frac{3C}{m^4}(4m^{3/2})^3=192 C\sqrt m.
+\]
+Lemma~\ref{shift} now gives $c m^2\le 192 C(m+1)\sqrt m$.
+Dividing by $m^2$ and letting $i\to\infty$ yields a contradiction.
+\end{proof}
+
+\section{Scope and verification}
+
+For completeness, an increasing slowly varying $\psi$ satisfies
+$\psi(x)=o(x)$. Indeed, eventually $\psi(2x)\le\sqrt2\,\psi(x)$.
+Iterating on dyadic intervals gives $\psi(x)=O(\sqrt x)$.
+Thus the peaks in \eqref{envelope} cannot occur under the original
+hypotheses of Theorem~1.4.
+
+The example is also consistent with \cite[Theorem~1.3]{Tafula}, which treats increasing
+target counts subject to doubling. Here the target $f(x)^3/x$
+falls from $m^2$ to at most $64\sqrt m$ between $m$ and $m^4$.
+The argument establishes failure in general without giving a
+classification of the profiles that can occur.
+
+The Lean theorem \texttt{Tafula.counterexample} uses
+$m_i=(2^{8^i})^2$ and the ordered counts above. It checks the range,
+monotonicity, integral bounds and impossibility for every set of
+natural numbers. The continuity assertion follows directly from the
+displayed scaling estimate.
+
+\begin{thebibliography}{9}
+\bibitem{Tafula}
+C. T\'afula, \emph{Representation functions with prescribed rates of growth},
+Random Structures Algorithms (2026), e70088.
+\href{https://doi.org/10.1002/rsa.70088}{doi:10.1002/rsa.70088}.
+See also \href{https://arxiv.org/pdf/2405.01530v3\#page=3}{arXiv:2405.01530v3, p.~3}.
+\end{thebibliography}
+\end{document}

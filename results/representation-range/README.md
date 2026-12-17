@@ -2,6 +2,11 @@
 
 **Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
 
+[Three-page preprint](paper.pdf) · [LaTeX source](paper.tex) · 17 December 2026
+
+The paper answers [the question after Theorem 1.4](https://isitsolved.com/posed/3933)
+using the three-summand example below. The accompanying Lean proof is unchanged.
+
 **Lean.** The counterexample is formalized. The all-orders criterion has a written proof. The published Theorem 1.4 stands.
 
 [Results index](../../README.md) · [Verification](VERIFICATION.md) · [Exactly when the enlarged range works](CRITERION.md)
