@@ -2,6 +2,8 @@
 
 **Vincent Zhu** · 17 December 2026 · [Preprint](paper.pdf) · [LaTeX source](paper.tex)
 
+[Full Lean proof](AstraLive/Density.lean) · [Build instructions](#lean-verification)
+
 [Chu, Question 3.3](https://arxiv.org/pdf/2612.25432v1#page=23) asks for
 the smallest possible asymptotic fraction of non-Fibonacci numbers
 in sets of integers with more distinct sums than differences (MSTD sets).
@@ -45,28 +47,43 @@ estimate are new. See our [comparison](../../PRIOR-WORK.md#sharp-fibonacci-densi
 
 ## Lean verification
 
+[The final theorem](AstraLive/Density.lean) proves that one half is the
+**least attained lower limit** of the fraction outside the Fibonacci
+sequence. It quantifies over every sequence of finite integer sets with
+more sums than differences and cardinality tending to infinity.
+[The definitions](AstraLive/Model.lean) count zero as Fibonacci.
+
+The proof has two parts.
+
+1. [The construction](AstraLive/Solution.lean) has exactly one extra sum.
+   [Exact counts and limits](AstraLive/Limit.lean) give $n+3$ Fibonacci
+   and $n+21$ other elements for every $n\ge4$. The outside fraction
+   tends to one half.
+2. [The counting bound](AstraLive/Gap.lean) works for any finite selection
+   of a positive sequence with ratios at least $q>1$, together with any
+   disjoint finite set of other elements. The constant depends only on $q$.
+   [Counting overlaps](AstraLive/Triple.lean) and [charging repeated sums](AstraLive/Payment.lean)
+   control the two directions of mixed differences. [The integer case](AstraLive/Integers.lean)
+   separates zero before applying the estimate to the positive Fibonacci
+   numbers. Normalizing the resulting error proves the universal lower bound.
+
+For Question 3.4, [`maximum_count`](AstraLive/Integers.lean) proves the
+existence and two-sided bounds for $M(r)$ above for every $r\ge25$.
+It does not compute $M(3)$.
+
 Use Lean 4.36.0 with the [pinned Mathlib revision](lakefile.toml).
+Run these commands from this directory.
 
 ~~~sh
-lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Linarith
+lake exe cache get $(sed -n 's/^import \(Mathlib\.[a-zA-Z0-9_.]*\).*/\1/p' AstraLive/*.lean | sort -u)
 lake build Check
 ~~~
 
-[Check.lean](Check.lean) lists all five declarations and their axioms.
-Only `propext`, `Classical.choice` and `Quot.sound` occur.
+[Check.lean](Check.lean) prints all fourteen declarations and their
+axioms. Only `propext`, `Classical.choice` and `Quot.sound` occur.
+The [first preprint](paper.pdf) describes the five declarations available
+when it appeared. This project adds the counts, graph estimates and limits.
 
-- [Definitions](AstraLive/Defs.lean) specify the actual integer sets,
-  sums, differences and Fibonacci numbers.
-- [Separation](AstraLive/Blocks.lean) and [coverage](AstraLive/Coverage.lean)
-  prove the block properties, at most $2n+24$ elements and a subset
-  of $n$ Fibonacci numbers.
-- [Symmetric extension and excess one](AstraLive/Solution.lean) prove
-  the exact cardinality difference for every $n\ge4$.
-- [Counting inequalities](AstraLive/Counting.lean) verify the numerical
-  star bound and final subtraction from their stated hypotheses.
-
-The graph counts, exact composition of the examples and limiting
-arguments have written proofs. Vincent Zhu directed the research.
-OpenAI Codex developed the proofs, wrote the paper and formalized the
-indicated results. Separate Codex sessions reviewed the mathematics.
-This preprint has not been peer reviewed.
+Vincent Zhu directed the research. OpenAI Codex developed the proofs,
+wrote the paper and formalized the results. Separate Codex sessions
+reviewed the mathematics. This preprint has not been peer reviewed.
