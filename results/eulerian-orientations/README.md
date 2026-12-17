@@ -2,10 +2,12 @@
 
 Vincent Zhu · Research direction
 
-Mathematical development and writing with OpenAI GPT-6.3 Astra · 14 December 2026
+Mathematical development, writing and formalization with OpenAI Codex · 17 December 2026
 
-**Version 3 · Proposed proofs.** For each fixed even $d\ge4$, the
-[new numerical bound](CONJECTURE-A.md) gives every $d$-regular
+[Preprint](paper.pdf) · [LaTeX source](paper.tex) · [Lean proof and build instructions](uniform/README.md)
+
+**Version 4 · Uniform bound verified in Lean.** For each fixed even $d\ge4$, the
+[numerical bound](CONJECTURE-A.md) gives every $d$-regular
 pseudograph a factor of at least
 
 $$
@@ -75,8 +77,8 @@ This is the classical circuit-partition identity in SVY (2.1)–(2.2).
 
 For fixed even $d\ge4$ the bound gives the order requested in SVY
 §7, first bullet, on all $d$-regular pseudographs. Their Theorem 6.1
-gives examples of matching order. Our proof gives no sharp constant
-for their Conjecture A.
+gives examples of matching order. This first argument leaves the coefficient
+unspecified. The [later proof](paper.pdf) gives an explicit constant.
 
 ## Reduction to degree four
 
@@ -294,16 +296,26 @@ alone suffices. This proves $Z_z(G)\gg_{d,z}(n/\log n)^b$ and
 completes the theorem by the degree-four reduction.
 
 The positive constant depends on a finite starting range and the
-accumulated errors. Recovering the numerical constant in Conjecture A
-would require a sharper estimate, particularly for the final scales.
+accumulated errors. The [penalized descent](PENALTY.md) sharpens
+the estimates at the final scales to obtain the explicit coefficient
+in [the regular case](CONJECTURE-A.md).
 
 ## Verification
 
-The graph theorem is a written argument. The finite checks and
-the formal lemmas below test individual steps.
-Vincent Zhu directed the research. OpenAI GPT-6.3 Astra developed
-the proof, wrote the note and checkers and performed the local
-checks. There has been no independent peer review.
+The [standalone project](uniform/README.md) proves equation (1) of
+[the numerical bound](CONJECTURE-A.md). Its final declaration
+[`PortField.uniform`](uniform/AstraLive/Solution.lean) quantifies over
+all port pairings, with one threshold for each degree and tolerance.
+A clean build and an isolated comparison with the independently stated
+target passed with only `propext`, `Classical.choice` and `Quot.sound`.
+The [preprint](paper.pdf) gives the mathematical proof.
+
+The packing refinement (2), the variable-degree moment argument on this
+page and the greedy and random graph results remain written arguments.
+The earlier three formal lemmas and the finite tests below have their
+own narrower scopes. Vincent Zhu directed the research. OpenAI Codex
+developed and formalized the argument, wrote the paper and checkers
+and performed the local checks. There has been no independent peer review.
 
 From this project directory run `python3 -B check_packings.py` with
 Python 3.7 or later and assertions enabled. The [checker](check_packings.py)
@@ -346,8 +358,9 @@ Two further lemmas are in [CircuitChecks.lean](CircuitChecks.lean).
   the note gives the differential equation and positivity.
   The formal statement assumes the derivative relations.
 
-The graph estimates and the identification of the limiting
-differential inequality are written arguments.
+These two lemmas alone leave the graph estimates and the identification
+of the limiting differential inequality to the written argument. The
+standalone project above proves the uniform numerical conclusion.
 
 For version 3 run `python3 -B check_greedy.py` and
 `python3 -B check_routing.py`. The [path checker](check_greedy.py)
@@ -358,7 +371,7 @@ internal-edge identities on 10,503 matchings and the sign formula
 on 46,232 permutations. The limiting estimates and the
 concentration and routing theorems have written proofs only.
 
-With [elan](https://github.com/leanprover/elan) installed, use the
+For the three earlier lemmas, install [elan](https://github.com/leanprover/elan) and use the
 [pinned Lean 4.36.0 toolchain](lean-toolchain) and
 [mathlib revision](lakefile.toml). Both commands should exit successfully.
 

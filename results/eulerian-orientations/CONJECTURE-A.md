@@ -2,17 +2,19 @@
 
 Vincent Zhu · Research direction
 
-Mathematical development and writing with OpenAI GPT-6.3 Astra · 14 December 2026
+Mathematical development, writing and formalization with OpenAI Codex · 17 December 2026
 
-**Version 2 · Proposed proof.** We believe the uniform numerical
-bound (1) is new. See the [dated comparison](../../PRIOR-WORK.md#eulerian-orientations)
-and the [project and verification guide](README.md). This is a written
-argument with finite checks and formal lemmas. It has not received
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean proof of (1)](uniform/README.md)
+
+**Version 4 · Uniform bound verified in Lean.** We believe the uniform
+numerical bound (1) is new. See the [dated comparison](../../PRIOR-WORK.md#eulerian-orientations)
+and the [project and verification guide](README.md). The packing
+refinements below have written proofs. The work has not received
 independent peer review.
 
 ## Statement and comparison
 
-This is a proposed proof of a strengthening of
+The uniform bound strengthens
 [Conjecture A of Srimani, Verstraete and Yang, arXiv:2611.29726v1,
 p. 4](https://arxiv.org/pdf/2611.29726v1#page=4).
 Fix an even $d\ge4$ and write $q=d-1$. In an $n$-vertex $d$-regular
@@ -137,8 +139,11 @@ stated multiplier.
 
 ## Checks and scope
 
-The proof is written. Its analytic and graph-limit inputs are in
-the linked notes. The exact finite checks can be run from this folder.
+The [Lean theorem](uniform/AstraLive/Solution.lean) proves (1) under
+the same convention for loops and parallel edges. See the
+[build instructions](uniform/README.md) for this separate project.
+The written proof uses the analytic and graph-limit inputs in the
+linked notes. Run these finite checks from this folder.
 
 ```sh
 python3 -B check_packings.py
@@ -148,6 +153,6 @@ python3 -B check_colors.py
 The first compares the two ways to count marked subsets through
 1,460 conditional identities, including loops and digons. The second
 tests both identities (2)–(3) in the color argument at a fixed field
-on 88,200 locally even assignments. Neither a finite check nor the
-earlier formal descent lemma verifies the asymptotic theorem.
-The numerical coefficient is for each fixed even degree.
+on 88,200 locally even assignments. These checks test individual identities.
+The formal conclusion is uniform for each fixed even degree.
+It excludes (2), the further packing gain and optimality.
