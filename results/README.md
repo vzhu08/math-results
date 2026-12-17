@@ -33,7 +33,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
-| [Propelinear subgroup codes](propelinear-codes/README.md) | **Bailera, Crnković and Švob, Conjecture 5.5 and Problem 8.3.** Exact support-overlap identity and strict improvement over binary subspace codes for every allowed triple. | Written proof · [Lean orbit formula](propelinear-codes/AstraLive/Orbit.lean) · [Paper](propelinear-codes/paper.pdf) · [Checks](propelinear-codes/check.py) | [Believed novel](../PRIOR-WORK.md#binary-propelinear-subgroup-codes) |
+| [Propelinear subgroup codes](propelinear-codes/README.md) | **Bailera, Crnković and Švob, Conjecture 5.5 and Problem 8.3.** Exact support-overlap identity and strict improvement over binary subspace codes for every allowed triple. | [Lean proof of strict improvement](propelinear-codes/AstraLive/Result.lean) · [Lean support formula](propelinear-codes/AstraLive/Orbit.lean) · [Paper](propelinear-codes/paper.pdf) · [Checks](propelinear-codes/check.py) | [Believed novel](../PRIOR-WORK.md#binary-propelinear-subgroup-codes) |
 
 ## Probability
 
