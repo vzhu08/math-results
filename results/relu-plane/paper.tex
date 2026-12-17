@@ -1,0 +1,285 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Surjectivity onto the plane for ReLU networks with one hidden layer},
+  pdfauthor={Vincent Zhu},pdfsubject={A solution to Myrisiotis's Open Problem 1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ptwo}{\Pi_2^{\mathsf P}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Surjectivity onto the plane]{Surjectivity onto the plane for ReLU networks\\ with one hidden layer}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the argument,
+wrote the manuscript and formalized the reduction in Lean. A separate Codex
+session checked the mathematical argument.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+Deciding whether a rational ReLU network with one hidden layer maps onto
+the plane is complete for the second universal level of the polynomial
+hierarchy. Hardness holds with integer parameters of absolute value at
+most four and at most three nonzero incoming weights per hidden unit.
+The reduction assigns a dyadic interval to each universal Boolean string.
+Auxiliary input coordinates supply the successive remainders in a binary
+expansion. A sum of one-variable penalties checks them in parallel.
+A string without a witness leaves an explicit vertical interval outside
+the image.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\sigma(t)=\max(0,t)$, acting coordinatewise on vectors. Given
+rational matrices and biases with the appropriate dimensions, consider
+\[
+                 z\longmapsto V\sigma(Uz+b)+d,\qquad z\in\R^n.
+\]
+The question is whether every vector in the output space has a preimage.
+We use the usual binary encoding of rational entries and polynomial-time
+many-one reductions.
+
+Froese, Grillo and Skutella \cite[Corollary 17]{FGS} proved NP-completeness
+for scalar output and suggested $\Ptwo$-completeness for multiple
+outputs \cite[footnote 3]{FGS}. Myrisiotis \cite[Theorem 3.1 and
+Proposition 4.5]{M} proved $\Ptwo$-completeness with one hidden layer
+when the input and output dimensions can grow together, and for planar
+maps with variable depth. In the former reduction a target coordinate
+specifies each universal bit. In the latter, successive folds of one
+coordinate extract the bits. Open Problem 1 of \cite{M} asks whether
+two outputs suffice with just one hidden layer.
+
+\begin{theorem}\label{thm}
+For variable $n$, surjectivity of the displayed network onto $\R^2$
+is $\Ptwo$-complete. Hardness holds even when each row of $U$ has at
+most three nonzero entries, $U,b$ have integer entries of absolute value
+at most four, $V$ has entries in $\{-1,0,1\}$ and $d=0$.
+\end{theorem}
+
+An input witnessing surjectivity can supply all the intermediate values
+of a decoder. The network only has to check local equations. For a first
+output between one and two, two branches of the image can meet only at
+height zero, where those checks must all pass.
+
+\section{A planar map and the penalties}
+
+Reduce from the truth of
+\[
+       \forall u\in\{0,1\}^m\ \exists v\in\{0,1\}^k\quad \Phi(u,v),
+\]
+where $\Phi$ has $c$ clauses of three literals each. This problem is
+$\Ptwo$-complete by the quantified predicate definition. A polynomial-time
+predicate has a polynomial-size circuit constructible in polynomial time
+for each instance. Place its gate variables in the existential block,
+enforce each fan-in-two Boolean gate by clauses of width at most three,
+and require the output to be true. Repeat literals to pad shorter clauses.
+
+The real inputs are $p,q$, an assignment $x=(x_0,\ldots,x_{m+k-1})$,
+and $y=(y_0,\ldots,y_m)$. The first $m$ coordinates of $x$ correspond
+to the universal bits. Define
+\begin{equation}\label{base}
+ A=\abs p-\abs q,\qquad B=p+2A-3\sigma(2A-\abs p).
+\end{equation}
+We use the same first coordinate as \cite[Lemma A.9]{M}. The coefficient three in
+\eqref{base} makes the ranges of $B$ on the two branches touch at zero.
+
+\begin{lemma}\label{rays}
+On $A=Y$, the available $p$ are exactly those with $\abs p\ge Y$.
+When $Y>0$, on the positive ray $p\ge Y$ we have $B\ge p-Y$ with
+$B=0$ at $p=Y$. On the negative ray $p\le-Y$ we have $B\le0$ with
+$B=0$ at $p=-2Y$. For each fixed $Y$, $B=p+2Y$ for large $\abs p$.
+\end{lemma}
+\begin{proof}
+Set $q=\abs p-Y$ whenever this is nonnegative. On the positive ray,
+$\sigma(2Y-p)\le Y$. On the negative ray $B=s-3\sigma(s)$ with
+$s=p+2Y$. Substitution gives the two equalities. The hinge in
+\eqref{base} vanishes when $\abs p\ge 2Y$.
+\end{proof}
+
+Write $r(t)=\min(1,\sigma(t))$ and $D(t,F)=\min(1,\dist(t,F))$.
+Use $D_0(t)=D(t,\{0\})$. For clause $j$ let $L_j(x)$ be its sum of
+literal values, using $x_i$ for a positive literal and $1-x_i$ for a
+negative one. Put
+\begin{align*}
+ W(x,y)={}&\sum_{i=0}^{m+k-1}D(x_i,\{0,1\})
+       +\sum_{j=1}^c D(L_j(x),[1,3])\\
+     &+D(y_m,[0,1])+\sum_{i=0}^{m-1}D_0(2y_i-y_{i+1}-x_i).
+\end{align*}
+The $M=m+k+c+1+m$ summands lie in $[0,1]$. They vanish together
+precisely at satisfying Boolean assignments with a valid remainder
+chain. At the other extreme, setting all $x_i=6$ and all $y_i=3$
+gives $W=M$. Indeed a clause with $j$ positive literals has sum
+$11j-15$, at distance at least one from $[1,3]$ for $j=0,1,2,3$.
+
+The network outputs $(A,2H)$, where
+\begin{equation}\label{height}
+\begin{aligned}
+ P&=W(x,y)+D_0(p-1-y_0),\\
+ R(p)&=r(1-p)+M r(-p)+r(p-2),\\
+ H&=B+P-R(p).
+\end{aligned}
+\end{equation}
+On $1\le p\le2$ the correction $R$ is zero. Outside this interval
+it allows coverage of the remaining targets with the same penalties.
+
+\section{When does the image cover the plane?}
+
+\begin{lemma}\label{coverage}
+If the quantified formula is true, then $(A,2H)$ is surjective.
+\end{lemma}
+\begin{proof}
+Fix a first output $Y$. With $x,y$ fixed and $q=\abs p-Y$,
+$H$ is continuous on the allowed values of $p$ and differs from $B$
+by a bounded amount. For $Y\le0$ all real $p$ are allowed, so $H$
+takes all real values by Lemma~\ref{rays} and continuity.
+
+Suppose $Y>0$. On the negative ray use $x_i=6$, $y_i=3$. At $p=-2Y$
+we have $P=M+1$ and $R(p)\le M+1$, so $H\ge0$. The ray thus covers
+all nonpositive heights.
+
+On the positive ray start at $p=Y$ and prescribe $y_0=r(Y-1)$.
+For $0\le i<m$, choose $u_i\in\{0,1\}$ so that
+$y_{i+1}=2y_i-u_i$ belongs to $[0,1]$. This works also at the endpoints.
+Complete the resulting string by an existential witness and use this
+Boolean assignment for $x$. Then $W=0$ and
+\[
+ D_0(Y-1-y_0)=r(1-Y)+r(Y-2)=R(Y).
+\]
+Indeed the left side is the capped distance of $Y-1$ from $[0,1]$.
+Thus $H=0$ at $p=Y$. Keeping this $x,y$ fixed along the ray gives all
+nonnegative heights.
+\end{proof}
+
+\begin{lemma}\label{gap}
+If the quantified formula is false, there is a $Y\in(1,2)$ for which
+the image omits
+\[
+               \{Y\}\times\bigl(0,1/(4\cdot 2^m)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Fix a universal string $u$ with no satisfying completion. Set
+$N=2^m$ and $\varepsilon=1/(8N)$. Define
+\[
+ a_m=\tfrac12,\qquad a_i=(u_i+a_{i+1})/2,\qquad Y=1+a_0.
+\]
+If we replace $a_m$ by $t\in[0,1]$, the recurrence gives $a_0=(h+t)/N$,
+where $h$ is the integer represented by $u$, most significant bit first.
+Our choice gives the midpoint of this cell, so
+$1+4\varepsilon\le Y\le 2-4\varepsilon$.
+
+On the negative ray $P\le M+1=R(p)$, so $H\le0$. On the positive ray
+with $p\ge2$, $R(p)\le p-2$ and Lemma~\ref{rays} gives
+$H\ge 2-Y\ge4\varepsilon$. It remains to consider $Y\le p\le2$, where
+$R(p)=0$. Suppose $H<\varepsilon$. Then $p-Y<\varepsilon$ and
+each penalty in $P$ is less than $\varepsilon$. Since $\varepsilon<1$,
+the same is true of every underlying distance.
+
+Round each $x_i$ to a bit $b_i$ within $\varepsilon$. Every clause holds
+after rounding. A false clause would have had unrounded sum less than
+$3\varepsilon$, yet this sum exceeds $1-\varepsilon$. Now put
+$s_m=r(y_m)$ and $s_i=(b_i+s_{i+1})/2$ for $i<m$. We have
+$\abs{s_m-y_m}<\varepsilon$. Backward induction yields
+$\abs{s_i-y_i}<2\varepsilon$, since
+\[
+ 2\abs{s_i-y_i}\le
+ \abs{b_i-x_i}+\abs{s_{i+1}-y_{i+1}}+\abs{2y_i-y_{i+1}-x_i}.
+\]
+Consequently
+\[
+ \abs{a_0-s_0}\le (p-Y)+\abs{p-1-y_0}+\abs{y_0-s_0}
+                  <4\varepsilon=1/(2N).
+\]
+The point $s_0$ lies strictly inside the cell for $u$. It also lies in
+the closed cell for the first $m$ rounded bits. The cells have disjoint
+interiors and meet only at endpoints, so those bits equal $u$. This
+contradicts the choice of $u$. Hence the positive ray has
+$2H\ge2\varepsilon$, as claimed.
+\end{proof}
+
+\section{Implementation with one hidden layer}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Membership follows from \cite[Lemma 2.25]{M}. A missing target can
+be chosen rational with polynomial bit length. For a given rational
+target one can guess the activation pattern and test the resulting
+linear system in polynomial time. Universal quantification over the
+bounded-length targets gives the upper bound.
+
+For hardness, Lemmas~\ref{coverage} and~\ref{gap} give the logical
+equivalence. We check that the displayed map is computable in the
+required architecture. First,
+\[
+ 2B=2p+4\abs p+8\abs q-3\abs{p+2q}-3\abs{p-2q}.
+\]
+This follows from $\abs{p+2q}+\abs{p-2q}=2\max(\abs p,2\abs q)$.
+Each absolute value uses two hinges, as does the linear term $p$.
+For $l\le u$, the penalty and ramp formulas are
+\begin{align*}
+ D(t,[l,u])&=r(l-t)+r(t-u),&
+ r(t)&=\sigma(t)-\sigma(t-1).
+\end{align*}
+Taking $l=u=0$ gives $D_0$. For a bit the formula is
+\begin{align*}
+ D(t,\{0,1\})={}&1-\sigma(t+1)+2\sigma(t)-\sigma(2t-1)\\
+                &+2\sigma(t-1)-\sigma(t-2).
+\end{align*}
+Both sides equal one for $t\le -1$. Reading from left to right, their
+slopes on the remaining five intervals are $-1,1,-1,1,0$.
+All arguments of $\sigma$ are affine in the original inputs. The clause
+test uses at most three coordinates. Repetitions can make a coefficient
+as large as three in absolute value, and the bias after the ramp
+expansion has absolute value at most four. Each remainder equation
+also uses at most three coordinates.
+
+Use $\sigma(1)$ for constants and copy hidden units to implement
+integer output coefficients with signs. The term $M r(-p)$ takes
+$O(M)$ units. All other terms use a bounded number of units each.
+In detail, the accompanying construction has width
+\[
+         40+16(m+k)+8(c+m+2)+4(M+2).
+\]
+In the formula for $2B$, the five terms use $4,8,16,6,6$ units,
+respectively. Two pairs also produce $A$. Doubling a bit cost requires
+16 units including its constant. Each doubled interval or point cost
+uses eight, and $2R$ requires $4(M+2)$. Even listing the full matrices
+with all zero entries takes only polynomial time.
+\end{proof}
+
+\subsection*{Example}
+With one universal bit $u$ and one existential bit $v$, the clauses
+$(u\lor\neg v\lor\neg v)$ and $(\neg u\lor v\lor v)$ require $u=v$.
+For $1\le Y\le 3/2$, take $p=Y$, $q=0$, $u=v=0$, $y_0=Y-1$ and
+$y_1=2(Y-1)$. For $3/2\le Y\le 2$, take $u=v=1$ and $y_1=2(Y-1)-1$,
+keeping the other inputs unchanged. Both choices work at $Y=3/2$.
+Adding the clause $(u\lor u\lor u)$ removes the witness for $u=0$.
+Lemma~\ref{gap} then excludes every $(5/4,t)$ with $0<t<1/8$.
+
+\section*{Scope of verification}
+The Lean theorems \texttt{Plane.reduction} and \texttt{Plane.gap}
+establish the equivalence and the missing interval for the map
+$(A,2H)$ defined by \eqref{base} and \eqref{height}. The accompanying Lean
+file \texttt{Hinges.lean} proves the scalar identities used to construct
+the layer. The assembly and size of the network, the Boolean complexity
+reduction and the upper bound are written arguments. The program
+\texttt{network.py} constructs the rows and checks examples in rational
+arithmetic. The input dimension varies, and the construction uses biases.
+
+\begin{thebibliography}{9}
+\bibitem{FGS}
+V.~Froese, M.~Grillo and M.~Skutella, \emph{Complexity of injectivity
+and verification of ReLU neural networks}, full version of the COLT
+2025 paper, \href{https://arxiv.org/abs/2405.19805v3}{arXiv:2405.19805v3}.
+
+\bibitem{M}
+D.~Myrisiotis, \emph{The complexity of ReLU network surjectivity},
+preprint (2026), \href{https://arxiv.org/abs/2612.24241v1}{arXiv:2612.24241v1}.
+\end{thebibliography}
+\end{document}
