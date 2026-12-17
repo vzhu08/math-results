@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Surjectivity onto the plane
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Two-output ReLU networks](results/relu-plane/README.md)
+
+We believe the hardness result for exactly two outputs and one hidden layer with variable input dimension is new, including hidden fan-in three and integer parameters of absolute value at most four. [Froese, Grillo and Skutella, Corollary 17 and footnote 3](https://arxiv.org/pdf/2405.19805v3#page=12) classify scalar surjectivity and suggest the higher complexity for multiple outputs. [Myrisiotis, Open Problem 1](https://arxiv.org/pdf/2612.24241#page=11) explains why the known shallow construction grows the output dimension while the planar reduction grows the depth. We use [his upper bound](https://arxiv.org/pdf/2612.24241#page=21) and adapt the [two-branch geometry](https://arxiv.org/pdf/2612.24241#page=44). We make the two ranges meet at zero and use extra input coordinates to check a binary expansion in parallel. A missing Boolean witness then leaves an explicit vertical gap.
+
+The review covered [Is It Solved](https://isitsolved.com/posed), arXiv, GitHub, citing records and searches for shallow network surjectivity, two-output hardness and coverage of the plane. Retrieved results on training, neuron minimization and scalar positivity address different decision problems. The source is recent, and concurrent work may be unindexed.
+
 ### The Wiener coefficient of triangular contractions
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Shift optimality and recurrence](results/triangular-wiener/README.md)

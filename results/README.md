@@ -2,7 +2,7 @@
 
 [Featured results](../README.md) · [Companion results](../COMPANIONS.md) · [Conjectures](../conjectures/README.md) · [Observations](../observations/README.md) · [Versions](../VERSIONS.md) · [Novelty and prior work](../PRIOR-WORK.md)
 
-[Graph theory](#graph-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Convex geometry](#convex-geometry)
+[Graph theory](#graph-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Convex geometry](#convex-geometry) · [Computational complexity](#computational-complexity)
 
 **Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem. See the [verification guide](../VERIFY.md) for instructions.
 
@@ -82,6 +82,12 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
 | [Soifer's six class](soifer/README.md) | A three-chord criterion for a given convex figure to admit five points with all ten triangle areas greater than one quarter of the figure's area. | Written · [Partial Lean](soifer/AstraLive/Solution.lean) · [Checks](soifer/CHECKS.md) | [Screened](../PRIOR-WORK.md#soifers-six-class) |
+
+## Computational complexity
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Surjectivity onto the plane](relu-plane/README.md) | **Myrisiotis's Open Problem 1.** Deciding surjectivity with one hidden ReLU layer and two outputs is Π₂ᴾ-complete even with hidden fan-in three and integer parameters bounded by four. Input dimension varies. | Written complexity proof · [Lean reduction](relu-plane/AstraLive/Solution.lean) · [Preprint](relu-plane/paper.pdf) · [Code](relu-plane/network.py) | [Believed novel](../PRIOR-WORK.md#surjectivity-onto-the-plane) |
 
 ## December 15 studies
 
