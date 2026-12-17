@@ -12,6 +12,18 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp Fibonacci density
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Fibonacci density](results/fibonacci-density/README.md)
+
+We believe the sharp value one half in [Chu, Question 3.3](https://arxiv.org/pdf/2612.25432v1#page=23), the quantitative upper bound on the number of elements from any positive lacunary sequence and the reflected Fibonacci construction are new. They give the growth rate in Question 3.4. Exact finite values remain open here.
+
+[Chu et al.](https://arxiv.org/abs/1608.03256v3) exclude sets consisting entirely of Fibonacci numbers. Chu's Theorem 1.4 gives a lower bound of about 40.3 percent for the asymptotic proportion outside the sequence. [ElonSG's prior argument](https://github.com/the-omega-institute/trureturing/pull/45074) gives $\sqrt2-1$ and already refutes the suggested equality. We use its unordered collision count. Our additional argument bounds the overlap between the two orientations of the mixed differences by counting paths whose labels have no summands in common.
+
+The core is a translate of the classical example attributed to Conway. [Nathanson](https://arxiv.org/abs/math/0608148v2) and [Hegarty](https://arxiv.org/abs/math/0611582v2) give earlier symmetric constructions. We supply the Fibonacci blocks and their boundary correction.
+
+Searches included arXiv, the web, GitHub issues and [Is It Solved](https://isitsolved.com/posed). The citation lookup failed for this very recent source. We also searched by title, identifier, discrepancy, wildcards and lacunary sets. We found no earlier exact determination. Concurrent work may be unindexed.
+
 ### Distance one and ordinal ranks
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Hereditary families](results/hereditary-packing/README.md)
