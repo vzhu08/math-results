@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### The Wiener coefficient of triangular contractions
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Shift optimality and recurrence](results/triangular-wiener/README.md)
+
+We believe the sharp bound for all strictly upper triangular test contractions in arbitrary dimension and the unique positive recurrence for its value are new. [Pokhriyal, Theorem 7.1](https://arxiv.org/pdf/2612.25008v1#page=11) treats dimensions two and three and reports numerical evidence in higher dimensions before [Question 7.7](https://arxiv.org/pdf/2612.25008v1#page=17). [Renard, equation (1.1) and Theorem 1.1](https://arxiv.org/pdf/2506.15444v1#page=2) gives a model that attains the adjacent-entry bounds simultaneously for prescribed diagonal data. We use that known construction for the lower bound. The new comparison controls all entries available to the test contraction, including those beyond the first superdiagonal.
+
+We checked the source, [Is It Solved](https://isitsolved.com/posed), arXiv, GitHub and web results for the question and equivalent trace and triangular completion formulations. We found no competing general proof. The source is recent and a forward-citation index was rate-limited, so the search may miss a concurrent result.
+
 ### The quartic Freud recurrence
 
 **Believed novel** · 2026-12-16 · Moderate confidence · [Classification and counterexample](results/nevai/README.md) · [Multiplicity](results/nevai/MULTIPLICITY.md)
