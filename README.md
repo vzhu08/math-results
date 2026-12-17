@@ -2,19 +2,45 @@
 
 Research directed by **Vincent Zhu**. These AI-assisted notes give the precise claim, the argument or computation, and the limits of the evidence.
 
-[Results by subject](results/README.md) · [Companion results](COMPANIONS.md) · [Conjectures and open questions](conjectures/README.md) · [Observations](observations/README.md)
-
-[Two non-P-recursive counts of standard Young tableaux with restricted runs](results/young-runs/KZ-1a-1b.pdf) · [LaTeX source](results/young-runs/KZ-1a-1b.tex) · [Lean proofs of Kauers and Zeilberger 1a and 1b](results/young-runs/VERIFICATION.md) · [Other December 15 studies](VERIFY.md#december-15-studies)
+[Results by subject](results/README.md) · [Companion results](COMPANIONS.md) · [Conjectures and open questions](conjectures/README.md) · [Observations](observations/README.md) · [Verification guide](VERIFY.md)
 
 ## Featured results
 
-| Research question | Finding | Evidence | Novelty |
+### Solved problems and counterexamples
+
+| Problem | Result | Lean verification and evidence | Prior work |
 |---|---|---|---|
-| [How many transducer atoms are there?](results/transducer-atoms/README.md) | There are continuum many pairwise incomparable noncomputable atoms. One construction answers both parts of Endrullis, Klop and Bakhshi’s Open Problem 5. | [Lean](results/transducer-atoms/proof/Atoms/Noncomputable.lean) · [Two-page paper](results/transducer-atoms/note.pdf) | [Screened](PRIOR-WORK.md#transducer-atoms) |
-| [Can sparse random graphs be matched efficiently?](results/graph-alignment/README.md) | A proposed deterministic $O(n^2 \log n)$ algorithm achieves asymptotically optimal overlap with high probability for independent $G(n,p)$ graphs when $np$ diverges and $np^2=o(\log n)$. | **Proposed proof** · [Lean lemma and tests](results/graph-alignment/CHECKS.md) | [Believed novel](PRIOR-WORK.md#sparse-graph-alignment) |
-| [Which independent-set counts occur in trees?](results/independent-set-counts/README.md) | Caterpillar counts have density zero. For all trees, the [lower growth exponent](results/independent-set-counts/LOWER.md) is at least 13/20. Positive lower density for all trees remains unresolved here. | [Lean](results/independent-set-counts/VERIFICATION.md) | [Screened](PRIOR-WORK.md#independent-sets) |
-| [How expensive is reversing the acceptance requirement?](results/word-separation/README.md) | For equal-length binary words, the exponential lower bound improves from an exponent of $q/8-O(1)$ in [Borisov](https://github.com/numaro-tech/nsep-word-separation/blob/5470f1d029ea1d76501f06275f6de7b55ac8552c/paper/main.tex#L353-L370) to $(q-4)/2$ for a forward budget of $q$ states. | [Lean](results/word-separation/VERIFICATION.md) | [Known in part](PRIOR-WORK.md#separating-words) |
-| [Can a larger range of representation counts always be prescribed?](results/representation-range/README.md) | A counterexample with three summands rules out the proposed extension of Táfula’s Theorem 1.4. The original theorem stands. | [Lean](results/representation-range/VERIFICATION.md) | [Screened](PRIOR-WORK.md#representation-ranges) |
+| [Kauers–Zeilberger Conjecture 1a](results/young-runs/README.md) | The count of standard three-row tableaux with every maximal run of length at least two is not P-recursive. | [Complete Lean](results/young-runs/1a/Check.lean) · [Replay guide](results/young-runs/VERIFICATION.md) · [Paper](results/young-runs/KZ-1a-1b.pdf) · [LaTeX](results/young-runs/KZ-1a-1b.tex) | [Comparison](PRIOR-WORK.md#restricted-tableau-runs) |
+| [Kauers–Zeilberger Conjecture 1b](results/young-runs/README.md) | The count of standard three-row tableaux with every maximal run of odd length is not P-recursive. | [Complete Lean](results/young-runs/1b/Check.lean) · [Replay guide](results/young-runs/VERIFICATION.md) · [Paper](results/young-runs/KZ-1a-1b.pdf) | [Comparison](PRIOR-WORK.md#restricted-tableau-runs) |
+| [Endrullis–Klop–Bakhshi Open Problem 5](results/transducer-atoms/README.md) | There are continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees. | [Complete Lean](results/transducer-atoms/README.md#verification) · [Two-page paper](results/transducer-atoms/note.pdf) | [Screened](PRIOR-WORK.md#transducer-atoms) |
+| [Brown–Mol inflection conjecture](results/subtree-polynomials/INFLECTIONS.md) | A 33-vertex tree has three interior inflection points in its node reliability curve, refuting the conjecture that every tree of order at least four has exactly one. | [Complete Lean](results/subtree-polynomials/VERIFICATION.md#inflection-points) · [Exact checks](results/subtree-polynomials/INFLECTIONS.md#reproducing-the-tables) | [Screened](PRIOR-WORK.md#node-reliability) |
+| [Bartha–Burcsi subtree reconstruction question](results/subtree-polynomials/reconstruction.md) | Two nonisomorphic 30-vertex trees share their global subtree counts and all local count vectors under one vertex bijection. | [Complete Lean](results/subtree-polynomials/VERIFICATION.md#crossings-and-reconstruction) · [Exact checks](results/subtree-polynomials/verify.py) | [Comparison](results/subtree-polynomials/prior-work.md) |
+| [Nevai’s quartic Freud uniqueness question](results/nevai/README.md) | At starting boundary $1$ and parameter $-150$, positive infinite solutions exist with the first entry after the boundary in each of three disjoint intervals. | [Complete Lean](results/nevai/CHECKS.md#lean-replay) | [Comparison](PRIOR-WORK.md#the-quartic-freud-recurrence) |
+| [Iannucci’s conjecture (6) on weird numbers](results/weird-numbers/README.md) | The conjectured upper bound on divisor-sum excess for weird numbers of the form $2^kpq$ is proved with a stronger bound, using an inequality implicit in Yi Yu’s work. | [Complete Lean](results/weird-numbers/VERIFICATION.md) | [Screened](PRIOR-WORK.md#weird-numbers) |
+| [Táfula’s proposed range extension](results/representation-range/README.md) | A three-summand counterexample refutes the proposed extension following Theorem 1.4. | [Complete Lean](results/representation-range/VERIFICATION.md) | [Screened](PRIOR-WORK.md#representation-ranges) |
+| [Ternary case of the May 2010 period question](results/ternary-periods/README.md) | The maximum cycle length of an $n$-coordinate ternary formula map allowing constants is $2^n$. | [Complete Lean](results/ternary-periods/README.md#verification) | [Screened](PRIOR-WORK.md#ternary-periods) |
+| [Kimberling’s Problem 23](results/kimberling-23/README.md) | A binary criterion characterizes exactly which real slopes have floor subsequences satisfying a constant-coefficient linear recurrence. | [Complete Lean](results/kimberling-23/lean/Check.lean) · [Replay guide](VERIFY.md#december-15-proof-projects) | [Earlier solution credited](PRIOR-WORK.md#special-numbers) |
+
+### Further theorems
+
+| Topic | Result | Lean verification and evidence | Prior work |
+|---|---|---|---|
+| [Independent-set counts in caterpillars and trees](results/independent-set-counts/README.md) | The set of counts realized by caterpillars has density zero. Across all trees, the count set has lower growth exponent at least $13/20$. Whether it has positive lower density remains open. | [Complete Lean](results/independent-set-counts/VERIFICATION.md) | [Screened](PRIOR-WORK.md#independent-sets) |
+| [Reversing nondeterministic word separation](results/word-separation/README.md) | On equal-length binary words, a $q$-state separator in one direction can require at least $2^{(q-4)/2}$ states in reverse, for every $q\ge4$. | [Complete Lean](results/word-separation/VERIFICATION.md) | [Earlier exponential bound](PRIOR-WORK.md#separating-words) |
+| [Prescribed intersections of tree reliability curves](results/subtree-polynomials/crossings.md) | Every finite set of rational points in $(0,1)$ is the exact interior intersection set of the node reliability curves of two trees of maximum degree at most four. | [Complete Lean](results/subtree-polynomials/VERIFICATION.md#crossings-and-reconstruction) | [Screened](PRIOR-WORK.md#subtree-polynomials) |
+| [Function-field Littlewood exceptional sets](results/littlewood/README.md) | The exceptional set has infinite logarithmic Hausdorff dimension over every odd finite field. | [Complete Lean](results/littlewood/VERIFICATION.md) | [Screened](PRIOR-WORK.md#function-field-littlewood) |
+| [Derivative sampling at Gauss nodes](results/gauss-sampling/README.md) | For degree at most $N$, a polynomial vanishing at $-1$ with derivative samples bounded by one at the $N$ nodes has magnitude at most $1+T$ on $[-1,T]$, where $T$ is the largest node. The bound is sharp. | [Lean with external premises](results/gauss-sampling/VERIFICATION.md) · [Quadrature assumptions](results/gauss-sampling/README.md#the-question) | [Screened](PRIOR-WORK.md#derivative-sampling) |
+| [Parity of solid tableau counts](results/solid-tableaux/README.md) | For shape $(3,1)$ times a chain of length $n$, the count is odd exactly when $3(n+1)$ has two ones in binary. Nonholonomicity remains open. | No Lean · [Written proof and finite checks](results/solid-tableaux/README.md) | [Screened](PRIOR-WORK.md#solid-tableau-parity) |
+
+### Proposed solutions and restricted results
+
+| Problem | Result and scope | Lean verification and evidence | Prior work |
+|---|---|---|---|
+| [Quartic Freud boundary classification](results/nevai/README.md) | A proposed proof gives uniqueness for every real parameter exactly at nonpositive starting boundaries. | [Partial Lean](results/nevai/CHECKS.md#lean-replay) · [Exact checks](results/nevai/CHECKS.md) | [Believed novel](PRIOR-WORK.md#the-quartic-freud-recurrence) |
+| [Soifer’s six class](results/soifer/README.md) | A proposed three-chord criterion tests whether a convex figure admits five points for which every triangle has area greater than one quarter of the figure’s area. | [Partial Lean](results/soifer/CHECKS.md#formal-scope) · [Exact checks](results/soifer/CHECKS.md) | [Screened](PRIOR-WORK.md#soifers-six-class) |
+| [Sparse random graph alignment](results/graph-alignment/README.md) | A proposed deterministic $O(n^2\log n)$ algorithm attains asymptotically optimal overlap with high probability for independent $G(n,p)$ graphs when $np$ diverges and $np^2=o(\log n)$. | [Partial Lean](results/graph-alignment/CHECKS.md#lean) · [Finite tests](results/graph-alignment/CHECKS.md#program) | [Believed novel](PRIOR-WORK.md#sparse-graph-alignment) |
+| [Eulerian orientations](results/eulerian-orientations/CONJECTURE-A.md) | A proposed proof strengthens the coefficient in Conjecture A of Srimani, Verstraete and Yang for every fixed even degree at least four. | [Partial Lean](results/eulerian-orientations/README.md#verification) · [Finite tests](results/eulerian-orientations/check_colors.py) | [Believed novel](PRIOR-WORK.md#eulerian-orientations) |
+| [Boyer’s sum-product squares](results/sum-product-cycles/README.md) | An exact exclusion for order-six squares in the balanced six-pair family. Boyer’s general question remains open. | No Lean · [Exact computation and reduction](VERIFY.md#balanced-six-cycles) | [Screened](PRIOR-WORK.md#balanced-cycles) |
 
 <a name="browse-the-collection"></a>
 
@@ -28,7 +54,12 @@ Research directed by **Vincent Zhu**. These AI-assisted notes give the precise c
 
 ## Evidence and citation
 
-The [verification guide](VERIFY.md) gives replay instructions. **Lean** applies to the linked formal statements. **Partial Lean** covers selected steps. **Written** indicates a proposed proof. **Checks** links to reproducible calculations. Each label applies only to its stated scope.
+Each verification label applies to the claim in its row. See the [verification guide](VERIFY.md) for theorem names, pinned toolchains and replay instructions.
+
+- **Complete Lean** means Lean checks the stated result.
+- **Lean with external premises** means Lean checks the implication from facts justified separately.
+- **Partial Lean** means Lean checks lemmas or special cases. The linked notes identify the steps supplied by a written argument or computation.
+- **No Lean** means the evidence listed is a written argument, a computation, or both. Exact checks and finite tests are linked where available under any status.
 
 The [prior-work index](PRIOR-WORK.md) records dated comparisons and the [claims we believe are new](PRIOR-WORK.md#claims-we-believe-are-new). **Screened** means we reviewed prior work and reserve judgment on novelty. The [version history](VERSIONS.md) provides permanent citation links.
 
