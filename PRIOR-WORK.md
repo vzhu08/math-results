@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Small-coefficient witnesses
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Bidual witnesses](results/bidual-witnesses/README.md)
+
+We believe the exact answer to [Araújo et al., Question 11.3](https://arxiv.org/pdf/2612.17760v1#page=38) and the arbitrary discrepancy on every subsequence are new. Lemmas 2.1 and 2.2 give upper bounds in the original space. We compute the optimum in the bidual, including the finite coefficient penalty and a simultaneous version for all finite exponents.
+
+[Śliwa, Theorem 9](https://arxiv.org/pdf/2610.12787#page=8) characterizes selection of a strongly normal subsequence. [Related work on spectra](https://arxiv.org/pdf/2610.38853#page=4) uses weak-star bases and canonical bidual arguments. We test a given subsequence at a given vector. The graph extension method is classical. Our example adds a null sequence component to [Kąkol's harmonic construction](https://arxiv.org/pdf/2609.17432#page=3) to separate the two distances.
+
+Searches by paper, citations, selection, bounded combinations and dual summability included arXiv, GitHub, the web and [Is It Solved](https://isitsolved.com/posed). Our papers on Questions 11.1 and 11.4 concern specific spaces. We found no earlier exact criterion for Question 11.3. Work on this recent paper may be unindexed.
+
 ### Sharp Fibonacci density
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Fibonacci density](results/fibonacci-density/README.md)
