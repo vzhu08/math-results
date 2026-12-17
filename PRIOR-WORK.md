@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Removing weights from uniform recurrence
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Weighted uniform recurrence](results/weighted-uniform-recurrence/README.md)
+
+We believe the reduction to a single shift, the equivalent test on the weights and the exact classification for a convergent ratio are new. [Li, Ruan and Yang, Question 3.13](https://arxiv.org/pdf/2612.05347v1#page=16) ask for universal removal. Remark 3.12 characterizes the reverse inclusion. Lemma 3.2 handles unimodular weights and Theorem 3.4 requires hypotheses that fail for syndetic sets. We adapt their circle argument to compact annuli. [Bonilla et al.](https://arxiv.org/abs/2006.11428v2) study recurrence for families of return times.
+
+We checked the source, papers citing it, arXiv, GitHub, the web and [Is It Solved](https://isitsolved.com/posed) by question number, weighted recurrence, scalar removal and bounded gaps for backward shifts. Results about numerical recurrences and shadowing address different questions. We found no previous solution. Work on this recent question may still be unindexed.
+
 ### Strict primality for graph matrix products
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [DP-completeness](results/strict-prime-mpf/README.md)
