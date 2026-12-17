@@ -1,0 +1,443 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.92in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Distance one and ordinal ranks of hereditary families},
+ pdfauthor={Vincent Zhu},pdfsubject={Attainment in combinatorial sequence spaces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathbb K}
+\newcommand{\li}{\ell_\infty}
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\tail}[2]{#1_{\ge #2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rk}{rk}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Distance one and ordinal ranks]{Distance one and ordinal ranks\\ of hereditary families}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+proofs, wrote the paper and formalized the packing criterion and the
+one-point obstruction in Lean. Separate Codex sessions reviewed the
+arguments.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+We characterize the compact hereditary large families for which the distance-one supremum of
+Ara\'ujo, Azevedo, Barbosa and Bezerra is attained on every infinite set. On each infinite set,
+minimize the tree rank over further infinite restrictions. Attainment holds everywhere exactly when
+every such minimum has one term in Cantor normal form. For spreading families one needs only the
+original rank. In particular, all the countable Schreier families of positive order have attainment.
+Adjoining one arbitrary point to each member of any compact hereditary large family destroys
+attainment on every infinite set. For a fixed infinite set we give a separate criterion in terms of
+finite fractional packings, independent of the exponents.
+\end{abstract}
+\maketitle
+
+\section{The question and the rank criterion}
+
+Let $\F$ be a hereditary family of finite subsets of $\N=\{1,2,\ldots\}$ containing all singletons.
+Heredity means closure under subsets. Compactness refers to the topology inherited from
+$\{0,1\}^{\N}$. The family is \emph{large} if each infinite set contains members of $\F$ of every
+finite size. Over $\K=\mathbb R$ or $\mathbb C$, for $1\le p<\infty$ put
+\[
+ \norm{x}_{\F,p}=\sup_{s\in\F}
+     \left(\sum_{i\in s}|x_i|^p\right)^{1/p},
+ \qquad Z=\{x\in\K^{\N}:\norm{x}_{\F,p}<\infty\}.
+\]
+We use this full space throughout. Given an infinite $B\subseteq\N$ and $0<q\le p$, set
+\[
+ D_{B,q}=\left\{y\in Z:\sum_{i\in B}|y_i|^q<\infty\right\}.
+\]
+Say that \emph{attainment holds on $B$} if some $x\in Z$ satisfies
+$\norm{x}_{\F,p}=\dist(x,D_{B,q})=1$.
+
+For compact large $\F$, Ara\'ujo, Azevedo, Barbosa and Bezerra \cite[Theorem~8.3]{AABB} prove that
+for $q=1$ the supremum of this distance on the unit sphere is one. Their Remark~8.4 distinguishes
+the existence of an attaining vector from this supremum statement. Question~11.4 asks for a
+characterization of attainment on every infinite $B$. The vector may depend on $B$.
+
+Write $\F\restr L=\{s\in\F:s\subseteq L\}$. For compact $\F$ consider its tree of increasing finite
+sequences. A branch would give an infinite set in the closure. Thus each node $s$ has rank
+\begin{equation}\label{rank}
+ r_{\F}(s)=\sup\{r_{\F}(s\cup\{j\})+1:
+         j>\max s,\ s\cup\{j\}\in\F\},
+\end{equation}
+where $\max\varnothing=0$ and $\sup\varnothing=0$. Put $\rk\F=r_{\F}(\varnothing)$, and define
+\[
+ R(B)=\min\{\rk(\F\restr L): L\subseteq B,\ L\text{ infinite}\}.
+\]
+These ordinals are countable, and largeness implies $R(B)\ge\omega$.
+
+\begin{theorem}\label{main}
+Let $\F$ be compact, hereditary and large, and contain the singletons. The following are equivalent.
+\begin{enumerate}
+\item Attainment holds on every infinite $B$.
+\item For every infinite $B$, the ordinal $R(B)$ has the form
+$\omega^\xi n$, where $0<\xi<\omega_1$ and $1\le n<\omega$.
+\end{enumerate}
+If $\F$ is spreading, it suffices to test $\rk\F$. The answer is the same for every $1\le p<\infty$
+and $0<q\le p$.
+\end{theorem}
+
+A family is spreading if moving the elements of an increasing sequence to coordinatewise larger
+positions preserves membership. For instance, the Schreier family
+$\Sch_1=\{\varnothing\}\cup\{s:0<|s|\le\min s\}$ has rank $\omega$. The criterion distinguishes
+$\omega\cdot2$ from $\omega\cdot2+1$. For a fixed $B$, Theorem~\ref{packing} below gives an exact
+test by finite inequalities. If $R(B)$ has several terms, our argument finds failure on \emph{some}
+infinite subset of $B$.
+
+\paragraph{Related work.}
+The classical Schreier case has earlier approaches, including $M$-embedding for $p=1$
+\cite[Chapter~III, Section~5]{HWW} and the block construction mentioned in \cite[Remark~8.4]{AABB}.
+Gasparis \cite{Gas} proved a comparison theorem for hereditary families after restriction.
+L\'opez-Abad and Manoussakis \cite[Proposition~3.4 and Lemma~4.11]{LM} study ordinal indices and
+construct probability measures small on a regular family of lower leading exponent. These are
+precedents for the methods used here. We need a version that starts at a prescribed node and retains
+a specified ordinal rank after choosing the support. We give a direct proof and use the lower terms
+of the rank to detect nonattainment.
+
+\section{A finite packing test on a fixed set}
+For $w_i\ge0$ write $w(s)=\sum_{i\in s}w_i$. Call $w$ feasible if $w(s)\le1$ for every $s\in\F$. Put
+$\tail B N=\{i\in B:i\ge N\}$. A weight \emph{saturates} $B$ if
+\begin{equation}\label{sat}
+ \sup\{w(s):s\in\F,\ s\subseteq\tail B N\}=1
+ \qquad\text{for every }N.
+\end{equation}
+
+\begin{lemma}\label{tailtest}
+For $x\in Z$, let $P_Nx$ agree with $x$ on $\tail B N$ and vanish elsewhere. Then
+\[
+ \dist(x,D_{B,q})=\lim_{N\to\infty}\norm{P_N x}_{\F,p}.
+\]
+Consequently attainment on $B$ is equivalent to the existence of a feasible weight saturating $B$.
+\end{lemma}
+\begin{proof}
+The norms decrease and $x-P_Nx\in D_{B,q}$. Conversely for $y\in D_{B,q}$ the $p$-sum of its
+coordinates in $B$ converges, since eventually $|y_i|^p\le |y_i|^q$ there. Thus $\norm{P_N
+y}_{\F,p}\to0$. Contractivity of $P_N$ gives the opposite inequality by the triangle inequality. By
+heredity the $p$th power of the tail norm is the supremum in \eqref{sat} for $w_i=|x_i|^p$. In the
+reverse direction set $x_i=w_i^{1/p}$ on $B$ and zero elsewhere.
+\end{proof}
+
+For finite $U$, let $\pi(U)$ be the maximum of $w(U)$ over nonnegative weights on $U$ subject to
+$w(s)\le1$ for $s\in\F\restr U$. The feasible polytope is contained in the unit cube by the
+singleton constraints. We call nonempty sets successive if the maximum of each is below the minimum
+of the next.
+
+\begin{theorem}\label{packing}
+For a hereditary family containing the singletons, attainment on $B$ holds if and only if there are
+successive $E_i\in\F\restr B$ such that, for $U_k=E_1\cup\cdots\cup E_k$,
+\begin{equation}\label{pack}
+ \pi(U_k)\ge k-\tfrac12\qquad(k\ge1).
+\end{equation}
+One may replace $1/2$ by any fixed positive constant. Equivalently, with the same blocks, every
+multiset of admissible subsets covering each point of $U_k$ at least $d$ times has at least
+$d(k-1/2)$ members, for all integers $k,d\ge1$.
+\end{theorem}
+\begin{proof}
+Given a saturating weight, choose successive blocks with $w(E_i)>1-2^{-i-1}$ using \eqref{sat}.
+Restricting to $U_k$ gives \eqref{pack}. Arbitrarily small positive total errors are possible in
+this construction.
+
+Conversely, extend each finite maximizer by zero. Heredity makes this extension globally feasible.
+Since each added block costs at most one, a feasible weight with $w(U_k)\ge k-C$ also satisfies
+$w(U_j)\ge j-C$ for $j\le k$. These are nested nonempty closed conditions on the compact set of
+feasible weights in $[0,1]^\N$. Choose one weight satisfying all of them. Then
+\[
+  0\le\sum_{i=1}^k(1-w(E_i))=k-w(U_k)\le C .
+\]
+The summands are nonnegative, so $w(E_i)\to1$. Apply Lemma~\ref{tailtest}.
+
+By finite linear programming duality, $\pi(U)$ is the minimum total weight of a fractional cover by
+admissible subsets of $U$. Dividing an integer $d$-fold cover by $d$ gives such a cover. Conversely
+an optimal vertex is rational, so clearing denominators gives an integer cover attaining this ratio.
+\end{proof}
+
+\begin{corollary}\label{lift}
+Whenever attainment holds on $B$, a linear isometry from $\li$ into $Z$ remains isometric after
+composition with the quotient map onto $Z/\overline{D_{B,q}}$, simultaneously for all $0<q\le p$.
+Its image in each quotient is contractively complemented.
+\end{corollary}
+\begin{proof}
+Use successive blocks with masses tending to one. Partition their indices into infinite sets $I_j$.
+On $E_i$ with $i\in I_j$ put $(Ta)_n=a_jw_n^{1/p}$, and put zero outside the blocks. Feasibility
+gives $\norm{Ta}\le\norm a_\infty$. On every tail the norm is at least $|a_j|$ for every $j$. Apply
+Lemma~\ref{tailtest}. Extending the coordinate functionals on the quotient image by Hahn--Banach
+gives a contractive left inverse.
+\end{proof}
+
+\section{Ranks of continuations}
+
+We now return to compact families. If $s<t$ for finite sets, every point of $s$ precedes every point
+of $t$. We allow either set to be empty. For a node $s$ of a compact hereditary family $\HH$, its
+continuation family is $\{t:s<t,\ s\cup t\in\HH\}$. Its root rank equals $r_\HH(s)$. Restricting a
+tree can only decrease ranks. Also if $s\subseteq u$ in $\HH$, every continuation of $u$ is one of
+$s$, so $r_\HH(u)\le r_\HH(s)$.
+
+\begin{lemma}\label{stable}
+Every infinite $B$ contains an infinite $M$ with $\rk(\F\restr M)=R(B)$ such that, writing
+$r=r_{\F\restr M}$, the following holds. For each node $s$ and each $\theta<r(s)$, all sufficiently
+large $j\in M$ satisfy
+\[
+  s\cup\{j\}\in\F,\qquad r(s\cup\{j\})\ge\theta .
+\]
+\end{lemma}
+\begin{proof}
+Choose an infinite subset realizing the minimum for the empty node. From the current infinite set
+choose its first point $m_i$, and keep an infinite subset of the remaining tail. For each admissible
+subset $s$ of $\{m_1,\ldots,m_i\}$ ending at $m_i$, in turn, thin that tail to minimize the rank of
+the continuation family of $s$ over its infinite restrictions. Each minimum exists by well-ordering.
+There are only finitely many choices of $s$ at this stage. A rank already minimized survives all
+further infinite restrictions.
+
+Let $M=\{m_i:i\ge1\}$. The final tail of each node is an infinite subset of its minimizing set. Its
+continuation rank is therefore unchanged on any further infinite subset of that tail. If infinitely
+many successors were absent or had rank below $\theta$, restriction to these indices would give rank
+at most $\theta$ by \eqref{rank}. This is a contradiction.
+\end{proof}
+
+Fix such an $M$ and its rank $r$. For any compact hereditary $\HH$ on $M$, any node $u$ and
+$\delta\le r_\HH(u)$ put
+\[
+ \HH(u,\delta)=
+ \{t:u<t,\ u\cup t\in\HH,\ r_\HH(u\cup t)\ge\delta\}.
+\]
+This is hereditary by monotonicity under subsets. It is compact, since a hereditary family of finite
+sets with no infinite branch is closed in the product topology. Indeed every finite subset of a
+point in its closure belongs to the family.
+
+\begin{lemma}\label{retain}
+If $r_\HH(u)=\delta+\rho$, then $\rk\HH(u,\delta)\le\rho$.
+\end{lemma}
+\begin{proof}
+For each node $t$ of this family, write $r_\HH(u\cup t)=\delta+\rho_t$. Such a remainder exists
+uniquely by taking the order type after the initial segment of length $\delta$. It strictly
+decreases under one-point extension, so induction in \eqref{rank} bounds the node rank by $\rho_t$.
+\end{proof}
+
+\begin{lemma}\label{measure}
+Let $\lambda=\omega^\xi$, $0\le\xi<\omega_1$, and suppose $r(A)\ge\theta+\lambda$. Given $\eps>0$, a
+cutoff, and a finite list of compact hereditary families on $M$ of ranks below $\lambda$, there
+exists a probability measure $\mu$ with finite support $S$ above both the cutoff and $A$ such that
+\[
+ A\cup S\in\F,\qquad r(A\cup S)\ge\theta,\qquad
+ \mu(t)\le\eps\quad\text{for every set in any listed family}.
+\]
+\end{lemma}
+\begin{proof}
+Use induction on $\xi$. For $\xi=0$ each listed family has no nonempty member. Take a point given by
+Lemma~\ref{stable}. At a limit ordinal take a smaller power of $\omega$ strictly above all the
+finitely many listed ranks and apply induction.
+
+For $\xi=\eta+1$, put $\nu=\omega^\eta$, so $\lambda=\nu\cdot\omega$. Choose a positive integer $m$
+such that each listed rank is below $\nu m$, and take $k$ with $m/k<\eps/2$. Starting at $A$, append
+$k$ successive supports $S_1,\ldots,S_k$, using the induction hypothesis with $\nu$ each time. After
+step $j$ require remaining rank at least $\theta+\nu(k-j)$. This is possible since initially the
+rank is at least $\theta+\nu k$, and each step can retain the stated rank. Denote the resulting
+probabilities by $\mu_j$.
+
+Here are the smallness requirements at step $j$. For each listed family $\HH$ and every $u\in\HH$
+contained in the union of the earlier supports, write
+\[
+ r_\HH(u)=\nu d+\rho,\qquad 0\le d<m,\quad \rho<\nu .
+\]
+Include $\HH(u,\nu d)$ as a constraint for $\mu_j$ with tolerance $\eps/2$. These are finitely many
+families of rank below $\nu$ by Lemma~\ref{retain}. Include $u=\varnothing$ as well.
+
+Set $\mu=k^{-1}\sum_j\mu_j$. To test $t\in\HH$, intersect it with the union of the supports and read
+its intersections in order. For the accumulated subset $u$ the integer $d$ above is nonincreasing.
+At a step where it stays constant, the new intersection belongs to $\HH(u,\nu d)$ for the
+\emph{previous} $u$, hence has $\mu_j$-mass at most $\eps/2$. There are at most $m$ strict
+decreases, each costing at most one. Thus $\mu(t)\le m/k+\eps/2<\eps$. The support of $\mu$ is the
+union of the chosen supports, as required.
+\end{proof}
+
+\section{One term in Cantor normal form}
+
+Suppose $R(B)=\lambda n$ with $\lambda=\omega^\xi$ and $n$ as in Theorem~\ref{main}. Take $M$ from
+Lemma~\ref{stable}. For $u\in\F\restr M$, define an integer $d(u)$ by
+\[
+ r(u)=\lambda d(u)+\rho(u),\qquad \rho(u)<\lambda .
+\]
+At the empty set $d=n$. Every nonempty member has $d<n$.
+
+Construct successive probability supports $S_j\subseteq M$ in groups of $n$. Within each group,
+begin with $A=\varnothing$ and append the next support to the current union $A$. For support number
+$i$ within the group, apply Lemma~\ref{measure} with $\theta=\lambda(n-i)$ and cutoff beyond
+\emph{all} previous supports. The induction hypothesis for the current node is
+$r(A)\ge\lambda(n-i+1)$. Each completed group thus has its union in $\F$.
+
+For the $j$th support in the entire sequence, put $\eps_j=2^{-j}$. In applying Lemma~\ref{measure},
+require its probability $\mu_j$ to assign at most $\eps_j$ to any set in any of the families
+\[
+  (\F\restr M)(u,\lambda d(u)),
+  \qquad u\in\F,\quad u\subseteq\bigcup_{l<j} S_l .
+\]
+They have rank below $\lambda$ by Lemma~\ref{retain}. Set
+\[
+ w=\frac1n\sum_{j\ge1}(1-\eps_j)\mu_j ,
+\]
+viewing measures as weights and using zero off the supports.
+
+For $s\in\F$, intersect $s$ with the supports. If the result is nonempty, let $j$ be the first
+support it meets. In the accumulated intersection the integer $d$ drops at that step and at most $n$
+times in total. A step with no drop costs at most $\eps_l$ in $n w$, by the constraint from the
+preceding intersection. Thus
+\[
+ n w(s)\le n-\eps_j+\sum_{l>j}\eps_l=n .
+\]
+Each completed group of $n$ supports has mass tending to one as the group index increases. This
+proves \eqref{sat} on $B$. In particular the positive direction uses only $R(B)$ itself.
+
+\section{A lower term obstructs attainment}
+
+Suppose instead $R(B)=\lambda n+\beta$ with $\lambda=\omega^\xi$, $\xi>0$, $n\ge1$ finite and
+$0<\beta<\lambda$. Use $M,r$ as before and put
+\[
+ \G=\{s\in\F\restr M:r(s)\ge\lambda n\}.
+\]
+By Lemma~\ref{retain} at the empty node, $\rk\G\le\beta$. For a positive integer $k$ let $\HH_k$
+consist of unions of at most $k$ successive members of $\G$, including the empty union.
+
+\begin{lemma}\label{concat}
+Each $\HH_k$ is hereditary and compact with $\rk\HH_k\le(\beta+1)k<\lambda$.
+\end{lemma}
+\begin{proof}
+Color a node in nondecreasing order with colors from $1$ to $k$, requiring each color class to
+belong to $\G$. Such colorings express precisely the permitted decompositions. Subsets inherit them.
+Give the empty node label $(\beta+1)k$. For a nonempty coloring ending in color $j$ with last class
+$U$, use label
+\[
+  (\beta+1)(k-j)+r_{\G}(U).
+\]
+Under extension of the coloring the label strictly decreases, whether the last color changes or
+stays the same. Take the maximum over the finitely many colorings of each node. It still decreases,
+since a maximizing coloring of the child restricts to a coloring of the parent. This proves
+well-foundedness and the rank bound. Finite sums of ordinals below $\omega^\xi$ stay below it.
+\end{proof}
+
+Thin $M$ to $N=\{n_1<n_2<\cdots\}$ as follows, keeping all ranks on the original $M$. Require
+$r(\{n_i\})\ge\lambda n$. At step $i$, take $\mathcal T$ to be any of $\F\restr
+M,\HH_1,\ldots,\HH_i$. For every $P\in\F\restr M$ and $Q\in\mathcal T$ contained in
+$\{n_1,\ldots,n_{i-1}\}$ with $r(P)>r_{\mathcal T}(Q)$ require
+\begin{equation}\label{comparison}
+ P\cup\{n_i\}\in\F,\qquad r(P\cup\{n_i\})\ge r_{\mathcal T}(Q).
+\end{equation}
+These finitely many requirements hold sufficiently far out by Lemma~\ref{stable}, including the
+singleton condition since $\lambda n<R(B)$. Whenever $Q$ extends by $n_i$ in $\mathcal T$, its rank
+drops strictly. Hence strict rank domination persists.
+
+Starting with two empty nodes and using Lemma~\ref{concat}, we see that every $\HH_k$-set in
+$\{n_i:i\ge k\}$ belongs to $\F$. Consequently, for every feasible $w$,
+\begin{equation}\label{small}
+ \sup\{w(s):s\in\G,\ s\subseteq\tail N L\}\longrightarrow0
+ \qquad (L\to\infty).
+\end{equation}
+Otherwise one could choose $k$ successive such sets of mass greater than a fixed $c>0$, with $kc>1$,
+starting after $n_k$. Their union would violate feasibility. Also $w_i\to0$ by largeness, since an
+infinite set on which $w_i\ge c>0$ would contain arbitrarily large admissible sets.
+
+Fix $a\in N$ with $w_a>0$, if one exists. Consider an admissible $s\subseteq\tail N L$ with $L>a$.
+Let $P$ be its longest initial segment in $\G$. If $s=P$, its mass is uniformly small by
+\eqref{small}. Otherwise write $s=P\cup\{b\}\cup T$ in order. Then
+\[
+ r(\{a\})\ge\lambda n>r(P\cup\{b\}).
+\]
+Apply \eqref{comparison} successively along $T$, comparing the continuations of $\{a\}$ and
+$P\cup\{b\}$ in the same tree. We obtain $\{a\}\cup T\in\F$, whence
+\[
+ w(s)\le w(P)+w_b+1-w_a .
+\]
+The first two terms tend uniformly to zero. Thus no feasible weight can saturate $N$, including the
+case when it vanishes there. This disproves attainment on $N$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+The preceding two sections give the two directions, since every infinite countable ordinal has the
+stated leading term and a unique smaller remainder. For a spreading family, the increasing
+enumeration of any infinite $L$ embeds its full tree into $\F\restr L$. The reverse rank inequality
+holds by inclusion.
+\end{proof}
+
+\section{Examples and verification}
+
+For a compact spreading hereditary family, the tree rank equals the least $\alpha$ for which the
+$\alpha$th Cantor--Bendixson derivative is contained in $\{\varnothing\}$. Indeed, induction
+identifies that derivative with the nodes of rank at least $\alpha$. At a successor step, one child
+of sufficient rank gives infinitely many such children by spreading the child and its continuations.
+Conversely, an accumulating sequence gives proper extensions, whose first new points supply children
+of sufficient rank by heredity. Limit steps are intersections.
+
+The standard Schreier families $\Sch_\xi$ have this index $\omega^\xi$ \cite[pp.~3--4]{LM}. It
+follows that attainment holds on every infinite set for every $1\le\xi<\omega_1$ in the hierarchy of
+\cite[Section~8.1]{AABB}. The same holds for the family of unions of at most $n$ successive members
+of $\Sch_\xi$, by the block sum index formula \cite[Proposition~3.4]{LM}. The next example shows how
+a small alteration can have the opposite effect.
+
+\begin{proposition}\label{spare}
+For any compact hereditary large family $\HH$ containing the singletons, form $\F$ by allowing one
+additional point, that is, $\F=\{s\cup t:s\in\HH,\ |t|\le1\}$. Then $\F$ is again compact,
+hereditary and large, and it is spreading if $\HH$ is. Attainment fails on every infinite $B$.
+\end{proposition}
+\begin{proof}
+Union is continuous on the product of the two compact families. Subsets and coordinatewise spreads
+respect the decomposition. Largeness is inherited by inclusion. If a feasible weight has a positive
+coordinate $w_a$ in $B$, remove at most one point from any admissible set $s$ after $a$ to leave a
+member of $\HH$. Adjoin $a$ to the remainder. Feasibility gives $w(s)\le1-w_a+\sup_{i\ge\min s} w_i$
+for nonempty $s$. The last term tends to zero by largeness. Weights vanishing on $B$ cannot saturate
+it either.
+\end{proof}
+
+\paragraph{A fixed set and its subsets.}
+The qualification about $R(B)$ after Theorem~\ref{main} cannot be dropped. Put a copy of $\Sch_1$
+with one spare point on the even integers, using their increasing enumeration. On the odd integers
+put a copy of the family of unions of at most two successive $\Sch_1$-sets. Take the union of the
+two families, allowing no mixed nonempty sets. This is compact, hereditary and large.
+
+The even tree has rank $\omega+1$. In the enumeration coordinates an increasing set of size $d\ge2$
+is admissible exactly when $d-1$ is at most its second element. After the first two choices the
+remaining length is bounded, whereas after any single choice arbitrarily long continuations are
+possible. Thus every singleton has rank $\omega$. The odd tree has rank $\omega\cdot2$ by the block
+sum formula. Both ranks persist on infinite restrictions within their respective parts by spreading.
+Every infinite subset has infinite intersection with at least one part, so $R(\N)=\omega+1$. Yet a
+weight saturating the odd part extends by zero to saturate $\N$. Attainment fails on the even part
+by Proposition~\ref{spare}.
+
+\paragraph{Verification scope.}
+The accompanying Lean project proves the equivalence in Theorem~\ref{packing} with deficit $1/2$ for
+real and complex scalars and $0<q\le p$, using finite power sums to express the unit ball and
+distance lower bound. The zero competitor forces both equalities. It also proves coordinate decay
+and the nonattainment assertion of Proposition~\ref{spare}. The ordinal classification, the integer
+cover formulation, the isometric lift and the topological assertions have written proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AABB} G. Ara\'ujo, M. Azevedo, A. Barbosa and F. D. M. Bezerra,
+On the problem of \'Sliwa on normal sequences: Normal sequences without
+strongly normal subsequences,
+\href{https://arxiv.org/abs/2612.17760v1}{arXiv:2612.17760v1} (2026).
+\bibitem{Gas} I. Gasparis,
+A dichotomy theorem for subsets of the power set of the natural numbers,
+\href{https://doi.org/10.1090/S0002-9939-00-05594-5}{Proc. Amer. Math.
+Soc. \textbf{129} (2001), 759--764}.
+\bibitem{HWW} P. Harmand, D. Werner and W. Werner,
+\emph{$M$-Ideals in Banach Spaces and Banach Algebras},
+Lecture Notes in Mathematics 1547, Springer, 1993,
+\href{https://page.mi.fu-berlin.de/werner99/mbuch/buch3.pdf#page=48}{Chapter~III}.
+\bibitem{LM} J. L\'opez-Abad and A. Manoussakis,
+A classification of Tsirelson type spaces,
+\href{https://arxiv.org/abs/math/0510410v1}{arXiv:math/0510410v1} (2005).
+\end{thebibliography}
+\end{document}
