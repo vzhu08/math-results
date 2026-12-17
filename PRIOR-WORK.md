@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Graph matrix products with a prescribed factor
+
+**Believed novel** · 2026-12-17 · Moderate confidence · [Degree threshold](results/prescribed-factor/README.md)
+
+We believe the sharp degree threshold for a specified singular factor, including hardness with a rank-two complete bipartite target, is new. [Bose et al., Open Problem 8](https://arxiv.org/pdf/2612.22408#page=25) ask about this exact input. Their Theorem 3.4 concerns unknown factors, including the case of an unspecified matching. [Maghsoudi, Miraftab and Suda, Theorem 1.3](https://arxiv.org/pdf/2312.08615#page=15) characterize complete bipartite graphs admitting some factorization. All our hard targets have one.
+
+The input in our reduction is encoded by the prescribed factor. [Kratochvíl, Proskurowski and Telle](https://doi.org/10.1006/jctb.1996.1743) already establish hardness of covering fixed regular graphs of degree at least three. [Lange](https://doi.org/10.2139/ssrn.7360174) studies related hypergraph colorings. We turn the covering condition into matrix entries using two sets of labels. We give a direct reduction using disjoint blocks and cyclic shifts. The claims of novelty concern the prescribed matrix problem. The small-nullity bound follows by elementary linear algebra.
+
+The review included [Is It Solved](https://isitsolved.com/posed), arXiv, GitHub, citation records, prescribed adjacency products, singular factors and graph covering formulations. The registry hits concerned unrelated graph problems, group theory, algebra, additive bases and other uses of the word factor. We found no competing solution to the specified-factor problem. The source is recent and simultaneous work may be unindexed.
+
 ### Persistence of linear operators
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Persistence and finite dimension](results/operator-persistence/README.md)
