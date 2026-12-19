@@ -13,8 +13,12 @@ weights. Two of its orbits are outside the square.
 
 Full symmetry means invariance of the weighted nodes under both sign
 changes and coordinate interchange. This distinction matters for formulas
-with only reflection symmetry. We leave the simultaneous positive-weight
-and closed-square question open here.
+with only reflection symmetry. The [positive-weight companion](positive.md)
+proves that requiring positive weights and keeping all nodes in the
+closed square raises the minimum to 37. One such rule has all
+its nodes in the open square.
+
+[Companion preprint](positive.pdf) · [LaTeX source](positive.tex)
 
 [Zaidi, Proposition 9.2, Table 11 and Conclusions](https://www.preprints.org/manuscript/202612.0607)
 gave a verified 36-node construction and a conditional minimum. We believe

@@ -1,0 +1,267 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Positive degree-thirteen cubature]{Positive fully symmetric cubature of degree thirteen on the closed square requires thirty-seven nodes}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed the reductions, computed the certificates, reviewed the proof and prepared the article under his direction.}
+\date{December 19, 2026}
+\begin{abstract}
+The minimum number of nodes for positive fully symmetric cubature of
+degree thirteen on the closed square is 37. The unrestricted minimum
+is 36. We exclude all four configurations of size 36 using two
+resultants and ten real-root sign tests. The last two exclusions
+come from one-dimensional moment conditions on the axes and diagonals.
+The bound is attained with all nodes in the open square.
+\end{abstract}
+\maketitle
+
+\section{The question}
+We use uniform probability area measure on $[-1,1]^2$ and write $E$
+for integration. A rule is fully symmetric if the weighted node set
+is invariant under coordinate interchange and both sign changes.
+Zaidi \cite[Proposition 9.2 and Table 11]{Z} obtained a conditional
+minimum under positivity and support constraints. The construction
+of size 37 in \cite[Table A1]{Z} is available independently of the
+completeness of the classification. Our aim is to prove necessity.
+
+\begin{theorem}
+Every fully symmetric rule with positive weights and nodes in the
+closed square, exact on all polynomials of total degree at most thirteen,
+has at least 37 distinct nodes. Equality is attainable in the open square.
+\end{theorem}
+
+The unrestricted minimum is 36 by \cite[Theorem 1]{S}. We shall use
+only its lower bound. Thus it suffices to exclude 36 nodes, including
+configurations with boundary points. Our argument avoids a complete
+enumeration of the cubature rules.
+
+\section{Rank and positivity}
+Use $u=x^2$, $v=y^2$, $a=u+v$, $b=uv$, $d=a^2-4b$. Averaging over
+the group reduces the equations to the sixteen moments
+\begin{equation}\label{mom}
+ E[a^i b^j]=\sum_{r=0}^i\frac{\binom ir}{(2r+2j+1)(2i-2r+2j+1)},
+ \qquad i+2j\le6 .
+\end{equation}
+Indeed the invariant polynomials are the symmetric polynomials in
+$u,v$, and \eqref{mom} follows from independence. We use total orbit
+masses. Write $l,r,g$ for counts of nonzero axis, nonzero diagonal and
+generic orbits, of sizes $4,4,8$. The origin cannot occur at size 36
+by reduction modulo four. Thus $l+r+2g=9$.
+
+Define $V=(1,a,a^2,b)^t$, $B=(1,a,a^2,b,a^3,ab)^t$ and
+\[
+ K=E[BB^t]^{-1},\qquad H=E[bVV^t]^{-1},\qquad J=E[dVV^t]^{-1}.
+\]
+All three moment matrices are positive definite by independence of
+the monomials on an open set where the factors are positive. The
+same holds for the matrix on $(1,a)^t$ with factor $bd$.
+Since $b$ vanishes on the axes and $d$ on the diagonals, rank gives
+\[
+ l+r+g\ge6,\qquad r+g\ge4,\qquad l+g\ge4,\qquad g\ge2.
+\]
+Hence $(l,r,g)$ is $(1,2,3)$, $(2,1,3)$, $(3,2,2)$ or $(2,3,2)$.
+
+For each matrix let $F$ have the contributing evaluation rows, let
+$D_0$ be the positive diagonal of orbit masses multiplied by the
+corresponding factor, and put $G=(F^tD_0F)^{-1}$. Then
+\begin{equation}\label{defect}
+ D_0^{-1}-FGF^t\succeq0,\qquad
+ \operatorname{rank}(D_0^{-1}-FGF^t)=\#\mathrm{rows}(F)-\#\mathrm{cols}(F).
+\end{equation}
+Indeed conjugation by $D_0^{1/2}$ gives the identity minus the
+orthogonal projection onto the columns of $D_0^{1/2}F$. In particular
+the defect vanishes when $F$ is square.
+
+\section{Three generic orbits}
+For $c=0$ or $1/4$, let $X$ be the $a$-coordinate of the single
+orbit on $b=ca^2$ and $Y,Z$ the two on $b=(1/4-c)a^2$. Set
+$U(X)=B(X,cX^2)$ and $L(Y)=B(Y,(1/4-c)Y^2)$. The full matrix
+is square, so
+\[
+ P(X,Y)=U(X)^tKL(Y),\quad P(X,Z),\quad S(Y,Z)=L(Y)^tKL(Z)
+\]
+all vanish. There is another square matrix. For $c=0$ take $(w,G)=(d,J)$
+and for $c=1/4$ take $(w,G)=(b,H)$. Writing $U_4$ for the first four
+components, the two expressions for the inverse singleton mass give
+\[
+ q(X)=U^t K U-w(X,cX^2) U_4^tG U_4=0.
+\]
+Compute over $\mathbb Q$
+\[
+ R(X)=\operatorname{Res}_Y\big(P(X,Y),
+ \operatorname{Res}_Z(P(X,Z),S(Y,Z))\big).
+\]
+In order $c=0,1/4$, the degrees of $q$ are 3 and 6. In both cases
+$\deg R=54$ and $\gcd(R,q)=1$. These small calculations use only
+\eqref{mom}, the displayed matrix products and polynomial elimination.
+A common solution forces both resultants to vanish at the corresponding
+arguments by the Sylvester determinant identity, even if a leading
+coefficient specializes to zero. This excludes both configurations.
+
+\section{Two generic orbits}
+\subsection{Equations on a line}
+We recall the reduction of \cite[Section 4]{S}. Write
+\[
+ M=E[bd],\quad U=E[bdV]/M=(1,A,L,C)^t,\quad m=L-A^2.
+\]
+Here $(A,L,C)=(10/9,100/77,5/21)$ and $m=400/6237$.
+On the two generic orbits let $t_i=a_i-A$ and let $\lambda_i$
+be their masses times $b_i d_i$. Under the probabilities $\lambda_i/M$
+the variable $t$ has mean zero and second moment $m$. Consequently
+$t_1,t_2$ are distinct, $t_1t_2=-m$, and
+$1/\lambda_i=(1+t_i^2/m)/M$. Taking the line through the two
+evaluations gives
+\[
+ V_i=U+t_i W,\quad W=(0,1,h,k)^t,\quad
+ s=t_1+t_2=h-2A,\quad t_i^2=m+st_i .
+\]
+Here $U$ is their mean and $h=a_1+a_2$ by the divided difference of $a^2$.
+The square weighted matrix is the one for $G=H$ when $l=3$, and
+for $G=J$ when $l=2$. Its off-diagonal equation reads
+\begin{equation}\label{phi}
+ \Phi(G)=U^tGU-m W^tGW+sU^tGW=0 .
+\end{equation}
+
+Put $D=L-4C$, $e=h-4k$, $c_0=CD+kem$, $c_1=Ce+Dk+kes$ and
+\[
+ X=\begin{pmatrix}U&W\\AL+hm&Ah+L+hs\\AC+km&Ak+C+ks\end{pmatrix},
+ \qquad T=\frac1M\begin{pmatrix}c_0&c_1\\c_1&(c_0+sc_1)/m\end{pmatrix}-X^t K X.
+\]
+Then $B_i=X(1,t_i)^t$ and $b_i d_i=c_0+c_1t_i$. Conjugating $T$
+by the matrix with rows $(1,t_i)$ gives the generic principal block
+of the full defect. Indeed the first term gives diagonal entries
+$b_i d_i/\lambda_i$ and zero off-diagonal entries. This change of
+basis is invertible. The full matrix has seven rows and six columns,
+so \eqref{defect} implies
+\begin{equation}\label{pair}
+ \det T=0,\qquad T_{11}\ge0 .
+\end{equation}
+
+\subsection{Two additional signs}
+Write $\mathcal E$ for expectation under the two probabilities above.
+Removing the generic orbits from the $d$ and $b$ moments gives
+\[
+ R_j=E[da^j]-M\mathcal E[(A+t)^j/(C+kt)],\qquad
+ S_j=E[ba^j]-M\mathcal E[(A+t)^j/(D+et)]
+\]
+for $0\le j\le3$. The remaining measures are positive on the axes
+and diagonals respectively. The first has $0\le a\le1$, the second
+$0\le a\le2$. Weight them further by $1-a$ and $a$, respectively.
+Taking the moment determinants on $(1,a)$ gives
+\[
+ (R_0-R_1)(R_2-R_3)-(R_1-R_2)^2\ge0,\qquad S_1 S_3-S_2^2\ge0 .
+\]
+For exact evaluation use $(z_0,z_1)=(C,k)$ or $(D,e)$ respectively.
+The product $N=z_0^2+sz_0z_1-mz_1^2$ of the two denominator values
+is positive. Since $N/(z_0+z_1t)=z_0+sz_1-z_1t$, start with
+$(p_0,q_0)=(z_0+sz_1,-z_1)$ and use
+\[
+ (p_{j+1},q_{j+1})=(Ap_j+mq_j,p_j+(A+s)q_j).
+\]
+Then $p_j$ is $N$ times the corresponding expectation, by reduction
+of $t^2$ and the zero mean. Use the scaled moments $NR_j$ and $NS_j$
+with their respective $N$ in the two determinants. Call the resulting
+polynomials tests 1 and 2, and call $T_{11}$ test 0.
+
+\subsection{Exact elimination}
+Compute the reduced lexicographic basis over $\mathbb Q$, with $k>h$,
+of $(\Phi(G),\det T)$. For both choices of $G$ it has the form
+$k-Q(h),p(h)$ with $p$ square-free of degree eight. The real-root
+counts by Sturm's theorem are six for $H$ and four for $J$.
+The table gives the left numerators $n$ of disjoint intervals
+$(n,n+1)/10^{12}$, and a test negative at each root.
+\[
+\begin{array}{crr@{\qquad}crr}
+ G&n&\text{test}&G&n&\text{test}\\ \hline
+ H&1873587514286&0&J&1239387846774&0\\
+ H&1878169121126&0&J&1782067143619&0\\
+ H&2063544992120&0&J&2323076272341&1\\
+ H&2107901855338&0&J&2571182598996&2\\
+ H&2213892076102&0&&&\\
+ H&2459187431030&0&&&
+\end{array}
+\]
+For reproducibility, check opposite endpoint signs for $p$.
+Reduce the indicated test by the basis, check that its value at
+the left endpoint is negative and count zero roots on the interval
+by Sturm's theorem. These rational operations, including the earlier
+resultants, are implemented in \texttt{lower37.py} with the moment
+definitions from \texttt{lower.py}. The intervals account for all real
+solutions and every one violates a necessary sign. This proves necessity.
+
+\section{Attainment}
+\begin{proof}[Proof of attainment]
+Use an origin, one axis, two diagonal and three generic orbits as
+in \cite[Table A1]{Z}. Take variables
+\[
+ z=(a_1,a_2,a_3,a_4,b_4,a_5,b_5,a_6,b_6,w_0,\ldots,w_6)
+\]
+where $w$ denotes probability mass per orbit. Set $a_0=b_0=b_1=0$
+and $b_i=a_i^2/4$ for $i=2,3$. Define $F$ by subtracting the right
+side of \eqref{mom} from $\sum_{\nu=0}^6 w_\nu a_\nu^i b_\nu^j$
+for each moment, with zeroth powers equal to one. Here are the
+entries of $10^{42}z_*$, obtained by two rounded Newton steps.
+\begin{center}\small
+\begin{tabular}{r}
+485056372394714224899495658719059679968898\\
+1757524054548601742520110757008719435722278\\
+283473055686630648961925442360272728198963\\
+1573239937530464662324063838155156315646698\\
+595709108160046756494114469833105594747826\\
+976245028666813461893322587202106472028875\\
+66243834559939656715824997888332478657389\\
+967719411368680377702541386344168548256564\\
+207856203865691167793245613781974607894291\\
+74642204019327096919487682639290374089714\\
+211834801872469744321256840456679526448252\\
+10065014920470616472844861548780577227247\\
+255010504236316738104322442032891055016274\\
+64030028554221656424993386712772443994159\\
+140037995076150095246823419826188684586032\\
+244379451321044052510271366783397338638322
+\end{tabular}
+\end{center}
+Rational elimination on $[F'(z_*)\mid I]$ gives the inverse $P$
+with maximum absolute row sum below $10^{10}$. Direct substitution
+gives $\|F(z_*)\|_\infty<10^{-38}$. On the closed maximum-norm ball
+of radius $\rho=10^{-18}$ all components are between zero and three.
+Each row has at most seven nonconstant terms of degree at most seven
+and coefficients at most one in magnitude. Thus the sum of absolute
+second derivatives per row is bounded by $7\cdot42\cdot3^5$.
+The map $z\mapsto z-PF(z)$ has Lipschitz constant at most
+$10^{10}\cdot7\cdot42\cdot3^5\rho<1/2$ there and moves the center
+by less than $\rho/2$. Its unique fixed point in the ball solves
+the equations.
+
+Throughout the ball $a_1<1$, $a_3<a_2<2$, and the last three
+$a$ values are distinct, each below two with $a^2>4b$ and $1-a+b>0$.
+Hence the roots of $X^2-aX+b$ on each generic orbit are distinct
+and in $(0,1)$ by their sum, product and the sign at one.
+Taking signed square roots, interchanging coordinates and sharing
+each positive mass equally gives $1+4+8+24=37$ interior nodes.
+The rational checks are reproduced by \texttt{upper37.py}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{S} V. Zhu, \emph{Thirty-six nodes are necessary and sufficient
+for fully symmetric cubature of degree thirteen on the square},
+\href{https://github.com/vzhu08/math-results/blob/7eaa876030897f4d28280b086abc79fc2fcacb4c/results/square13/square.pdf}{research note}, 19 December 2026.
+\bibitem{Z} A. T. Zaidi,
+\emph{Mineur's Method Revisited: Exact Cubature Formulas on the Square and
+Certified Formulas Through Degree 23}, Preprints.org, version 1,
+7 December 2026,
+\href{https://doi.org/10.20944/preprints202612.0607.v1}{doi:10.20944/preprints202612.0607.v1}.
+\end{thebibliography}
+\end{document}
