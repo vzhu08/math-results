@@ -1,0 +1,152 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.1in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\title[Sharp proximal gradient bounds]{Sharp joint bounds for the objective gap and residual of proximal gradient descent}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified the question, developed the proof, checked examples, reviewed the arguments and drafted the manuscript.}
+\date{December 19, 2026}
+\begin{abstract}
+For proximal gradient descent with steps at most the reciprocal smoothness constant, we determine the largest final objective gap at every prescribed norm of the subgradient selected by the last proximal step. A single inequality controls the gap, distance and residual simultaneously. It gives sharp bounds for the gap and residual from the initial distance, and a companion decrease inequality gives the sharp residual bound from the initial gap. At the reciprocal smoothness step these imply the three starred estimates conjectured by Taylor, Hendrickx and Glineur. Half-line quadratics attain the entire upper boundary.
+\end{abstract}
+\maketitle
+\section{The three mixed estimates}
+Let $0\leq\mu<L$. On $\R^d$ with its Euclidean norm, let $f$ be differentiable, $\mu$-strongly convex and have $L$-Lipschitz gradient. Let $h$ be proper, closed and convex. Suppose $F=f+h$ attains its minimum at $x_*$. Fix $n\geq1$ and a sequence $0<t_i\leq 1/L$. From $x_0\in\R^d$ compute
+\[
+ x_i=\arg\min_z\left\{h(z)+\ip{\nabla f(x_{i-1})}{z-x_{i-1}}
+                  +\frac{\|z-x_{i-1}\|^2}{2t_i}\right\}
+ \qquad (1\leq i\leq n).
+\]
+Write $r_i=\|x_i-x_*\|$, $E_i=F(x_i)-F(x_*)$, and set
+\[
+ v_i=\frac{x_{i-1}-x_i}{t_i}+\nabla f(x_i)-\nabla f(x_{i-1}),
+ \qquad g_i=\|v_i\|.
+\]
+Optimality gives $v_i\in\partial F(x_i)$. The choice matters even at a minimizer, where the selected subgradient can be nonzero.
+
+Taylor, Hendrickx and Glineur \cite[pp.~4--5, Sect.~4 and Appendix B]{THG} identified three sharpness examples at $t_i=1/L$. They conjectured matching bounds in Table~2. We use their convention on p.~4 for the residual throughout. The following coefficients allow the steps to vary:
+\[
+ u_i=\frac{t_i}{1-\mu t_i},\quad a_i=1+\mu u_i,\quad
+ B_0=1,\quad S_0=0,\quad B_i=a_i B_{i-1},\quad S_i=S_{i-1}+u_i B_{i-1}.
+\]
+Thus $B_i=1+\mu S_i$ and $S_i=a_i S_{i-1}+u_i$. Write $S=S_n$ and $B=B_n$.
+
+\begin{theorem}\label{main}
+For every such trajectory,
+\begin{align}
+ 2S E_n+B r_n^2+S^2 g_n^2&\leq r_0^2, \label{joint}\\
+ S(1+B)g_n^2&\leq 2(E_0-E_n) \quad\text{if } E_0<\infty. \label{dec}
+\end{align}
+In particular the following three estimates have best possible constants:
+\begin{equation}\label{three}
+ E_n\leq \frac{r_0^2}{2S(1+B)},\qquad
+ g_n\leq\frac{r_0}{S},\qquad
+ g_n^2\leq \frac{2E_0}{S(1+B)}.
+\end{equation}
+\end{theorem}
+
+For constant steps $1/L$ and $\mu>0$, write $\rho=1-\mu/L$. Then $B=\rho^{-n}$ and $S=(B-1)/\mu$. Hence $S(1+B)=(\rho^{-2n}-1)/\mu$, giving exactly the three starred entries of \cite[Table~2]{THG}. For $\mu=0$ we have $S=\sum_i t_i$ and $B=1$, including \cite[Table~3]{THG}. The degenerate case $\mu=L$ at step $1/L$ follows separately since $f-L\|\cdot\|^2/2$ is affine and the first model equals $F$ up to a constant, with $v_i=0$.
+
+Some consequences have earlier proofs. At $\mu=0$ and constant step, Teboulle and Vaisbourd \cite[Theorem~7]{TV} already gave the distance-based gap and residual estimates. For varying steps at $\mu=0$, the objective bound follows by taking zero noise in the stochastic result of Condat and Richt\'arik \cite{CR}. When $f=0$, the residual bound from distance recovers the proximal point estimate of Gu and Yang \cite{GY}. The step norm divided by $t_i$ is another common measure. Theorem~3.6(i) of \cite{DCA} controls this gradient mapping by the function decrease. It measures the step before the new smooth gradient enters $v_i$. Even for one step the distinction affects the constant. At $t_1=1/L$ the mapping estimate gives $2(E_0-E_1)\geq L\|x_0-x_1\|^2$, whereas our residual estimate retains both terms in the strong convexity inequality below. Our argument keeps the distance term needed to treat the gap and the selected residual jointly.
+
+\section{A one-step inequality and its iteration}
+Translate $x_*$ to the origin. The proof uses the difference between the quadratic model and the smooth term. This difference changes with the step.
+
+\begin{lemma}\label{step}
+At step $i$, abbreviate $u=u_i$ and $a=a_i$. Then
+\begin{align}
+ r_{i-1}^2 &\geq 2u E_i+a r_i^2+u^2 g_i^2, \label{radius}\\
+ 2(E_{i-1}-E_i)&\geq u(1+a)g_i^2,\label{drop}\\
+ g_{i-1}&\geq a g_i\qquad (i\geq2).\label{contract}
+\end{align}
+The second inequality is used only for finite $E_{i-1}$.
+\end{lemma}
+\begin{proof}
+Set $x=x_{i-1}$, $y=x_i$, $d=x-y$, $t=t_i$ and $\psi(z)=\|z\|^2/(2t)-f(z)$. For its Bregman divergence
+$D(z,w)=\psi(z)-\psi(w)-\ip{\nabla\psi(w)}{z-w}$ we have
+\begin{equation}\label{smooth}
+ \frac{u}{2}\|\nabla\psi(z)-\nabla\psi(w)\|^2
+ \leq D(z,w)\leq \frac{\|z-w\|^2}{2u}.
+\end{equation}
+Indeed the quadratic bounds on $f$ give $0\leq D(z,w)\leq\|z-w\|^2/(2u)$. Apply the upper model of $D(\cdot,w)$ at $z$ with displacement $-u(\nabla\psi(z)-\nabla\psi(w))$ and use nonnegativity at the resulting point.
+
+We have $v_i=\nabla\psi(x)-\nabla\psi(y)$. The inequality for the subgradient $v_i-\nabla f(y)$ of $h$ at $y$ gives
+\[
+ E_i+\frac{\|y\|^2}{2t}
+ \leq \ip{v_i}{y}+D(0,y)=D(0,x)-D(y,x)
+ \leq \frac{\|x\|^2}{2u}-\frac u2 g_i^2.
+\]
+This is \eqref{radius} since $u/t=a$. Adding the lower estimates in \eqref{smooth} in both orders gives $\ip{v_i}{d}\geq u g_i^2$, so $\|d\|\geq u g_i$. Strong convexity now yields
+\[
+ 2(E_{i-1}-E_i)\geq 2\ip{v_i}{d}+\mu\|d\|^2
+ \geq u(2+\mu u)g_i^2.
+\]
+Finally, for $i\geq2$ monotonicity of $\partial h$ at $x,y$ gives
+$\ip{v_{i-1}-d/t}{d}\geq0$. Thus $g_{i-1}\geq\|d\|/t\geq a g_i$, also valid for $d=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The base cases of \eqref{joint} and \eqref{dec} are \eqref{radius} and \eqref{drop}. At each further step write $s=S_{i-1}$, $b=B_{i-1}$, $u=u_i$, $a=a_i$. Insert \eqref{drop}, \eqref{radius} and \eqref{contract} into the preceding joint estimate to obtain
+\[
+ r_0^2\geq 2(s+bu)E_i+ab r_i^2+
+ \bigl[su(1+a)+bu^2+a^2s^2\bigr]g_i^2.
+\]
+The bracket is $(as+u)^2=S_i^2$ since $b=1+\mu s$ and $a=1+\mu u$. This proves \eqref{joint}. For \eqref{dec}, add the next decrease and use contraction. The new coefficient is
+\[
+ a^2s(1+b)+u(1+a)=(as+u)(1+ab)=S_i(1+B_i).
+\]
+The residual bounds follow by nonnegativity. For the gap, strong convexity at $x_n$ gives $2E_n\leq2g_n r_n-\mu r_n^2$, so
+\[
+ B r_n^2+S^2 g_n^2-2SB E_n\geq(Sg_n-B r_n)^2.
+\]
+Combining with \eqref{joint} gives \eqref{three}. We prove attainment next.
+\end{proof}
+
+\section{The upper boundary at fixed residual}
+The distance term in \eqref{joint} quantifies the loss in objective gap when the final residual is forced above its value at the worst objective example.
+
+\begin{corollary}\label{boundary}
+Fix $R>0$ and restrict to $r_0\leq R$. The attainable residual norms are precisely $0\leq g\leq R/S$. For $g_n=g$, the largest possible $E_n$ equals
+\[
+ \begin{cases}
+ g^2/(2\mu),& \mu>0,\quad 0\leq g\leq\mu R/B,\\[2pt]
+ g(R-Sg)-\mu(R-Sg)^2/2,& \mu R/B\leq g\leq R/S .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Writing $r=r_n$ gives the two bounds
+\[
+ E_n\leq gr-\mu r^2/2,\qquad
+ E_n\leq (R^2-S^2g^2-Br^2)/(2S).
+\]
+For $\mu>0$ the first is bounded by $g^2/(2\mu)$. When $Bg\geq\mu R$, it increases up to $r=R-Sg$, where both bounds agree. For larger $r$ the second decreases. This proves the asserted upper estimates.
+
+For attainment, take $f(z)=\mu z^2/2+cz$ on the real line and $h$ the indicator of $[0,\infty)$, with $c\geq0$ and minimizer $0$. If $x_0\geq cS$, then
+\[
+ x_i=\max\{0,(x_{i-1}-u_i c)/a_i\}
+     =(x_0-c S_i)/B_i,\qquad v_i=\mu x_i+c.
+\]
+The formula follows by iteration since $S_i\leq S$. It includes the case $x_n=0$ with $v_n=c$. On the first branch choose $c=0$ and $x_0=Bg/\mu$. On the second take $x_0=R$ and $c=Bg-\mu R$. Then $x_0-cS=B(R-Sg)\geq0$, giving $x_n=R-Sg$ and $v_n=g$. Both choices realize the stated value.
+\end{proof}
+
+To finish the sharpness assertion of Theorem~\ref{main}, take $x_0=R$ and $c=R/S$. Then $g_n=R/S$ and $2E_0=R^2(1+B)/S$, giving both residual equalities. Taking $c=R/[S(1+B)]$ instead gives $x_n=R/(1+B)$ and $E_n=R^2/[2S(1+B)]$. Thus the same family realizes all three mixed constants for every admissible schedule.
+
+\begin{thebibliography}{9}
+\bibitem{DCA} Anonymous, \emph{Exact gradient-mapping rates for the difference-of-convex algorithm and proximal gradient: a proof of the Rotaru--Patrinos--Glineur conjecture}, 2026, \href{https://doi.org/10.5281/zenodo.24525074}{doi:10.5281/zenodo.24525074}.
+\bibitem{CR} L. Condat and P. Richt\'arik, \emph{Exact last-iterate bounds and optimal stepsizes for proximal stochastic gradient descent}, 2026, \href{https://arxiv.org/abs/2611.32428}{arXiv:2611.32428}.
+\bibitem{GY} G. Gu and J. Yang, \emph{Tight convergence rate in subgradient norm of the proximal point algorithm}, 2023, \href{https://arxiv.org/abs/2301.03175}{arXiv:2301.03175}.
+\bibitem{THG} A. B. Taylor, J. M. Hendrickx and F. Glineur, \emph{Exact worst-case convergence rates of the proximal gradient method for composite convex minimization}, \href{https://arxiv.org/abs/1705.04398v4}{arXiv:1705.04398v4}, 2020.
+\bibitem{TV} M. Teboulle and Y. Vaisbourd, \emph{An elementary approach to tight worst case complexity analysis of gradient based methods}, Math. Program. \textbf{201} (2023), 63--96, \href{https://doi.org/10.1007/s10107-022-01899-0}{doi:10.1007/s10107-022-01899-0}.
+\end{thebibliography}
+\end{document}
