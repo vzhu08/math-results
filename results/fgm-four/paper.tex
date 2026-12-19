@@ -1,0 +1,113 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\Vert #1\Vert}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\title[Four updates of FGM]{A sharp overshoot bound after four updates of Nesterov's fast gradient method}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified the problem, developed the argument and exact checks, and drafted the paper.}
+\date{December 19, 2026}
+\begin{abstract}
+For the first five gradient queries of Nesterov's fast gradient method, the last gradient and the minimum gradient have the same sharp worst-case norm. An extremal trajectory has four identical gradients followed by a reversal into the quadratic part of a Huber function. We give a positive interpolation certificate, prove the equality conditions and verify the signs by outward-rounded integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{The four-update branch}
+Let $f\colon\R^d\to\R$ be convex and differentiable with $L$-Lipschitz gradient, $L>0$. Fix a minimizer $x_*$ and assume $\norm{x_0-x_*}\le R$. Start at $y_0=x_0$, $t_0=1$ and, for $k=0,1,2,3$, set
+\begin{align*}
+ t_{k+1}&=(1+\sqrt{1+4t_k^2})/2,\qquad \beta_k=(t_k-1)/t_{k+1},\\
+ y_{k+1}&=x_k-L^{-1}\nabla f(x_k),\qquad
+ x_{k+1}=y_{k+1}+\beta_k(y_{k+1}-y_k).
+\end{align*}
+The queries are at $x_0,\ldots,x_4$. Du \cite[Scope and Table 1]{Du} left the analytical values for horizons two through six open. We address horizon four. Write $(\beta_0,\beta_1,\beta_2,\beta_3)=(0,a,b,c)$ and define
+\[
+ C=4+a+b+ab,\qquad r=c(1+b+ab),\qquad W=(r/C)^2 .
+\]
+
+\begin{theorem}\label{thm}
+In each fixed dimension $d\ge1$, the maxima over the stated class satisfy
+\[
+ \max\min_{0\le i\le4}\norm{\nabla f(x_i)}^2
+ =\max\norm{\nabla f(x_4)}^2=WL^2R^2,\qquad
+ W\simeq 0.029184501651825 .
+\]
+For $R>0$, equality in either bound requires $\norm{x_0-x_*}=R$ and
+\[
+ \nabla f(x_i)=\frac L C(x_0-x_*)\ (0\le i\le3),\qquad
+ \nabla f(x_4)=-\frac{Lr}C(x_0-x_*).
+\]
+\end{theorem}
+
+The fifth query therefore changes the extremal trajectory qualitatively. The last gradient is smaller than the preceding four and points in the opposite direction. The result concerns actual query points and says nothing about the gradient after a further descent step.
+
+\clearpage
+\section{Extremizer and interpolation}
+\begin{proof}
+The case $R=0$ is immediate. Replacing $f$ by
+$(f(x_*+R\,\cdot)-f(x_*))/(LR^2)$ reduces to $L=R=1$ and $x_*=0$.
+For the lower bound use $f(s)=\int_0^s\max(-1/C,\min(t,1/C))\,dt$ in one dimension, starting at $1$. Other coordinates can be ignored. In units of $1/C$, the query positions are
+\[
+ C,\quad C-1,\quad C-2-a,\quad 1,\quad -r.
+\]
+Indeed the third descent output in these units is $1+b+ab$, the fourth is zero, and the extrapolation gives $-c(1+b+ab)$. Since $0<r<1$, the claimed values follow.
+
+For the upper bound write $g_i=\nabla f(x_i)$, $z_i=x_i-g_i$ and
+$h_i=f(x_i)-\norm{g_i}^2/2$. Use index $5$ for the minimizer, so $x_5=g_5=z_5=0$. The smooth convex inequalities are
+\[
+ I_{ij}=h_i-h_j-\ip{g_j}{z_i-z_j}\ge0.
+\]
+To see this, subtract the tangent at $x_j$ and take a unit gradient step from $x_i$ on the resulting nonnegative function. Its decrease is at least $\norm{g_i-g_j}^2/2$, giving the displayed inequality.
+
+Use the ordered vector variables $X=(g_0,g_1,g_2,g_3,g_4,x_0)$.
+Identify a linear form in $X$ with its coefficient column. Thus $g_j$ for $j<5$ has column $e_j$, $x_0$ has column $e_5$, and the $z_i$ are determined by the recurrence. Let $G_j$ be the column for $g_j$ and $Z_i$ the column for $z_i$. For weights $\lambda_{ij}$ specified below set
+\[
+ M=2W e_5 e_5^\top-2e_4 e_4^\top+
+ \sum_{ij}\lambda_{ij}\left[G_j(Z_i-Z_j)^\top+(Z_i-Z_j)G_j^\top\right].
+\]
+Balance incoming and outgoing weights at each node. Then the $h_i$ cancel and the quadratic form of $M$ on $X$ equals
+\[
+ 2\left(W\norm{x_0}^2-\norm{g_4}^2-\sum_{ij}\lambda_{ij} I_{ij}\right).
+\]
+
+Let $v=(1,1,1,1,-r,C)^\top$. At the Huber trajectory the vector variables in units of $1/C$ equal $v$. All edges used below are tight there. Indeed $z_3=z_4=z_5=0$, $h_3=h_4=h_5=0$, and $h_i=z_i/C$ for $i\le3$ in the original normalized units. For $i<3$ we use only $j\le3$. Consequently $v^\top Mv=0$ for any balanced weights on this support. Imposing the first five entries of $Mv=0$ forces the last as well, since $C>0$.
+\clearpage
+\section{A reproducible sign certificate}
+Write $ij$ for the directed edge from $i$ to $j$. Set the following weights, in the displayed order, to the given integers divided by $10\,000$:
+\[
+\begin{array}{c|rrrrrrr}
+ij &10&12&13&20&21&23&30\\
+10^4\lambda_{ij}&419&1785&113&132&353&3506&61\\[2pt]
+ij &31&32&43&45&50&51&54\\
+10^4\lambda_{ij}&95&147&6296&3305&347&740&374
+\end{array}
+\]
+Use ten unknown weights, ordered as
+\[
+ 01,\ 02,\ 03,\ 34,\ 35,\ 40,\ 41,\ 42,\ 52,\ 53 .
+\]
+All omitted edges have weight zero. Solve the five balance equations (incoming minus outgoing at nodes $0$ through $4$) followed by $(Mv)_i=0$ for $0\le i\le4$. The remaining balance follows by summation. The right side for the null equations before moving the prescribed weights is $(0,0,0,0,-2r)^\top$.
+
+Here are details of the exact arithmetic in the accompanying \texttt{check.py}. Each endpoint is an integer divided by $10^{30}$. Use the extreme endpoint products rounded outwards to this grid. For division multiply by the outward-rounded reciprocal interval, checking that the denominator misses zero. For a square root with scaled endpoints $l,h$ use the integer endpoints
+\[
+ \left\lfloor\sqrt{10^{30}l}\right\rfloor,\qquad
+ 1+\left\lfloor\sqrt{10^{30}h}\right\rfloor .
+\]
+Compute the four momentum parameters in order. In the ten equations use Gauss--Jordan elimination, normalizing the current row and clearing its column in every other row, without interchanges. All pivots exclude zero, and all 24 weights are positive. On the leading five-by-five block of $M$ take successive Schur complements in index order. The diagonal pivots exceed, respectively,
+\[
+ 0.069,\qquad 0.251,\qquad 0.398,\qquad 0.123,\qquad 0.033 .
+\]
+These finite sign checks use integers throughout. The numerical solution used to select the fixed weights is unnecessary for verification.
+
+The leading block is therefore positive definite. Subtracting $v$ times the last coordinate divided by $C$ from any scalar test vector leaves the form unchanged and makes the last coordinate zero. Thus $M$ is positive semidefinite with kernel exactly $\R v$. Apply this argument coordinate by coordinate to $X$. Nonnegative weights give $\norm{g_4}^2\le W\norm{x_0}^2\le W$. Equality requires unit initial distance and every coordinate vector in the kernel, giving the stated gradient identities. Equality for the minimum forces equality for the last gradient. This completes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Du} Y. Du, \emph{When a relaxed PEP is exact: the sharp queried-gradient rate of Nesterov's fast gradient method}, \href{https://arxiv.org/abs/2608.26719v1}{arXiv:2608.26719v1}, 2026.
+\end{thebibliography}
+\end{document}
