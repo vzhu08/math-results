@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calM}{\mathcal M}
+\begin{document}
+\title[Positive diffusion balances on arbitrary meshes]{Symmetric positive diffusion balances on arbitrary polyhedral meshes via an auxiliary lattice}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed and checked the construction, and drafted the manuscript.}
+\date{December 19, 2026}
+\begin{abstract}
+We construct a hybrid finite volume method for bounded measurable symmetric uniformly elliptic diffusion on arbitrary polyhedral partitions. The method routes currents of a fine directional network across the original faces. Elimination gives symmetric nonnegative transmissibilities between the original cells, with Dirichlet grounds and unmodified cell loads. The reduced energy controls a compact reconstruction without mesh regularity assumptions. The face consistency estimate uses exact samples of all unknowns before elimination. The number of auxiliary points can be large and the reduced matrix can be dense.
+\end{abstract}
+\maketitle
+
+\section{Question and scope}
+In the final question of \cite[Eq.~(7.1)]{D}, Droniou asks for a coercive scheme with symmetric nonnegative transmissibilities on general meshes and for general diffusion tensors. We use the finite volume formulation of \cite[Section~1.1]{D}, which allows additional unknowns. The construction separates two tasks. A fine network resolves the diffusion directions. Each original cell carries its own load and exchanges current with the network inside the cell. The conductance of these connections must be strong enough to identify the limiting values but weak enough to cost vanishing energy on smooth tests.
+
+Let $\Omega\subset\R^d$, $d\ge2$, be a bounded Lipschitz polyhedral domain. Let $A$ be measurable and symmetric with $\lambda I\le A\le\Lambda I$ almost everywhere, $0<\lambda\le\Lambda<\infty$. We consider
+\[
+ -\operatorname{div}(A\nabla u)=f\in L^2(\Omega),\qquad
+ u|_{\partial\Omega}=b.
+\]
+Take any finite polyhedral partition $\calM$ with planar faces shared in pairs in the interior, subdividing faces if necessary. Choose any $x_K\in K$ in each open cell. Write $h_K=\diam K$ and choose $\max h_K\le h\le2\max h_K$. Cell vectors are identified with their piecewise constant reconstructions. No bound on aspect ratios, numbers of faces or relative cell sizes is used.
+
+\begin{theorem}\label{fv}
+There is a finite network scheme, linear for prescribed discrete boundary samples, on each such mesh with the following properties.
+\begin{enumerate}
+\item For each original cell $K$ the sum of its outward face fluxes equals $f_K=\int_K f$. Interior face fluxes change sign between the two cells. With smooth tensor and smooth function $u$ defined up to the boundary, substitution of their exact data at all nodes gives
+\begin{equation}\label{flux}
+ F_{K,\sigma}=-\int_\sigma n_{K,\sigma}\cdot A\nabla u\,dS+
+ O(|\sigma|h_K).
+\end{equation}
+\item Eliminating the auxiliary interior nodes gives
+\begin{equation}\label{balance}
+ \sum_{J\ne K}\tau_{KJ}(U_K-U_J)+\sum_z\tau_{Kz}(U_K-b_z)=f_K,
+\end{equation}
+where $\tau_{KJ}=\tau_{JK}\ge0$ and $\tau_{Kz}\ge0$ for prescribed boundary nodes $z$. Nonnegative loads and boundary values give nonnegative solutions. With zero load the solution lies between the boundary extrema.
+\item For zero boundary values the reduced energy controls the cell $L^2$ norm uniformly. Every sequence with bounded energy and $h\to0$ has a strongly $L^2$ convergent subsequence with limit in $H^1_0(\Omega)$. The solutions converge strongly in $L^2$ to the weak solution. This convergence also holds for smooth boundary lifts sampled exactly, and for $H^{1/2}$ traces with the approximation in Section~\ref{trace}.
+\end{enumerate}
+\end{theorem}
+
+The second sum in \eqref{balance} is the Dirichlet grounding, needed even for a single cell. The face test \eqref{flux} is the full-unknown test of \cite[Remark~1.3]{D}. We do not assert that first eliminating the auxiliary values from exact cell samples gives the same order on each face. The two statements concern different maps. Equation~\eqref{balance} need not have a bounded stencil. This is an existence construction.
+
+Positive directional discretizations on Cartesian grids include the lattice basis method of Fehrenbach and Mirebeau \cite{FM} and the nonnegative splittings of Ngo and Huang \cite{NH}. Here the Cartesian vertices are auxiliary. The original cells, not Cartesian boxes, receive the given source integrals. A separate argument is needed to pass compactness back to those cells. Le Potier \cite{LP} constructs a linear generalized finite difference method on distorted meshes. The polyhedral finite volume method of Chernyshenko and Vassilevski \cite{CV} uses solution-dependent coefficients. Su and Wu \cite{SW} already obtain symmetry, coercivity and a discrete maximum principle with a nonlinear vertex-centered correction on star-shaped polygons. Their hypothesis (H2) bounds cell areas below by a fixed multiple of $h^2$ and bounds the number of sides. Our contribution is the combination of a linear network, original-cell loads and compactness without those geometric restrictions. The price is an auxiliary lattice that can be much finer than the input mesh.
+
+\section{Directions and the two sets of nodes}
+\begin{lemma}\label{directions}
+There are finitely many primitive integer vectors $v\in V$, one per chosen unoriented direction, including the coordinate vectors, and bounded Lipschitz functions $a_v$ on the allowed tensor set such that
+\[
+ A=\sum_{v\in V}a_v(A)vv^\top,\qquad a_v\ge0,\qquad a_{e_i}\ge\lambda/2 .
+\]
+\end{lemma}
+\begin{proof}
+Normalize $A-\lambda I/2$ by its trace. The resulting compact set lies in the relative interior of the positive semidefinite trace-one body. That body is the convex hull of rank-one orthogonal projectors by spectral decomposition. Projectors onto integer directions are dense among such projectors. Around each point of the compact set take a small full-dimensional simplex in the trace-one hyperplane inside the body, with the point strictly inside. Approximate its vertices by convex combinations of the dense projectors, retaining a neighborhood of the point. A finite subcover gives a single polytope of finitely many projectors containing the compact set. Triangulate using its vertices and take the continuous piecewise affine vertex coordinates. These are Lipschitz on the polytope. Multiply by the removed trace, divide by $|v|^2$ and restore the coordinate contribution.
+\end{proof}
+
+Use a shifted lattice $\eps(\mathbb Z^d+\xi)$ with $0<\eps\le\min_K h_K$. For each $v$ take all distinct lines through its points parallel to $v$ meeting $\Omega$. A generic shift avoids lattice points on faces, lines meeting their rims, and lines contained in face planes. These exceptions are a finite or countable union of null sets of shifts. Split each open component of the intersection of a line with $\Omega$ at its interior lattice points. The endpoints on $\partial\Omega$ are prescribed nodes. Keep even a segment running from boundary to boundary without a lattice point. Its current can enter face fluxes although it contributes no interior equation.
+
+Every resulting segment $e$ in direction $v$ has endpoints $p,q$ ordered so that $q-p=t\eps v$, $0<t\le1$. Give it conductance
+\begin{equation}\label{bond}
+ c_e=\eps^{d-2}a_v(A_e)/t,\qquad
+ A_e=\operatorname{avg}_{B((p+q)/2,\eps)\cap\Omega}A.
+\end{equation}
+Here $\operatorname{avg}$ denotes the integral average. Boundary points with the same location may be identified. Write $W_p$ for the lattice values, using $W_z=b_z$ at the boundary. For each original cell add a vertex of value $U_K$. Connect it to every interior lattice point $p$ in $K$ with conductance $\eps^d/h$. These are abstract connections within the cell. Convexity of the cell is unnecessary.
+
+At every free vertex impose the sum of outgoing currents equal to the load. An edge of conductance $c$ carries current $c(X-Y)$ out of its endpoint of value $X$ toward the endpoint of value $Y$. Only the cell vertices have loads, namely $f_K$.
+
+\section{Choice of scale and conservative fluxes}
+For each mesh impose $\eps\le\min_K h_K$ and take $\eps$ sufficiently small that
+\begin{equation}\label{mass}
+ \left|\frac{\eps^d\#\{p\in K\}}{|K|}-1\right|\le\min(h,1/2)
+\end{equation}
+for every cell, counting interior lattice points. This holds uniformly in the shift by comparison of lattice cubes with a shrinking neighborhood of the cell boundary.
+
+For each $v$ denote projection onto $v^\perp$ by $\pi_v$. The projected lines form a translated lattice of covolume $\eps^{d-1}/|v|$. Indeed a primitive $v$ can be completed to a unimodular basis. Project the remaining vectors and use base times height for its determinant. Fix centered fundamental tiles of diameter at most $C_v\eps$.
+For a face $\sigma$ transverse to $v$, set $h_\sigma$ to the smaller incident diameter, or the only one on the boundary. Require that the union of tiles meeting the relative boundary of $\pi_v\sigma$ have $(d-1)$-measure at most $|\sigma|h_\sigma$. This is possible simultaneously for all pairs by taking $\eps$ smaller, since each projected rim is polyhedral and the list is finite. The scale can depend on every face and direction. In particular $\eps\le h_\sigma$ even on graded meshes.
+
+For a bounded Lipschitz function $g$ on $\sigma$, let $y$ run over the intersections of these lines with $\sigma$. For either unit normal $n$ one has
+\begin{equation}\label{sum}
+ \eps^{d-1}\sum_y g(y)=|n\cdot v|\int_\sigma g\,dS
+ +O\big(|\sigma|h_\sigma(\|g\|_\infty+\operatorname{Lip}g)\big).
+\end{equation}
+Indeed projection scales surface measure by $|n\cdot v|/|v|$ and its inverse on the face plane has norm $|v|/|n\cdot v|$. On complete tiles the inverse distortion cancels against the projected area, giving error at most $C_v\eps|\sigma|\operatorname{Lip}g$. The rim tiles contribute at most $C_v|\sigma|h_\sigma\|g\|_\infty$. Thus the constant does not deteriorate for nearly parallel lines. A parallel direction makes zero contribution.
+
+For each face sum all transverse currents with the outward sign, counting each crossing of the face along its segment. At a boundary endpoint count the current toward that endpoint as outgoing. A segment passing through a cell contributes opposite signs on entry and exit. Consequently the sum of outward face currents is the sum of network divergences at lattice points of $K$, excluding the cell connections. Adding their equations to the cell equation cancels all those connections, proving the balance and conservation. This cancellation holds also for several visits to a nonconvex cell. More precisely, write $B_K$ for the sum of outgoing connection currents at $K$, $R_p$ for the full sum of outgoing currents at an interior point, and $D_K=\sum_{\sigma\subset\partial K}F_{K,\sigma}$. For arbitrary assignments,
+\[
+ D_K=B_K+\sum_{p\in K} R_p.
+\]
+Thus imposing the face balances and $R_p=0$ is equivalent to the original network system.
+
+For the smooth-data test, let $y$ be a crossing on $[p,q]$. Taylor's formula along the segment and the Lipschitz bound of Lemma~\ref{directions} give
+\[
+ c_e(u(p)-u(q))=-\eps^{d-1}a_v(A(y))v\cdot\nabla u(y)+O(\eps^d).
+\]
+The factor $t$ cancels before estimation, even at a short cut. Take smooth data to be restrictions of smooth fields on a neighborhood of the closure. Apply \eqref{sum} to the leading term with the sign of $n\cdot v$, and to $1$ for the error count. Summing the directions gives \eqref{flux} by Lemma~\ref{directions}.
+
+\section{Elimination and compactness}
+The network energy is
+\begin{equation}\label{energy}
+ \calE(U,W)=\sum_e c_e(W_p-W_q)^2+
+ \frac{\eps^d}{h}\sum_K\sum_{p\in K}(U_K-W_p)^2 .
+\end{equation}
+Each edge is counted once. All lattice points reach a boundary along coordinate directions with strictly positive conductances. Every cell has at least one attached point by \eqref{mass}. Thus for zero boundary values this is positive definite. A negative minimum with nonnegative sources and boundary values would force equality along every positive incident edge and then at a boundary point. This proves positivity. The constant solution and linearity give the boundary bounds for zero load.
+
+Eliminating an unloaded node with incident conductances $g_i$ replaces its value by the weighted mean of the neighbors. Substitution adds conductance $g_i g_j/\sum_k g_k$ between each pair of distinct neighbors, preserving symmetry, nonnegativity and all remaining loads. Indeed with $\bar x=\sum_i g_ix_i/\sum_i g_i$ the identity
+\[
+ \sum_i g_i(x_i-z)^2=
+ \Big(\sum_i g_i\Big)(z-\bar x)^2+
+ \frac{\sum_{i<j}g_i g_j(x_i-x_j)^2}{\sum_i g_i}
+\]
+follows by expansion. Positive definiteness ensures each pivot is positive. Repeating gives \eqref{balance}. For zero boundary data the reduced quadratic form is
+\[
+ E(U)=\min_W\calE(U,W).
+\]
+For arbitrary assignments with zero boundary values, summation by parts on the network gives
+\[
+ \calE(U,W)=\sum_K U_KD_K+\sum_K\sum_{p\in K}(W_p-U_K)R_p.
+\]
+Thus the full form includes an auxiliary residual term. The face pairing alone does not control unrestricted lattice values. At the minimizer $R_p=0$, so $E(U)$ equals exactly the face pairing of \cite[Eq.~(1.12)]{D} for the cell system. That equation is introduced there for schemes using only cell unknowns. We show that $E^{1/2}$ is a discrete $H^1_0$ norm with the required uniform properties.
+
+\begin{lemma}\label{compact}
+For zero boundary data $\|U\|_{L^2(\Omega)}^2\le C\calE(U,W)$.
+As $h\to0$, bounded energy implies subsequential strong convergence of the cell and lattice reconstructions in $L^2$ to a common limit in $H^1_0(\Omega)$.
+\end{lemma}
+\begin{proof}
+Extend the lattice values by zero outside $\Omega$, and write $w_\eps$ for their reconstruction on the centered half-open cubes of side $\eps$ tiling $\R^d$. Then
+\begin{equation}\label{diff}
+ \sum_{i=1}^d\sum_p\eps^{d-2}|W_{p+\eps e_i}-W_p|^2
+ \le C\calE(U,W)
+\end{equation}
+with the inner sum over the entire shifted lattice. For an uncut coordinate step this follows from the positive coordinate weight. At a cut, each interior endpoint has a segment to a zero boundary value of conductance at least $(\lambda/2)\eps^{d-2}$. This controls the squared difference even when both endpoints lie in the domain but the intervening step leaves it.
+
+All supports lie in a common bounded box since $\eps\le h\le2\diam\Omega$. Telescoping in one coordinate from outside the box and applying Cauchy--Schwarz along each row gives $\|w_\eps\|_2^2\le C\calE$. From \eqref{mass} and the second term of \eqref{energy},
+\[
+ \|U\|_2^2\le 2\sum_K\sum_{p\in K}\eps^d |U_K|^2
+ \le 4\|w_\eps\|_2^2+4h\calE .
+\]
+For an integer multiple of $\eps$ the $L^2$ translation difference in a coordinate is bounded by the translation length times $C\calE^{1/2}$ by \eqref{diff}. For a remainder $0\le r<\eps$ the squared norm is $r/\eps$ times that of one step. Thus translations by $y$ cost at most $C(|y|+\eps)\calE^{1/2}$. The translation compactness criterion gives a subsequence converging strongly in $L^2(\R^d)$ to $u$. The bounded forward quotients converge weakly to the corresponding distributional derivatives by testing against smooth functions. Hence $u\in H^1(\R^d)$ and vanishes almost everywhere outside $\Omega$, giving the zero trace by Lipschitz regularity.
+
+For the transfer to cells, let $V_p=U_K$ for $p\in K$ and zero otherwise. Its cube reconstruction differs from $w_\eps$ in squared norm by at most $h\calE$. Its squared norm differs from $\|U\|_2^2$ by at most $h\|U\|_2^2$ by \eqref{mass}. Finally, pairing either reconstruction of the cell values with a fixed smooth compactly supported function $\phi$ gives
+\[
+ \sum_K |K|U_K\phi(x_K)+O_\phi(h)\|U\|_2 .
+\]
+Indeed the centers of the sampled cubes are in $K$, the cubes have diameter $O(\eps)$, and \eqref{mass} controls the error in replacing the sampled mass. The two reconstructions therefore have the same weak limit and limiting norm, proving strong convergence.
+\end{proof}
+
+\section{Identification of the limit}
+For zero boundary values the equations give $\calE=\int_\Omega fU$. The preceding lemma bounds the energy uniformly and gives a subsequential limit. We first identify any limit obtained with bounded energy, including in the presence of boundary data when the lattice values converge locally in $L^2$.
+
+Let $\phi\in C_c^\infty(\Omega)$ and test the equations with $\phi(x_K)$ and $\phi(p)$ at the two kinds of free nodes. The spring term is $O_\phi(\sqrt{h\calE})$ by Cauchy--Schwarz, since
+\[
+ \sum_K\sum_{p\in K}(\eps^d/h)|\phi(x_K)-\phi(p)|^2
+ \le C_\phi h .
+\]
+The load pairing tends to $\int_\Omega f\phi$. On the support of the lattice test differences all segments are uncut for small $h$. With $D_v^\eps W(p)=(W_{p+\eps v}-W_p)/\eps$, the remaining pairing is
+\[
+ \sum_{v\in V}\sum_p \eps^d a_v(A_{[p,p+\eps v]})
+ D_v^\eps W(p)D_v^\eps\phi(p),
+\]
+where only segments meeting the support of the test differences are needed. On compact interior sets the coordinate bounds and telescoping along a fixed lattice path bound each $D_v^\eps W$ in $L^2$. Discrete summation by parts against smooth functions identifies its weak limit as $v\cdot\nabla u$. The reconstructed averages $A_{[p,p+\eps v]}$ converge almost everywhere to $A$ there. Indeed for a Lebesgue point in the cube of $p$ the averaging ball lies in a concentric enlargement about that point with bounded volume ratio. Bounded convergence and uniform convergence of the smooth test quotients give strong $L^2$ convergence of their product with the weights. We conclude
+\[
+ \int_\Omega A\nabla u\cdot\nabla\phi=\int_\Omega f\phi .
+\]
+Density extends this to $H^1_0$ tests. Uniqueness yields convergence of the whole sequence once the trace is identified.
+
+\section{Nonzero Dirichlet data}\label{trace}
+For a fixed smooth lift $G$ take exact boundary samples. For general $b\in H^{1/2}(\partial\Omega)$ take a lift $G\in H^1(\R^d)$ by the trace and extension theorems. On a fixed neighborhood of $\overline\Omega$ clip it to the essential range interval of $b$, ignoring infinite endpoints. More precisely, interpolate back to the original lift with a compactly supported smooth cutoff equal to one on that neighborhood. The new lift is still in $H^1$ with the same trace. Mollify with a nonnegative smooth unit mass kernel of radius $\rho=h^{1/(2d+8)}$ to obtain $G_h$. Use $b_z=G_h(z)$, so that for small $h$ the prescribed values stay within the essential bounds. For the smooth case write $G_h=G$ locally. This is a choice of approximation for rough boundary data. The network equations are linear in the prescribed numbers. Clipping a lift need not be linear in the continuum trace.
+
+Sample the lift also at both kinds of free vertices to obtain $Y_h$. Its energy is bounded uniformly. Here are details to account for the potentially short boundary segments. On a fixed neighborhood,
+\[
+ \|\nabla G_h\|_\infty\le C\rho^{-d/2},\qquad
+ \|\nabla^2G_h\|_\infty\le C\rho^{-1-d/2},
+\]
+by the $L^2$ bound on the gradient and convolution. The spring energy is bounded by $Ch\|\nabla G_h\|_\infty^2=o(1)$. Each lattice segment costs at most
+$C t\eps^d\sup_e|\nabla G_h|^2$ by \eqref{bond}. Assign the segment to its containing full step between consecutive lattice points, including exterior points of the extended grid. The fractions $t$ in a single step sum to at most one. For the cube $Q$ at the start of that step,
+\[
+ \eps^d\sup_e|\nabla G_h|^2
+ \le 2\int_Q|\nabla G_h|^2+
+ C\eps^{d+2}\|\nabla^2G_h\|_\infty^2 .
+\]
+This follows by comparing with every point of $Q$. Summing over $O(\eps^{-d})$ steps per direction gives a uniform bound since $\eps\le h$.
+
+Write the computed vector as $X_h=Y_h+Z_h$. The difference has zero boundary values. Testing with $Z_h$ and using the energy Cauchy--Schwarz inequality gives
+\[
+ \calE(Z_h)\le (C\|f\|_2+\calE(Y_h)^{1/2})\calE(Z_h)^{1/2}.
+\]
+The sampled lifts converge to $G$ in $L^2(\Omega)$ on cells and on interior compact sets on lattice cubes, by mollification and $h\|\nabla G_h\|_\infty\to0$. Lemma~\ref{compact} applied to $Z_h$ gives the required compactness with limit in $G+H^1_0(\Omega)$. Section~5 identifies that limit, completing Theorem~\ref{fv}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CV}
+A. Chernyshenko and Y. Vassilevski,
+\emph{A finite volume scheme with the discrete maximum principle for diffusion equations on polyhedral meshes},
+\href{https://dodo.inm.ras.ru/vassilevski/wp-content/uploads/Chern-Vass-FVCA7.pdf}{Finite Volumes for Complex Applications VII}, 2014.
+\bibitem{D}
+J. Droniou, \emph{Finite volume schemes for diffusion equations: introduction to and review of modern methods}, \href{https://arxiv.org/abs/1407.1567}{arXiv:1407.1567}, Sections 1 and 7.
+\bibitem{FM}
+J. Fehrenbach and J.-M. Mirebeau,
+\emph{Sparse non-negative stencils for anisotropic diffusion},
+\href{https://arxiv.org/abs/1301.3925}{arXiv:1301.3925}.
+\bibitem{LP}
+C. Le Potier, \emph{Un sch\'ema lin\'eaire v\'erifiant le principe du maximum pour des op\'erateurs de diffusion tr\`es anisotropes sur des maillages d\'eform\'es},
+\href{https://www.numdam.org/item/CRMATH_2009__347_1-2_105_0/}{C. R. Math. Acad. Sci. Paris \textbf{347} (2009), 105--110}.
+\bibitem{NH}
+C. Ngo and W. Huang,
+\emph{Monotone finite difference schemes for anisotropic diffusion problems via nonnegative directional splittings},
+\href{https://arxiv.org/abs/1503.08177}{arXiv:1503.08177}.
+\bibitem{SW}
+S. Su and J. Wu, \emph{A symmetric and coercive finite volume scheme preserving the discrete maximum principle for anisotropic diffusion equations on star-shaped polygonal meshes},
+\href{https://doi.org/10.1016/j.apnum.2024.01.008}{Appl. Numer. Math. \textbf{198} (2024), 217--235}.
+\end{thebibliography}
+\end{document}
