@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### The first gap in odd spherical cubature
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Spherical cubature](results/odd_cubature/README.md)
+
+[Cheng and Yu, Theorem 3.4](https://arxiv.org/abs/2609.40210v1) exclude one extra node above the odd Fisher bound for positive cubature on the two-sphere. [Cheng and Yu, Sections 2–4](https://arxiv.org/abs/2612.03094) prove antipodality for equal weights at small excess (Theorem 1.3 and Corollary 3.1), including one extra node. Equations (3.1)–(3.3) use consecutive ranks on unpaired points and a trace estimate. Section 4 contains the ten-line obstruction and gives 24 for equal weights (Theorem 1.4). We use all nodes in the orthogonality argument since unequal pairs may fail to cancel. The new step for four variables is the exclusion of 21 with variable weights. We believe the even-strength projective rank gap, the odd exclusion for signed formulas in every ambient dimension at least three and the resulting 22-node lower bound for strength five on the three-sphere are new. [Scott (5.38)](https://arxiv.org/abs/0711.1017) already gives the eleven lines for attainment. [Putterman, p. 6](https://arxiv.org/abs/2012.08109) asks for the minimum size of positive spherical cubature formulas. Theorem 2.2 gives the lower bound 20 for strength five on the three-sphere. No prior proof covering arbitrary weights and directions was located.
+
 ### Poisson limits of sparse polynomials
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Sparse polynomials](results/rare-patterns/README.md) · [Local constraints and the zero event](results/rare-patterns/README.md#local-constraints-and-the-zero-event)

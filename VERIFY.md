@@ -1,5 +1,9 @@
 # Checking the results
 
+## Odd spherical cubature
+
+Run `python -B scott.py` in [the spherical cubature project](results/odd_cubature/README.md#how-the-proof-works) with assertions enabled. It verifies 126 moments of the positive 22-node construction. The rank gap and the lower bounds have written proofs.
+
 ## Positive degree-thirteen cubature on the square
 
 From [the square project](results/square13/positive.md#proof-and-checks), run `python -B lower37.py` with SymPy 1.14 and `python -B upper37.py` for the exclusions and the contraction certificate. [Three Lean lemmas](results/square13/AstraLive/Positive.lean) check two identities and a nonnegative determinant. The reduction and existence argument are written.
