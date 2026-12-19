@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Short shifted-prime covers
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Shortest shifted-prime covers](results/shifted-prime-covers/README.md)
+
+We believe the exact minimum of eleven classes, the minimum least common multiple of 360 and the classification through twelve irredundant classes are new. [Erdős and Graham, p. 24](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf) credit Selfridge with existence when the modulus 2 is allowed. [An explicit reconstruction](https://github.com/idealombrer/erdos-273-covering-pm1) uses twelve divisors of 360. [Lemma Park, U152](https://lemmapark.com/programs/erdos-open/challenges/Lemma.erdos_273) already reports that all those moduli are needed within that list. We combine [Simpson's inequality](https://matwbn.icm.edu.pl/ksiazki/aa/aa4524.pdf) with a divisor count and determine the orbits at both 360 and 576. The [asymptotic enumeration](https://arxiv.org/abs/1904.04806) concerns general covers. [Small-period constructions](https://arxiv.org/abs/2611.01282) impose different minimum moduli. Our Lean proof gives the [variant allowing 3](https://github.com/google-deepmind/formal-conjectures/blob/d824babbad769d5dfaf05b19bed6958b6649987b/FormalConjectures/ErdosProblems/273.lean). The two minima and the orbit counts have written proofs. The question for primes at least five remains open.
+
 ### Small-coefficient witnesses
 
 **Believed novel** · 2026-12-17 · Moderate confidence · [Bidual witnesses](results/bidual-witnesses/README.md)
