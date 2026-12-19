@@ -1,0 +1,6 @@
+import AstraLive.Solution
+
+#check Monochromatic.weighted_pair_estimate
+#print axioms Monochromatic.weighted_pair_estimate
+#check Monochromatic.quantitative_absorption
+#print axioms Monochromatic.quantitative_absorption
