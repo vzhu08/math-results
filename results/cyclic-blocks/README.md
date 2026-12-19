@@ -2,7 +2,7 @@
 
 Vincent Zhu (research direction) · 19 December 2026 · Version 2
 
-[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Exact examples](check.py)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Exact examples](check.py) · [Prior work](../../PRIOR-WORK.md#deterministic-block-gradient-complexity)
 
 ## Result
 
