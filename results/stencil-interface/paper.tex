@@ -1,0 +1,159 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\title[Local maximum principles across an interface]{Two inverse moments decide a generalized local maximum principle across a stencil interface}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI Codex agents developed the argument, drafted the paper and reviewed the proof independently.}
+\date{December 19, 2026}
+\begin{abstract}
+For a class of one-dimensional finite differences we characterize the existence of a local transformation on which positive residuals preclude maxima. The test uses the mass and first moment of each inverse filter column. We construct the transformation by ordering the nodes by moment ratios. Failure gives a kink or a step that defeats even nonlinear transformations with shrinking physical radii. A single interface between two reflection-symmetric stencils has an exact transition at filter parameter $1/2$. The obstruction persists for a uniformly elliptic frozen symbol in the plane. In contrast, sufficiently slowly varying uniformly positive filters always admit a local principle on the line.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+Brandt \cite[pp.~685, 687--688]{Brandt} proposed testing maxima on a local transformation of a grid function while testing the equation on the original function. He asked whether every second-order difference operator elliptic in the sense of Thom\'ee admits such a principle. He also stressed applications to discontinuous coefficients. We separate two precise regimes, a fixed stencil interface and slow variation. Our negative examples have a uniform frozen symbol bound and a single jump in stencil coefficients, even though the differential operator is the ordinary Laplacian. We do not identify the frozen symbol bound alone with every hypothesis in the historical question.
+
+On $h\mathbb Z^d$ we call $\Gamma_h$ a local maximum transformation if for some fixed integer $R$ the following hold for all small $h$.
+\begin{enumerate}
+\item Its value at $i$ depends on the grid function only within $R$ index steps in the maximum norm.
+\item For each fixed smooth $g$, $\Gamma_h g=g+O(h)$ uniformly on compact sets, using grid restrictions.
+\item If $(L_hu)_i>0$ and $(\Gamma_h u)_i>0$, then $(\Gamma_h u)_j>(\Gamma_h u)_i$ for some $j$ within $R$ steps.
+\end{enumerate}
+The coefficients of the transformation may depend on the entire specified operator. We require locality in the unknown. Our impossibility proofs allow any two radii tending to zero in physical units and only $o(1)$ accuracy on smooth functions. They use no continuity of the transformation in its inputs.
+
+On the line write $Du_i=u_{i-1}-2u_i+u_{i+1}$ and consider
+\[
+ L_h=h^{-2}QD,\qquad (Qv)_i=\sum_{|k|\le b}q_{i,k}v_{i+k}.
+\]
+The real bounded rows have sum one and $q_{i,k}=q_{i,-k}$. Thus $L_h$ approximates the second derivative to order two uniformly on smooth data. In the first theorem $Q$ is fixed in index coordinates, boundedly invertible on $\ell^2(\mathbb Z)$, and the row coefficients have limits at both ends, possibly different. Set $P=Q^{-1}$ and
+\[
+ \alpha_j=\sum_i P_{ij},\qquad \beta_j=\sum_i iP_{ij}.
+\]
+\begin{theorem}\label{criterion}
+A local maximum transformation exists if and only if for every $j$,
+\begin{equation}\label{condition}
+ \alpha_j>0\quad\text{or}\quad \alpha_j=\beta_j=0.
+\end{equation}
+If this fails, even the relaxed transformations above are impossible, both on the line and for $h^{-2}(Q D_x+D_y)$ in the plane.
+\end{theorem}
+The role of the two moments is geometric. A unit residual creates a change of slope $\alpha_j$ with extrapolated intercept $-\beta_j$. A positive change of slope can be moved to the coordinate $\beta_j/\alpha_j$. A negative change, or a pure jump, obstructs the maximum principle.
+
+\section{From moments to local comparison}
+Exponential inverse decay is classical \cite{DMS}. We recall a proof to track uniformity for varying meshes. The entries of $P$ satisfy $|P_{ij}|\le C\rho^{|i-j|}$ for some $\rho<1$, uniformly under fixed bandwidth and norm bounds on $Q,P$. Indeed for $M>\|Q\|$ expand
+\[
+ P=M^{-2}\sum_{n\ge0}(I-Q^*Q/M^2)^n Q^*.
+\]
+The factor raised to the $n$th power has base norm at most $1-1/(M\|P\|)^2$, and the summand has bandwidth at most $(2n+1)b$. This also proves convergence of the moments. With $\boldsymbol{1}$ the constant sequence and $\iota_i=i$, absolute summation gives
+\begin{equation}\label{adj}
+ Q^*\alpha=\boldsymbol{1},\qquad Q^*\beta=\iota .
+\end{equation}
+Here and below the matrices act by their entries on polynomially growing sequences. Also $\beta_j-j\alpha_j$ is bounded. As $|j|\to\infty$ we have $\alpha_j\to1$, since $\alpha-\boldsymbol{1}=P^*(\boldsymbol{1}-Q^*\boldsymbol{1})$, the parenthesis tends to zero by the row limits, and the inverse has exponential decay.
+
+Assume \eqref{condition}. Call indices with positive mass active and put $s_j=\beta_j/\alpha_j$ on them. All but finitely many indices are active and $|s_j-j|\le C_0$ for a fixed $C_0$, since positive masses are bounded below. The distinct coordinates $s_j$ form a locally finite ordered set unbounded both ways with bounded gaps. Indices of equal or consecutive coordinates are within a bounded index distance of one another.
+
+For finitely supported $u$ put $\ell=QD u$ and define a continuous piecewise linear function
+\[
+ F_u(t)=\sum_{j\ \mathrm{active}} \alpha_j(t-s_j)_+\,\ell_j .
+\]
+Here $r_+=\max(r,0)$. This seemingly global formula uses only $u_i$ with $|i-t|\le C_1$ for a uniform constant. Indeed put $w_j(t)=(t\alpha_j-\beta_j)_+$. The coefficient vector is $D Q^*w(t)$. Far to the right the entries of $w$ vanish. Far to the left they equal $t\alpha_j-\beta_j$, including at inactive indices. By \eqref{adj} the entries of $Q^*w$ there equal $t-i$, killed by $D$. Within the remaining strip the entries of $w$ used in the products are uniformly bounded. This proves locality and boundedness of the coefficients and defines $F_u$ for arbitrary grid functions. On each bounded interval a single finite truncation suffices, preserving the slope jumps.
+
+The coefficients sum to one. Take $u$ equal to one on a long interval around $t$ and zero elsewhere. Then $F_u(t)=\sum_i(Q^*w)_i Du_i$. For left endpoint $m$ the two left contributions are $(t-m+1)-(t-m)=1$ and the right contributions vanish. In particular $F_g(s_j)=g(hj)+O(h)$ locally uniformly for smooth data and active $j$.
+
+\subsection*{Repeated and missing coordinates}
+For a group $J$ at one coordinate $s$, put
+\[
+ (\Gamma_h u)_j=F_u(s)-\big(\ell_j-\min_{k\in J}\ell_k\big),\qquad j\in J.
+\]
+The group maximum is exactly $F_u(s)$. If an index with positive residual attains that value, all residuals in the group are positive. Thus the slope jump $\sum_{k\in J}\alpha_k\ell_k$ is strictly positive. At least one adjacent distinct coordinate has strictly larger value, since otherwise the incoming slope is nonnegative and the outgoing slope nonpositive. A nonmaximizing group member already has a larger neighbor in the group.
+
+For an inactive $j$ choose a closest active index $k$ and put
+$(\Gamma_h u)_j=F_u(s_k)-(\ell_j)_+$.
+Positive residual gives strict comparison with a maximizing member of that group. All radii are bounded, and $\ell_j=O(h^2)$ on smooth inputs, so the claimed agreement follows. This construction works uniformly for families whenever the coefficient bounds, the displacement bound and the gaps between active indices are uniform.
+
+\section{Kinks and steps}
+Suppose first that some $\alpha_j<0$. There is a finitely supported nonnegative vector $r$ such that $v=Pr$ satisfies
+\[
+ \sum_i v_i=-4,\qquad \sum_i i v_i=0.
+\]
+Indeed start at the column $j$. If its moment is nonzero, add a positive multiple of a column far out on the side of the opposite moment. Since $\beta_k=k\alpha_k+O(1)$ and $\alpha_k\to1$, the multiple can cancel the moment with arbitrarily small effect on the mass. Then rescale. If instead $\alpha_j=0$ but $\beta_j\ne0$, use just a positive multiple of that column with mass zero and moment $8$ or $-8$. Reflect the line if needed to make the moment $8$ (reflection conjugates the operator and any transformation).
+
+Set $U_i=\sum_k(i-k)_+v_k$, so $DU=v$ and $QDU=r\ge0$. The sequence $v$ decays exponentially. Consequently $U_i$ agrees up to exponentially small errors as $i\to-\infty$ with zero and as $i\to+\infty$ with $-4i$ in the first case and $-8$ in the second. These errors are bounded by geometric tails weighted by the distance from $i$.
+
+For mesh $h$ take $f_h(ih)=hU_i$ in the kink case and $f_h(ih)=U_i$ in the step case. Outside $|ih|<1/8$ replace these by their exact branches, zero on the left and $-4x$ or $-8$ on the right, respectively. The replacement changes the values by at most $C e^{-c/h}$ for fixed $C,c>0$ after reducing $c$ if necessary. Hence
+\[
+ h^{-2}QD f_h\ge-o(1)
+\]
+uniformly, and $|f_h|$ is uniformly bounded for $|x|\le2$. The exact replacement matters because we require no stability of $\Gamma_h$ with respect to perturbations.
+
+On $[-1,1]$ take $u_h=2+2x+x^2+f_h(x)$. Its residual is strictly positive for small $h$. At the ends its values are at most one, while at $-1/4$ it is $25/16$. Use $h=1/(4n)$ and extend to the whole grid by the same formula. Near the two ends and the test point the inputs are restrictions of fixed smooth functions. This excludes a maximum of $\Gamma_h u_h$ in the end layers of the comparison radius, while the value at the test point stays positive. A maximum over the interval gives the desired contradiction.
+
+For the plane choose a smooth $0\le\chi\le1$ equal to one on $[-4,4]$, vanishing outside $[-Y+1,Y-1]$, with $Y$ a sufficiently large integer and
+$\|\chi''\|_\infty\sup_{h,|x|\le2}|f_h(x)|\le1/2$ for small meshes. This is possible by dilating a fixed cutoff. Put
+\[
+ u_h(x,y)=2+2x+x^2-y^2/2+\chi(y)f_h(x).
+\]
+On $[-1,1]\times[-Y,Y]$ its residual is at least $2-1-1/2-o(1)>0$, by the centered difference bound on $\chi$. Both vertical sides have values at most one for $|y|\le4$ and at most $5-y^2/2$ otherwise. The horizontal sides also have values at most one. In a fixed neighborhood of the boundary the input agrees locally with fixed smooth functions, since the cutoff vanishes near the horizontal sides. A finite cover suffices for compact-uniform agreement in the shrinking boundary layers. At $(-1/4,0)$ the same interior test now contradicts local comparison. This proves Theorem~\ref{criterion}.
+
+\section{A single interface with an exact transition}
+Let $0\le a<1$. On $i<0$ use the identity filter. At $i\ge0$ use the symmetric convolution with symbol
+\[
+ q(\theta)=\frac{|1+a e^{i\theta}|^4}{(1+a)^4}.
+\]
+Each frozen filter has value one at zero and lies between $((1-a)/(1+a))^4$ and one. The negative of the planar frozen symbol multiplied by $h^2$ is
+\[
+ 4q_i(\theta)\sin^2(\theta/2)+4\sin^2(\phi/2),
+\]
+where $q_i$ is the chosen row symbol. Thus the stencils are uniformly elliptic in this pointwise sense, with a fixed straight interface independent of $h$. Individual stencils are reflection symmetric. The assembled matrix need not be symmetric.
+\begin{theorem}\label{interface}
+On the line a local maximum transformation exists exactly for $a<1/2$. For $1/2\le a<1$ the planar operator also has no such transformation, even in the relaxed sense.
+\end{theorem}
+\begin{proof}
+Let $S$ be the bilateral shift $(Sv)_i=v_{i-1}$ and put $B=(I+aS)^2/(1+a)^2$. For $Qv=r$, the negative entries of $v$ are prescribed by $r$. Write $w=Bv$. Its negative entries are therefore known. Its nonnegative entries solve $(B^*w)_i=r_i$ for $i\ge0$, which uses only nonnegative entries. Both triangular solves are bounded on $\ell^2$ by the convergent series for $(1+az)^{-2}$. Specifically one first inverts the upper triangular system on the nonnegative half-line, then applies $B^{-1}$ on the whole line. The latter recovers the specified negative entries by causality. This proves bounded invertibility.
+
+For a unit input at $j<0$, $w$ is the restriction of $Be_j$ to negative indices, extended by zero. It has positive mass, preserved by $B^{-1}$. For a unit input at $j\ge0$,
+\[
+ w_i=(1+a)^2(j-i+1)(-a)^{j-i}\quad(0\le i\le j),
+ \qquad w_i=0\quad\text{otherwise}.
+\]
+Hence $\alpha_j=(1+a)^2\sum_{k=0}^j(k+1)(-a)^k$. For $a<1/2$ the alternating terms decrease in magnitude and all these sums are positive. For $a>1/2$ already $\alpha_1<0$. At $a=1/2$, $w$ for $j=1$ has zero mass and first moment $(1+a)^2$. Convolution by $B^{-1}$ preserves that moment since its kernel has mass one and the input has zero mass. Apply Theorem~\ref{criterion}.
+\end{proof}
+
+\section{Slow variation on the line}
+Now allow the bounded symmetric rows of sum one to depend on $h$, with common bandwidth $b$ and $\sup_{h,i,k}|q_{i,k}|<\infty$. Assume
+\[
+ \sum_k q_{i,k}e^{ik\theta}\ge\lambda>0,\qquad
+ \delta_h=\sup_{i,k}|q_{i+1,k}-q_{i,k}|\longrightarrow0 .
+\]
+\begin{theorem}
+For all sufficiently small meshes this family admits local maximum transformations with a common radius. They can be chosen linear.
+\end{theorem}
+\begin{proof}
+The real part of the quadratic form of $Q$ is bounded below by $(\lambda/2)\|v\|_2^2$ for small $h$. To see this, restrict $v$ successively to every interval of $N>b$ consecutive indices, setting it to zero elsewhere. For each restriction freeze at its left endpoint. Fourier orthogonality gives the lower bound $\lambda$ for the frozen form. Unfreezing costs at most $(2b+1)N\delta_h$ times the squared restricted norm by Cauchy--Schwarz. Sum and divide by $N$. The squared norms recover the original squared norm and each offset $k$ in the form is weighted by $1-|k|/N$. Thus removing the weights costs at most $C/N$ times the full squared norm. First choose $N$ large and then $h$ small. The same coercivity holds for the adjoint, giving bounded invertibility with a uniform inverse bound.
+
+The decay estimate in Section 2 applies uniformly. Since the column sums of $Q$ are $1+O(\delta_h)$, we obtain $\alpha_j=1+O(\delta_h)$ uniformly. Moreover
+\[
+ [Q^*(\beta-\iota\alpha)]_j =-\sum_{i}(i-j)Q_{ij}\alpha_i=O(\delta_h),
+\]
+where $\iota\alpha$ denotes componentwise multiplication. Indeed use \eqref{adj}, replace $\alpha_i$ by one and freeze all contributing rows at $j$, where the first moment vanishes. Applying $P^*$ gives $\beta_j-j\alpha_j=O(\delta_h)$. Thus $s_j=j+O(\delta_h)$, all indices are active and the coordinates strictly increase for small meshes. There are no tie corrections and the linear formula in Section 2 applies.
+\end{proof}
+
+The uniform coefficient bound matters. Without it, $Q_h=I-h^{-2}D$ has symbol at least one and no row variation. Yet $g(x)=2-x^2-x^4$ has a strict positive maximum in $[-1,1]$, vanishes at the ends and gives $L_h g=22-12x^2-2h^2>0$ throughout this interval for small $h$. Compact-uniform agreement rules out even a relaxed transformation. This family also loses consistency with the second derivative.
+
+This result includes filters sampled from fixed uniformly continuous coefficient functions with the stated symbol bound. The counterexample concerns a jump in the stencil, even with constant continuum diffusion. A general classification in two dimensions with continuous coefficients remains open in this analysis.
+\begin{thebibliography}{9}
+\bibitem{Brandt}
+A. Brandt, \emph{Generalized local maximum principles for finite-difference operators}, Math. Comp. \textbf{27} (1973), 685--718.
+\href{https://doi.org/10.1090/S0025-5718-1973-0329289-6}{doi:10.1090/S0025-5718-1973-0329289-6}.
+\bibitem{DMS}
+S. Demko, W. F. Moss and P. W. Smith,
+\emph{Decay rates for inverses of band matrices}, Math. Comp. \textbf{43} (1984), 491--499.
+\href{https://doi.org/10.1090/S0025-5718-1984-0758197-9}{doi:10.1090/S0025-5718-1984-0758197-9}.
+\end{thebibliography}
+\end{document}
