@@ -1,0 +1,254 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Spacing of Jacobi anti-Gauss nodes]{An exceptional endpoint scale and a sharp spacing law for Jacobi anti-Gauss nodes}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents located the problem, developed and checked the arguments, and drafted this article under his direction.}
+\date{December 19, 2026}
+\begin{abstract}
+For the Jacobi weight with exponents $3/2$ and $-1/2$, the first
+anti-Gauss node has distance asymptotic to $1/(8n^4)$ from the left
+endpoint. Its gap to the next node has order $n^{-2}$. This disproves a
+conjectured uniform spacing estimate even with all nodes strictly interior.
+We identify the exceptional parameters and give a two-sided replacement
+for every gap. The proof combines a comparison of logarithmic derivatives
+at the endpoints with an angular separation argument for the Jacobi equation.
+\end{abstract}
+\maketitle
+
+\section{The spacing question}
+Let $p_m$ be the monic orthogonal polynomial of degree $m$ for
+$(1-x)^a(1+x)^b$ on $(-1,1)$. Put $s=a+b$, $d=2n+s$ and
+$a_n=(b^2-a^2)/(d(d+2))$. The $n+1$ anti-Gauss nodes
+$y_1<\cdots<y_{n+1}$ are the zeros of
+\begin{equation}\label{Q}
+ Q(x)=2p_{n+1}(x)+(a_n-x)p_n(x)
+\end{equation}
+by the doubled last recurrence coefficient construction
+\cite[eq.~(22)]{DFR}. Write $\varphi(x)=\sqrt{1-x^2}$ and
+$\Delta_j=y_{j+1}-y_j$. D\'iaz de Alba, Fermo and Rodriguez
+\cite[immediately after (26)]{DFR} conjectured
+\begin{equation}\label{old}
+ \Delta_j\asymp \varphi(y_j)/n,\qquad 1\le j\le n,
+\end{equation}
+with constants independent of $n,j$. The left node in this expression
+matters. D\'iaz de Alba, Fermo, Loi and Occorsio
+\cite[Propositions 3.1 and 3.2]{DFLO} assert a uniform lower bound
+$c/n^2$ on both endpoint distances and \eqref{old} under strict
+interiority conditions. We use their strict conditions throughout.
+
+For $u=a,b$ define
+\[
+ F_u(n)=(2u+1)n(n+s+1)+\tfrac12(u+1)s(s+1).
+\]
+Fix $a,b\ge-1/2$ with $F_a(1),F_b(1)>0$. Thus $F_a(n),F_b(n)>0$
+for every integer $n\ge1$. These are the strict tests in
+\cite[(2.23)--(2.24)]{DFLO} and imply \cite[(24)]{DFR}.
+All comparison constants below may depend on $a,b$.
+We use $\sim$ for a ratio tending to one.
+
+\begin{theorem}\label{main}
+For all $n\ge1$ and $1\le j\le n$,
+\begin{equation}\label{law}
+ \Delta_j\asymp \frac{\varphi(y_j)+n^{-1}}{n}.
+\end{equation}
+If $b>-1/2$ then $1+y_1\asymp n^{-2}$. If $b=-1/2$ then $s>0$ and
+\begin{equation}\label{exception}
+ 1+y_1\sim \frac{s(s+1)}{16n^4}.
+\end{equation}
+The reflected assertions hold for $1-y_{n+1}$ with $a$ in place of $b$.
+Consequently \eqref{old} holds uniformly exactly when $b>-1/2$.
+When $b=-1/2$ it still holds for $2\le j\le n$.
+\end{theorem}
+
+\section{Isolating the extreme zero}
+Let $x_1<\cdots<x_n$ be the zeros of $p_n$. The classical Jacobi
+endpoint values and derivative formula \cite[\S4.21]{Szego}, with the
+leading coefficient divided out, give
+\[
+ r=\frac{p_{n+1}(-1)}{p_n(-1)}
+ =-\frac{2(n+b+1)(n+s+1)}{(d+1)(d+2)},\qquad
+ D_m=-\frac{p_m'(-1)}{p_m(-1)}=\frac{m(m+s+1)}{2(b+1)} .
+\]
+Substitution in \eqref{Q} gives the exact cancellation
+\begin{equation}\label{cancel}
+ q=\frac{Q(-1)}{p_n(-1)}=2r+a_n+1
+ =-\frac{4F_b(n)}{d(d+1)(d+2)} .
+\end{equation}
+The corresponding quotient at $1$ is $4F_a(n)/(d(d+1)(d+2))$ by
+reflection. Since $Q(x_i)=2p_{n+1}(x_i)$, ordinary Jacobi interlacing
+and these signs give
+\[
+ -1<y_1<x_1<y_2<\cdots<y_n<x_n<y_{n+1}<1.
+\]
+Differentiating \eqref{Q} and factoring the polynomials over their zeros yields
+\begin{align*}
+ \sum_{i=1}^{n+1}\frac1{1+y_i}
+ &=-\frac{Q'(-1)}{Q(-1)}=D_n+H,
+ & H&=\frac{1+2r(D_{n+1}-D_n)}q,\\
+ 0<\sum_{i=1}^n\frac1{1+y_{i+1}}
+ &\le\sum_{i=1}^n\frac1{1+x_i}=D_n .
+\end{align*}
+In particular,
+\begin{equation}\label{trap}
+ H\le\frac1{1+y_1}\le H+D_n .
+\end{equation}
+For $b>-1/2$, $|q|\asymp n^{-1}$, so $H=O(n^2)$ and
+$1+y_1\gtrsim n^{-2}$. The reverse bound follows from the angular
+estimate below. For $b=-1/2$, positivity of $F_b(1)$ and $s\ge-1$
+force $s>0$. Now $q=-s(s+1)/(d(d+1)(d+2))$ and
+$D_{n+1}-D_n=d+2$. Since $2r\to-1$, we have
+$H\sim16n^4/(s(s+1))$. This proves \eqref{exception} by \eqref{trap}.
+In this case \cite[(6.6)]{DFLO} uses $|q|\asymp n^{-1}$ where the
+exact order is $n^{-3}$.
+
+\begin{proof}[Explicit counterexample to \eqref{old}]
+Take $a=3/2$, $b=-1/2$. Then $F_b(n)=1/2$ and
+$F_a(n)=4n^2+8n+5/2$. Here $D_n=n(n+2)$ and
+\[
+ H=(2n^2+4n+1)(2n+1)(2n+3)\ge 8n^4 .
+\]
+Thus $1+y_1\le 1/(8n^4)$, while $1+y_2>1+x_1\ge 1/D_n$.
+It follows that $\Delta_1\ge 1/(6n^2)$ and
+$\varphi(y_1)\le 1/(2n^2)$. Hence $n\Delta_1/\varphi(y_1)\ge n/3$.
+\end{proof}
+
+\section{Angular separation}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Use $x=-\cos t$ for $0<t<\pi$, and let $t_j$ correspond to $y_j$.
+For $f(t)=p_n(-\cos t)$ the Jacobi equation \cite[\S4.2]{Szego} becomes
+\[
+ f''+Bf'+n(n+s+1)f=0,\qquad
+ B(t)=\frac{b-a+(s+1)\cos t}{\sin t}.
+\]
+The vector $(f,f'/n)$ never vanishes by uniqueness. Its continuous
+polar angle $\psi$ satisfies
+\[
+ \psi'=-n-(s+1)\cos^2\psi-B\sin\psi\cos\psi .
+\]
+On $[K/n,\pi-K/n]$ for sufficiently large fixed $K$, $|B|\le n$,
+so $\psi'\le -n/2$. A Gauss-zero-free interval in this strip has
+length at most $2\pi/n$, since a change of angle greater than $\pi$
+crosses a vertical direction. Adding the omitted end strips bounds
+every Gauss-zero-free interval by $(2K+2\pi)/n$, also when the strip
+is empty. Thus all successive $t_j$ differ by $O(n^{-1})$ by interlacing,
+and $t_1,\pi-t_{n+1}=O(n^{-1})$. This supplies the missing upper
+bounds on endpoint distances.
+
+For the lower bound, every Gauss angle lies in
+$[c/n,\pi-c/n]$ for some $c>0$, by $1+x_1\ge1/D_n$ and reflection.
+The same holds for the anti-Gauss angles by interlacing and
+\eqref{trap}, except possibly $t_1$ when $b=-1/2$ or $t_{n+1}$
+when $a=-1/2$. At most one exception occurs. Throughout this strip $|\psi'|\le Cn$. To separate the two types of zeros there,
+use the Jacobi differentiation identity \cite[Lemma 6.1]{DFLO}
+in monic normalization. Indeed, writing
+$B_n=4n(n+a)(n+b)(n+s)/(d^2(d^2-1))$ for the monic recurrence
+coefficient, the standard lowering formula reads
+\[
+ (1-x^2)p'_n=\frac{n(a-b-dx)}d p_n+(d+1)B_n p_{n-1}.
+\]
+Here the coefficient of $p_{n-1}$ follows by multiplying
+$2(n+a)(n+b)/d$ by the ratio $2n(n+s)/(d(d-1))$ of consecutive
+leading coefficients (degree $n-1$ over degree $n$).
+Substituting in $Q=(x-a_n)p_n-2B_n p_{n-1}$ gives
+\begin{align*}
+ Q(x)&=A(x)p_n(x)-\frac{2(1-x^2)}{d+1}p'_n(x),\\
+ A(x)&=\frac{(s+1)x}{d+1}-a_n+\frac{2n(a-b)}{d(d+1)} .
+\end{align*}
+Uniformly $A=O(n^{-1})$. At a nonexceptional $t_j$, therefore,
+\[
+ |f'(t_j)/n|=\frac{(d+1)|A(y_j)|}{2n\sin t_j}|f(t_j)|
+ \le C'|f(t_j)|.
+\]
+Its vector makes an angle bounded away from the vertical, whereas
+the intervening Gauss zero has vertical vector. Each successive pair
+has a nonexceptional member. Integrating the speed bound between
+that member and the Gauss zero proves $h=t_{j+1}-t_j\gtrsim n^{-1}$.
+
+Finally $\Delta_j=2\sin(h/2)\sin(t_j+h/2)$. The midpoint has
+distance at least $h/2$ from either end, and its sine differs from
+$\sin t_j$ by at most $h/2$. Thus its sine is comparable to
+$\sin t_j+h$, giving \eqref{law}. The only possible exceptional
+left member of a gap is $y_1$ when $b=-1/2$, as asserted.
+\end{proof}
+
+Interlacing still gives the same weak limiting distribution as for
+Gauss nodes. The failure concerns the scale at a single end of the mesh.
+
+\appendix
+\section{A direct recurrence proof of the obstruction}
+Here is a second proof for the explicit example, giving an independent
+way to isolate the exceptional root. It also describes the translation
+to the formal recurrence. Put $t=1+x$, $S_k(t)=p_k(t-1)/p_k(-1)$,
+$\delta_0=0$, $\delta_k=S_{k-1}-S_k$ for $k\ge1$. Define
+\[
+ u_k=\frac{2(k+1)(2k+3)}{(2k+1)(k+2)},\qquad
+ v_k=\frac{k(2k+3)^2}{(k+2)(2k+1)^2}.
+\]
+Then $S_0=1$ and
+\begin{equation}\label{normalized}
+ \delta_{k+1}=u_k t S_k+v_k\delta_k,\qquad S_{k+1}=S_k-\delta_{k+1}.
+\end{equation}
+In fact $S_1=1-3t$. For $k\ge1$, let $R_k=1/u_k$ and also
+$R_0=1/3$. These numbers equal $-p_{k+1}(-1)/p_k(-1)$.
+Dividing the monic recurrence by $p_{k+1}(-1)$ and subtracting
+its value at $t=0$ times $S_k$ gives \eqref{normalized}, since
+$B_k=(2k+3)(2k-1)/(4(2k+1)^2)$ and $v_k=B_k/(R_kR_{k-1})$.
+With $W=(n+1)(2n+1)(2n+3)$, equations \eqref{Q} and \eqref{cancel} yield
+\[
+ T_n(t)=\frac{Q(t-1)}{p_n(-1)}
+ =2R_n\delta_{n+1}(t)-(1/W+t)S_n(t).
+\]
+
+Suppose $0\le t\le1/(6n^2)$. For $0\le k\le n$,
+\[
+ 1-k(k+2)t\le S_k(t)\le1,\qquad
+ (2k+3)t/2\le\delta_{k+1}(t)\le(2k+3)t .
+\]
+Indeed the first bound ensures $S_k\ge1/2$. The second follows
+inductively from \eqref{normalized} and
+$u_k+v_k(2k+1)=2k+3$, starting with $\delta_1=3t$.
+Subtracting $\delta_{k+1}$ gives the next bound for $S_{k+1}$.
+For $n\ge3$, $t=n^{-4}$ belongs to the interval and
+\[
+ T_n(t)\ge ((2n+3)/3-n/4-1)t>0
+\]
+because $R_n\ge1/3$ and $1/W\le1/(4n^3)$. At zero $T_n$ is negative.
+
+There is only one zero in the interval. In fact for $x<y$ there,
+\[
+ \delta_{k+1}(y)S_k(x)-\delta_{k+1}(x)S_k(y)
+ \ge u_k(y-x)S_k(x)S_k(y).
+\]
+The difference between the two sides equals $v_k$ times the preceding
+cross difference, by $S_k=S_{k-1}-\delta_k$ for $k\ge1$.
+It vanishes at $k=0$, proving the inequality by induction. Thus
+$T_n(y)S_n(x)-T_n(x)S_n(y)\ge(y-x)S_n(x)S_n(y)>0$.
+For $n\ge4$ any larger root is separated from the least positive
+root by more than $1/(12n^2)$, while the proposed scale at the latter
+is at most $2/n^3$. This alone rules out a uniform upper constant.
+
+\begin{thebibliography}{9}
+\bibitem{DFR} P. D\'iaz de Alba, L. Fermo and G. Rodriguez,
+\emph{Solution of second kind Fredholm integral equations by means of Gauss
+and anti-Gauss quadrature rules}, Numer. Math. \textbf{146} (2020), 699--728.
+\href{https://doi.org/10.1007/s00211-020-01163-7}{doi:10.1007/s00211-020-01163-7}.
+\bibitem{DFLO} P. D\'iaz de Alba, L. Fermo, V. Loi and D. Occorsio,
+\emph{Lagrange interpolation processes based on the zeros of anti-Gauss
+Jacobi polynomials}, \href{https://arxiv.org/abs/2607.21714v1}{arXiv:2607.21714v1} (2026).
+\bibitem{Szego} G. Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed.,
+Amer. Math. Soc. Colloq. Publ. \textbf{23}, 1975.
+\end{thebibliography}
+\end{document}
