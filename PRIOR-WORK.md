@@ -38,10 +38,7 @@ not identify the core. All asymptotic claims have written proofs.
 
 ### Five gradient queries under Nesterov acceleration
 
-[Result](results/fgm-four/README.md)
-
-
-**Believed novel** · 19 December 2026 · Moderate confidence
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/fgm-four/README.md)
 
 [Yi Du, Scope, equations (2)–(5) and Table 1](https://arxiv.org/pdf/2608.26719v1#page=3)
 left the analytical values for horizons two through six open and gave
