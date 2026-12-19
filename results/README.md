@@ -115,6 +115,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Four gradient queries in Nesterov’s fast gradient method](fgm-three/README.md) | Exact worst-case minimum squared gradient after three updates in every dimension, with equality characterized on a rectangle of momenta. | Written · [Exact checks](fgm-three/check.py) · [Partial Lean](fgm-three/lean/submission/AstraLive/Solution.lean) · [Paper](fgm-three/paper.pdf) | [Believed novel](../PRIOR-WORK.md#four-gradient-queries) |
 | [Sharp joint bounds for proximal gradient descent](proximal-gradient/README.md) | All three starred mixed bounds in Taylor, Hendrickx and Glineur’s Table 2 and the sharp gap at prescribed residual for variable steps up to 1/L. | Written · [Partial Lean](proximal-gradient/lean/submission/AstraLive/Solution.lean) · [Paper](proximal-gradient/paper.pdf) | [Believed novel](../PRIOR-WORK.md#proximal-gradient-descent) |
 
 ## Convex geometry

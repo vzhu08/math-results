@@ -12,6 +12,26 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Four gradient queries
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Four gradient queries](results/fgm-three/README.md)
+
+[Du, Section 1 and Table 1](https://arxiv.org/pdf/2608.26719v1#page=13)
+left the analytical values at horizons two through six open. At three,
+the normalized Kim–Fessler upper bound rounds to 0.0625353814. Du's
+numerical estimate of 0.0427220648 did not certify the sharp constant.
+Du proved sharpness at one in every dimension and at horizons $N\ge7$
+when $d\ge N-4$.
+The indexed abstract of the [horizon-two result](https://ideosphere.ai/papers/fgm-queried-small)
+addresses two updates. We could not retrieve its full text.
+
+We believe the sharp value at three updates, its equality conditions and
+the extension to an entire rectangle of momenta are new. The integer
+weights give one certificate throughout the rectangle in every positive
+dimension. The Huber example and smooth convex interpolation are standard.
+This result concerns queried gradients only and leaves horizons four
+through six untreated.
+
 ### Large openings in Catch-Up
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Large openings](results/catch-up/README.md)

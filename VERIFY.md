@@ -1,5 +1,9 @@
 # Checking the results
 
+## Four gradient queries in Nesterov’s fast gradient method
+
+Run `python -B check.py` in [the three-update project](results/fgm-three/README.md#evidence-and-reproduction) for the momentum enclosures and the four rational corner checks. The [Lean lemma](results/fgm-three/lean/submission/AstraLive/Solution.lean) proves the minimum bound and equality criterion given the weighted inequality, row decomposition, nonnegative slack and kernel condition. The paper proves these hypotheses and gives an extremizer.
+
 ## Catch-Up
 
 In [the Catch-Up project](results/catch-up/README.md#verification), build the two independent Lean 4.36.0 projects with `lake build`. The main directory checks a conditional step forcing a larger deficit. The `model/` directory checks a table of 28 values. The full bounds and strategies have written arguments. Run `python -B endpoints.py`, `python -B verify.py` and `python -B three_pairs.py` from the project directory.
