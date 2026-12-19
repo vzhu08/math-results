@@ -1,0 +1,431 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\err}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\newcommand{\AAx}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\title[Sharp tails of Poisson sums]{Sharp tail constants for Poisson $U$-statistics\\
+and independent marks}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed
+and checked the arguments and prepared this manuscript. The theorems
+have written proofs.}
+\date{19 December 2026}
+\begin{abstract}
+For a fixed Poisson intensity we identify the leading logarithmic
+tail constant of a bounded signed $U$-statistic whose absolute
+marginals are bounded. The intensity space may have infinite
+measure. The constant is a supremum over probability densities on
+the feature space. In the moment expansion we retain the signs by
+summing together all factors that introduce no new vertices.
+For independent bounded marks on $r$-sets the conditional mean
+determines the leading term unless it vanishes identically.
+In the latter case the tail exponent changes from
+$t^{1/r}\log t$ to $t^{2/(r+1)}(\log t)^{r/(r+1)}$, with a sharp
+constant given by the conditional variance kernel. We give
+applications to compensated integrals and sparse graph edge counts.
+\end{abstract}
+\maketitle
+
+\section{The fixed-intensity problem}
+
+Let $\eta$ be a Poisson point process on a $\sigma$-finite space
+$(X,\mu)$. We distinguish occurrences of points, allowing atoms in
+$\mu$. For a real symmetric measurable kernel $f$ of order $r\ge1$
+put
+\[
+        U_f=\sum_{\{x_1,\ldots,x_r\}\subseteq\eta} f(x_1,\ldots,x_r),
+\]
+summing over unordered sets of $r$ distinct occurrences. Assume
+throughout that for some $B<\infty$,
+\begin{equation}\label{marg}
+ \left\|\int_{X^j}|f(\,\cdot\,,y)|\,d\mu^j(y)\right\|_\infty\le B,
+                   \qquad 0\le j\le r.
+\end{equation}
+The endpoints impose boundedness and integrability. The factorial
+moment formula ensures almost sure absolute summability.
+Define
+\begin{equation}\label{A}
+ \AAx(f)=\frac1{r!}\sup_g\left|\int_{X^r}
+       f(x_1,\ldots,x_r)\prod_{i=1}^r g(x_i)\,d\mu^r(x)\right|,
+\end{equation}
+where $g$ ranges over bounded probability densities supported on
+sets of finite measure. If $f$ is nonzero modulo $\mu^r$ then
+$\AAx(f)>0$. Indeed a zero supremum forces the integral polynomial
+to vanish on every positive combination of indicators of sets of
+finite measure. Taking the mixed coefficient and using symmetry
+gives zero integral on every finite rectangle, which suffices by
+$\sigma$-finiteness.
+
+\begin{theorem}\label{main}
+Let $f$ be nonzero and satisfy \eqref{marg}. Write $A=\AAx(f)$.
+As $t\to\infty$ and $m\to\infty$, respectively,
+\begin{align}
+ -\log\PP(|U_f|\ge t)&\sim\frac{A^{-1/r}}{r}\,t^{1/r}\log t ,
+       \label{tail}\\
+ \|U_f\|_m&\sim A\left(\frac{rm}{e\log m}\right)^r .
+       \label{moment}
+\end{align}
+The same holds after subtracting any fixed constant from $U_f$.
+\end{theorem}
+
+Bonnet and Gusakova \cite{BG} obtain concentration inequalities
+with the sharp order $t^{1/r}\log t$ for fixed intensity in their
+bounded regime. Their approach uses high centred moments. See also
+Adamczak and Kutek \cite{AK} for multilevel bounds and multiple
+integrals. Our question is the leading constant, including the
+effect of the signs of the kernel. The restriction \eqref{marg}
+is useful on spaces of infinite measure, where conditioning on
+the total number of points is unavailable. For a finite intensity
+space, the same constant is suggested by forcing many points with
+a prescribed empirical distribution. The main step is to show
+that this mechanism remains optimal in infinite volume.
+We use no limit in the intensity parameter.
+
+\section{Moment expansion by order of discovery}
+
+For almost every $(x_1,\ldots,x_v)$ and every
+$I\subseteq\{1,\ldots,v\}$ one has
+\begin{equation}\label{density}
+ \left|\sum_{\substack{E\subseteq I\\ |E|=r}} f(x_E)\right|
+     \le A |I|^r+C_r B |I|^{r-1}
+     \le (A+C_r B/v)v^r
+\end{equation}
+for $v\ge1$, interpreting an empty left side as zero. Here and
+below $x_E$ is the tuple indexed by $E$, taken in increasing order.
+To prove the inequality, work first on a finite-measure set.
+Approximate $f$ almost everywhere there by its averages on
+products of cells of common finite measurable partitions. Such
+partitions are obtained from approximation in $L^1$ by rectangle
+sums, passing to a subsequence. For this averaged kernel put
+probability $1/|I|$ on the normalized restriction of $\mu$ to
+the cell of each $x_i$, $i\in I$, and add these measures.
+The average of the kernel on $r$ independent draws of indices,
+with replacement, has absolute value at most $r!A$ by
+\eqref{A}. At most $\binom r2 |I|^{r-1}$ ordered tuples have
+repeated indices. Discard them at cost at most $B$ each and divide
+by $r!$. Pass to the limit on distinct index tuples and exhaust $X$.
+Null cells can be ignored.
+
+\begin{lemma}\label{growth}
+For positive even integers $m$ and a constant $C$ depending only
+on $B,A,r$,
+\begin{equation}\label{sum}
+ \E |U_f|^m
+ \le \sum_{v=r}^{rm}
+ v\big((A+C_r B/v)v^r\big)^m
+             v^{-v}(C m/v)^v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First restrict the process to a set of finite measure. Expand in
+ordered lists of $m$ unordered $r$-sets. Label the distinct vertices
+of the list in order of first appearance, temporarily ordering the
+new vertices within each factor. Equivalently sum over patterns on
+$[v]$ in which new indices at each step are the next consecutive
+ones. For a pattern introducing $j_i$ vertices at step $i$, the
+factorial moment formula gives the integral over $X^v$ restricted
+to the chosen region, with coefficient
+$\prod_i 1/j_i!$. Indeed every list of point occurrences has
+$\prod_i j_i!$ such orderings inside its batches of new vertices.
+Here $j_i$ may be zero and $\sum j_i=v$.
+
+Fix the $h$ steps with $j_i>0$, their sizes and their choices of
+old vertices. The remaining steps are unrestricted $r$-sets on the
+vertices seen by that time. Sum over these choices \emph{before}
+taking absolute values. The contribution of each such step is the
+signed sum in \eqref{density}. Subsequent choices do not depend on
+which old edges were used. Thus all $m-h$ steps together cost at
+most $D_v^{m-h}$ where $D_v=(A+C_rB/v)v^r$.
+For the other factors integrate their absolute product in reverse
+order of discovery. At each step all the coordinates first seen
+there are now free of later factors and absent from earlier ones.
+By \eqref{marg} the cost is at most $B^h$.
+
+The $h$ steps can be chosen in $\binom mh$ ways and their sizes
+in at most $r^h$ ways. Their choices of old indices number at most
+$\prod_{i:j_i>0}v^{r-j_i}=v^{rh-v}$. Dropping the reciprocal
+factorials gives a bound at each $v,h$ of
+\[
+       \binom mh r^h v^{rh-v} B^h D_v^{m-h}
+       \le D_v^m v^{-v}(C m/v)^h ,
+\]
+since $v/r\le h\le v$ and $D_v\ge A v^r$. Take $C\ge r$ so
+the last base is at least one. Sum over at most $v$ choices of
+$h$, then apply Fatou's lemma along an exhaustion of $X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $\delta>0$. Bounded $v$ in \eqref{sum} contribute at most a
+bounded $m$th root by retaining $h\le v$. At all sufficiently large
+$v$ replace $A+C_rB/v$ by $A+\delta$. Up to a polynomial factor
+outside the exponential the remaining sum is bounded by
+$(A+\delta)^m$ times the exponential of the maximum of
+\[
+       \Phi(v)=rm\log v+v\log(Cm)-2v\log v.
+\]
+This is strictly concave. Its critical point satisfies
+$rm/v=2\log v+2-\log(Cm)$ and hence
+$v_*\sim rm/\log m$, by testing $(1\pm\eps)rm/\log m$.
+At that point $\Phi(v_*)=rm\log v_*-rm+2v_*$. Thus
+\[
+ \limsup_{m\to\infty}
+ \frac{\|U_f\|_m}{(rm/(e\log m))^r}\le A ,
+\]
+first for even integers by letting $\delta\downarrow0$, then for all
+real $m$ by monotonicity. Put $u=(t/A)^{1/r}$. Markov's inequality
+with $m\sim u\log u/r$ gives
+$\log\PP(|U_f|\ge t)\le-(1-o(1))u\log u$.
+
+For the reverse inequality fix $0<a<A$ and choose $g$ in \eqref{A}
+with value strictly greater than $a$. Let $D$ support $g$ with
+$\mu(D)<\infty$. Force $n$ points in $D$ and consider the auxiliary
+experiment with their locations iid of density $g$, leaving the
+outside process unchanged. Under this experiment the internal
+$U$-statistic divided by $n^r$ converges in probability to
+$\int f\prod_i g(x_i)\,d\mu^r/r!$. Indeed disjoint tuples are
+independent and overlapping pairs number $O_r(n^{2r-1})$. All
+remaining terms together have expected absolute contribution
+$O_{r,B}(1+n^{r-1})$ by \eqref{marg}, grouping them by their inside
+indices and integrating the outside points first. Thus
+$|U_f|\ge a n^r$ with probability tending to one. Returning to the
+original process costs at most the inverse of the factor
+\[
+              \frac{\exp(-\mu(D))}{n!\,\|g\|_\infty^n}
+\]
+in probability, by the Poisson formula for exactly $n$ points.
+More explicitly the original probability is at least this factor
+times the auxiliary probability. Take $n=\lceil(t/a)^{1/r}\rceil$
+and then $a\uparrow A$ to get \eqref{tail}. Taking
+$n\sim rm/\log m$ in the same lower bound and using
+$\|U_f\|_m\ge a n^r\PP(|U_f|\ge an^r)^{1/m}$ gives
+\eqref{moment}. Fixed translations do not affect either asymptotic.
+\end{proof}
+
+\begin{corollary}\label{chaos}
+Let $f\ne0$ modulo $\mu^r$ satisfy \eqref{marg}. Its order-$r$
+compensated Poisson multiple integral in the ordered-tuple convention
+has the same two asymptotics with $A$ replaced by $r!A$. A zero
+kernel gives an identically zero integral.
+\end{corollary}
+\begin{proof}
+Expand the compensated integral in factorial measures as in
+\cite{AK}. Its leading term is $r!U_f$. Every other term is a
+constant multiple of a lower-order statistic whose kernel is obtained
+by integrating $f$ in one or more variables. They satisfy the
+corresponding absolute marginal bounds. Their $L^m$ norms are
+$o((m/\log m)^r)$ and the probability that any exceeds a fixed
+positive fraction of $t$ is negligible on the scale of
+\eqref{tail}. Apply the triangle inequalities in both directions,
+letting the fraction tend to zero. The same argument treats arbitrary
+fixed combinations of lower-order terms with these bounds.
+\end{proof}
+
+\section{Independent marks on the tuples}
+
+Let $r\ge2$. Given $\eta$, let the marks $Y_E$ on unordered $r$-sets
+of its occurrences be independent, determined in law by a symmetric
+measurable probability kernel in their locations. Assume
+$|Y_E|\le b<\infty$ and that $x\mapsto\E(|Y_E|\mid x_E=x)$
+satisfies \eqref{marg}. Let $f$ be the conditional mean kernel
+and $h$ the conditional variance kernel. Both satisfy \eqref{marg}.
+Set
+\[
+              Z=\sum_E Y_E,\qquad V=\sum_E h(x_E)=U_h .
+\]
+The sum of absolute marks is finite almost surely by the factorial
+moment formula. We use marks independent across tuples given the
+points, as with independent edges in a random connection model.
+Shared random marks on the vertices do not in general have this
+property.
+
+\begin{theorem}\label{marked}
+If $f$ is nonzero, \eqref{tail} holds for $Z$ with $A=\AAx(f)$.
+If $f=0$ almost everywhere and $h$ is nonzero, put $H=\AAx(h)$.
+Then for each sign,
+\begin{equation}\label{center}
+ -\log\PP(\pm Z\ge t)\ \sim\
+ \frac{2}{r}\left(\frac{r(r+1)}{4H}\right)^{1/(r+1)}
+ t^{2/(r+1)}(\log t)^{r/(r+1)}.
+\end{equation}
+The same equivalent holds with $|Z|$ in place of $\pm Z$.
+\end{theorem}
+
+\begin{proof}
+It suffices to analyze $Z-U_f$ when $h$ is nonzero. Otherwise
+$Z=U_f$ almost surely. The centred marks have absolute value at most
+$2b$. Given $\eta$ let $K(\theta)$ be the log moment generating
+function of their sum. For small $|\theta|$, uniformly in the
+locations,
+\begin{equation}\label{tilt}
+ K(\theta)=\tfrac12\theta^2 V+O_b(|\theta|^3 V),\quad
+ K'(\theta)=\theta V+O_b(\theta^2 V),\quad
+ K''(\theta)=V(1+O_b(|\theta|)).
+\end{equation}
+Indeed the second derivative for a single mark is its variance
+under the exponential tilt. The density of that tilt lies between
+$e^{-4b|\theta|}$ and $e^{4b|\theta|}$. Minimize the second moment
+about an arbitrary constant to compare the variances, then
+integrate twice. These bounds are summable since $V$ is finite.
+One may first work with finitely many marks and pass to the limit
+using the conditional exponential bound also at $2\theta$.
+
+Write
+\[
+            s=(t^2/\log t)^{1/(r+1)},\qquad R=s\log t .
+\]
+Then $s^r/t\to\infty$ and $t^2/s^r=R$. By Theorem~\ref{main},
+for every fixed $y>0$,
+\begin{equation}\label{Vtail}
+ \lim_{t\to\infty} -R^{-1}\log\PP(V\ge y s^r)
+           =J(y):=\frac{2}{r+1}(y/H)^{1/r}.
+\end{equation}
+For either sign let $X=\pm(Z-U_f)$, with \eqref{tilt} for the
+chosen sign. When $V\le y s^r$, Chernoff's inequality at
+$\theta=t/(ys^r)$ gives the uniform conditional bound
+$\PP(X\ge t\mid\eta)\le\exp(-(1+o(1))R/(2y))$.
+
+Partition a fixed interval $[a,c]\subset(0,\infty)$ into finitely
+many pieces. On $y_1\le V/s^r\le y_2$ the two costs add to at least
+$J(y_1)+1/(2y_2)+o(1)$ in units of $R$. Below $a$ use just the
+conditional bound, and above $c$ just \eqref{Vtail}. Refining the
+partition and sending $a\downarrow0$, $c\uparrow\infty$ yields
+\[
+      \liminf -R^{-1}\log\PP(X\ge t)
+              \ge \inf_{y>0}\left(J(y)+\frac1{2y}\right).
+\]
+
+For the reverse bound use $ys^r\le V\le 2ys^r$, which has cost
+$J(y)$ by strict increase in \eqref{Vtail}. Tilt with
+$\theta=(1+\epsilon)t/V$, $0<\epsilon<1/2$. By \eqref{tilt}
+the new conditional mean is $(1+\epsilon+o(1))t$ and the variance
+is $O(V)=o(t^2)$. Hence $[t,(1+2\epsilon)t]$ has tilted probability
+$1-o(1)$ uniformly on this range of $V$. Removing the tilt gives
+conditional probability at least
+\[
+ (1-o(1))\exp\{K(\theta)-\theta(1+2\epsilon)t\}
+ \ge \exp\left\{-\frac{R}{2y}(1+O(\epsilon)+o(1))\right\}.
+\]
+Let $\epsilon\downarrow0$ and optimize. Writing $y=Hd^r$, the
+minimum of $2d/(r+1)+1/(2Hd^r)$ occurs at
+$d^{r+1}=r(r+1)/(4H)$ and equals $2d/r$. This proves
+\eqref{center} for the residual. When $f$ is nonzero the residual
+tail at every fixed fraction of $t$ is negligible on the scale of
+\eqref{tail}, since $2/(r+1)>1/r$. The triangle inequalities
+complete the proof.
+\end{proof}
+
+\section{Reading a graph parameter from a scalar tail}
+
+Consider a simple graphex at time one in the notation of
+\cite{BCCL}. Its core has Poisson features of intensity $\mu$,
+with conditionally independent edges of probabilities $W(x,y)$.
+Each feature $x$ also has an independent private star of
+$\Poi(S(x))$ leaves, and there are $\Poi(I)$ independent disjoint
+edges. Write $T$ for the total edge count. Assume $W$ and $S$
+are integrable with bounded marginals, meaning that
+$S(x)+\int W(x,y)\,d\mu(y)$ is essentially bounded.
+
+\begin{corollary}\label{graph}
+If $W\ne0$ modulo null sets and
+$Q=\sup_g\int W(x,y)g(x)g(y)\,d\mu(x)d\mu(y)$, then
+\begin{equation}\label{graphform}
+       -\log\PP(T\ge t)\sim (2Q)^{-1/2}\sqrt{t}\log t.
+\end{equation}
+For $W$ taking values in $\{0,1\}$ almost everywhere, the law of
+$T$ determines the largest clique size of positive density in the
+core, with infinity allowed.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{marked} to the independent Bernoulli marks,
+with $\AAx(W)=Q/2$. The other edges together have finite exponential
+moments of all positive orders. Indeed their log moment generating
+function at $z$ is
+\[
+ I(e^z-1)+\int(\exp(S(x)(e^z-1))-1)\,d\mu(x),
+\]
+finite by boundedness and integrability of $S$. They are nonnegative
+and their tail at any fixed fraction of $t$ is negligible in
+\eqref{graphform}. This also distinguishes an absent core.
+
+Now suppose $W$ is nonzero and takes only the values zero and one. Let $\omega$
+be the supremum of integers $j\ge2$ for which the set of $j$-tuples
+with all pair values one has positive measure. We claim
+$Q=1-1/\omega$, with $1/\infty=0$. For each such $j$ place equal
+mass on the $j$ cells at a typical clique tuple, as in the proof
+of \eqref{density}. Let the partition refine. The distinct indices
+give at least $1-1/j$ in the limit, since all terms are nonnegative.
+For finite $\omega$, sample $n$ independent points from any
+density $g$ in \eqref{A}. The graph on the $n$ indices contains
+no $(\omega+1)$-clique almost surely. Its expected edge count is
+at most $(1-1/\omega)n^2/2$ by Tur\'an's theorem. Divide by
+$\binom n2$ and let $n\to\infty$.
+\end{proof}
+
+For a nonempty complete bipartite graphon on two finite parts
+of positive measure, $Q=1/2$. Thus the unsigned edge tail has
+constant one in \eqref{graphform}. Assigning independent fair signs
+to its edges instead gives $H=1/4$ and
+\[
+       -\log\PP(Z\ge t)\sim 6^{1/3}t^{2/3}(\log t)^{2/3}.
+\]
+Both constants are independent of the two part sizes. The bounded
+marginal condition is important. For example a star intensity
+$S(x)=x^{-1/2}$ on $(0,1)$ has finite integral but a probability
+of order $t^{-2}$ of a centre with rate at least $2t$. Such a term
+can mask the core entirely at the scale of \eqref{graphform}.
+
+The conditional mean in Theorem~\ref{marked} is required to vanish
+as a kernel for the second regime. Subtracting the unconditional
+mean of the observed statistic has no such effect. For signed
+kernels the general statement identifies the absolute tail. It
+does not assign a separate sharp constant to a direction that
+cannot attain the absolute supremum in \eqref{A}.
+
+\begin{thebibliography}{9}
+\bibitem{AK}
+R.~Adamczak and D.~Kutek,
+\emph{Exponential inequalities and laws of the iterated logarithm
+for multiple Poisson--Wiener integrals and Poisson $U$-statistics},
+\href{https://arxiv.org/abs/2408.04090}{arXiv:2408.04090}.
+\bibitem{BG}
+G.~Bonnet and A.~Gusakova,
+\emph{Concentration inequalities for Poisson $U$-statistics},
+Electron. J. Probab. \textbf{31} (2026), paper 132.
+\href{https://doi.org/10.1214/26-EJP1577}{Journal version},
+\href{https://arxiv.org/abs/2404.16756}{arXiv:2404.16756}.
+\bibitem{BCCL}
+C.~Borgs, J.~T.~Chayes, H.~Cohn and L.~M.~Lov\'asz,
+\emph{Identifiability for graphexes and the weak kernel metric},
+\href{https://arxiv.org/abs/1804.03277}{arXiv:1804.03277}.
+\end{thebibliography}
+\end{document}
