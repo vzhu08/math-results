@@ -1,5 +1,17 @@
 # Checking the results
 
+## Local maximum principles at a stencil interface
+
+Run `python -B check.py` in [the stencil project](results/stencil-interface/README.md#the-result). Rational arithmetic checks three inverse columns and a compact witness of mass −4 and first moment zero. The paper proves the criterion and the planar obstruction.
+
+## Gaussian weights at Chebyshev points
+
+Run `python -B signs.py` in [the quadrature project](results/hermite_fejer/README.md#evidence). Exact integer and rational bounds cover 4,005 weights in each family and bracket both critical zeros. The paper treats the tail and rules out a return to simultaneous positivity.
+
+## Deterministic block gradient complexity
+
+Run `python -B check.py` in [the block gradient project](results/cyclic-blocks/README.md#verification) to test 54 fixed-row cases and 270 finite adaptive transcripts. The paper proves the universal lower bound and the dimension estimate.
+
 ## Sharp reaction bound
 
 Run `python -B check.py` with Python 3.8 or later and assertions enabled in [the reaction project](results/sharp-reaction/README.md#method-and-evidence). Exact arithmetic checks 388 squares, 72 cubic signs, 1,705 scalar intervals, two tail intervals and a negative witness. The reduction and the all-degree argument are written.

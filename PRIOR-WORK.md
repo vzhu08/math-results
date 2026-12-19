@@ -12,6 +12,57 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Stencil interface
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/stencil-interface/README.md)
+
+[Brandt (1973), p. 688](https://doi.org/10.1090/S0025-5718-1973-0329289-6)
+asks about second-order difference operators elliptic in the sense of Thomée.
+His [Proposition 4.8, pp. 707–708](https://www.wisdom.weizmann.ac.il/~achi/LOP13.pdf#page=25)
+gives a positive planar result for a particular stencil under a variation restriction that permits some jumps.
+[Weynans, Section 5](https://www.math.u-bordeaux.fr/~lweynans/RR8872.pdf#page=25)
+discusses this approach in the study of interfaces.
+Exponential decay of the inverse is classical, as in [Demko, Moss and Smith](https://doi.org/10.1090/S0025-5718-1984-0758197-9).
+
+We believe the two-moment classification on the line and the sharp single-interface threshold are new.
+The planar example uses a different stencil and discontinuous row coefficients.
+It rules out a principle based on uniform frozen-symbol ellipticity alone.
+The original regularity assumptions and the continuous-coefficient planar question remain separate.
+
+### Gaussian weights at Chebyshev points
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Sharp positivity intervals](results/hermite_fejer/README.md)
+
+[Gautschi (1997), Section 3.3, p. 112](https://www.cs.purdue.edu/homes/wxg/selected_works/section_07/152.pdf) conjectured all-order positivity for the truncated Gaussian at Chebyshev points of the first and second kind for sufficiently short intervals. He already proved the negative sign at the largest first-kind node for order three and length two (pp. 111–112). His numerical evidence included second-kind positivity at length two through order forty. We believe the all-order proofs, identification of the first vanishing weights at orders three and four, and exclusion of any subsequent interval of simultaneous positivity are new. Classical unweighted Fejér positivity and the Jacobi conjectures in Section 4 do not cover this density.
+
+### Deterministic block gradient complexity
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/cyclic-blocks/README.md)
+
+[Kamri, Hendrickx and Glineur](https://arxiv.org/pdf/2507.20773v2#page=17)
+asked in Conjecture 5.2 whether full cyclic methods of the form (8) can beat the inverse-linear rate.
+They reported a numerical fit near exponent 1.47 for two blocks.
+[Fercoq and Richtárik](https://arxiv.org/pdf/1312.5799#page=10) already
+imply the upper bound. With one summand, all blocks sampled and no
+regularizer, Theorem 1 gives $v_b=pL_b$. Algorithm 1 reads every partial
+at the same point with predetermined coefficients. These calls can be
+serialized in cyclic order. Theorem 3, equations (26)–(27), gives the
+claimed upper bound with no initial objective term.
+[Kamri and coauthors](https://arxiv.org/pdf/2507.16675v2#page=27) studied
+specific coordinate descent updates. Their Theorem 3.2 and Remark 3.2
+allow deterministic block choices within that model. [Sun and Ye,
+Theorem 3.1](https://arxiv.org/pdf/1604.07130#page=10) analyze cyclic
+coordinate descent on quadratics. Neither allows arbitrary adaptive
+query points and output in its lower bound.
+[A-CODER](https://arxiv.org/pdf/2303.16279#page=4) already accelerates a
+cyclic method with a different update and smoothness description.
+[Woodworth and Srebro](https://arxiv.org/pdf/1605.08003#page=4) used
+rounds of hidden information for finite sums. Their oracle supplies
+information on a component function. Here the replies must all come from
+one coordinate-smooth objective. We believe the sharp joint order for this
+block oracle, in particular the lower bound against adaptive deterministic
+queries, is new. We claim no priority for cyclic acceleration or the upper bound.
+
 ### Sharp reaction bound
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/sharp-reaction/README.md)
