@@ -12,6 +12,18 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Jacobi anti-Gauss spacing
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Jacobi anti-Gauss nodes](results/anti-gauss/README.md)
+
+[Díaz de Alba, Fermo and Rodriguez](https://doi.org/10.1007/s00211-020-01163-7) give strict interlacing in (23) and pose the spacing conjecture after (26). [Díaz de Alba, Fermo, Loi and Occorsio](https://arxiv.org/pdf/2607.21714v1) assert the comparison in Proposition 3.2 under strict inequalities. Their endpoint estimate (6.6) loses a cancellation at the exponent −1/2. [Related interpolation work](https://www.sciencedirect.com/science/article/pii/S0893965926002831) gives kernel and barycentric representations. We believe the strictly interior counterexample, the exact fourth-order endpoint scale and the uniform corrected law for the full strict class in the note are new. We found no matching correction in the literature and registry searches. The ordinary weak limit and the underlying Jacobi identities are classical.
+
+### Degree thirteen on the square
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Degree thirteen on the square](results/square13/README.md)
+
+[Zaidi, version 1, 7 December 2026](https://doi.org/10.20944/preprints202612.0607.v1), Proposition 9.2, Table 11 and Conclusions, gives a verified 36-node construction and a conditional minimum. The three outstanding 32- and 33-node systems required deterministic exclusion. We believe the unconditional lower bound and the reduction to quotient dimensions nine and four are new. We found no earlier proof covering these three cases. The [original data](https://github.com/abdelhamidzaidi/mineur-cubature-square) and the separate rational contraction check support attainment. Existence at 36 was known. Rules invariant only under coordinate sign changes do not answer this question. This comparison does not claim the positive closed-square minimum.
+
 ### Proximal gradient descent
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Joint bounds and sharp boundary](results/proximal-gradient/README.md)
