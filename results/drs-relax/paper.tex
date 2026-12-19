@@ -1,0 +1,183 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\Vert #1\Vert}
+\DeclareMathOperator{\prox}{prox}
+\raggedbottom
+\begin{document}
+\title[Sharp relaxation for Douglas--Rachford splitting]{The sharp relaxation interval for the last objective value in Douglas--Rachford splitting}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified the problem, developed and reviewed the argument, performed the symbolic checks and drafted this paper.}
+\date{December 19, 2026}
+\begin{abstract}
+We prove the conjectured sharp objective bound for relaxed Douglas--Rachford splitting up to and including the golden ratio. The proof stops a known energy comparison before its last few applications. A weighted displacement estimate handles arbitrarily long final blocks at small relaxation. For larger relaxations, explicit interpolation weights certify blocks of two or three evaluations.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Let $f$ be convex and differentiable on $\R^d$ with $L$-Lipschitz gradient, and let $g$ be proper, closed and convex. Set $F=f+g$, $U(z)=z+\gamma\nabla f(z)$ and
+\[
+ E_t(w,z)=F(z)+\frac{\norm{w-U(z)}^2}{4\gamma t}.
+\]
+For $\gamma>0$ and constant relaxation $\lambda>0$, consider
+\[
+ x_i=\prox_{\gamma f}(w_i),\quad
+ y_i=\prox_{\gamma g}(2x_i-w_i),\quad w_{i+1}=w_i-\lambda(x_i-y_i).
+\]
+Here $\prox_{\gamma f}(w)$ minimizes $\gamma f(x)+\norm{x-w}^2/2$.
+
+\begin{theorem}
+If $\gamma L\le H_*:=2\sqrt2-1$ and $0<\lambda\le\varphi:=(1+\sqrt5)/2$, then for every $N\ge1$ and $z\in\operatorname{dom}g$,
+\begin{equation}\label{goal}
+ F(y_N)\le E_{1+(N-1)\lambda}(w_1,z).
+\end{equation}
+Equality is possible for every $N$ and every initial radius. No larger constant relaxation has this property for all $N$.
+\end{theorem}
+
+At a minimizer $z$, $U(z)$ is the corresponding fixed point, so this proves Conjecture 2 of Abbaszadehpeivasti and Zamani \cite{AZ}, including both limiting parameter values. Liu and Hu \cite[Theorem 5]{LH} proved the comparator bound for schedules in $[15/16,25/16]$ and asked about the remaining constant relaxations. We use their result on that interval. We make no assertion about arbitrary schedules outside it.
+
+Their sharp examples also apply here. Write $T=1+(N-1)\lambda$. With $w_1=R\ge0$, $f=0$, $g(u)=R|u|/(2\gamma T)$ and $z=0$, the second prox subtracts $R/(2T)$ from the state to give $y_i$, so $y_N=R/2$. Conversely, for $\lambda>\varphi$ take $\gamma=w_1=1$, $f=0$, $z=0$ and $g(u)=u_++(\lambda-1)(-u)_+/2$. Then $y_1=0$, $y_2=-(\lambda-1)/2$ and $4F(y_2)=(\lambda-1)^2>1/(1+\lambda)$.
+\clearpage
+\vspace*{1.0em}
+\section{Where to stop the energy comparison}
+\begin{proof}[Proof of the energy comparison]
+At any comparator $z$ translate the variable by $z$, replace $f$ by
+$\gamma(f(z+\cdot)-f(z)-\ip{\nabla f(z)}{\cdot})$ and $g$ by the corresponding scaled difference with the opposite tilt. Subtract $U(z)$ from each state. The proximal optimality conditions give the same iteration with $\gamma=1$, and now $z=0$, $f(0)=g(0)=0$, $\nabla f(0)=0$. The comparison scales by $\gamma$. Write
+\[
+ a=\nabla f(x),\quad p=x-y,\quad b=p-a\in\partial g(y),\quad w=x+a.
+\]
+We use the smooth convex interpolation inequality, for $H\ge H_*$,
+\[
+ I_H(u,v):=f(u)-f(v)-\ip{\nabla f(v)}{u-v}
+ -\frac{\norm{\nabla f(u)-\nabla f(v)}^2}{2H}\ge0.
+\]
+Indeed, subtract the tangent at $v$ and take a gradient step of length $1/H$ from $u$ on the resulting nonnegative function.
+
+To remove one evaluation with $t$ units of weight left, put $J=2t$, $q=J+2\lambda$, $k=J/q$, $r=2J\lambda/(J+\lambda)$ and $D=1-\lambda^2/(J+\lambda)$. We use $H=183/100$. As in \cite[eq.~(6)]{LH}, for $t\ge1$ the comparison
+\[
+ E_t(w-\lambda p,z^+)\le E_{t+\lambda}(w,z),\qquad
+ z^+=z+\lambda(y-z)/(q-1)
+\]
+holds if the following matrix is positive semidefinite:
+\[
+ K=\begin{pmatrix}
+ k-(1-\lambda)^2 & k-D & D\\
+ k-D & k-1+r/H & 1-r/H\\
+ D & 1-r/H & -1+r/H+J(1+2/\lambda)/H
+ \end{pmatrix}.
+\]
+Indeed, in normalized coordinates put $u=\lambda y/(q-1)$, $v=x-qu/\lambda$ and $c=\nabla f(u)$. Convexity gives $g(u)\le\ip b u$ since $u\in[0,y]$. Use this in $2J$ times the right minus left side and subtract
+\[
+ r[I_H(x,u)+I_H(u,x)]+2J(1+1/\lambda)I_H(0,u)+(2J/\lambda)I_H(u,0).
+\]
+Expansion gives precisely the form $K$ on $(v,a,c)$.
+
+\end{proof}
+Section~\ref{arithmetic} verifies positivity for $J$ at least the listed threshold. With $m+1$ evaluations still to do, remove the first when $m\ge1$ and $J=2+2(m-1)\lambda$ meets the threshold. Iterate at the new comparator. The last column follows by stopping at the first failure or at $m=0$.
+\[
+\begin{array}{ccc}
+\toprule
+\lambda & \text{threshold} & \text{remaining block}\\
+\midrule
+(0,1/3] & 413/100-2\lambda & m\lambda<213/200\\
+{}[1/3,1/2] & 2+4\lambda & m\le2\\
+{}[1/2,15/16] & 2+2\lambda & m\le1\\
+{}[25/16,\varphi] & 5 & m\le1\\
+\bottomrule
+\end{array}
+\]
+Thus it suffices to prove \eqref{goal} for these blocks, restarting the index at one.
+\newpage
+
+\section{A displacement estimate for small relaxation}
+Set $s=m\lambda$, $T=1+s$, $p_i=x_i-y_i$ and $p=p_{m+1}$. Define
+\[
+ \Delta_i=p_i-p_{i+1},\qquad
+ D_0=\lambda\sum_{i=1}^m(p_i-p)=\lambda\sum_{i=1}^m i\Delta_i.
+\]
+The map $w\mapsto p(w)$ is firmly nonexpansive. Indeed it equals $(I-R_g R_f)/2$ with $R_f=2\prox_f-I$ and similarly for $g$. Each reflection is nonexpansive by monotonicity of the subdifferential. Consequently
+$\ip{\Delta_i}{p_{i+1}}\ge(1/\lambda-1)\norm{\Delta_i}^2$.
+Since $p_{i+1}=p+\sum_{j>i}\Delta_j$, summation yields
+\[
+ \ip{D_0}p\ge\lambda\left[
+ (1/\lambda-1/2)\sum_i i\norm{\Delta_i}^2
+ -\tfrac12\sum_{i,j}\min(i,j)\ip{\Delta_i}{\Delta_j}\right].
+\]
+The matrix with entries $\min(i,j)/\sqrt{ij}$ has squared Frobenius norm
+$m+2\sum_{j=1}^m\sum_{i<j}i/j=m(m+1)/2\le(3m+1)^2/16$.
+Apply its norm bound to $(\sqrt{i}\Delta_i)_i$ and use
+$\norm{D_0}^2\le\lambda^2m(m+1)\sum_i i\norm{\Delta_i}^2/2$. For $m>0$ this gives
+\[
+ \ip{D_0}p\ge\kappa\norm{D_0}^2,\qquad
+ \kappa=\frac{2-3s/4-5\lambda/4}{s(s+\lambda)}
+\]
+whenever the numerator is positive.
+
+In the last evaluation write $w_{m+1}=(T+1)p+v$, so $w_1=2Tp+v+D_0$. Use $a,x,y,b$ for the last evaluation and put $c=\nabla f(y)$, $B=1/(T+1)$. From $\norm{w_1}^2/(4T)-F(y)$ subtract
+\[
+ I_{H_*}(0,x)+BI_{H_*}(x,0)+TB I_{H_*}(x,y)+BI_{H_*}(0,y)
+ +\ip b y-g(y).
+\]
+Using $y=Tp+v-a$ gives the remainder
+\[
+ \frac{\norm{v+D_0}^2}{4T}+\ip p{D_0}-B\ip c v+
+ B(1-T/H_*)\ip a c+\frac{\norm a^2}{H_*}+\frac{\norm c^2}{2H_*}.
+\]
+Complete squares in $a$ and $v$, then use the displacement bound and minimize in $D_0$. The result is bounded below by
+\[
+ B^2\norm c^2\left[\frac{(T+1)^2}{2H_*}
+ -\frac{(H_*-T)^2}{4H_*}-T-\frac1{4\kappa}\right]
+ =B^2\norm c^2\left[\frac{s(6-2H_*+s)}{4H_*}-\frac1{4\kappa}\right].
+\]
+For $m=0$ omit the last term since $D_0=0$. Otherwise it suffices that
+\[
+ (6-2H+s)(2-3s/4-5\lambda/4)-H(s+\lambda)\ge0,\qquad H=183/100.
+\]
+This concave quadratic in $s$ decreases with $\lambda$ at fixed $s$. It is positive at both endpoints of $[0,213/200]$ for $\lambda=1/3$, and at both endpoints of $[0,1/2]$ after setting $\lambda=s$. This proves the first row, the second for $m\le1$, and all one-evaluation cases.
+\newpage
+\section{Certificates for the remaining blocks}\label{arithmetic}
+Put $n=m+1$, $T=1+(n-1)\lambda$ and $H=183/100$. In the ordered variables
+$(w_1,a_1,b_1,\ldots,a_n,b_n,c)$ form the linear expressions
+\[
+ x_i=w_i-a_i,\quad y_i=x_i-a_i-b_i,\quad w_{i+1}=w_i-\lambda(a_i+b_i).
+\]
+The smooth nodes are $(0,0),(x_i,a_i)_{i=1}^n,(y_n,c)$ with $c=\nabla f(y_n)$. The nonsmooth nodes are $(0,0),(y_i,b_i)_{i=1}^n$. Index each list from zero. For each distinct ordered pair $(i,j)$ within one list take the inequality
+\[
+ h(u_i)-h(u_j)-\ip{d_j}{u_i-u_j}
+ -\delta\norm{d_i-d_j}^2/(2H)\ge0,
+\]
+where $(u_i,d_i)$ denotes a node, $h=f,g$ respectively and $\delta=1,0$ respectively. Omit $j=0$ in the second list. Subtract a weighted sum from $\norm{w_1}^2/(4T)-F(y_n)$. Require incoming minus outgoing weight at each nonzero index to equal one at the final index of each list and zero elsewhere. This cancels all function values. Call the matrix of twice the remaining form $M$ and impose
+\[
+ M(2T,0,1,\ldots,0,1,0)^\top=0.
+\]
+Prescribe weights for $i\ge2$ in list order, then lexicographic pair order. For the two blocks below interpolate the integer vectors affinely in $\lambda$ between the given endpoints and divide by $1000$.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$n$ & $\lambda$ & Endpoint vector\\
+\midrule
+2 & $1/2$ & $214,337,715,74,70,119,285$\\
+  & $15/16$ & $119,247,851,87,96,188,247$\\
+3 & $1/3$ & $105,237,220,43,141,133,234,730,65,40,59,119,190,332,117,222$\\
+  & $1/2$ & $98,231,255,59,97,131,225,799,64,52,73,163,195,345,110,200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=2$ on $[25/16,\varphi]$ prescribe instead
+\[
+ \left(0,\frac{47\lambda-53}{50(2\lambda+1)},\frac{29(\lambda+1)}{25(2\lambda+1)},0,\frac3{50},\frac1{10},0\right).
+\]
+Solve the linear system omitting the $w_1,b_n$ null equations. The determinant has constant nonzero sign, both omitted identities hold, and all weights are nonnegative. Delete row and column one of $M$ using the null vector. All leading minors are positive in the first two cases. In the last case divide minors four and five by $1+\lambda-\lambda^2$ before testing. Positivity of the quotients gives the result below $\varphi$, then continuity gives semidefiniteness at $\varphi$.
+
+For reproducibility, \texttt{check.py} verifies these finite arithmetic statements and the three leading minors of $K$ in each row. Replace $\varphi$ by $81/50$ in the sign tests. Substitute $J=J_{\min}+y$ when applicable. For each numerator and denominator of degree $d$ in $\lambda$ on $[a,b]$, substitute $\lambda=(a+bx)/(1+x)$ and multiply by $(1+x)^d$. All nonzero coefficients in $x,y$ are positive after choosing the determinant sign. The terms independent of $y$ give strict positivity for $x>0$. The included endpoints pass directly at $y=0$. This completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{AZ} H. Abbaszadehpeivasti and M. Zamani, \emph{On the convergence rate of the Douglas--Rachford splitting algorithm}, \href{https://arxiv.org/abs/2509.06676v2}{arXiv:2509.06676v2}, 2025.
+\bibitem{LH} K. Liu and J. Hu, \emph{Sharp last-iterate objective bounds for Douglas--Rachford splitting}, \href{https://arxiv.org/abs/2612.01305v1}{arXiv:2612.01305v1}, 2026.
+\end{thebibliography}
+\end{document}
