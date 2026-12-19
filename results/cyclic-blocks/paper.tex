@@ -1,0 +1,146 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\Vert #1\Vert}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\title[Deterministic block gradients]{The sharp order of deterministic block gradient complexity under coordinate smoothness}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified the problem, developed and reviewed the proof, tested transcripts and drafted this paper.}
+\date{December 19, 2026}
+\begin{abstract}
+After $K$ cycles over $p$ blocks, the optimal worst-case objective gap for full fixed-step cyclic methods is of order $pR^2/K^2$ under an initial weighted distance bound $R$. The upper estimate answering Conjecture 5.2 of Kamri, Hendrickx and Glineur follows from the full-sampling case of APPROX. Our contribution is a matching lower bound. The lower bound holds even if a deterministic method chooses both the query point and block adaptively and sees function values. A quadratic chain whose directions are spread over blocks missed by successive groups of queries gives the bound in dimension $8K+3$ per block.
+\end{abstract}
+\maketitle
+
+\section{Model and result}
+Let $p\ge2$ and let $U_b$ embed block $b$ into a Euclidean product space. A differentiable convex function $f$ has block constants $L_b>0$ if, writing $g_b=U_b^\top\nabla f$,
+\[
+ \norm{g_b(x+U_b h)-g_b(x)}\le L_b\norm h .
+\]
+Assume some minimizer $x_*$ satisfies $\sum_b L_b\norm{U_b^\top(x_0-x_*)}^2\le R^2$. This is the initial distance setting of \cite{KGHN,KHG}. A call chooses $(x,b)$ and returns $(f(x),g_b(x))$. There is no additional access to the objective. Translation and scaling block $b$ by $\sqrt{L_b}$ reduce to $x_0=0$ and $L_b=1$. In the original variables each normalized gradient step in block $b$ acquires a factor $1/L_b$.
+
+\begin{theorem}\label{main}
+For $N=pK$ calls, $K\ge1$, there is a full fixed-step cyclic method with
+\[
+ f(x_N)-f(x_*)\le \frac{2pR^2}{(K+1)^2}.
+\]
+For every deterministic method using $N$ calls, even with arbitrary adaptive points, block choices and output $\widehat x$, there is an admissible convex quadratic with
+\[
+ f(\widehat x)-f(x_*)\ge \frac{pR^2}{192K^2}
+\]
+if every block has dimension at least $8K+3$. For the fixed rows below, dimension $2K$ per block suffices.
+\end{theorem}
+
+Thus the optimal order at fixed $p$ is $N^{-2}$. The upper bound also covers $p=1$. If a block constant is zero, every line along that block is affine and bounded below, hence constant. Ignore that block while keeping its slot in the cycle. We do not claim a sharp leading constant, a lower bound for scalar blocks, or acceleration for memoryless updates.
+\clearpage
+\section{Full cyclic rows}
+The model in \cite[eq.~(8)]{KHG} allows
+\begin{equation}\label{rows}
+ x_i=x_0-\sum_{k<i}\alpha_{i,k}U_{b_k}g_{b_k}(x_k),
+ \qquad b_k=1+(k\bmod p).
+\end{equation}
+Coefficients are fixed in advance. In particular equal consecutive rows, padded with zeros, are allowed. The numerical fit in Conjecture 5.2 of \cite{KHG} suggests an exponent near $1.47$ for two blocks. Exponent two already follows from Fercoq and Richt\'arik \cite{FR}.
+
+\begin{proof}[Proof of the upper bound]
+In normalized coordinates, Jensen's inequality applied to $x+pU_b U_b^\top d$ gives
+\[
+ f(x+d)\le\frac1p\sum_b f(x+pU_b U_b^\top d)
+ \le f(x)+\ip{\nabla f(x)}d+\frac p2\norm d^2.
+\]
+This is the full-sampling expected separable overapproximation in \cite[Theorem 1]{FR} with one summand and $v_b=pL_b$ before normalization. In APPROX \cite[Algorithm 1]{FR} take $\psi=0$, $n=\tau=p$, and select all blocks deterministically. Each gradient is read at the same $y_k$, so the reads can occur in cyclic order. In normalized variables the updates are
+\[
+ z_{k+1}=z_k-\nabla f(y_k)/(p\theta_k),\qquad
+ x_{k+1}=y_k+\theta_k(z_{k+1}-z_k).
+\]
+Since $y_k=(1-\theta_k)x_k+\theta_k z_k$ and $\theta_k$ is predetermined, these are fixed rows of \eqref{rows}. In \cite[Theorem 3, (26)--(27)]{FR} the initial objective term vanishes, $C\le pR^2/2$ and the prefactor is $4/(K+1)^2$. This proves the stated upper bound.
+\end{proof}
+
+For a self-contained variant with upper bound $2pR^2/[K(K+1)]$, start with $y=z=x_0$ and $P=0$. In cycle $j=1,\ldots,K$ set
+\[
+ a=j/2,\quad A=P+a=j(j+1)/4,\qquad x=(Py+az)/A.
+\]
+Query every block at this same $x$, obtaining $g=\nabla f(x)$. Set
+\[
+ y^+=x-g/p,\qquad z^+=z-ag/p,
+\]
+then replace $(y,z,P)$ by $(y^+,z^+,A)$. Output the final $y^+$. Each state is the initial point minus a fixed combination of the previously obtained embedded gradients. Indeed the coefficients in the average for $x$ sum to one and the new gradient is the sum of the $p$ replies. This proves \eqref{rows} by induction, including the output row.
+
+For $f_*=f(x_*)$, convexity at $x$ gives
+\[
+ P f(y)+a f_*\ge A f(x)-a\ip g{z-x_*}.
+\]
+Use $f(y^+)\le f(x)-\norm g^2/(2p)$ and expand the squared distance of $z^+$ to obtain
+\begin{align*}
+ & A(f(y^+)-f_*)+\tfrac p2\norm{z^+-x_*}^2\\
+ &\quad {}-P(f(y)-f_*)-\tfrac p2\norm{z-x_*}^2
+ \le \frac{a^2-A}{2p}\norm g^2\le0.
+\end{align*}
+The initial energy is at most $pR^2/2$. Dividing by the final $A$ proves the variant.
+
+If only the active block can change, follow each read cycle by a write cycle. Ignore the new replies and write the already determined blocks of the next common point or output in turn. This preserves the order with $\lfloor K/2\rfloor$ accelerated steps for $K\ge2$.
+\clearpage
+
+\section{A quadratic consistent with adaptive queries}
+Write $r=\lceil p/2\rceil$, $q=p-r$ and $M=\lceil N/r\rceil\le2K$. Divide time into $M$ consecutive windows of $r$ calls, shortening the last if necessary. We adapt the round construction for finite sums of Woodworth and Srebro \cite[Section 4 and Appendix B]{WS}. Here every answer concerns a single function. We hide a direction by spreading it across blocks that a window misses.
+
+\begin{lemma}\label{spread}
+Given $q$ selected blocks, at most $N+1$ vectors and fewer than $M$ previous directions, there is a unit vector $v$ supported on those blocks, orthogonal to the given vectors, whose components are locally orthogonal to the previous directions' components and satisfy $\norm{U_b^\top v}^2\le2/q$. Block dimensions $8K+3$ suffice.
+\end{lemma}
+\begin{proof}
+In each selected block the local orthogonal complement has dimension at least $8K+3-(M-1)\ge6K+4$. Intersect the product of its closed unit balls with the homogeneous orthogonality constraints from the given vectors. This nonempty compact convex set has an extreme point. If $s$ blocks there have norm strictly below one, then $s(6K+4)\le N+1$. Otherwise a nonzero perturbation on those blocks satisfies all constraints by dimension counting, and both signs are feasible at small scale. Since $p\le3q$,
+\[
+ s\le(pK+1)/(6K+4)<q/2.
+\]
+The squared norm is therefore at least $q/2$. Normalize the point.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound]
+Use orthonormal directions $v_1,\ldots,v_M$ chosen as below, with local orthogonality as in Lemma~\ref{spread}. Set $t_0=R/\sqrt M$, $t_i=\ip{v_i}u$ for $i\ge1$, and
+\begin{equation}\label{chain}
+ f(u)=c\sum_{i=1}^M(t_i-t_{i-1})^2,\qquad c=q/16 .
+\end{equation}
+At $x_*=t_0\sum_i v_i$ the value is zero and $\norm{x_*}=R$. A perturbation $h$ in block $b$ changes the vector of coordinates by squared norm at most $2\norm h^2/q$ by local orthogonality. Consecutive differencing with zero initial perturbation has norm at most two. Thus each diagonal Hessian block has norm at most $2c\cdot4\cdot2/q=1$.
+
+During window $j$ reply with the value and requested block gradient of \eqref{chain} with all $t_i$ for $i\ge j$ set identically to zero. In particular the term $ct_{j-1}^2$ remains. After the window select $q$ unqueried blocks of that window and choose $v_j$ by Lemma~\ref{spread}, orthogonal to all query points so far. In the last window include the output among these constraints.
+
+At a query in window $k$, the completed function has $t_i=0$ for $i\ge k$. Its value agrees with the reply. Its gradient differs from the simulated gradient by exactly $-2ct_{k-1}v_k$, whose queried block vanishes. This also proves consistency of every prefix. One can complete a partial window using any $q$ blocks missed so far and take subsequent directions orthogonal to all past queries. In particular the output is defined before the final choice of direction.
+
+Determinism now gives exactly the simulated transcript on this one fixed quadratic. Since $t_M(\widehat x)=0$, Cauchy--Schwarz yields
+\[
+ f(\widehat x)\ge c t_0^2/M=\frac{qR^2}{16M^2}\ge\frac{pR^2}{192K^2}.
+\]
+For \eqref{rows} simply place component $e_j/\sqrt q$ of $v_j$ in each of $q$ blocks missed in window $j$. Here $e_j$ is the $j$th local basis vector. Before window $j$ only directions with indices below $j$ have contributed to the replies. Within that window no queried block sees direction $j$, and no higher index can enter the gradient until coordinate $j$ is nonzero. Induction in \eqref{rows} gives $t_M(x_N)=0$, using at most $M$ local dimensions. This proves Theorem~\ref{main}.
+\end{proof}
+
+\section{Comparison with random block choices}
+Acceleration of randomized coordinate methods is classical \cite{FR}. For clarity, the following calculation compares the methods under the same initial distance assumption, without an initial objective term. In the upper-bound recursion use one independent uniform block $b$ per step, $a=j/(2p^2)$, $A=j(j+1)/(4p^2)$ and
+\[
+ y^+=x-U_bg_b(x),\qquad z^+=z-apU_bg_b(x).
+\]
+Conditionally on the past, $\E f(y^+)\le f(x)-\norm g^2/(2p)$, while
+\[
+ \tfrac12\E\norm{z^+-x_*}^2
+ =\tfrac12\norm{z-x_*}^2-a\ip g{z-x_*}+\tfrac{a^2p}2\norm g^2.
+\]
+As $a^2p^2\le A$, the same potential with distance coefficient $1/2$ gives expected gap at most $2p^2R^2/[N(N+1)]$. Thus the deterministic lower bound is a factor of order $p$ larger than this guarantee. In particular, if an algorithm draws a discrete seed before starting and guarantees expected gap at most $CR^2/K^2$ on every instance, each seed has probability at most $192C/p$ for $R>0$. Apply the lower bound to that seed and use nonnegativity for the others.
+
+The full cyclic upper bound is a corollary of \cite{FR}. The lower bounds in \cite[Theorem 3.2 and Remark 3.2]{KGHN} concern coordinate descent updates, including deterministic choices of the block. Sun and Ye \cite[Theorem 3.1]{SY} study cyclic coordinate descent on quadratics. Other accelerated cyclic methods, including A-CODER \cite{LSD}, use different update formulas and smoothness descriptions. The lower bound here applies to the stated block oracle irrespective of how the points are computed. The comparison concerns minimax order as $p$ varies.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FR} O. Fercoq and P. Richt\'arik, \emph{Accelerated, parallel and proximal coordinate descent}, \href{https://arxiv.org/abs/1312.5799}{arXiv:1312.5799}.
+\bibitem{KGHN} Y. Kamri, F. Glineur, J. M. Hendrickx and I. Necoara, \emph{On the worst-case analysis of cyclic block coordinate descent type algorithms}, \href{https://arxiv.org/abs/2507.16675v2}{arXiv:2507.16675v2}.
+\bibitem{KHG} Y. Kamri, J. M. Hendrickx and F. Glineur, \emph{Numerical design of optimized first-order algorithms}, \href{https://arxiv.org/abs/2507.20773v2}{arXiv:2507.20773v2}.
+\bibitem{LSD} C. Y. Lin, C. Song and J. Diakonikolas, \emph{Accelerated cyclic coordinate dual averaging with extrapolation for composite convex optimization}, \href{https://arxiv.org/abs/2303.16279}{arXiv:2303.16279}.
+\bibitem{SY} R. Sun and Y. Ye, \emph{Worst-case complexity of cyclic coordinate descent: $O(n^2)$ gap with randomized version}, \href{https://arxiv.org/abs/1604.07130}{arXiv:1604.07130}.
+\bibitem{WS} B. Woodworth and N. Srebro, \emph{Tight complexity bounds for optimizing composite objectives}, \href{https://arxiv.org/abs/1605.08003}{arXiv:1605.08003}.
+\end{thebibliography}
+\end{document}
