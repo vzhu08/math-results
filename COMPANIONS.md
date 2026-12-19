@@ -6,6 +6,19 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Random completion](results/clique-phases/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Optimal balanced hosts for graph targets](results/clique-phases/README.md#other-target-graphs) | [Written proof](results/clique-phases/paper.pdf) · [Forest checks](results/monochromatic-poisson/graph_check.py) | [Believed novel](PRIOR-WORK.md#completion-for-graph-targets) |
+
+## [Monochromatic hyperedges](results/monochromatic-poisson/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Two passes when means escape](results/monochromatic-poisson/README.md#two-passes-when-means-escape) | [Written proof](results/monochromatic-poisson/paper.pdf) · [Algorithm and checks](results/monochromatic-poisson/greedy.py) | [Believed novel](PRIOR-WORK.md#poisson-limits-for-monochromatic-hyperedges) |
+| [Sharp error for graphs](results/monochromatic-poisson/README.md#sharp-error-for-graphs) | [Written proof](results/monochromatic-poisson/paper.pdf) · [Forest checks](results/monochromatic-poisson/graph_check.py) | [Believed novel](PRIOR-WORK.md#sharp-poisson-error-for-graphs) |
+
 ## [Quartic Freud recurrence](results/nevai/README.md)
 
 | Result | Evidence | Novelty |

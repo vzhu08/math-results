@@ -12,6 +12,36 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Consecutive clique phases
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Clique completion phases](results/clique-phases/README.md)
+
+We believe the full answer to [Zhao, Wang and Zhou, Conjecture 6.2](https://arxiv.org/pdf/2612.25514v1#page=29), the signed displacement of every finite switch for sufficiently large orders and the allocation theorem are new. The source supplies the balanced-host reduction, the endpoint regimes and the four-vertex case in Theorems 1.4 and 1.5 and Proposition 5.14. [Liu, Mubayi and Reiher](https://arxiv.org/abs/2106.16203) determine the inducibility endpoint.
+
+[ElonSG’s solution of Problem 6.3](https://github.com/the-omega-institute/trureturing/issues/45800#issuecomment-7871303308) on 19 December gives the first-order value expansion we use, the uniform error order and the fixed-probability leading term. We credit those results, including the [later formalization report](https://github.com/the-omega-institute/trureturing/issues/45800#issuecomment-7872281013). The extra argument orders every maximizing set, rules out skipped sizes and determines the direction of each finite shift. The allocation extension assumes log-concavity on positive sizes and includes symmetric Dirichlet–multinomial laws only for parameter at least one. The proof is written with two discrete Lean lemmas.
+
+### Completion for graph targets
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Other target graphs](results/clique-phases/README.md#other-target-graphs)
+
+We believe the triangle correction with bounded additive error for balanced hosts, the consecutive phases for large graph targets away from probability one and the uniform chordal switch estimates are new. The [fixed-probability leading term](https://github.com/the-omega-institute/trureturing/issues/45800#issuecomment-7871303308) concerns growing cliques. The [Poisson limit for graph coloring](https://arxiv.org/abs/1310.2336) explains the leading transform. We use the classical [random-cluster expansion](https://arxiv.org/abs/math/0503607) and the chromatic product for chordal graphs. The extra estimates control differences between adjacent integers and reach the last switch even when the proper-coloring probability is exponentially small. The starting graphons are restricted to balanced complete multipartite hosts.
+
+### Poisson limits for monochromatic hyperedges
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Poisson limits](results/monochromatic-poisson/README.md) · [Two passes when means escape](results/monochromatic-poisson/README.md#two-passes-when-means-escape)
+
+We believe the quantitative answer to [Xie and Bhattacharya, Remark 2.6](https://arxiv.org/pdf/2412.00610v1#page=16), the single avoidance test, the two-pass characterization and the joint criterion for overlapping layers are new. Their Theorems 1.4, 1.6 and 1.7 give qualitative second moment limits. Their [Section 1.3](https://arxiv.org/pdf/2412.00610v1#page=7) covers edge-disjoint layers and explains why means and covariances do not suffice for three overlapping layers. We characterize the missing data by membership intensities, using retained edges when a limiting marginal loses mean. The number of layers and maximum edge size are fixed, the means bounded and the colors independent and uniform. The joint result assumes Poisson marginal limits.
+
+[Bhattacharya, Mukherjee and Mukherjee](https://arxiv.org/abs/1711.01465) study the role of the second moment for monochromatic graph copies. [Andrade and Bhattacharya](https://arxiv.org/abs/2501.07821) study dense multiplex networks in a different limit regime. We use classical conditional Poisson approximation and add the weighted choice of a fixed vertex, the converse using a signed avoidance discrepancy and the two-pass selection. The containment examples show a square-root loss can be necessary. The special case of a graph already has quantitative bounds.
+
+### Sharp Poisson error for graphs
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Sharp error for graphs](results/monochromatic-poisson/README.md#sharp-error-for-graphs)
+
+We believe the two-sided order $(m+b)/c^2$ for both the count and the full labeled field, and the signed triangle correction, are new. Here $m/c$ is bounded, $m$ counts edges and $b$ counts triangles. [Barbour, Holst and Janson, Theorem 5.G](https://doi.org/10.1093/oso/9780198522355.001.0001), quoted by [Fang, equation (1.1)](https://arxiv.org/pdf/1408.0509#page=1), gives the count bound $\sqrt{8m}/c$. [Bhattacharya, Diaconis and Mukherjee](https://arxiv.org/abs/1310.2336) give a universal Poisson limit. Our signed expansion controls total variation on edge labels, and a scalar test gives a matching lower bound even when $m/c$ tends to zero.
+
+For these two papers the review included the source statements, citing papers, [Is It Solved](https://isitsolved.com/posed), arXiv, GitHub and searches under alternative formulations. Some repeat searches were rate-limited. Earlier checks the same day and direct searches covered the affected queries. Recent or differently phrased solutions may be missing.
+
 ### Short shifted-prime covers
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Shortest shifted-prime covers](results/shifted-prime-covers/README.md)
