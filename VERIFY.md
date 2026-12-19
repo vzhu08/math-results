@@ -1,5 +1,13 @@
 # Checking the results
 
+## Positive degree-thirteen cubature on the square
+
+From [the square project](results/square13/positive.md#proof-and-checks), run `python -B lower37.py` with SymPy 1.14 and `python -B upper37.py` for the exclusions and the contraction certificate. [Three Lean lemmas](results/square13/AstraLive/Positive.lean) check two identities and a nonnegative determinant. The reduction and existence argument are written.
+
+## Poisson limits of sparse polynomials
+
+In [the sparse polynomial project](results/rare-patterns/README.md#verification), run `lake build Check` and `python -B check.py`. The first command checks the finite weighted-tail inequality (8.1) for signed sequences. The second tests event projections, covariances, recurrences and codegree examples. The limit theorems have written proofs.
+
 ## Four gradient queries in Nesterov’s fast gradient method
 
 Run `python -B check.py` in [the three-update project](results/fgm-three/README.md#evidence-and-reproduction) for the momentum enclosures and the four rational corner checks. The [Lean lemma](results/fgm-three/lean/submission/AstraLive/Solution.lean) proves the minimum bound and equality criterion given the weighted inequality, row decomposition, nonnegative slack and kernel condition. The paper proves these hypotheses and gives an extremizer.

@@ -6,6 +6,18 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Poisson limits of sparse polynomials](results/rare-patterns/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Local constraints and the zero event](results/rare-patterns/README.md#local-constraints-and-the-zero-event) | [Written proof](results/rare-patterns/paper.pdf) · Under bounded mean and unit marks, one avoidance probability determines the full labeled law for the specified rare events. | [Believed novel](PRIOR-WORK.md#poisson-limits-of-sparse-polynomials) |
+
+## [Degree thirteen on the square](results/square13/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Positive weights and closed-square support](results/square13/positive.md) | [Paper](results/square13/positive.pdf) · [Exact exclusions](results/square13/lower37.py) · [Attainment](results/square13/upper37.py) · [Three Lean lemmas](results/square13/AstraLive/Positive.lean) | [Believed novel](PRIOR-WORK.md#degree-thirteen-on-the-square) |
+
 ## [Catch-Up](results/catch-up/README.md)
 
 | Result | Evidence | Novelty |

@@ -12,6 +12,35 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Poisson limits of sparse polynomials
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Sparse polynomials](results/rare-patterns/README.md) · [Local constraints and the zero event](results/rare-patterns/README.md#local-constraints-and-the-zero-event)
+
+[Bhattacharya, Mukherjee and Mukherjee, Corollary 1.4 and Remark 1.3](https://sites.stat.columbia.edu/sumitm/bernoulli_quad.pdf#page=7)
+give a degree cutoff for quadratic forms under bounded intensity and
+anticipate an extension beyond the quadratic case. Their
+[Corollary 1.5](https://sites.stat.columbia.edu/sumitm/bernoulli_quad.pdf#page=8)
+also treats sparse integer inputs.
+[Zheng](https://arxiv.org/abs/2608.12451) gives four-moment bounds
+for chaos expansions under a dominance assumption. Our earlier
+[monochromatic-edge test](results/monochromatic-poisson/README.md#two-passes-when-means-escape)
+assumed bounded original mean and uniform coloring.
+
+We believe the all-degree truncation criterion for nonnegative integer
+polynomials, the quantitative two-pass converse without a bound on the
+original mean, and the mixed subgroup version are new. The proper subset
+sizes in the higher-degree test are all necessary in general. The same
+proof handles simultaneous gates, color coincidences and local linear
+systems and detects the full labeled law from one zero event at bounded
+mean. The original hit probabilities must be uniformly small for the
+limit criteria. Bounded support size and boundedly many projections
+per support matter. The proof treats local positive marks, with unit
+marks for the single-zero-event criterion. It makes no signed-kernel
+claim. For the clipped moment criterion, clipping inputs individually
+requires bounded total degree. With bounded support size alone the paper
+clips entire monomials. The finite tail estimate is checked in Lean. The probability
+theorems have written proofs.
+
 ### Four gradient queries
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Four gradient queries](results/fgm-three/README.md)
@@ -60,9 +89,9 @@ Cowgill's [TiedFour](https://github.com/bocowgill-collaborations/catch-up-resear
 
 ### Degree thirteen on the square
 
-**Believed novel** · 2026-12-19 · Moderate confidence · [Degree thirteen on the square](results/square13/README.md)
+**Believed novel** · 2026-12-19 · Moderate confidence · [Unrestricted rules](results/square13/README.md) · [Positive rules in the square](results/square13/positive.md)
 
-[Zaidi, version 1, 7 December 2026](https://doi.org/10.20944/preprints202612.0607.v1), Proposition 9.2, Table 11 and Conclusions, gives a verified 36-node construction and a conditional minimum. The three outstanding 32- and 33-node systems required deterministic exclusion. We believe the unconditional lower bound and the reduction to quotient dimensions nine and four are new. We found no earlier proof covering these three cases. The [original data](https://github.com/abdelhamidzaidi/mineur-cubature-square) and the separate rational contraction check support attainment. Existence at 36 was known. Rules invariant only under coordinate sign changes do not answer this question. This comparison does not claim the positive closed-square minimum.
+[Zaidi, version 1, 7 December 2026](https://doi.org/10.20944/preprints202612.0607.v1), Proposition 9.2, Table 11 and Conclusions, gives conditional minima and constructions of sizes 36 and 37. We believe the unconditional lower bounds and the reduction to the two small quotient algebras are new. The first argument rules out the 32- and 33-node systems by quotient calculations of dimensions nine and four. The companion excludes all four 36-node patterns under positivity and closed-square support by inverse mass equations and residual moment signs. The [source data](https://github.com/abdelhamidzaidi/mineur-cubature-square) and separate rational contraction checks support both attainments. We found no earlier deterministic proof of either minimum. Rules invariant only under coordinate sign changes do not settle either fully symmetric question.
 
 ### Proximal gradient descent
 
