@@ -1,0 +1,914 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\err}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+
+\begin{document}
+\title[Poisson limits of sparse polynomials]{A two-pass criterion for Poisson limits of sparse\\
+polynomials and local constraints}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed
+and checked the arguments, ran the finite calculations and prepared this
+manuscript. The finite tail estimate is checked in Lean. The probability
+theorems have written proofs.}
+\date{19 December 2026}
+\begin{abstract}
+We characterize Poisson convergence for sums of rare products of
+independent indicators of bounded degree. The total expectation may
+diverge. Two greedy scans measure the retained mean, the retained
+excess covariance and the probability of any omitted hit. We prove
+two-sided error bounds up to the sum of squared retained probabilities.
+Local integer weights are allowed. For bounded means this gives the
+higher degree truncated second moment criterion anticipated by
+Bhattacharya, Mukherjee and Mukherjee. Every order of proper codegree
+can be necessary. The method also treats simultaneous subgroup tests
+and Bernoulli requirements, including color coincidences and
+homogeneous linear systems. Conditioning on a suitable number of
+frequently used inputs gives a converse from the probability of zero
+hits, even for mixtures of fixed and growing alphabets.
+\end{abstract}
+\maketitle
+
+\section{A Poisson test for products}
+
+Sample the vertices of a finite hypergraph independently, with possibly
+different probabilities. Count edges all of whose vertices were sampled.
+A few vertices or sets of vertices can hide arbitrarily large expected
+counts on events of vanishing probability. For instance, sample each
+vertex with probability $1/n$ in a star with $n^4$ leaves. Its expected
+edge count is $n^2$, yet it contributes with probability at most $1/n$.
+
+For graphs and a common sampling probability, Bhattacharya, Mukherjee
+and Mukherjee \cite[Corollary 1.4]{BMM} gave a necessary and sufficient
+condition for a Poisson limit under a boundedness assumption on the mean.
+They take the first two moments after deleting vertices of large degree.
+Their Remark 1.3 anticipates an extension to integer-valued homogeneous
+sums. We prove such a theorem for every fixed degree in the nonnegative
+setting of their paper. We also replace the iterated truncation by a
+test with two passes and a quantitative converse.
+
+Let $\HH$ be a finite list of nonempty subsets $e$ of size at most $R$.
+Different entries may have the same subset. Let $(B_v)$ be independent
+Bernoulli variables with success probabilities $0<p_v<1$. Set
+\[
+ X_e=\prod_{v\in e}B_v,\qquad q_e=\E X_e,\qquad
+ \eps=\max_{e\in\HH}q_e,\qquad T=\sum_{e\in\HH} X_e Z_e.
+\]
+An entry is \emph{hit} if $X_e=1$. The mark $Z_e$ on a hit is a
+positive, finite integer. It must be measurable with respect to the
+independent inputs at the vertices of $e$, with $B_v$ a function of
+the input at $v$.
+We use $Z_e=1$ unless specified. The maximum of an empty list is zero.
+For a sublist $I$ write
+\[
+ H_I=\sum_{e\in I}X_e,\quad m_I=\sum_{e\in I}q_e,\quad
+ W_I=\sum_{e\in I}q_e^2,\quad
+ V_I=\sum_{e\ne f\in I}\Cov(X_e,X_f)=\Var H_I-m_I+W_I .
+\]
+Sums of covariances count ordered pairs. Each covariance is
+nonnegative since $\E X_eX_f=q_eq_f/\prod_{v\in e\cap f}p_v$.
+
+Start with an empty list $J$. In any fixed order retain $e$ in $J$ if
+and only if
+\begin{equation}\label{score}
+ u(e,J)=\sum_{f\in J}\big(\PP(X_f=1\mid X_e=1)-q_f\big)
+       =\sum_{f\in J}\Cov(X_e,X_f)/q_e \le 1 .
+\end{equation}
+Call the output $J_1$. Run the same rule on its rejects alone,
+starting empty, to get $J_2$. Use subscripts $1,2$ for the statistics
+of these lists. Given a target parameter $\lambda\ge0$, put
+\begin{equation}\label{diag}
+ b=\sum_{e\in J_1}\PP(X_e=1,\ Z_e>1),\qquad
+ D_\lambda=|m_1-\lambda|+V_1+m_2+b .
+\end{equation}
+
+\begin{theorem}\label{products}
+For fixed $R,M$ there are constants $C,\eps_0>0$ such that for
+$0\le\lambda\le M$, $\eps\le\eps_0$ and any two scan orders,
+\begin{equation}\label{quant}
+ C^{-1}\min(1,D_\lambda)\le
+ \tv(\Law(T),\Poi(\lambda))+W_1
+ \le C\big(\min(1,D_\lambda)+W_1\big).
+\end{equation}
+Thus for $\eps\to0$ and fixed $\lambda$, convergence to $\Poi(\lambda)$
+is equivalent to $D_\lambda\to0$. There is no bound on the input
+mean or on the marks.
+\end{theorem}
+
+For fixed $R$ the scans use a bounded number of arithmetic and dictionary
+operations per entry. Maintain $w(S)=\sum_{f\in J,\, f\supseteq S}q_f$.
+Expanding the products in \eqref{score} gives
+\[
+ u(e,J)=\sum_{\varnothing\ne S\subseteq e}
+         w(S)\prod_{v\in S}(p_v^{-1}-1).
+\]
+Each acceptance adds $2q_eu(e,J)$ to $V_J$. The count assumes the
+individual mark probabilities in \eqref{diag} are available and excludes
+bit costs.
+
+The difficult direction of \eqref{quant} bounds the deterministic
+test by the error in the law of a single count. We control the weighted
+tails of the first pass by a Poisson recurrence. We then use further
+passes only in the proof. Domination by $T$ recovers the first two
+factorial moments from above, while a zero probability recovers the
+mean from below. Each later acceptance has paid for its intensity in
+covariance with the first pass. This forces the two-pass test.
+
+\section{Truncated second moments in higher degree}\label{bmm}
+
+Write $p_S=\prod_{v\in S}p_v$. Suppose for this section that
+$m_{\HH}\le M$ and $\eps\to0$. For a threshold $L\ge1$, form $I_L$
+from the original list by keeping $e$ exactly when
+\begin{equation}\label{threshold}
+ B_S(\HH):=\frac{\sum_{f\in\HH,\,f\supseteq S}q_f}{p_S}\le L
+ \qquad\text{for every nonempty }S\subseteq e.
+\end{equation}
+This is a bound on the conditional expected number of extensions of
+a sampled set. For an $r$-uniform simple hypergraph and $p_v=p$ the
+left side is $p^{r-|S|}\deg(S)$. For $r=2$ the only operative
+condition is the degree cutoff of \cite[eq.~(1.17)]{BMM}.
+
+\begin{corollary}\label{trunc}
+Under the preceding assumptions, $T$ converges to $\Poi(\lambda)$
+if and only if
+\begin{equation}\label{iterated}
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \left(|m_{I_L}-\lambda|+
+ |\Var H_{I_L}-\lambda|+
+ \sum_{e\in I_L}\PP(X_e=1,\ Z_e>1)\right)=0 ,
+\end{equation}
+where $n$ indexes the sequence of instances.
+\end{corollary}
+
+For example, take a polynomial with positive integer coefficients on
+nonempty monomials in independent nonnegative integer inputs $Y_v$.
+Use one entry per monomial, the gate $\1_{\{Y_v>0\}}$ and the value
+of the monomial, including its coefficient, as the mark on a hit.
+Powers are allowed, since only the number of different inputs in each
+monomial is bounded. Zero-probability terms may be discarded.
+Deterministically positive factors can be treated as extra local
+randomness for the marks, as long as one includes their coordinates
+in the bound on support size. In this last convention a gate of
+probability one imposes no requirement. All the estimates below
+continue to hold with such unused gates.
+
+In particular suppose the polynomial is the simple homogeneous sum
+on an $r$-uniform hypergraph and the inputs are iid with
+$\pi=\PP(Y_v=1)\to0$, $\E Y_v/\pi\to1$ and $|\HH|\pi^r=O(1)$.
+These are the assumptions in \cite[Corollary 1.5]{BMM} with degree
+$r$ in place of two. Then $p=\PP(Y_v>0)\sim\pi$,
+and the last sum in \eqref{iterated} is at most
+$|\HH|(p^r-\pi^r)=o(1)$. Thus just the two truncated moments of the
+support indicators suffice, with no higher moment hypothesis on the
+inputs. One can equally use the gates $\1_{\{Y_v=1\}}$ in the
+unmarked test, since the two counts disagree with probability $o(1)$.
+This proves the extension in \cite[Remark 1.3]{BMM} for nonnegative
+homogeneous sums. We make no assertion about signed kernels.
+
+\begin{corollary}\label{clip}
+For a polynomial as above in independent nonnegative integer inputs
+with nonnegative integer coefficients, $m_{\HH}\le M$ and $\eps\to0$,
+one can instead use just two moments of the truncated polynomial.
+Keep the entries of \eqref{threshold}, and in each retained monomial
+clip every input and the coefficient at the same integer $L\ge2$.
+Denote the resulting sum by $P_L$. Then
+\[
+ T\xrightarrow{\ d\ }\Poi(\lambda)
+ \quad\Longleftrightarrow\quad
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \left(|\E P_L-\lambda|+|\Var P_L-\lambda|\right)=0
+\]
+provided the total degree is bounded. If the support size alone
+is bounded, the same statement holds on clipping each whole monomial
+at $L$ instead.
+\end{corollary}
+\begin{proof}
+Write $U_e$ for a retained clipped monomial. It is bounded by $C_L X_e$
+with $C_L$ fixed at each $L$. It exceeds one exactly on a bad hit.
+Both $X_e$ and $U_e-X_e$ are increasing in the independent inputs.
+Increasing functions on such a product have nonnegative covariance.
+For one coordinate this follows by taking half the expected product
+of the two differences on independent copies. Condition on one
+coordinate and apply induction to obtain the general case.
+Consequently, with $I=I_L$,
+\[
+ \Var P_L-\E P_L
+ \ge V_I+\sum_{e\in I}\E[U_e(U_e-1)]-C_L^2 W_I .
+\]
+Since $W_I\le M\eps$, the two indicated moments force both $V_I$
+and the expected bad count to vanish in the iterated limit, and
+$\E P_L-m_I\le\sum_{e\in I}\E[U_e(U_e-1)]$. Apply
+Corollary~\ref{trunc}. Conversely, its necessity proof below shows
+that for \emph{each fixed} $L$ the retained bad count has expectation
+tending to zero and $H_I$ has bounded fourth moment. Thus
+$P_L-H_I$ tends to zero in second mean at that $L$ by
+Cauchy--Schwarz, since $0\le P_L-H_I\le C_L H_I$ and the difference
+vanishes off the bad hits. This proves the assertion.
+\end{proof}
+
+\begin{example}\label{allorders}
+Each proper size in \eqref{threshold} is needed in general. Fix
+$1\le s<r$, take $p=1/n$ and form $n^{s-1}$ disjoint cores of size
+$s$. Give each core $n^{r-s+1}$ disjoint private sets of $r-s$
+new vertices and take its union with each such set as an edge.
+The mean is one, yet the probability of a hit is at most $1/n$.
+A whole core has conditional extension count $n$. A proper nonempty
+part of a core has conditional count at most one, and so does every
+set meeting a private set. Thus omitting just size $s$ leaves all
+edges and gives a wrong mean. To get a nonzero Poisson limit add
+$n^r$ disjoint edges on fresh vertices. For $r\ge3$ even the
+vertex-only test fails by taking $s=2$.
+\end{example}
+
+\begin{example}\label{cancel}
+The term $W_1$ in the converse cannot generally be dropped.
+For $0<t<1/2$, let $G,B,C$ be independent gates with probabilities
+$1/2,t,t$. Set $H=G(B+C)$. Then $\E H=t$ and $\E H(H-1)=t^2$,
+although $H$ has bounded support. For $t=1/n$ sum $n$ independent
+copies. All entries pass, $m_1=1$ and $V_1=W_1=1/(2n)$.
+The masses of one copy at $0,1,2$ are $1-t+t^2/2,t-t^2,t^2/2$.
+They agree to order two with the Poisson expansion, so the distance
+of the sum from $\Poi(1)$ is $O(n^{-2})$ by independent coupling.
+At fixed $t$ a constant sequence of single copies also shows why
+\eqref{iterated} needs an infinitesimality condition.
+\end{example}
+
+\begin{example}
+The locality of marks matters for the quantitative converse.
+Take $n$ independent singleton gates of probability $1/n$ with
+total $H$. Double all hits if $H\ge k$, where $k\ge2$.
+At target one, $D_1=b=\E[H\1_{\{H\ge k\}}]$. The count error plus
+$W_1$ is at most $2/n+b/k$ by independent Poisson replacement.
+For fixed $k$, $b$ has a positive limit. Taking $n\to\infty$ and
+then $k\to\infty$ rules out a uniform lower bound for these nonlocal marks.
+\end{example}
+
+\section{Products with additional constraints}\label{model}
+
+We state the common result used in the rest of the proof.
+Besides Bernoulli gates, allow independent inputs uniform on finite
+abelian groups. All inputs are mutually independent. An entry $e$
+requires some gates to succeed and the tuple of some group inputs to
+belong to a subgroup. Other inputs are free. Its support consists of
+the coordinates used, including any additional local inputs used only
+in the mark, at most $R$ altogether. We still use $X_e$ for its hit
+indicator and $q_e=\PP(X_e=1)$. Positive integer marks may depend on
+inputs in this support. All assertions concern sequences with fixed $R$.
+
+For a coordinate set $A$, let $e|A$ be the projection of the hit
+event to $A$, with unmentioned coordinates free. We use $s_e(A)$ for
+the probability of this event, and assume
+\begin{equation}\label{patterns}
+ \#\{e|A:e\in\HH\}\le D\qquad (|A|\le R)
+\end{equation}
+for a fixed $D$. For gates alone $2^R$ suffices. Other examples are
+arbitrary conjunctions of color equalities on independent uniform
+colors from a common alphabet, and homogeneous linear equations over
+a common finite field taken from a bounded list of coefficient
+matrices up to relabeling the inputs. Indeed, colors can be viewed
+in a cyclic group, and projecting an equality partition gives the
+induced partition on the remaining inputs. For matrices there are
+only boundedly many choices of columns to retain and relabel.
+
+\begin{theorem}\label{general}
+Under \eqref{patterns}, as $\eps\to0$, for each fixed $\lambda\ge0$,
+\[
+ T\ \xrightarrow{\ d\ }\ \Poi(\lambda)
+ \quad\Longleftrightarrow\quad D_\lambda\longrightarrow0.
+\]
+In that case the retained vector of unmarked hits has vanishing total
+variation distance from independent Poisson variables of means
+$(q_e)_{e\in J_1}$. The original marked vector differs from this
+retained indicator vector padded by zeros with probability $o(1)$.
+\end{theorem}
+
+A quantitative version covers small probabilities for the nontrivial
+group restrictions. Put $\tau=0$ in the absence of any such restriction.
+Otherwise let $\tau$ be the largest probability of a proper projection
+of an entry's subgroup, including that subgroup itself. In particular
+$\tau\le 1/2$. Say a group projection is \emph{essential} on its
+coordinates if it cannot be written with any of them free.
+
+For the rate, order the group inputs within an entry and expose them
+successively under its conditional law given a hit. If the next input
+is restricted given the preceding ones, one can witness this on a
+subset of the prefix containing that input. Namely take an inclusion
+minimal subset for which the new coordinate is still restricted given
+the others. Call its projection a witness. It is proper and essential.
+Let $2\le a\le\max(2,R)$ bound the sizes of such witnesses over all
+entries and orders. We can always use $\max(2,R)$, and for color
+equalities $a=2$ suffices. Set
+\[
+ W_1^{\,g}=\sum_{e\in J_1\text{ with a proper group constraint}}q_e^2,
+ \qquad
+ \gamma=W_1+(W_1^{\,g})^{1/a}+\tau^{1/(a-1)} .
+\]
+
+\begin{theorem}\label{rate}
+Under \eqref{patterns} the bounds \eqref{quant} hold with $\gamma$
+in place of $W_1$ on both sides, with constants depending only on
+$R,D,M$. In particular Theorem~\ref{products} holds.
+\end{theorem}
+
+The extra terms are useful when $\tau$ tends to zero. For uniform
+$c$-coloring and monochromaticity tests on edges of size at least two,
+$\tau=1/c$. With bounded first-pass mean, $\gamma=O(c^{-1/2})$,
+improving to $O(c^{-1})$ when each edge has at least three vertices.
+The test in \cite[Section 6]{color} assumed bounded original means
+and gave an asymptotic equivalence. Here even the first-pass mean
+needs no a priori bound in the test.
+
+\begin{example}
+The bounded number of projections cannot simply be omitted.
+Take two independent uniform inputs in $\mathbb F_q$ and use all
+$q+1$ lines through zero, one per entry. The events are pairwise
+independent, of probability $1/q$. All pass, $m_1\to1$ and $V_1=0$,
+yet the count tends to one in probability.
+\end{example}
+
+We also give a test from the single probability of avoiding the
+whole list. For this statement marks are one and $m_{\HH}\le M$.
+Define
+\[
+ \err(I)=\tv\left(\Law((X_e)_{e\in I}),\bigotimes_{e\in I}\Poi(q_e)\right),
+ \quad
+ \Lambda=\min_{I\subseteq\HH}\left(m_{\HH}-m_I+V_I\right).
+\]
+We use the supremum over events convention for total variation.
+
+\begin{theorem}\label{avoid}
+Under \eqref{patterns}, for bounded $m_{\HH}$ and $\eps\to0$,
+\[
+ \left(\PP(H_{\HH}=0)-e^{-m_{\HH}}\right)_+\to0
+ \quad\Longleftrightarrow\quad \Lambda\to0
+ \quad\Longleftrightarrow\quad\err(\HH)\to0.
+\]
+For Bernoulli products alone, $\err(\HH)$ has order $\Lambda+W_{\HH}$
+with constants depending only on $R,M$.
+\end{theorem}
+
+\section{A finite collection of projections}\label{projection}
+
+View an event on a subset as an event on all the inputs by leaving
+the others free. Write $\mathcal F_A$ for the observations on $A$.
+Two algebraic facts will be used throughout. First,
+\begin{equation}\label{cond}
+ r_e(A):=\E[X_e\mid\mathcal F_A]=
+    q_e\,\1_{e|A}/s_e(A).
+\end{equation}
+All nonempty fibers of the projection of a subgroup have the same
+size. The gate probabilities outside $A$ give a constant further factor.
+
+Second, write $S(e,f)$ for the event requiring the gates common to $e,f$
+and membership in the sum of their cylindrical subgroups. It is
+implied by both events, and depends only on their common inputs.
+For any event $S$ write $p(S)=\PP(S)$. Then
+\begin{equation}\label{common}
+ \E X_e X_f=q_eq_f/p(S(e,f)).
+\end{equation}
+For gates this follows by multiplying the probabilities. For subgroups
+$U,V$ of the same finite product use $|U+V||U\cap V|=|U||V|$.
+These facts hold also for the projected events. In particular all
+the covariances in our lists are nonnegative.
+
+Call each nontrivial projection and each nontrivial common event of
+two projections on the same set a \emph{certificate}. Here the
+projections need involve at most $R$ coordinates. Always remove
+coordinates on which the certificate imposes no condition. This
+loses no common events in \eqref{common} since projection commutes
+with subgroup sum and with taking common gate requirements. On
+each exact support there are at most $D+D^2$ certificates.
+An entry implies at most $C_0=2^R(D+D^2)$ certificates, since their
+supports must lie inside its own. Write $e\Rightarrow S$ for implication.
+Define
+\[
+ w_S(I)=\sum_{e\in I,\, e\Rightarrow S}q_e,\qquad
+ B_S(I)=w_S(I)/p(S).
+\]
+If $e,f$ both imply $S$, then $S(e,f)$ implies $S$. Indeed the
+two subgroups and hence their sum lie in the subgroup for $S$,
+and every required gate of $S$ occurs in both entries.
+
+\begin{lemma}\label{local}
+If $m_I\le A$ and all $B_S(I)\le L$, then after observing any $t$
+coordinates, the conditional expectation of $H_I$ is at most
+\[
+ B(t)=A+LD\sum_{i=0}^R\binom ti.
+\]
+Uniformly over the observations, the conditional $j$th raw moment
+is at most $\prod_{\ell=0}^{j-1}B(t+\ell R)$.
+\end{lemma}
+\begin{proof}
+Group terms in \eqref{cond} by their projection to the observed
+coordinates. Trivial projections contribute at most $A$, and each
+nontrivial group at most $L$. For the moments expand a power as
+a sum over ordered tuples allowing repetitions. After fixing the
+coordinates of the first $j-1$ hits, sum over the last entry using
+the first bound. Iteration proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{packing}
+For a single pass with output $J$ on any list $I$ with $q_e<1$,
+\begin{align}
+ & V_J\le 2m_J,\qquad B_S(J)\le\max(3,2m_J),\label{pass}\\
+ & \frac{m_J}{m_J+3}\le\PP(H_I>0)\le C_0m_J .\label{cover}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first bound follows by summing the score increments.
+When $p(S)\le1/2$ consider the last retained entry implying $S$.
+Each earlier retained $f$ implying $S$ contributes at least
+$q_f/(2p(S))$ to its score, and the last entry adds at most one to
+$B_S(J)$. If $p(S)>1/2$ use $w_S(J)\le m_J$.
+For the lower bound in \eqref{cover} apply Cauchy--Schwarz to
+$H_J$ using $\E H_J^2\le m_J^2+3m_J$.
+
+For a rejected $e$, group earlier retained entries by $S(e,f)$.
+Then $\sum_{S:\ e\Rightarrow S} B_S(J)>1$ by \eqref{common} and
+the rejection rule. A retained $e$ has $B_e(J)\ge1$. Hence the
+indicator of any hit is at most $\sum_S B_S(J)\1_S$. Taking
+expectations counts each retained intensity at most $C_0$ times.
+\end{proof}
+
+These proofs give a direct implementation if the projections and
+common probabilities can be computed. Store total retained intensity
+by projection on each subset of a support, including trivial projections.
+For each $e$, recover totals by the exact intersection of an earlier
+support with $\supp e$ by inclusion and exclusion on the at most
+$R$ coordinates. In that operation a projection on a larger subset
+is restricted to the intersection being queried. The covariance
+multiplier in \eqref{common} depends only on these two projections.
+This uses boundedly many dictionary operations per entry for fixed
+$R,D$, apart from the cost of the local group calculations.
+
+\section{Forcing a hit}\label{forcing}
+
+Work on a list $I$ and suppress its subscript. For each $e$ couple
+the inputs to a new sample conditioned on $X_e=1$. Write $X_f^e$
+for the new hits and $U_e=\sum_{f\ne e}X_f^e$. Put
+\[
+ L_e=X_e+\sum_{f\ne e}X_f(1-X_f^e),\quad
+ A_e=\sum_{f\ne e}X_f^e(1-X_f),\quad
+ \ell=\sum_e q_e\E L_e .
+\]
+Then $U_e=H+A_e-L_e$ and
+\begin{equation}\label{balance}
+ \sum_e q_e\E A_e=V-W+\ell,\qquad
+ \err(I)\le V+2\ell-W .
+\end{equation}
+Indeed, weighted gains minus losses among the other coordinates
+equal $V$. The field approximation bound is the finite Palm coupling
+bound of Poisson process approximation \cite{BB}. To see it directly,
+replace the indicators one at a time by independent Bernoulli variables
+of the same means. At the replacement of $e$ the cost is twice $q_e$
+times the distance of the remaining coordinates from their law given
+$X_e=1$, by splitting the difference of laws on $X_e=0,1$.
+Use the coupled probability of any change and average the order
+with its reverse. Finally the Bernoulli to Poisson replacement costs
+at most $W$. This gives \eqref{balance}.
+
+\subsection{A bound for arbitrary alphabets}
+Give each coordinate degree $d_v=\sum_{e:\,v\in\supp e}q_e$ and order
+by decreasing degree, breaking ties arbitrarily. Let $F$ be the first
+$k$ coordinates, padding by unused coordinates if needed. If the
+observations on $F$ satisfy $e|F$, keep them and sample the remaining
+inputs of $e$ given those observations and the hit. Otherwise resample
+all inputs of $e$ given the hit. In either case leave coordinates outside
+the support of $e$ unchanged. Both branches give the desired conditional
+law by \eqref{cond}.
+
+A lost hit $f\ne e$ must meet $e$ outside $F$ or occur while $e|F$
+fails. The latter has probability at most $q_f(1-s_e(F))$ by
+\eqref{common}. Hence
+\begin{equation}\label{preserve}
+ \ell\le W+\frac{(Rm)^2}{k+1}
+       +m\sqrt{D\sum_{j=0}^R\binom kj\,(V+W)} .
+\end{equation}
+In fact $\sum_{v\notin F}d_v^2\le (Rm)^2/(k+1)$. For each distinct
+projection $S$ on $F$ write $u_S$ for its group's intensity.
+Any two members imply $S$, so
+$\sum_S u_S^2(1-p(S))\le V+W$ by expanding the squares.
+Cauchy--Schwarz gives \eqref{preserve}. For bounded $m$ with
+$V+W\to0$, take the limit for each fixed $k$ and then send $k$
+to infinity. It follows that $\err(I)\to0$.
+
+\subsection{A rate for rare group restrictions}
+The following bound retains a useful feature of gates. Forcing a
+gate on can only help the other gates. In the absence of group
+restrictions we have $\ell=W$ and $\err(I)\le V+W$.
+For bounded $m,V$ we prove
+\begin{equation}\label{pivot}
+ \ell\le W+C\left(W^{g}+\tau V\right)^{1/a},
+\end{equation}
+where $W^g$ counts squared probabilities only on entries with a
+proper group constraint. The constant may depend on the bounds
+on $m,V$ and on $R,D$.
+
+Force the gates of $e$ on. Sample the group coordinates of $e$
+in decreasing order of $d_v$ under the conditional law given $e$.
+If the next coordinate has unrestricted conditional distribution,
+keep its original value. Otherwise sample from its conditional law
+using fresh randomness. This works since the original value is still
+independent of the preceding draws, and the allowed values are a
+coset of a fixed subgroup. Whether the restriction is proper is
+independent of the values already drawn. A changed coordinate $v$
+has a witness $S$ from Section~\ref{model}, with
+$d_v=\min_{u\in\supp S}d_u$.
+
+For this estimate let $w'_S$ be the sum of $q_e$ over entries for
+which $S$ is a chosen group witness. There are at most $R$ choices
+per entry. The same witness cannot be used for two coordinates of
+one entry, because the latest coordinate of its support is determined.
+Thus
+\[
+ \sum_S w'_S\le Rm,\qquad
+ \sum_S (w'_S)^2\le R\big(W^g+2\tau V\big).
+\]
+For the second bound, consider two distinct entries charged to $S$.
+Their covariance is at least $q_eq_f(1/p(S)-1)\ge q_eq_f/(2\tau)$.
+Each such projection imposes only a group constraint.
+
+Losing another hit requires a resampled group coordinate.
+For witnesses with support size $j\ge2$, the total charge is at most
+\begin{align*}
+ \sum_{|\supp S|=j} w'_S\min_{v\in\supp S}d_v
+ &\le
+ \left(\sum_{|\supp S|=j}\prod_{v\in\supp S} d_v\right)^{1/j}
+ \left(\sum_S w'_S\right)^{1-2/j}
+ \left(\sum_S(w'_S)^2\right)^{1/j}.
+\end{align*}
+This is H\"older's inequality, omitting the middle factor for $j=2$.
+The first factor is at most $D^{1/j}Rm$. For $j=1$ use
+$D Rm\max_S w'_S$. Since $j\le a$ and the parameters are bounded,
+this proves \eqref{pivot}. Both this coupling and the coupling in
+\eqref{preserve} are local. A gain or loss for $f$ depends only on
+the inputs of $e,f$ and the fresh randomness for $e$.
+
+\section{One avoidance probability}\label{proofvoid}
+
+We prove Theorem~\ref{avoid}. For $I$ write
+$F(I)=\PP(H_I=0)-e^{-m_I}$. Delete from the original list all
+entries implying any certificate $S$ with $B_S(\HH)>L$. Let $I$
+be the retained list and $\beta=m_{\HH}-m_I$. A union bound gives
+\[
+ \PP(H_{\HH\setminus I}>0)
+ \le\sum_{S:\, B_S(\HH)>L} p(S)\le C_0\beta/L .
+\]
+Each deleted intensity was counted at most $C_0$ times. Taking
+$L=2C_0e^M$, we obtain
+\begin{equation}\label{delete}
+ F(\HH)\ge F(I)+\tfrac12 e^{-M}\beta .
+\end{equation}
+The retained list has $B_S(I)\le L$ everywhere. In particular all
+its fixed moments are bounded by Lemma~\ref{local}.
+
+\subsection{A cut in the degree order}
+On any list satisfying the bounds of Lemma~\ref{local}, write $H,m,V,W$
+for its statistics. Condition on the $k$ largest degrees as in
+\eqref{preserve}. Write $r_e=r_e(F)$, $m_F=\sum r_e$ and
+$d_v(F)=\sum_{e:\,v\in\supp e}r_e$. We can choose $k$ so that
+\begin{equation}\label{zeta}
+ \zeta_k:=\E\left(\sum_e r_e^2+\sum_{v\notin F}d_v(F)^2\right)\to0
+ \quad\text{as }\eps\to0.
+\end{equation}
+In fact for $0\le h<k$,
+\begin{equation}\label{cut}
+ \zeta_k\le \eps B(k)+\frac{R^2m B(h)}{k+1}
+             +2R B(R)\sum_{i=h+1}^k d_i .
+\end{equation}
+Here and below the inputs are indexed in degree order.
+For the diagonal term use
+$\sum_e\E r_e^2=\sum_e q_e^2/s_e(F)\le\eps B(k)$,
+by grouping projections exactly as in Lemma~\ref{local}.
+In the second sum of \eqref{zeta}, a pair of entries contributes
+with multiplicity at most $R$. For an entry touching positions
+$h+1,\ldots,k$ use
+$\E[r_e m_F]=q_e\E[H\mid e|F]\le q_e B(R)$
+since its projection involves at most $R$ coordinates. This handles
+pairs touching the indicated block in either entry. For the other pairs
+the conditional probabilities would be the same using just the first
+$h$ coordinates, say $F'$. For each $v>k$ bound one factor by
+$q_e/s_e(F')$ and average the other. Summing gives at most
+\[
+ \sum_{v>k} d_v\sum_{e:\,v\in\supp e} q_e/s_e(F')
+ \le (Rm/(k+1))R B(h) .
+\]
+This proves \eqref{cut}. Given a tolerance, choose a large fixed number
+of successive disjoint blocks, starting at $h=0$ and each time taking
+$k$ so large that the middle term is below the tolerance.
+The total degree is at most $Rm$, so some block makes the last term
+small. The first term tends to zero for all these fixed endpoints.
+This proves \eqref{zeta}.
+
+\subsection{A signed comparison}
+Given the observations on $F$, force $e$ with $r_e>0$ by resampling
+its remaining coordinates from their conditional law on a hit.
+Use the notation of Section~\ref{forcing} within this conditional
+space. Then
+\[
+ \ell_F:=\E\sum_e r_e L_e\le\zeta_k,\qquad
+ \E\sum_e r_e(A_e-L_e)=V-W-\Var m_F .
+\]
+For the first inequality charge a lost hit other than $e$ to a
+shared coordinate outside $F$. For the second, the conditional
+expectation of $\sum_e r_e U_e$ is the conditional second factorial
+moment, and $\E[m_F H]=\E m_F^2$.
+
+With $G(x)=\E[x^H\mid\mathcal F_F]$ and $0^0=1$, integrating
+$-(e^{-m_F x}G(x))'$ gives
+\begin{equation}\label{integral}
+ \PP(H=0\mid\mathcal F_F)-e^{-m_F}
+ =
+ \int_0^1 e^{-m_F x}\sum_e r_e
+       \E[x^H-x^{U_e}\mid\mathcal F_F]\,dx.
+\end{equation}
+The difference is at least $-L_e$ throughout. On the middle third,
+when $H+U_e\le K$, it is at least $3^{-K-1}A_e-L_e$.
+Indeed telescope first down from $H$ to $H-L_e$ and then up
+to $U_e$. Consequently for $c_K=e^{-K}3^{-K-2}$,
+\begin{equation}\label{signed}
+ F(I)\ge \E e^{-m_F}-e^{-m}
+ + c_K\E\sum_e r_e A_e\1_{\{H+U_e\le K,\ m_F\le K\}}-\ell_F .
+\end{equation}
+The first difference is nonnegative by Jensen. In particular
+$F(I)\ge-o(1)$ whenever the conditional bounds of Lemma~\ref{local}
+are uniform and $\eps\to0$.
+
+If $F(\HH)_+\to0$, \eqref{delete} now forces $\beta\to0$ and
+$F(I)\to0$. Thus both nonnegative terms in \eqref{signed} vanish
+for each fixed $K$. The Jensen gap forces $\Var m_F\to0$ since the
+tangent remainder on $[0,K]$ is at least
+$e^{-K}(m_F-m)^2/2$ for $K\ge M$, and
+$\E m_F^3\le\E H^3$ is bounded. Also
+\[
+ \E\sum_e r_e(m_F^2+H^2+U_e^2)\le 3\E H^3 ,
+\]
+by Jensen, H\"older and the identity
+$\E\sum_e r_e U_e^2=\E[H(H-1)^2]$. Since $A_e\le U_e$, the omitted
+gain is $O(1/K)$ by this bound. Taking the sequence limit and then
+$K\to\infty$ shows $\E\sum_e r_e A_e\to0$ and hence $V_I\to0$.
+
+We have proved $\Lambda\to0$. Conversely, deleting entries of total
+intensity $\beta$ costs at most $2\beta$ in comparison of the two
+fields, by setting their coordinates to zero. Use \eqref{preserve}
+on a minimizing sublist. Finally the field distance controls the
+absolute avoidance error by testing the zero vector.
+
+\subsection{The field error for products}
+For gates alone, use \eqref{signed} on the retained list with no
+coordinates exposed and $\ell_F=W_I$. The weighted expected gain is
+then $V_I$. Given an individual gain on $f$ under forcing $e$, the
+inputs outside their combined support are still independent with the
+original laws. Thus $H+U_e$ has conditional expectation at most $2B(2R)$,
+by Lemma~\ref{local} applied separately to the two configurations.
+Choose $K\ge\max(M,4B(2R))$. At least half the expected gain survives
+the cutoff by Markov's inequality on each summand. Therefore
+\[
+ F(\HH)\ge\tfrac12 e^{-M}\beta+c_K V_I/2-W_I .
+\]
+It follows that $\Lambda\le C(\err(\HH)+W_{\HH})$.
+The product Poisson law puts mass
+$1-\prod_e e^{-q_e}(1+q_e)\ge 1-e^{-W_{\HH}/4}$
+on some coordinate exceeding one. Indeed
+$q-\log(1+q)=\int_0^q t/(1+t)\,dt\ge q^2/4$ for $q\le1$.
+Since $W_{\HH}\le M$, this bounds $W_{\HH}$ by $C_M\err(\HH)$.
+Conversely \eqref{balance} and deletion give
+$\err(\HH)\le 2\Lambda+W_{\HH}$. This proves Theorem~\ref{avoid}.
+
+\section{Two passes without a bound on the original mean}\label{qual}
+
+Let $Y$ have law $\Poi(\lambda)$, with $\lambda\le M$.
+Write $\rho=\tv(\Law(T),\Law(Y))$. Whenever $m_1$ is bounded,
+the coupling bound and \eqref{cover} on the second pass give
+\begin{equation}\label{easy}
+ \rho\le |m_1-\lambda|+b+C_0m_2+\err(J_1).
+\end{equation}
+Indeed a hit in the omitted list or a retained mark larger than one
+accounts for every discrepancy between $T$ and $H_{J_1}$.
+This proves sufficiency in Theorem~\ref{general} by \eqref{preserve}.
+For the upper bound in Theorem~\ref{rate} it suffices to consider
+$D_\lambda\le1$, when $m_1\le M+1$. Use \eqref{pivot} and
+$(\tau V_1)^{1/a}\le V_1+\tau^{1/(a-1)}$.
+
+For necessity let $\rho\to0$. Convergence in distribution to a law on
+the nonnegative integers implies convergence in total variation here,
+by testing each point and then truncating the tail. Write $J_i$ for the
+successive passes on the remaining entries, using empty lists after
+exhaustion. Put $I_s=\bigcup_{i=1}^s J_i$, $H_s=H_{I_s}$ and
+$M_s=m_{I_s}=\sum_{i\le s}m_i$. In particular $H_1=H_{J_1}$.
+Uniformly in $i$ for large instances,
+\[
+ m_i/(m_i+3)\le\PP(T>0)\le1-e^{-M}/2 .
+\]
+Thus the $m_i$ are bounded. Lemmas~\ref{packing} and \ref{local} give
+uniform moment bounds of every fixed order on $H_s$ for fixed $s$,
+also given any bounded number of its inputs. Constants here may
+depend on $s$. Since $H_s\le T$, truncating increasing functions
+and using these bounds gives
+\[
+ M_s\le\lambda+o_s(1),\qquad
+ \E[H_s(H_s-1)]\le\lambda^2+o_s(1).
+\]
+Here $o_s(1)$ denotes a quantity tending to zero at each fixed $s$.
+
+The probability of any hit outside $I_s$ is bounded by
+$C_0\min_{1\le i\le s}m_i\le C_0M_s/s$. Hence \eqref{signed} and
+\eqref{zeta}, applied directly on $I_s$, give
+\[
+ e^{-M_s}\le\PP(H_s=0)+o_s(1)
+ \le e^{-\lambda}+\rho+C_0 M_s/s+o_s(1).
+\]
+Thus $M_s\ge\lambda-C/s-o_s(1)$, with $C$ independent of $s$.
+Using $W_{I_s}\le\eps M_s$, we conclude that
+\begin{equation}\label{charge}
+ V_1+2\sum_{i=2}^s m_i\le V_{I_s}
+  =\E[H_s(H_s-1)]-M_s^2+W_{I_s}\le C'/s+o_s(1).
+\end{equation}
+For the first inequality, each entry in a later list was rejected
+on the first pass, so its covariance with $H_1$ exceeds its own
+probability. Taking first the sequence limit superior and then
+$s\to\infty$ proves $|m_1-\lambda|+V_1+m_2\to0$.
+
+It remains to handle marks. Conditional on any specified bad hit in
+$J_1$ (a hit of mark greater than one), $H_1$ has bounded expectation
+by locality and Lemma~\ref{local}. Thus for a fixed sufficiently large
+$K$, at least $b/2$ of the expected bad count occurs on $H_1\le K$.
+Consequently
+\begin{equation}\label{marks}
+ \frac{b}{2K}\le\PP(H_1\le K,\ T>H_1)
+ \le \sum_{k=1}^{K+1}\left[\PP(T\ge k)-\PP(H_1\ge k)\right].
+\end{equation}
+This tends to zero by \eqref{preserve}. The vector conclusion follows
+from the same estimate and \eqref{cover}. This proves
+Theorem~\ref{general}.
+
+\begin{proof}[Proof of Corollary~\ref{trunc}]
+The probability of a hit outside $I_L$ of \eqref{threshold} is at most
+$2^R M/L$ by the same union bound as in \eqref{delete}. For clarity
+$I_L$ in this proof denotes the threshold list, not a union of passes.
+If \eqref{iterated} holds, then
+$V_{I_L}\le|\Var H_{I_L}-\lambda|+|m_{I_L}-\lambda|+\eps M$.
+Now use \eqref{balance} for gates and pay also for omitted hits
+and bad marks.
+
+Conversely Theorem~\ref{general} gives $D_\lambda\to0$. At fixed $L$,
+$H_{I_L}$ has bounded fourth moment by Lemma~\ref{local}.
+With probability $1-o(1)$ no hit occurs outside $J_1$ by \eqref{cover}.
+Thus $H_{I_L\setminus J_1}$ tends to zero in second mean. This also
+controls its bad count in first mean. The remaining sublist has bad
+intensity at most $b$ and covariance sum at most $V_1$. Its missing
+intensity from $J_1$ is at most
+$(\E H_1^2\cdot 2^R M/L)^{1/2}$ by Cauchy--Schwarz.
+Since $\E H_1^2$ is bounded, taking $L\to\infty$ proves \eqref{iterated}.
+\end{proof}
+
+\section{A quantitative converse}\label{inverse}
+
+\subsection{A weighted bound for tails}
+We start with a deterministic calculation. For real numbers $u_j$ put
+$h_j=(j+1)u_{j+1}-\lambda u_j$. Then for every $N\ge0$ and $\lambda\ge0$,
+\begin{equation}\label{rec}
+ \sum_{k=0}^N k^2\left|\sum_{j=k}^N u_j\right|
+ \le 2\sum_{j=0}^{N-1}(j+1)^2 |h_j|
+     +2\lambda(8\lambda+1)^2\sum_{j=0}^N |u_j|.
+\end{equation}
+Indeed the left side is bounded by $\sum_{j\le N}j^3|u_j|$
+by interchanging sums. Bound this last sum by
+$\sum_{j<N}(j+1)^2(|h_j|+\lambda|u_j|)$ and use
+\[
+ \lambda(j+1)^2\le \tfrac12 j^3+\lambda(8\lambda+1)^2 .
+\]
+For $j\le8\lambda$ the second term suffices, and for $j>8\lambda$
+use $j+1\le2j$. Absorb half the cubic sum to obtain \eqref{rec}.
+
+For the first pass, with $m_1$ bounded, use the local coupling of
+\eqref{pivot} and denote its loss by $\ell_1$. We claim that
+\begin{equation}\label{wtail}
+ \sum_{k\ge1} k^2\left|\PP(H_1\ge k)-\PP(Y\ge k)\right|
+ \le C\big(|m_1-\lambda|+V_1+\ell_1\big).
+\end{equation}
+Take $u_j=\PP(H_1=j)-\PP(Y=j)$. The Poisson recurrence gives
+\[
+ h_j=\sum_{e\in J_1}q_e\left[\PP(U_e=j)-\PP(H_1=j)\right]
+              +(m_1-\lambda)\PP(H_1=j).
+\]
+To bound the first term in weighted absolute sum, use the coupling.
+A disagreement requires the original hit $X_e=1$, or a gain or loss
+on another entry $f$. On each such event the conditional expectation
+of $(1+H_1)^2+(1+U_e)^2$ is bounded uniformly. Indeed, reveal the at
+most $2R$ inputs of $e,f$ and the fresh randomness for forcing $e$.
+All other inputs retain their original joint law, so apply
+Lemma~\ref{local} in each configuration. The sum of these event
+probabilities weighted by $q_e$ is $V_1-W_1+2\ell_1$ by
+\eqref{balance}. The last term in $h_j$ uses just the bounded second
+moment. Finally $\sum_j |u_j|\le 2(|m_1-\lambda|+\err(J_1))$.
+Apply \eqref{rec}, let $N$ grow and use Fatou's lemma. This proves
+\eqref{wtail}.
+
+\subsection{Recovering moments at the scale of the error}
+Suppose the lower bound in Theorem~\ref{rate} fails. Taking
+$\eps_0\downarrow0$ and $C\to\infty$ gives a sequence with $\eps\to0$,
+$\delta:=D_\lambda>0$ and
+\[
+ \rho+\gamma=o(\min(1,\delta)).
+\]
+The target $\lambda$ may vary in $[0,M]$. As in Section~\ref{qual},
+all $m_i$ are bounded uniformly, so $\delta$ too is bounded. For $i\ge2$,
+\[
+ m_i/(m_i+3)\le\PP(H_{\HH\setminus J_1}>0)\le C_0m_2 ,
+\]
+hence $m_i=O(\delta)$. For every fixed $s$,
+\begin{equation}\label{passcost}
+ V_{I_s}=O_s(\delta),\quad W_{I_s}=o_s(\delta),\quad
+ W^g_{I_s}\le W^g_1+O_s(\tau\delta).
+\end{equation}
+For the covariance bound, each extra entry $e$ contributes at most
+$C_s q_e$ in covariances with the rest by Lemma~\ref{local}
+conditioned on its hit. For the square sums use $q_e\le\eps$,
+and $q_e\le\tau$ for entries with proper group constraints.
+Since $\tau=o(\delta^{a-1})$ and $W^g_1=o(\delta^a)$, \eqref{pivot}
+gives $\ell_{I_s}=o_s(\delta)$ for its local coupling.
+
+Define the positive tail excess
+$E_{s,k}=(\PP(H_s\ge k)-\PP(Y\ge k))_+$.
+For each $s,k$ this is at most $\rho=o(\delta)$ since $H_s\le T$.
+We claim that for each fixed $s$,
+\begin{equation}\label{onesided}
+ \sum_{k\ge1} k E_{s,k}=o_s(\delta) .
+\end{equation}
+Indeed \eqref{wtail} bounds the part above $N$ from the first pass
+by $C\delta/N$. For the other passes use
+\[
+ \PP(H_s\ge k)-\PP(H_1\ge k)
+ \le \sum_{e\in I_s\setminus J_1}q_e\PP(H_s\ge k\mid X_e=1)
+ \le C_s\delta/k^4
+\]
+by Lemma~\ref{local}. Divide by $\delta$, take a limit superior and
+then send $N$ to infinity, proving \eqref{onesided}. Thus by summing
+tails,
+\[
+ M_s\le\lambda+o_s(\delta),\qquad
+ \E[H_s(H_s-1)]\le\lambda^2+o_s(\delta).
+\]
+
+Now $\sum_{i=2}^{s+1}m_i\le\delta+o_s(\delta)$ by using the first
+bound with $s+1$ in place of $s$. The probability of a hit outside
+$I_s$ is at most $C_0\min_{2\le i\le s+1}m_i$.
+Use \eqref{integral} for $I_s$ without conditioning, with the loss
+bound from \eqref{passcost}. We obtain
+\[
+ e^{-M_s}\le\PP(H_s=0)+o_s(\delta)
+ \le e^{-\lambda}+\rho+C_0\delta/s+o_s(\delta).
+\]
+It follows that $M_s\ge\lambda-C\delta/s-o_s(\delta)$.
+By \eqref{charge} with the improved errors, for each fixed $s\ge2$,
+\[
+ V_1+2\sum_{i=2}^s m_i\le V_{I_s}\le C'\delta/s+o_s(\delta)
+\]
+with $C'$ independent of $s$. Therefore
+$|m_1-\lambda|+V_1+m_2=o(\delta)$ after dividing by $\delta$
+and then sending $s$ to infinity. Finally \eqref{balance} gives
+$\tv(\Law(H_1),\Law(Y))=o(\delta)$, so \eqref{marks} yields
+$b=o(\delta)$. This contradicts \eqref{diag} and proves
+Theorem~\ref{rate}.
+
+\begin{thebibliography}{99}
+\bibitem{BB}
+A.~D. Barbour and T.~C. Brown, Stein's method and point process
+approximation, \emph{Stochastic Process. Appl.} \textbf{43} (1992), 9--31.
+\bibitem{BMM}
+B.~B. Bhattacharya, S. Mukherjee and S. Mukherjee,
+Asymptotic distribution of Bernoulli quadratic forms,
+\emph{Ann. Appl. Probab.} \textbf{31} (2021), 1548--1597.
+\href{https://doi.org/10.1214/20-AAP1626}{doi:10.1214/20-AAP1626}.
+\bibitem{color}
+V. Zhu, A zero-count criterion for Poisson approximation of
+monochromatic hyperedges,
+\href{https://github.com/vzhu08/math-results/tree/b8a0926bed0846dba12b4fa60ab573e7b3b49df9/results/monochromatic-poisson}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}
