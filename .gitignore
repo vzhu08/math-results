@@ -1,1 +1,4 @@
 .lake/
+site/node_modules/
+site/dist/
+site/.cache/

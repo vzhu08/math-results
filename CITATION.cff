@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+title: "Mathematical results catalog"
+authors:
+  - family-names: Zhu
+    given-names: Vincent
+message: >-
+  Use this citation for the collection. To cite a particular result, use the
+  versioned BibTeX on its catalog page or the paper and version in VERSIONS.md.
+  Vincent Zhu directs the research. AI systems contributed to the research,
+  proofs, code and writing as described in the individual notes.
+repository-code: "https://github.com/vzhu08/math-results"
+url: "https://vzhu08.github.io/math-results/"
+keywords:
+  - mathematics
+  - formal verification
+  - research notes
+  - Lean
