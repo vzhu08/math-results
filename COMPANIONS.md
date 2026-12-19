@@ -6,6 +6,19 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Vertex sampling and graphex convergence](results/graphex-sampling/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Quantitative sampling stability](results/graphex-sampling/README.md#how-much-error-can-sampling-hide) | [Written proof](results/graphex-sampling/paper.pdf) · Sharp moment bounds and the critical logarithmic powers for finite-order tests. | [Believed novel](PRIOR-WORK.md#vertex-sampling-and-graphex-convergence) |
+| [Jump convergence and time calibration](results/graphex-sampling/README.md#recovering-the-missing-time-scale) | [Written proof](results/graphex-sampling/paper.pdf) · Recover the time scale from late graphs and characterize convergence up to deterministic rescaling. | [Believed novel](PRIOR-WORK.md#vertex-sampling-and-graphex-convergence) |
+
+## [Weak closure of sparse quadratic forms](results/bernoulli-closure/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Prescribed sampling probabilities](results/bernoulli-closure/README.md#prescribed-sampling-probabilities) | [Written proof](results/bernoulli-closure/paper.pdf) · Classify trimmed graph limits and all compatible limiting means for fixed arrays of vanishing probabilities. | [Believed novel](PRIOR-WORK.md#weak-closure-of-sparse-quadratic-forms) |
+
 ## [Poisson limits of sparse polynomials](results/rare-patterns/README.md)
 
 | Result | Evidence | Novelty |

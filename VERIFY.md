@@ -1,5 +1,17 @@
 # Checking the results
 
+## Weak closure of sparse quadratic forms
+
+The [closure project](results/bernoulli-closure/README.md#verification) has written proofs. See Sections 1 and 2 for the closure and prescribed probabilities, then Section 3 for identification under a tail hypothesis and examples separating the classes.
+
+## Vertex sampling and graphex convergence
+
+Run `python -B check.py` in [the vertex sampling project](results/graphex-sampling/README.md#verification) for 50,208 labelled cases and 972 signed matching coefficients. These finite checks concern the sampling algebra. The inversion, stability and calibration theorems have written proofs.
+
+## Relative gradient errors with prescribed steps
+
+Run `python -B check.py` in [the inexact gradient project](results/inexact-steps/README.md#verification) with assertions enabled. It checks 78 examples using geometric intervals and 1,296 planar schedules. The paper proves the bound for every prescribed real list and distinguishes the planar example with call-dependent replies.
+
 ## Local maximum principles at a stencil interface
 
 Run `python -B check.py` in [the stencil project](results/stencil-interface/README.md#the-result). Rational arithmetic checks three inverse columns and a compact witness of mass −4 and first moment zero. The paper proves the criterion and the planar obstruction.
