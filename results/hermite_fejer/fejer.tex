@@ -1,0 +1,306 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Gaussian weights at Chebyshev points]{Sharp positivity intervals for quadrature at Chebyshev points with a Gaussian weight}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents found the argument, performed the computations, reviewed the proof and prepared the article under his direction.}
+\date{December 19, 2026}
+\begin{abstract}
+For the density $\exp(-x^2)$ on $[0,c]$ we determine when every
+interpolatory rule at the zeros of the shifted Chebyshev polynomial
+has strictly positive weights. For the first kind the transition
+occurs at $c=1.8703597804\ldots$ and is detected by the largest
+node at order three. For the second kind it occurs at
+$c=2.2211064678\ldots$ and is detected by the largest node at
+order four. These thresholds answer two conjectures of Gautschi.
+A divided difference estimate treats all large orders. The remaining
+signs are certified in the Bernstein basis over entire parameter intervals.
+\end{abstract}
+\maketitle
+
+\section{Two critical weights}
+Let $P_n=T_n$ or $U_n$, with
+\[
+ T_n(\cos\theta)=\cos(n\theta),\qquad
+ U_n(\cos\theta)=\frac{\sin((n+1)\theta)}{\sin\theta}.
+\]
+For $c>0$ the nodes are $c(1+a)/2$ as $a$ runs through the zeros
+of $P_n$. Each weight is the integral of the corresponding cardinal
+polynomial against $e^{-x^2}\,dx$ on $[0,c]$. This defines the unique
+rule exact through degree $n-1$. We say that a family is positive
+at $c$ if every weight at every order $n\ge1$ is strictly positive.
+
+Gautschi \cite[p.~112, end of Section~3.3]{G} conjectured positivity
+up to some length between one and two for the first kind, and between
+two and three for the second kind. At $c=2$ he already
+established analytically that the largest-node $T_3$ weight is
+negative \cite[pp.~111--112]{G}. He reported positivity for the
+second kind at that length through order forty. We use the Chebyshev
+points of the two Fej\'er rules as in \cite[Section~4.1]{G}.
+
+\begin{theorem}\label{main}
+Let $c_T$ be the first positive zero, as a function of $c$, of the
+weight at the largest $T_3$ node. Define $c_U$ similarly at the largest
+$U_4$ node. These numbers exist and satisfy
+\[
+ 1.8703597804<c_T<1.8703597805,\qquad
+ 2.2211064678<c_U<2.2211064679.
+\]
+The first family is positive exactly for $0<c<c_T$ and the second
+exactly for $0<c<c_U$. At each threshold only the specified weight
+vanishes and all the other weights in that family are positive.
+For every larger length some weight in the family is negative.
+\end{theorem}
+
+Write $u=x/c$, $t=2u-1$, $z=c^2$ and $w(t)=\exp(-z(1+t)^2/4)$.
+Positive scale factors such as $c/2$ can be suppressed when testing signs.
+
+\section{A bound uniform in the order}
+In this section weights are computed on $[-1,1]$ with respect to $dt$.
+At $a=\cos\theta$ normalize the weight by multiplying by $n/\sin\theta$
+for $T_n$ and $N/\sin\theta$ for $U_n$, where $N=n+1$.
+Write $B_P(a)$ for the normalized weight for density one and
+$B_P(a;w)$ for the one with density $w$.
+
+\begin{lemma}\label{unw}
+For $n\ge90$ the two unweighted normalized weights exceed $7/4$.
+\end{lemma}
+\begin{proof}
+At the first-kind angles $(j+1/2)\pi/n$, $0\le j<n$, discrete
+cosine orthogonality gives the cardinal polynomial
+$(1+2\sum_{k=1}^{n-1}T_k(a)T_k(t))/n$. Integration yields
+\[
+ B_T(a)=\frac{2-4\sum_{1\le k<n/2}\cos(2k\theta)/(4k^2-1)}{\sin\theta}.
+\]
+The infinite numerator is $\pi\sin\theta$ by the cosine series of
+$\sin\theta$ on $[0,\pi]$. Telescoping the absolute tail gives
+an error at most $2/((n-1)\sin\theta)$ after normalization.
+Here $n\sin\theta\ge n\sin(\pi/(2n))\ge3/2$ for $n\ge3$.
+
+At the second-kind angles $j\pi/N$, $1\le j<N$, discrete sine
+orthogonality gives the cardinal polynomial
+$(2\sin^2\theta/N)\sum_{k=0}^{n-1} U_k(a)U_k(t)$. Consequently
+\[
+ B_U(a)=4\sum_{\substack{k\le n\\ k\ {\rm odd}}}\frac{\sin(k\theta)}{k}.
+\]
+The infinite sum including the factor four is $\pi$, by the sine
+series of the constant function. Partial sums of $\sin(k\theta)$
+over consecutive odd indices have magnitude at most $1/\sin\theta$
+by the geometric sum. Summation by parts bounds the tail by
+$4/(N\sin\theta)$, where $N\sin\theta\ge N\sin(\pi/N)\ge3$ for $N\ge6$.
+Both estimates give the stated lower bound.
+\end{proof}
+
+\begin{lemma}\label{variation}
+Let $w$ be continuously differentiable with $M=\|w'\|_\infty$ and
+$V=\operatorname{Var}_{[-1,1]}w'<\infty$. Then
+\[
+ |B_T(a;w)-w(a)B_T(a)|\le(2M+V)/n,\qquad
+ |B_U(a;w)-w(a)B_U(a)|\le(2M+V)\sin\theta/N.
+\]
+If $w'$ has fixed sign and $|w'|$ is unimodal, the numerator
+$2M+V$ in the second bound may be replaced by $2M$.
+\end{lemma}
+\begin{proof}
+Write
+\[
+ g(t)=\int_0^1 w'(a+s(t-a))\,ds,\qquad w(t)=w(a)+(t-a)g(t).
+\]
+Then $\|g\|_\infty\le M$ and $\operatorname{Var}g\le V$, by applying
+the triangle inequality to each partition before integration.
+The unnormalized correction is exactly
+\[
+ \frac{1}{P_n'(a)}\int_{-1}^1 P_n(t)g(t)\,dt
+\]
+by the cardinal formula. For $T_n$ the absolute derivative at $a$
+is $n/\sin\theta$. With $t=\cos v$ the integral becomes the
+$n$th cosine integral of $\sin v\,g(\cos v)$. Integration by parts
+for functions of bounded variation gives the first estimate, since
+the product has variation at most $2M+V$.
+
+For $U_n$ the absolute derivative is $N/\sin^2\theta$. The integral
+becomes $\int_0^\pi \sin(Nv)g(\cos v)\,dv$, bounded in magnitude by
+\[
+ (|g(-1)|+|g(1)|+\operatorname{Var}g)/N.
+\]
+For each fixed $s$ the endpoint magnitudes plus variation of the
+integrand defining $g$ are at most $2M$ under the last hypothesis,
+since the absolute value increases and then decreases, allowing
+either part to be empty. Integration in $s$ proves the improvement.
+\end{proof}
+
+In particular, for $w$ as in Lemma~\ref{variation} with minimum
+$\mu>0$, both rules are positive whenever
+\[
+ n\ge90,\qquad n>\frac{4(2M+V)}{7\mu}.
+\]
+For any fixed finite $c>0$ this implies
+\[
+ \frac{\sum_j|\lambda_j|}{\sum_j\lambda_j}=1
+ \qquad\text{for all sufficiently large orders},
+\]
+where $\lambda_j$ denote the weights for the Gaussian density. This accounts for
+the limiting stability ratio observed in \cite[Section~3.3]{G}.
+We make no assertion about monotonicity.
+
+For the Gaussian here $|w'|=c\,x e^{-x^2}$ with $x=c(1+t)/2$, so for
+$z\le5$ it is unimodal, $M\le\sqrt{5/(2e)}<1$ and $V\le2M$.
+For $n\ge90$ and $z\le18/5$ the first normalized weight is at least
+$(7/4)e^{-18/5}-4/n>0$. For the second, $1-((1+a)/2)^2\ge(1-a^2)/2$
+gives, for $z\le5$,
+\[
+ w(a)\ge e^{-5}\exp(5\sin^2\theta/2)
+       \ge e^{-5}\sqrt{5e}\sin\theta.
+\]
+The last inequality follows by minimizing $\exp(5s^2/2)/s$ for $s>0$.
+Hence $B_U(a;w)\ge((7/4)e^{-5}\sqrt{5e}-2/N)\sin\theta>0$.
+
+\section{A finite certificate over intervals}
+For either family put
+\[
+ K(a,t)=\sum_{j=0}^{n-1} b_jP_j(a)P_j(t),\qquad
+ F(a,z)=\int_0^1 K(a,2u-1)e^{-zu^2}\,du ,
+\]
+where $b_j=1$ except that $b_j=2$ for $T$ with $j>0$.
+The cardinal formulas in Lemma~\ref{unw} show that $F$ has the
+sign of the weight. Call the largest-node entries of orders three
+and four for $T$ and $U$ respectively the critical entries.
+
+\begin{lemma}\label{prefix}
+For $1\le n\le89$ every noncritical entry is positive on $0\le z\le Z$
+with $Z=18/5$ for $T$ and $Z=99/20$ for $U$. Each critical $F$
+decreases strictly up to $Z_*$, where $Z_*=18/5$ for $T$ and $51/10$
+for $U$, and changes sign in the interval of lengths specified in
+Theorem~\ref{main}. At $z=51/10$ the largest-node $U_2$ entry is negative.
+\end{lemma}
+
+\begin{proof}
+We give a rational certificate, implemented in \texttt{signs.py}.
+All bounds below are for $F$, without the cardinal normalization.
+Take $d=45$, $S=10^{16}$ and $L=10^{21}$. Isolate each zero $a$
+between $A/S$ and $(A+1)/S$ by bisection. Initial brackets are
+disjoint with opposite signs, one for each of the $n$ roots.
+Floating-point cosines only suggest initial brackets. All signs
+are checked by the integer recurrence for $S^jP_j(A/S)$ with
+initial values $1,A$ or $1,2A$ and recurrence
+$v_{j+1}=2Av_j-S^2v_{j-1}$.
+
+On $[0,R]$, where $R=Z$ or $Z_*$ as appropriate, replace the
+exponential by its Taylor polynomial through degree $d$ in $z$.
+Compute
+\[
+ M_{jk}=\int_0^1 P_j(2u-1)u^{2k}\,du,\qquad
+ C_{ij}=b_j\sum_{k=0}^i\frac{\binom ik}{\binom dk}
+                  \frac{(-R)^k}{k!}M_{jk},\quad 0\le i\le d.
+\]
+For $M_{jk}$ generate the polynomial by the three-term recurrence
+and replace $u^\ell$ by $1/(\ell+2k+1)$. The binomial ratio is the
+$i$th degree-$d$ Bernstein coefficient of $(z/R)^k$.
+Round $C_{ij}$ and $P_j(A/S)$ separately to the nearest multiple of
+$1/L$, denoting rounding by brackets. The computed coefficients are
+\[
+ B_i=\sum_{j<n}[C_{ij}][P_j(A/S)].
+\]
+The following strict comparisons use integers after multiplication
+by $L^2$. The first column tests all noncritical entries, the second
+the single critical entry of each family.
+\[
+\begin{array}{c|cc}
+  &\min B_i&\max_{i<d}(B_{i+1}-B_i)\\ \hline
+ T &>10^{-5}&<-10^{-6}\\
+ U &>10^{-5}&<-10^{-6}
+\end{array}
+\]
+For the additional $U_2$ test take $R=51/10$, obtaining $B_d<-10^{-5}$.
+
+Here are the error bounds. On $[-1,1]$ we have $|P_j|\le90$ and
+$|P_j'|\le90^3$ by Markov's inequality. In $F$ and $\partial_z F$
+the node replacement therefore costs at most $2\cdot90^5/S<1.2\cdot10^{-6}$.
+The Taylor errors in either quantity are at most
+$2\cdot90^3(5.1)^{45}/45!<10^{-14}$ by the real Taylor remainder.
+Since $|C_{ij}|\le180e^{5.1}<30000$, rounding changes a coefficient
+by less than $10^{-13}$. This also bounds the polynomial error by
+nonnegativity and partition of unity. Its derivative error is at most
+$2d\cdot10^{-13}/R<10^{-11}$. The derivative has Bernstein coefficients
+$(d/R)(B_{i+1}-B_i)$ of degree $d-1$. Thus the comparisons prove
+positivity, strict decrease and the additional negative sign claimed.
+
+For the narrow brackets in length we bypass node rounding. At the
+two critical nodes, $K(a,2u-1)$ equals, respectively,
+\[
+ \begin{aligned}
+ &2-8u+8u^2+\sqrt3\,(-1+2u),\\
+ &-5/2+34u-88u^2+64u^3+\sqrt5\,(1/2-6u+8u^2).
+ \end{aligned}
+\]
+For each stated endpoint $c$, replace $u^\ell$ in these expressions by
+\[
+ \sum_{k=0}^{45}\frac{(-c^2)^k}{k!(2k+\ell+1)} .
+\]
+Enclosing the radical by 96 bisections of $[1,3]$ gives a lower bound
+above $10^{-13}$ at each left endpoint and an upper bound below
+$-10^{-13}$ at each right endpoint. The Taylor bound proves the signs.
+\end{proof}
+
+\newpage
+\section{Failure beyond the thresholds}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The large-order bounds and Lemma~\ref{prefix} prove the claims
+through $z=Z_*$ for each critical weight, and through the first zero
+for its whole family, since $1.88^2<18/5$ and $2.224^2<99/20$.
+It remains to exclude a later interval of simultaneous positivity.
+
+Let $I_j(z)=\int_0^1 u^j e^{-zu^2}\,du$. The normalized mean
+$I_1/I_0$ decreases strictly with $z$, since its derivative is the
+negative covariance of $u$ and $u^2$. This covariance is positive
+by averaging $(u-v)(u^2-v^2)/2$ over independent samples.
+The sign of the largest-node weight for a two-node rule is the
+sign of the mean minus the smaller node in $u$ coordinates.
+For $U_2$ the latter is $1/4$, so the last test of
+Lemma~\ref{prefix} covers all $z\ge51/10$.
+
+For $T_3$ put $b=(2-\sqrt3)/4$. The sign in question is that of
+\[
+ J(z)=\int_0^1 (u-b)(u-1/2)e^{-zu^2}\,du .
+\]
+It is negative at $z=18/5$. It is also negative at $z=16$, since
+$0.066<b<0.068$ and at that point
+\[
+ I_0<\sqrt\pi/8<0.222,\quad I_2<I_0/32,\quad
+ I_1=(1-e^{-16})/32>0.031 .
+\]
+Indeed the second inequality follows by integration by parts, and
+$J=I_2-(b+1/2)I_1+(b/2)I_0$.
+
+To fill the interval let $z_0=18/5$, $v=\exp(-(16-z_0)u^2)$
+and $0<r<1$. Draw the secant $A+Bv$ of $v^r$ at the two values of
+$v$ corresponding to $b$ and $1/2$. Both $A$ and $B$ are positive
+by strict concavity and monotonicity, with the power vanishing at zero.
+The graph is above the secant between the two values and below its
+extension outside. Multiplying by $(u-b)(u-1/2)e^{-z_0u^2}$ gives
+\[
+ J(z_0+r(16-z_0))\le A J(z_0)+B J(16)<0.
+\]
+Finally, at $z=16$ the mean on $[0,1]$ is smaller than the mean on
+$[0,\infty)$, namely $1/(4\sqrt\pi)<(2-\sqrt2)/4$. The rightmost
+$T_2$ weight is therefore negative from that point on.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{G} W. Gautschi, \emph{Moments in quadrature problems},
+Comput. Math. Appl. \textbf{33} (1997), nos.~1--2, 105--118,
+\href{https://doi.org/10.1016/S0898-1221(96)00223-4}{doi:10.1016/S0898-1221(96)00223-4}.
+\end{thebibliography}
+\end{document}
