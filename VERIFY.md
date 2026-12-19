@@ -1,5 +1,37 @@
 # Checking the results
 
+## Sharp tail constants for Poisson sums
+
+Run `python -B check.py` in [the tail project](results/poisson-tails/README.md#verification) for 96 moment polynomials covering 6,816 coefficient slots. The asymptotic estimates and the graph interpretation have written proofs.
+
+## Five gradient queries under Nesterov acceleration
+
+Run `python -B check.py` with Python 3.8 or later in [the four-update project](results/fgm-four/README.md#verification). The integer intervals certify the signs and pivots. The written argument supplies the identities and the matching example.
+
+## Degree fifteen on the square
+
+In [the degree-fifteen project](results/square15/README.md#proof-and-replay) run `python -B lower.py` and `python -B upper.py` with SymPy 1.14. The first checks the resultant modulo 1009. The second checks the moments, signs and alternate discriminant. The paper explains both reductions.
+
+## Variable absorption
+
+Run `python -B check.py` with Python 3.8 or later in [the variable absorption project](results/variable-absorption/README.md#comparison-and-checks). The checks cover the load, 200-cell elimination, rational certificates and root bracket. The paper proves the exterior estimate and the mixed boundary argument.
+
+## Differences of nearby Collatz heights
+
+Run `python -B check.py` in [the height differences project](results/collatz-height-differences/README.md#verification). The script checks 524,288 odd cores, 972 early pairs, the threshold and a record witness. Lemma 2.20 and maximality of the delay record in (34) are external inputs to the written proof.
+
+## Weak closure of sparse quadratic forms
+
+The [closure project](results/bernoulli-closure/README.md#verification) has written proofs. See Sections 1 and 2 for the closure and prescribed probabilities, then Section 3 for identification under a tail hypothesis and examples separating the classes.
+
+## Vertex sampling and graphex convergence
+
+Run `python -B check.py` in [the vertex sampling project](results/graphex-sampling/README.md#verification) for 50,208 labelled cases and 972 signed matching coefficients. These finite checks concern the sampling algebra. The inversion, stability and calibration theorems have written proofs.
+
+## Relative gradient errors with prescribed steps
+
+Run `python -B check.py` in [the inexact gradient project](results/inexact-steps/README.md#verification) with assertions enabled. It checks 78 examples using geometric intervals and 1,296 planar schedules. The paper proves the bound for every prescribed real list and distinguishes the planar example with call-dependent replies.
+
 ## Local maximum principles at a stencil interface
 
 Run `python -B check.py` in [the stencil project](results/stencil-interface/README.md#the-result). Rational arithmetic checks three inverse columns and a compact witness of mass −4 and first moment zero. The paper proves the criterion and the planar obstruction.

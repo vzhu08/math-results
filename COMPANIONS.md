@@ -6,6 +6,25 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Vertex sampling and graphex convergence](results/graphex-sampling/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Quantitative sampling stability](results/graphex-sampling/README.md#how-much-error-can-sampling-hide) | [Written proof](results/graphex-sampling/paper.pdf) · Sharp moment bounds and the critical logarithmic powers for finite-order tests. | [Believed novel](PRIOR-WORK.md#vertex-sampling-and-graphex-convergence) |
+| [Jump convergence and time calibration](results/graphex-sampling/README.md#recovering-the-missing-time-scale) | [Written proof](results/graphex-sampling/paper.pdf) · Recover the time scale from late graphs and characterize convergence up to deterministic rescaling. | [Believed novel](PRIOR-WORK.md#vertex-sampling-and-graphex-convergence) |
+
+## [Weak closure of sparse quadratic forms](results/bernoulli-closure/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Prescribed sampling probabilities](results/bernoulli-closure/README.md#prescribed-sampling-probabilities) | [Written proof](results/bernoulli-closure/paper.pdf) · Classify trimmed graph limits and all compatible limiting means for fixed arrays of vanishing probabilities. | [Believed novel](PRIOR-WORK.md#weak-closure-of-sparse-quadratic-forms) |
+
+## [Sharp tail constants for Poisson sums](results/poisson-tails/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Tails for conditionally centered marks](results/poisson-tails/README.md#when-the-mean-of-each-mark-vanishes) | [Written proof](results/poisson-tails/paper.pdf) · Independent marks with zero conditional mean and nonzero variance change the scale of both tails. | [Believed novel](PRIOR-WORK.md#sharp-tail-constants-for-poisson-sums) |
+
 ## [Poisson limits of sparse polynomials](results/rare-patterns/README.md)
 
 | Result | Evidence | Novelty |

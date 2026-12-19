@@ -12,6 +12,171 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp tail constants for Poisson sums
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Signed sums](results/poisson-tails/README.md) · [Independent marks](results/poisson-tails/README.md#when-the-mean-of-each-mark-vanishes)
+
+[Bonnet and Gusakova, EJP 31 (2026) 132](https://doi.org/10.1214/26-EJP1577)
+give concentration bounds with the sharp order $t^{1/r}\log t$ in
+their bounded regime for fixed intensity. The [preprint, Theorems 3.1–3.2](https://arxiv.org/pdf/2404.16756#page=12) gives an upper bound in the bounded finite-intensity case and matching order under an additional positivity hypothesis.
+[Adamczak and Kutek](https://arxiv.org/abs/2408.04090) give multilevel
+bounds for Poisson sums and multiple integrals. We use their standard
+factorial expansion in the compensated case. These results motivate
+a sharp-constant problem. We do not attribute a numbered open question
+to either paper.
+
+We believe the leading variational constant for signed sums with
+bounded absolute marginals on a possibly infinite measure space and
+the sharp two-sided change of scale for conditionally centred
+independent tuple marks are new. In the first argument the key is
+to sum all edges on old points before taking absolute values. The
+second uses a conditional exponential tilt and the first theorem
+for the variance kernel. The edge-count consequence for zero-one
+cores combines the tail constant with Turán's classical theorem.
+The scalar law here is a full distribution. A single count need
+not identify the core. All asymptotic claims have written proofs.
+
+### Five gradient queries under Nesterov acceleration
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/fgm-four/README.md)
+
+[Yi Du, Scope, equations (2)–(5) and Table 1](https://arxiv.org/pdf/2608.26719v1#page=3)
+left the analytical values for horizons two through six open and gave
+the Kim–Fessler upper bound 0.0372478605 at four. Du also reported an uncertified numerical PEP estimate of 0.0291845018. [The earlier four-query result](https://isitsolved.com/claims/5823)
+treats three updates. Its constant-gradient equality pattern changes
+at the next update. We believe the exact fourth-horizon value, the
+matching last-query bound and the equality characterization are new.
+The interpolation inequality and Huber function are standard.
+
+### Degree fifteen on the square
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Degree fifteen on the square](results/square15/README.md)
+
+[Zaidi, version 1](https://doi.org/10.20944/preprints202612.0607.v1), Section 11, Table 15 and Conclusions, reports a lower bound of 40, a known 44-node formula and unresolved unconditional minimality. [Omelyan and Solovyan](https://doi.org/10.1016/j.cam.2005.04.005), Tables 1 and 7, report an earlier 44-node rule with negative weights and exterior points. Their positive 44-node rules use rotations. We believe the unconditional 44-node lower bound for full sign and interchange symmetry is new. The argument uses a cubic moment matrix in ordered squared coordinates and a degree-18 elimination. The exact construction is unique among 44-node formulas with two generic orbits. Positivity requires at least three generic orbits. No priority claim is made for existence at 44 or for numerical data.
+
+### Variable absorption
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/variable-absorption/README.md)
+
+[Vejchodský’s 2011 thesis, pp. 76–80](https://users.math.cas.cz/~vejchod/habil_vejch_lowq.pdf#page=86)
+allows absorption to change between elements. A nonnegative load gives a
+negative discrete value under the hypotheses of Conjecture 5.8 and
+Theorem 5.7 as printed, including the auxiliary test (5.23).
+The [2010 article](https://doi.org/10.1016/j.apnum.2009.10.009) uses constant absorption.
+The earlier [sharp constant-reaction threshold](results/sharp-reaction/README.md)
+of about 3.08882 applies when the longest element occupies at most half the interval.
+[First-order estimates](https://arxiv.org/abs/2612.19851) concern a different degree range.
+
+We believe the counterexample and the optimal uniform bound near 3.12712
+under the one-third length restriction are new. The bound allows measurable
+absorption and coercive mixed boundary conditions. Sharpness is across that class.
+
+### Differences of nearby Collatz heights
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/collatz-height-differences/README.md)
+
+[Nikzad, Frinkle and Bagherzadeh, Corollary 3.13 and Theorem 3.15](https://hexagonmath.org/pdf/2611.00033v1)
+give the adjacent ratio strip and the five exceptional indices.
+For odd adjacent starts, [equations (94)–(99)](https://hexagonmath.org/pdf/2611.00033v1#page=70) already imply the joint coordinates by a change of variables.
+The earlier Left to Solve notes on [Lu 2](https://lefttosolve.com/p/OeisA153330.conjecture2/agent.txt)
+and [Lu 3](https://lefttosolve.com/p/OeisA153330.conjecture3/agent.txt)
+already deduced both conclusions. An [earlier reduction](https://github.com/lefttosolve2/open-math-agents/pull/24751)
+addresses representability of the height difference alone.
+A [later paper](https://hexagonmath.org/pdf/2612.00891v1) studies recurrence.
+A [sliding minimum argument](https://rstation.ai/problems/collatz/papers/196/v1)
+also uses a census up to $2^{20}$.
+
+We believe the extension to every fixed positive spacing and the upper Banach density bound for distinct absolute gaps are new. The proof uses Lemma 2.20 and the
+computational record in (34) of Nikzad, Frinkle and Bagherzadeh.
+The accompanying computation replaces the use of their (35).
+It leaves (34) as an external premise.
+
+### Weak closure of sparse quadratic forms
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Weak closure](results/bernoulli-closure/README.md) · [Prescribed arrays](results/bernoulli-closure/README.md#prescribed-sampling-probabilities)
+
+[Bhattacharya, Mukherjee and Mukherjee, Definition 1.2 and Theorem 1.2](https://sites.stat.columbia.edu/sumitm/bernoulli_quad.pdf#page=6)
+gave a necessary representation using a weak closure and an independent
+Poisson term. They asked if any actual limit is in the closure but
+outside their original class. The distinct-point convention is in
+their [Appendix B](https://sites.stat.columbia.edu/sumitm/bernoulli_quad.pdf#page=46).
+[Janson, Lemma 5.2](https://arxiv.org/pdf/1702.06389#page=15)
+and [Borgs, Chayes, Cohn and Veitch, Lemma 2.22](https://arxiv.org/pdf/1708.03237#page=19)
+already compare Bernoulli and Poisson samples by charging visible
+vertices. [Borgs, Chayes, Cohn and Lovász, Theorems 2.18, 2.21 and 4.1](https://arxiv.org/abs/1804.03277)
+supply compactness from time-one tightness.
+
+[Borgs, Chayes, Cohn and Veitch, Theorems 3.11–3.12 and Corollary 4.4](https://arxiv.org/pdf/1708.03237#page=29)
+already classify normalized common-rate limits and achieve missing
+mean by a star seen with vanishing probability. See also
+[the disappearing bipartite component in Remark 2.30](https://arxiv.org/pdf/1804.03277#page=18).
+[Step and empirical graphon approximation, Lemma 7.6 and Theorem 7.1](https://arxiv.org/pdf/1804.03277#page=76)
+and [Janson, Theorem 5.1](https://arxiv.org/pdf/1702.06389#page=14)
+supply the density ingredient of the closure description. The
+[variance calculation in the proof of Lemma 4.3](https://arxiv.org/pdf/1804.03277#page=44)
+already implies the simple Poisson obstruction by truncation.
+
+We believe the answer to the scalar separation question, especially
+the non-Poisson examples with excess variance, the light-tail test
+recovering the entire graph law from one count distribution, and
+the classification for arbitrary prescribed vanishing probabilities
+with all choices of limiting mean are new. The method combines
+exact occupancy probabilities with a deterministic host construction.
+The matching limit and Laplace uniqueness are classical. Our
+[two-pass criterion](results/rare-patterns/README.md) treats convergence
+to a specified Poisson law. These closure results have written proofs.
+
+### Vertex sampling and graphex convergence
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [One time](results/graphex-sampling/README.md) · [Stability](results/graphex-sampling/README.md#how-much-error-can-sampling-hide) · [Time calibration](results/graphex-sampling/README.md#recovering-the-missing-time-scale)
+
+[Borgs, Chayes, Cohn and Lovász, Theorem 2.23 and Remark 2.24](https://arxiv.org/pdf/1804.03277#page=15)
+already give single-time convergence for uniformly bounded marginals,
+including classical loopless graphons. Their Theorems 2.18, 2.21 and
+4.1 supply the compactness implication when the target is unspecified.
+[Janson, Problems 3.6–3.8](https://arxiv.org/pdf/1702.06389#page=10)
+singles out the classical, interval and general single-time questions.
+We believe the general result without a marginal or moment bound
+and the inverse theorem for arbitrary bounded-rank hypergraph laws
+are new. [Polyanskiy, Suresh and Wu](https://proceedings.mlr.press/v65/polyanskiy17a.html)
+give the half-erasure transition for the zero-mass functional in
+Proposition 9. [Jana, Polyanskiy and Wu, (8), (11) and Lemma 4](https://proceedings.mlr.press/v125/jana20a/jana20a.pdf#page=6)
+already prove the logarithmic inverse TV modulus under a unit first
+moment for fixed-rate binomial thinning. This is exactly our
+$r=a=M=1$ case and applies to disjoint $r$-edge counts with rate $p^r$.
+We claim the extension to arbitrary overlaps and positive moment
+orders, the optimal exponential damping and the critical powers by
+isolated component count.
+
+[Veitch and Roy, Section 5](https://arxiv.org/abs/1611.00843)
+proved dilation invariance and the implication from graph process
+to jump sequence convergence. Janson's Theorem 4.1 covers relabelling
+at known times. We believe the converse up to scale in
+[Problem 3.10](https://arxiv.org/pdf/1702.06389#page=11), sparse
+marginal criterion and sharp uniform calibration bound are new.
+The examples answering Problem 3.12 use the vanishing bipartite component
+of [BCCL Remark 2.30](https://arxiv.org/pdf/1804.03277#page=18). We do not claim priority for that mechanism. All general
+proofs are written. The finite checks test the sampling algebra only.
+
+### Relative gradient errors with prescribed steps
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/inexact-steps/README.md)
+
+[Kamri, Hendrickx and Glineur, Conjecture 5.4](https://arxiv.org/pdf/2507.20773v2#page=19)
+report fitted exponents above one at errors 0.1, 0.3 and 0.5.
+[Vernimmen and Glineur, Theorems 3.1–3.2](https://arxiv.org/pdf/2506.17145v2#page=31)
+treat constant steps, including a Huber example. [Zhao](https://arxiv.org/abs/2610.00156)
+treats one step. [Vasin and Gasnikov, Theorem 4.1](https://arxiv.org/pdf/2611.38643#page=7)
+study final distance on strongly convex quadratics with affine errors.
+Their [earlier Theorem 10.2(ii)](https://arxiv.org/pdf/2603.12376v1#page=19)
+claimed a power obstruction for the final function gap under a radius bound.
+Its proof uses a reduction the authors later flagged in
+[Remark 2.1](https://arxiv.org/pdf/2611.38643#page=5).
+We believe the lower bound for all prescribed lists under the initial-gap
+and minimum-gradient criterion, and the construction in fixed dimension
+for each tolerance, are new. We claim no general priority for the
+function-gap obstruction.
+
 ### Stencil interface
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/stencil-interface/README.md)

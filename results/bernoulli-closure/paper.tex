@@ -1,0 +1,477 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.86in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\err}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\newcommand{\PPc}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\title[Limits of sparse Bernoulli quadratic forms]{The weak closure of sparse Bernoulli quadratic forms}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed
+and checked the arguments and prepared this manuscript. The theorems
+have written proofs.}
+\date{19 December 2026}
+\begin{abstract}
+We identify the closure in a theorem of Bhattacharya, Mukherjee
+and Mukherjee about sparse Bernoulli quadratic forms. Their class
+is strictly smaller than its closure, even among non-Poisson
+limits with all exponential moments. The closure consists of the
+edge-count laws of locally finite deterministic graphexes. Its
+finite-mean part is obtained by adding independent Poisson edges to
+the original class. For any prescribed triangular array of independent
+vertex probabilities with vanishing maximum, we characterize all
+attainable laws and their possible limiting expectations. Only the
+lower limit of the total vertex sampling intensity enters the answer.
+A tail condition identifies the independent Poisson term from the
+scalar distribution alone.
+\end{abstract}
+\maketitle
+
+\section{The question and a witness}
+
+For a deterministic simple graph $H_n$ on $[n]$, let
+\[
+          T_n=\sum_{\{i,j\}\in E(H_n)} X_i X_j ,
+\]
+where the $X_i$ are independent Bernoulli variables. Bhattacharya,
+Mukherjee and Mukherjee \cite{BMM} study a common success probability
+$p_n\to0$ with $\E T_n=p_n^2|E(H_n)|=\Theta(1)$. Following their
+Theorem~1.2 they ask whether an actual limit can belong to the weak
+closure of their class $\PPc(\mathcal W,\mathcal F)$ but lie outside
+the class itself. We write $\PPc$ for that class.
+
+Here is a quick answer. A matching of $m$ edges with
+$p=\sqrt{\lambda/m}$ gives a $\Poi(\lambda)$ limit for every
+$\lambda>0$. The class $\PPc$ allows stars with random Poisson
+centres. Using $\Poi(b)$ centres, each with an independent
+$\Poi(\lambda/b)$ number of leaves, gives laws in $\PPc$ converging
+to $\Poi(\lambda)$ as $b\to\infty$. Yet no nonzero law of this
+class can be Poisson. A core of positive mass forces heavy tails,
+and a nonzero star term alone has variance strictly larger than
+its mean, possibly infinite. We prove the stronger statements below
+to distinguish the scalar obstruction from a choice of latent
+representation. The simple Poisson obstruction also follows immediately
+from the variance calculation in the proof of \cite[Lemma~4.3]{BCCL}.
+Indeed truncate to increasing finite-volume feature sets with bounded
+star rates. The variance there equals the mean plus the squared
+$L^2$ norm of the degree function $S+\int W(\cdot,y)\,d\mu(y)$
+for the truncation. The first two raw moments and the extra term
+increase to their full values. A nonzero integrable model without
+dust therefore cannot have equal finite mean and variance.
+
+\subsection{The model}
+We use the simple loopless graphex convention of
+Borgs, Chayes, Cohn and Lov\'asz \cite{BCCL}. At time one take a
+Poisson process on a $\sigma$-finite feature space $(\Omega,\mu)$
+with intensity $\mu$. Given its points, perform the following
+independent operations.
+\begin{enumerate}
+\item Join each pair of distinct points with probability $W(x,y)$,
+where $W$ is symmetric and measurable with values in $[0,1]$.
+\item Give each point $x$ a private star of $\Poi(S(x))$ new leaves,
+with $S\ge0$ measurable.
+\item Add $\Poi(I)$ disjoint edges on fresh vertices, with $I\ge0$.
+This part is called dust.
+\end{enumerate}
+Drop all isolated vertices and write $G$ for the result,
+$T=e(G)$ for its edge count. Parameters are deterministic.
+At time $t$ replace $(\mu,S,I)$ by $(t\mu,tS,t^2 I)$. We use
+the local finiteness hypotheses of \cite[Definition~2.1]{BCCL}.
+Almost every row of $W$ is integrable, and after deleting a feature
+set of finite measure both the restricted kernel and the restricted
+$S$ are integrable. The graph is then finite almost surely in each
+finite window. Throughout, $\DD$ denotes the set of time-one laws of
+$T$ in this model. The mean is
+\begin{equation}\label{mean}
+             \E T=\tfrac12\int W\,d\mu^2+\int S\,d\mu+I,
+\end{equation}
+by the Poisson factorial moment formula, with infinity allowed.
+Finiteness in \eqref{mean} will be called integrability.
+
+Precisely the integrable models with $I=0$ give $\PPc$.
+To see this first take Lebesgue measure on $\mathbb R_+$.
+In \cite[Definition~1.2 and (1.14)]{BMM} put
+$d(x)=S(x)+\int W(x,y)\,dy$, so that their $\Delta$ is $S$.
+Their double stochastic integral is over ordered distinct points
+by \cite[Appendix~B]{BMM}. Indeed this holds on elementary rectangles
+with disjoint coordinates and extends in $L^1$ by the factorial
+moment formula and their Definition~B.2. Given the points, each
+unordered pair contributes $1-W+We^{-t_1}$ to the conditional
+Laplace transform, and the star at $x$ contributes
+$\exp(-(1-e^{-t_2})S(x))$. Taking logs gives exactly (1.14),
+including the factor $1/2$. Conversely the same transform constructs
+the required count. Null sets can be changed to make the finite
+row requirements pointwise.
+
+For clarity, any feature space here can be replaced at the level
+of laws by Lebesgue space. Partition it into countably many pieces
+of finite measure. Each measurable set in the product sigma field
+belongs to the sigma field of a countable family of rectangles,
+since the class of such sets is itself a sigma field. Use this for
+rational level sets of $W$, adding the sets needed for $S$ and the
+partition. The map recording membership in this countable family
+of coordinate sets takes values in a standard Borel space. Both
+functions factor through these records, up to null sets, by
+measurable factorization. On each piece realize the distribution
+of the records by a measurable map from an interval of corresponding
+length, for instance by the quantile map after Borel coding. Pull
+back the functions and pad with zero if the total length is finite.
+The Poisson process of records is unchanged in law, including
+multiplicities. This argument does not require an isomorphism of the
+original measure space with an interval.
+
+\begin{theorem}\label{closure}
+Writing $*$ for convolution and taking weak closure on the
+nonnegative integers, we have
+\[
+ \overline{\PPc}=\DD,\qquad
+ \{\nu\in\DD:\E_\nu T<\infty\}
+       =\{\nu_0*\Poi(I):\nu_0\in\PPc,\ I\ge0\}.
+\]
+The second class is exactly the set of limits in the common-$p_n$
+regime of \cite[eq.~(1.6)]{BMM}, allowing the sequence of graphs
+and probabilities to vary.
+\end{theorem}
+
+The graphex ingredients of this description are known.
+Borgs, Chayes, Cohn and Veitch \cite[Theorems~3.11--3.12 and
+Corollary~4.4]{BCCV} classify limits for sampling with a common
+probability normalized by the number of edges. For loopless graphs
+with diverging edge count this gives subsequential compactness and
+realization of integrable graphexes of norm at most one. Changing the
+time scale recovers the finite-mean range here. Moreover, compactness
+\cite[Theorems~2.18, 2.21 and~4.1]{BCCL} and empirical graphon
+approximation \cite[Theorem~7.1]{BCCL}, \cite[Theorem~5.1]{Janson}
+already imply the closure description once the models are identified.
+Our focus is the strict separation at the level of a scalar law,
+including cases with excess variance, identification from tails,
+and realization for prescribed unequal probabilities with a prescribed
+limiting mean.
+
+\section{A prescribed sampling array}
+
+Fix the entire triangular array of success probabilities
+$p_{ni}=\PP(X_i=1)$, with $\eps_n=\max_i p_{ni}\to0$. Set
+\[
+                 L=\liminf_n\sum_{i=1}^n p_{ni}\in[0,\infty].
+\]
+For finite $L$ write $\CC_L$ for the edge laws arising from an
+ordinary graphon on a Lebesgue interval of length $L$, with no
+stars or dust. Let $\CC_0$ consist just of the point mass at zero,
+and set $\CC_\infty=\DD$.
+
+\begin{theorem}\label{array}
+As the deterministic simple graphs vary, the possible weak limits of
+$T_n$ are exactly $\CC_L$. In fact the same statement holds for the
+whole sampled graph, replacing each class of laws by the graph laws
+in the corresponding models. For a fixed attainable count limit
+$\nu$, the attainable limits of $\E T_n$ are
+\[
+ \begin{cases}
+ \{\E_\nu T\},& L<\infty,\\
+ [\E_\nu T,\infty],& L=\infty,
+ \end{cases}
+\]
+with the extended convention $[\infty,\infty]=\{\infty\}$. These
+mean choices can also be made while attaining a prescribed admissible
+graph law.
+\end{theorem}
+
+\subsection{Necessary conditions}
+
+We start with a version of a sampling coupling of
+Janson \cite[Lemma~5.2]{Janson}, also used in
+\cite[Lemma~2.22]{BCCV}. Their common-parameter comparison already
+charges errors to visible vertices. Allowing a change of Poisson
+rates makes the support indicators exact for unequal probabilities.
+
+\begin{lemma}\label{coupling}
+For $p_i<1$, put $w_i=-\log(1-p_i)$ and let $G$ be the Bernoulli
+sample of a fixed graph, trimmed of isolates. There is an ordinary
+step graphon on volume $\sum w_i$ whose time-one graph $G'$ can be
+coupled so that
+\[
+           \PP(G'\ne G)\le \E\min(1,2e(G)\max_i p_i).
+\]
+\end{lemma}
+\begin{proof}
+Replace vertex $i$ by an interval of length $w_i$, putting a complete
+bipartite graphon between intervals of adjacent vertices and zero
+elsewhere. Their point counts are independent $\Poi(w_i)$. Use
+nonemptiness of each interval as its selection bit. Given the bits,
+an occupied interval has probability
+$1-w_i(1-p_i)/p_i\le p_i$ of containing at least two points, since
+$w_i\ge p_i$. Omit zero-probability intervals. Only the at most
+$2e(G)$ endpoints in the trimmed sample can matter. There are no
+within-interval edges.
+\end{proof}
+
+For tight $T_n$ the bound tends to zero by truncation, even if the
+expectations diverge. In the loopless simple setting edge-count
+tightness is equivalent to tightness of the graph law. Indeed at
+most $2T_n$ vertices can occur. By \cite[Theorem~4.1]{BCCL},
+tightness of the time-one graphs implies tightness in the sense
+of that paper. By its Theorems~2.21 and~2.18 a subsequence has a
+deterministic graphex limit in GP, hence also at time one. This
+proves necessity for $L=\infty$. Applied to any convergent sequence
+of count laws in $\DD$ it proves that $\DD$ is closed.
+
+For $0<L<\infty$ use a subsequence with $\sum p_{ni}\to L$.
+Since $p_{ni}\le w_{ni}\le p_{ni}/(1-\eps_n)$ the graphon volumes
+converge to $L$. Truncate to or pad up to length $L$. The law
+changes by $o(1)$ in total variation since the changed interval
+has vanishing probability of receiving any point. Compactness of
+classical graphons in cut distance and continuity of fixed-time
+sampling, as in \cite[Lemma~3.3]{Janson} after rescaling, give a
+subsequence with an ordinary graphon limit on this interval. This
+proves necessity without a star or dust term. If $L=0$, on the
+analogous subsequence even the number of selected vertices tends to
+zero in probability. On every such finite-volume subsequence the
+number of selected vertices has a bounded exponential moment,
+by $\prod_i(1+p_{ni}(e-1))\le\exp((e-1)\sum_i p_{ni})$. Thus $T_n$
+is uniformly integrable there and any convergent sequence of means
+has the indicated limit. In general Fatou's inequality for the
+truncated means gives the asserted lower bound.
+
+\subsection{Approximating a graphex by ordinary graphons}
+
+For bounded graphexes the step approximation including stars and
+dust is given in \cite[Lemma~7.6]{BCCL}. We give a direct time-one
+version tracking expectations, since a fixed array can have far fewer than
+$p_n^{-2}$ vertices even when $np_n\to\infty$. Reserving a separate
+matching to model the dust could then require too many vertices.
+
+First restrict the features to increasing finite-volume sets on
+which $S$ is bounded, retaining the dust. These graphs can be coupled
+to agree eventually with the time-one graph since it has finitely
+many edges almost surely. Their mean edge counts increase to
+\eqref{mean}. For a fixed restriction, approximate $W,S$ in $L^1$
+by step functions on a common finite partition, preserving symmetry
+and ranges. Coupling with the same points, uniform pair variables
+and common parts of leaf intensities bounds the expected number
+of discrepancies by $\|\Delta W\|_1/2+\|\Delta S\|_1$.
+
+On this bounded model add a fresh interval of length $b$ for leaves.
+Join $x$ in the original region to this interval with graphon value
+$S(x)/b$, taking $b\ge\sup S$. Given finitely many original points,
+classify the new Poisson points by their sets of neighbours. The
+singleton classes are independent Poisson counts with means
+\[
+             S(x_i)\prod_{j\ne i}(1-S(x_j)/b)\ \longrightarrow\ S(x_i).
+\]
+The conditional mean number of points with multiple neighbours is
+bounded by
+\[
+                       b^{-1}\sum_{i<j} S(x_i)S(x_j).
+\]
+Thus the private stars are obtained in the limit by bounded
+convergence of conditional probabilities. The expected edge
+contribution is exact for every $b$.
+
+On a second independent interval of length $b$ put the constant
+graphon $2I/b^2$, for $b$ sufficiently large. Given its
+$N\sim\Poi(b)$ points the edge count is binomial with
+$\binom N2$ trials, so it converges to $\Poi(I)$ as $N/b\to1$ in
+probability. The expected number of adjacent edge pairs is $O(1/b)$
+by counting triples. Hence the resulting graph tends to independent
+dust, again with the correct mean. Set all unspecified blocks to
+zero. This constructs finite-volume ordinary step graphons with
+time-one laws tending to the required law and means tending to
+\eqref{mean}. In particular $\DD\subseteq\overline{\PPc}$.
+
+\subsection{Realization along the whole array}
+
+Consider a fixed step graphon with block lengths $a_j$ summing
+to less than $L$ and block probabilities $W_{jh}$. In the positive
+finite-$L$ case the strict inequality is available by trimming an
+arbitrarily small interval. For all sufficiently late rows, choose
+disjoint groups of vertices with total selection probabilities
+$a_j+o(1)$ in each group by filling them greedily. Overshoots cost
+at most $\eps_n$ per group. Leave all unused vertices isolated.
+Insert each edge independently with its block probability.
+
+Under the joint experiment the selected counts in the groups
+converge to independent Poisson variables of means $a_j$, by the
+law of small numbers. Given the selected vertices the induced edges
+have the correct independent block probabilities. Thus the averaged
+law converges to the target graph law. We must fix the host graphs
+deterministically. For an atom $F$ of the trimmed graph law consider
+its conditional probability given the host. Its variance is bounded
+by the probability that two independent selections meet on the
+used vertices. Indeed the second moment uses one host twice, whereas
+the square of the mean uses two independent hosts. Given disjoint
+masks the two constructions have the same joint law. The exceptional
+probability is at most
+$\sum_{\rm used} p_{ni}^2\le\eps_n\sum_{\rm used}p_{ni}=o(1)$.
+A finite list carrying arbitrarily high target mass gives convergence
+of the conditional law in total variation in probability.
+
+Given the host, the expected edge count is a sum of independent host
+bits weighted by $p_{ni}p_{nj}$. Its expectation tends to
+$\int W/2$ since the diagonal correction is at most
+$\tfrac12\sum_{\rm used}p_{ni}^2$. Its variance is at most
+$\eps_n^2$ times its expectation. We can therefore select a
+deterministic host with both required approximations, row by row.
+Diagonalize by holding each finite step approximation fixed until
+the next one can be realized to its required tolerance on every
+subsequent row. For $L=0$ take empty hosts.
+
+The last step uses the disappearing star of
+\cite[Corollary~4.4]{BCCV} in block form, see also
+\cite[Remark~2.30]{BCCL}. When $L=\infty$ one can increase a finite target mean by
+any $d\ge0$ without changing the limit law. In the $j$th graphon
+approximation add a disjoint complete bipartite block with sides
+$1/j$ and $jd$. Its mean contribution is $d$, yet its chance to
+contribute any edge is at most $1/j$. The same construction with
+$d=d_j\to\infty$ handles an infinite prescribed mean. This proves
+Theorem~\ref{array}.
+
+\begin{proof}[Conclusion of Theorem~\ref{closure}]
+Closedness and approximation prove the first equality. For the second
+use \eqref{mean} and separate the independent dust. Bounded means in
+(1.6) force a finite limit mean. Conversely take, for example,
+$p_n=n^{-1/2}$ and apply Theorem~\ref{array} with limiting expectation
+$\max(1,\E_\nu T)$ to realize every finite-mean member of $\DD$.
+\end{proof}
+
+\section{Detecting dust in a scalar law}
+
+For this section we need only the following light-tail condition
+on a count $T$. We use $-\log 0=\infty$.
+\begin{equation}\label{light}
+             \limsup_{k\to\infty}
+ \frac{-\log\PP(T\ge k)}{\sqrt k\log k}=\infty .
+\end{equation}
+It holds, for instance, if $\E\exp(cT^\alpha)<\infty$ for some
+$c>0$ and $\alpha>1/2$.
+
+\begin{theorem}\label{dust}
+Let the law of $T$ belong to $\DD$ and satisfy \eqref{light}.
+In every representation the core $W$ vanishes almost everywhere.
+There are unique $I\ge0$ and a measure $\nu$ on $(0,\infty)$ with
+$\int(1\wedge s)\,\nu(ds)<\infty$ such that
+\begin{equation}\label{exponent}
+ -\log\E(1-t)^T=It+\int_{(0,\infty)}(1-e^{-ts})\,\nu(ds),
+                 \qquad 0<t<1.
+\end{equation}
+The original class $\PPc$ contains the law exactly when $I=0$
+and $\int s\,\nu(ds)<\infty$. Moreover the edge count law determines
+the unlabelled graph law at every time in this regime.
+\end{theorem}
+
+\begin{proof}
+If $W$ is nonzero there is a set of finite positive measure $a$
+on whose square the average of $W$ is some $q>0$. Given $n$ points
+in the set, the internal count has expectation $q\binom n2$ and is
+bounded by $\binom n2$. For $0<b<q$, its probability of being
+at least $b\binom n2$ is at least $(q-b)/(1-b)$. Taking the least
+$n$ with $b\binom n2\ge k$ yields
+\[
+  \PP(T\ge k)\ge\frac{q-b}{1-b}\,e^{-a}\frac{a^n}{n!},
+  \qquad
+  \limsup_{k\to\infty}\frac{-\log\PP(T\ge k)}{\sqrt k\log k}
+        \le\frac1{\sqrt{2q}},
+\]
+where the second bound uses Stirling's formula and $b\uparrow q$.
+This contradicts \eqref{light}. The scale cannot be improved even
+for compact cores. A unit clique gives $T=\binom N2$ with
+$N\sim\Poi(1)$ and a limit of $1/\sqrt2$ in the display.
+
+With no core, let $\nu$ be the image of $\mu$ on $S>0$ under $S$.
+The number of nonempty stars is Poisson with intensity
+$\int(1-e^{-s})\,\nu(ds)$, finite by local finiteness. This is
+equivalent to the stated integrability. Conditioning on the centres
+and using the Poisson exponential formula gives \eqref{exponent}.
+
+For uniqueness differentiate on $(0,1)$. The result is the Laplace
+transform of $I\delta_0+s\nu(ds)$. It extends holomorphically to
+$\Re t>0$. Equality on the interval gives equality everywhere in
+that half-plane and hence equality of the measures by Laplace
+uniqueness, applied for instance after exponential damping to finite
+measures. Thus the drift and the positive star intensities are
+determined separately. Formula \eqref{mean} now gives the membership
+test.
+
+At time $u$ the dust has mean $u^2 I$, independently of Poisson
+numbers of stars with $j$ leaves, $j\ge1$, of respective means
+\[
+           u\int e^{-us}\frac{(us)^j}{j!}\,\nu(ds).
+\]
+This also proves the last assertion. In fact these arguments after
+eliminating the core give uniqueness among star and dust
+representations even when \eqref{light} is dropped.
+\end{proof}
+
+\begin{example}[A non-Poisson separation]
+Let $I,c,a>0$, $N\sim\Poi(a)$ and conditionally let
+$T\sim\Poi(I+cN)$. All its exponential moments are finite and
+$\Var T-\E T=ac^2$. Its parameters in \eqref{exponent} are $I$
+and $a\delta_c$. Theorems~\ref{closure} and~\ref{dust} show that it
+is an actual limit in (1.6), lies in $\overline{\PPc}$ and does not
+lie in $\PPc$. Taking $a=0$ proves the Poisson assertion of
+Section~1. Equivalently, for any star-only model with finite mean,
+$\Var T=\E T+\int s^2\,\nu(ds)$, allowing infinite variance by
+truncation. Positive mean forces a strict increase.
+\end{example}
+
+\begin{example}[A limit with infinite expectation]
+Put $W=0$, $I=0$, and let $S(x)=1/x$ on $(0,1]$, zero elsewhere.
+Only finitely many centres have positive rates, each finite almost
+surely. The count is finite with infinite expectation. This is an
+element of the full weak closure unattainable under (1.6).
+\end{example}
+
+The argument does not determine whether a nonzero core can hide
+a positive dust term in a different representation of the same
+heavy-tailed scalar law.
+
+\begin{thebibliography}{9}
+\bibitem{BMM}
+B.~B.~Bhattacharya, S.~Mukherjee and S.~Mukherjee,
+\emph{Asymptotic distribution of Bernoulli quadratic forms},
+Ann. Appl. Probab. \textbf{31} (2021), 1548--1597.
+\href{https://doi.org/10.1214/20-AAP1626}{Journal version},
+\href{https://sites.stat.columbia.edu/sumitm/bernoulli_quad.pdf}{author copy}.
+\bibitem{BCCL}
+C.~Borgs, J.~T.~Chayes, H.~Cohn and L.~M.~Lov\'asz,
+\emph{Identifiability for graphexes and the weak kernel metric},
+\href{https://arxiv.org/abs/1804.03277}{arXiv:1804.03277}.
+\bibitem{BCCV}
+C.~Borgs, J.~T.~Chayes, H.~Cohn and V.~Veitch,
+\emph{Sampling perspectives on sparse exchangeable graphs},
+Ann. Probab. \textbf{47} (2019), 2754--2800.
+\href{https://arxiv.org/abs/1708.03237}{arXiv:1708.03237}.
+\bibitem{Janson}
+S.~Janson, \emph{On convergence for graphexes},
+European J. Combin. \textbf{104} (2022), 103549.
+\href{https://arxiv.org/abs/1702.06389}{arXiv:1702.06389}.
+\end{thebibliography}
+\end{document}
