@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Catch-Up](results/catch-up/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Complete sequences with a forced win](results/catch-up/README.md#complete-sequences) | [Written proof](results/catch-up/large-openings.pdf) · [Partial Lean](results/catch-up/model/AstraLive/Solution.lean) · [Checks](results/catch-up/verify.py) | [Believed novel](PRIOR-WORK.md#complete-sequences-in-catch-up) |
+| [Three and five adjacent pairs](results/catch-up/README.md#adjacent-pairs) | [Written proof](results/catch-up/large-openings.pdf) · [Checks](results/catch-up/three_pairs.py) | [Believed novel](PRIOR-WORK.md#adjacent-pairs-in-catch-up) |
+
 ## [Random completion](results/clique-phases/README.md)
 
 | Result | Evidence | Novelty |

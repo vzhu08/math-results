@@ -1,5 +1,9 @@
 # Checking the results
 
+## Catch-Up
+
+In [the Catch-Up project](results/catch-up/README.md#verification), build the two independent Lean 4.36.0 projects with `lake build`. The main directory checks a conditional step forcing a larger deficit. The `model/` directory checks a table of 28 values. The full bounds and strategies have written arguments. Run `python -B endpoints.py`, `python -B verify.py` and `python -B three_pairs.py` from the project directory.
+
 ## Quartic Freud recurrence
 
 In [the Nevai project](results/nevai/CHECKS.md), run `lake build` and `python -B check.py` with Python 3.12. [FreudShooting.three](results/nevai/AstraLive/Shooting.lean) verifies three positive infinite sequences for one fixed boundary and parameter. [FreudArrays](results/nevai/AstraLive/Arrays.lean) covers two steps of the zero-boundary argument. The general classification and multiplicity bound are written proofs.

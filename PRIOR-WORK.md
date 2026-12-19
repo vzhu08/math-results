@@ -12,6 +12,26 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Large openings in Catch-Up
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Large openings](results/catch-up/README.md)
+
+[Isaksen, Ismail, Brams and Nealen](https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf) ask whether all initial intervals of even total draw. Cowgill's [lower-ray guide](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/results/lower-ray-endpoints.md) covers the top two replies, gives a conditional reduction for the third-largest reply, and records the [fourth- and fifth-largest cases](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1) with size thresholds. The [reserved-counter comparison](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp/PairEntranceShadow.lean) and [alternative block](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp/AlternativeSumDefense.lean) are earlier ingredients.
+
+We retain a strictly larger available deficit when the opposing turn matches the prescribed sum. Bounding every subcollection of removed groups then excludes a linear range of winning openings and yields the third-largest reply without a smaller-game assumption. We believe these bounds are new. The Lean step is conditional on sign rules and pairs. The interval deduction is written. We found no equivalent interval theorem in the checked Is It Solved claims or the [research repository](https://github.com/bocowgill-collaborations/catch-up-research/tree/b0853b4e71d240ed539855cbaf91da7855a4685f). The draw conjecture remains open.
+
+### Complete sequences in Catch-Up
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Complete sequences](results/catch-up/README.md#complete-sequences)
+
+The [original article, §2.6](https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf) gives a forced win on a multiset admitting an equal split. [Orchard Math](https://math.orchardai.ai/uploads/?id=2905756732759082) gives a distinct five-counter example on 4 through 8. A [related example](https://we-solve.github.io/contributions/the-catch-up-optimal-draw-conjecture-for-consecutive-integers/attempt-3/r1/) also has a balanced partition. These sets miss subset sum one. The [opening-order argument](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/docs/openings.md) is known. We believe the construction preserving every subset sum for an arbitrary complete prefix, including every interval from 1 through N for N ≥ 3, with a specified winning margin, is new. Lean checks a finite table for one parameter ratio.
+
+### Adjacent pairs in Catch-Up
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Adjacent pairs](results/catch-up/README.md#adjacent-pairs)
+
+Cowgill's [TiedFour](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp/TiedFour.lean) already proves a draw at deficit one for three disjoint consecutive pairs with integer bases at least three. [OddPairRootObstruction](https://github.com/bocowgill-collaborations/catch-up-research/blob/b0853b4e71d240ed539855cbaf91da7855a4685f/CatchUp/OddPairRootObstruction.lean), node 065, certifies a loss on five pairs. We believe the ordered strategy covering real bases starting at one and the explicit affine family with margin −2 are new. We make no priority claim for a five-pair loss itself.
+
 ### Jacobi anti-Gauss spacing
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Jacobi anti-Gauss nodes](results/anti-gauss/README.md)
