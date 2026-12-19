@@ -33,6 +33,24 @@ contains the change of smooth gradient. The joint estimate retains the
 final distance and determines both branches of the boundary. We claim
 no priority for the individual convex special cases.
 
+### The nine-tenths mesh bound
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [One-dimensional discrete maximum principle](results/hp-positivity/README.md)
+
+We believe the proof for arbitrary local degrees and the one-variable formula for every critical relative length are new. [Vejchodský and Šolín](https://users.math.cas.cz/~vejchod/preprints/dmp1D_strong.pdf#page=10) give a bivariate minimum in (5.12) and a degree-dependent theorem. They report analytic values through degree four and numerical evidence through degree 100. The cubic threshold itself was known. Their Conjecture 6.2 asks for the uniform bound.
+
+The [mixed-boundary study](https://doi.org/10.4208/aamm.v1.n2.p201) changes the boundary conditions. [Vejchodský's reaction-diffusion analysis](https://users.math.cas.cz/~vejchod/DMPabs/DMP_abs.pdf#page=22) imposes different mesh restrictions. Searches by DOI, conjecture, critical relative length and positivity of discrete Green functions found no matching general proof. The main argument is written, with an exact finite calculation and one conditional integration lemma checked in Lean.
+
+For the [2009 mixed problem](https://doi.org/10.4208/aamm.v1.n2.p201), the abstract describes an unrestricted result. The discussion after Theorem 6.1 explicitly limits its analytic check to degrees through four and poses the remaining statement as Conjecture 1. The [later survey](https://doi.org/10.2478/s11533-011-0085-0), Section 6, refers back to that paper. We believe the proof for all degrees and all partitions in Theorem 5 is new. It uses the Dirichlet theorem on the doubled interval.
+
+### Fixed-stencil local maxima
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Stable heat step](results/heat-stencil/README.md)
+
+We believe the obstruction for every fixed finite observation and comparison radius is new. [Brandt (1973)](https://www.jstor.org/stable/2005504) describes local transforms on pages 685 and 687, proves positive examples in Section 6 and asks for a converse on page 717. An ordinary sign violation does not rule out changing the measured quantity. Here arbitrarily long negative blocks in odd powers force a smooth positive plateau, excluding even nonlinear transforms consistent on smooth data uniformly on compact sets.
+
+The scope leaves growing stencils open. Searches by DOI, stable parabolic differences, signed convolution powers and generalized local maximum principles found no equivalent result. The argument is written, with only the finite maximum contradiction verified in Lean.
+
 ### Consecutive clique phases
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Clique completion phases](results/clique-phases/README.md)
