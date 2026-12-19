@@ -1,5 +1,17 @@
 # Checking the results
 
+## Sharp reaction bound
+
+Run `python -B check.py` with Python 3.8 or later and assertions enabled in [the reaction project](results/sharp-reaction/README.md#method-and-evidence). Exact arithmetic checks 388 squares, 72 cubic signs, 1,705 scalar intervals, two tail intervals and a negative witness. The reduction and the all-degree argument are written.
+
+## Douglas–Rachford splitting
+
+Run `python -B check.py` with SymPy 1.14 in [the relaxation project](results/drs-relax/README.md#verification) for four propagation ranges and three terminal certificates. The [Lean proof](results/drs-relax/lean/submission/AstraLive/Solution.lean) joins the assumed inequalities on the upper relaxation interval. The paper proves the inequalities and treats small relaxations.
+
+## Hybrid diffusion network
+
+Run `python -B check.py` with Python 3.8 or newer in [the diffusion project](results/hybrid-diffusion/README.md#checks-and-limits). Six rational examples check the signed flux and reduced two-cell matrices. [Lean](results/hybrid-diffusion/Star.lean) checks the two-edge elimination identity. The general construction and convergence arguments are written.
+
 ## Odd spherical cubature
 
 Run `python -B scott.py` in [the spherical cubature project](results/odd_cubature/README.md#how-the-proof-works) with assertions enabled. It verifies 126 moments of the positive 22-node construction. The rank gap and the lower bounds have written proofs.

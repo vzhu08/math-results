@@ -12,6 +12,56 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp reaction bound
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/sharp-reaction/README.md)
+
+[Vejchodský (2010), Conjecture 9.1](https://users.math.cas.cz/~vejchod/DMPabs/DMP_abs.pdf#page=22)
+asks for positivity at arbitrary local degrees under a length restriction and a reaction condition depending on the whole interval.
+The paper verified a technical sign condition through degree ten.
+We believe the all-degree result and the sharp threshold for meshes with no element longer than half the interval are new.
+The [earlier Poisson proof](results/hp-positivity/README.md) has no mass term.
+The [macroelement criterion](https://arxiv.org/pdf/2509.00932#page=4)
+and [variable diffusion estimates](https://arxiv.org/abs/2612.19851) concern first-order elements.
+The theorem here assumes constant reaction and homogeneous Dirichlet data at both ends.
+[Conjecture 5.8 of the 2011 habilitation](https://users.math.cas.cz/~vejchod/habil_vejch_lowq.pdf#page=86)
+allows mixed data and variable reaction and remains a separate question.
+
+### Sharp relaxation interval
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/drs-relax/README.md)
+
+[Abbaszadehpeivasti and Zamani, Conjecture 2](https://arxiv.org/pdf/2509.06676v2#page=11)
+asked for the bound at a minimizer with both upper parameter endpoints
+excluded. [Liu and Hu, Theorem 5 and the question on page 7](https://arxiv.org/pdf/2612.01305v1#page=6)
+proved it for schedules in $[15/16,25/16]$. They supplied the energy
+comparison, attainment and the example above the golden ratio.
+Their Theorem 1 gives the stepsize ceiling for a bound at every horizon.
+Their Appendix A also uses a final two-step estimate at unit relaxation.
+We believe the sharp bound throughout the remaining constant range,
+the small-relaxation displacement estimate and the terminal
+interpolation certificates for these ranges are new.
+Schedules outside their interval remain a separate question.
+
+### Hybrid diffusion network
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Hybrid diffusion on polyhedral meshes](results/hybrid-diffusion/README.md)
+
+[Droniou, Section 7, equation (7.1)](https://arxiv.org/pdf/1407.1567#page=37)
+asks for a coercive balance with symmetric nonnegative transmissibilities on arbitrary meshes and tensors.
+[Su and Wu (2024)](https://doi.org/10.1016/j.apnum.2024.01.008)
+obtained symmetry, coercivity and a discrete maximum principle with a nonlinear vertex-centered correction on star-shaped polygons.
+Their hypothesis (H2) bounds the number of sides and requires a lower bound on cell area relative to the squared mesh size.
+[Chernyshenko and Vassilevski (2014)](https://dodo.inm.ras.ru/vassilevski/wp-content/uploads/Chern-Vass-FVCA7.pdf)
+use solution-dependent coefficients on polyhedral meshes.
+
+We believe the following combination is new for bounded measurable symmetric uniformly elliptic diffusion.
+On arbitrary polyhedral meshes of bounded Lipschitz polyhedral domains in dimensions $d\ge 2$, a network linear in the prescribed loads and boundary samples conserves fluxes on the original faces.
+Elimination preserves the cell loads and gives a coercive symmetric system with nonnegative transmissibilities and Dirichlet grounds.
+The cell solutions converge strongly in $L^2$ without either mesh restriction.
+Following [Section 1.1 and Remark 1.3](https://arxiv.org/pdf/1407.1567#page=4), the face estimate uses exact samples of all unknowns before elimination.
+The reduced system can be dense. The proof gives no face estimate from exact cell samples alone.
+
 ### The first gap in odd spherical cubature
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Spherical cubature](results/odd_cubature/README.md)
