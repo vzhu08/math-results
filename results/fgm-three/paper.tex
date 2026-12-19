@@ -1,0 +1,136 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\diag}{diag}
+\raggedbottom
+\begin{document}
+\title[Four gradient queries in FGM]{The sharp minimum gradient norm at four queries of Nesterov's fast gradient method}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents located the question, searched for interpolation weights, developed and reviewed the proof, checked the arithmetic and drafted this paper.}
+\date{December 19, 2026}
+\begin{abstract}
+We determine the largest possible minimum gradient norm among the first four query points of Nesterov's fast gradient method. A one-dimensional Huber function attains the bound in every dimension, and equality forces all four gradients to coincide. An integer weighting of the smooth convex interpolation inequalities works on a rectangle of momentum parameters. Separate affinity reduces the matrix verification to four rational computations.
+\end{abstract}
+\maketitle
+
+\section{The horizon-three question}
+
+Let $L>0$, $R\geq0$, $d\geq1$. Let $f\colon\R^d\to\R$ be convex and differentiable with $L$-Lipschitz gradient, and let $\|x_0-x_*\|\leq R$ for some minimizer $x_*$. Starting with $y_0=x_0$, perform three updates
+\[
+ y_{k+1}=x_k-L^{-1}\nabla f(x_k),\quad
+ x_{k+1}=y_{k+1}+\beta_k(y_{k+1}-y_k),\quad k=0,1,2.
+\]
+Use $\beta_0=0$, $\beta_1=a$, $\beta_2=b$. The standard fast gradient method (FGM) sets $t_0=1$,
+\[
+ t_{k+1}=(1+\sqrt{1+4t_k^2})/2,\qquad \beta_k=(t_k-1)/t_{k+1}.
+\]
+We count the four gradient queries at $x_0,x_1,x_2,x_3$, following Du \cite[eqs.~(2)--(7)]{Du}. Du proved sharpness of a relaxed performance estimate from horizon seven onward and treated horizon one separately. The scope statement on p.~3 and Table~1 leave the values at horizons two through six numerical. Here we settle the horizon-three branch.
+
+\begin{theorem}\label{main}
+For each fixed dimension and all
+\[
+ .281\leq a\leq .283,\qquad .433\leq b\leq .435,\qquad C=4+a+b+ab,
+\]
+the exact worst case over the above class is
+\[
+ \max_{f,x_0,x_*}\min_{0\leq i\leq3}\|\nabla f(x_i)\|^2=L^2R^2/C^2.
+\]
+At equality all four gradients are equal to $L(x_0-x_*)/C$ and $\|x_0-x_*\|=R$.
+\end{theorem}
+
+The standard FGM parameters lie inside this rectangle. For example,
+\[
+ 1.6180<t_1<1.6181,\quad 2.1934<t_2<2.1937,\quad
+ 2.7495<t_3<2.7501.
+\]
+Substituting the endpoints in $t_{k+1}^2-t_{k+1}=t_k^2$ proves these enclosures successively. Thus $C^{-2}\simeq0.04272206369$, compared with the numerical estimate $0.0427220648$ in \cite[Table~1]{Du}.
+
+\section{A weighted interpolation argument}
+
+Translate the minimizer to zero and replace $f$ by $(f-f_*)/L$, so the smoothness bound is one. Write $g_i=\nabla f(x_i)$, $q_i=x_i-g_i$, $z_i=f(x_i)-\|g_i\|^2/2$ in these units. The smooth convex interpolation inequalities give
+\begin{equation}\label{interp}
+ z_i-z_j\geq\ip{g_j}{q_i-q_j},\qquad
+ 0\leq z_i\leq\ip{g_i}{q_i}.
+\end{equation}
+Indeed, $f(z)-\ip{g_j}{z}$ is minimized at $x_j$. A unit gradient step from $x_i$ decreases this function by at least $\|g_i-g_j\|^2/2$. Rearrangement gives the first inequality, and comparing each way with the minimizer gives the other two.
+
+View $g$ as a column of four vectors. The updates give $q_i=x_0-D_i g$, where $D_i$ denotes row $i$ of
+\[
+ D=\begin{pmatrix}
+ 1&0&0&0\\1&1&0&0\\1&1+a&1&0\\1&1+a+ab&1+b&1
+ \end{pmatrix}.
+\]
+In particular $D_3\one=C$. Choose weights and a matrix of directed edge weights
+\[
+ w=(9,23,49,19)^\top,\qquad
+ F=\begin{pmatrix}
+ 0&26&9&0\\8&0&84&0\\8&14&0&181\\10&29&61&0
+ \end{pmatrix}.
+\]
+With indices starting at zero these obey
+$w_i+\sum_k F_{ki}=\sum_j F_{ij}+100\,\mathbf1_{\{i=3\}}$.
+Weighting the first inequality of \eqref{interp} by $F_{ij}$ therefore gives
+\[
+ \sum_i w_i z_i\geq 100 z_3+
+ \sum_{i,j} F_{ij}\ip{g_j}{(D_j-D_i)g}.
+\]
+Use $z_3\geq0$ and the upper bounds on $z_i$. For $s=\sum_i w_i g_i$ we obtain
+\begin{equation}\label{flow}
+ \ip{x_0}{s}\geq\sum_{i,j}M_{ij}\ip{g_i}{g_j},\qquad
+ M_i=w_i D_i+\sum_k F_{ki}(D_i-D_k).
+\end{equation}
+Balance gives $\sum_i M_i=100D_3$. Define
+\[
+ H=100(M+M^\top)-Cww^\top,\quad r=H\one,\quad Q=H-\diag(r).
+\]
+Then $\sum_i r_i=10000C$ and $Q\one=0$. We verify below that $r_i>0$ and that $Q$ is positive semidefinite with kernel spanned by $\one$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{flow}, completing the square yields
+\begin{align*}
+ 10000\|x_0\|^2
+ &\geq \|100x_0-Cs\|^2+C\sum_{i,j} H_{ij}\ip{g_i}{g_j}\\
+ &\geq \|100x_0-Cs\|^2+C\sum_i r_i\|g_i\|^2
+ \geq 10000 C^2\min_i\|g_i\|^2 .
+\end{align*}
+The second inequality applies $Q$ to each coordinate of the four gradients. At equality every coordinate vector is constant and $100x_0=Cs$. Hence $x_0=Cg_0$.
+
+For attainment let $e$ be a unit vector, $x_0=Re$, $\delta=R/C$, and take $f(x)=\phi(\ip{e}{x})$ where
+\[
+ \phi(t)=\begin{cases}
+ t^2/2,& |t|\leq\delta,\\
+ \delta |t|-\delta^2/2,& |t|>\delta .
+ \end{cases}
+\]
+The derivative is the projection onto $[-\delta,\delta]$, so $f$ is admissible. Each row sum of $D$ is at most $C$. Since the diagonal entries are one, induction gives $x_i=(R-(D_i\one-1)\delta)e$ and $g_i=\delta e$. In particular $x_3=\delta e$. Multiplying the function by $L$ restores the original units.
+\end{proof}
+
+\section{Exact verification of the matrix inequalities}
+
+Every entry of $D$ and $C$ is affine in either parameter with the other fixed. The same holds for $M,H,r,Q$. Thus $r$ and the leading $3\times3$ block of $Q$ are convex combinations of their respective corner values by successive linear interpolation. It suffices to test positivity of the entries of $r$ and positive definiteness of that block at each corner.
+
+The table gives the integer parts of the minimum row sum of $H$ and the three leading principal minors of $Q$. These are rational computations. For example, to reproduce the last column write the upper triangle of the block in row order as $(x,y,z,u,v,p)$. The minors are $x$, $xu-y^2$ and $xup+2yzv-xv^2-uz^2-py^2$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$1000a$&$1000b$&$\lfloor\min r_i\rfloor$&$\lfloor\Delta_1\rfloor$&$\lfloor\Delta_2\rfloor$&$\lfloor\Delta_3\rfloor$\\
+\midrule
+281&433&87&1320&1606607&175823882\\
+281&435&80&1325&1625274&101952872\\
+283&433&80&1327&1568472&146988600\\
+283&435&75&1332&1586939&74031110\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sylvester's criterion now gives positive definiteness on the whole rectangle. Since $Q\one=0$, subtracting the last coordinate times $\one$ from any test vector leaves its quadratic form unchanged and reduces it to the leading block. This proves the kernel assertion and completes the certificate.
+
+\begin{thebibliography}{9}
+\bibitem{Du} Y. Du, \emph{When a relaxed PEP is exact: the sharp queried-gradient rate of Nesterov's fast gradient method}, 2026, \href{https://arxiv.org/abs/2608.26719v1}{arXiv:2608.26719v1}.
+\end{thebibliography}
+\end{document}
