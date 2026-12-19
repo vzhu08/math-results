@@ -1,0 +1,154 @@
+[
+  {
+    "id": "038e93ef7aaa",
+    "date": "2026-12-19",
+    "subdir": "results/graph-alignment",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Finite supporting lemmas for graph alignment and canonical labeling",
+    "theorems": ["ForestMerges.loss_bound","Agreement.trimmed_score","OrbitLabels.bias_bound","OMA.S_mo_221066.main"]
+  },
+  {
+    "id": "5724971b0b34",
+    "date": "2026-12-19",
+    "subdir": "results/hereditary-packing",
+    "commit": "07298686472c99d86b2771d1d3536116e6d00500",
+    "title": "Araújo, Azevedo, Barbosa and Bezerra, Question 11.4",
+    "theorems": ["FamilyPacking.coherence","FamilyPacking.packing_iff","FamilyPacking.attainment_iff","FamilyPacking.vanishing","FamilyPacking.no_spare"]
+  },
+  {
+    "id": "882c2f35dffd",
+    "date": "2026-12-18",
+    "subdir": "results/hyperpfaffian-duality",
+    "commit": "d6b7df4e8fa82f670ba648a2f51b3b81136c10eb",
+    "title": "Aboud, Belbachir and Luque, Conjecture 4.4",
+    "theorems": ["Complementary.check_types","Complementary.sign_conversion","Complementary.coefficient_split","Complementary.gap_identity","Complementary.negative_term"]
+  },
+  {
+    "id": "62c17aae437f",
+    "date": "2026-12-18",
+    "subdir": "results/marcinkiewicz-weights",
+    "commit": "36135e6b1ad374f6a2346a0c1afea5475f046f0f",
+    "title": "Araújo, Azevedo, Barbosa and Bezerra, Question 11.1",
+    "theorems": ["BlockWeight.largest_prefix","BlockWeight.greedy","BlockWeight.all_weights","BlockWeight.witness","BlockWeight.distance_iff"]
+  },
+  {
+    "id": "7ca132db817c",
+    "date": "2026-12-18",
+    "subdir": "results/weighted-uniform-recurrence",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Li, Ruan and Yang, Question 3.13",
+    "theorems": ["URec.hausdorff_criterion","URec.Ratio.classification","URec.hausdorff_detector","URec.Elim.endpoints","URec.Elim.level_signs","URec.Elim.removal_signs","URec.Annulus.group","URec.Annulus.remove","URec.Annulus.thick_removal","URec.Ratio.transfer","URec.Ratio.necessary","URec.Ratio.witness","URec.profile_iff","URec.shift_witness","URec.normed_removal","URec.shift_criterion"]
+  },
+  {
+    "id": "cbcd7260fbea",
+    "date": "2026-12-18",
+    "subdir": "results/strict-prime-mpf",
+    "commit": "33cab2a3aeeb414624c410b84c366eaf0bb89cb3",
+    "title": "Bose, Maheshwari, Miraftab and Mohammadi Mohammadi, Open Problem 1",
+    "theorems": ["StrictMPF.degree_rigidity","StrictMPF.odd_fibers","StrictMPF.even_fibers","StrictMPF.twist_product"]
+  },
+  {
+    "id": "781ad8fa9f05",
+    "date": "2026-12-18",
+    "subdir": "results/propelinear-codes",
+    "commit": "15441ba6384710cc87dce39f8f80e38c80d79312",
+    "title": "Bailera, Crnković and Švob, Conjecture 5.5 and Problem 8.3",
+    "theorems": ["BinaryCube.improve","BinaryCube.regular","Propelinear.support_formula","Propelinear.cross_bound","Propelinear.augment","Propelinear.descend"]
+  },
+  {
+    "id": "8cb5c5e1c523",
+    "date": "2026-12-17",
+    "subdir": "results/subdiagonal-radius",
+    "commit": "d530c2cce84dd47df34b4c71b99da02811826136",
+    "title": "Pokhriyal Question 6.6",
+    "theorems": ["Subdiag.chain_shift","Subdiag.power_vanishes"]
+  },
+  {
+    "id": "1facef871749",
+    "date": "2026-12-17",
+    "subdir": "results/prescribed-factor",
+    "commit": "d2520fb417fda27b0046902f8e5c42765e95643c",
+    "title": "Bose et al. Open Problem 8",
+    "theorems": ["Prescribed.complete_iff","Prescribed.factor_iff","Prescribed.principal"]
+  },
+  {
+    "id": "70f0236d49d1",
+    "date": "2026-12-17",
+    "subdir": "results/operator-persistence",
+    "commit": "8c45ecc897bbcc8876a930a07eb6787b3fd95049",
+    "title": "Morales and Villavicencio Conjecture 1",
+    "theorems": ["Escape.avoid","Escape.conjugate"]
+  },
+  {
+    "id": "41cf9d1885a5",
+    "date": "2026-12-17",
+    "subdir": "results/relu-plane",
+    "commit": "9a644a0279d69772c793d9306fac102add9af4e4",
+    "title": "Surjectivity and the missing interval in the planar ReLU reduction",
+    "theorems": ["Plane.reduction","Plane.gap"]
+  },
+  {
+    "id": "efa9a94fb041",
+    "date": "2026-12-17",
+    "subdir": "results/triangular-wiener",
+    "commit": "731ac47be82d73117cae3547ae9b4557e2884d3f",
+    "title": "The shift is extremal for the Wiener coefficient",
+    "theorems": ["Wiener.optimal","Wiener.recurrence"]
+  },
+  {
+    "id": "36c678a0fdd6",
+    "date": "2026-12-17",
+    "subdir": "results/independent-set-counts",
+    "commit": "5b264623be308fb48c6c7ccfc5f021e5e3f5df2e",
+    "title": "Density zero for caterpillar independent-set counts and a lower bound for trees",
+    "theorems": ["Spine.sparsity","Spine.density_zero","Spine.restricted_abundance","Spine.abundance","Spine.tree_abundance","Spine.tree_exponent"]
+  },
+  {
+    "id": "c087cc2d94be",
+    "date": "2026-12-16",
+    "subdir": "results/ternary-periods/lean",
+    "commit": "5b264623be308fb48c6c7ccfc5f021e5e3f5df2e",
+    "title": "Sharp cycle length for ternary Boolean transformations",
+    "theorems": ["Nussbaum.period_bound","Nussbaum.least_period_bound","Nussbaum.maximum_attained","Nussbaum.face_packing"]
+  },
+  {
+    "id": "d78bc03e8198",
+    "date": "2026-12-16",
+    "subdir": "results/eulerian-orientations",
+    "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
+    "title": "Auxiliary descent and analytic lemmas for Eulerian orientations",
+    "theorems": ["CircuitDescent.uniform_bound","CircuitBessel.ratio_antitone","CircuitDisk.contract"]
+  },
+  {
+    "id": "92d3db42f567",
+    "date": "2026-12-16",
+    "subdir": "results/graph-alignment",
+    "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
+    "title": "A finite overlap bound used in random graph alignment",
+    "theorems": ["AnchorTree.overlap_bound"]
+  },
+  {
+    "id": "dcce6650b274",
+    "date": "2026-12-16",
+    "subdir": "results/young-runs/1b",
+    "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
+    "title": "Kauers–Zeilberger conjecture 1b on restricted three-row tableaux",
+    "theorems": ["YoungRuns.conjecture1b"]
+  },
+  {
+    "id": "8313fb965ae3",
+    "date": "2026-12-16",
+    "subdir": "results/young-runs/1a",
+    "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
+    "title": "Kauers–Zeilberger conjecture 1a on restricted three-row tableaux",
+    "theorems": ["YoungRuns1a.kauers_zeilberger_conjecture_1a"]
+  },
+  {
+    "id": "5ab825a904c0",
+    "date": "2026-12-16",
+    "subdir": "results/transducer-atoms/proof",
+    "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
+    "title": "Continuum many noncomputable atoms in the transducer degrees",
+    "theorems": ["Atoms.continuum_noncomputable_atoms"]
+  }
+]

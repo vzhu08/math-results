@@ -1,0 +1,32 @@
+[
+  {
+    "id": "random-covers-ice",
+    "type": "use",
+    "date": "2026-12-18",
+    "by": "Xinglang Zhang and Zhiqing Cui",
+    "title": "A sharp comparison for random covers in the ice model",
+    "description": "The authors use the uniform lower bound to estimate lower deviations in random graph covers, in (2) and (3). They explicitly exclude the upper tail and conclusions (1) and (7) from that dependence.",
+    "targets": [
+      "results/eulerian-orientations/CONJECTURE-A.md"
+    ],
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "material": "results/eulerian-orientations/paper.tex",
+    "source": "https://github.com/DelicateNorman/pc-90255/blob/9b78d708db7b35c64602e5711e4d46b5a12ba70b/submission/proof.md#L163-L167",
+    "reference": "https://github.com/DelicateNorman/pc-90255/blob/9b78d708db7b35c64602e5711e4d46b5a12ba70b/submission/proof.md#L245"
+  },
+  {
+    "id": "weighted-cycles-ice",
+    "type": "citation",
+    "date": "2026-12-17",
+    "by": "Xinglang Zhang and Zhiqing Cui",
+    "title": "Do weighted simple cycles control the correction to Pauling’s ice entropy on regular networks?",
+    "description": "The problem statement cites the lower bound for Conjecture A and the free-port correlation argument to explain how they differ from the question about Conjecture C.",
+    "targets": [
+      "results/eulerian-orientations/CONJECTURE-A.md",
+      "results/eulerian-orientations/PORTS.md"
+    ],
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "source": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L27",
+    "reference": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L43"
+  }
+]
