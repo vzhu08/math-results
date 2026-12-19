@@ -1,0 +1,205 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\title[Sharp positivity for reaction--diffusion]{A sharp reaction bound for positivity of one-dimensional $hp$ finite elements}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI Codex agents developed the argument, carried out exact computations, drafted the paper and independently reviewed the argument.}
+\date{December 19, 2026}
+\begin{abstract}
+For the interval Dirichlet problem with constant absorption we determine the largest universal bound on the reaction coefficient times the square of the longest element that ensures pointwise positivity when no element exceeds half the interval. The bound is the positive root of a quartic, about $3.089$. Two equal elements of degrees three and one give the obstruction. This proves Conjecture 9.1 of Vejchodsk\'y. We reduce arbitrary exterior meshes to a single endpoint penalty and control all high degrees by a resolvent estimate for a polynomial Green kernel.
+\end{abstract}
+\maketitle
+\section{The threshold}
+Let $V\subset H^1_0(0,L)$ be the continuous piecewise polynomial space on a finite interval partition with arbitrary local degrees $p_K\ge1$. Given $f\in L^2(0,L)$ and $\kappa\ge0$, define $u\in V$ by
+\[
+ \int_0^L (u'v'+\kappa^2uv)=\int_0^L fv\qquad(v\in V).
+\]
+All integrals are exact. Put $H=\max_K |K|$ and let $\tau$ be the unique positive root of
+\[
+ 1400t^4+40376t^3+325000t^2-516600t-2822400=0.
+\]
+There is one sign change and the polynomial changes sign between $3.08$ and $3.09$.
+\begin{theorem}\label{main}
+If $H\le L/2$ and $\kappa^2H^2\le\tau$, then $f\ge0$ almost everywhere implies $u\ge0$ everywhere. No larger universal constant works under this length restriction.
+\end{theorem}
+Vejchodsk\'y \cite[Theorem 7.1 and Sections 8--9]{V} analyzed the discrete Green function and verified a technical sign condition through degree ten. His Conjecture 9.1 assumes $H\le L/3$ and $\kappa^2h(L-h)\le\gamma_3$ for each length $h$, with $\gamma_3\simeq5.609$. Since $\gamma_3\le6$ (checked below), these hypotheses imply $\kappa^2H^2\le3$. Our bound also allows fixed $\kappa H$ as $L/H$ grows.
+
+\section{A single endpoint penalty}
+On $[0,1]$ set $a_t(v,w)=\int_0^1(v'w'+tvw)$ and $M(t)=1+t/3$. Write $K_p(t,m;x,y)$ for the reproducing kernel on polynomials of degree at most $p$ vanishing at zero, in the inner product $a_t(v,w)+mv(1)w(1)$.
+\begin{lemma}\label{robin}
+For every $p\ge1$, $K_p(\tau,M(\tau);x,y)\ge0$ on the unit square.
+\end{lemma}
+We prove the lemma in the next two sections. Nonnegativity persists if either parameter is decreased, keeping both nonnegative. Indeed, in the original inner product the subtracted form is represented by a positive semidefinite operator $R$ of norm less than one by positive definiteness of the new form. For decreases $s,r$ its action is
+\[
+ (Rv)(x)=s\int_0^1K_p(t,m;x,y)v(y)\,dy+r K_p(t,m;x,1)v(1).
+\]
+It preserves nonnegative functions, so applying $\sum_{j\ge0}R^j$ to each old kernel column gives a nonnegative new column.
+
+For one element use coordinates $x\in[0,1]$ and $t=\kappa^2h^2$. Let $v$ minimize $a_t(v,v)$ among degree at most $p$ with values $0,1$, and write $C=a_t(v,v)$. Denote the kernel on the subspace vanishing at both ends by $B_t$. Orthogonal splitting gives
+\begin{equation}\label{split}
+ K_p(t,m;x,y)=B_t(x,y)+v(x)v(y)/(C+m).
+\end{equation}
+In particular $v(x)=(C+m)K_p(t,m;x,1)\ge0$ for $m=M(\tau)$ by Lemma~\ref{robin}. Reflection gives the other shape. The two shapes have nonpositive mutual energy. In fact their energy is the linear pair energy $-1+t/6$ minus the mutual energy of the bubble projections of $x,1-x$. Each projection has energy norm at most $t/(\pi\sqrt3)$ by testing against bubbles and using the Dirichlet Poincar\'e inequality. Thus the off-diagonal is at most $-1+t/6+t^2/(3\pi^2)<0$ for $0\le t\le3.1$.
+
+Assemble the shapes into functions taking the Kronecker values at the interior nodes. They span the orthogonal complement of the element bubbles and are nonnegative. Their energy matrix $S$ is positive definite with nonpositive off-diagonals. Its inverse is entrywise nonnegative, for example by expanding in powers of $I-S/\lambda_{\max}(S)$. The global kernel is the sum of the shape contribution with coefficient matrix $S^{-1}$ and the separate bubble kernels $hB_t$. Hence only pairs on the same element require a lower bound.
+
+\subsection*{Exterior energy}
+Measure distances in units of $H$ and energies in units of $1/H$. An exterior stretch of length $d>0$ from one end of the element to the domain boundary has minimum energy for values $1,0$ bounded by
+\[
+ E(d)\le
+ \begin{cases}1/d+\tau d/3,&d\le1,\\ M(\tau),&d\ge1.\end{cases}
+\]
+Here the mesh is arbitrary with steps at most one. It suffices to take reaction $\tau$ and use piecewise linear competitors. The first assertion uses a straight line. For the second argue by induction on the number of steps. Put $M=M(\tau)$, take the first step $a\le1$ and let $b=d-a$. If $a=1$ drop to zero on this step. Otherwise $b\ge1-a$. If $b\ge1$, the remaining cost for value one is at most $M$. If $b<1$, convexity bounds it by the larger of $M$ and $1/(1-a)+\tau(1-a)/3$. With the latter bound a straight line on the fictitious length $a+(1-a)$ costs $M$. With the former, minimizing over the junction value gives
+\[
+ D-\frac{J^2}{D+M}\le M,\qquad
+ D=1/a+\tau a/3,\quad J=-1/a+\tau a/6,
+\]
+since $D^2-J^2=\tau+\tau^2a^2/12\le M^2$.
+
+For either free endpoint $i$ of the selected element, its inverse diagonal $(S^{-1})_{ii}$ is the reciprocal minimum physical energy at value one there. Use the local shape, zero at the opposite endpoint, and the exterior competitor. For $r=\min(d,1)$ this gives
+\[
+ (S^{-1})_{ii}/h\ \ge\ \frac1{C+(h/H)E(d)}\ \ge\ \frac r{C+M}.
+\]
+At a fixed boundary endpoint take $r=0$ and omit the term. The two exterior lengths sum to $(L-h)/H\ge1$, so the two $r$'s sum to at least one. By \eqref{split} and its reflection, each of the two shape products divided by $C+M$ dominates $-B_t$ when the latter is positive. The two diagonal terms therefore suffice. This proves kernel nonnegativity and hence the asserted sign of the solution, subject to Lemma~\ref{robin}.
+
+\section{Finite degrees and sharpness}
+In the basis $x,\dots,x^p$ the matrix is
+\[
+ A_{ij}=\frac{ij}{i+j-1}+\frac{t}{i+j+1}+m.
+\]
+Thus the monomial coefficient matrix of $K_p/(xy)$ is $A^{-1}$, starting in degree zero. All checks below use rational arithmetic. For clarity we specify the full algorithm. For a polynomial $\sum_{i=0}^n a_i x^i$ use Bernstein coefficients
+\[
+ b_k=\sum_{i\le k} a_i\binom ki/\binom ni\qquad(0\le k\le n).
+\]
+Apply in each variable separately. Accept a box if all coefficients are nonnegative, since the basis functions are nonnegative. Otherwise bisect every coordinate and repeat. For each row the two child rows are the first entries and the reversed last entries of the successive rows starting at $b$ and replacing neighbors by their arithmetic means until one entry remains. This follows by expanding in the Bernstein basis on each half.
+
+For $1\le p\le20$, $p\ne3$, take $t=31/10$, $m=61/30$. Invert by rational elimination and apply this test in bidegree $(p-1,p-1)$. The total is 388 accepted squares of maximum depth four, counting the original square at depth zero. Parameter decrease proves the lemma for these degrees.
+
+\subsection*{The cubic}
+Now $m=M(t)$ and $p=3$. Multiply $K_3/(xy)$ by $12600\det A$ to obtain $Q_t(x,y)$. The edge $Q_t(0,y)$ equals
+\[
+ 3570+1316t+50t^2-(7560+3180t+140t^2)y
+      +(4200+1855t+91t^2)y^2.
+\]
+Its discriminant is exactly the defining quartic, hence this edge is nonnegative at $\tau$. For reproducibility, the following small certificate covers the interior. Use $\operatorname{adj} A$ as coefficient matrix, suppressing the positive factor 12600. Bisect each spatial coordinate once. Keep every Bernstein coefficient on the two diagonal squares. On $[1/2,1]\times[0,1/2]$ keep only the coefficients of indices one and two in the second coordinate. For each of these $9+9+6$ entries $g(t)$, a quadratic at most, all three numbers
+\[
+ g(3),\qquad 2g(3.05)-\tfrac12(g(3)+g(3.1)),\qquad g(3.1)
+\]
+are positive by substitution. These are its Bernstein coefficients on $[3,3.1]$. The omitted row contributes the nonnegative polynomial $Q_\tau(x,0)$ up to a positive factor, times the zeroth Bernstein basis function in the second variable. Symmetry covers the last square.
+
+Immediately above $\tau$ the discriminant is positive and the quadratic vertex stays inside $(0,1)$, as the displayed coefficients show. This gives strict negativity also for nearby interior pairs. On two equal elements of length one, degrees three and one, eliminating the linear element contributes exactly $M(t)$ at the junction for $\kappa^2=t$. Hence the global kernel is negative there on an open set of pairs in the cubic element. An indicator load on a sufficiently small interval in the second coordinate gives a negative value of the solution. This proves sharpness.
+
+For the source constant, the auxiliary mesh in \cite[(49)--(61)]{V} at $\theta=1/2$ has one cubic of length one and one linear exterior of length two, in element units. At $t=3$ the penalty is $1/2+2t/3=5/2$. Direct inversion gives
+\[
+ \left.\frac{K_3(3,5/2;x,y)}{xy}\right|_{x=0,\,y=7/8}
+ =-\frac{1645}{135536},
+\]
+using polynomial continuation. Indeed \cite[Section 7.3]{V} takes degrees $p,1$ on lengths $h,L-h$, so the exterior penalty in units of $1/h$ is $\theta+t/(3\theta)$, with our $t$ equal to the source's $\zeta$. By continuity the auxiliary kernel is negative at interior points. Equations (55)--(58) of \cite{V} factor out positive linear factors there and define $\sigma_3$ by nonnegativity throughout the parameter interval starting at zero. Hence $\sigma_3(1/2)\le3$. In (60) the supremum includes zero, so $\delta_3\ge0$, and (61) gives $\gamma_3=2(\sigma_3(1/2)-\delta_3)\le6$ in the finite case and zero otherwise.
+
+\section{High degrees}
+Let $p\ge21$, $t=31/10$ and $m=61/30$. We use the integrated Legendre representation from \cite{Z} with an extra positive term to absorb the reaction perturbation. Put $w(x)=x(1-x)$, $A=xy$ and $B=(1-x)(1-y)$, reusing $A$ for a scalar. We first prove
+\begin{equation}\label{strong}
+ B_0(x,y)\ge 1.12w(x)w(y)-0.095\min(A,B).
+\end{equation}
+For the Legendre polynomials $P_n(1)=1$ put
+\[
+ I_n(x)=\int_0^x P_n(1-2r)\,dr=w(x)R_n(1-2x),\qquad
+ R_n=P_n'/P_n'(1)\quad(n\ge1).
+\]
+The identity follows from the Legendre equation. Derivative orthogonality and $2(2n+1)I_n(x)=(P_{n-1}-P_{n+1})(1-2x)$ give
+\begin{align*}
+ B_0(x,y)&=\sum_{n=1}^{p-1}(2n+1)I_n(x)I_n(y),\\
+ F(z):=\partial_x B_0(0,z)&=1-z-q_p(1-z),\qquad
+ q_p(u)=\tfrac12(P_p+P_{p-1})(2u-1).
+\end{align*}
+\begin{lemma}\label{average}
+Let $s$ have density $2\sqrt{1-s^2}/\pi$ on $[-1,1]$. For interior coordinates put $z=x+y-2xy-2\sqrt{AB}\,s$. Then
+\[
+ \frac{B_0(x,y)}{AB}=\E\frac{F(z)}{z(1-z)},\qquad
+ \E\frac1{1-z}=\frac1{\max(A,B)}.
+\]
+The first quotient inside the expectation has removable endpoint singularities.
+\end{lemma}
+\begin{proof}
+We give the spherical argument for the Gegenbauer product formula needed here. Differentiating the Legendre equation shows that $R_n$ solves
+\[
+ (1-v^2)R_n''-4vR_n'+(n-1)(n+2)R_n=0.
+\]
+On the unit sphere in $\mathbb R^5$, the spherical Laplacian on functions of the coordinate $v$ along any unit axis acts by the first two terms of this equation. Indeed the tangential gradient of $v$ has squared length $1-v^2$ and the coordinate has Laplacian $-4v$.
+
+Fix a pole $e$. Average $R_n(\xi\cdot\eta)$ over unit $\eta$ with $e\cdot\eta=v$, holding $\xi$ fixed with $e\cdot\xi=u$. As a function of $\xi$ the average has the same Laplace eigenvalue and depends only on $u$. It is polynomial in $u$ since the odd moments of the transverse coordinate vanish. The differential equation has only one polynomial solution up to scale, by comparison of highest degrees and subtraction of leading terms. Evaluation at $u=1$ therefore gives
+\[
+ R_n(u)R_n(v)=\E R_n\big(uv+\sqrt{1-u^2}\sqrt{1-v^2}\,s\big).
+\]
+Indeed the transverse direction is uniform on the unit three-sphere, whose polar area element is proportional to $\sin^2\theta\,d\theta$ after integration over the remaining angles. This gives the stated law of $s=\cos\theta$.
+Taking $u=1-2x$, $v=1-2y$ makes the argument $1-2z$. Sum over $n$ and use the formula for $I_n$ to obtain the first identity.
+
+For $a=A+B$, $b=2\sqrt{AB}$ we have $1-z=a+bs$. When $a>b$,
+\[
+ \frac2\pi\int_0^\pi\frac{\sin^2\theta}{a+b\cos\theta}\,d\theta
+ =\frac{2}{a+\sqrt{a^2-b^2}}.
+\]
+Divide the numerator by the denominator and use
+$\int_0^\pi (a+b\cos\theta)^{-1}\,d\theta=\pi/\sqrt{a^2-b^2}$ by the tangent half-angle substitution. Monotone convergence as $a\downarrow b$ includes equality. Now $\sqrt{a^2-b^2}=|A-B|$.
+\end{proof}
+
+
+It therefore suffices to show $F(z)\ge1.12w(z)-0.095z$. Indeed the two terms average to the right side of \eqref{strong} after multiplication by $AB$, and the edges follow by continuity. Equivalently $q_p(u)\le R(u)=0.095-0.215u+1.12u^2$.
+
+For $21\le p\le150$ use the same bisection test on $R-q_p$ in degree $p$. By Rodrigues' formula the degree $n$ Bernstein coefficients of $P_n(2u-1)$ are $c_{n,k}=(-1)^{n-k}\binom nk$, zero for indices outside the row. Thus after scaling by $1000p(p-1)$ the tested entries are
+\begin{align*}
+ &(p-1)\big\{1000k+95(p-k)\\
+ &\hspace{14mm}-500[p c_{p,k}+k c_{p-1,k-1}+(p-k)c_{p-1,k}]\big\}
+ -1120k(p-k).
+\end{align*}
+There are 1705 accepted intervals of maximum depth six. For $p\ge151$, Laplace's integral \cite{DLMF} writes $P_j(2u-1)$ as the mean of $Z^j$ for $Z=2u-1+2i\sqrt{w(u)}\cos\theta$ and uniform $\theta\in[0,\pi]$. Since $|1+Z|/2\le\sqrt u$ and $|Z|^2=1-4w(u)\sin^2\theta$,
+\[
+ |q_p(u)|\le\sqrt u\,\E |Z|^{p-1}
+ \le\sqrt u\,\E\frac1{1+300w(u)\sin^2\theta}
+ =\sqrt{\frac{u}{1+300w(u)}} .
+\]
+Here $(1-s)^r\le(1+rs)^{-1}$ for $0\le s\le1$, $r\ge1$, and the integral uses $\tan\theta$ on the first quadrant. The quadratic $R$ is positive and $R^2(1+300w)-u$ has nonnegative degree-six Bernstein coefficients on both halves. This proves \eqref{strong}.
+
+\subsection*{Paying for the mass term}
+View $B_0$ also as an operator on $L^2(0,1)$. Its row at $x$ has the same moments through degree $p-2$ as the continuous Dirichlet Green function $\min(x,y)-xy$, because solving with such a polynomial right hand side gives a polynomial of degree at most $p$. The continuous row has squared norm $w(x)^2/3$. The only other two Legendre coefficients of the discrete row, at degrees $p-1,p$, are $-I_{p-2}(x)/2,-I_{p-1}(x)/2$, by the formula for $I_n$. We have $|I_n(x)|\le w(x)$ because $|P'_n(v)|\le P'_n(1)$ on $[-1,1]$, obtained by iterating $P'_{j+1}-P'_{j-1}=(2j+1)P_j$ and using $|P_j|\le1$. Consequently
+\[
+ \|B_0(x,\cdot)\|_2^2\le
+ w(x)^2\left(\frac13+\frac1{4(2p-1)}+\frac1{4(2p+1)}\right).
+\]
+The bubble equations give
+$B_t=B_0-tB_0(I+tB_0)^{-1}B_0$.
+The middle inverse has norm at most one since $B_0$ is positive semidefinite. Apply Cauchy--Schwarz to the two rows. The parenthesis times $3.1$ is less than $1.12$, so \eqref{strong} yields
+\[
+ B_t(x,y)\ge-0.095\min(A,B).
+\]
+
+\subsection*{The endpoint shape}
+The trial $x-w(x)/2$ gives
+\[
+ C\le1+t/3-t/12+(1/3+t/30)/4<1.89 .
+\]
+We claim $v(x)\ge0.62x$. The continuous minimizer is $U(x)=S(x)/S(1)$ where $S(x)=\sum_{j\ge0}t^jx^{2j+1}/(2j+1)!$. Write $S_N$ for the sum through $N=\lfloor(p-1)/2\rfloor$ and $V_N=S_N/S_N(1)$. Let $e_N=2t^{N+1}/(2N+2)!$. Both the value and derivative tails on $[0,1]$ are at most $e_N$ by the successive term ratios. The same series give $S'(1)<4$ and $S(1)<1.61$ by summing through ten and adding $e_{10}$. Since both normalizers are at least one, $\|(U-V_N)'\|_\infty\le5e_N$. The difference vanishes at zero, so its energy norm is at most $11e_N$. Orthogonality gives the same energy bound on $v-V_N$. For degree at most $p-1$ the sup norm is at most $p$ times the $L^2$ norm by the shifted Legendre expansion and $\sum_{j<p}(2j+1)=p^2$. Thus
+\[
+ \|v'-U'\|_\infty\le(11p+5)e_N<0.001,
+\]
+by $p\le2N+2$, $N\ge10$ and the decreasing factorial bound. As $U(x)\ge x/1.61$, the claim follows. Finally $0.62^2/(1.89+61/30)>0.095$, so \eqref{split} proves the required kernel positivity. This completes Lemma~\ref{robin} and Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{DLMF} F. W. J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/18.10.E5}{Eq.~18.10.5}.
+\bibitem{V} T. Vejchodsk\'y,
+\emph{Higher-order discrete maximum principle for 1D diffusion-reaction problems},
+Appl. Numer. Math. \textbf{60} (2010), 486--500.
+\href{https://doi.org/10.1016/j.apnum.2009.10.009}{doi:10.1016/j.apnum.2009.10.009}.
+\bibitem{Z} V. Zhu, \emph{The sharp nine-tenths mesh bound for the discrete maximum principle in one dimension},
+\href{https://github.com/vzhu08/math-results/tree/4d150c809592a27bd5037c056371ce7180a74ce3/results/hp-positivity}{preprint}, 2026.
+\end{thebibliography}
+\end{document}
