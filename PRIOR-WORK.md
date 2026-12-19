@@ -12,6 +12,27 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Proximal gradient descent
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Joint bounds and sharp boundary](results/proximal-gradient/README.md)
+
+We believe the joint variable-step estimate and the resulting sharp
+upper boundary of the objective gap at prescribed proximal-selected
+residual are new. [Taylor, Hendrickx and Glineur](https://arxiv.org/pdf/1705.04398v4#page=17)
+give contraction and lower examples, and conjecture matching upper
+estimates for the three starred entries at step 1/L. Their p. 4 specifies
+the subgradient used by the proximal step. The written proof supplies
+those estimates and allows any fixed sequence of steps in (0, 1/L].
+
+[Teboulle and Vaisbourd](https://doi.org/10.1007/s10107-022-01899-0) already give both distance-based estimates for constant steps at zero curvature. [Gu and Yang](https://arxiv.org/abs/2301.03175) treat proximal point
+residuals. At zero curvature the gap estimate follows by setting the
+noise to zero in [Condat and Richtárik](https://arxiv.org/abs/2611.32428).
+[Theorem 3.6 of the gradient-mapping analysis](https://doi.org/10.5281/zenodo.24525074)
+compares a step norm with function decrease. The selected residual also
+contains the change of smooth gradient. The joint estimate retains the
+final distance and determines both branches of the boundary. We claim
+no priority for the individual convex special cases.
+
 ### Consecutive clique phases
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Clique completion phases](results/clique-phases/README.md)
