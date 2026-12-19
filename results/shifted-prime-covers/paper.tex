@@ -1,0 +1,264 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Short shifted-prime covers]{Shortest covers by distinct moduli of the form $p-1$}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the argument,
+wrote the proofs and programs and prepared the manuscript. Separate AI sessions
+reviewed the mathematics and assisted with the Lean proof.}
+\date{19 December 2026, version 1}
+\begin{abstract}
+We classify the irredundant covers of the integers by at most twelve
+congruence classes with distinct moduli of the form $p-1$ for odd primes $p$.
+The minimum number of classes is eleven, attained only at least common
+multiple $576$. The minimum least common multiple is $360$, where twelve
+classes are necessary. There are respectively two and twelve affine
+equivalence classes. Simpson's bound leaves just three candidate periods.
+Successive restrictions to arithmetic progressions determine the residues
+for one period, and five lifts of a single omitted residue determine them
+for the other.
+\end{abstract}
+\maketitle
+
+\section{Two minima}
+
+Can congruences with distinct moduli $p-1$ cover $\Z$ if every prime $p$
+is at least five? Erd\H{o}s and Graham~\cite[p.~24]{EG} record this question
+and attribute to Selfridge a cover using divisors of $360$ when $p=3$
+is allowed. We study the latter variant. The question with $p\ge5$
+remains open.
+
+Write $r\bmod m$ for the whole class $r+m\Z$. A \emph{cover} here is
+a finite collection of these classes whose union is $\Z$, with all $m$
+distinct and each $m+1$ an odd prime. Its period $N$ means the least
+common multiple of the moduli. A cover is \emph{irredundant} if deleting
+any class leaves some integer uncovered. We count unordered covers,
+using the modulus to identify each class. Affine equivalence allows the
+same map $x\mapsto ux+v$ on every class, where $\gcd(u,N)=1$.
+Translation equivalence restricts $u$ to $1$.
+
+\begin{theorem}\label{main}
+The least possible number of classes is $11$, and the least possible
+period is $360$. All irredundant covers of size at most $12$ are counted
+in the following table.
+\[
+\begin{array}{rrrrr}
+\toprule
+\text{Size}&N&\text{Covers}&\text{Translation orbits}&\text{Affine orbits}\\
+\midrule
+11&576&2\,304&4&2\\
+12&360&34\,560&96&12\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Here is one shortest cover. The columns give the moduli and the
+corresponding least nonnegative residues.
+\begin{equation}\label{example}
+\begin{array}{c|rrrrrrrrrrr}
+m&2&4&6&12&18&36&72&16&96&192&576\\
+r&1&2&4&8&12&24&36&8&48&96&0
+\end{array}
+\end{equation}
+
+\section{Restricting the period}
+
+Put $C(N)=\sum_{p^a\parallel N}a(p-1)$ and let $D(N)$ count the even
+divisors $m$ of $N$ for which $m+1$ is prime. Every irredundant cover
+of size $k$ satisfies
+\begin{equation}\label{bounds}
+1+C(N)\le k\le D(N).
+\end{equation}
+The upper bound uses distinctness. We recall a short proof of the
+lower bound, Simpson's inequality~\cite[Corollary~2]{Simpson}.
+
+\begin{proof}[Proof of the lower bound in~\eqref{bounds}]
+By the Chinese remainder theorem a residue modulo $N$ is a tuple of
+base-$p$ digits, $a$ digits for each $p^a\parallel N$. A class fixes
+some initial digits starting at the units place for each prime.
+Make $p-1$ copies of each base-$p$ digit and join each copy to the
+classes fixing that digit. A matching that saturates all classes is
+impossible. At each digit we could avoid the at most $p-1$ values
+prescribed by its matched classes, producing a point outside the cover.
+
+Suppose $k\le C(N)$. A maximum matching then leaves a digit copy
+unmatched. Starting there, follow unmatched edges to classes and
+matched edges back to digit copies. Some class is reached because the
+least common multiple uses every digit. Every reached class is matched,
+by maximality of the matching size, and its partner is reached too.
+Every class using a reached digit is reached, since all copies of that
+digit have the same neighbors. Set each reached digit to avoid the
+values of its matched classes. This excludes all reached classes.
+The remaining classes must cover every choice of the other digits,
+and they ignore the digits just set. They alone cover the whole grid,
+contradicting irredundancy.
+\end{proof}
+
+For $k\le12$ the first inequality in~\eqref{bounds} leaves only even
+integers $N$ with $C(N)\le11$. The entire arithmetic filter is given
+below. To test primality of $m+1$, trial division through
+$\lfloor\sqrt{m+1}\rfloor$ suffices.
+\begin{center}
+\begin{tabular}{l}
+\textbf{for} $a=1,\ldots,11$, $b=0,\ldots,5$, $c=0,1,2$, $d,e=0,1$\\
+\quad $s\gets a+2b+4c+6d+10e$\\
+\quad \textbf{if} $s\le11$\\
+\qquad $N\gets 2^a3^b5^c7^d11^e$\\
+\qquad $L\gets\{m=2,4,\ldots,N: m\mid N,\ m+1\text{ prime}\}$\\
+\qquad \textbf{if} $|L|>s$ \textbf{output} $(N,s,L)$
+\end{tabular}
+\end{center}
+No prime at least $13$ fits the budget. Of the $67$ values of $N$
+tested, only three survive.
+\[
+\begin{array}{rrl}
+\toprule
+N&C(N)&L\\
+\midrule
+360&11&2,4,6,10,12,18,30,36,40,60,72,180\\
+576&10&2,4,6,12,16,18,36,72,96,192,576\\
+1152&11&2,4,6,12,16,18,36,72,96,192,576,1152\\
+\bottomrule
+\end{array}
+\]
+Each row forces the entire list. In the last row, translating by $576$
+preserves every class except the one modulo $1152$. Each point of that
+class has a translate covered by another class, so it too is covered
+by another class. This contradicts irredundancy.
+
+Every cover contains an irredundant subcover, so even with no upper
+bound on the size, at least eleven classes are necessary. Furthermore,
+counting the same divisors for $N=2,4,\ldots,358$ gives
+$\max D(N)=10$, attained at $180$ and $240$. This proves the two lower
+bounds in Theorem~\ref{main}.
+
+\section{The eleven-class covers}
+
+Translate so the class modulo $576$ contains zero. This fixes the
+translation uniquely modulo $576$. No other class contains zero,
+since otherwise the last class would be redundant. The class modulo
+$2$ is odd, and the class modulo $4$ must be $2\bmod 4$. This leaves
+$4\Z$.
+
+At every stage each unused class must meet the uncovered set, and
+two unused classes cannot have identical intersections with it.
+Otherwise one could be deleted. On writing $x=4t$, the moduli $6$
+and $12$ both induce classes modulo $3$ in $t$. They must take the
+two nonzero residues, in either order, leaving $12\Z$. On writing
+$x=12t$, the moduli $18$ and $36$ again take the two nonzero residues
+modulo $3$ in either order, leaving $36\Z$.
+
+Finally on $x=36t$ the moduli $72,16,96,192,576$ induce moduli
+$2,4,8,16,16$. The last class contains zero. Successively covering
+the odd numbers, twice the odd numbers, and so on forces the
+residues $1,2,4,8,0$ in $t$. At every step a prescribed class on
+$x=ht$ has a unique lift to a class modulo $m$ meeting that slice,
+since $t\equiv t_0\pmod {m/\gcd(h,m)}$ corresponds to
+$x\equiv ht_0\pmod m$ on the slice. This proves~\eqref{example}
+and gives precisely $2^2$ normalized covers. Multiplication by a unit
+preserves both orders of the nonzero residues or reverses both,
+according to its sign modulo $3$. Thus there are two affine orbits.
+All covers counted here are irredundant by the size bound.
+
+\section{The twelve-class covers}
+
+Fix the parity covered by the modulus $2$. All other classes lie in
+the opposite parity by irredundancy. On writing that parity as $2t+b$
+with $b\in\{0,1\}$ we obtain the following moduli in $t$.
+\[
+\underbrace{2,3,6,9,18,36}_{\text{divisors of }36}
+\qquad
+\underbrace{5,15,20,30,90}_{\text{multiples of }5}.
+\]
+A previous search~\cite[entry U152]{LP} reported that all eleven
+moduli are needed. We determine all assignments of their residues.
+
+The first six classes miss at least one residue modulo $36$. Indeed
+on the parity missed by the first of them there are $18$ points, and
+the others can account for at most $6+6+2+2+1=17$. A missed residue
+$q$ has five lifts modulo $180$. Each of the last five classes can
+cover at most one of them, since their reductions modulo $5$ are
+fixed. Consequently every missed residue must meet the classes modulo
+$20$ and $90$ after lifting. All missed residues therefore agree
+modulo $\gcd(36,20)=4$ and modulo $\gcd(36,90)=18$, hence modulo $36$. There is exactly one.
+
+For fixed $q$ all five capacities in the preceding sum are attained
+without overlap on the parity of $q$. The modulus $2$ takes the
+opposite parity. On the parity of $q$, the classes modulo $3$ and $6$
+take the two residues other than $q$ modulo $3$, in either order.
+On the remaining class $q\bmod6$, the classes modulo $9$ and $18$
+take two of the three classes modulo $18$, leaving the one through
+$q$. The class modulo $36$ takes $q+18$. Each of the two choices of
+order at each stage lifts uniquely as before.
+
+Assign the five lifts of $q$ bijectively to $5,15,20,30,90$. Each
+assignment determines all five classes and works. For example, take
+$q=35$ and assign the lifts $35,71,107,143,179$ respectively to
+$15,20,5,30,90$. For $b=1$ one choice of the two orders gives the
+following cover in the original coordinates.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+m&2&4&6&12&18&36&72&30&40&10&60&180\\
+r&0&1&3&7&11&23&35&11&23&5&47&179
+\end{array}
+\]
+All the resulting covers are irredundant, since any proper irredundant subcover would
+have period $576$, which does not divide $360$. There are
+$2\cdot36\cdot4\cdot5!=34\,560$ covers. Translation acts freely
+modulo the least common multiple, giving $96$ orbits.
+
+For the affine count, fix the missed parity and translate in $t$ so
+the lift assigned to modulus $5$ is zero. This uniquely normalizes
+each translation orbit and sets $q=0$. The remaining lifts are
+$36j$ for $j=1,2,3,4$, assigned in any order. Affine maps preserving
+the parity induce all affine maps modulo $180$ in $t$. Indeed,
+$t\mapsto ut+v$ lifts to $x\mapsto ux+2v+(1-u)b$ for any unit
+$u$ modulo $180$, which is also a unit modulo $360$. The lift assigned to $5$ is distinguished by the cover, so
+a map between normalized covers fixes zero modulo $180$. Thus the
+normalization leaves only multiplication by units. The sign modulo $3$ controls both
+binary choices and the unit modulo $5$ permutes the four nonzero
+lifts. These actions are independent by the Chinese remainder theorem
+and together act freely through a group of order eight. There are
+$96/8=12$ affine orbits, completing the proof of Theorem~\ref{main}.
+
+\section{Natural-number representatives}
+
+For a least nonnegative residue $r$, the congruence $n\equiv r\pmod m$
+on $\mathbb N$ is equivalent to $n=r+mt$ for some $t\in\mathbb N$.
+The eleven columns of~\eqref{example} thus give a strict covering by
+translates of principal ideals. Conversely, any such cover on
+$\mathbb N$ projects to a cover of residues modulo the least common
+multiple, so the minimum size remains eleven. The orbit counts concern
+congruence classes. They do not count arbitrary starting points of rays.
+
+The accompanying Lean proof of \texttt{Erdos273.solution} verifies
+existence in the natural-number variant of~\cite{FC} using
+\eqref{example}. The optimality and classification arguments above
+are written proofs with a separate enumeration.
+
+\begin{thebibliography}{9}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old
+and New Problems and Results in Combinatorial Number Theory}},
+Monographies de L'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\bibitem{FC} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/d824babbad769d5dfaf05b19bed6958b6649987b/FormalConjectures/ErdosProblems/273.lean}{\emph{Erd\H{o}s
+Problem 273}}, variant \texttt{three}, revision \texttt{d824babbad76}.
+\bibitem{LP} Lemma Park, \href{https://lemmapark.com/programs/erdos-open/challenges/Lemma.erdos_273}{\emph{Erd\H{o}s Problem 273}}, search record U152, accessed 19 December 2026.
+\bibitem{Simpson} R. J. Simpson,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa45/aa4524.pdf}{Regular coverings
+of the integers by arithmetic progressions},
+\emph{Acta Arith.} \textbf{45} (1985), 145--152.
+\end{thebibliography}
+\end{document}
