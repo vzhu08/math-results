@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The first gap in odd spherical cubature]{The first gap in odd spherical cubature\\ and a sharp formula on the three-sphere}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the argument, performed separate reviews and prepared the paper and checks under his direction.}
+\date{December 19, 2026}
+\begin{abstract}
+Let $n\ge3$ and $m\ge2$. No formula of strength $2m+1$ on the
+unit sphere in $\mathbb R^n$ has exactly $2\binom{n+m-1}{m}+1$
+distinct nodes with nonzero real weights, even allowing signs.
+We prove a rank gap for the projective directions of a formula of
+strength $2m$. The key step confines excess directions to a plane,
+where a single harmonic polynomial forces a contradiction.
+In particular the minimum for strength five on $S^3$ is 22,
+both for positive and for signed cubature.
+\end{abstract}
+\maketitle
+
+\section{The gap}
+A cubature formula of strength $t$ on $S^{n-1}$ consists of distinct
+points $u_j$ on the unit sphere and nonzero real weights $w_j$ such that
+\[
+ \sum_{j=1}^N w_j f(u_j)=\int f\,d\sigma
+ \qquad(\deg f\le t),
+\]
+where $\sigma$ denotes normalized surface measure. The weights may
+have either sign. For positive weights the least size is denoted
+by $M(t,n)$ in \cite[Theorem 2.2]{P}. Put $H_d=\mathbb R[X_1,\ldots,X_n]_d$
+for the homogeneous forms of degree $d$, and $h=\dim H_m=\binom{n+m-1}{m}$.
+
+\begin{theorem}\label{gap}
+If $n\ge3$, $m\ge2$ and $t=2m+1$, then either $N=2h$ or $N\ge2h+2$.
+At $N=2h$ the nodes form $h$ antipodal pairs with equal positive
+weights within each pair.
+\end{theorem}
+
+\begin{theorem}\label{min}
+We have $M(5,4)=22$. Allowing signed weights gives the same minimum.
+\end{theorem}
+
+Cheng and Yu \cite[Theorem 3.4]{CY} proved the exclusion of $2h+1$
+for positive formulas on $S^2$. Their proof uses hemisphere counts,
+projective interpolation and an equator. Here we replace the counting
+argument by two consecutive evaluation ranks. This step is closely
+related to Cheng and Yu \cite[Sections 2--4]{CY4}. For equal weights
+they prove antipodality at excess $e=N-2h$ when $e\le m+1$ and
+$(m+1)e<h$ \cite[Theorem 1.3 and Corollary 3.1]{CY4}. In particular
+their result already excludes $e=1$ for equal weights here.
+Their equations (3.1)--(3.3) use a trace bound and orthogonality of
+consecutive degrees on the unpaired nodes. Unequal antipodal weights
+need not cancel, and signs preclude the same positive trace estimate.
+We keep all nodes in the orthogonality argument and prove a separate
+rank gap for even strength. In four variables their Theorem 1.4 gives
+24 for equal weights. For variable weights Scott's construction
+\cite[(5.38)]{S} attains 22. The new exclusion needed there is 21.
+
+\section{A rank gap for even strength}
+Identify points differing by sign and write $D$ for the number of
+resulting directions. Let $r_d$ be the rank of evaluation of $H_d$
+on these directions using one unit representative apiece. This is
+also the evaluation rank on the original nodes, by homogeneity.
+Multiplication by a linear form avoiding the finite set shows that
+$r_{d+1}\ge r_d$. For strength $2m$ we have $r_m=h$, since a form
+vanishing at all nodes has integral of its square zero and hence
+vanishes on the sphere and by homogeneity everywhere.
+
+\begin{proposition}\label{rank}
+For $n\ge3$, $m\ge2$ and strength at least $2m$,
+\[
+ r_{m+1}\ge\min\{D,h+2\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose unit representatives $B=\{b_1,\ldots,b_h\}$ on which
+evaluation of $H_m$ is invertible. Write $p_i$ for the cardinal
+forms, $p_i(b_j)=\delta_{ij}$. For any extra direction $x$,
+degree $m+1$ interpolates on $B\cup\{x\}$. Indeed multiply each $p_i$
+by a linear form equal to one at $b_i$ and zero at $x$. Then adjust
+a form taking value one at $x$ by these products to kill its values
+on $B$. This also proves the assertion when $D\le h+1$.
+
+Suppose $D\ge h+2$ and $r_{m+1}=h+1$. Choose any two extra
+directions $x,y$. On $B\cup\{x,y\}$ the evaluations of degree $m+1$
+satisfy a nontrivial linear relation with coefficients
+$\alpha_1,\ldots,\alpha_h,\beta,\gamma$. Both $\beta$ and $\gamma$
+are nonzero by the interpolation just proved. Applying the relation
+to $p_i$ times an arbitrary linear form gives
+\begin{equation}\label{relation}
+ \alpha_i b_i+\beta p_i(x)x+\gamma p_i(y)y=0.
+\end{equation}
+Whenever $b_i$ lies outside $P=\operatorname{span}(x,y)$ this forces
+$\alpha_i=p_i(x)=p_i(y)=0$.
+
+Any $m+2$ or fewer distinct directions interpolate in degree $m+1$.
+For each chosen point multiply linear forms vanishing at the others
+but nonzero there, padding to the required degree with a form nonzero
+there. Thus the relation has at least $m+3$ nonzero coefficients.
+At least $m+1$ elements of $B$ lie in $P$. There are at most $m+1$,
+since restriction to $P$ gives binary forms of degree $m$ and
+evaluations on $B$ are independent.
+
+Fix $x$. Some $p_i(x)$ is nonzero, since the $p_i$ span $H_m$.
+By \eqref{relation} the corresponding $b_i$ belongs to the plane
+spanned by $x$ and \emph{every} other extra direction. As $b_i$
+is distinct from $x$ projectively, this is a single plane $P$.
+All directions outside $P$ therefore belong to $B$.
+
+Rotate so that $P$ is the first coordinate plane. For $b_i\notin P$,
+the form $p_i$ vanishes identically on $P$, having $m+1$ distinct
+projective zeros there. It now isolates $b_i$ among all directions.
+In particular the aggregate weight of that direction satisfies
+\[
+ W_i=\sum_{u_j=\pm b_i}w_j=\int p_i^2\,d\sigma>0.
+\]
+Use $F=(X_1+\mathrm i X_2)^m$. Every monomial of $p_i$ has degree
+at most $m-1$ in the first two coordinates. Averaging $Fp_i$ over
+rotations in $P$ gives zero, since $F$ has frequency $m$ and the
+frequencies of $p_i$ have absolute value at most $m-1$.
+By rotation invariance, exactness applied to real and imaginary parts
+and the even parity of the product,
+\[
+ 0=\int Fp_i\,d\sigma=W_i F(b_i).
+\]
+It follows that $b_i\in P^\perp$. All nodes lie in $P\cup P^\perp$,
+where $X_1^2X_3^2$ vanishes. This contradicts its strictly positive
+integral since $2m\ge4$.
+\end{proof}
+
+\section{Odd exactness}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+The evaluation images of $H_m$ and $H_{m+1}$ on the $N$ original
+nodes are orthogonal for the bilinear form with matrix
+$\operatorname{diag}(w_1,\ldots,w_N)$, by exactness and odd parity.
+This form is nondegenerate, so
+\[
+ N\ge r_m+r_{m+1}\ge h+\min\{D,h+2\}.
+\]
+Consequently if $N\le2h+1$ then $D\le h+1$. The proposition gives
+$r_{m+1}=D$, hence $r_{2m+1}=D$. Interpolate at this odd degree
+to isolate each direction. The integral is zero, so every representative
+and its negative have equal weights, taking an absent weight as zero.
+Hence $N=2D$ and $D=h$. Integrating the squared cardinal forms as
+above shows each pair has positive total weight.
+\end{proof}
+
+\section{Strength five in four variables}
+\begin{proof}[Proof of Theorem~\ref{min}]
+Here $h=10$. Suppose there were 20 nodes. By Theorem~\ref{gap} there
+would be ten paired directions $b_i$ with total weights $W_i>0$.
+We recall the ten-line obstruction
+of \cite[Section 4]{CY4}, using a conjugate-root argument at the end.
+On $S^3$ the reproducing kernel for $H_2$ is
+\[
+ K(u,v)=12(u\cdot v)^2-2.
+\]
+Indeed $E[(u\cdot X)^2]=|u|^2/4$ and
+$E[(u\cdot X)^4]=|u|^4/8$ for a uniform $X$.
+These follow by rotational invariance and taking the Laplacian in $u$
+successively, starting from the second moment. Polarizing gives
+$E[K(u,X)(v\cdot X)^2]=(u\cdot v)^2$ for unit $u$, and squares of
+linear forms span $H_2$. Reproduction and exactness with the cardinal
+form $p_j$ give $\delta_{ij}=W_j K(b_i,b_j)$.
+Thus the Gram matrix $G$ of the ten representatives has off-diagonal
+entries $\pm1/\sqrt6$. The integer matrix $\sqrt6(G-I)$ has eigenvalue
+$-\sqrt6$ with multiplicity at least six because $\operatorname{rank}G\le4$.
+Its rational characteristic polynomial has the conjugate root
+$\sqrt6$ with the same multiplicity, impossible in degree ten.
+Theorem~\ref{gap} also rules out 21 nodes.
+
+For completeness we transcribe \cite[(5.38)]{S} as a fourth-power
+identity. With $q=x^2+y^2+z^2+t^2$, expansion gives
+\[
+ q^2=\frac1{12}\sum_{\epsilon,\eta=\pm1}(x+\epsilon y+\eta z)^4
+ +\frac13\sum_{u\in\{x,y,z\}}\sum_{\epsilon=\pm1}
+ (u+\epsilon t/\sqrt2)^4+\frac12t^4 .
+\]
+The middle sum runs over three coordinate labels. Each summand
+$c(a\cdot X)^4$ on the right gives the pair $\pm a/|a|$ with
+total mass $c|a|^4/8$, shared equally. The eleven directions are
+distinct. The first ten masses are $3/32$ and the last is $1/16$.
+The fourth-moment formula above and polarization give all homogeneous
+fourth moments. Multiplication by $q$ recovers lower even degrees on
+the unit sphere, and symmetry gives the odd ones. Thus 22 nodes suffice.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CY} Z. Cheng and D. Yu,
+\emph{Positive cubature on $S^2$: low-degree rigidity and uniform bounds},
+\href{https://arxiv.org/abs/2609.40210v1}{arXiv:2609.40210v1}.
+\bibitem{CY4} Z. Cheng and D. Yu,
+\emph{Classification of 24-point spherical 5-designs on $S^3$},
+\href{https://arxiv.org/abs/2612.03094}{arXiv:2612.03094}.
+\bibitem{P} E. Putterman, \emph{Cubature formulas and Sobolev inequalities},
+\href{https://arxiv.org/abs/2012.08109}{arXiv:2012.08109}.
+\bibitem{S} A. J. Scott, \emph{Optimizing quantum process tomography
+with unitary 2-designs}, J. Phys. A \textbf{41} (2008), 055308,
+\href{https://arxiv.org/abs/0711.1017}{arXiv:0711.1017}.
+\end{thebibliography}
+\end{document}
