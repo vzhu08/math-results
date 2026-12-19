@@ -19,6 +19,12 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Prescribed sampling probabilities](results/bernoulli-closure/README.md#prescribed-sampling-probabilities) | [Written proof](results/bernoulli-closure/paper.pdf) · Classify trimmed graph limits and all compatible limiting means for fixed arrays of vanishing probabilities. | [Believed novel](PRIOR-WORK.md#weak-closure-of-sparse-quadratic-forms) |
 
+## [Sharp tail constants for Poisson sums](results/poisson-tails/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Tails for conditionally centered marks](results/poisson-tails/README.md#when-the-mean-of-each-mark-vanishes) | [Written proof](results/poisson-tails/paper.pdf) · Independent marks with zero conditional mean and nonzero variance change the scale of both tails. | [Believed novel](PRIOR-WORK.md#sharp-tail-constants-for-poisson-sums) |
+
 ## [Poisson limits of sparse polynomials](results/rare-patterns/README.md)
 
 | Result | Evidence | Novelty |

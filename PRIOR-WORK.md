@@ -12,6 +12,88 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp tail constants for Poisson sums
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Signed sums](results/poisson-tails/README.md) · [Independent marks](results/poisson-tails/README.md#when-the-mean-of-each-mark-vanishes)
+
+[Bonnet and Gusakova, EJP 31 (2026) 132](https://doi.org/10.1214/26-EJP1577)
+give concentration bounds with the sharp order $t^{1/r}\log t$ in
+their bounded regime for fixed intensity. The [preprint, Theorems 3.1–3.2](https://arxiv.org/pdf/2404.16756#page=12) gives an upper bound in the bounded finite-intensity case and matching order under an additional positivity hypothesis.
+[Adamczak and Kutek](https://arxiv.org/abs/2408.04090) give multilevel
+bounds for Poisson sums and multiple integrals. We use their standard
+factorial expansion in the compensated case. These results motivate
+a sharp-constant problem. We do not attribute a numbered open question
+to either paper.
+
+We believe the leading variational constant for signed sums with
+bounded absolute marginals on a possibly infinite measure space and
+the sharp two-sided change of scale for conditionally centred
+independent tuple marks are new. In the first argument the key is
+to sum all edges on old points before taking absolute values. The
+second uses a conditional exponential tilt and the first theorem
+for the variance kernel. The edge-count consequence for zero-one
+cores combines the tail constant with Turán's classical theorem.
+The scalar law here is a full distribution. A single count need
+not identify the core. All asymptotic claims have written proofs.
+
+### Five gradient queries under Nesterov acceleration
+
+[Result](results/fgm-four/README.md)
+
+
+**Believed novel** · 19 December 2026 · Moderate confidence
+
+[Yi Du, Scope, equations (2)–(5) and Table 1](https://arxiv.org/pdf/2608.26719v1#page=3)
+left the analytical values for horizons two through six open and gave
+the Kim–Fessler upper bound 0.0372478605 at four. Du also reported an uncertified numerical PEP estimate of 0.0291845018. [The earlier four-query result](https://isitsolved.com/claims/5823)
+treats three updates. Its constant-gradient equality pattern changes
+at the next update. We believe the exact fourth-horizon value, the
+matching last-query bound and the equality characterization are new.
+The interpolation inequality and Huber function are standard.
+
+### Degree fifteen on the square
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Degree fifteen on the square](results/square15/README.md)
+
+[Zaidi, version 1](https://doi.org/10.20944/preprints202612.0607.v1), Section 11, Table 15 and Conclusions, reports a lower bound of 40, a known 44-node formula and unresolved unconditional minimality. [Omelyan and Solovyan](https://doi.org/10.1016/j.cam.2005.04.005), Tables 1 and 7, report an earlier 44-node rule with negative weights and exterior points. Their positive 44-node rules use rotations. We believe the unconditional 44-node lower bound for full sign and interchange symmetry is new. The argument uses a cubic moment matrix in ordered squared coordinates and a degree-18 elimination. The exact construction is unique among 44-node formulas with two generic orbits. Positivity requires at least three generic orbits. No priority claim is made for existence at 44 or for numerical data.
+
+### Variable absorption
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/variable-absorption/README.md)
+
+[Vejchodský’s 2011 thesis, pp. 76–80](https://users.math.cas.cz/~vejchod/habil_vejch_lowq.pdf#page=86)
+allows absorption to change between elements. A nonnegative load gives a
+negative discrete value under the hypotheses of Conjecture 5.8 and
+Theorem 5.7 as printed, including the auxiliary test (5.23).
+The [2010 article](https://doi.org/10.1016/j.apnum.2009.10.009) uses constant absorption.
+The earlier [sharp constant-reaction threshold](results/sharp-reaction/README.md)
+of about 3.08882 applies when the longest element occupies at most half the interval.
+[First-order estimates](https://arxiv.org/abs/2612.19851) concern a different degree range.
+
+We believe the counterexample and the optimal uniform bound near 3.12712
+under the one-third length restriction are new. The bound allows measurable
+absorption and coercive mixed boundary conditions. Sharpness is across that class.
+
+### Differences of nearby Collatz heights
+
+**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/collatz-height-differences/README.md)
+
+[Nikzad, Frinkle and Bagherzadeh, Corollary 3.13 and Theorem 3.15](https://hexagonmath.org/pdf/2611.00033v1)
+give the adjacent ratio strip and the five exceptional indices.
+For odd adjacent starts, [equations (94)–(99)](https://hexagonmath.org/pdf/2611.00033v1#page=70) already imply the joint coordinates by a change of variables.
+The earlier Left to Solve notes on [Lu 2](https://lefttosolve.com/p/OeisA153330.conjecture2/agent.txt)
+and [Lu 3](https://lefttosolve.com/p/OeisA153330.conjecture3/agent.txt)
+already deduced both conclusions. An [earlier reduction](https://github.com/lefttosolve2/open-math-agents/pull/24751)
+addresses representability of the height difference alone.
+A [later paper](https://hexagonmath.org/pdf/2612.00891v1) studies recurrence.
+A [sliding minimum argument](https://rstation.ai/problems/collatz/papers/196/v1)
+also uses a census up to $2^{20}$.
+
+We believe the extension to every fixed positive spacing and the upper Banach density bound for distinct absolute gaps are new. The proof uses Lemma 2.20 and the
+computational record in (34) of Nikzad, Frinkle and Bagherzadeh.
+The accompanying computation replaces the use of their (35).
+It leaves (34) as an external premise.
+
 ### Weak closure of sparse quadratic forms
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Weak closure](results/bernoulli-closure/README.md) · [Prescribed arrays](results/bernoulli-closure/README.md#prescribed-sampling-probabilities)
