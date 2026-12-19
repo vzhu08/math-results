@@ -1,0 +1,7 @@
+name = "catchup_rows"
+version = "1.0.0"
+defaultTargets = ["AstraLive"]
+
+[[lean_lib]]
+name = "AstraLive"
+roots = ["AstraLive.Defs", "AstraLive.Solution"]
