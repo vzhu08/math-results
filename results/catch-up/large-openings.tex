@@ -1,0 +1,512 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Large openings in Catch-Up]{Large openings and winning extensions in Catch-Up}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the arguments,
+wrote the manuscript and programs, and prepared the Lean proofs.
+Separate AI sessions contributed to the strategy for three pairs and reviewed the proofs.}
+\date{19 December 2026, version 1}
+\begin{abstract}
+In Catch-Up on $\{1,\ldots,N\}$, taking one against any of the
+largest $\lfloor(N-2)/\sqrt5\rfloor$ openings guarantees that the
+second player can avoid defeat for $N\ge3$. We prove a related
+nonloss bound for sets with missing counters by tracking the total
+weight removed during a sequence of increasing deficits. The initial
+interval draw conjecture remains open. We also give an eight-counter
+extension of any such interval with every subset sum from zero to the
+even total available and a forced winning margin asymptotic to $1/215$
+of that total. A final section treats strategies on adjacent pairs.
+\end{abstract}
+\maketitle
+
+\section{Opening with a large counter}
+Two players take one counter at a time from a finite set of positive
+numbers, adding its weight to their score. The player behind moves, with
+a tie passing the move to the player who did not take the last counter.
+At the initial tie one player is designated to open. This is the game
+of Isaksen, Ismail, Brams and Nealen~\cite{I}. For a set $S$ and a deficit
+$d\ge0$, let $V(S,d)$ be the optimal final score difference in favor of
+the player to move. Write $S-x$ for $S\setminus\{x\}$. Then
+\begin{equation}\label{eq:pick}
+ V(\varnothing,d)=-d,\qquad
+ V(S,d)=\max_{x\in S}
+ \begin{cases}
+ V(S-x,d-x)&x<d,\\
+ -V(S-x,x-d)&x\ge d
+ \end{cases}
+\end{equation}
+for nonempty $S$ in the second formula. The same recursion gives the
+win, draw and loss outcomes on taking signs.
+
+The question in~\cite{I,FC} asks if the initial interval $I_N=\{1,\ldots,N\}$
+draws when $N(N+1)/2$ is even. We exclude a positive fraction of the
+winning candidates, without any parity assumption. Write
+\[
+ Q_N(b)=V(I_N\setminus\{1,b\},b-1),\qquad 3\le b\le N.
+\]
+This is the position after picks $1,b$, viewed by the player behind.
+It also occurs after $b,1$, now with the second player still on move.
+
+\begin{theorem}\label{thm:large}
+For $3\le b\le N$,
+\[
+ N-2\ \ge\ \sqrt5\,(N-b+1)
+ \quad\Longrightarrow\quad Q_N(b)\ge0 .
+\]
+In particular, no such $b$ is a winning opening on $I_N$.
+Moreover $Q_N(N-2)\ge0$ for every $N\ge6$, and $Q_5(3)=-1$.
+\end{theorem}
+
+Thus the second player can start by taking one against any of the
+largest $\lfloor(N-2)/\sqrt5\rfloor$ counters for $N\ge3$.
+The existing lower-ray results in~\cite{C,P} treat fixed offsets
+from the maximum. In particular the previous descent at $b=N-2$
+in~\cite{C} assumes a draw after a particular smaller opening.
+Our argument allows the distance from the maximum to grow linearly.
+It does not show nonloss against every opening or exclude a win by
+the second player.
+
+\section{A larger deficit on a smaller set}
+Put $\alpha=\sqrt5-1$. We prove a version with arbitrary missing
+counters alongside Theorem~\ref{thm:large}.
+
+\begin{theorem}\label{thm:holes}
+Suppose $m\in S\subseteq I_N$, $f=N-|S|$ and $h=N-m$. Then
+\[
+ m\ge \alpha h+2f+6\quad\Longrightarrow\quad V(S,m)\ge0 .
+\]
+\end{theorem}
+
+We use two ideas from~\cite{C}, the reserved-counter reply and
+the midpoint comparison.
+The key is to retain an available larger deficit in the equality case
+and to control the total weight of the other counters removed along
+the entire sequence.
+
+\begin{lemma}\label{lem:ascent}
+Let $d\in S\subseteq I_N$ with $2d>N$ and $V(S,d)<0$.
+There is a $w\in S$ with $w>d$. Write $R=S\setminus\{d,w\}$
+and $c=w-d$. For this choice one of the following must hold.
+\begin{enumerate}
+\item There are $P\subseteq R$ and $x\in R\setminus P$ with
+$d<x<w$, $\sum P=w-x$ and $V(R\setminus P,x)<0$.
+\item For some $U\subseteq R$ of sum $r<c$, the set $R\setminus U$
+has no distinct $p,q$ satisfying $p+q=d$ and $p<d-c+r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Taking $d$ passes a tie to an opponent who must win. Let $w$ be a
+winning pick at that tie. Thus $V(R,w)<0$. If $w<d$, the original
+mover could have taken $w$ then $d$, handing over exactly this loss.
+Hence $w>d$ and $0<c<d$. Taking $w$ first at deficit $d$ would
+give the opponent a win on $R\cup\{d\}$ at deficit $c$.
+
+Follow a winning turn in the latter position. It must catch up,
+since $d$ is available. If it uses $d$, that pick comes last, after
+a set $U$ of sum $r<c$. On $R\setminus U$ both $d-c+r$ and
+$d+c-r$ are losing deficits. The first follows from the winning turn,
+the second by taking $U$ in the loss at $w$. Indeed, from a loss
+any sequence of picks totaling less than the deficit leaves a loss.
+If the stated pair $p,q$ existed, taking $p$ then $q$ would be legal
+at both deficits. The same remaining set at deficit $c-r$ would have
+to be a win after a change of turn and a loss after a continuation.
+This proves the second alternative in this case.
+
+Suppose instead that the turn avoids $d$ and totals $y$.
+Reply by taking $d$ at deficit $y-c$. If $y<w$, the reply hands
+back a loss at $w-y$, by taking the same $y$ points in the loss at $w$.
+If $y>w$, the reply retains the move in a winning position at $y-w$.
+Indeed the turn totaling $y$ also passes from deficit $w$, since
+the subtotal before the last pick was below $c<w$. Both cases
+contradict the choice of the winning turn. Thus $y=w$.
+Its last counter $x$ exceeds $w-c=d$ and is strictly below $w$
+because $w$ is absent. The earlier picks $P$ total $w-x$. Taking
+$P$ at deficit $w$ preserves the loss and leaves $x$ available,
+as required.
+\end{proof}
+
+\section{The cost of blocking complementary pairs}
+Suppose a loss occurs under Theorem~\ref{thm:holes}, or for the
+position in Theorem~\ref{thm:large} with $m=b-1\ge7$ and
+$m\ge\alpha h+2$. In either case $m>h$. Start with $d_0=m$,
+and use the first alternative of Lemma~\ref{lem:ascent} whenever
+possible. At step $j$ remove $d_j,w_j$ and the set $P_j$ of sum
+$w_j-d_{j+1}$. Each new deficit belongs to the new set and satisfies
+$d_j<d_{j+1}<w_j$. Thus the lemma continues to apply. Since deficits
+increase strictly, we must eventually meet its second alternative.
+
+Write $d=d_i=m+t$ at this last step, $w=w_i$, $c=w-d$,
+and let $U$ have sum $r<c$ as in that alternative. We have
+$0\le t<h$. There are $n=i+1\le t+1$ groups of smaller picks
+\[
+ P_0,\ldots,P_{i-1},U .
+\]
+For any $k$ of them the combined sum is at most
+\begin{equation}\label{eq:charge}
+ k(h-k).
+\end{equation}
+Indeed, their $k$ distinct counters $w_j$ total at most
+$kN-k(k-1)/2$. Subtract $d_{j+1}\ge m+j+1$ for every earlier
+group and $w_i-r\ge m+i+1$ if $U$ is included. The subtractions
+total at least $km+k(k+1)/2$.
+
+Consider all pairs
+\[
+ t<p<\min(d/2,d-c),\qquad q=d-p.
+\]
+Then $t<p<q<m$, so no $d_j$ or $w_j$ can interfere. The pairs are
+disjoint and their number is at least
+$\min((m-t)/2,m-h+t)-1$, since $c\le h-t$.
+For each pair initially present, one of its members must belong to
+one of the $n$ groups. Select one such counter per pair and let $L$
+be the count. Their total is at least $F(L)=L(L+2t)/2$, since they
+are distinct integers greater than $t$.
+
+Put
+\[
+ A=(\alpha h-t)/2,\qquad B=(\alpha-1)h+t .
+\]
+For Theorem~\ref{thm:holes}, at most $f$ pairs are initially broken,
+so $L\ge\min(A+2,B+5)$. For the interval result and $t>0$, neither
+initial hole $1,m+1$ affects a pair. Thus $L>\min(A,B)$, using
+irrationality since $h>0$. Also $n\le t$ in this case, because
+$d_1\ge m+2$.
+
+\smallskip\noindent\emph{When $t\le h/2$.}
+We have $F(A),F(B)\ge t(h-t)$, by the identities
+\begin{align*}
+8\bigl(F(A)-t(h-t)\bigr)&=5\bigl(t-(4-\alpha)h/5\bigr)^2,\\
+2\bigl(F(B)-t(h-t)\bigr)&=5\bigl(t-(3-2\alpha)h/5\bigr)^2.
+\end{align*}
+In the interval case with $t>0$, this already gives
+$F(L)>t(h-t)\ge n(h-n)$, contradicting~\eqref{eq:charge}.
+For the arbitrary set, $n\le t+1$ gives
+$n(h-n)\le t(h-t)+h$. Both increments
+\[
+ F(A+2)-F(A)=\alpha h+t+2,\qquad
+ F(B+5)-F(B)=5(\alpha-1)h+10t+25/2
+\]
+exceed $h$. Taking the smaller of the two shifted bounds again
+contradicts~\eqref{eq:charge}.
+
+\smallskip\noindent\emph{When $t>h/2$.}
+Each group contains at most one selected counter, since a group
+totals at most $h-1$. Apply~\eqref{eq:charge} to the $L$ groups
+that contain the selected counters. Then $F(L)\le L(h-L)$ and
+$L\le2(h-t)/3$. But $\min(A,B)=A>2(h-t)/3$, since
+$\alpha>7/6$ and $t>h/2$. This proves Theorem~\ref{thm:holes}
+and leaves only the initial step and small sizes for the interval.
+
+\begin{proof}[Completion of Theorem~\ref{thm:large}]
+For $t=0$ the only group is $U$. Now $m-h\ge3$ and
+$k=\lfloor(m-1)/2\rfloor\ge3$. Every integer
+$2\le p\le\min(k,r+2)$ satisfies $p<d-c+r$ and yields an initially
+available pair $p,m-p$. These pairs cannot all meet $U$. If $k\le r+2$
+then $2+\cdots+k\ge m-3\ge h>r$. Otherwise
+$2+\cdots+(r+2)>r$. This excludes the last alternative.
+
+For $m\le6$ the stated bound implies $N\le9$. The single-pick
+recursion~\eqref{eq:pick} checks all these cases directly. It also
+gives $Q_N(N-2)=-1,1,0,0,1$ at $N=5,6,7,8,9$, respectively.
+For $N\ge9$ the index $b=N-2$ satisfies the displayed bound in
+the theorem. The accompanying \texttt{endpoints.py} gives the finite
+checks. Finally, against an opening $b$ the second player can take
+one and continue at $Q_N(b)$.
+\end{proof}
+
+A Lean proof of \texttt{CatchUpStep.advance} checks the strategic
+implication used in the lemma. It assumes the three one-pick sign
+rules and the existence of the complementary pair after each allowed
+sequence of smaller picks. The bound~\eqref{eq:charge}, the pair
+count and the application to intervals are written proofs.
+
+\section{Winning extensions of complete sequences}
+Isaksen and coauthors~\cite{I} gave a multiset admitting an
+equal partition and a forced win. A five-element example with distinct
+weights is $\{4,5,6,7,8\}$~\cite{O}. We impose a stronger condition.
+Call $B$ \emph{complete} if every integer from zero through $\sum B$
+is a subset sum. Our examples can start with an arbitrarily long initial
+interval and remain complete.
+
+\begin{theorem}\label{thm:main}
+Let $B$ be a finite set of positive integers of sum $t-1$ and let
+$s$ be a positive integer with $7s\le t$. Put
+\[
+ H=\{2t,\,2t+2s,\,2t+3s,\,4t+5s,\,4t+7s,\,4t+10s,\,6t+6s\}.
+\]
+On $D=B\cup\{t\}\cup H$ the value at a tie is $s+1$. The unique
+winning opening is $t$, and every other opening loses by at least $s+1$.
+If $B$ is complete then so is $D$.
+\end{theorem}
+
+The total is $26t+33s-1$, even precisely for odd $s$. Take
+$B=\{1,\ldots,N\}$ with $N\ge3$ and the largest odd $s\le t/7$.
+Then $s=t/7+O(1)$, giving
+\[
+ \lim_{N\to\infty}\frac{V(D,0)}{\sum D}=\frac1{215}.
+\]
+For $N=3$ the resulting set is
+$\{1,2,3,7,14,16,17,33,35,38,48\}$. Opening with seven secures
+$108$ of the $214$ points.
+
+\section{Taking the remaining small counters}
+Set $W(S,d)=V(S,d)+d$. This is the difference in points taken from
+$S$ alone. The following calculation on seven counters drives the proof.
+\begin{lemma}\label{lem:profile}
+For $s,t$ real with $t\ge7s>0$, the value of $W(H,d)$ on
+$0\le d<2t$ is given by
+\[
+\begin{array}{c|r}
+\text{deficit }d&W(H,d)\\
+\midrule
+{}[0,2s)&-s\\
+{}[2s,5s)&s\\
+{}[5s,2t-7s)&3s\\
+{}[2t-7s,2t-6s)&5s\\
+{}[2t-6s,2t-s]&7s\\
+(2t-s,2t)&11s
+\end{array}
+\]
+In particular, for integral $t,s$ and positive odd integers $d<2t$,
+$V(H,d)\le -s-1$, with equality at $d=1$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Lemma~\ref{lem:profile}]
+Open with $t$. The opponent cannot catch up using $B$ alone. Just
+before taking a first $x\in H$ the opponent trails by $1+r$, where
+$r$ is the sum of the unused members of $B$. After $x$ we can take
+all these unused counters and still be behind, since
+$x\ge2t>1+2r$. We retain the turn with deficit $x-(1+2r)$.
+The resulting position on $H-x$ is exactly the one we face when
+the opponent starts on $H$ at deficit $1+2r$ and chooses $x$.
+Hence we can guarantee at least
+\[
+ -V(H,1+2r)\ \ge\ s+1.
+\]
+The opponent can first take all of $B$ and then play optimally on
+$H$ at deficit one. This gives the matching upper bound.
+
+If the first player instead takes $y\ne t$, the second player takes
+$t$. The two players have exchanged roles in the position reached
+by opening with $t$ and receiving reply $y$. This is the usual
+uniqueness argument for a winning opening~\cite{C}. Finally, adjoining
+a weight at most one more than the current sum preserves completeness,
+since the old and translated intervals of sums then have no integer gap.
+Each of our eight weights in increasing order satisfies this test.
+\end{proof}
+
+\section{A finite proof of the profile}
+\begin{proof}[Proof of Lemma~\ref{lem:profile}]
+Scale by $s$ and write $p=t/s\ge7$, $z=d/s$. At any fixed history of
+picks with assignments to the two players, the initial mover's lead is
+$Ap+B-z$, where
+\begin{equation}\label{eq:forms}
+(A,B)=\sum_{i=1}^7\epsilon_i h_i,\qquad \epsilon_i\in\{-1,0,1\},
+\end{equation}
+and the $h_i$ are $(2,0),(2,2),(2,3),(4,5),(4,7),(4,10),(6,6)$.
+Thus the signs of these leads determine the entire tree of play,
+including the rule at a tie. A terminal difference in points taken
+from the set has the form $Ap+B$ with no zero coefficient $\epsilon_i$.
+Half the difference of any two such expressions has the form
+\eqref{eq:forms} as well.
+
+Here are the two small enumerations needed in this proof. Both are
+implemented in the accompanying \texttt{verify.py}.
+\begin{enumerate}
+\item Form all $3^7$ sums in~\eqref{eq:forms} and discard duplicates.
+The $409$ resulting pairs satisfy
+\[
+\begin{array}{c|cccc}
+ & A<0 & A=0 & A=2 & A>2\\
+\midrule
+\text{test} &7A+B<0&B\le12&B\ge-9&7A+B>14 .
+\end{array}
+\]
+All $A$ are even. Restricting to the $2^7$ terminal sign choices
+gives, in particular, $(0,k)$ for each of $k=-1,1,3,5,7,11$.
+\item For $s=8$, $t=56,58,\ldots,86$ and $d=0,1,\ldots,2t-1$,
+evaluate \eqref{eq:pick} and add $d$. All $2272$ values equal the
+entries displayed in the lemma. To specify the calculation independently,
+one may group successive picks into a whole turn. If $\sum S\le d$
+return $\sum S-d$. At $d=0$ use the single choices in~\eqref{eq:pick}.
+Otherwise take the maximum of
+\[
+  -V(S\setminus U,\ \textstyle\sum U-d)
+ \quad\text{over }\quad
+ \varnothing\ne U\subseteq S,\qquad
+ \textstyle\sum U-\max U<d\le\sum U .
+\]
+The inequality is necessary from the last pick and sufficient by putting
+a largest member last.
+\end{enumerate}
+
+For clarity, these checks cover a continuum of parameters. The first
+test fixes the signs of all $Ap+B$ on $p\ge7$, hence the order of all
+terminal differences. All possible changes in the tree for
+$0\le z\le2p$ occur among
+\[
+ z=j\ (0\le j\le12),\qquad z=2p-j\ (0\le j\le9)
+ \qquad(j\text{ integral}).
+\]
+The order of these lines changes only at half-integers $p$ up to
+$21/2$. The second check samples each such parameter, every intervening
+interval, and the last unbounded interval. For each sample the
+corresponding thresholds in $d$ are multiples of four, so all equalities
+and open intervals in the domain occur. The proposed table uses only
+these lines and terminal expressions. Backward induction therefore
+extends every comparison on the grid to its entire region.
+
+The table gives $d-W(H,d)\ge s$. For integer parameters $V(H,d)$
+has the parity of $24t+33s-d$, so equality in that inequality is
+impossible at odd $d$. The first row gives $V(H,1)=-s-1$.
+\end{proof}
+
+An independent Lean computation checks the $28$ values
+$V(2H(7,1),j)$ for $0\le j<28$ under the one-pick recursion. Here
+$2H$ doubles each weight. These values sample both the thresholds
+and the open unit intervals at $p=7$ after division by two. The
+extension in $p$ and the strategy for arbitrary $B$ are written arguments.
+
+\section{What adjacent pairs guarantee}
+Write $P(x)=\{x,x+1\}$. The Catch-Up Research Repository~\cite{C}
+proves the three-pair draw for integer bases at least three in
+\texttt{TiedFour.lean}. It also records a loss at deficit one for pair
+bases $57,65,77,81,97$ in \texttt{OddPairRootObstruction.lean},
+node~065. We give an explicit opening rule for arbitrary separated
+real bases and a varying family with an exact losing margin.
+
+\begin{theorem}\label{thm:pairs}
+Let $a\ge1$, $b\ge a+2$ and $c\ge b+2$ be real. At deficit one,
+$P(a)\cup P(b)\cup P(c)$ draws. Choose the opening $x+1$, with
+the first applicable line taking priority.
+\[
+ x=\begin{cases}
+ c&2c\le2a+b,\\
+ b&2b-a<c\le 2a-2,\\
+ a&\text{otherwise}.
+ \end{cases}
+\]
+For $q\in\{4,5,6\}\cup[7,\infty)$, the five pairs with bases
+$5q,6q-1,7q,8q-1,9q$ have value $-2$ at deficit one.
+\end{theorem}
+
+The rule scales to width $u>0$ and deficit $u$ by dividing all weights
+and the deficit by $u$. With successive bases at least $2u$ apart
+and minimum base at least $u$, five is the least odd number of pairs
+that permits a loss at deficit $u$.
+
+\begin{proof}
+Call the initial mover Alice. Give Bob the initial point. Each needs
+$a+b+c+2$ to avoid defeat. If Alice still needs $r$ and the remaining
+sum is $S$, her deficit is $2r-S$. In particular, after Bob picks,
+Alice moves when the new $S$ is at most $2r$.
+
+With counters $u<v$, Alice is safe if either
+\[
+ \text{(i) } r\le u,\ v\le2r,\qquad\text{or}\qquad
+ \text{(ii) }r\le v,\ u+v<2r.
+\]
+In (i) Bob cannot take both. In (ii) Alice takes $v$.
+With three counters $u<v<w$, the following conditions each suffice.
+\begin{enumerate}
+\item $r=u$ and $w\le2u$. Bob cannot take all three.
+\item $r=v$ and $u+w\le2v$. If Bob takes $u$, use (i).
+If he takes a larger counter, Alice gets the other large one.
+\item $r=w$ and $2w>2u+v$. If Bob moves, $u+v\ge w$.
+Taking either smaller counter lets Alice take $w$. Taking $w$ lets
+her take $u$ and then $v$, since $2(w-u)>v$.
+\end{enumerate}
+In each case Alice can take a sufficient counter if already on move.
+In particular, with $p,p+1,x$ remaining from distinct pairs, $r=p$
+is safe whenever $x\le 2p$, by the first two tests.
+
+A single pair draws at deficit one by inspection. Two pairs at a tie
+draw as well. On bases $u<v$, opening with $u+1$ leaves the opener
+needing $v$ from $u,v,v+1$, covered by the second test. Matching any
+opening by its mate gives a single pair at deficit one.
+
+\smallskip\noindent\emph{Bob can avoid defeat.}
+Against $x+1$ take $x$, giving two tied pairs. Against $a$ take
+$a+1$. Alice trails by two on the two higher pairs. Bob can match
+her next pick by its mate, leaving Alice behind by one or three on a
+pair of minimum at least three. She cannot win. Finally, against a
+base $x=b$ or $c$, take $a$ and then $x+1$, possible since $a<x-1$.
+Alice now trails by $a+2$ with $a+1,y,y+1$ left, $y$ the third
+base. Taking $a+1$ leaves her a single pair at deficit one. Taking
+either of the other counters passes the move, and Bob takes its mate
+to reach his target.
+
+\smallskip\noindent\emph{Alice can avoid defeat.}
+Use the rule in the theorem. If $x\ne a$ then $c\le2a-2$.
+For $x=c$ this follows from $2c\le2a+b$ and $b\le c-2$.
+Thus $x\le2p$ for either other base $p$. Bob can take $x$ for
+the tied two-pair draw. Otherwise let his pick be $y=q+j$ with
+$j\in\{0,1\}$ and $p$ the remaining pair base. Alice now needs
+$T=p+q+1$.
+
+If $y>x$ Alice moves. For $j=0$ she takes $q+1$, leaving
+$x,p,p+1$ with $r=p$. For $j=1$ and $q=c$ she takes $p+1$,
+leaving $a,b,c$ with $r=c$, safe since $2c>2a+b$. For $j=1$
+and $q=b$ we have $x=a$. If $c\le2b-a$ take $c+1$, leaving
+$a,b,c$ with $r=b$ and $a+c\le2b$. Otherwise the rule gives
+$c>2a-2$. Take $b$, leaving $a,c,c+1$ with $r=c+1$ and
+$2(c+1)>2a+c$.
+
+If $y<x$ then Bob picks again. Since $x\le2a-2$, his two picks
+pass the turn. If the second is $x$, take $q+1-j$, leaving $p,p+1$
+with $r=p+j$. Otherwise $x,m,M$ remain, with $m<M$ from the
+two other pairs.
+\begin{itemize}
+\item For $x=c$, $T=a+b+1$ and $2c\le2a+b$.
+If $M=b+1$ take $m$, giving $a+1\le r=T-m\le b+1$
+and $c\le2r$. If $M\le b$ take $c$, giving $r=T-c\le a-1$
+and $2r\ge b+2\ge M$. Both satisfy (i).
+\item For $x=b$, $2b-a<c\le2a-2$. Bob first used the $a$-pair.
+Take $b$, giving $r=a+c+1-b\le c$. If $c,c+1$ remain,
+$2r-(c+1)=2a+c+1-2b>0$ by $2a\ge c+2$ and $c\ge b+2$.
+Use (i). Otherwise $m\le a+1$, $M\ge c$ and
+$2r>a+c+2\ge m+M$, giving (ii).
+\end{itemize}
+
+\smallskip\noindent\emph{Five pairs.}
+The whole-turn recursion gives $-2$ for each of $q=4,5,6,7$.
+For any fixed history the initial player's lead has the form
+$Aq+B-1$ with $A,B$ integers and $|B|\le5$.
+The same bound holds for half-differences of terminal leads, now
+of the form $Aq+B$. Thus turn decisions and the order of terminal
+leads are fixed on $q\ge7$. Any terminal lead equal to $-2$ at $7$
+has $A=0$ and $B=-1$, which proves the assertion.
+\end{proof}
+
+The accompanying \texttt{three\_pairs.py} also checks the drawing
+outcome independently by subdividing the parameter domain at
+fixed-history ties. Neither family in Theorem~\ref{thm:pairs}
+settles the draw question for arbitrary consecutive tails starting
+at three.
+
+\begin{thebibliography}{9}
+\bibitem{C} B. Cowgill, \href{https://github.com/bocowgill-collaborations/catch-up-research/tree/b0853b4e71d240ed539855cbaf91da7855a4685f}{\emph{Catch-Up Research Repository}},
+revision \texttt{b0853b4e71d2}, 2026. See the openings guide and the
+Lean files cited in the text.
+\bibitem{FC} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/d824babbad769d5dfaf05b19bed6958b6649987b/FormalConjectures/Paper/CatchUpConjecture.lean}{\emph{Catch-Up Conjecture}}, revision \texttt{d824babbad76}.
+\bibitem{I} A. Isaksen, M. Ismail, S. J. Brams and A. Nealen,
+\href{https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf}{\emph{Catch-Up: A Game in Which the Lead Alternates}}, 2015.
+\bibitem{O} Orchard Math Daily,
+\href{https://math.orchardai.ai/uploads/?id=2905756732759082}{\emph{Five numbers are enough to separate an equal split from a forced draw}},
+December 2026.
+\bibitem{P} B. Cowgill, \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1}{\emph{Two nonloss theorems for near-largest replies in Catch-Up}}, Palomar Registry 2026-12-04-000083, 4 December 2026.
+\end{thebibliography}
+\end{document}
