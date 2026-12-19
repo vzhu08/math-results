@@ -1,0 +1,6 @@
+import AstraLive.Solution
+
+#check DiscreteArgmax.maximizers_of_tie
+#print axioms DiscreteArgmax.maximizers_of_tie
+#check DiscreteArgmax.unique_maximizer_of_neighbors
+#print axioms DiscreteArgmax.unique_maximizer_of_neighbors
