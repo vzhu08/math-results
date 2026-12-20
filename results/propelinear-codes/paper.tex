@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict improvement for binary propelinear subgroup codes},
+  pdfauthor={Vincent Zhu},pdfsubject={Conjecture 5.5 and Problem 8.3 of Bailera, Crnkovic and Svob}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ap}{A^{\mathrm P}}
+\newcommand{\dpd}{d_{\mathrm P}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Stab}{Stab}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Strict improvement for propelinear subgroup codes]{Strict improvement for binary\\ propelinear subgroup codes}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+proof, wrote the paper and test program, and formalized four steps in Lean.
+A separate Codex session reviewed the argument.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+Binary propelinear subgroup codes strictly improve on constant-dimension
+subspace codes for all lengths $n\ge4$, dimensions $2\le k\le n$ and
+distances $2\le d\le2k$. We factor the size of a support intersection
+into the subgroup intersection size and a number of relative permutation
+labels. This permits a quantitative augmentation of any subspace code
+when $d\le2\min(k,n-k)$. In the remaining range we construct two
+regular subgroups with trivial intersection at every length $n\ge4$.
+These results settle Conjecture 5.5 and give the requested application in
+Problem 8.3 of Bailera, Crnkovi\'c and \v Svob.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Let $U_n=\F_2^n\rtimes S_n$ act on the binary cube by
+$(x,\pi)z=x+\pi z$, with $\pi e_i=e_{\pi(i)}$. Multiplication is
+$(x,\pi)(y,\sigma)=(x+\pi y,\pi\sigma)$. Following
+\cite[Definitions 2.2, 3.1 and 3.6]{BCS}, a subgroup $C\le U_n$ is
+\emph{nondegenerate} when $(x,\pi)\mapsto x$ is injective on $C$.
+Its image is the support $\supp C$. Each vector in this support
+carries a unique permutation label.
+
+A propelinear subgroup code of parameters $(n,d,k)$ is a family of
+nondegenerate subgroups of order $2^k$ whose distinct members satisfy
+\[
+ \dpd(C,D)=2k-2\log_2|C\cap D|\ge d.
+\]
+Write $\ap(n,d,k)$ for the maximum family size. Restricting to pure
+translation subgroups gives $A_2(n,d,k)$, the usual binary
+constant-dimension optimum. A singleton is always allowed. Throughout,
+$r=\lceil d/2\rceil$, so the intersection cap is $2^{k-r}$.
+
+\begin{theorem}\label{main}
+For $n\ge4$, $2\le k\le n$ and $2\le d\le2k$,
+\[
+ \ap(n,d,k)>A_2(n,d,k).
+\]
+More precisely, for every integer $r\le m\le\min(k,n-k)$,
+\begin{equation}\label{bound}
+ \ap(n,d,k)\ \ge\ A_2(n,d,k)+
+ \left\lfloor\frac{\binom n2}{m}\right\rfloor
+ A_2(n-m,d,k)\bigl(2^{k(m-r+1)}-1\bigr).
+\end{equation}
+If $r>\min(k,n-k)$ then $\ap(n,d,k)\ge2$ and $A_2(n,d,k)=1$.
+\end{theorem}
+
+The strict inequality is Conjecture 5.5 of \cite{BCS}. That paper
+establishes exact small cases and gives constructions and computations
+in several regimes. Its Problem 8.3 asks for a quantitative relation
+between support overlap and distance at submaximum distance, with
+settling the conjecture as one proposed application. We give an identity
+valid at every distance and use it to prove \eqref{bound}.
+
+A public proposal for the asymptotic Question 8.1 by the
+\texttt{trureturing} project \cite{TT} uses disjoint matchings with
+scalar maps at maximum distance, and products on transverse partitions
+for large lengths. We use the matching idea with rank-metric labels and
+keep every original translation codeword. For the high-distance range
+we use just one four-coordinate block and an alternating path. Our
+claim concerns the all-parameter comparison.
+
+\section{Relative labels measure the discrepancy}
+\begin{lemma}\label{fiber}
+Let a finite group act on a set with base point $o$, and let $C,D$
+be subgroups whose orbit maps at $o$ are injective. Set
+\[
+ \Delta=(C^{-1}D)\cap\Stab(o),\qquad
+ C^{-1}D=\{a^{-1}b:a\in C,\ b\in D\}.
+\]
+Then $|Co\cap Do|=|C\cap D|\cdot|\Delta|$.
+\end{lemma}
+\begin{proof}
+A common point determines a unique pair $(a,b)\in C\times D$
+with $ao=bo$ equal to that point. The differences $a^{-1}b$ arising
+this way are exactly $\Delta$. Two pairs have the same difference if
+and only if $a'a^{-1}=b'b^{-1}$. Thus each fiber consists of all
+simultaneous left translates of one pair by $C\cap D$, acting freely.
+\end{proof}
+
+In the cube, take $o=0$ and $S=\supp C\cap\supp D$. If the two labels
+at $x\in S$ are $\pi_x,\sigma_x$, the difference is
+$(0,\pi_x^{-1}\sigma_x)$. Thus for equal orders $2^k$,
+\begin{equation}\label{formula}
+ \dpd(C,D)=2k-2\log_2|S|+
+       2\log_2|\{\pi_x^{-1}\sigma_x:x\in S\}|.
+\end{equation}
+In particular one can have maximum distance even when both supports
+are the whole cube, as we show in Section~\ref{full}.
+
+Here is a useful consequence. If the permutation images $P,Q$ of
+$C,D$ meet trivially, then a relative label determines both labels.
+Indeed, $\pi^{-1}\sigma=(\pi')^{-1}\sigma'$ gives
+$\pi'\pi^{-1}=\sigma'\sigma^{-1}\in P\cap Q$. If at most $b$ points
+of $\supp C$ carry any one label, this gives $|\Delta|\ge |S|/b$.
+Hence $|C\cap D|\le b$, regardless of the size of $S$.
+
+\section{Adding codewords without removing translations}
+Fix $r\le m\le\min(k,n-k)$. We need two elementary constructions.
+
+\begin{lemma}\label{match}
+There are $t=\lfloor\binom n2/m\rfloor$ pairwise edge-disjoint
+matchings of size $m$ in the complete graph on $n$ coordinates.
+\end{lemma}
+\begin{proof}
+Start with the round-robin edge coloring. On an odd cyclic group of
+order $h$ pair $i-j$ with $i+j$ for $1\le j\le(h-1)/2$ in color $i$.
+Every edge has a unique midpoint. For odd $n$ take $h=n$. For even
+$n$ take $h=n-1$ and in color $i$ pair the extra point with $i$.
+Since $m\le\lfloor n/2\rfloor$, we have $t\ge h$.
+
+Pad with empty colors to reach $t$. Apply the usual equalization
+argument. If two class sizes differ by at least two, their union has
+an alternating path with one more edge of the larger class.
+Interchanging colors on this path decreases the sum of squared class
+sizes. At termination all sizes differ by at most one, so the minimum
+is at least $m$. Trim each matching to size $m$.
+\end{proof}
+
+\begin{lemma}\label{maps}
+For a binary $k$-space $V$ there are $2^{k(m-r+1)}-1$ linear maps
+$V\to\F_2^m$ of rank at least $r$ whose pairwise differences also have
+rank at least $r$.
+\end{lemma}
+\begin{proof}
+Use the standard linearized-polynomial construction for rank distance
+\cite{Del,MS}. On an $m$-dimensional binary subspace of $\F_{2^k}$
+evaluate the polynomials
+\[
+ f(z)=\sum_{j=0}^{m-r}a_jz^{2^j},\qquad a_j\in\F_{2^k}.
+\]
+These maps are binary linear. Each nonzero coefficient tuple gives a
+polynomial with at most $2^{m-r}$ roots, hence a map of rank at least
+$r$. The same holds for differences of distinct tuples. Transposing
+their matrices in fixed bases and dropping the zero tuple gives the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{bound}]
+For each matching $M$ from Lemma~\ref{match} let
+$\pi_M:\F_2^m\to S_n$ send the basis vectors to its transpositions.
+This injective homomorphism has image fixing pointwise the space
+$W_M$ of vectors constant on each matched pair. Its dimension is
+$n-m$. Choose an optimal family of size $A_2(n-m,d,k)$ inside $W_M$.
+
+For each $k$-space $V$ in this family and each map $F$ of
+Lemma~\ref{maps}, form
+\[
+ C(M,V,F)=\{(x,\pi_M(F(x))):x\in V\}.
+\]
+The product of the elements indexed by $x,y$ is the element indexed
+by $x+y$, since the permutations fix $V$ pointwise. Thus these graphs
+are nondegenerate subgroups of order $2^k$. They play a role analogous
+to the graphs in rank-metric lifting \cite{SKK}.
+
+Within a fixed $M,V$ the support is all of $V$, and the number of
+relative labels for $F\ne F'$ is $2^{\rank(F-F')}$. Equation
+\eqref{formula} gives distance at least $2r$. For fixed $M$ and
+different $V$ the common support already has size at most $2^{k-r}$.
+
+For distinct matchings, the permutation images meet trivially. A
+nonidentity product of disjoint transpositions determines the nonempty
+set of edges used, and no edge occurs in two matchings. Trivial
+intersection of permutation images also holds between a graph and any
+pure translation subgroup. Every label of the graph occurs at most
+$|\ker F|\le2^{k-r}$ times. The consequence of Lemma~\ref{fiber}
+therefore gives distance at least $2r$ in both comparisons.
+
+All the graphs can now be adjoined to any original translation code.
+The distance check ensures distinctness. Taking an optimal translation
+code and counting the choices gives \eqref{bound}.
+\end{proof}
+
+\section{A pair of regular subgroups at every length}\label{full}
+When $r>n-k$ the dimension formula gives $A_2(n,d,k)=1$, since
+two $k$-spaces would meet in dimension at least $2k-n>k-r$.
+We construct a pair at maximum distance.
+
+\begin{proposition}\label{regular}
+For every $n\ge4$ there are two nondegenerate subgroups of $U_n$
+of order $2^n$ whose intersection is trivial.
+\end{proposition}
+\begin{proof}
+Start with the first group in \cite[Table 4]{BCS} on four coordinates.
+For completeness, its generators are
+\[
+ a=(e_1,(1\,2\,3\,4)),\qquad b=(e_2,(1\,3)).
+\]
+Direct multiplication gives $a^4=(1111,\id)$, $a^8=b^2=1$ and
+$bab=a^3$. Thus the words $a^ib^j$ with $0\le i<8$, $0\le j<2$
+exhaust the group. The sets of nonzero coordinates of their vectors
+for $0\le i<4$ are
+\[
+\begin{array}{c|cccc}
+ &0&1&2&3\\ \hline
+ j=0 &\varnothing&\{1\}&\{1,2\}&\{1,2,3\}\\
+ j=1 &\{2\}&\{1,3\}&\{1,2,4\}&\{2,3\}.
+\end{array}
+\]
+The remaining eight are the complements, giving all sixteen vectors.
+The permutation image has order eight, since the cycle and reflection
+generate the dihedral group. It preserves the unordered partition
+$\{\{1,3\},\{2,4\}\}$, so it excludes $(1\,2)$. The pure translations
+have vectors $0000$ and $1111$.
+
+To extend this group to $G$ on $n$ coordinates take the direct product
+with the following group on the tail. Use all tail vectors and swap
+each pair $(5,6),(7,8),\ldots$ exactly when its two bits have odd
+sum. Omit any pair going past $n$. A leftover coordinate is a free
+translation.
+
+For $H$, use all vectors $x\in\F_2^n$. The label swaps $(1,2)$ when
+$x_4=1$ and swaps each pair $(3,5),(6,7),(8,9),\ldots$ when its bits
+have odd sum. Again omit pairs going past $n$. Both this assignment
+and the tail assignment for $G$ are linear in their swap exponents,
+and each controlling form is invariant under all the swaps in its own
+assignment. Consequently the label $L$ satisfies
+$L(x+L(x)y)=L(x)L(y)$, which proves closure of the graphs. Finiteness
+gives subgroups. Both $G$ and $H$ have one element over each vector.
+
+Any permutation common to the two groups preserves the first four
+coordinates as a set, so it cannot use $(3,5)$. On the tail, the two
+matchings have no edge in common. The only remaining possibility
+besides the identity is $(1,2)$, already excluded. A common element
+is therefore a pure translation. Its first four bits coincide by the
+description of $G$, and $x_4=0$ by the rule for $H$. The pair
+equalities propagate zero along the path
+$3,5,6,7,8,\ldots,n$, alternating between $H$ and $G$. For $n=4$
+there is no tail. In all cases the vector vanishes.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+If $r\le\min(k,n-k)$ then $m=r$ is available in \eqref{bound} and
+the additive term is positive. Otherwise $r>n-k$, since $r\le k$.
+Each group in Proposition~\ref{regular} has a subgroup of order $2^k$
+by the subgroup theorem for finite $2$-groups. These subgroups retain
+injective vector projections and trivial intersection. Their distance
+is $2k$, giving the required strict improvement over one.
+\end{proof}
+
+\section{Scope and checks}
+The application of \eqref{formula} answers the first alternative of
+\cite[Problem 8.3]{BCS}. The bound need not explain the full numerical
+gain in the example at length six. We do not determine the optima in
+general or claim the asymptotic result of Question 8.1.
+
+Lean checks Lemma~\ref{fiber} for group actions, the kernel bound for
+disjoint permutation images, the union criterion from the overlap
+inequality, and descent to subgroups of the required orders. The
+matching and rank constructions and the alternating path argument are
+written. The accompanying program generates the regular pairs for
+$4\le n\le12$, tests the rank maps through $k=4$, and checks the
+identity and distance cap for $645\,516$ pairs in six small cases.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BCS} I. Bailera, D. Crnkovi\'c and A. \v Svob,
+Propelinear subgroup codes: A generalization of constant-dimension subspace codes,
+\href{https://arxiv.org/abs/2612.24104v1}{arXiv:2612.24104v1} (2026).
+\bibitem{Del} P. Delsarte,
+\href{https://doi.org/10.1016/0097-3165(78)90015-8}{Bilinear forms over a finite field, with applications to coding theory},
+J. Combin. Theory Ser. A \textbf{25} (1978), 226--241.
+\bibitem{MS} G. McGuire and J. Sheekey,
+A characterization of the number of roots of linearized and projective
+polynomials in the field of coefficients, \S6.1,
+\href{https://arxiv.org/abs/1806.05853v2}{arXiv:1806.05853v2} (2019).
+\bibitem{SKK} D. Silva, F. R. Kschischang and R. K\"otter,
+A rank-metric approach to error control in random network coding,
+\href{https://arxiv.org/abs/0711.0708v2}{arXiv:0711.0708v2} (2008).
+\bibitem{TT} ElonSG, Preregister Bailera--Crnkovi\'c--\v Svob Question 8.1
+on subgroup-code growth, \href{https://github.com/the-omega-institute/trureturing/issues/44849}{the-omega-institute/trureturing, issue 44849},
+16 December 2026. Public proposal, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

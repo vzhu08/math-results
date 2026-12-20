@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A search using both diagonals · Vincent Zhu</title>
+<meta name="description" content="A search using both diagonals. Mathematical notes, evidence and sources from Vincent Zhu’s research catalog.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/cube-diagonals/diagonals/">
+<meta property="og:title" content="A search using both diagonals · Vincent Zhu">
+<meta property="og:description" content="A search using both diagonals. Mathematical notes, evidence and sources from Vincent Zhu’s research catalog.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/cube-diagonals/diagonals/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/results/cube-diagonals/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Two diagonal limits for squares of cubes</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Arithmetic and Diophantine approximation · Companion result</div><h1 id="a-search-using-both-diagonals">A search using both diagonals</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    
+    <dl><dt>Evidence</dt><dd>Exhaustive search</dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#two-cube-square-exclusions">Screened</a></dd></dl>
+    </aside>
+    <article class="prose">
+<p>Vincent Zhu (research direction) · 15 December 2026 · Version 1</p>
+<p><a href="/math-results/results/cube-diagonals/">Project</a> · <a href="/math-results/prior-work/#two-cube-square-exclusions">Prior work</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/cube-diagonals/diagonals.cpp">Checker</a></p>
+<p>The lead checked the search logic and ran the enumeration twice with the same algorithm.</p>
+<p>AI designed and implemented the search for
+<a href="https://plus.maths.org/comment/8496">Boyer's small enigma 4b</a>.</p>
+<p><strong>Finite result.</strong> No square satisfying all fourteen conditions can
+use 36 distinct positive integer cubes whose roots are all at most 48.
+There is no symmetry assumption. Larger roots remain open here.</p>
+<h2 id="cutting-the-array-into-three-parts">Cutting the array into three parts</h2>
+<p>If all roots are at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>, the magic sum is between
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>36</mn></msubsup><msup><mi>i</mi><mn>3</mn></msup><mi mathvariant="normal">/</mi><mn>6</mn><mo stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil\sum_{i=1}^{36}i^3/6\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2537em;vertical-align:-0.2997em;"></span><span class="mopen">⌈</span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">36</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">i</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mord">/6</span><span class="mclose">⌉</span></span></span></span> and
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>N</mi><mo>−</mo><mn>35</mn></mrow><mi>N</mi></msubsup><msup><mi>i</mi><mn>3</mn></msup><mi mathvariant="normal">/</mi><mn>6</mn><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\sum_{i=N-35}^{N}i^3/6\rfloor</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3393em;vertical-align:-0.358em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9812em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">−</span><span class="mord mtight">35</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">i</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mord">/6</span><span class="mclose">⌋</span></span></span></span>, since six times the sum
+is the total of the 36 cubes. Group all six-element subsets of the
+root range by cube sum, keeping only this interval. All fourteen lines
+must be distinct six-element sets.</p>
+<p>For each sum try two disjoint sets <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo separator="true">,</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">D,E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> as the diagonals. It is
+enough to try each unordered pair since reflecting the square
+exchanges the diagonals. Each row and column must meet each diagonal
+once. For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>D</mi><mo separator="true">,</mo><mi>c</mi><mo>∈</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">a\in D,c\in E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>, store the four remaining roots of every
+such line at the pair <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span>. The union of all eligible lines must
+contain at least 36 roots and include all of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo separator="true">,</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">D,E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>.</p>
+<p>Take opposite indices <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">7-i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>. Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span></span></span></span> for the two main
+diagonal roots at these rows, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo separator="true">,</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">c,f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> for the other diagonal roots in
+the same order. Then the two rows use pairs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,c),(b,f)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span></span></span></span> and
+the two columns use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,f),(b,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span>. Their four remaining sets of
+four roots must be pairwise disjoint since all four intersections
+of the rows with the columns are already on the diagonals.</p>
+<p>Repeat on the remaining diagonal roots. One may fix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> to be the
+least remaining main diagonal root at each step. This simply chooses
+which opposite indices to process next and which one to name first.
+The other main diagonal root and the ordered pair on the other
+diagonal are unrestricted. Between two different groups, the
+four-element sets of any two rows, or any two columns, are disjoint.
+Each row set meets each column set from another group exactly once,
+away from the diagonals. These are necessary tests. Any genuine
+square therefore reaches depth three in the search.</p>
+<h2 id="replay">Replay</h2>
+<p>Run <code>c++ -std=c++17 -O3 diagonals.cpp -o diagonals</code> with GCC or
+Clang and <code>./diagonals 48</code>. On compatible x86 processors
+<code>-mpopcnt</code> speeds up population counts. The code uses one bit per
+root, with bit zero standing for 1. Counts are for the stated bound.</p>
+<p>The range of line sums is 73,926 through 229,482. It contains
+8,436,016 six-element sets. After skipping groups with fewer than
+fourteen sets or fewer than 36 roots in their union, there are
+119,065,774 unordered disjoint diagonal pairs. For each such pair
+the program tests the partners as above. The counts of surviving
+partial choices at depths one, two and three are respectively
+20,981,042, 50 and <strong>zero</strong>. These are search counts including
+different choices of ordered partners, without any assertion of
+inequivalence under symmetries.</p>
+<p>This is an exhaustive finite computation, without Lean verification.
+It does not decide existence over all positive integer roots.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Positive+integer+roots+through+48&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Fcube-diagonals%2FDIAGONALS.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-cube-diagonals-diagonals.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-cube-diagonals-diagonals,
+  author = {Zhu, Vincent},
+  title = {{Two diagonal limits for squares of cubes: Positive integer roots through 48}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/cube-diagonals/DIAGONALS.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/cube-diagonals/DIAGONALS.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#cutting-the-array-into-three-parts">Cutting the array into three parts</a><a href="#replay">Replay</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/cube-diagonals/DIAGONALS.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

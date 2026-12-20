@@ -1,0 +1,407 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.92in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sharp Fibonacci density in sets with more sums than differences},
+ pdfauthor={Vincent Zhu},pdfsubject={Additive combinatorics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\om}[1]{O_q\bigl(#1\bigr)}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The sharp Fibonacci density in MSTD sets]{The sharp Fibonacci density in sets\\
+with more sums than differences}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+proofs, wrote the paper and formalized the construction and two counting
+inequalities in Lean. Separate Codex sessions reviewed the arguments.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+The smallest asymptotic proportion of non-Fibonacci elements in finite sets of integers
+with more sums than differences is $1/2$. This answers Question~3.3 of Chu.
+For any positive lacunary sequence, at most half the elements of such a set can lie in
+the sequence, up to an error of order the square root of the cardinality. The key is to
+compare opposite mixed differences with repeated sums by assigning one summand to
+each vertex of a labelled graph. A reflected Fibonacci block with a bounded number
+of extra elements attains the limiting proportion and has exactly one more sum than
+difference.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For finite sets $X,Y\subset\Z$, put $X\pm Y=\{x\pm y:x\in X,\,y\in Y\}$.
+A finite set $A$ is \emph{sum-dominant}, or MSTD, if $\card{A+A}>\card{A-A}$.
+Write $F_0=0$, $F_1=1$, $F_{i+2}=F_i+F_{i+1}$ and $\F=\{F_i:i\ge0\}$.
+Chu \cite[Question~3.3]{Chu} asks for the value of
+\[
+ \beta(\F)=\inf_{(A_j)}\liminf_{j\to\infty}
+              \frac{\card{A_j\setminus\F}}{\card{A_j}},
+\]
+where the infimum runs over sequences of MSTD subsets of $\Z$ with
+$\card{A_j}\to\infty$. Negative integers are allowed.
+
+\begin{theorem}\label{main}
+We have $\beta(\F)=1/2$. More precisely, if $M(r)$ denotes the maximum
+number of Fibonacci elements in an MSTD set with exactly $r$ elements outside
+$\F$, then $M(r)$ exists for every $r\ge25$ and
+\[
+ r-18\ \le\ M(r)\ \le\ r+O(\sqrt r).
+\]
+\end{theorem}
+
+Thus $M(r)\sim r$, answering the growth part of \cite[Question~3.4]{Chu}.
+The exact values, in particular $M(3)$, remain outside this result.
+The upper estimate follows from a quantitative bound for arbitrary lacunary sequences.
+
+\begin{theorem}\label{lac}
+Let $\Lambda=\{u_1<u_2<\cdots\}$ be a sequence of positive integers with
+$u_{i+1}\ge q u_i$ for some $q>1$. For any finite $A\subset\Z$, set
+$S=A\cap\Lambda$, $B=A\setminus\Lambda$, $m=\card S$ and $r=\card B$. Then
+\begin{equation}\label{gap}
+ \card{A-A}-\card{A+A}
+ \ \ge\ \frac{(m-r)(m+3r)}2-\om{m+r^{3/2}}.
+\end{equation}
+In particular, if $A$ is MSTD then $m\le r+O_q(1+\sqrt r)$.
+\end{theorem}
+
+A strictly increasing positive sequence with successive ratios of limit inferior
+greater than one admits such a $q$, by decreasing the eventual lower bound to
+accommodate the finitely many initial ratios.
+
+\paragraph{Related work.}
+Chu, McNew, Miller, Xu and Zhang \cite[Corollary~1.2]{CMMXZ} showed that
+$\F$ contains no MSTD subset. Chu \cite[Theorem~1.4 and Exercise~3.8]{Chu}
+obtains the lower bound $1-\alpha_0$ for the Fibonacci problem and proposes the
+lacunary extension, where $\alpha_0^2(2-\alpha_0)=1/2$ and $0<\alpha_0<1$.
+An earlier public argument by ElonSG \cite{Omega} gives
+$\beta(\F)\ge\sqrt2-1$. In particular, the proposed equality with $1-\alpha_0$
+had already been refuted. That argument counts unordered collisions of mixed
+differences. We use this count and Chu's observation that widely separated
+indices give distinct differences \cite[Lemma~3.7]{Chu}.
+
+Our additional step counts the overlap between the two orientations of the
+mixed differences. The same configurations force repetitions among sums.
+Controlling these repetitions gives \eqref{gap}. For the converse we start from
+the classical eight-element example attributed to Conway. The general method of
+adding one point to a symmetric set is classical as well
+\cite{Nathanson,Hegarty}. We use a specific boundary correction that allows an
+arbitrarily long string of consecutive Fibonacci numbers.
+
+\section{A construction with excess one}
+
+\begin{lemma}\label{extension}
+Suppose a nonempty finite $E\subset\Z$ satisfies
+\[
+ E=6-E,\qquad 0\notin E+E,\qquad E\subseteq E-E.
+\]
+Then $A=E\cup\{0\}$ has $\card{A+A}=\card{A-A}+1$.
+\end{lemma}
+\begin{proof}
+The difference set $E-E$ contains $E$, $-E$ and $0$, so $A-A=E-E$.
+Also $E+E=6+(E-E)$ contains $6-E=E$. Thus $A+A$ adds exactly one
+point to $E+E$, which is a translate of $E-E$.
+\end{proof}
+
+Let $n\ge4$. Use the core and index set
+\[
+ C=\{-4,-2,-1,3,7,8,10\},\qquad I=\{0,1,n-2,n-1\}.
+\]
+Write $f_i=F_{12+i}$ for $i\ge0$ and put
+\[
+ Q=\{f_i:0\le i<n\}\ \cup\ \{f_i-2,f_i-3:i\in I\},\qquad
+ E=C\cup Q\cup(6-Q).
+\]
+The core together with zero is the translate by $-4$ of the eight-element
+example in \cite[pp.~2--3]{Hegarty}. Directly $C=6-C$, $0\notin C+C$ and
+$C\subseteq C-C$. Indeed the positive differences include $1,2,3,4,7,8,10$,
+as witnessed by
+\[
+ (-1)-(-2),\ (-2)-(-4),\ (-1)-(-4),\ 7-3,\ 3-(-4),\ 7-(-1),\ 8-(-2).
+\]
+The gaps between successive $f_i$ are at least $89$, and $f_0=144$.
+Hence distinct points of $Q$ from different indices differ by at least $86$,
+and those from the same index differ by at most three. No two differ by six.
+This rules out opposite pairs between $Q$ and $6-Q$. Their absolute values
+exceed ten, so $0\notin E+E$.
+
+For $2\le i<n-2$, both $f_i$ and its reflection lie in $E-E$ because
+\[
+ f_i=f_{i+2}-f_{i+1},\qquad
+ 6-f_i=(6-f_{i-1})-f_{i-2}.
+\]
+For each $i\in I$ use the directed cycle
+\[
+ f_i\ \xrightarrow{-2}\ f_i-2\ \xrightarrow{-1}\ f_i-3\
+     \xrightarrow{3}\ f_i .
+\]
+All three jumps belong to $C$. For consecutive points $x,y$ with jump
+$d=y-x$, we have $x=y-d$ and $6-y=(6-x)-d$. This handles the whole
+cycle and its reflection. Thus $E\subseteq E-E$ and Lemma~\ref{extension} applies.
+
+The resulting $A$ has $2n+24$ elements. Its Fibonacci numbers are precisely
+$0,3,8$ and the $n$ terms $f_i$, since the two extra points below each boundary
+term lie strictly above the preceding Fibonacci number. Hence $r=n+21$,
+so the construction gives $r-18$ Fibonacci elements at every $r\ge25$.
+
+\section{Counting the mixed differences}
+
+We now prove Theorem~\ref{lac}. In what follows the implicit constants depend
+only on $q$. Fix an integer $K\ge1$ so large that $q^{-K}+q^{-1}<1$.
+Call a pair of terms of $\Lambda$ \emph{far} when their indices differ by at
+least $K$, and \emph{close} otherwise, allowing equal indices.
+
+\begin{lemma}\label{representations}
+The following estimates hold uniformly in the terms chosen.
+\begin{enumerate}
+\item Each integer has $O_q(1)$ representations as a sum of two terms of
+$\Lambda$. Each nonzero integer has $O_q(1)$ representations as a difference.
+Among far pairs a sum determines the unordered pair, and a positive difference
+determines the ordered pair.
+\item For each nonzero $v$ there are $O_q(1)$ solutions of
+\[
+ v=f+g-h-k
+\]
+in which the four terms of $\Lambda$ are distinct and both $\{f,g\}$ and
+$\{h,k\}$ are far.
+\item Among $r$ distinct integers there are $O_q(r^{3/2})$ pairs whose sum
+is a close sum, and $O_q(r^{3/2})$ pairs whose positive difference is a
+close difference. The same sum estimate holds for a target set $z+\Lambda$
+with any fixed integer $z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An interval $[t,Ct]$ for $t>0$ and $C\ge1$ contains at most $1+\log_q C$
+terms of $\Lambda$. In a sum the larger term is between half the sum and
+the sum. In a positive difference $a-b$ we have
+$a-b\ge (1-q^{-1})a$. Once the larger term is known, so is the smaller one.
+For far pairs with larger term $u_j$, their sums lie in
+$[u_j,(1+q^{-K})u_j]$ and their positive differences lie in
+$[(1-q^{-K})u_j,u_j)$. The sum intervals for successive $j$ are disjoint,
+as are the difference intervals, by the choice of $K$.
+
+For the second assertion consider any nonempty expression remaining after
+successively deleting the largest term, keeping its sign in the subtraction
+from the known value. If its largest remaining term is $M$, the terms on
+the opposite side sum to at most $(1+q^{-K})M/q$. Thus the absolute value
+of the expression lies between
+\[
+ \bigl(1-(1+q^{-K})/q\bigr)M\quad\text{and}\quad 2M .
+\]
+The lower coefficient is positive. At each of at most four steps the current
+value therefore gives $O_q(1)$ choices for the next term and its position.
+
+For the third assertion, fix an index spacing $0\le h<K$. Each sum
+$u_j+u_{j-h}$ and, for $h>0$, each difference $u_j-u_{j-h}$ lies between
+$(1-q^{-1})u_j$ and $2u_j$. Splitting $j$ into residue classes modulo a
+fixed $L$ with $(1-q^{-1})q^L\ge4$ gives at most $L$ sequences of successive
+ratios at least two for each choice of sign and $h$.
+
+Consider each such sequence separately as a target set $D$. For distinct
+$x,x'$, the number of common choices of $y$ satisfying $x+y,x'+y\in D$
+is bounded by the number of representations of $x-x'$ in $D-D$.
+This is bounded by the first assertion. The argument also applies to
+$x-y,x'-y\in D$ and to $D=z+\Lambda$, since translation preserves differences.
+If $d_y$ is the number of eligible $x$ for a given $y$, we have
+$\sum_y d_y(d_y-1)=O_q(r^2)$. Hence $\sum_y d_y^2=O_q(r^2)$ and
+Cauchy--Schwarz gives $\sum_y d_y=O_q(r^{3/2})$. Summing over the bounded
+number of sequences proves the assertion.
+\end{proof}
+
+Put $D=S-B$ and define
+\[
+ W=\card{D\cap(-D)},\qquad P=mr-\card{S+B},\qquad
+ T=\card{\{\{b,b'\}\subset B:b\ne b',\ b+b'\in S+S\}} .
+\]
+Here $T$ counts pairs, including all the pairs representing a repeated value.
+
+\begin{lemma}\label{basic}
+We have
+\begin{align}
+ \card{A-A}&\ge m^2+2mr-r^2-W-\om{m+r^{3/2}},\label{dd}\\
+ \card{A+A}&\le \binom{m+r+1}{2}-P-T.\label{ss}
+\end{align}
+\end{lemma}
+\begin{proof}
+Far differences give $\card{S-S}\ge m^2-O_q(m)$ as in
+\cite[Lemma~3.7]{Chu}. The loss $mr-\card D$ is at most the number
+of unordered pairs of distinct inputs $(f,b),(g,b')$ giving $f-b=g-b'$.
+Order the pair so that $b>b'$. For each such $b,b'$ the number of choices
+is the multiplicity of $b-b'$ in $S-S$. By Lemma~\ref{representations}
+there is at most one far representation. The number of pairs with a close
+representation is $O_q(r^{3/2})$, each with bounded multiplicity. Consequently
+\[
+ \card D\ge mr-\binom r2-O_q(r^{3/2}).
+\]
+
+We give the short overlap argument for completeness, following the idea of
+\cite[Appendix~B]{Chu}. An element of $D\cap(S-S)$ requires a triple with
+$b=f+g-h\in B$ and $f,g,h\in S$. Necessarily $h$ differs from both $f$
+and $g$. Put $M=\max(f,g,h)$ and $\eta=(1-q^{-1})/2$. If
+$\card b\ge\eta M$, there are boundedly many choices for $M$ for each $b$
+since $\card b\le 2M$. The remaining equation is a sum or a nonzero difference,
+with boundedly many solutions. Otherwise $M=h$, since a largest positive
+term would exceed $h$ by at least $2\eta M$. As $f,g\le M/q$, each of them
+is at least $\eta M$. This gives boundedly many choices per $h$ and includes
+$b=0$. Thus $\card{D\cap(S-S)}=O_q(m+r)$.
+
+Take the union of $S-S$, $D$ and $-D$ to get \eqref{dd}. For \eqref{ss},
+start with all unordered pairs with repetition. Within mixed sums we can
+remove $P$ redundant pairs. Separately, each of the $T$ pairs in $B$ has a
+representative among the pairs in $S$, all of which we kept.
+\end{proof}
+
+\section{Charging opposite differences to repeated sums}
+
+The main point is the following estimate. It avoids a loss of quadratic order
+when we count the union of $D$ and $-D$.
+
+\begin{lemma}\label{key}
+With the notation above, $W\le P+T+O_q(r^{3/2})$.
+\end{lemma}
+\begin{proof}
+The assertion is immediate if $r=0$ or $m=0$. A value in $D\cap(-D)$
+has witnesses
+\begin{equation}\label{edge}
+ f-b=b'-g,\qquad\text{so}\qquad b+b'=f+g,
+ \quad b,b'\in B,\quad f,g\in S .
+\end{equation}
+Each unordered pair of vertices $b,b'$ accounts for boundedly many values
+by Lemma~\ref{representations}. Pairs with $b=b'$ account for $O_q(r)$
+values, and pairs with a close representation $f+g$ for $O_q(r^{3/2})$.
+For the remaining pairs form a simple graph on $B$, labelling each edge
+by the unique far pair $\{f,g\}$ representing its sum. Removing any
+$O_q(r^{3/2})$ edges from this graph costs at most that order of values.
+
+\smallskip
+\noindent\emph{Assigning a label at each vertex.}
+At a vertex $u$, different incident edges have distinct labels, since
+$u$ and the label sum determine the other endpoint. Let $N_u$ be the
+number of unordered pairs of incident edges whose labels are disjoint.
+For fixed distinct outer endpoints $b,b'$, such a path $b,u,b'$ gives
+\[
+ b-b'=(f+g)-(h+k)
+\]
+with four distinct terms and the two indicated pairs far. Each representation
+determines $u=f+g-b$. By Lemma~\ref{representations},
+\begin{equation}\label{paths}
+ \sum_{u\in B}N_u=O_q(r^2).
+\end{equation}
+
+At each nonisolated $u$ choose $z(u)\in S$ occurring most frequently in its
+labels. Let $d$ be the degree of $u$ and $h$ this maximum frequency.
+We claim
+\begin{equation}\label{star}
+ (d-h)^2\le 8N_u+256.
+\end{equation}
+Indeed, regard the labels themselves as the $d$ edges of a simple graph on
+$S$ of maximum degree $h$. Each edge meets at most $2h$ edges, counting
+itself. Thus $2N_u\ge d(d-2h)$. Also each label missing $z(u)$ meets
+at most two of the $h$ labels containing it, so $N_u\ge(d-h)(h-2)$.
+If $d\le16$ the claim is immediate. For $d>16$ use the first inequality
+when $4h\le d$, and otherwise use the second with $h-2\ge d/8$.
+
+Delete every edge whose label misses either endpoint's assigned element.
+By \eqref{paths}, \eqref{star} and Cauchy--Schwarz, the number deleted
+is $O_q(r^{3/2})$. Next delete edges with $z(b)=z(b')$. In a class of $k$
+vertices with common assignment $z$, every such remaining edge has sum in
+$z+\Lambda$. There are $O_q(k^{3/2})$ of them by
+Lemma~\ref{representations}. Summing over disjoint classes costs
+$O_q(r^{3/2})$ edges. Now the label of every surviving edge is precisely
+$\{z(b),z(b')\}$.
+
+\smallskip
+\noindent\emph{Accounting for collisions.}
+Group all vertices that received assignments into the disjoint classes
+\[
+ B_c=\{b:b-z(b)=c\},\qquad a_c=\card{B_c},\qquad
+ U=\sum_{c>0}a_ca_{-c}.
+\]
+Every shift is nonzero, since $S$ and $B$ are disjoint. Equation~\eqref{edge}
+shows that a surviving edge joins opposite classes, so at most $U$ edges
+survive. Its possible values in $D\cap(-D)$ are
+\[
+ \pm(z(b)-b),\qquad \pm(z(b')-b).
+\]
+The first pair ranges over at most $2r$ values altogether. The second
+contributes at most two per edge. Hence
+\begin{equation}\label{W}
+ W\le 2U+O_q(r^{3/2}).
+\end{equation}
+
+Every pair in opposite classes has sum $z(b)+z(b')\in S+S$, so $T\ge U$.
+For each unordered pair of distinct vertices $b,b'\in B_c$, the two inputs
+\[
+ (z(b),b'),\qquad (z(b'),b)
+\]
+give the same value in $S+B$. These pairs of inputs are disjoint. In fact
+the second coordinate of an input determines its class $c$, and adding $c$
+to the first coordinate recovers the other vertex. Thus one input in each
+pair can be deleted simultaneously without changing the sumset. This gives
+\begin{equation}\label{P}
+ P\ \ge\ \sum_c\binom{a_c}{2}
+   \ \ge\ \sum_{c>0} a_ca_{-c}-\frac r2=U-\frac r2 .
+\end{equation}
+Combining \eqref{W} and \eqref{P} with $T\ge U$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lac}]
+Subtract \eqref{ss} from \eqref{dd} and apply Lemma~\ref{key}. The quadratic
+term is
+\[
+ m^2+2mr-r^2-\tfrac12(m+r)^2=\tfrac12(m-r)(m+3r).
+\]
+This proves \eqref{gap}. For an MSTD set with $m\ge r$, divide by
+$m+3r>0$ to get $m-r=O_q(1+\sqrt r)$. The other case is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The distinct positive Fibonacci numbers have successive ratios at least
+$3/2$, by the recurrence. Counting zero with $\F$ instead of its complement
+alters each count by at most one. Thus in an MSTD set with $r$ elements
+outside $\F$, at most $r+O(1+\sqrt r)$ belong to $\F$. In particular
+$r\to\infty$ as the size grows, and the limiting inferior proportion outside
+$\F$ is at least $1/2$. The sets of Section~2 give the reverse inequality.
+For $r\ge25$ the set of possible Fibonacci counts is nonempty and bounded
+in the integers, proving the assertion about $M(r)$ as well.
+\end{proof}
+
+\paragraph{Verification scope.}
+The accompanying Lean project proves Lemma~\ref{extension} and verifies for
+every $n\ge4$ that the explicit construction has excess one, at most $2n+24$
+elements and a subset of $n$ Fibonacci numbers. These bounds suffice for
+$\beta(\F)\le1/2$. It also verifies the arithmetic of \eqref{star} and the
+final gap estimate from their counting hypotheses. The graph counts, the
+exact composition of the examples and the limiting arguments have written
+proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Chu} H. V. Chu,
+When undergraduates become discoverers: Finite reduction, MSTD sets, and
+Fibonacci numbers, \href{https://arxiv.org/abs/2612.25432v1}{arXiv:2612.25432v1}
+(2026).
+\bibitem{CMMXZ} H. Chu, N. McNew, S. J. Miller, V. Xu and S. Zhang,
+When sets can and cannot have MSTD subsets,
+\href{https://arxiv.org/abs/1608.03256v3}{arXiv:1608.03256v3} (2018).
+\bibitem{Omega} ElonSG, Refutation of Chu's Fibonacci discrepancy equality,
+\emph{the-omega-institute/trureturing},
+\href{https://github.com/the-omega-institute/trureturing/issues/45055}{issue 45055}
+and \href{https://github.com/the-omega-institute/trureturing/pull/45074}{pull request 45074}
+(17 December 2026).
+\bibitem{Hegarty} P. Hegarty, Some explicit constructions of sets with more sums
+than differences, \href{https://arxiv.org/abs/math/0611582v2}{arXiv:math/0611582v2}
+(2007).
+\bibitem{Nathanson} M. B. Nathanson, Sets with more sums than differences,
+\href{https://arxiv.org/abs/math/0608148v2}{arXiv:math/0608148v2} (2006).
+\end{thebibliography}
+\end{document}

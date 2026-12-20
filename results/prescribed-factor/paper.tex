@@ -1,0 +1,281 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A degree threshold for graph matrix products with a prescribed factor},
+  pdfauthor={Vincent Zhu},pdfsubject={Open Problem 8 of Bose et al.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\set}[1]{\{#1\}}
+\DeclareMathOperator{\rank}{rank}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\title[Graph matrix products with a prescribed factor]{A degree threshold for graph matrix products\\ with a prescribed factor}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the proof,
+wrote the paper and code and formalized the matrix arguments in Lean.
+Separate Codex sessions reviewed the proof.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+Given the adjacency matrix $A$ of a graph and a specified singular
+adjacency matrix $B$, deciding whether $A=BC$ for another adjacency
+matrix $C$ is NP-complete. For each fixed $d\ge3$ this holds even
+when $B$ is $d$-regular bipartite and $A$ is a single complete bipartite
+graph of rank two. The problem is polynomial-time solvable for
+maximum degree at most two. We also give an algorithm using at most
+$2^{\binom r2}$ linear systems, where $r$ is the nullity of $B$.
+The reduction turns the product equations into a graph covering
+condition by adding two sets of color labels.
+\end{abstract}
+\maketitle
+
+\section{The prescribed factor problem}
+
+All graphs are finite, simple, undirected and labelled. Their adjacency
+matrices are symmetric zero-diagonal matrices with entries in $\set{0,1}$.
+Products use ordinary integer arithmetic. Given two such matrices $A$
+and $B$ on the same vertex set, we ask if an adjacency matrix $C$ exists
+with $BC=A$. Symmetry then implies $CB=A$ as well.
+
+Bose, Maheshwari, Miraftab and Mohammadi Mohammadi
+\cite[Theorem~3.4]{B} prove NP-completeness when both factors are
+unknown, even in the variant requiring one to be a perfect matching.
+When a particular nonsingular $B$ is prescribed, testing $B^{-1}A$
+suffices. Their Open Problem~8 asks about a prescribed singular $B$.
+
+\begin{theorem}\label{main}
+The prescribed singular factor problem is $\NP$-complete. For each
+fixed $d\ge3$, hardness holds with all of the following restrictions.
+\begin{enumerate}
+\item The graph of $B$ is $d$-regular and bipartite.
+\item The graph of $A$ is $K_{2N,2d}$ for some $N>0$.
+\item The target already admits a factorization if the requirement
+to use $B$ is dropped.
+\end{enumerate}
+If the graph of $B$ has maximum degree at most two, the problem is
+solvable in polynomial time.
+\end{theorem}
+
+Every graph with an edge has adjacency rank at least two. The edge gives a nonsingular principal submatrix of order two. Our targets have just two distinct nonzero
+rows, with disjoint supports, and a vertex cover of size $2d$. Maghsoudi,
+Miraftab and Suda \cite[Theorem~1.3]{M} characterize the complete
+bipartite graphs admitting some factorization by evenness of both
+part sizes. Here the prescribed factor carries the input.
+
+\section{A single complete bipartite target}
+
+Write $D=\mathbb Z/d\mathbb Z$. A map $f:U\to D$ is \emph{locally
+bijective on neighborhoods} of a graph $H$ on $U$ if the neighbors
+of every $u$ receive all $d$ labels exactly once. Adjacent vertices may
+share a label.
+
+Let $W=\set{w_i:i\in D}$ and $L=\set{\ell_i:i\in D}$ be disjoint
+copies of $D$, disjoint from $U$. On $U\sqcup W\sqcup L$ take
+\begin{equation}\label{blocks}
+ B=A_{H\sqcup K_{W,L}},\qquad A=A_{K_{U,W\sqcup L}} .
+\end{equation}
+Here $K_{P,Q}$ joins every vertex of $P$ to every vertex of $Q$.
+When $d\ge2$, two rows of $B$ indexed by $W$ coincide, so $B$ is singular.
+
+\begin{lemma}\label{palette}
+The matrices in \eqref{blocks} admit an adjacency matrix $C$ with
+$BC=A$ if and only if $H$ has a labeling locally bijective on
+neighborhoods.
+\end{lemma}
+\begin{proof}
+Fix $w\in W$. For every $u\in U$,
+\[
+  1=(BC)_{wu}=\sum_{i\in D} C_{\ell_i u}.
+\]
+There is a unique nonzero term. Let $f(u)$ be its index. Symmetry of
+$C$ gives
+\[
+  1=(BC)_{u\ell_i}=\sum_{v\in N_H(u)} C_{v\ell_i}
+   =|\set{v\in N_H(u):f(v)=i}|
+\]
+for each $i$. This uses just the choices in $L$.
+
+Conversely, given $f$, join each $u$ to $w_{f(u)}$ and $\ell_{f(u)}$
+in $C$, with no other edges. For a row in $U$ and a column in either
+label set the product counts neighbors carrying the specified label.
+For a row in one label set and a column $u$ it counts the single choice
+of $u$ in the opposite label set. All these entries equal one. Entries
+within $U$ or within $W\sqcup L$ vanish because a $B$-step stays on
+the same side of this cut and a $C$-step crosses it.
+\end{proof}
+
+When $H$ is bipartite with parts $X,Y$, such a labeling is equivalent
+to a covering of $K_{d,d}$ for nonempty $H$. Map each part to the
+corresponding copy of $D$ by its labels. The local bijections give a
+covering and force surjectivity. Conversely a covering supplies the
+labels, interchanging the sides component by component if necessary.
+The hardness of this covering problem is classical \cite{KPT}.
+For a related hypergraph formulation, Lange \cite{L} proves hardness
+of proper three-edge-coloring for simple $3$-uniform, $3$-partite,
+$3$-regular hypergraphs. Our use of coverings is to encode the
+prescribed matrix equations. We give a direct reduction to specify all the restrictions and avoid
+any need to solve a preliminary graph recognition problem.
+
+\section{A direct reduction from coloring}
+
+A \emph{block} is a set of $d$ tokens. It is rainbow if it receives all
+$d$ colors. We use $d$ indexed layers of blocks, with disjoint blocks
+inside a layer. At first some tokens can be unused in a layer.
+
+\begin{lemma}\label{partial}
+Given a simple graph $F$ with $m>0$ edges, in polynomial time for fixed
+$d\ge3$ we can construct $d$ such layers on $(3d-2)m$ tokens admitting
+a simultaneous rainbow coloring exactly when $F$ is $d$-colorable.
+\end{lemma}
+\begin{proof}
+Give each incidence $(v,e)$ a token, called a port. In layer zero put
+the two ports of each edge together with $d-2$ private new tokens.
+This forces distinct colors at the ends of the edge.
+
+At each nonisolated vertex order its ports cyclically. For each port
+$a$, with successor $b$, create a private set $P_a$ of $d-1$ new tokens.
+Use the blocks
+\[
+ \set a\cup P_a\quad\text{in layer 1},\qquad
+ \set b\cup P_a\quad\text{in layer 2}.
+\]
+The successor map is a permutation, so the blocks in each layer are
+disjoint. When $a=b$ these are identical sets in different layers and
+retain their separate indices. All further layers start empty.
+
+The two blocks sharing $P_a$ force $a$ and $b$ to have the same color.
+A rainbow coloring therefore induces a proper coloring of $F$, assigning
+arbitrary colors to isolates. Conversely use each vertex color at all
+its ports. Each private set can be filled with the missing colors,
+independently of the others. The token count is
+$2m+(d-2)m+2m(d-1)=(3d-2)m$.
+\end{proof}
+
+\begin{lemma}\label{complete}
+The layers on a token set $T$ can be completed to $d$ partitions of
+$T\times D$ into blocks of size $d$, preserving rainbow colorability.
+\end{lemma}
+\begin{proof}
+In each layer replace a block $Q$ by the $d$ blocks $Q\times\set t$,
+one for each $t\in D$. For each token $a$ unused in that layer add
+$\set a\times D$. Every pair $(a,t)$ now occurs exactly once in the
+layer. If $c$ colors the original blocks, give $(a,t)$ color $c(a)+t$.
+Translation permutes the colors in every copied block, and the new
+blocks see all $d$ colors. Restricting a completed coloring to copy
+zero recovers an original coloring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proper $3$-colorability is $\NP$-complete \cite{GJS}. To reduce it to
+$d$-colorability, join the input to a clique on $d-3$ new vertices.
+A disjoint edge ensures at least one edge without changing the answer.
+
+Apply Lemmas~\ref{partial} and~\ref{complete}. Let $Y=T\times D$ and let
+$X$ consist of the indexed blocks of all completed partitions.
+Each partition has $|T|$ blocks, so $|X|=|Y|=N=d|T|$.
+Join each block to its tokens to form $H$. This is a simple $d$-regular
+bipartite graph. Blocks with the same contents in different layers
+are distinct vertices. Labeling $X$ by layer makes every neighborhood
+of a vertex in $Y$ rainbow. Making the neighborhoods at $X$ rainbow
+is precisely the completed coloring problem on $Y$. Lemma~\ref{palette}
+now gives the desired equivalence. The matrices have order $2N+2d$,
+and writing out even their dense forms takes polynomial time.
+
+For completeness, $K_{2N,2d}$ always admits a product. Pair vertices
+within each part by a fixed-point-free involution with permutation
+matrix $P$. Then $PA=A$ and $P$ is an adjacency matrix. This accounts
+for the third restriction. A proposed $C$ is verifiable by matrix
+multiplication, giving membership in $\NP$.
+
+Finally, for maximum degree at most two in $B$, introduce one Boolean
+variable for each unordered pair of distinct vertices of $C$, and fix
+its diagonal to zero. Each equation
+\[
+  \sum_{k:B_{ik}=1} C_{kj}=A_{ij}
+\]
+involves at most two variables. Forbid each violating assignment by
+one clause of length at most two, rejecting a false constant equation.
+The resulting $2$-SAT instance is polynomial in size and can be solved
+in polynomial time.
+\end{proof}
+
+\subsection*{A split target}
+The same bipartite $H$ also gives hardness for the disjoint union
+$K_{X,L}\sqcup K_{Y,W}$. Now the entries in $L\times X$ force one
+$W$-choice for each $x$, and $W\times Y$ forces one $L$-choice for
+each $y$. The transposed blocks say that the opposite neighborhoods
+see every color once. Conversely, use just the edges from $X$ to its
+chosen labels in $W$ and from $Y$ to its chosen labels in $L$. The
+four indicated blocks are all ones. All other entries vanish.
+
+\newpage
+\section{An algorithm for small nullity}
+
+\begin{proposition}\label{principal}
+If $B$ has nullity $r$ over the rationals, one can decide the problem
+and recover a witness, when one exists, in
+$2^{\binom r2}\operatorname{poly}(n)$ bit operations for matrices of order $n$.
+\end{proposition}
+\begin{proof}
+Choose $r$ row indices $S$ on which a basis matrix for $\ker B$ has
+full row rank. Restriction to $S$ is injective on $\ker B$.
+For two symmetric solutions their difference $E$ satisfies $BE=0$.
+If $E[S,S]=0$, injectivity first gives $E[:,S]=0$ by considering the
+selected columns. Symmetry gives $E[S,:]=0$, and a second application
+gives $E=0$.
+
+Enumerate the symmetric zero-diagonal binary matrices on $S$. For
+each, solve the rational linear system consisting of $BC=A$, symmetry,
+zero diagonal and that prescribed principal block. There is at most
+one solution, so it suffices to test its entries for membership in
+$\set{0,1}$. There are $2^{\binom r2}$ choices. Exact elimination
+for the basis and for each system has polynomial bit cost, since the
+dimensions are polynomial and the input coefficients have bounded size.
+\end{proof}
+
+\section*{Verification and scope}
+
+The Lean project uses natural-number entries and sums. Its declarations
+under the namespace \texttt{Prescribed} check the following statements.
+\begin{itemize}
+\item \texttt{complete\_iff} proves Lemma~\ref{palette} and
+\texttt{factor\_iff} proves the split-target equivalence.
+\item \texttt{principal} proves the two applications of coordinate
+determination for adjacency matrices. Proposition~\ref{principal} uses
+the same reasoning over the rationals.
+\end{itemize}
+The coloring construction, rank and complexity arguments are written.
+The program \texttt{reduction.py} builds both variants and checks
+certificates, including negative cases from forced equalities.
+The hardness results concern a supplied factor. Every target in
+Theorem~\ref{main} has a matching factor if both factors are free.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+P.~Bose, A.~Maheshwari, B.~Miraftab and F.~Mohammadi Mohammadi,
+\emph{Matrix product factorizations: complexity and randomness},
+\href{https://arxiv.org/abs/2612.22408v1}{arXiv:2612.22408v1} (2026).
+\bibitem{GJS}
+M.~R.~Garey, D.~S.~Johnson and L.~Stockmeyer,
+\emph{Some simplified NP-complete graph problems},
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{Theoret.\ Comput.\ Sci.\ \textbf{1} (1976), 237--267}.
+\bibitem{KPT}
+J.~Kratochv\'il, A.~Proskurowski and J.~A.~Telle,
+\emph{Covering regular graphs},
+\href{https://doi.org/10.1006/jctb.1996.1743}{J.\ Combin.\ Theory Ser.\ B \textbf{71} (1997), 1--16}.
+\bibitem{L}
+P.~K.~Lange, \emph{Strong colorings and 1-factorizations of uniform
+regular hypergraphs}, \href{https://doi.org/10.2139/ssrn.7360174}{SSRN 7360174} (2026).
+\bibitem{M}
+F.~Maghsoudi, B.~Miraftab and S.~Suda,
+\emph{On matrix product factorization of graphs},
+\href{https://arxiv.org/abs/2312.08615}{arXiv:2312.08615} (2023).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,413 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Removing weights from uniform recurrence of linear operators},
+  pdfauthor={Vincent Zhu},pdfsubject={Question 3.13 of Li, Ruan and Yang}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\V}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\newcommand{\boxnorm}[1]{\lVert #1\rVert_{\square}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Removing weights from uniform recurrence]{Removing weights from uniform recurrence\\ of linear operators}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the proofs,
+wrote the paper and formalized seven statements in Lean. Separate Codex
+sessions reviewed the arguments.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+We characterize the complex sequences $w$ for which uniform recurrence
+of $x$ along $(w_nT^n)$ implies uniform recurrence under $T$ on every
+Hausdorff complex topological vector space. It suffices to test one
+backward shift, with two complex coordinates at each position. Equivalently,
+a tree specified by finite real linear feasibility tests on the weights
+has no infinite branch. This answers Question~3.13 of Li, Ruan and Yang.
+A compact annulus containing the nonzero weights on a thickly syndetic
+set suffices for removal. If the weights are eventually nonzero and
+$w_{n+1}/w_n\to c\in\C$, removal fails precisely when $c\ne0$,
+$|c|\ne1$ and $|w_n|/|c|^n\to1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\N=\{0,1,2,\ldots\}$. A set of times is \emph{syndetic} if
+some $g\in\N$ makes it meet every integer interval $[m,m+g]$ with
+$m\in\N$. Let $T$ be a continuous linear self-map of a Hausdorff
+complex topological vector space $X$. For $w\in\C^{\N}$ say that $x$
+is \emph{weighted uniformly recurrent} if
+\[
+  \{n\in\N:w_nT^nx\in U\}
+\]
+is syndetic for every neighborhood $U$ of $x$. We denote this by
+$x\in\U_w(T)$ and use $\U(T)$ when all weights equal one.
+We say that $w$ admits \emph{removal} if
+\begin{equation}\label{removal}
+  \U_w(T)\subseteq\U(T)\qquad\text{for all }X,T .
+\end{equation}
+
+Bonilla, Grosse-Erdmann, L\'opez-Mart\'inez and Peris \cite{BGLP}
+study recurrence for several families of return times. Li, Ruan and
+Yang \cite[Remark 3.12]{LRY} characterize the reverse inclusion
+to \eqref{removal}. Their Question~3.13 asks for a characterization
+of \eqref{removal}. The hypotheses of their removal theorem
+\cite[Theorem 3.4]{LRY} exclude syndetic sets. For instance,
+partitioning $\N$ into alternating blocks of increasing lengths
+can leave neither part syndetic. Their Lemma~3.2 does give removal
+for phases on the unit circle.
+
+We first reduce the problem to one fixed operator and then eliminate
+the operator entirely. The second test uses only integer indices and
+signs of polynomials in finite lists of real and imaginary parts of
+the weights. It need not terminate in finitely many steps. For
+weights with a convergent ratio we obtain a direct limit test.
+
+\section{The test on the weights}
+
+Let $B$ denote the backward shift on $(\C^2)^{\N}$ with the product
+topology, so $(Bz)_j=z_{j+1}$. Write $\one=(1,1)$, let $\boxnorm{v}$
+be the maximum absolute value among the four \emph{real} coordinates
+of $v\in\C^2$, and set $\eps_k=1/(k+1)$.
+
+A profile consists of $p\in\N$ and three sequences $b,g,h$ in
+$\N^{\N}$. At level $N$ use variables $z_j\in\C^2$ only at the
+finitely many indices mentioned below. Require $z_0=\one$ and
+$\boxnorm{z_j}\le b_j$ at every such index. Impose
+\begin{align}
+ &\text{for each }q,m\le N,\ \text{some }n\in[m,m+g_q]\text{ satisfies}
+ \notag\\[-2pt]
+ &\hspace{32mm}\boxnorm{w_n z_{n+j}-z_j}\le\eps_q
+       \quad(0\le j\le q), \label{good}\\
+ &\boxnorm{z_{h_L+i}-\one}\ge\eps_p
+       \quad(0\le L\le N,\ 0\le i\le L).\label{bad}
+\end{align}
+All indices are nonnegative integers. Include every possible choice
+of $n$ when determining which variables need bounds. Call the profile
+\emph{feasible} if every level is feasible, allowing different
+real solutions at different levels but keeping the same profile.
+
+\begin{theorem}\label{main}
+The following are equivalent for every complex sequence $w$.
+\begin{enumerate}
+\item The weights admit removal.
+\item $\U_w(B)\subseteq\U(B)$ for the single shift $B$ above.
+\item No feasible profile exists.
+\end{enumerate}
+\end{theorem}
+
+Here is an explicit interpretation of (3) as a test on $w$ alone.
+At a node choose $p$, the lists $g_0,\ldots,g_N$ and
+$h_0,\ldots,h_N$, and $b_0,\ldots,b_D$ where
+\[
+ D=\max\bigl(\{N\}\cup\{N+g_q+q:q\le N\}
+                  \cup\{h_L+L:L\le N\}\bigr).
+\]
+At the next level extend all lists without changing any previous entry.
+Keep a node precisely when the level is feasible. Restrictions to
+earlier levels preserve feasibility. Condition (3) says this countably
+branching tree is well founded. Nodes at all depths by themselves do
+not guarantee a branch.
+
+For each $(q,m)$ choose one $n$ in \eqref{good}. For each lower bound
+in \eqref{bad} choose one signed real coordinate at least that large.
+Each choice leaves finitely many weak linear inequalities in real
+variables. Multiplication by $w_n$ uses the real matrix with rows
+$(\Re w_n,-\Im w_n)$ and $(\Im w_n,\Re w_n)$. To eliminate a variable,
+separate the inequalities by the sign of its coefficient. Keep the
+zero-coefficient constraints and compare every resulting lower bound
+with every upper bound. These comparisons are sufficient since any
+point of the resulting closed interval works, with a missing endpoint
+allowing an unbounded side. Clearing positive denominators and branching
+on signs gives, by induction, a finite Boolean combination of polynomial
+sign conditions on the weights. This also handles zero weights.
+
+\section{Detecting one neighborhood}
+
+In spaces with trivial continuous dual we still need observations that
+respect complex scalars. Additivity is unnecessary.
+
+\begin{lemma}\label{detector}
+For $x\ne0$ and a neighborhood $U$ of $x$ in $X$, there exists a
+continuous map $P:X\to\C^2$ with
+\[
+ P(cy)=cP(y),\qquad P(x)=\one,\qquad
+ \{y:\boxnorm{P(y)-\one}<\eta\}\subset U
+\]
+for some $\eta>0$.
+\end{lemma}
+\begin{proof}
+We recall two elementary facts. Every neighborhood $W$ of $x$
+admits a continuous $a:X\to[0,1]$ with $a(x)=1$ vanishing outside
+$W$. Indeed choose symmetric neighborhoods $V_k$ of zero with
+$V_0=X$, $x+V_1\subset W$ and $V_{k+1}+V_{k+1}+V_{k+1}\subset V_k$.
+Let $d(v)$ be the infimum of $\sum 2^{-k_i}$ over finite expressions
+$v=\sum v_i$ with $v_i\in V_{k_i}$. It is symmetric, subadditive
+and continuous since $d\le2^{-k}$ on $V_k$. If $d(v)<1/2$, choose
+such an expression of cost less than $1/2$. Combine equal indices
+in pairs, replacing two terms of index $k$ by one of index $k-1$.
+The cost stays fixed, so all remaining indices exceed one. Adding
+from the largest index down gives $v\in V_1$. Thus one may take
+$a(y)=\max(0,1-2d(y-x))$.
+
+Also $z\mapsto zx$ embeds $\C$ as a line. Indeed, for every $\delta>0$
+one can choose a balanced neighborhood of zero missing $\delta x$,
+which then misses $zx$ for $|z|\ge\delta$. Balanced neighborhoods
+exist by continuity of the scalar action and compactness of the
+closed unit disk.
+
+Choose a neighborhood of $x$ missing a neighborhood of zero and
+meeting the line only at $zx$ with $|z-1|<1/2$. Choose a function
+$a$ for this neighborhood as above. Define
+\[
+ H(y)=\int_0^\infty\!\!\int_0^{2\pi}
+ \frac{a(re^{it}y)}{re^{it}}\,dt\,\frac{dr}{r}.
+\]
+The absolute tail beyond $R$ is at most $2\pi/R$, uniformly in $y$.
+At any given $y_0$ the small-radius part vanishes uniformly for
+$y$ near $y_0$ by continuity at $(0,y_0)$. On a compact annulus
+continuity is uniform in the scalar variable locally at $y_0$ by
+a finite cover. This proves absolute convergence and continuity,
+without using sequences to test the topology of $X$. A rotation
+and dilation in the integral give $H(cy)=cH(y)$ when $c\ne0$, and
+$H(0)=0$. At $x$ the real part of the integrand is nonnegative
+and positive near the scalar one. Put $F=H/H(x)$.
+
+Choose neighborhoods $A$ of $1$ in $\C\setminus\{0\}$ and $W$ of $x$
+with $A W\subset U$. Choose a continuous $b:X\to[0,1]$ taking value one
+at $x$ and vanishing outside $W$. Put
+\[
+ G(y)=
+ \begin{cases}
+ F(y)b(F(y)^{-1}y),& F(y)\ne0,\\
+ 0,& F(y)=0 .
+ \end{cases}
+\]
+This is homogeneous and continuous, including at the zeros of $F$
+since $|G|\le |F|$. If $F(y)\in A$ and $G(y)\ne0$, then
+$F(y)^{-1}y\in W$, hence $y\in U$. Take $P=(F,G)$ and a small
+enough box about $\one$.
+\end{proof}
+
+\section{Proof of the characterization}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The shift is continuous and linear on a Hausdorff complex topological
+vector space, so (1) implies (2).
+
+Suppose a feasible profile is given. Work in the compact product
+\[
+ K=\prod_{j\ge0}\{v\in\C^2:\boxnorm{v}\le b_j\}.
+\]
+The constraints at level $N$ cut out a closed subset of $K$, since
+each existential choice is a finite union of closed conditions.
+It is nonempty by extending a finite solution by zeros. These sets
+decrease with $N$, so choose $z$ in their intersection.
+
+Every neighborhood of $z$ contains a box of radius larger than
+$\eps_q$ on the first $q+1$ coordinates for some sufficiently large
+$q$. By \eqref{good}, each interval $[m,m+g_q]$ contains an $n$ with
+$w_n B^n z$ in that box. Thus $z\in\U_w(B)$. But \eqref{bad} gives
+arbitrarily long intervals of times missing the unweighted return
+neighborhood $\{y:\boxnorm{y_0-\one}<\eps_p\}$. This proves (2)
+implies (3).
+
+Finally suppose (1) fails. Take $x\in\U_w(T)\setminus\U(T)$
+and a neighborhood $U$ for which ordinary returns are not syndetic.
+Then $x\ne0$. Choose $P,\eta$ as in Lemma~\ref{detector}, and put
+\[
+ z_j=P(T^j x),\qquad b_j=\lceil\boxnorm{z_j}\rceil.
+\]
+For each $q$ use the neighborhood of $x$ given by
+$\boxnorm{P(T^j y)-z_j}<\eps_q$ for $0\le j\le q$. Its weighted
+return times have some gap bound $g_q$. Since
+$P(T^j(w_nT^nx))=w_n z_{n+j}$, these times witness \eqref{good}.
+Choose $p$ with $\eps_p\le\eta$. For each $L$ there is an interval
+$[h_L,h_L+L]$ missing all ordinary returns to $U$. Its entries
+satisfy \eqref{bad}. This gives one feasible profile and proves
+(3) implies (1).
+\end{proof}
+
+\section{Removal on a compact annulus}
+
+The next argument explains why bounded gaps permit removal beyond
+unimodular scalars. It uses the circle argument of
+\cite[Lemma 3.2]{LRY} after first bounding the possible multiples
+of $x$ in its orbit closure.
+
+\begin{lemma}\label{ann}
+Let $K$ be a compact subset of $\C\setminus\{0\}$ and $x\ne0$.
+Suppose that for every neighborhood $U$ of $x$ the set
+\[
+ \{n:\text{some }a\in K\text{ satisfies }aT^n x\in U\}
+\]
+is syndetic. Then $x\in\U(T)$, and
+$S=\{s\in\C:sx\in\overline{\{T^n x:n\ge0\}}\}$ is a compact
+subgroup of the unit circle.
+\end{lemma}
+\begin{proof}
+Write $Y$ for the orbit closure. If $s\in S$, then $sT^nx=T^n(sx)\in Y$
+for every $n$ and hence $sY\subset Y$. Thus $S$ is a closed
+multiplicative semigroup containing one. Choose a continuous
+homogeneous $F$ with $F(x)=1$ by Lemma~\ref{detector}.
+Let $g$ be a gap bound for visits with a multiplier from $K$ to
+$\{y:|F(y)-1|\le1/2\}$. The set
+\[
+ \{y:\text{some }0\le j\le g,\ a\in K
+                   \text{ satisfy }|aF(T^jy)-1|\le1/2\}
+\]
+is closed by compactness of $K$ and finiteness of the range of $j$.
+It contains the orbit, hence $Y$. For $s\in S$ we obtain
+\[
+ \tfrac12\le |a||s||F(T^jx)|\le\tfrac32
+\]
+for some such $a,j$. The nonzero values of $|F(T^jx)|$ in this
+finite list and the compact bounds on $|a|$ give upper and strictly
+positive lower bounds on $|s|$. Considering all powers of $s$ gives
+$|s|=1$. For any $s\in S$ choose an increasing sequence $n_j$ with
+$s^{n_j}$ convergent. Then $s^{n_{j+1}-n_j-1}\to s^{-1}$,
+so $S$ is a compact group.
+
+Let $U$ be an open neighborhood of $x$. Fix $a\in K$. If
+$a^{-1}\in S$, then $a\in S$, so some $\ell\ge0$ satisfies
+$a^{-1}T^\ell x\in U$. For $b$ near $a$ and $y$ near $x$ we have
+$b^{-1}T^\ell y\in U$. If $a^{-1}\notin S$, these neighborhoods
+can instead ensure $b^{-1}y\notin Y$. Take a finite subcover of $K$
+and intersect the corresponding neighborhoods of $x$. For each
+weighted visit $y=bT^nx$ to this intersection the second case
+is impossible, and the first gives $T^{n+\ell}x\in U$ with $\ell$
+bounded uniformly. Enlarging the original gap by that bound proves
+ordinary uniform recurrence.
+\end{proof}
+
+\begin{corollary}\label{thick}
+Suppose that for some $0<a\le b<\infty$ the set
+\[
+ E=\{n:w_n=0\ \text{or}\ a\le |w_n|\le b\}
+\]
+is thickly syndetic, meaning that for each $d$ the starts of intervals
+$[m,m+d]\subset E$ form a syndetic set. Then $w$ admits removal.
+\end{corollary}
+\begin{proof}
+For a nonzero weighted uniformly recurrent $x$ use neighborhoods
+missing zero. If a return set has gap bound $d$, it meets each of
+the stated intervals of length $d+1$, so its intersection with $E$
+is syndetic. The weights at these visits belong to the given annulus.
+Apply Lemma~\ref{ann}. Zero itself always returns.
+\end{proof}
+
+For example, one may change a unimodular sequence arbitrarily on
+the squares. For any fixed $d$ the squares eventually have successive
+gaps exceeding $2d+2$, so the starts of intervals of length
+$d+1$ that avoid the squares have bounded gaps.
+
+\section{An explicit ratio test}
+
+\begin{theorem}\label{ratio}
+Suppose $w_n\ne0$ eventually and $w_{n+1}/w_n\to c\in\C$.
+If $c=0$, the only weighted uniformly recurrent vector is zero.
+For $c\ne0$, a nonzero weighted uniformly recurrent vector exists
+for some system if and only if
+\begin{equation}\label{mod}
+   |w_n|/|c|^n\ \longrightarrow\ 1.
+\end{equation}
+Removal fails exactly when $c\ne0$, $|c|\ne1$ and \eqref{mod} holds.
+\end{theorem}
+\begin{proof}
+First $x\in\U_w(T)$ implies $x\in\U(S)$ for $S=cT$.
+Given a neighborhood $U$ choose a closed neighborhood $W$ of $x$
+inside it and a gap bound $g$ for weighted visits to $W$.
+Fix $m$. If $S^jx\notin W$ for every $m\le j\le m+g$, then
+\[
+ w_{n+j}T^{n+j}x=\frac{w_{n+j}}{w_n}T^j(w_nT^nx)
+\]
+lies outside $W$ simultaneously for all these $j$ when $n$ is large
+and $w_nT^nx$ is sufficiently near $x$. Indeed the finitely many
+ratios tend to $c^j$, with the ratio at $j=0$ equal to one.
+Such $n$ exist and yield a gap contradicting the choice of $g$.
+Thus every interval $[m,m+g]$ contains an ordinary $S$-return to $U$.
+This proves the assertion for $c=0$ and gives removal for $|c|=1$
+by Corollary~\ref{thick} applied to $(c^n)$.
+
+Take $c\ne0$ and $x\ne0$. Write $r_n=w_n/c^n$. For each fixed
+$j$ we have $r_{n+j}/r_n\to1$. We have both ordinary $S$-returns
+and weighted returns $r_n S^n x$ syndetically near $x$. Choose a
+continuous homogeneous $F$ with $F(x)=1$.
+
+For the upper bound let $M$ bound gaps of ordinary $S$-returns to
+$\{|F|>1/2\}$. On some neighborhood $W$ of $x$ all the functions
+$|F(S^j y)|$, $0\le j\le M$, are bounded by a constant $C>0$.
+When $r_nS^nx\in W$, take the next such ordinary return at $n+j$.
+Then $|r_n|/2\le C$. These $n$ form a syndetic set. For the lower
+bound choose $M$ for the weighted returns to $\{|F|>1/2\}$ and
+choose $W,C$ anew for this $M$. An ordinary return $S^n x\in W$
+followed by such a weighted return at $n+j$ gives
+$|r_{n+j}|C>1/2$. The selected indices $n+j$ again form a syndetic
+set. A bound on either side along a syndetic set extends, up to a
+constant, to all sufficiently large indices by the fixed-lag ratio
+limits. Hence the tail of $r$ lies in a compact annulus.
+
+For a cluster point $b$ of $r$ and any neighborhood $D$ of $b$
+there are arbitrarily long intervals throughout which $r_n\in D$.
+Indeed, start along a subsequence tending to $b$ and use the
+fixed-lag limits. For any neighborhood of $b^{-1}x$, choose $D$
+and a neighborhood $W$ of $x$ so small that $D^{-1}W$ lies in
+that neighborhood. A long enough such interval contains a weighted
+visit to $W$. Thus $b^{-1}x$ belongs to the $S$-orbit closure.
+Lemma~\ref{ann} for $S$ with $K=\{1\}$ forces $|b|=1$.
+Compactness now proves \eqref{mod}.
+
+Conversely assume \eqref{mod}. Take $\zeta=e^{2\pi i\alpha}$
+with $\alpha$ irrational. Take $T$ to be multiplication by $\zeta/c$ on
+$\C$ and $x=1$. Its weighted orbit is $r_n\zeta^n$. Given $\eps>0$,
+choose a finite initial segment $1,\zeta,\ldots,\zeta^M$ that is an
+$\eps/3$-net of the circle. For large $n$ both
+$\big||r_n|-1\big|$ and $\max_{j\le M}|r_{n+j}-r_n|$ are below
+$\eps/3$. Thus some $j\le M$ gives $|r_{n+j}\zeta^{n+j}-1|<\eps$.
+Enlarging the gap for the finite initial segment gives weighted
+uniform recurrence. If $|c|\ne1$, the ordinary orbit has modulus
+$|c|^{-n}$, so $1$ is not recurrent.
+\end{proof}
+
+For instance, weights $2^n$ fail removal while $(n+1)2^n$ admit
+removal because no nonzero point meets the weighted hypothesis.
+
+\clearpage
+\section{Verification and limitations}
+
+The accompanying Lean project proves compactness for a fixed profile,
+its equivalence to a sequence with the prescribed return and gap
+properties, the shift counterexample, and the exact equivalence of
+(2) and (3) in Theorem~\ref{main}. It also proves the reduction given
+neighborhood detectors, their construction on metric spaces from one
+normalized homogeneous function, and the removal implication for
+complex normed spaces using Hahn--Banach. The integral construction
+on arbitrary Hausdorff spaces, elimination of real variables, the
+annulus argument and Theorem~\ref{ratio} are written proofs.
+The tree criterion makes no claim of a bounded search or of
+decidability for a given representation of the sequence.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BGLP} A. Bonilla, K.-G. Grosse-Erdmann, A. L\'opez-Mart\'inez and
+A. Peris, Frequently recurrent operators,
+J. Funct. Anal. \textbf{283} (2022), 109713.
+\href{https://arxiv.org/abs/2006.11428v2}{arXiv:2006.11428v2}.
+\bibitem{LRY} J. Li, Y. Ruan and Y. Yang,
+Weighted recurrence for linear operators,
+\href{https://arxiv.org/abs/2612.05347v1}{arXiv:2612.05347v1} (2026).
+\end{thebibliography}
+\end{document}

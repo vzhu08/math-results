@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP-completeness of strict primality for graph matrix products · Vincent Zhu</title>
+<meta name="description" content="Bose et al., Open Problem 1. Strict-Prime-MPF is DP-complete even on connected triangle-free graphs with just four distinct degrees.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/strict-prime-mpf/">
+<meta property="og:title" content="DP-completeness of strict primality for graph matrix products · Vincent Zhu">
+<meta property="og:description" content="Bose et al., Open Problem 1. Strict-Prime-MPF is DP-complete even on connected triangle-free graphs with just four distinct degrees.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/strict-prime-mpf/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Graph theory · Research project</div><h1 id="dp-completeness-of-strict-primality-for-graph-matrix-products">DP-completeness of strict primality for graph matrix products</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p><strong>Bose et al., Open Problem 1.</strong> Strict-Prime-MPF is DP-complete even on connected triangle-free graphs with just four distinct degrees.</p>
+    <dl><dt>Evidence</dt><dd>Written proof · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/AstraLive/Degrees.lean">Lean degree rigidity</a> · <a href="/math-results/results/strict-prime-mpf/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/check.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#strict-primality-for-graph-matrix-products">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/strict-prime-mpf/paper/">DP-completeness of strict primality for graph matrix products</a><div class="sources">
+  <a href="/math-results/results/strict-prime-mpf/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/strict-prime-mpf/paper.tex">LaTeX</a><a href="/math-results/papers/strict-prime-mpf/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · 17 December 2026 · <a href="/math-results/results/strict-prime-mpf/paper.pdf">Preprint</a> · <a href="/math-results/results/strict-prime-mpf/paper.tex">LaTeX source</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/check.py">Finite checks</a></p>
+<p><a href="https://arxiv.org/pdf/2612.22408#page=24">Open Problem 1 of Bose et al.</a>
+asks whether Strict-Prime-MPF is DP-complete. <strong>Yes</strong>, even for connected
+triangle-free graphs with exactly four distinct degrees, each twice an
+odd prime and the smallest equal to 26.</p>
+<h2 id="two-tests-in-a-single-graph">Two tests in a single graph</h2>
+<p>The factors are simple adjacency matrices and the product is ordinary
+matrix multiplication. We build a graph <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> from two independent instances
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> of the fixed-point-free involution problem.</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>Factorization available for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span></th>
+<th>Necessary and sufficient condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Some factor is a perfect matching</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> has a free involution</td>
+</tr>
+<tr>
+<td>Neither factor is a perfect matching</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> has a free involution</td>
+</tr>
+</tbody>
+</table></div><p>Strict primality requires the first condition to hold and the second to
+fail. Small fibers of sizes three and two distinguish the tests. A cycle
+on twelve indices connects them. Choosing the degrees forces a single
+factor to have constant degree one or two across the entire graph.</p>
+<p>We believe the joint construction and the DP-completeness theorem are
+new. Our <a href="/math-results/prior-work/#strict-primality-for-graph-matrix-products">prior-work comparison</a>
+distinguishes the two separate hardness results in the source and
+<a href="/math-results/results/prescribed-factor/">the prescribed-factor question</a> from this result.</p>
+<h2 id="verification">Verification</h2>
+<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/lakefile.toml">pinned Mathlib revision</a>.</p>
+<pre><code class="language-sh">lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Logic.Relation Mathlib.Data.Matrix.Mul
+lake build Check
+python -B check.py
+</code></pre>
+<p>The Lean project checks four statements under their explicit hypotheses.</p>
+<ul>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/AstraLive/Degrees.lean">Degree propagation</a> gives the common small
+factor and its constant degree.</li>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/AstraLive/Odd.lean">Odd fibers</a> and <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/AstraLive/Solution.lean">even fibers</a>
+give the two induced free automorphisms.</li>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/AstraLive/Twist.lean">Twisting</a> proves that permuting rows under a
+compatible involution yields two simple matrices with the desired product.</li>
+</ul>
+<p><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/Check.lean">Check.lean</a> lists the statements and their axioms. Only
+<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> occur.
+The construction, the verification of the hypotheses and the complexity
+reduction are written arguments. The Python checks exercise all four
+cycle pairs of lengths five and six, with sample attachments on 12,531
+to 14,226 vertices. They do not use full prime padding.</p>
+<p>Vincent Zhu directed the research. OpenAI Codex developed the proof,
+wrote the paper and tests and formalized the four lemmas. Separate
+Codex sessions reviewed the reduction. This preprint has not been peer reviewed.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <article class="event replay" id="event-cbcd7260fbea" data-kind="replay" data-item data-keywords="strict-prime-mpf Graph theory Strict primality 33cab2a3aeeb414624c410b84c366eaf0bb89cb3">
+    <div class="event-type"><span>Lean replay</span> <time datetime="2026-12-18">18 Dec 2026</time></div>
+    <div><h3><a href="https://isitsolved.com/lean/receipts/cbcd7260fbea">Bose, Maheshwari, Miraftab and Mohammadi Mohammadi, Open Problem 1</a></h3>
+    <div class="by">Is It Solved</div><p>External Lean build requested by the project. The receipt covers only the 4 named declarations at this revision.</p>
+    <details><summary>Checked declarations (4)</summary>
+      <ul><li><code>StrictMPF.degree_rigidity</code></li><li><code>StrictMPF.odd_fibers</code></li><li><code>StrictMPF.even_fibers</code></li><li><code>StrictMPF.twist_product</code></li></ul></details>
+    <div class="relates"><a href="/math-results/results/strict-prime-mpf/">Strict primality</a></div>
+    <div class="sources"><a href="https://isitsolved.com/lean/receipts/cbcd7260fbea">Receipt cbcd7260fbea <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    
+    <a href="https://github.com/vzhu08/math-results/tree/33cab2a3aeeb414624c410b84c366eaf0bb89cb3/results/strict-prime-mpf">Checked revision 33cab2a</a>
+    <a href="/math-results/record/#event-cbcd7260fbea">Permalink</a></div></div></article>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Strict+primality&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Fstrict-prime-mpf%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-strict-prime-mpf.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-strict-prime-mpf,
+  author = {Zhu, Vincent},
+  title = {{Strict primality}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#two-tests-in-a-single-graph">Two tests in a single graph</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/strict-prime-mpf/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

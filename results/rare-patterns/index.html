@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two passes detect Poisson limits of sparse polynomials · Vincent Zhu</title>
+<meta name="description" content="Two passes characterize convergence for rare nonnegative products of bounded support size, even when the original mean diverges. A truncated second moment criterion covers every fixed degree at bounded intensity.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/rare-patterns/">
+<meta property="og:title" content="Two passes detect Poisson limits of sparse polynomials · Vincent Zhu">
+<meta property="og:description" content="Two passes characterize convergence for rare nonnegative products of bounded support size, even when the original mean diverges. A truncated second moment criterion covers every fixed degree at bounded intensity.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/rare-patterns/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Probability · Research project</div><h1 id="two-passes-detect-poisson-limits-of-sparse-polynomials">Two passes detect Poisson limits of sparse polynomials</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>Two passes characterize convergence for rare nonnegative products of bounded support size, even when the original mean diverges. A truncated second moment criterion covers every fixed degree at bounded intensity.</p>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/rare-patterns/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/AstraLive/Solution.lean">Lean tail bound</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/check.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#poisson-limits-of-sparse-polynomials">Believed novel</a></dd></dl>
+    <details><summary>Featured claims and proof scope</summary><div><strong>Poisson limits of sparse polynomials</strong>
+    <p>Two passes detect Poisson convergence for rare products with bounded support size, even with divergent original means. The same rule handles local subgroup constraints under a projection bound.</p><a href="/math-results/results/rare-patterns/paper.pdf">Written proof</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/AstraLive/Solution.lean">Lean tail estimate</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/rare-patterns/paper/">A two-pass criterion for Poisson limits of sparse polynomials and local constraints</a><div class="sources">
+  <a href="/math-results/results/rare-patterns/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/rare-patterns/paper.tex">LaTeX</a><a href="/math-results/papers/rare-patterns/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · 19 December 2026 · Version 1</p>
+<p><a href="/math-results/results/rare-patterns/paper.pdf">Preprint</a> · <a href="/math-results/results/rare-patterns/paper.tex">LaTeX</a> · <a href="/math-results/results/rare-patterns/#verification">Verification</a> · <a href="/math-results/prior-work/#poisson-limits-of-sparse-polynomials">Prior work</a></p>
+<p>Sample the vertices in a hypergraph independently and count the edges
+fully sampled. Can the count look Poisson even if its expected value
+diverges? Yes. At sampling probability <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">n</span></span></span></span>, a star with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">n^4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span> leaves
+adds <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> to the expectation, yet contributes with probability at most
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">n</span></span></span></span>. It can be added to any example on separate vertices.</p>
+<h2 id="a-second-moment-test-in-every-degree">A second moment test in every degree</h2>
+<p><a href="https://sites.stat.columbia.edu/sumitm/bernoulli_quad.pdf#page=7">Bhattacharya, Mukherjee and Mukherjee</a>
+characterized Poisson convergence for sparse Bernoulli quadratic forms in
+<strong>Corollary 1.4</strong>. Their <strong>Remark 1.3</strong> anticipates an extension to
+higher integer-valued homogeneous sums. Corollaries 2.1 and 2.2 of the
+paper give that extension for nonnegative sums of every fixed degree.</p>
+<ul>
+<li>For a simple <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span>-uniform hypergraph with common sampling probability
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, keep an edge only if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mi mathvariant="normal">∣</mi><mi>S</mi><mi mathvariant="normal">∣</mi></mrow></msup><mi>deg</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">p^{r-|S|}\deg(S)\le L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mbin mtight">−</span><span class="mord mtight">∣</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mord mtight">∣</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">de<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> for <strong>every nonempty
+subset</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> of that edge. For graphs this is the original degree cutoff.
+Any one proper size of subset can be necessary in higher degree.</li>
+<li>At bounded expected count as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> tends to zero, a Poisson limit with
+parameter <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span> is equivalent to the mean and variance of this
+truncated count both tending to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span>, first in the sequence and
+then as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> grows. The paper specifies the upper and lower limits.</li>
+<li>For independent nonnegative integer inputs, retain monomials by the
+same conditional extension test on their positive inputs, allowing
+different probabilities. With bounded expected number of active
+monomials and largest activation probability tending to zero, clip the
+inputs and positive integer coefficients at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> as well. The same
+two moments suffice and are necessary. Signed kernels are outside the claim.</li>
+</ul>
+<h2 id="no-bound-on-the-original-mean">No bound on the original mean</h2>
+<p>Theorem 1.1 works without this mean bound. On a first pass keep an
+entry when, given its activation, the expected <strong>increase</strong> in the
+number of active earlier retained entries is at most one. On a fresh
+pass apply the rule only to the rejects. The order may be chosen
+arbitrarily in advance on each pass. For fixed support size the scans
+use boundedly many arithmetic and dictionary operations per entry.</p>
+<p>As the largest activation probability tends to zero, Poisson convergence
+to a fixed parameter holds exactly when the following conditions hold.</p>
+<ol>
+<li>The first retained count of active entries has the desired limiting mean.</li>
+<li>Its sum of off-diagonal covariances tends to zero.</li>
+<li>The second retained count has vanishing mean.</li>
+<li>The expected number of first-pass hits with integer value greater
+than one tends to zero.</li>
+</ol>
+<p>The fourth check allows arbitrary positive integer values determined by
+the local inputs on a hit. The converse is quantitative. For bounded
+targets, take the sum of the four errors (absolute value in the first),
+capped at one. Add the sum of squared first-pass hit probabilities.
+The result is comparable, up to constant factors, to count total
+variation plus that same sum of squares. Example 2.4 shows why the
+sum of squares matters.</p>
+<p>The proof uses a weighted bound for the tails of the first pass.
+Later passes are used in the proof to recover moments from above,
+while the probability of no hits recovers the mean from below.</p>
+<h2 id="local-constraints-and-the-zero-event">Local constraints and the zero event</h2>
+<p>Theorems 3.1 and 3.2 allow simultaneous Bernoulli requirements and
+membership in a subgroup on independent uniform finite abelian group
+inputs. This includes coincidences of colors and homogeneous linear
+systems from a fixed list of templates. Supports have bounded size
+and each coordinate set of that size admits boundedly many projections
+of the input events. The quantitative bound has additional terms for
+the group restrictions. The qualitative test includes fixed alphabets.
+All lines through zero in a growing field show that the projection
+condition cannot simply be removed.</p>
+<p>For unweighted entries with bounded total mean and largest hit
+probability tending to zero, Theorem 3.4 detects independent Poisson
+approximation of the whole labeled vector from the single probability
+of no hits. The proof conditions on a suitable number of frequently
+used inputs. For Bernoulli products alone the field error has the order
+of the sum of squared hit probabilities plus the minimum, over sublists,
+of deleted intensity plus retained off-diagonal covariance.</p>
+<p>The earlier <a href="/math-results/results/monochromatic-poisson/">monochromatic-edge theorem</a>
+gave a two-pass equivalence with bounded total intensity and a
+zero-event criterion for uniform colorings. We believe the higher-degree
+truncated test, the two-sided comparison without a mean bound and the
+extension to simultaneous constraints are new.
+<a href="/math-results/prior-work/#poisson-limits-of-sparse-polynomials">Scope and earlier work</a>.</p>
+<h2 id="verification">Verification</h2>
+<p>The probability theorems have written proofs. They have not been peer
+reviewed. The finite weighted-tail estimate (8.1) is proved in
+<a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/AstraLive/Solution.lean">Lean</a>. It holds for every signed sequence
+through any finite index and every nonnegative parameter.
+Run the following in this directory.</p>
+<pre><code class="language-console">lake build Check
+python -B check.py
+</code></pre>
+<p>Lean 4.36.0 with Mathlib <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>
+reports only propext, Classical.choice and Quot.sound for
+<code>RarePatterns.weighted_tail</code>. <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/check.py">Exact checks</a> cover 11,325
+event pairs, 1,200 projections, 384 passes, 500 signed recurrences and
+45 choices of parameters in the codegree examples.</p>
+<p>Vincent Zhu directed the research. OpenAI Codex agents developed the
+arguments, checked the proofs and prepared the text, code and Lean lemma.</p>
+</article>
+    <section id="catalog-companions"><h2>Companion results</h2><ul><li><a href="/math-results/results/rare-patterns/sections/local-constraints-and-the-zero-event/">Local constraints and the zero event</a></li></ul></section>
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Poisson+limits+of+sparse+polynomials&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Frare-patterns%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-rare-patterns.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-rare-patterns,
+  author = {Zhu, Vincent},
+  title = {{Poisson limits of sparse polynomials}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#a-second-moment-test-in-every-degree">A second moment test in every degree</a><a href="#no-bound-on-the-original-mean">No bound on the original mean</a><a href="#local-constraints-and-the-zero-event">Local constraints and the zero event</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

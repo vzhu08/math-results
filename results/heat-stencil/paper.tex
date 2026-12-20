@@ -1,0 +1,132 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\title[Stable heat steps and local maxima]{A stable heat scheme without a fixed-stencil generalized local maximum principle}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, constructed the example, drafted the proof and performed a separate AI review.}
+\date{December 19, 2026}
+\begin{abstract}
+We construct an explicit second-order heat scheme with a uniform maximum-norm stability bound for which no fixed-stencil transform, even nonlinear and mesh dependent, gives a generalized local maximum principle. This gives a negative answer to the fixed-stencil version of a question of Brandt. A negative impulse creates a positive plateau of any prescribed grid radius. Decay of the convolution powers lets us end the pulse with a smooth negative profile, forcing an interior maximum of every transform consistent on smooth data.
+\end{abstract}
+\maketitle
+
+\section{Locality and the question}
+Brandt \cite[pp.~685, 687, 717]{Brandt} asked whether stability of a second-order parabolic difference equation suffices for a generalized local maximum principle. The idea is to apply the maximum test to a local expression in the unknown while retaining the sign condition on the original equation. The source describes locality without prescribing a quantitative radius. We consider a uniformly bounded number of grid steps, allowing past and future values and arbitrary dependence on position. Our argument does not address stencils whose radii in grid steps grow without bound.
+
+Use the space-time grid $(ih,mk)$ for integers $i,m$ with $k=7h^2/100$. Write $u^m_i=u(ih,mk)$. Define
+\[
+ (L_hu)^m_i=\frac{(Pu^{m-1})_i-u^m_i}{k},\qquad
+ (Pv)_i=\sum_{j=-3}^3 p_jv_{i-j},
+\]
+where, in order from $-3$ to $3$,
+\begin{equation}\label{stencil}
+ (p_j)=\tfrac1{100}(-1,-1,20,64,20,-1,-1).
+\end{equation}
+A family $\Gamma_h$ maps real grid functions to real grid functions.
+We require the following properties for a fixed integer $R\ge1$.
+\begin{enumerate}
+\item At $(i,m)$ the value of $\Gamma_h u$ depends on $u$ only through entries with index differences at most $R$ in each coordinate.
+\item For each fixed smooth $g$, $\Gamma_h g=g+o(1)$ uniformly at the grid points of each fixed compact set, where $g$ denotes its restriction.
+\item If $(L_hu)^m_i>0$ and $(\Gamma_hu)^m_i>0$, a point within $R$ index steps in each coordinate has strictly larger transformed value.
+\end{enumerate}
+The last condition requires comparison only at positive values. The same radius can bound two different finite radii by taking their maximum. We impose neither monotonicity nor continuity on the maps of stencil data.
+
+\begin{theorem}\label{main}
+The operator $L_h$ approximates $u_{xx}-u_t$ with error $O(h^2)$ on smooth functions and satisfies
+\[
+ \sup_{n\ge0}\|P^n\|_{\ell^\infty(\mathbb Z)\to\ell^\infty(\mathbb Z)}<\infty.
+\]
+No family satisfies the three properties above, even if comparison is required only for sufficiently small meshes on a fixed open cylinder containing $[-1,1]\times[0,1]$.
+\end{theorem}
+
+The power estimate controls forced problems as well. For $L_hu=f$ it bounds $\|u^m\|_\infty$ by a constant times
+$\|u^0\|_\infty+k\sum_{j=1}^m\|f^j\|_\infty$.
+A single negative stencil entry rules out the ordinary positive-type argument. To exclude every fixed local transform, we will need negative entries on arbitrarily long consecutive blocks.
+
+\section{Two properties of the convolution powers}
+Let $K_n=P^n\delta_0$, with $\delta_0$ the unit mass at zero.
+\begin{lemma}\label{stable}
+There is an absolute $C$ such that $\|K_n\|_1\le C$ and
+$\|K_n\|_\infty\le Cn^{-1/2}$ for $n\ge1$.
+\end{lemma}
+\begin{proof}
+The Fourier symbol is
+\[
+ \phi(\theta)=(64+40\cos\theta-2\cos(2\theta)-2\cos(3\theta))/100.
+\]
+It is at least $1/5$. Since $1-\cos(j\theta)\le j^2(1-\cos\theta)$,
+\[
+ 1-\phi(\theta)\ge (40-8-18)(1-\cos\theta)/100 .
+\]
+Thus $\phi(\theta)\le e^{-c\theta^2}$ on $[-\pi,\pi]$ for some $c>0$.
+Fourier inversion applied to $\phi^n$ gives the supremum estimate.
+By Parseval, using $|\phi'(\theta)|\le C|\theta|$,
+\[
+ \sum_i |K_n(i)|^2=O(n^{-1/2}),\qquad
+ \sum_i i^2|K_n(i)|^2=O(n^{1/2}).
+\]
+For the second estimate integrate $n^2|\phi|^{2n-2}|\phi'|^2$ and rescale $\theta$ by $\sqrt n$ for $n\ge2$, absorbing $n=1$ into the constant. Cauchy--Schwarz with weights $1+i^2/n$ now gives the claim since the sum of their reciprocals is $O(\sqrt n)$.
+\end{proof}
+
+\begin{lemma}\label{edge}
+For any integer $J\ge0$, all $K_n(-3n+j)$ with $0\le j\le J$ are strictly negative for every sufficiently large odd $n$.
+\end{lemma}
+\begin{proof}
+The coefficient in question is $(-1/100)^n$ times the coefficient of $z^j$ in
+\[
+ (1+z-20z^2-64z^3-20z^4+z^5+z^6)^n.
+\]
+Writing the base as $1+B(z)$, the latter coefficient equals
+$\sum_{r=0}^j\binom nr[z^j]B(z)^r$.
+It is a polynomial in $n$ with leading term $n^j/j!$ because $B$ has linear coefficient one and zero constant term. The finite list is eventually positive.
+\end{proof}
+
+\section{Construction of a strict subsolution}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The stencil has mass one, vanishing odd moments and second moment $14/100$. Taylor expansion gives the stated consistency since $k=7h^2/100$. Convolution with $K_n$ and Lemma~\ref{stable} prove stability.
+
+Suppose a family with the three properties exists. Fix its radius $R$.
+Write $u_i^m=-mk+w_i^m$. Whenever $w^m\le Pw^{m-1}$ coordinatewise, $L_hu\ge1$ at that level. We will use downward changes at selected times and evolve the resulting data exactly between changes. We never propagate an inequality through the signed operator.
+
+\smallskip\noindent\textit{Creating a plateau.}
+Choose odd $n$ by Lemma~\ref{edge} with $J=14R$. Let $I$ be the indicated block and $i_*$ its midpoint. Choose a finite $M>0$ such that $-M K_n(i)\ge2$ throughout $I$.
+Set $w=0$ before the level $m_0$ nearest time $1/2$, set $w^{m_0}=-M\delta_0$, and iterate $P$ for $n$ steps. At the last of these steps replace the predicted values on $I$ by $2$, keeping the other values. This change is downward. Write $v$ for the resulting finitely supported sequence.
+
+Continue with exact powers of $P$. For $0\le j\le2R$ we have
+\[
+ (P^jv)_i=2\qquad (|i-i_*|\le7R-3j).
+\]
+This follows by induction from the stencil radius and unit mass. Hence at the point $(i_*,m_0+n+R)$ the full input stencil of $\Gamma_h$ agrees with the fixed smooth function $2-t$. The transformed value there tends to $3/2$ as $h\to0$.
+
+\smallskip\noindent\textit{Ending the pulse.}
+Choose a smooth $0\le\psi\le1$ supported in $(-1/2,1/2)$ and equal to one on $[-1/4,1/4]$. Fix $\epsilon>0$ with $\epsilon\|\psi''\|_\infty<1/2$.
+As $\|P^jv\|_\infty\le\|K_j\|_\infty\|v\|_1$, choose a fixed $N>2R$ for which $\|P^Nv\|_\infty\le\epsilon$.
+
+All step counts and amplitudes have now been fixed independently of $h$. By finite propagation the entire pulse through the prediction $P^Nv$ lies in $|ih|<1/4$, $2/5<mk<3/5$ for small $h$. At the time of this prediction replace it by $-\epsilon\psi(ih)$ everywhere. This is a decrease or equality on its support because $\psi=1$ there, and also elsewhere because the prediction vanishes there. Keep this profile thereafter. On subsequent levels consistency gives
+\[
+ L_hu=1-\epsilon\psi''+O(h^2)>0
+\]
+uniformly. Thus strict positivity holds at all grid points, including the three modified levels.
+
+\smallskip\noindent\textit{Taking the maximum.}
+In a fixed collar of the sides and bottom of $[-1,1]\times[0,1]$, all input stencils agree with $-t$ for small $h$. In a collar of the top they agree with $-t-\epsilon\psi$. Consequently the transformed values on the grid inside these collars are bounded above by $o(1)$ uniformly. A maximum on the finite grid in the rectangle is at least one by the plateau. It lies away from the collars, so all its comparison neighbors are in the rectangle. The third property contradicts maximality.
+\end{proof}
+
+The argument uses a strict inequality everywhere, so shifting the point at which the equation is indexed by one time step has no effect. It also works on a fixed larger periodic spatial interval by placing the pulse away from the seam.
+
+\section{Two space dimensions}
+For the two-dimensional heat equation take $P$ in the first coordinate and the centered three-point convolution $Q$ with weights $(7,86,7)/100$ in the second, in one tensor product step. Its second moments give the same ratio $k/h^2$, and the mixed moment vanishes. The kernel is $K_n\otimes Q^n\delta_0$. The second factor is nonnegative of mass one, so the stability and decay bounds persist. It is strictly positive on $[-n,n]$ in grid indices. Choose $n\ge7R$ in Lemma~\ref{edge} and use $I\times[-7R,7R]$ for the downward replacement. The square loses at most three layers on each side per step. A smooth spatial cutoff equal to one on the inner square and supported in $(-1/2,1/2)^2$, with $\epsilon\|\Delta\psi\|_\infty<1/2$, gives the same ending and the same maximum contradiction.
+
+\begin{thebibliography}{9}
+\bibitem{Brandt}
+A. Brandt, \emph{Generalized local maximum principles for finite-difference operators}, Math. Comp. \textbf{27} (1973), 685--718.
+\href{https://doi.org/10.1090/S0025-5718-1973-0329289-6}{doi:10.1090/S0025-5718-1973-0329289-6}.
+\end{thebibliography}
+\end{document}

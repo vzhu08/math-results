@@ -1,0 +1,368 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.92in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Distance one in full Marcinkiewicz block spaces without concavity},
+  pdfauthor={Vincent Zhu},pdfsubject={Question 11.1 of Araujo, Azevedo, Barbosa and Bezerra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\linf}{\ell_\infty}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\dist}{dist}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Distance one without concavity]{Distance one in full Marcinkiewicz block spaces\\ without concavity}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the proofs,
+wrote the paper and formalized the distance theorem in Lean. Separate
+Codex sessions reviewed the arguments.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+For an arbitrary subsequence of evaluations on distinct Banach
+blocks, we determine when a unit vector lies at distance one from
+the domain of absolute summability. Among normalized nondecreasing
+weights the condition is exactly unboundedness. Weak nullity instead
+requires that the ratios of the weight to the index have infimum
+zero. This answers Question~11.1 of Ara\'ujo, Azevedo, Barbosa and
+Bezerra in the original norm. The main construction uses half of
+the available slack at each step. We also give explicit contractions
+exhibiting a complemented isometric copy of $\linf/c_0$ in the
+quotient and distinguish equivalence of weights from equivalence
+of the induced norms.
+\end{abstract}
+\maketitle
+
+\section{The distance problem}
+
+Let $\K=\mathbb R$ or $\mathbb C$, and let $\N=\{1,2,\ldots\}$.
+Take Banach spaces $E_k$ over $\K$ and a nondecreasing weight
+$\ph:\N\cup\{0\}\to[0,\infty)$ with $\ph(0)=0$ and $\ph(1)=1$.
+Use the \emph{full} space $X=M_\ph(E_k)$ of all vectors in the
+product with finite norm
+\begin{equation}\label{norm}
+ \norm{x}_\ph=\sup_{0<|F|<\infty}
+ \frac{1}{\ph(|F|)}\sum_{k\in F}\norm{x_k},\qquad F\subset\N .
+\end{equation}
+Singletons control each coordinate, so completeness follows by
+passing to coordinate limits in every finite sum. Single-block
+vectors have their original norms.
+
+For any injection $\nu:\N\to\N$ and any norm-one functionals
+$\xi_i\in E_{\nu(i)}^*$ put
+\[
+ f_i(x)=\xi_i(x_{\nu(i)}),\qquad
+ D=\Big\{x\in X:\sum_{i=1}^\infty |f_i(x)|<\infty\Big\}.
+\]
+The injection can include passage to any prescribed subsequence.
+A normalized weak-star null sequence is called strongly normal if
+its summability domain is dense \cite{AABB}.
+
+\begin{theorem}\label{main}
+For every such choice of blocks, injection and functionals,
+\begin{enumerate}
+\item a unit vector $z\in X$ with $\dist(z,D)=1$ exists if and only
+if $\ph$ is unbounded,
+\item the $f_i$ have norm one and are weakly null if and only if
+$\inf_{n\ge1}\ph(n)/n=0$.
+\end{enumerate}
+In particular every unbounded sublinear weight gives the distance-one
+conclusion and a weakly null sequence with no strongly normal subsequence.
+\end{theorem}
+
+Ara\'ujo, Azevedo, Barbosa and Bezerra \cite[Theorem 3.3]{AABB}
+proved the conclusion for concave weights with $\ph(n)\to\infty$
+and $\ph(n)/n\to0$. Their witness uses the successive increments
+of $\ph$. Large upward jumps can make these increments unsuitable
+even for the singleton constraints in \eqref{norm}. Their
+Question~11.1 asks what survives without concavity.
+
+The proof replaces these increments by a nonincreasing sequence
+computed one term at a time. The construction applies even if
+$\ph(n)/n$ only has a subsequence tending to zero. It also explains
+why passing to an equivalent norm can be avoided.
+
+\section{A sequence with almost maximal averages}
+
+Call a positive nonincreasing sequence $d$ suitable if
+$\sum_{i=1}^n d_i\le\ph(n)$ for all $n$ and there are consecutive
+finite nonempty intervals $I_j$ partitioning $\N$ in order with
+\begin{equation}\label{sat}
+ \frac{\sum_{i\in I_j}d_i}{\ph(|I_j|)}\longrightarrow 1 .
+\end{equation}
+Monotonicity gives $\sum_{i\in F}d_i\le\ph(|F|)$ for any finite $F$,
+since its $k$th smallest index is at least $k$.
+
+\begin{lemma}\label{greedy}
+Every unbounded weight as above has a suitable sequence.
+\end{lemma}
+\begin{proof}
+Put $c=\inf_{n\ge1}\ph(n)/n$. First suppose $c=0$. Start with
+$S_0=0$, $d_0=1$ and use the recursion
+\begin{equation}\label{half}
+ d_n=\min\left\{d_{n-1},\frac{\ph(n)-S_{n-1}}2\right\},
+ \qquad S_n=S_{n-1}+d_n .
+\end{equation}
+The initial slack is positive. At each step at most half the slack
+is spent, so $S_n<\ph(n)\le\ph(n+1)$ and $0<d_n\le d_{n-1}$.
+There must be infinitely many strict drops $d_n<d_{n-1}$, since
+otherwise the positive eventual constant would bound
+$\ph(n)/n\ge S_n/n\ge d_n$ away from zero. At every drop,
+\begin{equation}\label{contact}
+ \ph(n)-S_n=d_n\le1.
+\end{equation}
+Starting at $n_0=0$, select successive drop indices $n_j>n_{j-1}$
+so far out that $\ph(n_j)\ge 2^j(1+\ph(n_{j-1}))$. For the integer
+interval $I_j=(n_{j-1},n_j]$, monotonicity and \eqref{contact} give
+\[
+ 1\ \ge\ \frac{S_{n_j}-S_{n_{j-1}}}{\ph(|I_j|)}
+ \ \ge\ 1-\frac{1+\ph(n_{j-1})}{\ph(n_j)}
+ \ \ge\ 1-2^{-j}.
+\]
+
+If $c>0$, set $d_i=c$. Choose integer lengths $m_j\ge1$ with
+$c m_j/\ph(m_j)\to1$, possible by the definition of $c$. Use
+consecutive intervals of these lengths. The lengths may stay bounded.
+\end{proof}
+
+\section{The witness and the quotient}
+
+\begin{theorem}\label{split}
+For every unbounded weight, there are contractions
+$T:\linf\to X$ and $R:X\to\linf$ such that
+\[
+ T(c_0)\subset\overline D,\qquad R(\overline D)\subset c_0,\qquad
+ (RT-\mathrm{Id})(\linf)\subset c_0 .
+\]
+Consequently $X/\overline D$ contains a $1$-complemented isometric
+copy of $\linf/c_0$.
+\end{theorem}
+\begin{proof}
+Use $d$ and $I_j$ from Lemma~\ref{greedy}. For each $i$ choose a
+unit vector $y_i\in E_{\nu(i)}$ with
+$1-2^{-i}\le\xi_i(y_i)\le1$ real, rotating an approximate norming
+vector if necessary. Define
+\[
+ (Ta)_{\nu(i)}=a_j d_i y_i\quad (i\in I_j),\qquad
+ (Rx)_j=\frac{1}{\ph(|I_j|)}\sum_{i\in I_j} f_i(x),
+\]
+and set the unselected coordinates of $Ta$ to zero. For $F$ of
+size $m$, the sum of block norms of $Ta$ over $F$ is at most
+$\norm{a}_\infty\sum_{i=1}^m d_i$. Thus $T$ is contractive.
+Equation~\eqref{norm} gives the same bound for the operator norm
+of $R$. Truncating a null sequence shows $T(c_0)\subset\overline D$.
+For $x\in D$ the sums of $|f_i(x)|$ on $I_j$ tend to zero and
+$\ph(|I_j|)\ge1$. Continuity gives the assertion on $\overline D$.
+
+The operator $RT$ is diagonal with $j$th entry between
+\[
+ (1-2^{-\min I_j})\frac{\sum_{i\in I_j}d_i}{\ph(|I_j|)}
+ \quad\text{and}\quad 1.
+\]
+These entries tend to one by \eqref{sat}. Thus the induced quotient
+contractions satisfy $\overline R\,\overline T=\mathrm{Id}$.
+It follows that $\overline T$ is an isometry and
+$\overline T\,\overline R$ is a norm-one projection onto its range.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+When $\ph$ is unbounded take $z=T\mathbf 1$, where $\mathbf 1$ is
+the constant sequence of ones. Since its distance to $c_0$ is one,
+\[
+ 1=\norm{\overline T[\mathbf 1]}=\dist(z,D)\le\norm{z}_\ph\le1 .
+\]
+For bounded $\ph$, every partial sum of $|f_i(x)|$ is at most
+$\norm{x}_\ph\sup_n\ph(n)$, so $D=X$.
+
+Testing each $f_i$ on single-block vectors gives norm one.
+For distinct $i_1,\ldots,i_m$ and unit scalars $\theta_j$ we have
+\[
+ \left\|\sum_{j=1}^m\theta_j f_{i_j}\right\|\le\ph(m).
+\]
+If $x^{**}\in X^{**}$ has $|x^{**}(f_i)|\ge\delta>0$ infinitely
+often, choose $m$ such indices and align phases. Then
+$m\delta\le\norm{x^{**}}\ph(m)$ for all $m$, impossible when
+$\inf_m\ph(m)/m=0$. If that infimum is $c>0$, the vector with
+blocks $y_i$ at $\nu(i)$ and zero elsewhere has norm at most $1/c$.
+Its evaluations tend to one, ruling out even weak-star convergence
+to zero. The arguments apply to each subsequence.
+\end{proof}
+
+\subsection*{Relation to the scalar space}
+There is also a direct identification of the whole quotient.
+Write $Y=M_\ph(\K)$ and $Y_0=\overline{c_{00}}$ in $Y$.
+The evaluation map $A:X\to Y$, $Ax=(f_i(x))_i$, is contractive.
+With the $y_i$ above, let $L:Y\to X$ put $a_i y_i$ at $\nu(i)$
+and zero elsewhere. This is an isometry by taking finite sets of
+selected blocks. We have
+\[
+ A(D)\subset\ell_1\subset Y_0,\qquad
+ L(Y_0)\subset\overline D .
+\]
+Here $\norm{a}_\ph\le\norm{a}_1$ for $a\in\ell_1$.
+For every $x\in X$, the evaluations of $x-LAx$ are bounded in
+absolute value by $2^{-i}\norm{x}_\ph$, hence $x-LAx\in D$.
+Similarly $a-ALa\in\ell_1$ for $a\in Y$. Thus the induced
+contractions are inverse isometries
+\[
+ X/\overline D\ \cong\ Y/Y_0 .
+\]
+
+Kami\'nska and Lee \cite[Section 3]{KL} study the order continuous
+part and $M$-ideals of scalar Marcinkiewicz sequence spaces.
+Plichko and W\'ojtowicz \cite[Theorems 4 and 5]{PW} give abstract
+criteria for isometric complemented copies of $\linf/c_0$ in real
+Banach lattice quotients. Their Corollary~9 treats scalar
+Marcinkiewicz function spaces on $(0,1)$. The present argument gives
+the two maps on the original spaces explicitly. In particular it
+constructs a unit representative for the required coset with no
+assumption of norm attainment by the block functionals.
+
+\section{Equivalent weights and equivalent norms}
+
+Two weights are equivalent if their ratios at all positive integers
+are bounded above and away from zero. For the next result define
+\[
+ \psi(0)=0,\qquad
+ \psi(n)=n\min_{1\le j\le n}\frac{\ph(j)}j,\qquad
+ C=\sup_{1\le j\le n}\frac{j\ph(n)}{n\ph(j)} ,
+\]
+where the supremum ranges over all positive pairs $j\le n$.
+Write $\widehat\psi$ for the least nondecreasing concave majorant
+of $\psi$ on the nonnegative integers. Concavity here means that
+the successive increments are nonincreasing.
+
+\begin{proposition}\label{norms}
+The following statements hold.
+\begin{enumerate}
+\item $\norm{x}_\ph=\norm{x}_\psi$ for every block vector.
+\item $\psi\le\widehat\psi\le2\psi$ and $\widehat\psi(1)=1$.
+Consequently
+$\norm{x}_{\widehat\psi}\le\norm{x}_\ph\le2\norm{x}_{\widehat\psi}$.
+\item A concave weight equivalent to $\ph$ exists exactly when
+$C<\infty$. A concave weight giving the identical scalar norm
+exists exactly when $\psi$ is concave.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We have $\psi\le\ph$. For a fixed set of $n$ blocks the average of
+all its norms is at most the average of its $j$ largest norms.
+The latter is at most $\norm{x}_\ph\ph(j)/j$. Minimize over $j$
+to get the reverse norm inequality.
+
+The ratio $\psi(n)/n$ is nonincreasing, and $\psi$ is nondecreasing
+since $\psi(n+1)$ is the smaller of $\ph(n+1)$ and
+$(n+1)\psi(n)/n$ for $n\ge1$. For each $k\ge1$ the line
+$t\mapsto\psi(k)(1+t/k)$ majorizes $\psi$ by these two properties.
+The line $t\mapsto t$ does too. The pointwise infimum of all
+nondecreasing concave majorants is again nondecreasing and concave,
+as follows by applying the concavity inequality before taking infima.
+These lines give both the bound at $t=k$ and normalization at zero
+and one. This is the usual concave majorant argument for a
+quasiconcave weight, compare \cite[Lemma 3.3]{KL}.
+
+If $\ph$ is comparable to a concave weight $\lambda$,
+then $\lambda(n)/n$ is nonincreasing, which gives $C<\infty$.
+Conversely $\ph(n)/\psi(n)\le C$, so $\widehat\psi$ works.
+Finally the scalar indicator of $n$ coordinates has norm
+$n/\psi(n)$ by monotonicity of $\psi$ and of $n/\psi(n)$.
+For a concave weight $\lambda$ this gives $n/\lambda(n)$.
+Equality of the norms therefore forces $\lambda=\psi$.
+\end{proof}
+
+For an unbounded $\ph$, $\psi$ is also unbounded. Given $M>0$,
+choose $J$ with $\ph(J)>M$. In the minimum defining $\psi(n)$,
+terms with $j\ge J$ exceed $M$ and the finitely many earlier terms
+grow linearly in $n$. Moreover $\psi(n)/n$ decreases to $c$ from
+Lemma~\ref{greedy}. Thus if $c=0$, $\widehat\psi$ is unbounded
+and sublinear, as required in \cite[Definition 3.1]{AABB}.
+
+\subsection*{Two examples}
+Let $a_k=2^{2^k}$ for $k\ge0$. Put $\ph(n)=a_k$ for
+$a_k^4\le n<a_{k+1}^4$, and $\ph(n)=1$ for $1\le n<a_0^4$.
+This weight is sublinear since $\ph(n)/n\le a_k^{-3}$ on the
+$k$th interval. The jumps have unbounded ratios, so $C=\infty$
+by taking $j=n-1$ at the jumps. The recursion \eqref{half}
+works in this original norm.
+
+The factor two for norm comparison cannot be decreased uniformly.
+Fix an integer $N\ge2$ and use
+\[
+ \ph(n)=
+ \begin{cases}
+  1&1\le n\le N,\\
+  n/N&N<n\le N^2,\\
+  \sqrt n& n>N^2 .
+ \end{cases}
+\]
+Here $\psi=\ph$. If a concave weight $\lambda$ gives an equivalent
+scalar norm, the indicator calculation gives
+\[
+ 0<a=\inf_{n\ge1}\frac{\lambda(n)}{\ph(n)}
+ \le b=\sup_{n\ge1}\frac{\lambda(n)}{\ph(n)}<\infty .
+\]
+The product of the norms of the identity in the two directions is
+$b/a$, with the upper bounds from the definitions and lower bounds
+from indicators. By the chord between $1$ and $N^2$,
+\[
+ b\ge\lambda(N)\ge a\left(1+\frac{(N-1)^2}{N^2-1}\right)
+   =a\frac{2N}{N+1}.
+\]
+Letting $N$ grow gives the assertion.
+
+\subsection*{Weights with downward jumps}
+If $\ph$ is allowed to oscillate, keep $\ph(0)=0$, $\ph(1)=1$
+and $\ph(n)\ge1$ for positive $n$. Set
+$\ph_*(n)=\inf_{k\ge n}\ph(k)$. For a set of $n$ coordinates,
+extend it to $k$ coordinates. Its original sum is at most
+$\ph(k)\norm{x}_\ph$ for every $k\ge n$. Taking the infimum
+proves $\norm{x}_{\ph_*}=\norm{x}_\ph$. Thus distance one holds
+exactly when $\ph(n)\to\infty$. The weak nullity test still
+uses $\inf_{n\ge1}\ph(n)/n$, since that infimum is unchanged by
+the replacement.
+
+\section{Formal verification and scope}
+
+The accompanying Lean project proves Theorem~\ref{main}(1) over
+real or complex normed blocks. It uses a zero-based index for the
+blocks, an arbitrary injection and norm-one continuous linear
+functionals. The block norm on vectors with a finite bound is the
+infimum of all constants bounding every finite sum in \eqref{norm}.
+Every vector to which the proof applies the norm has such a bound.
+The distance uses the infimum over the actual summability domain.
+
+The formal proof requests a finite set arbitrarily far along the
+sequence with normalized mass arbitrarily close to one. This weaker
+form of \eqref{sat} suffices by summability of the errors. The
+simultaneous interval construction, the quotient statements,
+weak nullity and the weight comparisons have written proofs.
+The result concerns the full normed product. In the closure of the
+finite sequences, vectors of finite support already give a dense
+subset of the summability domain.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AABB} G. Ara\'ujo, M. Azevedo, A. Barbosa and F. D. M. Bezerra,
+On the problem of \'Sliwa on normal sequences: Normal sequences without
+strongly normal subsequences,
+\href{https://arxiv.org/abs/2612.17760v1}{arXiv:2612.17760v1} (2026).
+\bibitem{KL} A. Kami\'nska and H. J. Lee,
+M-ideal properties in Marcinkiewicz spaces,
+Comment. Math. (Prace Mat.), special issue in honor of J. Musielak
+(2004), 123--144.
+\bibitem{PW} A. Plichko and M. W\'ojtowicz,
+Copies of $c_0(\Gamma)$ and $\ell_\infty(\Gamma)/c_0(\Gamma)$
+in quotients of Banach spaces with applications to Orlicz and
+Marcinkiewicz spaces,
+\href{https://doi.org/10.1016/S0019-3577(07)80021-8}{Indag. Math. (N.S.)
+\textbf{18} (2007), 251--268}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.92in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp bounds for small-coefficient witnesses of normal sequences},
+ pdfauthor={Vincent Zhu},pdfsubject={Banach spaces and summability domains}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\dist}{dist}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Small-coefficient witnesses]{Sharp bounds for small-coefficient\\
+witnesses of normal sequences}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the proofs,
+wrote the paper and formalized the abstract normed-space criterion in Lean.
+Separate Codex sessions reviewed the mathematics.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+We characterize the prescribed normal sequences for which every subsequence
+admits the bounded combinations of Ara\'ujo, Azevedo, Barbosa and Bezerra.
+The best asymptotic evaluation at a fixed vector is its distance in the
+bidual to the absolute summability domain. For canonical predual evaluations
+this equals the original distance. In general the two can differ by an
+arbitrarily large factor, simultaneously on every subsequence. We also obtain
+a formula at each finite coefficient bound and a simultaneous criterion
+for all finite summability exponents.
+\end{abstract}
+\maketitle
+
+\section{The witness problem}
+
+Let $E$ be a real or complex Banach space, $J:E\to E^{**}$ the canonical
+embedding and $(f_n)$ a sequence in $E^*$. The sequence is \emph{normal}
+if it is normalized and weak-star null. For an infinite $B\subseteq\N$ write
+\[
+ D_B=\Bigl\{x\in E:\sum_{n\in B}|f_n(x)|<\infty\Bigr\},\qquad
+ G_B=\Bigl\{u\in E^{**}:\sum_{n\in B}|u(f_n)|<\infty\Bigr\}.
+\]
+A normal sequence restricted to $B$ is \emph{strongly normal} if $D_B$
+is dense in $E$. For a finitely supported scalar row $a$ on $B$, let
+$Ta=\sum_{n\in B}a_nf_n$. In this notation the obstruction in
+\cite[Lemma~2.1]{AABB} is
+\begin{equation}\label{old}
+ \limsup_m |(Ta_m)(z)|\le \dist(z,D_B)
+ \quad\text{if}\quad \norm{Ta_m}\le1,\quad\norm{a_m}_\infty\to0 .
+\end{equation}
+A \emph{witness} consists of rows as above and one fixed $z\in E$ for which
+the left side is positive. A common finite positive bound in place of one
+is equivalent by rescaling. Question~11.3 of \cite{AABB} asks for conditions
+guaranteeing such a witness on every subsequence. The vector may depend on $B$.
+
+\begin{theorem}\label{main}
+For every sequence in $E^*$, every infinite $B$ and every $z\in E$,
+\begin{equation}\label{exact}
+ \max_{(a_m)}\limsup_m |(Ta_m)(z)|=\dist(Jz,G_B),
+\end{equation}
+where the rows satisfy the two conditions in \eqref{old}. The maximum
+can be realized with a limit and $\norm{a_m}_\infty\le1/m$.
+Consequently the answer to Question~11.3 is the condition
+\[
+ J(E)\not\subseteq\overline{G_B}^{\,\norm{\cdot}}
+      \qquad\text{for every infinite }B\subseteq\N .
+\]
+\end{theorem}
+
+The condition tests a closure of a linear space, without quantifying over
+arrays of coefficients. It is enough to test whether $G_B$ fails to
+approximate one canonical vector. Since $J(D_B)\subseteq G_B$, the new
+right side is bounded by the one in \eqref{old}.
+
+\paragraph{Related work.}
+Ara\'ujo et al.\ \cite[Section~2]{AABB} give the upper bound in
+\eqref{old}, its finite-exponent version and a separation argument.
+\'Sliwa \cite[Theorem~9]{Sliwa} characterizes the existence of a strongly
+normal subsequence by selection and quotient conditions. In particular,
+that problem permits a further extraction. See also
+\cite[Lemmas~2.2--2.4]{Spectra} for weak-star bases and canonical bidual
+arguments. We keep the prescribed subsequence, the vector and the coefficient
+bound fixed. Our proof uses the classical Hahn--Banach theorem on a graph.
+The new point is the resulting optimal value for these witnesses and how
+it compares with distance in the original space.
+
+\section{A dual formula for a bounded row}
+
+Let $1\le p<\infty$ and let $p'$ be the conjugate exponent, with $p'=\infty$
+when $p=1$. Write $G_{B,p}=\{u\in E^{**}:(u(f_n))_{n\in B}\in\ell_p(B)\}$.
+For $t>0$ put
+\[
+ M_{p,t}(z)=\sup\{|(Ta)(z)|:a\in c_{00}(B),\
+                 \norm{Ta}\le1,\ \norm{a}_{p'}\le t\}.
+\]
+This number is at most $\norm z$ even when the original sequence is unbounded.
+
+\begin{proposition}\label{finite}
+For every $p,t,z$ as above,
+\begin{equation}\label{finiteeq}
+ M_{p,t}(z)=\min_{u\in G_{B,p}}
+ \left(\norm{Jz-u}+t\,\norm{(u(f_n))_{n\in B}}_p\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each feasible row and $u\in G_{B,p}$, split $Jz=(Jz-u)+u$.
+The triangle inequality and H\"older's inequality give the upper bound
+by the expression on the right.
+
+For the reverse bound give $R=c_{00}(B)$ the $\ell_{p'}$ norm and
+$E^*\times R$ the maximum norm. On the linear subspace
+\[
+ \{(Ta,a/t):a\in R\}
+\]
+the functional $(Ta,a/t)\mapsto (Ta)(z)$ has norm exactly $M_{p,t}(z)$.
+This is the unit ball definition of the norm. The second coordinate
+identifies the row, and no continuity of $T$ on $R$ is assumed.
+Extend the functional without increasing its norm by Hahn--Banach.
+Write the extension as $H(v,b)=h(v)+g(b)$, where $h\in E^{**}$ and
+$g\in R^*$. We have
+\[
+ \norm h+\norm g=\norm H=M_{p,t}(z).
+\]
+Indeed, one inequality follows from the triangle inequality. For the other,
+take near norming vectors in the two unit balls separately and adjust their
+phases to have nonnegative real evaluations. Their pair has norm at most one.
+
+Let $u=Jz-h$. Evaluating on the graph gives $u(Ta)=g(a)/t$ and hence
+$u(f_n)=g(e_n)/t$. Finite-dimensional duality on each finite set of
+coordinates gives
+\[
+ \norm g=\sup_{I\subseteq B,\ I\ {\rm finite}}
+     \left(\sum_{n\in I}|g(e_n)|^p\right)^{1/p}.
+\]
+All rows have finite support, so taking the supremum here loses nothing,
+including when $p=1$. Thus $u\in G_{B,p}$ and the expression in
+\eqref{finiteeq} at $u$ equals $\norm H$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each $p$, Proposition~\ref{finite} gives
+\begin{equation}\label{limit}
+ \lim_{t\downarrow0}M_{p,t}(z)=\dist(Jz,G_{B,p}).
+\end{equation}
+The right side is a lower bound for every $t$. For the upper bound first
+fix $u\in G_{B,p}$ and let $t$ decrease to zero, then take the infimum
+over $u$. For rows with $\norm{Ta_m}\le1$ and $\norm{a_m}_{p'}\to0$, every
+fixed $t$ eventually bounds the coefficient norms. Thus \eqref{limit}
+bounds the limsup of evaluations. Conversely, choose a feasible row for
+$t=1/m$ within $1/m$ of the supremum. Its absolute evaluation converges to
+the right side. This proves the assertion at $p=1$ and its analogue for
+each finite $p$. Finally, a point has positive distance from a subspace
+exactly when it lies outside its norm closure.
+\end{proof}
+
+\begin{corollary}\label{all}
+If $\norm{a_m}_{p'}\to0$ is required simultaneously for all $1\le p<\infty$,
+the maximum in \eqref{exact} becomes
+\[
+ \dist\Bigl(Jz,\bigcup_{1\le p<\infty}G_{B,p}\Bigr).
+\]
+\end{corollary}
+\begin{proof}
+Each separate distance bounds the limsup from above. For the reverse
+inequality choose row $m$ within $1/m$ of the supremum for $p=m$, $t=1/m$.
+By \eqref{finiteeq} its absolute evaluation is at least the displayed
+distance minus $1/m$. For fixed $p$ and $m\ge p$, the $\ell_{p'}$ norm of
+this row is bounded by its $\ell_{m'}$ norm, at most $1/m$.
+\end{proof}
+
+\section{When the primal distance works}
+
+Suppose $P:E^{**}\to E$ is bounded and linear, $PJ$ is the identity and
+$f_n(Pu)=u(f_n)$ for all $n\in B$ and $u\in E^{**}$. Then $P(G_B)\subseteq D_B$
+and
+\[
+ \dist(Jz,G_B)\le \dist(z,D_B)\le \norm P\,\dist(Jz,G_B).
+\]
+The second inequality follows by applying $P$ to $Jz-u$. In particular
+the distances agree if $P$ is contractive.
+
+\begin{corollary}
+Suppose $E=Y^*$ isometrically and $f_n=J_Y y_n$ with $y_n\in Y$.
+For every $B$ and $z$ the optimum in \eqref{exact} equals $\dist(z,D_B)$.
+For a normal sequence of this form, every subsequence admits witnesses if
+and only if no subsequence is strongly normal.
+\end{corollary}
+\begin{proof}
+Set $(Pu)(y)=u(J_Yy)$ for $u\in Y^{***}$. This is a contractive left
+inverse with the required evaluation property. Apply Theorem~\ref{main}
+and the definition of strong normality.
+\end{proof}
+
+\section{An arbitrarily large discrepancy on every subsequence}
+
+\begin{proposition}\label{example}
+For every $0<\delta<1$ there are a Banach space $E$ and a normalized weakly null
+sequence such that for every infinite $B$
+\[
+ \sup_{\norm z\le1}\dist(z,D_B)=1,\qquad
+ \sup_{\norm z\le1}\dist(Jz,G_B)=\delta .
+\]
+The two suprema are attained at a common vector $z_B$.
+\end{proposition}
+\begin{proof}
+Let $\Gamma$ be the collection of infinite subsets of $\N$. Put
+$V=\K\oplus_\infty c_0$ and $E=\ell_1(\Gamma;V)$. Write a vector as
+$y=((t_C,x_C))_{C\in\Gamma}$. Let $w_n(C)=1/j$ when $n$ is the $j$th
+element of $C$ and zero when $n\notin C$. Define
+\[
+ f_n(y)=\sum_{C\in\Gamma}w_n(C)
+              \bigl(\delta t_C+(1-\delta)x_C(n)\bigr).
+\]
+These functionals have norm at most one. Take $C$ beginning at $n$
+and use the vector supported at $C$ with value $(1,e_n)$ to get equality.
+In fact the sequence is weakly null. For every set of $m$ indices the sum
+of their weights at each $C$ is at most $H_m=\sum_{j=1}^m1/j$, by distinctness
+of the ranks. Thus every sum of those functionals with unimodular coefficients
+has norm at most $H_m$. If $|u(f_n)|\ge\varepsilon>0$ infinitely often for
+$u\in E^{**}$, choosing phases on $m$ such indices gives
+$m\varepsilon\le\norm u H_m$, a contradiction.
+
+Fix $B=\{b_1<b_2<\cdots\}$. Put
+$v_m=H_m^{-1}\sum_{j=1}^m f_{b_j}$. For each $C$,
+$\sum_{j=1}^m w_{b_j}(C)\le H_m$, since the ranks of the selected elements
+in $C$ are distinct. Thus $\norm{v_m}\le1$ and the maximum coefficient
+tends to zero. For $z_B$ supported at $B$ with value $(1,0)$ we have
+$v_m(z_B)=\delta$. Theorem~\ref{main} gives $\dist(Jz_B,G_B)\ge\delta$.
+
+For the original distance, if $y\in D_B$ then $v_m(y)\to0$ by absolute
+summability. The entire contribution of the $x_C$ coordinates also tends
+to zero. For each $C$ this follows by truncating $x_C\in c_0$ and using
+the harmonic bound above. The tails in $C$ are uniformly controlled by
+the summable family of norms. Therefore the functionals on $\ell_1(\Gamma)$
+given by
+\[
+ L_m(t)=H_m^{-1}\sum_C t_C\sum_{j=1}^m w_{b_j}(C)
+\]
+satisfy $L_m(t)\to0$ for this $y$, since $\delta>0$. They have norm at most
+one and $L_m(e_B)=1$. Hence $\norm{z_B-y}\ge\norm{e_B-t}_1\ge1$
+by passing to the limit. Taking $y=0$ gives equality in the distance.
+
+Finally we bound the bidual distance for every vector. First take $y$ with
+finite support in $C$ and every $x_C$ finitely supported. Write
+$i_C:V\to E$ for the coordinate inclusion. In
+$V^{**}=\K\oplus_\infty\ell_\infty$ set
+\[
+ u_C=\bigl((1-\delta)t_C,\ x_C-\delta t_C\mathbf 1\bigr),
+ \qquad u=\sum_C i_C^{**}u_C .
+\]
+The sum is finite. The scalar terms cancel in $u(f_n)$, leaving
+$(1-\delta)\sum_C w_n(C)x_C(n)$, which is finitely supported in $n$.
+Thus $u\in G_B$ and
+\[
+ \norm{Jy-u}\le\sum_C\norm{J_V(t_C,x_C)-u_C}
+           =\delta\sum_C|t_C|\le\delta\norm y .
+\]
+Density and continuity of distance give the same bound for all $y$.
+\end{proof}
+
+The harmonic weights come from K\k{a}kol \cite{Kakol}, see also
+\cite[Section~5]{AABB}.
+The extra $c_0$ component permits a constant tail in the bidual, and this is
+what reduces the optimal evaluation. The example gives a strict quantitative
+gap. It leaves open here whether non-density of all the $D_B$ alone always
+forces witnesses on every subsequence.
+
+\paragraph{Verification scope.}
+The Lean project works with arbitrary normed coefficient and target spaces,
+a linear map $T:R\to X$ and $w\in X^*$. Its domain consists of $u\in X^*$
+for which $uT$ is bounded. It proves the graph extension and the equivalence
+between a lower distance bound $d$ and the existence, for every $0\le b<d$
+and every $t>0$, of a row with $\norm{Ta}\le1$, $\norm a\le t$ and
+$|w(Ta)|>b$. It also proves the positive-threshold criterion. Taking
+$X=E^*$, $w=Jz$ and the finite row space gives the application above.
+The identification with $\ell_p$, the sum of the two dual norms, the
+limiting arguments, the projection and the example have written proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AABB} G. Ara\'ujo, M. Azevedo, A. Barbosa and F. D. M. Bezerra,
+On the problem of \'Sliwa on normal sequences: Normal sequences without
+strongly normal subsequences,
+\href{https://arxiv.org/abs/2612.17760v1}{arXiv:2612.17760v1} (2026).
+\bibitem{Kakol} J. K\k{a}kol, Normal sequences without strongly normal subsequences,
+\href{https://arxiv.org/abs/2609.17432v1}{arXiv:2609.17432v1} (2026).
+\bibitem{Sliwa} W. \'Sliwa,
+Reflexivity of Grothendieck spaces and strongly normal sequences,
+\href{https://arxiv.org/abs/2610.12787v1}{arXiv:2610.12787v1} (2026).
+\bibitem{Spectra} W. \'Sliwa,
+Selection spectra and sharp perturbations of normal sequences,
+\href{https://arxiv.org/abs/2610.38853v2}{arXiv:2610.38853v2} (2026).
+\end{thebibliography}
+\end{document}

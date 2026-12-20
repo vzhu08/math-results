@@ -1,0 +1,262 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The shift is extremal for the Wiener coefficient of triangular contractions},
+  pdfauthor={Vincent Zhu},pdfsubject={A solution to Pokhriyal's Question 7.7}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\title[The Wiener coefficient of triangular contractions]{The shift is extremal for the Wiener coefficient\\ of triangular contractions}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the argument,
+wrote this manuscript and formalized the proof in Lean. A separate Codex
+session checked the mathematical argument.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+We determine the largest absolute normalized trace pairing of an upper
+triangular contraction of prescribed trace modulus with a strictly upper
+triangular contraction. The nilpotent shift attains the maximum in every
+dimension. A scalar recurrence with a unique positive solution gives the
+value at each interior trace in dimension at least two. The proof compares the energies of successive
+tails after removing diagonal projections from two orthonormal systems.
+The maximizing scalar profile supplies exactly the weights needed for
+this comparison.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $\mathcal T_n$ and $\mathcal T_n^0$ for the upper triangular and
+strictly upper triangular complex $n$ by $n$ matrices. All matrix norms
+are operator norms on Euclidean space. Put $\tau_n=\Tr/n$. For $0\le a\le1$
+the sharp Wiener coefficient is
+\[
+ c_n(a)=\sup\bigl\{|\tau_n(XT^*)|:
+ X\in\mathcal T_n,\ T\in\mathcal T_n^0,\
+ \norm{X},\norm{T}\le1,\ |\tau_n(X)|=a\bigr\}.
+\]
+This coefficient occurs in noncommutative Bohr inequalities. Pokhriyal
+\cite[Theorem 7.1]{P} computed it in dimensions two and three, where the
+matrix $S$ with $S_{i,i+1}=1$ and all other entries zero is optimal for $T$.
+Question 7.7 of \cite{P} asks whether this remains true and requests the
+value in higher dimensions.
+
+For a fixed diagonal $0\le t_i<1$, compression to two coordinates
+bounds $|X_{i,i+1}|$ by $\sqrt{1-t_i^2}\sqrt{1-t_{i+1}^2}$. The model
+matrix in \cite[(1.1), Theorem 1.1]{R} attains all these bounds together. The difficulty is that $T$ may also use
+entries farther above the diagonal. An estimate of those entries one at a
+time loses the constraint that $T$ contracts every vector. We use that
+constraint on nested coordinate subspaces.
+
+\begin{theorem}\label{main}
+For every $n\ge1$ and $0\le a\le1$, the supremum is attained with $T=S$,
+and
+\begin{equation}\label{value}
+ n c_n(a)=\max_{\substack{\sum_{i=1}^n t_i=na\\ t_i,d_i\ge0,\ t_i^2+d_i^2=1}} F(d),
+ \qquad F(d)=\sum_{i=1}^{n-1}d_i d_{i+1}.
+\end{equation}
+In particular $c_1(a)=0$, $c_n(0)=(n-1)/n$ and $c_n(1)=0$.
+
+For $n\ge2$ and $0<a<1$, there is exactly one solution with $\lambda>0$
+and $t_i,d_i>0$ for $1\le i\le n$ to
+\begin{equation}\label{rec}
+ \begin{gathered}
+ d_0=d_{n+1}=0,\qquad \sum_{i=1}^n t_i=na,\qquad t_i^2+d_i^2=1,\\
+ t_i(d_{i-1}+d_{i+1})=\lambda d_i \qquad (1\le i\le n).
+ \end{gathered}
+\end{equation}
+For this solution $c_n(a)=F(d)/n$.
+\end{theorem}
+
+\section{The matrix comparison}
+Let $X,T$ satisfy the conditions in the definition of $c_n(a)$. Set
+$z_i=|X_{ii}|$ and $E_i=\sqrt{1-z_i^2}$. Inner products are
+conjugate-linear in the first variable.
+
+\begin{lemma}\label{weights}
+If $0<w_1\le\cdots\le w_{n-1}$, then
+\begin{equation}\label{weighted}
+ 2|\Tr(XT^*)|
+ \le\sum_{i=1}^{n-1}\left(\frac{E_i^2}{w_i}+w_i E_{i+1}^2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In $\mathbb C^n\oplus\mathbb C^n$ form two orthonormal systems
+\[
+ u_i=(e_i,0),\qquad v_j=(Xe_j,(I-X^*X)^{1/2}e_j).
+\]
+The Gram matrix of the $v_j$ is $X^*X+(I-X^*X)=I$, and
+$\ip{u_i}{v_j}=X_{ij}$. Remove the projections onto matched vectors
+by setting
+\[
+ U_i=u_i-\overline{X_{ii}}v_i,\qquad V_j=v_j-X_{jj}u_j.
+\]
+Both $\norm{U_i}$ and $\norm{V_i}$ equal $E_i$. For $i<j$ we still have
+$\ip{U_i}{V_j}=X_{ij}$. Indeed the two terms with one projection vanish
+by orthogonality, and the term with two contains $\overline{X_{ji}}=0$.
+
+Put $H_i=\sum_j\overline{T_{ij}}V_j$. Strict triangularity gives
+$\Tr(XT^*)=\sum_{i=1}^{n-1}\ip{U_i}{H_i}$. For $1\le k<n$ we have
+\begin{equation}\label{tails}
+ \sum_{i=k}^{n-1}\norm{H_i}^2 \le \sum_{j=k+1}^n E_j^2.
+\end{equation}
+To see this, replace $V_1,\ldots,V_k$ by zero. The outputs $H_i$ with
+$i\ge k$ are unchanged. Apply the contraction $\overline T$ to each
+coordinate of the truncated input and sum the resulting inequalities.
+Discarding the rows before $k$ gives \eqref{tails}.
+
+Set $w_0=0$. Multiply \eqref{tails} by $w_k-w_{k-1}$ and sum in $k$.
+Input $j$ appears for $k<j$, while output $i$ appears for $k\le i$. Hence
+\[
+ \sum_{i=1}^{n-1}w_i\norm{H_i}^2
+ \le\sum_{i=1}^{n-1}w_i E_{i+1}^2.
+\]
+Now sum $2|\ip{U_i}{H_i}|\le E_i^2/w_i+w_i\norm{H_i}^2$.
+\end{proof}
+
+\begin{lemma}\label{witness}
+Every profile $(t,d)$ in \eqref{value} admits an upper triangular
+contraction $X$ with $X_{ii}=t_i$ and $X_{i,i+1}=d_i d_{i+1}$.
+\end{lemma}
+\begin{proof}
+For completeness we realize the model matrix directly, including boundary
+entries. Given $x\in\mathbb C^n$, start with $h_{n+1}=0$ and compute
+backwards from $i=n$ to $1$ by
+\[
+ \begin{pmatrix} y_i\\ h_i\end{pmatrix}
+ =\begin{pmatrix}t_i&d_i\\d_i&-t_i\end{pmatrix}
+   \begin{pmatrix}x_i\\h_{i+1}\end{pmatrix}.
+\]
+Each block is orthogonal. Summing the identities
+$|y_i|^2+|h_i|^2=|x_i|^2+|h_{i+1}|^2$ gives
+$\norm{y}^2+|h_1|^2=\norm{x}^2$. Thus $X:x\mapsto y$ is a contraction.
+Since $h_{i+1}$ depends only on $x_{i+1},\ldots,x_n$, the matrix is
+upper triangular with diagonal $t_i$. For $i<n$ the coefficient of
+$x_{i+1}$ in $h_{i+1}$ is $d_{i+1}$, giving $X_{i,i+1}=d_i d_{i+1}$.
+In particular $\Tr(XS^*)=F(d)$.
+\end{proof}
+
+The two lemmas settle the boundary cases of Theorem~\ref{main}.
+For $n=1$ the strictly upper triangular matrix is zero and the sum is empty.
+Suppose $n\ge2$. At $a=0$, take $w_i=1$ in \eqref{weighted} to get
+$|\Tr(XT^*)|\le n-1$. Equality holds for $X=T=S$, corresponding to
+$t_i=0$ and $d_i=1$. At $a=1$, the inequalities
+$n=|\Tr X|\le\sum_i z_i\le n$ force every $z_i=1$. Thus
+\eqref{weighted} gives zero, attained by $X=I$ and $T=S$ with every
+$t_i=1$ and $d_i=0$.
+
+\section{The scalar problem}
+Fix $n\ge2$ and $0<a<1$. Write $A=na$ and set $d_0=d_{n+1}=0$.
+
+\begin{lemma}\label{exist}
+The system \eqref{rec} has a positive solution.
+\end{lemma}
+\begin{proof}
+Maximize $F(d)$ subject to $\sum t_i=A$ and
+$(t_i,d_i)\in D=\{(x,y):x,y\ge0,\ x^2+y^2\le1\}$. The feasible set is compact and
+contains the constant profile $(a,\sqrt{1-a^2})$, so the maximum is
+positive. Fix a maximizer and write
+$b_i=d_{i-1}+d_{i+1}$ and $Q(v)=\sum_i b_i v_i$.
+
+For any feasible $(u,v)$, convexity gives a feasible segment for $0\le s\le1$, with
+\[
+ F((1-s)d+s v)=(1-s)^2 F(d)+s(1-s)Q(v)+s^2 F(v).
+\]
+The right derivative at zero is nonpositive. Thus $Q(v)\le 2F(d)=Q(d)$. We next remove the constraint on
+$\sum u_i$ by choosing a supporting slope. For $(u,v),(x,y)\in D^n$
+with $U=\sum u_i<A<B=\sum x_i$, combine the two profiles in proportions $B-A$ and $A-U$.
+The result has trace $A$, so linearity of $Q$ gives
+\[
+ \frac{Q(v)-Q(d)}{A-U}\le\frac{Q(d)-Q(y)}{B-A}.
+\]
+The left side can be zero by taking $(u,v)=(0,d)$, and the right side
+is finite for $(x,y)=(\mathbf 1,0)$. Take $\lambda$ to be the supremum
+of the left sides. Then $\lambda\ge0$ and for all $(u,v)\in D^n$,
+\[
+ Q(v)+\lambda\left(\sum_i u_i-A\right)\le Q(d).
+\]
+Equality holds at $(t,d)$. Maximizing separately in each disk shows that
+whenever $b_i>0$,
+\[
+ (t_i,d_i)=\frac{(\lambda,b_i)}{\sqrt{\lambda^2+b_i^2}}.
+\]
+If $d_i>0$ and $j$ is adjacent to $i$, then $b_j\ge d_i>0$ and the
+display gives $d_j>0$. Since $F(d)>0$, this propagates along the
+whole path. Every $b_i$ is now positive. If $\lambda=0$, every $t_i$
+would vanish, contrary to $A>0$. This proves \eqref{rec}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any positive solution of \eqref{rec}, put
+\[
+ r_i=\frac{d_{i-1}+d_{i+1}}{d_i}=\frac{\lambda}{t_i}.
+\]
+If $d_m$ is largest, then $r_m\le2$ and $t_m$ is smallest. Thus
+$r_i\le2$ for every $i$. In particular $2d_i\ge d_{i-1}+d_{i+1}$, so
+$d_i^2\ge d_{i-1}d_{i+1}$. Hence $w_i=d_i/d_{i+1}$ is nondecreasing.
+
+Apply Lemma~\ref{weights} with these weights. The coefficient of $E_i^2$
+is $w_{i-1}+1/w_i=r_i$ at interior vertices, with $1/w_1=r_1$ and
+$w_{n-1}=r_n$ at the ends. Since $\sum_i r_i d_i^2=2F(d)$,
+completion of squares gives
+\begin{align*}
+ 2|\Tr(XT^*)|
+ &\le \sum_i r_i(1-z_i^2)\\
+ &=2F(d)-\sum_i r_i(z_i-t_i)^2
+       -2\lambda\left(\sum_i z_i-A\right).
+\end{align*}
+We used $t_i^2+d_i^2=1$ and $r_i t_i=\lambda$. Also $\sum_i z_i\ge|\Tr X|=A$.
+Lemma~\ref{witness} gives equality with $T=S$, and also realizes every
+candidate in \eqref{value}. This proves both optimality and the formula.
+Using a second solution's witness in this bound forces each square to vanish,
+since both solutions give the optimum. Thus $t$ agrees, and \eqref{rec} fixes $d$ and $\lambda$.
+\end{proof}
+
+\section{Evaluating the coefficient}
+For $n\ge2$ and $0<a<1$, the value can be specified by two scalar unknowns, $d_1$
+and $\lambda$. Starting at $d_0=0$, compute
+\[
+ t_i=\sqrt{1-d_i^2},\qquad d_{i+1}=\lambda d_i/t_i-d_{i-1}.
+\]
+The conditions $d_{n+1}=0$, $\sum t_i=na$ and $0<d_i<1$ for $1\le i\le n$
+select the unique admissible choice.
+
+For instance, in dimension four, reversal symmetry and uniqueness give
+$t=(u,v,v,u)$ and $d=(p,q,q,p)$. The end and middle equations are $u q=\lambda p$ and
+$v(p+q)=\lambda q$. Eliminating $\lambda$ gives the following system
+with $p=\sqrt{1-u^2}$, $q=\sqrt{1-v^2}$.
+\[
+ u+v=2a,\qquad u q^2=v p(p+q),\qquad
+ c_4(a)=\tfrac14(2pq+q^2).
+\]
+The uniqueness assertion concerns the scalar data. It does not classify
+all extremizing matrix pairs.
+
+\section*{Formal verification}
+In the accompanying Lean proof, dimension $n$ is represented by a path
+with $n-1$ edges, and $A$ is the absolute unnormalized trace.
+\texttt{Wiener.optimal} proves shift attainment and \eqref{value}.
+\texttt{Wiener.recurrence} proves existence, uniqueness and the sharp
+value for \eqref{rec}. The four-dimensional illustration follows by substitution.
+The code uses the full complex trace constraint. In particular it imposes
+no positivity condition on the diagonal of an arbitrary competitor.
+
+\begin{thebibliography}{9}
+\bibitem{P}
+S.~Pokhriyal, \emph{Bohr's inequality for subdiagonal algebras},
+preprint (2026), \href{https://arxiv.org/abs/2612.25008v1}{arXiv:2612.25008v1}.
+\bibitem{R}
+A.~Renard, \emph{Contractive upper triangular matrices with prescribed
+diagonals and superdiagonals}, preprint (2025),
+\href{https://arxiv.org/abs/2506.15444v1}{arXiv:2506.15444v1}.
+\end{thebibliography}
+\end{document}

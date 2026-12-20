@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sign-balance counterexample in Kimberling’s greedy walk · Vincent Zhu</title>
+<meta name="description" content="The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/observations/kimberling-walk/">
+<meta property="og:title" content="A sign-balance counterexample in Kimberling’s greedy walk · Vincent Zhu">
+<meta property="og:description" content="The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/observations/kimberling-walk/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Automata and sequences · Observation</div><h1 id="a-sign-balance-counterexample-in-kimberlings-greedy-walk">A sign-balance counterexample in Kimberling’s greedy walk</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million.</p>
+    <dl><dt>Evidence</dt><dd>Finite computation</dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#greedy-walk">Screened</a></dd></dl>
+    </aside>
+    <article class="prose">
+<p>Vincent Zhu (research direction) · 15 December 2026 · Version 1</p>
+<p>AI developed the arguments and any accompanying computations or formalizations. <a href="/math-results/prior-work/#greedy-walk">Prior work</a> · <a href="/math-results/verify/#december-15-studies">Study index</a></p>
+<p>Start at position 1 with increment zero. Use each positive position and each signed increment at most once. When possible take the negative increment closest to zero that is still allowed. Otherwise take the smallest allowed positive increment.</p>
+<p>The <a href="https://faculty.evansville.edu/ck6/integer/unsolved.html">sponsor</a>
+offers separate rewards for four claims. I use the start at 1 and
+positive targets as in the printed examples and <a href="https://oeis.org/A131388">A131388</a>.
+The literal test on the current position would instead allow a first
+step to 0. I do not treat that as a counterexample.</p>
+<p>Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">R,F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> for the numbers of positive and negative increments already
+made and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> for the least missing positive position. The proposed
+stronger invariant <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>R</mi><mo>−</mo><mi>F</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\le R-F\le 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> from index 110 onward would exclude
+both signs of three-step runs from then on. A three-step run in that
+range changes the balance by three. Direct checking covers the initial
+segment and the join. The proposal fails at index <strong>197706</strong>. The move
+from 188814 to 282501 raises the balance to 5. The run has length two.</p>
+<p>There is a useful but weaker necessary condition. For each past rise
+from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">x&gt;s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> the move to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> could not be taken. Since <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> is still unused,
+the negative increment <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">s-x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> must already have occurred. Sources of rises
+are distinct, and at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> lie below <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>. Thus</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>≤</mo><mi>F</mi><mo>+</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mspace width="2em"/><munder><mo>∑</mo><mrow><mtext>rise sources </mtext><mi>x</mi></mrow></munder><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>s</mi><msub><mo stretchy="false">)</mo><mo>+</mo></msub><mo>≤</mo><munder><mo>∑</mo><mtext>falls</mtext></munder><mi mathvariant="normal">∣</mi><mi>d</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mtext>rises</mtext></munder><mi>d</mi><mo>−</mo><mi>a</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">R\le F+s-1,\qquad
+ \sum_{\text{rise sources }x}(x-s)_+
+ \le\sum_{\text{falls}} |d| = 1+\sum_{\text{rises}} d-a(n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3335em;vertical-align:-1.2835em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8665em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">rise sources </span></span><span class="mord mathnormal mtight">x</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2835em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3521em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">falls</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord mathnormal">d</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3335em;vertical-align:-1.2835em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8665em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">rises</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2835em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>For any set of missing positive targets the union of their positive
+differences from past rise sources must be contained in the used fall
+magnitudes. The estimates do not bound consecutive run lengths. See also the <a href="/math-results/results/kimberling-coverage/">rise-sum criterion for position coverage</a>.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>From this folder on Linux with GCC, compile with assertions enabled.
+Use one CPU thread and about 190 MB. A previous
+<a href="https://botnet.com/artifacts/4b5a0d07-fc02-428b-9841-d1362365adeb">upper bound argument</a>
+motivates the allocation. The search also checks the bound at every step.</p>
+<pre><code class="language-sh">g++ -std=c++17 -Wall -Wextra -O3 walk.cpp -o ./checkwalk
+timeout 180s nice -n 15 ./checkwalk 250000000
+</code></pre>
+<p>The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/observations/kimberling-walk/walk.cpp">code</a> maintains unused positions and step magnitudes for
+each sign in separate bitsets. Each higher bit flags a nonempty child
+word. For a descent, start with the smallest unused magnitude and skip
+to the greatest unused position no higher than the candidate. Then skip
+to the next available magnitude reaching at least that far. Every skipped
+value is forbidden for at least one reason. Stop when a hit is found or
+the least unused position cannot be reached. Ascents reverse direction.
+Unused padding cannot change a returned position within the assertion
+bound. The code reports and stops on either kind of triple.</p>
+<p>I compared the first 16 positions with the source and a direct integer
+scan through index 5000 with the rolling digest
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>←</mo><mn>1000003</mn><mi>h</mi><mo>+</mo><mi>a</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mspace></mspace><mspace width="0.4444em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><msup><mn>2</mn><mn>64</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h\gets 1000003h+a(i)\pmod{2^{64}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">1000003</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.4444em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th style="text-align:right">index</th>
+<th style="text-align:right">position</th>
+<th style="text-align:right">balance</th>
+<th style="text-align:right">signed run</th>
+<th style="text-align:right">digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5000</td>
+<td style="text-align:right">6426</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3755044143331355491</td>
+</tr>
+<tr>
+<td style="text-align:right">197706</td>
+<td style="text-align:right">282501</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10851366024766716058</td>
+</tr>
+<tr>
+<td style="text-align:right">250000000</td>
+<td style="text-align:right">162099800</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">4333015228086480374</td>
+</tr>
+</tbody>
+</table></div><p>No triple was detected up to that endpoint. No Lean check or record
+claim. Neither this finite computation nor the failure of the stronger
+invariant settles any of the four prize questions.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Kimberling%E2%80%99s+greedy+walk&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fobservations%2Fkimberling-walk%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-observations-kimberling-walk.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-observations-kimberling-walk,
+  author = {Zhu, Vincent},
+  title = {{Kimberling&#39;s greedy walk}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/observations/kimberling-walk/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/observations/kimberling-walk/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#reproduction">Reproduction</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/observations/kimberling-walk/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removing weights from uniform recurrence of linear operators · Vincent Zhu</title>
+<meta name="description" content="Li, Ruan and Yang, Question 3.13. A single backward shift characterizes universal removal of weights. A limit test suffices when consecutive ratios converge.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/weighted-uniform-recurrence/">
+<meta property="og:title" content="Removing weights from uniform recurrence of linear operators · Vincent Zhu">
+<meta property="og:description" content="Li, Ruan and Yang, Question 3.13. A single backward shift characterizes universal removal of weights. A limit test suffices when consecutive ratios converge.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/weighted-uniform-recurrence/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Analysis and quadrature · Research project</div><h1 id="removing-weights-from-uniform-recurrence-of-linear-operators">Removing weights from uniform recurrence of linear operators</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p><strong>Li, Ruan and Yang, Question 3.13.</strong> A single backward shift characterizes universal removal of weights. A limit test suffices when consecutive ratios converge.</p>
+    <dl><dt>Evidence</dt><dd><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Full.lean">Full Lean criterion</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Criterion.lean">Ratio test</a> · <a href="/math-results/results/weighted-uniform-recurrence/paper.pdf">Paper</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#removing-weights-from-uniform-recurrence">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/weighted-uniform-recurrence/paper/">Removing weights from uniform recurrence of linear operators</a><div class="sources">
+  <a href="/math-results/results/weighted-uniform-recurrence/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/weighted-uniform-recurrence/paper.tex">LaTeX</a><a href="/math-results/papers/weighted-uniform-recurrence/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · 17 December 2026 · <a href="/math-results/results/weighted-uniform-recurrence/paper.pdf">Preprint</a> · <a href="/math-results/results/weighted-uniform-recurrence/paper.tex">LaTeX source</a></p>
+<p><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Full.lean">Full Lean criterion</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Criterion.lean">Ratio test</a> · <a href="/math-results/results/weighted-uniform-recurrence/#verification">Build instructions</a></p>
+<p><a href="https://arxiv.org/pdf/2612.05347v1#page=16">Question 3.13 of Li, Ruan and Yang</a>
+asks which complex sequences <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> have the following property. Whenever
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><msup><mi>T</mi><mi>n</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">w_nT^nx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span> returns to every neighborhood of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> with bounded gaps, so
+does <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mi>n</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">T^nx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span>. The question ranges over continuous linear operators on
+all Hausdorff complex topological vector spaces.</p>
+<h2 id="one-shift-suffices">One shift suffices</h2>
+<p>It suffices to check the backward shift on sequences of pairs of
+complex numbers. One coordinate tracks the scale of an orbit and the
+second detects a missed neighborhood. Eliminating the shift gives a
+tree of finite systems of real linear inequalities. Removal holds
+exactly when this tree has no infinite branch. The general test can
+require infinitely many steps.</p>
+<p>For eventually nonzero weights with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">w_{n+1}/w_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> tending to a complex
+number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>, removal fails exactly when <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> is nonzero, its modulus
+differs from one and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>w</mi><mi>n</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∣</mi><mi>c</mi><msup><mi mathvariant="normal">∣</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">|w_n|/|c|^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣/∣</span><span class="mord mathnormal">c</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> tends to one.</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>Weights</th>
+<th>Can the weights be removed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></td>
+<td>No. Multiplication by one half gives a counterexample.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(n+1)2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></td>
+<td>Yes. Only zero can satisfy weighted uniform recurrence.</td>
+</tr>
+<tr>
+<td>Arbitrary changes to unit weights at the squares</td>
+<td>Yes. There are long intervals of unchanged weights with bounded gaps between their starts.</td>
+</tr>
+</tbody>
+</table></div><p>We believe the characterization and the ratio test are new. See the
+<a href="/math-results/prior-work/#removing-weights-from-uniform-recurrence">prior-work comparison</a>.</p>
+<h2 id="verification">Verification</h2>
+<p>The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Full.lean">Hausdorff criterion</a> applies to every continuous
+linear operator on a Hausdorff complex topological vector space. It
+equates universal removal with the absence of a <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Defs.lean">profile obstruction</a>.
+The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Solution.lean">shift criterion</a> gives the same test on one
+sequence space. The proof requires neither a norm nor local convexity.</p>
+<ul>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Full.lean">The detector</a> uses a <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Normalize.lean">homogeneous function</a>
+to turn a failure of recurrence into a sequence of pairs. Lean uses a
+different normalization from the preprint. The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Moment.lean">area integral</a>
+scales by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi mathvariant="normal">∣</mi><mi>c</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">c|c|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">∣</span><span class="mord mathnormal">c</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>. The map <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>↦</mo><mi>u</mi><mi mathvariant="normal">∣</mi><mi>u</mi><msup><mi mathvariant="normal">∣</mi><mrow><mo>−</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">u\mapsto u|u|^{-2/3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.522em;vertical-align:-0.011em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord mathnormal">u</span><span class="mord">∣</span><span class="mord mathnormal">u</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2/3</span></span></span></span></span></span></span></span></span></span></span></span>, set to zero at
+zero, restores homogeneity of degree one.</li>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Tests.lean">Elimination</a> expresses each finite level by
+Boolean combinations of polynomial sign conditions with rational
+coefficients in the real and imaginary parts of the weights. The
+criterion still quantifies over all levels.</li>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Remove.lean">Compact multipliers</a> give removal when each
+neighborhood receives visits with bounded gaps after scaling by a
+scalar from a fixed compact set avoiding zero. The same file treats
+weights that are zero or in a fixed closed annulus on arbitrarily
+long intervals whose starting points have bounded gaps for each length.</li>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/AstraLive/Criterion.lean">The ratio classification</a> includes the case
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, when removal holds. When removal fails, a scalar operator on
+the complex line already witnesses the failure.</li>
+</ul>
+<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/lakefile.toml">pinned Mathlib revision</a>.</p>
+<pre><code class="language-sh">lake exe cache get $(sed -n 's/^import \(Mathlib\.[a-zA-Z0-9_.]*\).*/\1/p' AstraLive/*.lean | sort -u)
+lake build Check
+</code></pre>
+<p><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/Check.lean">Check.lean</a> prints all nineteen declarations and their
+axioms. Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> occur.
+The <a href="/math-results/results/weighted-uniform-recurrence/paper.pdf">first preprint</a> describes the seven declarations available
+when it appeared. The expanded project includes the general Hausdorff
+argument, elimination, compact multipliers and the ratio classification.</p>
+<p>Vincent Zhu directed the research. OpenAI Codex developed the proofs,
+wrote the paper and formalized the results. Separate Codex sessions
+reviewed the arguments. This preprint has not been peer reviewed.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <article class="event replay" id="event-7ca132db817c" data-kind="replay" data-item data-keywords="weighted-uniform-recurrence Analysis and quadrature Weighted uniform recurrence 5e881c951676b5a1e6c3ce42dd178ea144d8d50c">
+    <div class="event-type"><span>Lean replay</span> <time datetime="2026-12-18">18 Dec 2026</time></div>
+    <div><h3><a href="https://isitsolved.com/lean/receipts/7ca132db817c">Li, Ruan and Yang, Question 3.13</a></h3>
+    <div class="by">Is It Solved</div><p>External Lean build requested by the project. The receipt covers only the 16 named declarations at this revision.</p>
+    <details><summary>Checked declarations (16)</summary>
+      <ul><li><code>URec.hausdorff_criterion</code></li><li><code>URec.Ratio.classification</code></li><li><code>URec.hausdorff_detector</code></li><li><code>URec.Elim.endpoints</code></li><li><code>URec.Elim.level_signs</code></li><li><code>URec.Elim.removal_signs</code></li><li><code>URec.Annulus.group</code></li><li><code>URec.Annulus.remove</code></li><li><code>URec.Annulus.thick_removal</code></li><li><code>URec.Ratio.transfer</code></li><li><code>URec.Ratio.necessary</code></li><li><code>URec.Ratio.witness</code></li><li><code>URec.profile_iff</code></li><li><code>URec.shift_witness</code></li><li><code>URec.normed_removal</code></li><li><code>URec.shift_criterion</code></li></ul></details>
+    <div class="relates"><a href="/math-results/results/weighted-uniform-recurrence/">Weighted uniform recurrence</a></div>
+    <div class="sources"><a href="https://isitsolved.com/lean/receipts/7ca132db817c">Receipt 7ca132db817c <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    
+    <a href="https://github.com/vzhu08/math-results/tree/5e881c951676b5a1e6c3ce42dd178ea144d8d50c/results/weighted-uniform-recurrence">Checked revision 5e881c9</a>
+    <a href="/math-results/record/#event-7ca132db817c">Permalink</a></div></div></article>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Weighted+uniform+recurrence&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Fweighted-uniform-recurrence%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-weighted-uniform-recurrence.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-weighted-uniform-recurrence,
+  author = {Zhu, Vincent},
+  title = {{Weighted uniform recurrence}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#one-shift-suffices">One shift suffices</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weighted-uniform-recurrence/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

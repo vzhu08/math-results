@@ -1,0 +1,147 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\begin{document}
+\title[Variable absorption and positivity]{Variable absorption in interval finite elements\\ A counterexample and a sharp replacement bound}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the proof, performed the exact calculations, drafted the paper and independently checked the argument.}
+\date{December 19, 2026}
+\begin{abstract}
+A cubic element with zero reaction can lose positivity when its neighbors are short and strongly absorbing. This disproves Conjecture 5.8 in Vejchodsk\'y's 2011 habilitation thesis. For meshes with longest element at most one third of the interval we give the optimal universal upper bound on the essential supremum of the reaction times the square of the longest element. The bound is about $3.12712$ and applies to arbitrary degrees and all Dirichlet and Neumann endpoint choices for which the problem is coercive.
+\end{abstract}
+\maketitle
+\section{The problem}
+Let $H$ be the greatest element length of a partition of $[0,L]$. Use continuous piecewise polynomials of arbitrary integer degrees $p_K\ge1$ and exact integration. At each end prescribe either a Dirichlet value or an outward derivative. The Galerkin solution takes the prescribed Dirichlet values and satisfies
+\[
+ \int_0^L(u'v'+cuv)=\int_0^L fv+\sum_{s\in\Gamma_N}g_N(s)v(s)
+\]
+for every test function in the same space vanishing at the Dirichlet ends. Take $0\le c\in L^\infty$, $f\in L^2$ and require $\int c>0$ in the pure Neumann case. Positivity means that nonnegative data give $u\ge0$ everywhere.
+
+For elementwise constant $c$, Vejchodsk\'y \cite[Definition 3.3, pp.~76--80, Conjecture 5.8]{H} proposed the sufficient conditions
+\begin{equation}\label{local}
+ H\le L/3,\qquad c_K h_K(L-h_K)\le\gamma_3\quad\text{for every }K,
+\end{equation}
+where $h_K=|K|$ and $\gamma_3\simeq5.608797$. The earlier journal conjecture \cite[Conjecture 9.1]{V} concerns constant reaction and homogeneous Dirichlet conditions. Our counterexample concerns the later formulation only.
+
+\section{A negative Green function}
+Take $L=3$, both endpoint values zero, a cubic on $[0,1]$ with $c=0$, followed by 200 linear elements of length $1/100$ with $c=100$. The largest product in \eqref{local} is $2.99$. We justify $\gamma_3\ge3$ below. Let $S$ be the minimum exterior energy with values one at $1$ and zero at $3$. Then
+\[
+ \int_1^3(v'^2+100v^2)=10+\int_1^3(v'+10v)^2,
+ \qquad S\ge10.
+\]
+For evaluations in the cubic, minimizing the exterior contributes $S$ times the squared right trace. Put $w(x)=x(1-x)$. The orthogonal directions $x,w,w(1-2x)$ have squared norms $1+S,1/3,1/5$ respectively. Thus the local Green function is
+\[
+ G(x,y)=xy/(1+S)+w(x)w(y)[3+5(1-2x)(1-2y)].
+\]
+At $(1/1000,9/10)$ this is at most $-253431/34375000000$. In fact take $f$ to be the indicator of $[0.899,0.901]$. At $x=0.001$ the quotient $G/(xy)$ is bounded above by $0.999(1-y)(7.99-9.98y)+1/11$. This convex quadratic is below $-0.008$ at both interval endpoints, hence throughout. Integration gives $u(0.001)<-10^{-8}$. Even replacing $\gamma_3$ by any positive constant cannot rescue the product test alone. Refine the exterior until $100h(3-h)$ is below that constant. The same square completion applies.
+
+\subsection*{The auxiliary hypothesis}
+We spell out the effect on \cite[Theorem 5.7]{H} as printed. Write $K_p(t,m)$ for the evaluation kernel on polynomials on $[0,1]$ of degree at most $p$ vanishing at zero, with energy
+\[
+ \int_0^1(v'^2+tv^2)+mv(1)^2 .
+\]
+If its kernel is nonnegative, decreasing either nonnegative parameter preserves this property. In the old inner product the removed form has a positive semidefinite representing operator of norm less than one by coercivity of the new form. It maps nonnegative functions to nonnegative functions by integration against the old kernel and evaluation at one. Apply the Neumann series to each kernel column.
+
+In \cite[Section 7.3 and (55)--(61)]{V}, also Appendix G of \cite{H}, the auxiliary element of degree $p$ has a linear exterior of relative length $1/\theta$ with the same reaction. Consequently the kernel on the first element, up to length scaling, is $K_p(t,\theta+t/(3\theta))$ with $t=\zeta$. Its nonnegativity is equivalent to the sign of $\widehat\omega^p$ there by the positive interior factors and continuity. For $p=3$ the zero-reaction bubble part already changes sign by the formula above, so $\delta_3=0$. At $\theta=1/2$ let $\sigma$ be the endpoint of the initial interval of kernel nonnegativity. The endpoint is included by continuity. At $t=3$ the quotient by $xy$ at $(0,7/8)$ by continuation is $-1645/135536$ by direct inversion. At $t=1.5$ the penalty is $1.5$, so the kernel is nonnegative by the local lemma below and parameter decrease. Hence $1.5\le\sigma\le3$ and $\gamma_3=2\sigma$.
+
+Along $t=\gamma_3\theta$ both $t$ and the penalty $\theta+\gamma_3/3$ increase with $\theta$. Nonnegativity at $1/2$ therefore proves (5.23) of \cite{H} for the cubic. Its condition (5.25) holds since the local reaction vanishes and the defining thresholds are nonnegative. For degree one $\delta_1=\infty$ and (5.25) reduces to $c_Kh_K^2\le6$ by Table 5.2. Condition (5.24) holds throughout. Thus this example also contradicts the variable-coefficient implication of Theorem 5.7. The step using the auxiliary Green function cannot replace an absorbing exterior by a linear one with the selected element's zero reaction. That substitution would give penalty $1/2$ instead of at least ten.
+
+\section{A uniform replacement}
+Let $T$ be the unique positive zero of
+\[
+ P(t)=18145t^6+730876t^5+9729436t^4+32085504t^3
+ -64115280t^2-382536000t-323870400 .
+\]
+There is one sign change and $P(3.12711916)<0<P(3.12711918)$.
+\begin{theorem}
+For $H\le L/3$, positivity holds if $\|c\|_\infty H^2\le T$. No larger universal constant suffices, even for constant reaction with zero Dirichlet data.
+\end{theorem}
+Write $M(t)=1+t/3$, $m(t)=M(t)-(1-t/6)^2/(2M(t))$. These are the exterior costs of one and two unit linear elements, respectively, at reaction $t$, with the far end fixed to zero. Set $M=M(T)$, $m=m(T)$ and $\Delta=M-m$.
+
+\begin{lemma}\label{locallemma}
+For every $p\ge1$, $K_p(T,m)$ is nonnegative.
+\end{lemma}
+\begin{proof}
+In the basis $x,\ldots,x^p$ the matrix is
+$A_{ij}=ij/(i+j-1)+t/(i+j+1)+s$ for reaction $t$ and penalty $s$. Thus $A^{-1}$ is the coefficient matrix of $K_p(t,s)/(xy)$ starting in degree zero. We give the exact checks so that they can be reproduced independently.
+
+For $1\le p\le20$, $p\ne3$, use $t=313/100$, $s=2$. These dominate $T,m$ since $1.97<m<2$ by substitution and monotonicity of the minimum energy. On each axis replace monomial coefficients $a_i$ by Bernstein coefficients $\sum_{i=0}^k a_i\binom ki/\binom{p-1}i$ for $0\le k<p$. Accept when all entries are nonnegative. Otherwise split both axes at their midpoints. For a row the child lists are the first and reversed last entries of the successive lists obtained by averaging adjacent entries until one remains, including the initial list. These identities follow by binomial expansion. Rational inversion and this recursion give 388 accepted squares of maximum depth four, counting each initial square at depth zero.
+
+For the cubic put $s=m(t)$. Multiply the quotient by $12600\cdot24(3+t)\det A$. Its edge at $x=0$ is $C-By+Ay^2$ where, using $A$ here for a scalar,
+\begin{align*}
+ C&=196560+196272t+34944t^2+1080t^3,\\
+ B&=408240+443880t+86580t^2+3030t^3,\\
+ A&=226800+252000t+51492t^2+1974t^3.
+\end{align*}
+The discriminant is $36P(t)$. At $T$ the edge is nonnegative. To check the interior take the unscaled adjugate matrix of the original cubic form, convert in bidegree $(2,2)$ and split once on each axis. Keep all entries on the two diagonal squares and entries of $y$-index one and two on $[1/2,1]\times[0,1/2]$. For each of these 24 entries $g(t,s)$ and $s=1.97,2$ the three numbers
+\[
+ g(3.10,s),\quad 2g(3.115,s)-[g(3.10,s)+g(3.13,s)]/2,\quad g(3.13,s)
+\]
+are positive by rational substitution. These are the quadratic Bernstein coefficients in $t$ and the entries are affine in $s$ by cancellation in each minor. The omitted row contributes the previously checked edge polynomial times a nonnegative basis function. Symmetry covers the remaining square.
+
+For $p\ge21$ we use the Poisson kernel and row estimates proved in \cite[Section 4]{Z}. With $w(x)=x(1-x)$, let $B_t$ be the kernel on polynomials vanishing at both ends and put $b=\min(xy,(1-x)(1-y))$. Those estimates are
+\[
+ B_0(x,y)\ge1.12w(x)w(y)-0.095 b,\quad
+ \|B_0(x,\cdot)\|_2^2\le w(x)^2
+ \left(\tfrac13+\tfrac1{4(2p-1)}+\tfrac1{4(2p+1)}\right).
+\]
+The parenthesis times $3.13$ is less than $1.12$. Hence the identity
+$B_t=B_0-tB_0(I+tB_0)^{-1}B_0$ and contraction of the middle inverse give $B_t\ge-0.095b$ for $t=3.13$.
+
+Let $v$ minimize the element energy without penalty at endpoint values $0,1$. The trial $x-w(x)/2$ costs $1+t/4+(1/3+t/30)/4<1.9$. We detail the adjusted shape estimate. The continuous minimizer is $U=S/S(1)$ with $S(x)=\sum_{j\ge0}t^jx^{2j+1}/(2j+1)!$. Truncate at $N=\lfloor(p-1)/2\rfloor$ and normalize likewise to obtain $V_N$. Both unnormalized tails in value and derivative are at most $e_N=2t^{N+1}/(2N+2)!$ by term ratios. Summing through ten gives $S(1)<1.62$, $S'(1)<4$ including the tail. Thus $\|(U-V_N)'\|_\infty\le5e_N$ and its energy norm is at most $11e_N$. Orthogonal projection gives the same energy bound for $v-V_N$. The shifted Legendre expansion bounds the uniform norm of its derivative by $p$ times the derivative's $L^2$ norm since $\sum_{j<p}(2j+1)=p^2$. Therefore $\|v'-U'\|_\infty\le(11p+5)e_N<0.001$ using $N\ge10$ and $p\le2N+2$. This gives $v(x)\ge0.61x$. Adding the endpoint contribution $v(x)v(y)$ divided by the energy of $v$ plus two gives positivity since $0.61^2/3.9>0.095$. Parameter decrease finishes the proof.
+\end{proof}
+
+\section{Exterior costs}
+Measure lengths in units of $H$ and energies in units of $1/H$. First use constant scaled reaction $T$. For an exterior stretch of length $d$ with steps at most one, minimum energy with near trace one and far trace zero is bounded above by
+\[
+ E(d)=
+ \begin{cases}
+ 1/d+Td/3,&0<d\le1,\\
+ M-(d-1)\Delta,&1\le d\le2,\\
+ m,&d\ge2 .
+ \end{cases}
+\]
+This also bounds the free far-end case. A straight line suffices through length one. For longer stretches induct on the number of steps. A first linear step $a\le1$ followed by a stretch with unit cost at most $x$ gives by junction minimization the bound
+\[
+ \Phi_a(x)=D-\frac{J^2}{D+x},\quad D=1/a+Ta/3,\quad J=-1/a+Ta/6.
+\]
+Both $\Phi_a(x)$ and $x-\Phi_a(x)$ are increasing for $x\ge0$. We have $\Phi_a(m+a\Delta)\le m$, since after clearing the denominator this is
+\[
+ m^2-T-T^2a^2/12-\Delta(1+Ta^2/3-am)\ge0.
+\]
+The left side is concave in $a$, positive at zero and zero at one. For the remaining length $b=d-a\ge1$, if $d\ge2$ use $E(b)\le m+a\Delta$. If $d<2$ then $E(b)\ge m+a\Delta$, so the loss $E(b)-\Phi_a(E(b))$ is at least $a\Delta$, as needed.
+
+For $1-a\le b\le1$ the function $\Phi_a(1/b+Tb/3)$ is convex. Its second derivative is $2J^2/(D+1/b+Tb/3)^3$ times $D/b^3+T/b^2-T^2/9>0$ by differentiation. At $b=1-a$ a straight line on the combined unit interval costs $M$ (use the limit if $a=1$). At $b=1$ the bound is $M-a\Delta$ by the loss inequality. Interpolating proves the asserted envelope. In particular
+\[
+ \min(d/2,1)E(d)\le m,
+\]
+since $d E(d)$ increases up to two, using $M>3\Delta$.
+
+\section{Assembly and sharpness}
+For homogeneous Dirichlet traces on the prescribed ends, split the space orthogonally into element bubbles and the assembled minimum-energy shapes for all free nodes, including Neumann endpoints. On an element of length $h$ use unit coordinates and $t=T(h/H)^2$. Write $C$ for its unit-coordinate energy at traces $0,1$, and $v$ for the corresponding shape. The identity
+\[
+ K_p(t,m;x,y)=B_t(x,y)+v(x)v(y)/(C+m)
+\]
+gives $v\ge0$ by taking $y=1$ and using Lemma~\ref{locallemma} and parameter decrease. Reflection supplies the other shape. Their mutual energy is at most $-1+t/6+t^2/(3\pi^2)<0$. Indeed subtract from the linear pair energy the mutual energy of their bubble projections. Each projection has energy norm at most $t/(\pi\sqrt3)$ by the Dirichlet Poincar\'e inequality and the linear shape's $L^2$ norm. The free nodal matrix is therefore positive definite with nonpositive off-diagonals, hence has nonnegative inverse by a geometric series after scaling by its largest eigenvalue.
+
+The global kernel is a sum of the shape contribution with this inverse and the element contributions $h B_t$. Only pairs on one element require attention. For either free endpoint of this element the diagonal of the inverse is the reciprocal minimum energy at value one there. Take the corresponding shape, zero at the opposite endpoint, and extend over the adjacent exterior of scaled length $d$. Thus the diagonal divided by $h$ is at least
+\[
+ \frac1{C+(h/H)E(d)}\ge\frac{r}{C+m},\qquad r=\min(d/2,1).
+\]
+At $d=0$ use the trivial lower bound zero, including at prescribed ends. The two $r$'s add to at least one since $(L-h)/H\ge2$. Each oriented shape product divided by $C+m$ dominates $-B_t$ by the local identity, so the two diagonals together suffice whenever the bubble contribution is negative. This proves kernel positivity, including endpoint evaluation for Neumann loads. Nonnegative Dirichlet data contribute nonnegative shapes and free nodal values since moving the prescribed couplings to the right gives nonnegative loads.
+
+For the smaller variable reaction subtract the nonnegative form with density $T/H^2-c$ on the homogeneous test space. Its representing operator $R$ for the constant energy has norm below one by coercivity. The constant solution $u_0$ with the original data is nonnegative. Let $\widetilde R$ send any trial function $w$, even with nonzero traces, to the constant inverse with zero prescribed traces and load $(T/H^2-c)w$. Its restriction to the test space is $R$. Subtracting the variational equations gives $u=u_0+(I-R)^{-1}\widetilde R u_0$. This is nonnegative by the same series argument as before.
+
+Finally take three unit elements of degrees $3,1,1$, constant reaction $t$ and homogeneous Dirichlet ends. Eliminating the last two contributes exactly $m(t)$. Immediately above $T$ the edge discriminant is positive and the vertex $B/(2A)$ remains strictly between zero and one by the displayed coefficients. The quotient is negative there and hence at nearby interior pairs. An indicator load as before proves sharpness.
+
+\begin{thebibliography}{9}
+\bibitem{H} T. Vejchodsk\'y, \emph{Discrete Maximum Principles}, habilitation thesis, Charles University in Prague, 2011. \href{https://users.math.cas.cz/~vejchod/habil_vejch_lowq.pdf\#page=86}{Author's manuscript, printed p.~80}.
+\bibitem{V} T. Vejchodsk\'y, \emph{Higher-order discrete maximum principle for 1D diffusion-reaction problems}, Appl. Numer. Math. \textbf{60} (2010), 486--500. \href{https://doi.org/10.1016/j.apnum.2009.10.009}{doi:10.1016/j.apnum.2009.10.009}.
+\bibitem{Z} V. Zhu, \emph{A sharp reaction bound for positivity of one-dimensional $hp$ finite elements}, \href{https://github.com/vzhu08/math-results/tree/1b5b63bc5371223183c99817c2a2dd648bfdb462/results/sharp-reaction}{preprint}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observations · Vincent Zhu</title>
+<meta name="description" content="Observations. Mathematical notes, evidence and sources from Vincent Zhu’s research catalog.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/observations/">
+<meta property="og:title" content="Observations · Vincent Zhu">
+<meta property="og:description" content="Observations. Mathematical notes, evidence and sources from Vincent Zhu’s research catalog.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/observations/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader guide">
+    <div class="page-body"><h1 id="observations">Observations</h1>
+    
+    <article class="prose">
+<p><a href="/math-results/featured/">Featured results</a> · <a href="/math-results/results/">Results by subject</a> · <a href="/math-results/conjectures/">Conjectures</a> · <a href="/math-results/versions/">Versions</a> · <a href="/math-results/prior-work/">Novelty and prior work</a></p>
+<p>These selected computations, examples and partial reductions sit alongside the proofs they support. Each link goes to the original project so the data, attribution and corrections stay together.</p>
+<h2 id="finite-calculations">Finite calculations</h2>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>Topic</th>
+<th>What was checked</th>
+<th>Reproduction and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monotone binary trees</td>
+<td>At depth 20 the least dimensions are 27 for weak embeddings and 28 for one-bit embeddings.</td>
+<td><a href="/math-results/results/monotone-tree/finite/">Table and earlier finite cases</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/monotone-tree/check.cpp">C++ checker</a>. The table ends at depth 20.</td>
+</tr>
+<tr>
+<td>Weird numbers</td>
+<td>The enumeration for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">2^k p q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0435em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">pq</span></span></span></span> with distinct odd primes lists 877,903 examples at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">k=23</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">23</span></span></span></span>.</td>
+<td><a href="/math-results/results/weird-numbers/counting/">Method</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weird-numbers/counts.csv">Counts</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/weird-numbers/Count.cpp">Code</a>. Finite counts do not settle infinitude.</td>
+</tr>
+<tr>
+<td>Tree reconstruction</td>
+<td>The checker compares the global and matched vertex counts for pairs of orders 30 through 50 and enumerates rooted trees through order 12.</td>
+<td><a href="/math-results/results/subtree-polynomials/reconstruction/">Construction</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/verify.py">Python checker</a>. The <a href="/math-results/results/subtree-polynomials/verification/">Lean counterexample</a> covers the pair of order 30.</td>
+</tr>
+<tr>
+<td>Tree reliability inflections</td>
+<td>Exact arithmetic checks the inflection counts for the smaller singly subdivided stars and the 33-vertex counterexample.</td>
+<td><a href="/math-results/results/subtree-polynomials/inflections/#reproducing-the-tables">Tables and commands</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/check-inflections.py">Python checker</a>. The threshold applies to this family.</td>
+</tr>
+<tr>
+<td>Sparse graph alignment</td>
+<td>Tests examine all ordered pairs of simple graphs through order four, plus 600 seeded examples for intermediate states.</td>
+<td><a href="/math-results/results/graph-alignment/checks/">Test scope</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/graph-alignment/check.py">Python checker</a>. These tests check implementation details. The asymptotic guarantee relies on a written argument.</td>
+</tr>
+</tbody>
+</table></div><h2 id="partial-reductions">Partial reductions</h2>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>Topic</th>
+<th>What remains after the reduction</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unitary perfect numbers</td>
+<td>When the exact power of two is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">2^{18}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">18</span></span></span></span></span></span></span></span></span></span></span></span>, the search leaves Wall’s example and one unresolved prefix of odd components, 3, 5, 7, 13.</td>
+<td><a href="/math-results/results/unitary-perfect/#a-partial-split-at-exponent-18">Partial certificate</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/unitary-perfect/split.json">Split data</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/unitary-perfect/verify.py">Verifier</a></td>
+</tr>
+<tr>
+<td>Prime-generated streams</td>
+<td>For finite nonempty sets of primes, the output set must be a subset of the input set. Bounded discrepancy forces equality.</td>
+<td><a href="/math-results/results/stream-extensions/primes/">Written obstruction</a>. Strict inclusion with unbounded discrepancy is unresolved here.</td>
+</tr>
+</tbody>
+</table></div><h2 id="december-15-studies">December 15 studies</h2>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>Study</th>
+<th>Scope</th>
+<th>Evidence</th>
+<th>Novelty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/math-results/observations/paired-columns/">Complementary columns of magic squares</a></td>
+<td>No order-six example in a fixed-pair family with normalized 19-smooth entries.</td>
+<td>Finite search · external table</td>
+<td><a href="/math-results/prior-work/#paired-columns">Screened</a></td>
+</tr>
+<tr>
+<td><a href="/math-results/observations/hankel-shifts/">Shifted Hankel determinants</a></td>
+<td>For the specified word every shift gives nonzero determinants at orders 1 through 8,192.</td>
+<td>Modular computation</td>
+<td><a href="/math-results/prior-work/#shifted-hankel-determinants">Screened</a></td>
+</tr>
+<tr>
+<td><a href="/math-results/observations/kimberling-walk/">Kimberling’s greedy walk</a></td>
+<td>The stronger balance test fails at 197,706. No triple of like signs occurs through index 250 million.</td>
+<td>Finite computation</td>
+<td><a href="/math-results/prior-work/#greedy-walk">Screened</a></td>
+</tr>
+</tbody>
+</table></div><h2 id="december-16-studies">December 16 studies</h2>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>Study</th>
+<th>Scope</th>
+<th>Evidence</th>
+<th>Novelty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/math-results/observations/superperm7/">Seven-symbol cycle splicing</a></td>
+<td>A single kernel with budget at most 48 cannot reach length 5904 or less by ordinary six-way splices.</td>
+<td>Finite computation</td>
+<td><a href="/math-results/prior-work/#seven-symbol-cycle-splicing">Screened</a></td>
+</tr>
+</tbody>
+</table></div></article>
+    
+    
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    
+    <div class="contents"><b>In this note</b><a href="#finite-calculations">Finite calculations</a><a href="#partial-reductions">Partial reductions</a><a href="#december-15-studies">December 15 studies</a><a href="#december-16-studies">December 16 studies</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/observations/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

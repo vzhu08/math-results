@@ -1,0 +1,767 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,needspace}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform lower bound for Eulerian orientations of regular pseudographs},
+ pdfauthor={Vincent Zhu},pdfsubject={A strengthening of Conjecture A of Srimani, Verstraete and Yang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\T}{^{\mathsf T}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Eulerian orientations of regular pseudographs]{A uniform lower bound for Eulerian orientations\\ of regular pseudographs}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the argument,
+prepared the manuscript and formalized the main bound in Lean.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+For fixed even $d\ge4$ we prove that the number of Eulerian
+orientations of any $d$-regular pseudograph on $n$ vertices is at least
+\[
+ (1-o(1))e^{-\gamma/2}
+ \sqrt{\frac{\pi d n}{4\log_{d-1} n}}\,
+ \left(2^{-d/2}\binom d{d/2}\right)^n .
+\]
+This improves the coefficient in Conjecture A of Srimani,
+Verstra\"ete and Yang by a factor of $\sqrt{d/2}$.
+We count marked circuits with a length penalty, retaining short
+cycle packings through repeated reductions of the graph. To remove
+the penalty, two choices of color coordinates give complementary
+second moments and a comparison with a modified Bessel function.
+\end{abstract}
+\maketitle
+
+\section{The bound and the proof strategy}
+
+All edges are distinct. A loop contributes two incidences at its
+vertex, and choosing either one as the tail gives its two possible
+directions. Write $\ee(G)$ for the number of orientations with equal
+indegree and outdegree at every vertex. Throughout, $d=2r\ge4$ is
+fixed, $q=d-1$, and $G$ is a $d$-regular pseudograph of order $n$.
+Put
+\[
+ S_d(n)=\left(\binom{2r}{r}2^{-r}\right)^n,\qquad
+ Z(G)=\frac{\ee(G)}{S_d(n)} .
+\]
+We use natural logarithms unless a base is indicated. Euler's constant
+is denoted by $\gamma$. Constants in error estimates may depend on $d$.
+
+The classical bound of Lieb and Wu and of Schrijver gives $Z(G)\ge1$.
+Srimani, Verstra\"ete and Yang \cite{SVY} obtained a polynomial
+improvement for simple regular graphs. They also constructed examples
+showing that a uniform improvement can have order at most
+$\sqrt{n/\log n}$ for fixed $d$. Their Conjecture~A proposes the
+coefficient $e^{-\gamma/2}\sqrt{\pi/2}$ when the order is written
+as $\sqrt{n/\log_q n}$.
+
+\begin{theorem}\label{main}
+For every fixed even $d\ge4$, uniformly over all $d$-regular
+pseudographs $G$ on $n$ vertices,
+\begin{equation}\label{mainbound}
+ Z(G)\ge (1-o(1))e^{-\gamma/2}
+        \sqrt{\frac{\pi d n}{4\log_q n}}\qquad(n\to\infty).
+\end{equation}
+\end{theorem}
+Thus for each $\eta>0$ the factor $1-o(1)$ may be replaced by
+$1-\eta$ once $n\ge N(d,\eta)$. No connectivity or girth condition
+is needed. The optimal coefficient remains open.
+
+\subsection*{Marked circuits}
+Call the incidences at a vertex its ports. Choose independently at
+each vertex a uniform perfect matching of its $2r$ ports. The edges
+and these local pairs alternate in disjoint circuits. A circuit may
+visit a vertex more than once. Write $|C|$ for its number of edges
+and put
+\[
+ F_G(x)=\E\prod_C(1+x^{|C|}) .
+\]
+Expansion marks an arbitrary subset of the circuits and pays $x$ per
+marked edge. The circuit identity \cite[(2.1)--(2.2)]{SVY} reads
+\begin{equation}\label{identity}
+ F_G(1)=Z(G).
+\end{equation}
+Indeed, each circuit has two directions, and every Eulerian orientation
+allows $r!$ matchings of incoming to outgoing ports at each vertex.
+Counting compatible pairs and dividing by $((2r-1)!!)^n$ proves
+\eqref{identity}.
+
+\subsection*{Two estimates}
+First we keep a penalty on long marked circuits. A reduction to a
+smaller graph controls the expected weight of the marks. Short cycles
+provide a multiplicative gain that we track from one reduction to
+the next.
+\begin{proposition}\label{lower}
+As $R\to\infty$, uniformly for $n\ge R^{25/16}$,
+\begin{equation}\label{lowerbound}
+ F_G(e^{-R/n})\ge (1-o_R(1))e^{-\gamma/2}
+                \sqrt{\frac{n}{2R\log_q n}} .
+\end{equation}
+\end{proposition}
+
+Call a sequence \emph{locally tree-like} if for each fixed radius the
+proportion of vertices with a tree neighborhood of that radius tends
+to one. To measure the cost of the penalty we color the ports by
+whether or not their circuits are marked.
+\begin{proposition}\label{upper}
+Along every locally tree-like sequence with $n\to\infty$, for each
+fixed $s\ge0$,
+\begin{equation}\label{upperbound}
+ \limsup_{n\to\infty}\frac{F_G(e^{-4s/(dn)})}{F_G(1)}
+ \le e^{-s} I_0(s),\qquad
+ I_0(s)=\frac1\pi\int_0^\pi e^{s\cos t}\,dt .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Consider a sequence on which $Z(G)=O(\sqrt{n/\log n})$. Any failure
+of the uniform bound would give such a sequence. A simple cycle of
+length $i$, including a loop or a digon, occurs as a circuit with
+probability $q^{-i}$, since it prescribes one pair at each of $i$
+distinct vertices. If $Y$ is the total number of circuits, then
+\[
+ \sum_{C\ {\rm simple}}q^{-|C|}\le \E Y
+ \le \frac{\log \E 2^Y}{\log 2}=O(\log n).
+\]
+In particular there are $O_h(\log n)$ cycles of length at most
+$2h+1$ for each fixed $h$. A breadth-first tree shows that a
+non-tree ball of radius $h$ contains such a cycle. A bounded number
+of centers per cycle suffices to cover the affected balls, so this
+sequence is locally tree-like.
+
+Take $R$ large and fixed, and let $s=dR/4$. The two propositions give
+\[
+ \liminf_{n\to\infty}\frac{Z(G)}{\sqrt{n/\log_q n}}
+ \ \ge\ \frac{(1-o_R(1))e^{-\gamma/2}}
+                  {\sqrt{2R}\,e^{-s} I_0(s)} .
+\]
+Now let $R\to\infty$. Substitution $t=u/\sqrt{s}$ and the bound
+$1-\cos t\ge2t^2/\pi^2$ on $[0,\pi]$ give
+$e^{-s}I_0(s)\sim(2\pi s)^{-1/2}$ by dominated convergence.
+The right side tends to $e^{-\gamma/2}\sqrt{\pi d/4}$, as required.
+\end{proof}
+
+
+\section{Obtaining disjoint cycles in a length interval}
+
+In a simple cycle we identify rotations and reversals. We include
+loops and pairs of distinct parallel edges as cycles of lengths one
+and two. A packing is a set of vertex-disjoint simple cycles, possibly
+empty. The event that a given packing occurs among the circuits has
+probability equal to the product of its cycle weights $q^{-|C|}$.
+Let
+\[
+ L_n=\floor{n^{1/10}},\qquad M_n=\ceil{(\log n)^2},\qquad
+ \ell_{\le B}=\sum_{\substack{C\ {\rm simple}\\ |C|\le B}}q^{-|C|}.
+\]
+Write $P_n(G)$ for the sum of the product weights of all packings
+of at most $M_n$ cycles of lengths at most $L_n$.
+
+\begin{lemma}\label{interval}
+Let $A,B$ be integers with $2\log_q n\le A<B\le n^{19/50}$,
+and assume $\ell_{\le B}\le(\log n)^6$.
+Forbid any set of at most $M_n L_n$ vertices. Take $K\ge(\log n)^2/2$
+and $\tau\ge0$. Let $W_{\rm pack}$ be the total product weight of
+packings that avoid the forbidden vertices, have at most $K$ cycles
+and use lengths in $[A,B]$, with weight $q^{-i}e^{-\tau i}$ at length $i$.
+Then
+\begin{equation}\label{interval-estimate}
+ \log W_{\rm pack}\ge
+ \frac12\sum_{i=A}^B\frac{e^{-\tau i}}{i}
+       -O\big(A^{-1}+n^{-1/12}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\delta=n^{-1/2}$. Delete the forbidden vertices and then
+successively delete any vertex on remaining cycles of lengths at
+most $B$ whose total \emph{unpenalized} weight through it exceeds
+$\delta$. No destroyed cycle is charged twice. Thus we delete
+$k=O(n^{1/2}(\log n)^6)$ vertices in all. The remaining induced
+graph $H$ has average degree at least $d-dk/(n-k)$.
+
+\smallskip\noindent
+\emph{Counting closed walks.}
+The nonbacktracking matrix on directed edges of $H$ allows a step
+from a directed edge to one starting at its head, except for the
+reverse of the edge just traversed. Its $i$th power has trace $w_i$
+counting rooted directed closed walks without immediate reversals,
+also across the root. By \cite[Proposition~3.1]{SVY}, valid with loops
+and parallel edges, all eigenvalues have modulus at most $q$, a real
+one is at least $q-O(k/n)$, and at most $2n$ are nonreal, each of
+modulus at most $\sqrt q$. Here the average degree exceeds two for
+large $n$, as required for the lower bound on the spectral radius.
+
+Restrict the trace sum to consecutive even--odd pairs of lengths.
+The main term loses at most $O(1/A)$ from the two endpoints.
+For even $i$ and $-1\le u\le0$ we have
+$u^i/i+u^{i+1}/(i+1)\ge0$. Apply this with
+$u=e^{-\tau}\lambda/q$ for each negative real eigenvalue $\lambda$.
+The principal eigenvalue loses $O(kB/n)$ by Bernoulli's inequality.
+The nonreal eigenvalues cost at most
+$n\sum_{i\ge A}q^{-i/2}/i=O(1/A)$. Since each $w_i$ is nonnegative,
+\begin{equation}\label{walks}
+ \sum_{i=A}^B\frac{w_i e^{-\tau i}}{2i q^i}
+ \ge \frac12\sum_{i=A}^B\frac{e^{-\tau i}}{i}
+        -O(1/A+kB/n).
+\end{equation}
+
+\smallskip\noindent
+\emph{Discarding walks that repeat vertices.}
+Put $W=\sum_{i=1}^B w_i/(2i q^i)$. At each vertex $v$ let $R_v$
+sum $q^{-j}$ over nonempty closed walks from $v$ of lengths $j\le B$
+with no internal immediate reversal, allowing one across the root.
+Strip opposite first and last edges repeatedly. A nonempty cyclically
+reduced core remains, since an empty core would require an internal
+reversal. For each rooted core there are at most $d q^{h-1}$ choices
+of a tail of length $h\ge1$ traversed out and back. Therefore
+\[
+ \sum_v R_v\le
+ \left(1+\sum_{h\ge1}d q^{h-1-2h}\right)\sum_{j\le B}w_jq^{-j}
+ =O(BW).
+\]
+In a nonsimple walk counted by $W$, take a shortest positive gap
+between two equal vertices on the cyclic list. Rotation now exhibits
+a directed simple cycle through a vertex $v$ followed by a nonempty
+walk counted by $R_v$. A concatenation of length $i$ has at most
+$i$ rooted rotations, and each simple cycle based at $v$ has two
+directions. These factors cancel $2i$ in $W$. By the deletion rule
+the nonsimple contribution is at most $\delta\sum_v R_v=O(\delta BW)$.
+The simple contribution is at most $(\log n)^6$, whence
+$W=O((\log n)^6)$. Removing the nonsimple walks in \eqref{walks}
+costs $O(n^{-3/25}(\log n)^6)$ even without the penalty.
+
+\smallskip\noindent
+\emph{Packing the cycles.}
+Write $p_C=q^{-|C|}e^{-\tau |C|}$. Retain cycles of the required
+lengths until their total weight $s$ reaches the main term of
+\eqref{interval-estimate}, or until they are exhausted. Overshoot is
+at most $\delta$, so $s=O(\log n)$. The preceding calculation bounds
+the shortfall by $O(A^{-1}+n^{-1/12})$.
+
+In $e^s$, interpret $s^j/j!$ as the weight of ordered lists of $j$
+cycles divided by $j!$. The terms with an intersecting pair of
+entries, repetitions included, weigh at most
+\[
+ \tfrac12 e^s\sum_C p_C
+        \sum_{D:\,V(C)\cap V(D)\ne\varnothing}p_D
+ \le \tfrac12 e^s sB\delta .
+\]
+Lists longer than $K$ weigh at most $2^{-K}e^{2s}$ by doubling the
+weights. Both losses are $O(n^{-1/12}e^s)$. The remaining lists
+count packings with the desired weights. Taking logarithms gives
+\eqref{interval-estimate}.
+\end{proof}
+
+
+\section{Smoothing with a length penalty}
+
+\begin{proof}[Proof of Proposition~\ref{lower}]
+Let $R$ be large. For each order $n$ put
+\[
+ a_n=R(1+n^{-1/10}),\quad Q_n(G)=F_G(e^{-a_n/n}),\quad
+ D_n(G)=\frac{Q_n(G)}{P_n(G)}\sqrt{\frac{R L_n}{n}} .
+\]
+From any $n>N=R^{25/16}$ descend to $t=\floor{n^{4/5}}$, continuing
+until the order is at most $N$. All terminal orders lie in
+$[R^{5/4}/2,N]$. The goal of the descent is a lower bound on $D_n$
+that loses a summable amount at each step.
+
+At each order we specify a cutoff $B$ with $a_nB/n\le\log\log n$.
+If $\ell_{\le B}>(\log n)^6$, Jensen's inequality gives
+\[
+ \log Q_n(G)\ge \E\sum_C \log(1+e^{-a_n|C|/n})
+ \ge \ell_{\le B}\log(1+1/\log n).
+\]
+The last step keeps only simple cycles that occur as circuits.
+The total weight of individual simple cycles is at most the expected
+number of circuits, hence at most $dn/2$. Bounding the sum over
+packings by $\sum_{j=0}^{M_n}(dn/2)^j/j!$ gives
+$\log P_n(G)=O((\log n)^3)$. Thus $D_n(G)\ge1$ in this case.
+For both steps below we can now assume $\ell_{\le B}\le(\log n)^6$.
+
+\smallskip\noindent
+\emph{At a terminal order.}
+Choose
+\[
+ A=L_n+1,\qquad B=\floor{\frac{n}{a_n}\log\log n}.
+\]
+Here $a_n=O(n^{4/5})$ and $R\ge n^{16/25}$, so $B/L_n\to\infty$
+and $B\le n^{19/50}$. Extend each packing in $P_n(G)$ by the
+packings in Lemma~\ref{interval} with its vertices forbidden,
+$K=M_n$ and $\tau=a_n/n$. Every union is a possible marked subset
+of the full pairing, and lengths distinguish the two parts. The
+penalty on the old packing costs at most $a_n M_n L_n/n=o(1)$
+in the logarithm. For the new cycles,
+\[
+ \sum_{i=A}^B \frac{e^{-a_n i/n}}i
+ =\log\frac{n}{a_n L_n}-\gamma+o(1).
+\]
+Indeed, the full sum from one to infinity is
+$-\log(1-e^{-a_n/n})=\log(n/a_n)+o(1)$. Its first $L_n$ terms
+sum to $\log L_n+\gamma+o(1)$, since their difference from the
+harmonic sum is at most $a_nL_n/n$. The tail beyond $B$ is
+$o(1)$ by comparison with the integral of $e^{-u}/u$ from
+$a_n B/n$ to infinity. Thus Lemma~\ref{interval} gives, uniformly,
+\begin{equation}\label{terminal}
+ D_n(G)\ge (1-o_R(1)) e^{-\gamma/2}.
+\end{equation}
+
+\smallskip\noindent
+\emph{Reducing the graph.}
+For $n>N$, take a uniform $t$-element subset $S$ of the vertices,
+independently of the pairings. Reveal all pairs outside $S$. Let
+$Y$ be the number of circuits closed off by these pairs. Replace
+each remaining chain between two free ports by an edge to form
+a $d$-regular pseudograph $G_S$ on $S$. We first prove
+\begin{equation}\label{smooth}
+ Q_n(G)\ge \E\big[2^Y Q_t(G_S)\big].
+\end{equation}
+Fix the full pairing and a marked subset of its circuits. Let $k_v$
+count visits of marks to vertex $v$, so $k_v\le r$ and
+$k=\sum_v k_v$ is the total marked length. The left weight is
+$e^{-a_n k/n}$. On the right each mark missing $S$ has weight one
+and each remaining circuit projects to a circuit with one edge for
+each visit to $S$. Its contribution, combined with the other marks
+and averaged over $S$, satisfies
+\begin{align*}
+ \E_S \exp\left(-\frac{a_t}t\sum_{v\in S}k_v\right)
+ &\le \left(\frac1n\sum_v e^{-a_t k_v/t}\right)^t\\
+ &\le\exp\left[-\frac{k}{n}a_t\left(1-\frac{r a_t}{2t}\right)\right].
+\end{align*}
+For the first inequality, the normalized elementary symmetric
+polynomial of degree $t$ in nonnegative entries cannot decrease
+when two entries are replaced by their average. This preserves their
+sum and increases their product. Repeating with the two extremes
+converges to the constant vector, since the sum of squared deviations
+decreases by half the squared range at each step. The second inequality
+uses $e^{-u}\le1-u+u^2/2$ for $u\ge0$ and $k_v^2\le r k_v$.
+
+The increment $a_t-a_n$ is at least $R t^{-1/10}/2$ for large $n$,
+whereas $r a_t^2/(2t)=O(R^2/t)=O(R t^{-1/5})$ because
+$t\ge R^{5/4}/2$. The last exponential is therefore at most
+$e^{-a_n k/n}$. Sum over marked subsets and average over full
+pairings. The pairs at $S$ remain uniform, and any subset of the
+$Y$ completed circuits can be marked independently. This proves
+\eqref{smooth}.
+
+\smallskip\noindent
+\emph{Transferring the packing.}
+At this step use
+\[
+ A=L_n+1,\qquad B=\floor{(1-n^{-1/50})n L_t/t}.
+\]
+Then $B\sim n^{7/25}$ and $a_n B/n=O(n^{-2/25})$, since
+$R<n^{16/25}$. We claim
+\begin{equation}\label{transfer}
+ \E\big[2^Y P_t(G_S)\big]\ge
+ P_n(G)\sqrt{\frac{n L_t}{t L_n}}\exp(-O(n^{-1/50})).
+\end{equation}
+Extend each old packing by Lemma~\ref{interval} with $\tau=0$,
+$K=M_t\ge(\log n)^2/2$. The probability that $S$ meets any old
+cycle is at most $M_n L_n t/n$. For each new cycle the number of
+retained vertices has mean at most $(1-n^{-1/50})L_t$ and variance
+at most $L_t$, by sampling without replacement. The probability that
+any new cycle retains more than $L_t$ vertices is therefore at most
+$M_t n^{1/25}/L_t$ by Chebyshev's inequality. Both losses together
+are $O(n^{-1/50})$.
+
+On the complementary event every mark either closes outside $S$
+or becomes a simple cycle of length at most $L_t$ in $G_S$. These
+latter cycles are vertex-disjoint and at most $M_t$ in number.
+Conditionally on the exposed pairs, $2^Y P_t(G_S)$ is the expected
+number of choices of such a marked subset, allowing all choices for
+the closed circuits. No two contributing unions give the same marks,
+since each chain lifts uniquely and the original lengths recover
+the two parts. Independence of $S$ from the full pairing now gives
+\eqref{transfer} by the lemma and
+\[
+ \sum_{i=A}^B\frac1i=\log\frac{n L_t}{t L_n}+O(n^{-1/50}).
+\]
+
+\smallskip\noindent
+\emph{Combining the scales.}
+Let $c_n=\min(1,\min_G D_n(G))$ over graphs of order $n$. The case
+of large cycle weight and \eqref{smooth}--\eqref{transfer} give
+$c_n\ge c_t\exp(-C_d n^{-1/50})$. Summing backwards from the
+terminal order, using $t\le n/2$, bounds the sum of all errors by
+$O((R^{5/4}/2)^{-1/50})$. Thus \eqref{terminal} holds for every
+initial order $n\ge N$.
+
+At that order Jensen's bound through length $L_n$ already suffices
+if $\ell_{\le L_n}>(\log n)^6$. Otherwise apply Lemma~\ref{interval}
+with no forbidden set, $A=\ceil{2\log_q n}$, $B=L_n$, $K=M_n$ and
+$\tau=0$. It gives
+$P_n(G)\ge (1-o_R(1))\sqrt{L_n/(2\log_q n)}$.
+Substitute this in $D_n$ and use $F_G(e^{-R/n})\ge Q_n(G)$
+to obtain \eqref{lowerbound}.
+\end{proof}
+
+
+\section{A pressure bound for two colors}
+
+We need an estimate on the proportion of mixed vertices when
+circuits are colored. We first prove a general bound using the
+change of basis and graph limit approach of Bencs, Borb\'enyi and
+Csikv\'ari \cite[Section~3]{BBC}. This step allows the graphs
+to have short cycles at a vanishing proportion of vertices.
+
+Encode a symmetric weight on $d$ ports by a homogeneous polynomial
+\[
+ P(x,y)=\sum_{i=0}^d\binom di p_i x^{d-i}y^i.
+\]
+Each assignment of blue and red to the ports with $i$ reds receives
+weight $p_i$. Given a symmetric $2\times2$ matrix $B$ indexed by
+the colors, let $\Z_G(P,B)$ sum over all port assignments the product
+of these weights over the vertices and of $B_{ij}$ over the edges
+with endpoint colors $i,j$. In particular the two ends of a loop
+are separate ports. Substituting $v\mapsto Av$ into $P$ at every
+vertex has the same effect as replacing each edge matrix by $ABA\T$.
+This follows by summing the two new color indices of each edge.
+
+\begin{lemma}\label{pressure}
+Suppose $p_i\ge0$, $p_0>0$ and every root of $P(1,z)$ has modulus
+one. For $0\le b<1$ set $K=\left(\begin{smallmatrix}1&b\\b&1\end{smallmatrix}\right)$.
+On any locally tree-like sequence with $n\to\infty$,
+\begin{equation}\label{var}
+ \limsup_{n\to\infty}\frac1n\log\Z_G(P,K)
+ \le\log\max_{v\in\R^2\setminus\{0\}}
+ \frac{P(v)}{(v\T K^{-1}v)^{d/2}} .
+\end{equation}
+This also holds with $K$ replaced by any positive scalar multiple.
+\end{lemma}
+
+\begin{proof}
+The scalings on both sides agree since there are $dn/2$ edges.
+Take $p_0=1$ and $K$ as displayed. Give each red port weight $z$,
+replacing $K$ by
+\[
+ K_z=\begin{pmatrix}1&bz\\bz&z^2\end{pmatrix}.
+\]
+
+\smallskip\noindent
+\emph{Zero exclusion.}
+First polarize $P(1,z)$ into its symmetric multiaffine polynomial
+on the $d$ ports. This polynomial is nonzero whenever all arguments
+are in the open unit disk. Indeed, if $\ell$ arguments are still
+equal to $z$, freeing one to take value $w$ changes the current
+polynomial $p(z)$ to $p(z)+(w-z)p'(z)/\ell$ by symmetry. Assuming
+$p$ has no zero in the disk, $p'(z)/(\ell p(z))$ is the average of
+$1/(z-\alpha)$ over its roots with multiplicity, padded by zeros to
+$\ell$ terms. For $|z|<1$ the region $|zu-1|\ge |u|$ is a closed
+disk in $u$. It contains every term and hence their average. For
+$|w|<1$ and $w\ne z$, the number $1/(z-w)$ lies outside that
+region. Thus the new polynomial is nonzero, proving the assertion
+by induction.
+
+The edge polynomial $1+b(u+v)+uv$ has no zero in the open bidisk
+because $|1+bu|>|b+u|$ for $|u|<1$. Multiply the edge and vertex
+polynomials on separate variables. At each port, contract the two
+variables, one from each factor, by the rule
+\[
+ A+Bu+Cv+Duv\longmapsto A+Dz.
+\]
+For other variables fixed inside their disks, nonvanishing on the
+bidisk gives $|C+Du|\le|A+Bu|$ on $|u|=1$ by continuity. Integrating
+squares gives $|C|^2+|D|^2\le |A|^2+|B|^2$. Adding the inequality
+with $u,v$ exchanged gives $|D|\le|A|$. Since $A\ne0$, the
+contraction preserves nonvanishing. Only terms with matching color
+indices survive. Giving every output variable value $z$ now proves
+$\Z_G(P,K_z)\ne0$ for $|z|<1$.
+
+\smallskip\noindent
+\emph{Coefficients on a tree.}
+Write $\psi_n(z)=n^{-1}\log\Z_G(P,K_z)$ with $\psi_n(0)=0$.
+Every coefficient of order $k\ge1$ has absolute value at most $d/k$,
+by factoring the polynomial of degree at most $dn$ into linear
+factors with all roots outside the open disk.
+
+Keep the contracted port variables separate for a moment. Apply
+$z_i\partial_{z_i}$ to the formal logarithm of the partition function
+and then set all variables equal to $z$. The result is the formal
+red marginal at port $i$. Each logarithm monomial has connected
+support in the graph joining ports whenever they share an edge or
+a vertex. Indeed, setting variables off the support to zero forces
+those ports blue. The resulting partition function factors over
+the components, so its logarithm has no mixed term between them.
+Thus a monomial contributing to the coefficient of order $k$ in
+the marginal contains $i$ and has at most $k$ distinct ports, even
+with repeated powers. It can be computed within distance $k$ of
+$i$, with distant ports blue. There are only finitely many such
+neighborhoods for fixed $k$. Their average coefficient therefore
+converges to the one on the regular tree.
+
+On that tree let $w$ be the ratio of incoming red to blue weights
+after crossing an edge. If the $d-1$ incoming ratios at a vertex
+are equal, the outgoing ratio before the next edge is
+\[
+ g(w)=\frac{\partial_2P(1,w)}{\partial_1P(1,w)}.
+\]
+Indeed, fixing the remaining port gives the indicated derivatives
+each divided by $d$. Multiplication by $K_z$ and summation of the
+marginals over $dn$ ports give the formal identities
+\begin{equation}\label{rec}
+ w=z\frac{b+zg(w)}{1+bzg(w)},\qquad
+ \lim_{n\to\infty}z\psi_n'(z)=d\,\frac{wg(w)}{1+wg(w)} .
+\end{equation}
+The root port has relative weights $1,wg(w)$. Iterating the first
+identity from a blue boundary stabilizes each coefficient, since
+dependence on the preceding ratio carries a positive power of $z$.
+This gives a unique series with zero constant term.
+
+These identities are analytic in the disk. Freeing the last
+polarization variable shows $\partial_1P(1,w)\ne0$ and
+$|g(w)|\le1$ for $|w|<1$. The map $\xi\mapsto(b+\xi)/(1+b\xi)$
+preserves the disk, so the right side of the recursion has modulus
+at most $|z|$. On any circle $|w|=\rho$ with $|z|<\rho<1$,
+Rouch\'e's theorem gives a unique fixed point counted with
+multiplicity. It is simple and analytic in $z$. The coefficient
+bounds for $\psi_n$ give locally uniform convergence, so
+\eqref{rec} follows on the disk by the identity theorem.
+
+\smallskip\noindent
+\emph{Integration.}
+For $0<z<1$ the fixed point is real in $[0,1)$, since the
+recursion maps $[0,z]$ continuously into itself. Set $v=(1,w)\T$.
+We claim
+\begin{equation}\label{pressure-id}
+ \lim_{n\to\infty}\psi_n(z)
+ =\log P(v)-\frac d2\log(v\T K_z^{-1}v).
+\end{equation}
+The recursion makes $K_z^{-1}v$ proportional to $(1,g(w))\T$,
+hence to $\nabla P(v)$. Euler's identity for homogeneous polynomials
+then makes the right side stationary in $v$. In differentiating it
+with respect to $\log z$ we may thus keep $v$ fixed. With
+$D=\diag(0,1)$ we have $zK'_z=DK_z+K_zD$, giving derivative
+\[
+ d\,\frac{v\T D K_z^{-1}v}{v\T K_z^{-1}v}
+ =d\,\frac{wg(w)}{1+wg(w)}.
+\]
+This agrees with \eqref{rec}. The constant is zero because
+$w=bz+O(z^2)$ and $v\T K_z^{-1}v\to1$ as $z\downarrow0$.
+Finally positivity gives
+$\Z_G(P,K)\le z^{-dn}\Z_G(P,K_z)$.
+Bound the right side of \eqref{pressure-id} by its maximum over unit
+directions, and let $z\uparrow1$. The quotient is continuous on
+the unit circle uniformly for $z$ near one, proving \eqref{var}.
+\end{proof}
+
+
+\section{A bound for mixed vertices}
+
+We now apply Lemma~\ref{pressure} to two polynomials
+\[
+ T=(x^2+y^2)^r,\qquad U=2x^2 y^2(x^2+y^2)^{r-2}.
+\]
+The weights of $T$ vanish at odd red degree. At red degree $2J$
+the ratio of the weight of $U$ to that of $T$ is
+\[
+ M_v=\frac{2J(r-J)}{r(r-1)}.
+\]
+This is the probability that two pairs drawn without replacement
+from $J$ red and $r-J$ blue pairs differ in color. In particular
+$0\le M_v\le1$. Put $X_v=1-2J/r$, the average of the port signs
+at $v$, with blue positive and red negative. Write $M$ and $X$ for
+the two averages over vertices.
+
+\begin{lemma}\label{mixed}
+On a locally tree-like sequence with $n\to\infty$, give each port
+assignment probability proportional to its weight in $\Z_G(T,B)$
+where
+\[
+ B=\begin{pmatrix}1&\delta\\\delta&1\end{pmatrix},\qquad
+ 0\le\delta=o(1).
+\]
+For each $\eta>0$ the probability of $X^2+2M>1+\eta$ decays
+exponentially in $n$. In particular $\E(X^2+2M)\le1+o(1)$.
+\end{lemma}
+
+\begin{proof}
+Use the local perturbation $T+jU$ for $0<j<1$, and multiply weights
+by $e^{hX_v}$ for real $h$. The resulting multiplier at each vertex
+is $e^{hX_v}(1+jM_v)$. Color symmetry lets us assume $h\ge0$.
+The exponential is implemented by the substitution
+$D_h=\diag(e^{h/d},e^{-h/d})$. Transfer it to the edges, then change
+basis by the orthogonal involution
+\[
+ H=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+The new vertex polynomial is
+\begin{align*}
+ P(x,y)&=(T+jU)\big(H(x,y)\T\big)\\
+ &=(x^2+y^2)^{r-2}
+ \left((x^2+y^2)^2+\tfrac j2(x^2-y^2)^2\right).
+\end{align*}
+It has nonnegative coefficients, and at $(1,z)$ the quartic is
+a positive multiple of $1+c z^2+z^4$ for $0<c<2$. Its roots
+have modulus one. This is why we use the linear perturbation in $j$.
+The edge matrix becomes
+\[
+ H D_h B D_h H=K_*+\diag(\delta,-\delta),\quad
+ K_*=\begin{pmatrix}
+ \cosh(2h/d)&\sinh(2h/d)\\
+ \sinh(2h/d)&\cosh(2h/d)
+ \end{pmatrix}.
+\]
+For large $n$ it is entrywise nonnegative and bounded above by
+$(1+\delta)K_*$. The extra cost in the normalized logarithm is
+at most $(d/2)\log(1+\delta)=o(1)$.
+
+Apply Lemma~\ref{pressure} to $K_*$. Setting $v=H D_h u$ in its
+maximum gives $v\T K_*^{-1}v=\|u\|^2$ and
+$P(v)=(T+jU)(D_hu)$. The all-blue term gives $\Z_G(T,B)\ge1$.
+Also $e^{jM_v}\le(1+jM_v)e^{j^2/2}$. Thus
+\[
+ \limsup_{n\to\infty}\frac1n\log\E e^{n(hX+jM)}
+ \le\log\max_{\|u\|=1}(T+jU)(D_hu)+j^2/2.
+\]
+Take $h=ja$ for $|a|\le1$, using symmetry for negative $a$.
+Writing $x=u_1^2-u_2^2$, the first-order term of $T(D_hu)$ is
+$jax$ and $U(u)=(1-x^2)/2$. Uniform expansion on the circle
+therefore bounds the last display by
+\[
+ j\max_{-1\le x\le1}\{ax+(1-x^2)/2\}+O(j^2)
+ =j(1+a^2)/2+O(j^2).
+\]
+Now $M+aX-(1+a^2)/2=M-(1-X^2)/2-(X-a)^2/2$. On the exceptional
+event in the lemma this exceeds $\eta/4$ for some $a$ in a fixed
+finite grid of $[-1,1]$ with mesh smaller than $\sqrt{\eta/2}$.
+Choose $j>0$ small enough that the error is at most $j\eta/8$.
+Exponential Markov and a union bound over the grid give the claim.
+The expectation estimate follows by boundedness.
+\end{proof}
+
+
+\section{Complementary moments and the Bessel comparison}
+
+\begin{proof}[Proof of Proposition~\ref{upper}]
+Color marked circuits red and the others blue. For fixed edge colors,
+the probability that a uniform pairing at a vertex respects them is
+$\binom rJ/\binom{2r}{2J}$ at red degree $2J$, and zero at odd
+degree. Indeed, for each pairing there are $\binom rJ$ choices
+of red pairs and by symmetry all $\binom{2r}{2J}$ red port sets
+are equiprobable. These are the weights of $T$. Consequently
+$F_G(1)=\Z_G(T,I)$.
+
+Put $\alpha=2/(dn)$ and use the matrices
+\[
+ D(s)=\diag(e^{\alpha s},e^{-\alpha s}),\qquad B(s)=H D(s)H.
+\]
+Orthogonal invariance of $T$ gives
+\begin{equation}\label{tilts}
+ f_n(s):=\frac{\Z_G(T,D(s))}{\Z_G(T,I)}
+ =\frac{\Z_G(T,B(s))}{\Z_G(T,I)}
+ =\E_0 e^{sX}=e^s\frac{F_G(e^{-4s/(dn)})}{F_G(1)}.
+\end{equation}
+Here $\E_0$ uses the edge matrix $I$. With $k$ red edges the sign
+average is $X=1-4k/(dn)$, proving the last two equalities.
+Fix $s>0$. Let $\E_D,\E_B$ be expectations under the two numerator
+weights. We compute two complementary moments.
+
+First, inserting $U$ instead of $T$ at one vertex multiplies
+the weight by $M_v$. Direct substitution gives
+$U(Hv)=T(v)/2-U(v)$. Changing basis in the numerator with that
+insertion and then averaging over vertices gives
+\begin{equation}\label{complement}
+ \E_D M+\E_B M=\tfrac12 .
+\end{equation}
+Second,
+\begin{equation}\label{second}
+ \E_D X^2=\frac{f_n''(s)}{f_n(s)},\qquad
+ \E_B X^2=\alpha\coth(\alpha s)\frac{f_n'(s)}{f_n(s)}.
+\end{equation}
+The first identity follows by differentiating the diagonal tilt.
+For the second, multiplying by $e^{tX}$ in the $B$ basis changes
+the edge matrix to $D(t/2) B(s) D(t/2)$. It is positive definite
+of determinant one. Its trace determines its eigenvalues
+$e^{\pm\alpha u(t)}$ by
+\[
+ \cosh(\alpha u(t))=\cosh(\alpha s)\cosh(\alpha t),\qquad u(0)=s.
+\]
+Orthogonal diagonalization gives
+$\E_B e^{tX}=f_n(u(t))/f_n(s)$. Since $u'(0)=0$ and
+$u''(0)=\alpha\coth(\alpha s)$, this proves \eqref{second}.
+
+Divide $B(s)$ by $\cosh(\alpha s)$ without changing its probability
+law. The resulting off-diagonal entry is $\tanh(\alpha s)=o(1)$,
+so Lemma~\ref{mixed} applies. Under $\E_D$ the density relative to
+$\E_0$ is bounded by $e^{2s}$. Thus the same exceptional probability
+tends to zero under $\E_D$, by the lemma with $\delta=0$. Add the
+two expectation bounds and use \eqref{complement} to get
+\[
+ \E_D X^2+\E_B X^2\le1+o(1).
+\]
+
+Select a weakly convergent subsequence of the laws of $X$ under
+$\E_0$, possible by compactness of $[-1,1]$. Its moment generating
+functions converge to a function $f$ with all fixed derivatives,
+since $x^k e^{sx}$ is bounded and continuous there. For each $s>0$,
+$\alpha\coth(\alpha s)\to1/s$. Equation~\eqref{second} therefore
+yields
+\[
+ f''(s)+f'(s)/s\le f(s),\qquad f(0)=1,\quad f'(0)=0,
+\]
+with the last equality by color exchange. Multiply by $s$ and
+integrate twice to get $f\le1+\mathcal K f$, where
+\[
+ (\mathcal K g)(s)=\int_0^s\frac1u\int_0^u t g(t)\,dt\,du .
+\]
+This positive operator sends $s^{2k}$ to $s^{2k+2}/(2k+2)^2$.
+After $m$ iterations the remainder is at most
+$e^s s^{2m}/(4^m(m!)^2)$, since $f(u)\le e^s$ on $[0,s]$. Hence
+\[
+ f(s)\le\sum_{k\ge0}\frac{s^{2k}}{4^k(k!)^2}=I_0(s).
+\]
+The equality follows by integrating the exponential series, using
+$\pi^{-1}\int_0^\pi\cos^{2k}t\,dt=4^{-k}\binom{2k}k$ and vanishing
+of the odd moments. Every subsequence admits this argument on a
+further subsequence. Equation~\eqref{tilts} proves \eqref{upperbound},
+including equality at $s=0$.
+\end{proof}
+
+\section{Formal statement and limitations}
+
+The Lean proof of Theorem~\ref{main} combines the estimates for
+marked circuits and the penalty in the final declaration
+\href{https://github.com/vzhu08/math-results/blob/246ab2372987b3101c7608cd8c8e2c278793bec9/results/eulerian-orientations/uniform/AstraLive/Solution.lean}{\texttt{PortField.uniform}}.
+Its statement uses the following model.
+A fixed-point-free involution on $d$ numbered ports per vertex
+represents the edges. Every regular pseudograph in Theorem~\ref{main}
+has this representation by numbering the incidences at each vertex.
+An orientation assigns opposite Boolean values to paired ports and
+has $d/2$ true ports at each vertex. Thus it counts both directions
+of a loop separately. The threshold is chosen before quantifying
+over the vertex type and the involution.
+
+The formal verification concerns the conclusion of
+Theorem~\ref{main}. The proof in this article organizes the estimates
+using sequences and limits. The intermediate formulations
+in this article have no separate formal certification. The result concerns fixed
+degree and gives no effective threshold here. It leaves the optimal
+leading constant and the behavior for growing degree open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BBC}
+F.~Bencs, M.~Borb\'enyi and P.~Csikv\'ari,
+\emph{Random cluster model on regular graphs},
+\href{https://arxiv.org/abs/2205.06565}{arXiv:2205.06565} (2022).
+
+\bibitem{SVY}
+S.~Srimani, J.~Verstra\"ete and J.~Yang,
+\emph{Counting Eulerian orientations in regular graphs},
+\href{https://arxiv.org/abs/2611.29726v1}{arXiv:2611.29726v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large openings and winning extensions in Catch-Up · Vincent Zhu</title>
+<meta name="description" content="Taking one prevents a loss against the largest ⌊(N − 2)/√5⌋ opening choices. The third-largest case holds for all N ≥ 6. The full draw conjecture stays open.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/catch-up/">
+<meta property="og:title" content="Large openings and winning extensions in Catch-Up · Vincent Zhu">
+<meta property="og:description" content="Taking one prevents a loss against the largest ⌊(N − 2)/√5⌋ opening choices. The third-largest case holds for all N ≥ 6. The full draw conjecture stays open.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/catch-up/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Combinatorial games · Research project</div><h1 id="large-openings-and-winning-extensions-in-catch-up">Large openings and winning extensions in Catch-Up</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>Taking one prevents a loss against the largest ⌊(N − 2)/√5⌋ opening choices. The third-largest case holds for all N ≥ 6. The full draw conjecture stays open.</p>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/catch-up/large-openings.pdf">Written proof</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/AstraLive/Solution.lean">Partial Lean</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/endpoints.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#large-openings-in-catch-up">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/catch-up/large-openings/">Large openings and winning extensions in Catch-Up</a><div class="sources">
+  <a href="/math-results/results/catch-up/large-openings.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/catch-up/large-openings.tex">LaTeX</a><a href="/math-results/papers/catch-up/large-openings/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><a href="/math-results/results/catch-up/large-openings.pdf">Paper, version 1</a> · <a href="/math-results/results/catch-up/large-openings.tex">LaTeX</a> · <a href="/math-results/prior-work/#large-openings-in-catch-up">Prior work</a> · 19 December 2026</p>
+<p><strong>Vincent Zhu</strong> (research direction). OpenAI Codex developed the arguments, wrote the paper and programs and prepared the Lean proofs. Separate AI sessions contributed to the strategy for three pairs and reviewed the arguments. These are proposed results, without peer review.</p>
+<h2 id="large-openings">Large openings</h2>
+<p>In Catch-Up a player keeps picking until their score catches or passes the other score. At a tie the move passes. The <a href="https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf">question of Isaksen, Ismail, Brams and Nealen</a> asks whether optimal play on 1 through N draws whenever the total is even. <strong>That conjecture remains open.</strong></p>
+<p><strong>Theorems 1 and 2.</strong> If N ≥ 3 and the first pick is one of the largest ⌊(N − 2)/√5⌋ integers, the second player can start with 1 and avoid losing. This rules out about 44.7% of possible winning openings, for either parity. Equivalently the player behind after the picks 1 and b can avoid defeat whenever 3 ≤ b ≤ N and N − 2 ≥ √5 (N − b + 1). For b = N − 2 this holds for every N ≥ 6 and fails at N = 5.</p>
+<p>More generally, remove f counters from 1 through N. If the current deficit m is still available, the player behind can avoid defeat when m ≥ (√5 − 1)(N − m) + 2f + 6. A hypothetical loss forces a larger deficit on a smaller set unless all suitable pairs summing to the current deficit have been blocked. The total weight used in any k groups of small picks is at most k(N − m − k). That bound makes blocking all the pairs impossible.</p>
+<p>We believe this is a new linear range of excluded openings and a new bound for arbitrary missing counters, with moderate confidence. See the <a href="/math-results/prior-work/#large-openings-in-catch-up">comparison with earlier fixed offsets</a>.</p>
+<h2 id="complete-sequences">Complete sequences</h2>
+<p><strong>Theorem 4.</strong> Start with any finite set of positive integers of sum t − 1 ≥ 6. Choose a positive integer s with 7s ≤ t. Adjoin</p>
+<pre><code>t, 2t, 2t+2s, 2t+3s, 4t+5s, 4t+7s, 4t+10s, 6t+6s.
+</code></pre>
+<p>The unique winning pick is t and the final margin is s + 1. If every integer subset sum from zero to the original total was possible, that property survives. Starting from 1 through N for N ≥ 3 and taking the largest allowed odd s gives an even total and a winning margin asymptotic to 1/215 of the total. For instance, on {1,2,3,7,14,16,17,33,35,38,48}, opening 7 secures 108 of 214 points.</p>
+<p>We believe the eight-counter construction with this margin formula is new, with moderate confidence. The <a href="/math-results/prior-work/#complete-sequences-in-catch-up">earlier examples</a> already show that the possibility of an equal partition alone does not force a draw.</p>
+<h2 id="adjacent-pairs">Adjacent pairs</h2>
+<p><strong>Theorem 6.</strong> Let the bases of three pairs be real numbers a ≥ 1, b ≥ a + 2 and c ≥ b + 2. Each pair consists of its base and the base plus one. At deficit one the player to move can draw by starting with x + 1. Use the first applicable rule.</p>
+<ol>
+<li>Choose x = c when 2c ≤ 2a + b.</li>
+<li>Choose x = b when 2b − a &lt; c ≤ 2a − 2.</li>
+<li>Otherwise choose x = a.</li>
+</ol>
+<p>The five pairs based at 5q, 6q − 1, 7q, 8q − 1 and 9q have margin −2 at deficit one for q in {4,5,6} and for all real q ≥ 7. Rescale all weights and the deficit together for pairs of another width.</p>
+<p>We believe the explicit strategy over this real domain and the varying exact-margin family are new, with moderate confidence. The <a href="/math-results/prior-work/#adjacent-pairs-in-catch-up">prior comparison</a> credits an earlier draw theorem for integer bases at least three and an explicit loss on five pairs.</p>
+<h2 id="verification">Verification</h2>
+<p>The general results have written proofs. Two separate Lean 4.36.0 checks cover specific parts. Neither is a proof of the <a href="https://github.com/google-deepmind/formal-conjectures/blob/d824babbad769d5dfaf05b19bed6958b6649987b/FormalConjectures/Paper/CatchUpConjecture.lean">initial interval conjecture</a>.</p>
+<ul>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/AstraLive/Defs.lean">Rules</a> and <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/AstraLive/Solution.lean">ascent proof</a>. <code>CatchUpStep.advance</code> assumes the one-pick sign rules, the simultaneous losing and winning positions after the two possible first picks, and a complementary pair after each allowed sequence of small picks. It proves that a larger available deficit is losing. The counting argument in Section 3 supplies the pair condition on paper.</li>
+<li><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/model/AstraLive/Defs.lean">One-pick model</a> and <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/model/AstraLive/Solution.lean">finite certificate</a>. <code>CatchUpCertificate.bounded_certificate</code> checks all 28 margins in Section 6 for the doubled seven-counter set. The extension from a finite table to the real parameter regions is a written argument.</li>
+</ul>
+<p>In the project directory and separately in <code>model/</code>, run <code>lake build</code>. The first project uses Mathlib at <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. Run <code>lake update</code> and <code>lake exe cache get</code> there first. The second project uses only Lean's standard library. Each has its own module tree.</p>
+<p>Run the independent checks here with Python 3.7 or later and assertions enabled.</p>
+<pre><code class="language-text">python -B endpoints.py
+python -B verify.py
+python -B three_pairs.py
+</code></pre>
+<p><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/endpoints.py">Endpoints</a> uses individual picks. It verifies six small cases and the margins −1, 1, 0, 0, 1 for the third-largest reply at N = 5 through 9. <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/verify.py">Tail verification</a> uses whole turns. It checks 409 distinct signed forms, 2,272 positions, the doubled base case and the four five-pair margins. <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/three_pairs.py">Three pairs</a> independently checks the draw on 7,480 relative cells from 59 cutting planes. It includes the equality cases, since an exact catch passes the move.</p>
+</article>
+    <section id="catalog-companions"><h2>Companion results</h2><ul><li><a href="/math-results/results/catch-up/sections/complete-sequences/">Complete sequences with a forced win</a></li><li><a href="/math-results/results/catch-up/sections/adjacent-pairs/">Three and five adjacent pairs</a></li></ul></section>
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Large+openings+in+Catch-Up&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Fcatch-up%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-catch-up.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-catch-up,
+  author = {Zhu, Vincent},
+  title = {{Large openings in Catch-Up}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#large-openings">Large openings</a><a href="#complete-sequences">Complete sequences</a><a href="#adjacent-pairs">Adjacent pairs</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/catch-up/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

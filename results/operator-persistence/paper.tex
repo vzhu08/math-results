@@ -1,0 +1,262 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Persistence of linear operators characterizes finite dimension},
+  pdfauthor={Vincent Zhu},pdfsubject={Conjecture 1 of Morales and Villavicencio}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\dist}{dist}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\title[Persistence and finite dimension]{Persistence of linear operators\\ characterizes finite dimension}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the proof,
+wrote the paper and formalized two steps in Lean. A separate Codex session
+reviewed the argument.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+A complex Banach space admits a persistent invertible linear operator
+if and only if it is finite-dimensional. The same holds for strong
+persistence. This answers Conjecture~1 of Morales and Villavicencio.
+In infinite dimension every linear isomorphism with shadowing can be
+approximated uniformly by homeomorphisms without bounded two-sided
+orbits. The key estimate translates any compact set off a prescribed
+bounded-orbit slice by an arbitrarily small vector. We obtain it by
+shadowing a slowly growing multiple of an orbit and applying the
+hypothetical failure of translation to the endpoint error.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $X$ be a complex Banach space and let $T$ be a bounded linear
+isomorphism of $X$ onto itself. Write $d_\infty(f,g)=
+\sup_{x\in X}\norm{f(x)-g(x)}$. Following Morales and Villavicencio
+\cite{MV}, call $T$ \emph{persistent} if, for each $\varepsilon>0$, some
+$\delta>0$ has the following property. For every homeomorphism $g$ of
+$X$ with $d_\infty(g,T)<\delta$ and every $x\in X$ there is a $y\in X$
+such that
+\[
+  \norm{T^n x-g^n(y)}\le\varepsilon\qquad(n\in\Z).
+\]
+For \emph{strong persistence} require the same conclusion with $g^n(y)$
+replaced by $\phi_n(y)$ for every family of continuous maps
+$\phi_n:X\to X$ with $\phi_0=\mathrm{id}$ and
+$\norm{\phi_{n+1}(y)-T\phi_n(y)}\le\delta$ for all $n\in\Z$ and $y\in X$.
+Coordinatewise continuity is continuity into the product.
+
+\begin{theorem}\label{main}
+For a complex Banach space $X$ the following are equivalent.
+\begin{enumerate}
+\item $X$ is finite-dimensional.
+\item $X$ admits a persistent linear isomorphism.
+\item $X$ admits a strongly persistent linear isomorphism.
+\end{enumerate}
+\end{theorem}
+
+The obstacle in infinite dimension is already visible at the fixed
+point $0$. Every sufficiently nearby homeomorphism would need at
+least one bounded two-sided orbit. For expansive $T$ the only such
+orbit of $T$ is $0$, and Morales and Villavicencio \cite[Lemma~2]{MV}
+remove this point by a small change of coordinates. Their
+Theorem~1 also rules out equicontinuous operators on nonzero spaces
+and normal operators on infinite-dimensional Hilbert spaces.
+
+To treat the general case we remove \emph{all} the bounded orbits
+at once. Their union need not be closed. Indeed Lee and Morales
+\cite{LM} characterize hyperbolicity among operators with shadowing
+by closedness of this union. We work with a fixed bound on
+the entire orbit, then use a countable union theorem.
+
+Recall that $T$ has \emph{shadowing} if for every $\varepsilon>0$ some
+$\delta>0$ guarantees that every sequence $(x_j)_{j\in\Z}$ with
+$\norm{x_{j+1}-Tx_j}\le\delta$ is within $\varepsilon$ of an orbit
+at all times. Morales and Villavicencio \cite[Lemma~3]{MV} prove that
+persistence implies shadowing. The next result applies to real as
+well as complex spaces.
+
+\begin{theorem}\label{escape}
+Let $X$ be an infinite-dimensional Banach space and let $T$ be a
+bounded linear isomorphism of $X$ with shadowing. For each $\varepsilon>0$ there
+is a homeomorphism $g$ of $X$ with $d_\infty(g,T)<\varepsilon$ such that
+$\sup_{j\in\Z}\norm{g^j(y)}=\infty$ for every $y\in X$.
+\end{theorem}
+
+\section{Translating compact sets}
+
+Put $C_M=\{b\in X:\norm{T^j b}\le M\text{ for all }j\in\Z\}$ for $M>0$.
+Each $C_M$ is closed, since every iterate is continuous. The following
+argument uses the same orbit bound twice, once to control errors and
+once to transport an error backwards.
+
+\begin{lemma}\label{avoid}
+Under the hypotheses of Theorem~\ref{escape}, for every compact $K\subset X$
+and every $M,r>0$ there exists $v$ with $\norm v<r$ such that
+$(K+v)\cap C_M=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that for every $\norm v<r$ some $k\in K$ satisfies
+$k+v\in C_M$. Set $t=r/2$. Choose a shadowing tolerance $\delta>0$
+for accuracy one, and fix $a>0$ with $aM\le\delta$.
+
+For $b\in C_M$ use the sequence $x_j=ajT^j b$. The one-step error is
+$aT^{j+1}b$, of norm at most $\delta$. Shadowing at times $0$ and $N$,
+where $N$ is any positive integer, gives
+\[
+  \norm z\le1,\qquad e=T^N(z-aNb),\qquad \norm e\le1.
+\]
+We cannot assume a uniform bound on $\norm{T^{-N}}$. Instead use the assumption
+with $v=te$ to find $k\in K$ with $k+te\in C_M$. Thus
+\[
+  \norm{T^{-N}k+tz-taNb}=\norm{T^{-N}(k+te)}\le M.
+\]
+It follows that
+\begin{equation}\label{distance}
+  \dist\bigl(b,(taN)^{-1}T^{-N}K\bigr)\le\frac{M+t}{taN}.
+\end{equation}
+The compact set on the left depends on $N$ but is the same for
+every $b$. Given a radius $\rho>0$, take $N$ making the right side
+less than $\rho/2$. A finite $\rho/2$-net of this compact set is a
+$\rho$-net for $C_M$. Completeness and closedness now give compactness
+of $C_M$. But $C_M-K$ is then compact and contains the open ball
+$B(0,r)$ by assumption. This contradicts noncompactness of the closed
+ball of radius $r/2$ in infinite dimension.
+\end{proof}
+
+\section{Removing the bounded orbits}
+
+A closed subset $A$ of a space $X$ is a $Z$-set if for every open cover
+$\U$ there is a continuous $f:X\to X\setminus A$ such that $x$ and $f(x)$
+lie together in a member of $\U$ for each $x$. A $Z_\sigma$-set is a
+countable union of $Z$-sets. We give the passage from compact sets to
+an arbitrary open cover explicitly, since $X$ can be nonseparable.
+
+\begin{lemma}\label{cover}
+Let $A$ be a closed subset of a normed space $X$. Suppose every compact
+subset has arbitrarily small translates disjoint from $A$. Then $A$
+is a $Z$-set.
+\end{lemma}
+\begin{proof}
+Given $\U$, set
+\[
+ s(x)=\tfrac14\sup_{U\in\U}\min\{1,\dist(x,X\setminus U)\},
+\]
+where $\dist(x,\varnothing)=+\infty$. Then $s$ is positive and
+$1$-Lipschitz. Each ball $B(x,2s(x))$ lies in a member of $\U$.
+Take a locally finite partition of unity $(p_i)$ subordinate to
+the cover by $B(c,s(c)/8)$, using paracompactness of metric spaces.
+Choose a corresponding centre $c_i$ for each support.
+
+On each finite simplex $\sigma$ of indices whose supports intersect,
+let $L$ be the affine map taking vertex $i$ to $c_i$. We construct
+compatible continuous maps $F$ on these simplices, avoiding $A$ and
+satisfying
+\[
+  \norm{F-L}<b_\sigma,\qquad b_\sigma=\max_{i\in\sigma}s(c_i)/8.
+\]
+Proceed by dimension. At a vertex use a small translation. On a
+higher-dimensional simplex the boundary error $F-L$ already has norm
+strictly below $b_\sigma$ since the bounds on faces are no larger.
+Extend the error linearly on each radius to zero at the barycentre
+and add it to $L$, obtaining $G$. Compactness leaves a positive
+margin in the error bound. On a closed neighbourhood of the boundary
+$G$ also has positive distance from $A$ by continuity and compactness
+(the case $A=\varnothing$ is immediate).
+
+Translate $G(\sigma)$ off $A$ by a vector smaller in norm than both
+margins. Multiply the vector by a continuous scalar between zero and
+one, zero on the boundary and one outside the chosen neighbourhood.
+On the neighbourhood the distance margin ensures avoidance. Elsewhere
+the full translation does so. This gives the required extension.
+
+Evaluate $F$ at the barycentric coordinates $(p_i(x))$ to obtain
+$f(x)$. Local finiteness reduces continuity near each point to gluing
+finitely many faces. Every active centre satisfies
+$\norm{x-c_i}<s(c_i)/8$ and hence $s(c_i)\le 8s(x)/7$.
+The affine average lies within $s(x)/7$ of $x$ and its perturbation
+moves it by less than $s(x)/7$. This proves the cover condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{escape}]
+The set $C=\bigcup_{m=1}^{\infty}C_m$ of points with bounded two-sided
+orbit is a $Z_\sigma$-set by Lemmas~\ref{avoid} and~\ref{cover}.
+View $X$ as a real space. By the Kadec--Anderson--Toru\'nczyk theorem
+\cite[Theorem~3.5.17]{S} it is homeomorphic to a Hilbert space of the
+same weight. In a Hilbert manifold of arbitrary infinite weight, removal
+of a $Z_\sigma$-set makes the inclusion
+$X\setminus C\hookrightarrow X$ a near-homeomorphism
+\cite[Theorem~3.4.8]{S}. Both the cover definition and this conclusion
+are topological.
+
+For any $\eta>0$, approximate the inclusion by a homeomorphism
+$k:X\setminus C\to X$ using the cover of $X$ by balls of radius
+$\eta/2$. Then $\norm{k(u)-u}<\eta$, and its inverse $h$ satisfies
+$\norm{h(x)-x}<\eta$ as well. Since $T$ preserves $X\setminus C$ in
+both directions, $g=kTh$ is a homeomorphism of $X$ with
+\[
+ \norm{g(x)-Tx}\le \norm{k(Th(x))-Th(x)}
+                +\norm T\,\norm{h(x)-x}\le(1+\norm T)\eta .
+\]
+Choose $\eta=\varepsilon/(2+2\norm T)$. A bounded two-sided $g$-orbit
+would give a bounded orbit $T^jh(y)=h(g^j(y))$, contrary to $h(y)\notin C$.
+\end{proof}
+
+\newpage
+\section{The existence question}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $X$ is infinite-dimensional and $T$ is persistent, it has shadowing
+by \cite[Lemma~3]{MV}. Theorem~\ref{escape} contradicts persistence
+at $x=0$. Strong persistence implies persistence by taking $\phi_n=g^n$.
+
+For finite-dimensional $X$ take $T=2I$. Given accuracy $\varepsilon>0$,
+set $\delta=\varepsilon/2$ and take any continuous method as in the
+introduction. The maps $2^{-j}\phi_j$ converge uniformly as $j\to+\infty$
+to a continuous $p$, since consecutive differences have norm at most
+$2^{-j-1}\delta$. Summing from any $n\in\Z$, including negative $n$,
+and multiplying by $2^n$ gives
+\[
+   \norm{\phi_n(y)-2^np(y)}\le\delta .
+\]
+At $n=0$ this says $\norm{y-p(y)}\le\delta$. For any $x$, the map
+$y\mapsto x+y-p(y)$ thus takes the closed ball of radius $\delta$
+about $x$ into itself. Brouwer's fixed point theorem gives a $y$ with
+$p(y)=x$, proving the required tracking. This also works in dimension zero.
+\end{proof}
+
+\section*{Scope and verification}
+The result concerns existence. It does not classify the individual
+operators in finite dimension. The nearby maps in Theorem~\ref{escape}
+are homeomorphisms, with no linearity or small Lipschitz requirement.
+In Lean, \texttt{Escape.avoid} proves Lemma~\ref{avoid} and
+\texttt{Escape.conjugate} proves the small perturbation conclusion given
+the displacement-controlled homeomorphisms $h$. The cover argument,
+the topological theorems, the use of \cite{MV} and the finite-dimensional
+direction are mathematical arguments outside that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{LM}
+K.~Lee and C.~A.~Morales, \emph{Hyperbolicity, shadowing, and bounded
+orbits}, Qualitative Theory of Dynamical Systems \textbf{21} (2022),
+\href{https://doi.org/10.1007/s12346-022-00588-9}{doi:10.1007/s12346-022-00588-9}.
+\bibitem{MV}
+C.~A.~Morales and H.~Villavicencio, \emph{Persistence and shadowing for
+linear operators}, preprint (2026),
+\href{https://arxiv.org/abs/2612.23589v1}{arXiv:2612.23589v1}.
+\bibitem{S}
+K.~Sakai, \emph{Topology of Infinite-Dimensional Manifolds}, Springer,
+2020, Chapter~3, \href{https://doi.org/10.1007/978-981-15-7575-4_3}{doi:10.1007/978-981-15-7575-4\_3}.
+\end{thebibliography}
+\end{document}

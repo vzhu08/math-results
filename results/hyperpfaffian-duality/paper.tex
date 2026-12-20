@@ -1,0 +1,294 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6in,textheight=8.92in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A negative term in the middle hyperpfaffian expansion},
+  pdfauthor={Vincent Zhu},pdfsubject={Conjecture 4.4 of Aboud, Belbachir and Luque}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PF}{\operatorname{PF}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\coef}{\mathbf{2}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Complementary hyperpfaffian minors]{A negative term in the middle\\ hyperpfaffian expansion}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex found the
+example, developed the proof and computations, wrote the paper and
+formalized parts in Lean. Separate Codex sessions reviewed the argument.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+Aboud, Belbachir and Luque conjectured that each nonzero term in the
+middle Laplace expansion of the hyperpfaffian of a fundamental
+antisymmetric tensor equals the square of its first minor. We give
+a counterexample with eight families and blocks of size two. Its
+complementary minors are $-4\,461\,480$ and $6\,167\,340$, and the
+shuffle sign is positive. We evaluate the minors by extracting
+coefficients from products of sixteen determinants of order four.
+The example gives a strict gap in the associated sum of squares bound.
+\end{abstract}
+\maketitle
+
+\section{The termwise question}
+Write $[n]=\{1,\ldots,n\}$. Let $k=2\ell$, and let $A^{mk}$ denote
+the alternating tensor whose entry on $(1,\ldots,mk)$ is one. For a
+tuple $I=(I_1,\ldots,I_k)$ of $\ell m$-subsets of $[mk]$, put
+$J_s=[mk]\setminus I_s$ and write
+\[
+ P(I)=\PF^{(m)}(A^{mk}[I]),\qquad
+ e(I)=\sum_{s=1}^{k}\sum_{j=1}^{\ell m}(i_{s,j}-j),
+\]
+where $i_{s,j}$ is the $j$th smallest element of $I_s$. Thus $e(I)$
+counts inversions when each $I_s$ precedes its complement $J_s$.
+By \cite[Theorem~2.4 and (67)]{ABL}, the middle expansion is
+\begin{equation}\label{lap}
+ \binom{k}{\ell}\PF^{(m)}(A^{mk})
+ =\sum_I (-1)^{e(I)}P(I)P(J).
+\end{equation}
+Here each tuple $I$ determines one ordered pair $(I,J)$.
+Conjecture~4.4 of \cite{ABL} asserts that every nonzero summand is
+$P(I)^2$. The authors establish the identity for $k=2,4$ and, more
+generally, when every type occurs as often as its complement
+\cite[Section~4.3 and Proposition~4.14]{ABL}. The type of a symbol
+$a$ is the set $T_a=\{s:a\in I_s\}$.
+
+\begin{theorem}\label{main}
+For $k=8$ and $m=2$, the right side of \eqref{lap} contains a term
+equal to $-27\,515\,464\,063\,200$. Its first squared minor is
+$19\,904\,803\,790\,400$. In particular, Conjecture~4.4 is false.
+\end{theorem}
+
+We give all input data, the sign computation and an exact integer
+algorithm. The distinction between a negative term and a negative
+total is essential here. The sign of the total remains a separate
+question.
+
+\section{Encoding a minor by determinants}
+From here on $m=2$, $k=8$ and $\ell=4$. Take the following list
+$\T=(T_1,\ldots,T_{16})$, read across each line in turn. Each
+four-digit string denotes a subset of $[8]$.
+\begin{equation}\label{types}
+\begin{array}{cccccccc}
+1234&1234&1234&2348&1245&3458&1468&1256\\
+2467&1378&1357&3567&2678&5678&5678&5678
+\end{array}
+\end{equation}
+Set $I_s=\{a:s\in T_a\}$. Each digit occurs eight times, so all
+$|I_s|=8$. The tuple $J$ has list $\overline{\T}$ obtained by
+complementing each type in $[8]$. For example, $2348$ occurs
+once and $1567$ never occurs. Since each symbol belongs to four
+families,
+\[
+ e(I)=e(J)=4\sum_{a=1}^{16}a-8\sum_{j=1}^8j=256.
+\]
+
+For any such list of types, use a matrix $X=(x_{rs})$ of $4$ rows
+and $8$ columns of commuting indeterminates. If $T$ is a four-set,
+$X_T$ takes its columns in increasing order. Put
+\[
+ C(\T)=\left[\prod_{r,s}x_{rs}^2\right]\prod_{a=1}^{16}\det X_{T_a},
+ \qquad
+ h(\T)=\sum_{a<b}\#\{(s,t)\in T_a\times T_b:s>t\}.
+\]
+Brackets denote coefficient extraction. The integer $h$ counts
+inversions in the concatenated strings of the type list.
+
+\begin{lemma}\label{convert}
+For types of size four and families of size eight,
+\[
+  24 P(I)=(-1)^{h(\T)} C(\T).
+\]
+\end{lemma}
+\begin{proof}
+By \cite[(49) and (65)]{ABL}, $4!P(I)$ is an ordered sum over four
+layers. Each layer is a permutation of $[16]$ cut into eight
+increasing pairs, one per family. In family $s$ the four pairs must
+partition $I_s$. The sign is the product of the four permutation
+signs and the eight signs obtained by reading each family's pairs
+in layer order relative to increasing order on $I_s$. Indeed,
+a layer contributes the tensor permutation sign in (49), and
+sorting each family's Grassmann variables contributes the second
+set of signs. Distinct families commute. The factor $4!$ removes
+the normalization in (65).
+
+In the determinant for $a$, choose a bijection $p_a:[4]\to T_a$.
+Place $a$ in cell $(r,p_a(r))$ for each $r$. A term of the required
+multidegree places exactly two symbols in each cell. Sorting these
+pairs gives a layer filling, and the family of $a$ in layer $r$
+recovers $p_a(r)$. Thus no multiplicity factors arise.
+
+Consider the $64$ triples $(a,s,r)$ with $s=p_a(r)$. In each of the following six orders,
+the first letter gives the primary key.
+\[
+ asr\ \longrightarrow\ ars\ \longrightarrow\ ras\
+ \longrightarrow\ rsa\ \longrightarrow\ sra\ \longrightarrow\ sar.
+\]
+The first step gives the product of the determinant signs. The
+second transposes the full $16$ by $4$ grid of $(a,r)$, with
+$\binom{16}{2}\binom42=720$ inversions. The third gives the four
+layer signs. The fourth transposes a $4$ by $8$ grid of two-element
+blocks, so is even. The fifth gives the eight family signs. The direct
+transition from $asr$ to $sar$ has sign $(-1)^{h(\T)}$.
+Multiplying and cancelling the determinant signs proves the
+identity term by term.
+\end{proof}
+
+\section{Exact evaluation}
+For a bijection $p:[4]\to T$, write $E(p)$ for the $4$ by $8$
+matrix with ones at $(r,p(r))$ and zeros elsewhere. Write $\sgn(p)$
+for the sign of the list $(p(1),\ldots,p(4))$ in $T$. Let $\coef$
+denote the matrix of twos.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the following finite recurrence on a list of eight types. Start
+with a dictionary $D$ having the sole entry $D(0)=1$. Entries
+absent from a dictionary are zero. For each successive type $T$,
+start a fresh zero dictionary $D'$ and perform the updates
+\begin{equation}\label{rec}
+ D'(U+E(p))\ \mathrel{+}=\ \sgn(p)D(U)
+ \quad\text{if }U+E(p)\leq\coef
+\end{equation}
+for every key $U$ of $D$ and all $24$ bijections $p:[4]\to T$.
+The inequality is entrywise. Delete zero entries and replace
+$D$ by $D'$. By the determinant expansion, induction identifies
+$D(U)$ with the coefficient indexed by $U$ in the product processed
+so far. Larger exponents can never return to the allowed range.
+
+Apply this procedure to types $1,\ldots,8$ and $16,\ldots,9$, giving
+dictionaries $L$ and $R$ respectively. The two products commute, so
+\[
+ C=\sum_{U\in\operatorname{supp} L}L(U)R(\coef-U).
+\]
+The following are the integer results for \eqref{types} and its
+complement. The two size columns count nonzero entries.
+\[
+\begin{array}{crrrrr}
+\toprule
+ &h&|\operatorname{supp} L|&|\operatorname{supp} R|&C&C/24\\
+\midrule
+\T &482&212\,160&194\,316&-107\,075\,520&-4\,461\,480\\
+\overline{\T}&1208&206\,796&212\,184&148\,016\,160&6\,167\,340\\
+\bottomrule
+\end{array}
+\]
+For reproducibility, the accompanying \texttt{check.py} uses the
+integer key $\sum_{r,s}U_{rs}4^{8(r-1)+s-1}$. Each digit is at most
+two before an update, so adding $E(p)$ cannot cause a carry. A
+digit with both bits set is exactly a forbidden three. Likewise
+$\coef-U$ requires no borrow. All coefficient arithmetic is exact.
+
+Both $h$ values are even. By Lemma~\ref{convert}, the last column
+gives $P(I)$ and $P(J)$. Their product, with the positive shuffle
+sign, is $-27\,515\,464\,063\,200$, whereas $P(I)^2$ is
+$19\,904\,803\,790\,400$.
+\end{proof}
+
+\paragraph{Independent sign check.}
+One can also evaluate the original layer sum without determinants.
+Process symbols in increasing order, starting at $U=0$ with weight
+one. In \eqref{rec} use all sixteen types in order and replace
+$\sgn(p)$ by $(-1)^w$, where
+\[
+ w=\sum_{r=1}^{4}\left(
+        \sum_{t>p(r)}U_{rt}+\sum_{q>r}U_{q,p(r)}
+      \right).
+\]
+Every earlier symbol is smaller. The first inner sum counts new
+inversions in a layer and the second counts new inversions in a
+family. The four new entries share neither a layer nor a family.
+Thus the final weight at $\coef$ equals $24P(I)$. This separate
+calculation gave $-107\,075\,520$ and $148\,016\,160$ for the two
+lists.
+
+\section{The gap in the square bound}
+The self-duality discussion in \cite[Section~7]{ABL} compares
+\eqref{lap} to the sum of the squared minors. Here both directions
+of a single complementary pair already force a strict gap.
+
+\begin{corollary}
+At $(k,m)=(8,2)$ there are at least $2\cdot16!/(3!)^2$ negative
+terms in the ordered sum \eqref{lap}, and
+\[
+ \sum_I P(I)^2-\binom84\PF^{(2)}(A^{16})
+ \ \geq\ \frac{16!}{(3!)^2}(10\,628\,820)^2 .
+\]
+\end{corollary}
+\begin{proof}
+Complementation permutes the index set. With
+$\sigma_I=(-1)^{e(I)}$, the difference on the left is
+\[
+ \frac12 \sum_I \big(P(I)-\sigma_I P(J)\big)^2 .
+\]
+Relabeling the symbols in \eqref{types} gives $16!/(3!)^2$
+distinct tuples, since exactly two types occur three times and
+the other ten occur once. Their complements are disjoint from
+this collection by the counts of $2348$ and $1567$.
+
+A relabeling permutes the determinant factors on each side. An
+adjacent exchange of two types $S,T$ changes $h$ modulo two by
+$16-|S\cap T|$, the number of unequal cross pairs. This parity is
+the same for the complemented types because
+$|\bar S\cap\bar T|=|S\cap T|$. Thus both minors change by the
+same sign, and $e$ stays even. Each ordered pair still gives a
+negative term and contributes half of
+$(4\,461\,480+6\,167\,340)^2$ to the difference.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The example excludes the proposed termwise squares and the associated
+middle self-duality. It leaves open other square representations,
+general positivity and the Alon--Tarsi conjecture. Lean checks the
+type data and exponents, the abstract sign composition, the coefficient
+convolution, the square gap identity and the final arithmetic given
+the ordered counts. The interpretation by layer fillings and the
+orbit argument are written proofs. The large coefficient evaluations
+use exact computation outside Lean.
+
+\section*{Reproducing the table}
+Here is a standalone Python 3 calculation. The two passes print the
+five numeric columns of the table, with the sign correction applied
+in the last column.
+{\small
+\begin{verbatim}
+from itertools import permutations, combinations
+from collections import defaultdict
+A = ("1234 1234 1234 2348 1245 3458 1468 1256 "
+     "2467 1378 1357 3567 2678 5678 5678 5678").split()
+B = ["".join(s for s in "12345678" if s not in t) for t in A]
+M = sum(4**i for i in range(32))
+
+def expand(T):
+    D = {0: 1}
+    for t in T:
+        H = defaultdict(int)
+        for p in permutations(t):
+            v = (-1)**sum(x > y for x, y in combinations(p, 2))
+            e = sum(4**(8*r+int(s)-1) for r, s in enumerate(p))
+            for u, z in D.items():
+                w = u + e
+                if not (w & (w >> 1) & M):
+                    H[w] += v*z
+        D = {u: z for u, z in H.items() if z}
+    return D
+
+for T in (A, B):
+    L, R = expand(T[:8]), expand(T[8:][::-1])
+    h = sum(x > y for x, y in combinations("".join(T), 2))
+    c = sum(z*R.get(2*M-u, 0) for u, z in L.items())
+    print(h, len(L), len(R), c, (-1)**h*c//24)
+\end{verbatim}
+}
+
+\begin{thebibliography}{9}
+\bibitem{ABL} A. Aboud, H. Belbachir and J.-G. Luque,
+Hyperpfaffians of fundamental antisymmetric tensors and the
+Alon--Tarsi conjecture,
+\href{https://arxiv.org/abs/2612.21942v1}{arXiv:2612.21942v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum many noncomputable atoms in the transducer degrees · Vincent Zhu</title>
+<meta name="description" content="A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/transducer-atoms/">
+<meta property="og:title" content="Continuum many noncomputable atoms in the transducer degrees · Vincent Zhu">
+<meta property="og:description" content="A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/transducer-atoms/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Automata and sequences · Research project</div><h1 id="continuum-many-noncomputable-atoms-in-the-transducer-degrees">Continuum many noncomputable atoms in the transducer degrees</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi.</p>
+    <dl><dt>Evidence</dt><dd><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/proof/Atoms/Noncomputable.lean">Lean</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#transducer-atoms">Screened</a></dd></dl>
+    <details><summary>Featured claims and proof scope</summary><div><strong>Endrullis–Klop–Bakhshi Open Problem 5</strong>
+    <p>There are continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees.</p><a href="/math-results/results/transducer-atoms/#verification">Complete Lean</a> · <a href="/math-results/results/transducer-atoms/note.pdf">Two-page paper</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/transducer-atoms/note/">Continuum many noncomputable atoms in the transducer degrees</a><div class="sources">
+  <a href="/math-results/results/transducer-atoms/note.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/transducer-atoms/note.tex">LaTeX</a><a href="/math-results/papers/transducer-atoms/note/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · Research direction</p>
+<p><strong><a href="https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1.1">Preprint v1.1</a> · 12 December 2026</strong></p>
+<p><a href="/math-results/results/transducer-atoms/note.pdf">Two-page paper</a> · <a href="/math-results/results/transducer-atoms/note.tex">LaTeX source</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/proof/Atoms/Noncomputable.lean">Lean theorem</a> · <a href="/math-results/results/transducer-atoms/#verification">Verification</a></p>
+<p>We propose affirmative answers to both parts of <a href="https://ir.cwi.nl/pub/29157/29157.pdf#page=9">Open Problem 5 in Endrullis, Klop and Bakhshi, <em>Transducer degrees: atoms, infima and suprema</em></a>. The authors ask how many atoms there are and whether any can be noncomputable.</p>
+<p><strong>Theorem.</strong> There are continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees.</p>
+<p>An atom is a degree immediately above the ultimately periodic streams. If a transducer reads a representative of an atom and produces an infinite output, either that output is ultimately periodic or another finite-state transducer can recover the input. A transition can emit any finite word, including the empty word.</p>
+<h2 id="proof-idea">Proof idea</h2>
+<p>Enumerate the machines and construct a nested sequence of block pairs. For each machine, find two distinct blocks of equal length that induce the same idempotent state transformation. From any state in its image, each block returns to that state. Putting the blocks in opposite orders gives two new blocks whose outputs have the same length. The machine either loses the distinction between them or leaves enough information to decode the input one block at a time.</p>
+<p>The construction gives an injective family indexed by infinite binary sequences. Removing the computable members discards only countably many. Each degree is countable, so the remaining family represents continuum many degrees.</p>
+<h2 id="prior-work">Prior work</h2>
+<p><a href="https://doi.org/10.1007/978-3-662-53132-7_14">Endrullis, Karhumäki, Klop and Saarela</a> constructed infinitely many atoms using polynomials. <a href="https://joerg.endrullis.de/research/finite-state-transducers/">Endrullis's problem list</a> traces the counting question to 2011 and the noncomputability question to 2018. The <a href="https://joerg.endrullis.de/assets/research/transducer-degrees-note.pdf">October 2026 note by Claude and Endrullis</a> gives structural results on atoms. The separate Thue–Morse question was answered by Marcel Horbach with ChatGPT, as credited on that list.</p>
+<h2 id="verification">Verification</h2>
+<p>The <a href="https://github.com/vzhu08/math-results/tree/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/proof">standalone Lean project</a> pins Lean 4.36.0 and Mathlib revision <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/proof/Atoms/Basic.lean">definitions</a> require the output lengths on finite prefixes to be unbounded. The formal theorem <code>Atoms.continuum_noncomputable_atoms</code> gives a continuum-sized set of binary streams. Every member represents an atom and is noncomputable under Mathlib's <code>Computable</code> predicate. No member transduces to any other.</p>
+<p>With <a href="https://github.com/leanprover/elan">elan</a> installed, run these commands in a POSIX shell from the repository root.</p>
+<pre><code class="language-sh">cd results/transducer-atoms/proof
+lake exe cache get
+lake build Atoms
+lake env leanexport Atoms -- \
+  Atoms.continuum_noncomputable_atoms Atoms.noncomputable_atom \
+  Atoms.continuum_atoms Atoms.family &gt; .lake/atoms.export
+lake env leanchecker --from-export .lake/atoms.export
+</code></pre>
+<p>The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/proof/Atoms.lean">entry file</a> reports the axioms of all four results. The local build reported only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The separate replay ended with <code>Lean default kernel accepts the solution</code>.</p>
+<h2 id="provenance-and-review">Provenance and review</h2>
+<p>Vincent Zhu directed the research. OpenAI Codex developed the construction, proof, Lean formalization and text. The kernel check covers the formal statements. Independent review of their correspondence to the published question and of historical priority is pending. Corrections and references to earlier work are welcome.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <article class="event replay" id="event-5ab825a904c0" data-kind="replay" data-item data-keywords="transducer-atoms Automata and sequences Transducer atoms 5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2">
+    <div class="event-type"><span>Lean replay</span> <time datetime="2026-12-16">16 Dec 2026</time></div>
+    <div><h3><a href="https://isitsolved.com/lean/receipts/5ab825a904c0">Continuum many noncomputable atoms in the transducer degrees</a></h3>
+    <div class="by">Is It Solved</div><p>External Lean build requested by the project. The receipt covers only the named declaration at this revision.</p>
+    <details><summary>Checked declaration</summary>
+      <ul><li><code>Atoms.continuum_noncomputable_atoms</code></li></ul></details>
+    <div class="relates"><a href="/math-results/results/transducer-atoms/">Transducer atoms</a></div>
+    <div class="sources"><a href="https://isitsolved.com/lean/receipts/5ab825a904c0">Receipt 5ab825a904c0 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    
+    <a href="https://github.com/vzhu08/math-results/tree/5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2/results/transducer-atoms/proof">Checked revision 5d8dbdf</a>
+    <a href="/math-results/record/#event-5ab825a904c0">Permalink</a></div></div></article>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Transducer+atoms&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Ftransducer-atoms%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-transducer-atoms.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-transducer-atoms,
+  author = {Zhu, Vincent},
+  title = {{Transducer atoms}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#proof-idea">Proof idea</a><a href="#prior-work">Prior work</a><a href="#verification">Verification</a><a href="#provenance-and-review">Provenance and review</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/transducer-atoms/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

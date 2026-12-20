@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sharp reaction bound for one-dimensional hp positivity · Vincent Zhu</title>
+<meta name="description" content="The sharp positivity threshold for constant reaction is about 3.089 in squared element units, at every local degree on Dirichlet meshes with no element longer than half the interval.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/sharp-reaction/">
+<meta property="og:title" content="A sharp reaction bound for one-dimensional hp positivity · Vincent Zhu">
+<meta property="og:description" content="The sharp positivity threshold for constant reaction is about 3.089 in squared element units, at every local degree on Dirichlet meshes with no element longer than half the interval.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/sharp-reaction/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Analysis and quadrature · Research project</div><h1 id="a-sharp-reaction-bound-for-one-dimensional-hp-positivity">A sharp reaction bound for one-dimensional hp positivity</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>The sharp positivity threshold for constant reaction is about 3.089 in squared element units, at every local degree on Dirichlet meshes with no element longer than half the interval.</p>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/sharp-reaction/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/sharp-reaction/check.py">Exact checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#sharp-reaction-bound">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/sharp-reaction/paper/">A sharp reaction bound for positivity of one-dimensional <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">hp</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">h</span><span class="mord mathnormal">p</span></span></span></span> finite elements</a><div class="sources">
+  <a href="/math-results/results/sharp-reaction/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/sharp-reaction/paper.tex">LaTeX</a><a href="/math-results/papers/sharp-reaction/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><a href="/math-results/results/sharp-reaction/paper.pdf">Preprint</a> · <a href="/math-results/results/sharp-reaction/paper.tex">LaTeX source</a> · <a href="/math-results/prior-work/#sharp-reaction-bound">Prior work</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/sharp-reaction/check.py">Exact certificate</a></p>
+<p>Vincent Zhu directed the research. OpenAI Codex agents developed the proof, checked the algebra and drafted the paper.</p>
+<h2 id="result">Result</h2>
+<p>On an interval of length L, let H be the greatest element length. Take exact continuous Galerkin elements of arbitrary positive local degrees for −u″ + κ²u = f with homogeneous Dirichlet data. If H ≤ L/2 and κ²H² ≤ τ, every nonnegative square-integrable load gives a pointwise nonnegative solution. The constant τ is the unique positive root of</p>
+<pre><code>1400t⁴ + 40376t³ + 325000t² − 516600t − 2822400 = 0.
+</code></pre>
+<p>It lies between 3.08 and 3.09. A cubic and a linear element of equal lengths fail immediately above it. Sharpness concerns a uniform guarantee across this class of meshes.</p>
+<p><a href="https://doi.org/10.1016/j.apnum.2009.10.009">Vejchodský (2010)</a> proved sufficient conditions with a technical sign check through degree ten. <a href="https://users.math.cas.cz/~vejchod/DMPabs/DMP_abs.pdf#page=22">Conjecture 9.1, page 22</a> asks for all degrees under H ≤ L/3 and κ²h(L−h) ≤ γ₃ for every element length h. That implies κ²H² ≤ 3. Our reaction bound stays fixed in element units even as L/H grows.</p>
+<h2 id="method-and-evidence">Method and evidence</h2>
+<p>The two exterior meshes contribute enough energy control to reduce the proof to an interval with one fixed endpoint and one Robin penalty. Decreasing reaction and penalty preserves kernel positivity by a positive resolvent series. The cubic kernel first loses its sign at an edge. For high degrees the <a href="https://github.com/vzhu08/math-results/tree/4d150c809592a27bd5037c056371ce7180a74ce3/results/hp-positivity">Poisson product formula</a> leaves a positive margin that pays for reaction via a bound on the squared integral of each kernel row.</p>
+<p>Run <code>python3 check.py</code> with Python 3.8 or later, assertions enabled. The exact rational and integer certificate covers 388 squares, 72 cubic coefficient signs, 1705 scalar intervals, two final half intervals and the negative cubic source witness. The paper explains each reduction and gives the algorithm.</p>
+<p>An independent AI review supported the written proof and reproduced the finite certificates in separate arithmetic. This is not a peer-reviewed or fully formalized theorem.</p>
+<h2 id="prior-work">Prior work</h2>
+<p>We believe this sharp threshold and the resulting proof of Conjecture 9.1 are new as of December 19, 2026. The comparison is with the source theorem above and the exact Galerkin space there. <a href="https://arxiv.org/pdf/2509.00932#page=4">The macroelement result</a> works with piecewise linear functions. <a href="https://arxiv.org/abs/2612.19851">Variable diffusion contrast bounds</a> concern first-order elements. Neither supplies the arbitrary-degree interval result. The earlier Poisson argument has no mass term. This result treats constant reaction and homogeneous Dirichlet conditions at both ends. The broader mixed-data, variable-reaction Conjecture 5.8 in the 2011 habilitation is a separate question.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Sharp+reaction+bound&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Fsharp-reaction%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-sharp-reaction.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-sharp-reaction,
+  author = {Zhu, Vincent},
+  title = {{Sharp reaction bound}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
+  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/sharp-reaction/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/sharp-reaction/README.md">revision 79d1bbf77f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#result">Result</a><a href="#method-and-evidence">Method and evidence</a><a href="#prior-work">Prior work</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/sharp-reaction/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

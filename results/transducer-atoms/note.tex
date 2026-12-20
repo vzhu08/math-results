@@ -1,0 +1,206 @@
+% Compile twice with pdfLaTeX.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[textwidth=6.02in,top=0.98in,bottom=1.04in,
+            headheight=13pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage{courier,microtype,titlesec,fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered,
+  pdftitle={Continuum many noncomputable atoms in the transducer degrees},
+  pdfsubject={Finite-state transducers and degrees of infinite words},
+  pdfkeywords={transducer degrees, atoms, computability, infinite words},
+  pdfauthor={Vincent Zhu},pdfdisplaydoctitle]{hyperref}
+
+\linespread{1.09}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\newcommand{\papertitle}{Continuum many noncomputable atoms\\in the transducer degrees}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\scshape\textls[55]{Continuum many noncomputable atoms in the transducer degrees}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}[block]{\centering\large\scshape}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 1pt}{6pt}
+\newtheoremstyle{result}{7pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bits}{\{0,1\}^{\mathbb N}}
+\newcommand{\tr}{\succeq}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+
+\begin{document}
+\thispagestyle{plain}
+\begingroup
+\centering
+{\fontsize{19.5}{23}\selectfont\bfseries\papertitle\par}
+\vspace{6pt}
+{\normalsize Vincent Zhu\enspace$\cdot$\enspace{\small\textsc{Research direction}}\par}
+\vspace{3pt}
+{\small\textsc{Preprint v1.1}\enspace$\cdot$\enspace 12 December 2026\par}
+\endgroup
+
+\begin{abstract}
+We prove that the finite-state transducer degrees contain continuum many
+noncomputable atoms, answering both parts of Open Problem~5 of Endrullis,
+Klop and Bakhshi. We construct nested pairs of blocks, one pair for each
+transducer. Interchanging two blocks that return the machine to the same
+state forces the output lengths to agree. Every infinite output on the
+resulting family is then either ultimately periodic or decodable by a
+finite-state transducer.
+\end{abstract}
+
+\section{Transducer degrees}
+
+A finite-state transducer reads an infinite word, or \emph{stream}, one
+letter at a time. It starts in a designated state. Each transition is
+deterministic and emits a finite word, possibly empty. Write $x\tr y$
+if some such machine on input $x$ produces the infinite output $y$.
+This requires the output lengths on successive prefixes to be unbounded.
+We may restrict to binary streams, since any finite alphabet admits a
+fixed-length binary code with a finite-state decoder.
+
+Transducers compose by feeding each emitted word to the next machine.
+Mutual transducibility thus defines equivalence classes, the \emph{transducer
+degrees}. The least degree consists of the ultimately periodic streams.
+A machine can ignore its input and print any such stream. Conversely, on
+a periodic tail the states at period boundaries eventually cycle, so any
+infinite output is ultimately periodic. An \emph{atom} is a degree immediately
+above the least degree.
+
+Endrullis et al.~\cite{poly} constructed infinitely many atoms using
+polynomials. Endrullis, Klop and Bakhshi~\cite[Open Problem~5]{ekb}
+asked whether there are continuum many atoms and whether any atom is
+noncomputable. See also the updated problem list~\cite{questions}.
+
+\begin{theorem}\label{thm:main}
+There exists a set $R\subseteq\bits$ of cardinality $2^{\aleph_0}$ whose
+members are noncomputable and represent atoms. For any distinct $x,y\in R$,
+neither $x\tr y$ nor $y\tr x$ holds.
+\end{theorem}
+
+\section{Balancing the output lengths}
+
+\begin{lemma}\label{lem:balance}
+Let $A,B$ be distinct words of equal length. For any transducer there are
+distinct concatenations $A',B'$ of these words, of equal length, inducing
+the same idempotent state map $e$. From each state in the image of $e$,
+both return to that state and emit words of equal length.
+\end{lemma}
+
+\begin{proof}
+Write $[w]$ for the state map of $w$, multiplying maps in reading order.
+In a finite monoid every element has an idempotent positive power. Its
+powers are eventually periodic, so any sufficiently large multiple of the
+period serves as exponent. Choose $t>0$ with $[A^t]=[A^{2t}]$ and put
+\[
+ U=A^t B A^{2t},\qquad V=A^{2t} B A^t .
+\]
+These words have equal length and induce the same map, yet differ in
+block $t+1$. Choose $r>0$ so that $X=U^r$ and $Y=V^r$ induce the same
+idempotent $e$. Set $A'=XY$ and $B'=YX$. They differ in their first half
+and both induce $e^2=e$. For $s$ in the image of $e$ we have $e(s)=s$.
+Writing $a,b$ for the outputs of $X,Y$ from $s$, we obtain
+\[
+ s \xrightarrow{X/a} s \xrightarrow{Y/b} s
+ \qquad\text{and}\qquad
+ s \xrightarrow{Y/b} s \xrightarrow{X/a} s .
+\]
+Thus the two outputs $ab$ and $ba$ have the same length.
+\end{proof}
+
+\newpage
+\section{Proof of the main theorem}
+
+\noindent\textit{Construction.}\enspace
+Enumerate the binary transducers $M_0,M_1,\ldots$ by their finite tables.
+Start with $A_0=0$ and $B_0=1$. At stage $i$ apply Lemma~\ref{lem:balance}
+to $M_i$ and $A_i,B_i$, obtaining $A_{i+1},B_{i+1}$. Each new block is a
+concatenation of blocks from the preceding pair. For $z\in\bits$, define
+\[
+ x(z)=C_0 C_1 C_2\cdots,\qquad
+ C_i=\begin{cases}
+        A_i & \text{if }z_i=0,\\
+        B_i & \text{if }z_i=1.
+      \end{cases}
+\]
+The positions of the block boundaries are independent of $z$. Two different
+choices of $z$ give distinct blocks at their first disagreement. Hence
+$z\mapsto x(z)$ is injective.
+
+\step{Decoding}
+Fix $z$ and $M_i$. Write $D=C_0\cdots C_{i+1}$ and let $E$ be the finite
+output on $D$. The last block of $D$ puts the machine in a state $s$ in the
+image of the idempotent from stage $i$. By nesting, the remaining input is a
+concatenation of $A_{i+1}$ and $B_{i+1}$. Each of these blocks returns the
+machine to $s$, so the corresponding outputs are fixed words $P,Q$ of a
+common length $\ell$.
+
+If $\ell=0$, the output ends at $E$. If $\ell>0$ and $P=Q$, the output
+after $E$ is periodic. Otherwise $P$ and $Q$ are distinct and $\ell>0$.
+An inverse transducer skips $E$, emits $D$ and decodes successive chunks
+of length $\ell$ according to
+\[
+             P\longmapsto A_{i+1},\qquad Q\longmapsto B_{i+1}.
+\]
+It needs only a prefix counter and a bounded buffer. When $E$ is empty,
+it prepends $D$ to the output of its first transition while processing the
+first input bit normally. Transitions on invalid chunks may be arbitrary.
+The inverse may depend on $i$ and the finite prefix $D$.
+
+\step{Counting}
+Remove the computable streams from the family. This discards only countably
+many streams, including every ultimately periodic one. Each remaining
+stream $x$ represents an atom, since every infinite transduct of $x$ is
+ultimately periodic or can be transduced back to $x$. Its entire degree
+is noncomputable. Indeed, an infinite transduct of a computable stream is
+computable by simulating the machine until it emits the desired bit.
+
+Each degree is countable, since a fixed input gives at most one infinite
+output per machine. Thus the remaining family meets continuum many degrees, by
+$\kappa\cdot\aleph_0=\kappa$ for every infinite cardinal $\kappa$.
+Choose one representative from each such degree. Comparability between
+two representatives would imply mutual transducibility by atomicity.
+This proves Theorem~\ref{thm:main}.\hfill\qedsymbol
+
+\pdfbookmark[1]{Formal verification}{verification}
+\section*{Formal verification}
+We formalized Theorem~\ref{thm:main} in Lean~4.36.0 as
+\texttt{Atoms.continuum\_noncomputable\_atoms}. The proof uses Mathlib's
+computability predicate and a maximal incomparable family for the counting
+step. Lean's kernel accepted the exported proof in a separate replay.
+
+\step{Disclosure}
+Vincent Zhu directed the research. OpenAI Codex developed the construction,
+proof, formalization and text. Independent review of the proof and priority
+is pending.
+
+\pdfbookmark[1]{References}{references}
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{poly}
+J.~Endrullis, J.~Karhum\"aki, J.~W.~Klop and A.~Saarela,
+\href{https://doi.org/10.1007/978-3-662-53132-7_14}{Degrees of infinite words, polynomials and atoms},
+in \emph{Developments in Language Theory}, Lecture Notes in Computer Science
+\textbf{9840}, Springer, 2016, 164--176.
+\bibitem{ekb}
+J.~Endrullis, J.~W.~Klop and R.~Bakhshi,
+\href{https://doi.org/10.1007/s00236-019-00353-7}{Transducer degrees: atoms, infima and suprema},
+\emph{Acta Informatica} \textbf{57} (2020), 727--758.
+\bibitem{questions}
+J.~Endrullis, \emph{Research on finite-state transducers}, open questions
+on atoms. Accessed 12 December 2026.
+\url{https://joerg.endrullis.de/research/finite-state-transducers/}.
+\end{thebibliography}
+\endgroup
+\end{document}

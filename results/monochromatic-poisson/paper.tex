@@ -1,0 +1,834 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\field}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\err}{\mathcal E}
+\begin{document}
+\title[A zero-count criterion for hypergraphs]{A zero-count criterion for Poisson approximation\\
+of monochromatic hyperedges}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed and
+checked the arguments, ran the finite calculations and prepared the manuscript.
+Two deterministic inequalities were checked in Lean. The probability results
+are written proofs.}
+\date{19 December 2026}
+\begin{abstract}
+Independently color the vertices of a bounded-rank hypergraph uniformly
+with $c$ colors. Let $\mu$ be the expected number of monochromatic edges.
+For bounded $\mu$ as $c$ grows, the entire vector of edge indicators
+is asymptotically independent Poisson in total variation if and only if
+the probability of a proper coloring is $e^{-\mu}+o(1)$. Equivalently,
+one can delete edges of vanishing expected contribution to recover the
+second moment condition. A coupling that keeps the color of a
+high-degree vertex gives rates for the three Poisson limits of Xie
+and Bhattacharya. We characterize joint convergence for any fixed
+number of overlapping layers with Poisson limits in each coordinate.
+Two greedy passes handle even a loss of mean in the limit. For graphs we
+obtain matching upper and lower bounds in terms of edges and triangles.
+\end{abstract}
+\maketitle
+
+\section{The probability of a proper coloring}
+
+Let $\HH$ be a finite family of distinct sets, called edges, each of size
+between $2$ and a fixed $R$. Color the vertices independently and uniformly
+from $[c]$, $c\ge2$. An edge is \emph{hit} if all of its vertices have
+the same color. Write
+\[
+ X_e=\1_{\{e\text{ hit}\}},\quad q_e=c^{1-|e|},\quad
+ T=\sum_{e\in\HH}X_e,\quad \mu=\sum_{e\in\HH}q_e,\quad
+ W=\sum_{e\in\HH}q_e^2 .
+\]
+We assume $\mu\le M$ unless otherwise specified. Define the distance
+\[
+ \err(\HH)=\tv\left(\Law((X_e)_{e\in\HH}),
+                      \bigotimes_{e\in\HH}\Poi(q_e)\right)
+\]
+using the supremum over events. This controls every statistic of the
+vector, including the total count. A proper coloring is the event $T=0$.
+
+Let $V=V(\HH)$ be the sum of covariances over ordered pairs of distinct edges.
+If $|e\cap f|=j\ge1$, then hitting both requires one common color on
+$e\cup f$. Thus
+\begin{equation}\label{cov}
+ V=\Var T-\mu+W=
+ \sum_{\substack{e\ne f\\ j=|e\cap f|\ge2}} q_e q_f(c^{j-1}-1).
+\end{equation}
+In particular $V$ decreases under deletion. Put
+\[
+ \Lambda=\min_{J\subseteq\HH}
+       \left\{\sum_{e\notin J}q_e+V(J)\right\},\qquad
+ \eta=\begin{cases}
+ c^{-1/2}&\text{if some edge has size two},\\
+ c^{-1}&\text{otherwise}.
+ \end{cases}
+\]
+Here a sum over edges always refers to the specified family.
+
+\begin{theorem}\label{void}
+Let $\Delta=(\PP(T=0)-e^{-\mu})_+$. For a constant $C=C(R,M)$,
+\begin{align}
+ \Delta\ \le\ |\PP(T=0)-e^{-\mu}|
+ &\le \tv(\Law(T),\Poi(\mu))\le \err(\HH),\notag\\
+ \err(\HH)&\le C(\Lambda+\eta),\qquad
+ \Lambda\le C(\Delta+\eta). \label{chain}
+\end{align}
+Consequently as $c\to\infty$ all five quantities in this chain vanish
+together, with no assumption on the convergence of $\mu$.
+\end{theorem}
+
+For example, for every subfamily $A\subseteq\HH$ the probability
+of avoiding $A$ then differs from $\exp(-\sum_{e\in A}q_e)$ by $o(1)$,
+uniformly in $A$. It suffices to check the upper bound on the single
+probability of avoiding the whole family. If $\mu\to\lambda$, convergence
+in law of $T$ to $\Poi(\lambda)$ suffices as well, by testing $T<1/2$.
+
+Bhattacharya, Mukherjee and Mukherjee \cite{BMM} studied Poisson limits
+and the role of second moments for counts of monochromatic graph copies.
+For uniform hypergraphs, Xie and Bhattacharya \cite[Theorems 1.4, 1.6
+and 1.7]{XB} proved a one-layer Poisson limit and two-layer joint limits
+under second moment hypotheses. Their Remark 2.6 asks for rates via
+Stein's method. A dependency graph based on meeting in even one vertex
+can be far too dense. Our bound will charge a change at a single
+vertex only when a different vertex of the forced edge carries at least
+as much incident intensity. This gives the rates in Section~\ref{rates}.
+
+Section~\ref{multi} treats the question of three or more overlapping
+layers raised in \cite[Section 1.3, pp.~6--7]{XB}. The extra data needed
+under marginal approximation by $\Poi(\mu_i)$ are precisely the
+intensities of all edge membership patterns. With arbitrary Poisson
+marginal limits the same criterion uses retained edges from a greedy
+selection in Section~\ref{thin}. Section~\ref{graphs} gives a separate
+sharp estimate for graphs.
+
+\begin{example}\label{star}
+Take $c^2$ vertex-disjoint triples. On fresh vertices take also
+$h=\lfloor c^{7/4}\rfloor$ triples sharing a pair, with distinct
+third vertices. Deleting these last triples costs $h/c^2=o(1)$ and
+leaves $V=0$. The whole vector has $\err(\HH)\to0$, although the
+original variance diverges since $h(h-1)c^{-4}(c-1)\sim c^{1/2}$.
+\end{example}
+
+\section{A coupling with one color fixed}\label{coupling}
+
+Write $X^e$ for a vector coupled to $X$ with law $\Law(X\mid X_e=1)$.
+We recall the elementary finite version of the Palm coupling bound in
+Poisson process approximation \cite{BB}.
+\begin{lemma}\label{palm}
+For any such choices of couplings,
+\begin{equation}\label{palmineq}
+ \err(\HH)\le W+
+       \sum_{e\in\HH}q_e\sum_{f\ne e}\PP(X_f\ne X^e_f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Replace the indicators in a fixed order by independent Bernoulli
+variables of the same means, independent also of the original indicators.
+At step $e$ let $Y$ denote the vector still to be replaced after $e$.
+The cost is
+\[
+ 2q_e\,\tv\bigl(\Law(Y\mid X_e=1),\Law(Y)\bigr).
+\]
+Indeed the signed measure of the change on the slice $X_e=0$ is
+the negative of that on $X_e=1$, and the independent earlier coordinates
+factor out. The displayed distance is bounded by the sum of the change
+probabilities over later coordinates. Average the bounds for the order
+and its reverse. Finally a Bernoulli variable of parameter $q$ differs
+in total variation from $\Poi(q)$ by $q(1-e^{-q})\le q^2$.
+\end{proof}
+
+Set $d_v=\sum_{e\ni v}q_e$ and $D=\sum_v d_v\le R\mu$.
+For any subfamily $J$ set $w_{uv}(J)=\sum_{e\in J,\,e\supseteq\{u,v\}}q_e$.
+Sums over $u<v$ use any fixed vertex order.
+
+\begin{theorem}\label{upper}
+With no upper bound on $\mu$ we have
+\begin{equation}\label{bound}
+ \err(\HH)\le W+3V+
+ \sqrt{2}\,D\sqrt{\binom R2\left(W+\frac{V}{c-1}\right)}.
+\end{equation}
+For $\mu\le M$ this is at most $C_{R,M}(V+\eta)$.
+\end{theorem}
+\begin{proof}
+In each $e$ choose a vertex $a(e)$ maximizing $d_v$ on $e$.
+Keep its color and copy it to every other vertex of $e$. This forces
+a hit on $e$ with exactly the conditional law, since the common color
+is uniform and independent of all outside colors.
+
+Disjoint edges are unchanged. If $j=|f\cap e|\ge2$ and $f\ne e$, then
+\[
+ q_e\PP(X_f\ne X_f^e)
+ \le q_e q_f(1+c^{j-1})\le 3q_e q_f(c^{j-1}-1).
+\]
+For $j=1$ the change probability is at most $2q_f$, and is zero if the
+common vertex is $a(e)$. We bound the contribution for $e\in J$, keeping
+the full family as the range of $f$. It is at most
+\begin{align}
+ 2\sum_{e\in J}q_e\sum_{v\in e\setminus\{a(e)\}}d_v
+ &\le 2\sum_{u<v} w_{uv}(J)\min(d_u,d_v)\notag\\
+ &\le \sqrt2\,D\left(\sum_{u<v}w_{uv}(J)^2\right)^{1/2}.
+ \label{anchor}
+\end{align}
+Pair each $v$ with $a(e)$ for the first inequality. For the second,
+use Cauchy--Schwarz and $\sum_{u<v}d_ud_v\le D^2/2$. Expanding squares gives
+\begin{equation}\label{square}
+ \sum_{u<v}w_{uv}(J)^2
+ =\sum_{e,f\in J}q_e q_f\binom{|e\cap f|}{2}
+ \le \binom R2\left(W(J)+\frac{V(J)}{c-1}\right).
+\end{equation}
+Taking $J=\HH$ in Lemma~\ref{palm} proves \eqref{bound}. Now
+$W\le M\eta^2$ and $2\sqrt{V/c}\le V+1/c$, giving the last assertion.
+\end{proof}
+
+For every $J$, set the omitted coordinates to zero, both for the
+indicator vector and for its Poisson comparison. The two changes together
+cost at most $2\sum_{e\notin J}q_e$. Applying Theorem~\ref{upper} to
+$J$ proves the upper bound on $\err(\HH)$ in \eqref{chain}.
+The first three inequalities there follow by taking the total and then
+testing zero.
+
+\section{Recovering a second moment condition from zero hits}
+
+We prove the last inequality of Theorem~\ref{void}. A large number of
+edges can be made likely by forcing a small set to be monochromatic.
+The first step controls the total intensity of edges in these groups.
+The second step tests the remaining overlaps without assuming uniform
+integrability of the original second moments.
+
+\subsection{An integral identity}
+In the preceding coupling put $U_e=\sum_{f\ne e}X_f^e$ and $G(x)=\E x^T$.
+Since $G'(x)=\sum_e q_e\E x^{U_e}$, integration of
+$-(e^{-\mu x}G(x))'$ gives
+\begin{equation}\label{identity}
+ \PP(T=0)-e^{-\mu}=
+ \int_0^1 e^{-\mu x}\sum_{e\in\HH}q_e\,\E[x^T-x^{U_e}]\,dx .
+\end{equation}
+We use the polynomial convention $0^0=1$.
+
+For $2\le |S|\le R$, let
+\[
+ b_S=c^{|S|-1}\sum_{e\in\HH,\,e\supseteq S}q_e .
+\]
+This is the expected number of hits containing $S$ given a common color
+on $S$. Call $S$ heavy if $b_S>L$, for a constant $L$ to be fixed.
+Delete every edge containing a heavy set. Write $J$ for the retained
+family, $B=\HH\setminus J$, $\beta=\sum_{e\in B}q_e$.
+If $T_B$ counts hits in $B$ then
+\begin{equation}\label{rare}
+ \PP(T_B>0)\le\sum_{S\ \mathrm{heavy}}c^{1-|S|}
+ \le 2^R\beta/L .
+\end{equation}
+Indeed, $\sum_{S\ \mathrm{heavy}}c^{1-|S|}b_S$ counts the intensity
+of each deleted edge at most $2^R$ times and counts no retained edge.
+Let $F(I)=\PP(T_I=0)-\exp(-\mu_I)$ for any subfamily $I$, with
+$T_I$ and $\mu_I$ its count and mean. Since
+$e^{-\mu_J}-e^{-\mu}\ge e^{-M}\beta$, choosing $L=2^{R+1}e^M$ yields
+\begin{equation}\label{beta}
+ F(\HH)\ge F(J)+(e^{-M}-2^R/L)\beta=F(J)+\tfrac12 e^{-M}\beta .
+\end{equation}
+
+\subsection{Losses under forcing}
+Work entirely on $J$, with anchors chosen using its own degrees.
+Every $S$ satisfies $b_S(J)\le L$, since formerly heavy sets have
+zero weight. For $e\in J$ let $A_e$ be the union of two events.
+\begin{itemize}
+ \item Some $f\in J$ with $|f\cap e|\ge2$, possibly $e$ itself, was
+ hit originally.
+ \item Some $f\in J$ with $|f\cap e|=1$ was hit and ceased to be hit.
+\end{itemize}
+Write $v=V(J)$. With $C$ depending only on $R,M$ we have
+\begin{equation}\label{loss}
+ \sum_{e\in J}q_e\PP(A_e)\le C(\eta+\sqrt{v/c})=:a .
+\end{equation}
+For each $e\in J$ the first event has probability at most
+$\sum_{S\subseteq e,\,|S|\ge2}c^{1-|S|}b_S(J)\le 2^R L/c$.
+For the second use \eqref{anchor} and \eqref{square} on $J$.
+
+\subsection{Gains on the retained family}
+Write $T_J$ and $\mu_J$ for its count and mean. Recompute $U_e$ on $J$,
+and set
+\[
+ Z_e=\sum_{\substack{f\in J,\ f\ne e\\ |e\cap f|\ge2}} X_f^e .
+\]
+We claim that for an integer $K=K(R,M)$, uniformly in $e\in J$,
+\begin{equation}\label{bounded}
+ \E[Z_e\1_{\{T_J+U_e\le K\}}]\ge \tfrac12\E Z_e.
+\end{equation}
+For each summand condition on $X_f^e=1$. In the original coloring this
+amounts to a common color on $\{a(e)\}\cup(f\setminus e)$. In the
+modified coloring it amounts to a common color on $e\cup f$.
+All vertices outside the respective set remain iid and independent
+of its color. For any such set $A$ of size at most $2R$, edges meeting
+$A$ in at most one vertex have unchanged hit probabilities. Group the
+others by $S=g\cap A$ for the edge $g$. Their total conditional mean
+is at most $\sum_{S\subseteq A,\,2\le |S|\le R} b_S(J)\le 2^{2R}L$,
+since every formerly heavy set now has zero weight. Thus each conditional
+expected count is at most $M+2^{2R}L$. Take
+$K\ge4(M+2^{2R}L)$ and apply Markov's inequality for each summand.
+
+Off $A_e$ we have $U_e\ge T_J+Z_e$. For $1/3\le x\le2/3$ and
+$T_J+U_e\le K$, this gives $x^{T_J}-x^{U_e}\ge 3^{-K-1} Z_e$
+by telescoping. For all other $x\in[0,1]$ the difference is still
+nonnegative off $A_e$. On $A_e$ it is at least $-1$, and the truncated
+$Z_e$ in \eqref{bounded} is at most $K$. Using \eqref{loss} and
+\eqref{bounded} in \eqref{identity} for $J$ gives, with $c_0>0$,
+\[
+ \PP(T_J=0)-e^{-\mu_J}
+ \ge c_0\sum_{e\in J}q_e\E Z_e-Ca\ge c_0 v-Ca .
+\]
+The last inequality follows from \eqref{cov}. Combining with \eqref{beta}
+gives the signed estimate
+\[
+ F(\HH)\ge c_1(\beta+v)-C_1(\eta+\sqrt{v/c})
+\]
+for constants $c_1,C_1>0$. Since
+$C_1\sqrt{v/c}\le c_1 v/2+C_1^2/(2c_1 c)$, this proves
+$\Lambda\le\beta+v\le C(\Delta+\eta)$ and completes Theorem~\ref{void}.
+
+\section{Rates for layers of equal and different sizes}\label{rates}
+
+Color a common vertex set once. For two simple uniform hypergraphs
+$\HH_1,\HH_2$ on it, let $r\le l$ be their edge sizes, $T_i$ their
+counts, and use subscripts on the corresponding quantities. Suppose
+$\mu_1+\mu_2\le M$ and $2\le r\le l\le R$. When we take the union,
+a shared edge occurs just once. Set
+\[
+ \nu=\sum_{e\in\HH_1\cap\HH_2}q_e,\qquad
+ H=V_1+V_2+\eta,\qquad
+ \eta=\begin{cases}c^{-1/2}&r=2,\\ c^{-1}&r>2.\end{cases}
+\]
+Write $\field(a,b,z)$ for the law of $(Y_1+Y_0,Y_2+Y_0)$ for independent
+Poisson variables $Y_1,Y_2,Y_0$ of respective means $a-z,b-z,z$,
+where $0\le z\le\min(a,b)$.
+
+\begin{theorem}\label{twolayer}
+For a constant depending only on $R,M$,
+\begin{align}
+ \tv(\Law(T_1,T_2),\field(\mu_1,\mu_2,\nu))
+ &\le \err(\HH_1\cup\HH_2)\notag\\
+ &\le C\bigl(H+\1_{\{r<l\}}\sqrt{V_2}\bigr).
+ \label{joint}
+\end{align}
+When $r=l$, $|\Cov(T_1,T_2)-\nu|\le C H$.
+Thus comparison with a fixed $\field(\lambda_1,\lambda_2,\kappa)$
+in the equal-size case costs at most
+\[
+ C\left(H+\sum_{i=1}^2|\mu_i-\lambda_i|
+       +|\Cov(T_1,T_2)-\kappa|\right).
+\]
+When $r<l$ use $\kappa=0$ and add only the two mean errors to the bound
+in \eqref{joint}.
+\end{theorem}
+
+Together with Theorem~\ref{upper}, these are rates for all three
+settings of \cite[Remark 2.6]{XB}. In particular, for any fixed
+target mean $\lambda_i$,
+\[
+ 0\le V_i\le|\Var T_i-\lambda_i|+|\mu_i-\lambda_i|+\mu_i/c .
+\]
+Under the growing edge counts and bounded means of that setting,
+$c\to\infty$. The bounds include zero target means.
+
+\begin{proof}
+For a uniform layer of size $r_i$, write
+$w_i(S)=\sum_{e\in\HH_i,\ e\supseteq S}q_e$. For $2\le j<r_i$,
+\begin{equation}\label{inc}
+ c^{j-1}\sum_{|S|=j}w_i(S)^2
+ \le \binom{r_i}{j}\bigl(\mu_i c^{j-r_i}+2V_i\bigr).
+\end{equation}
+Expansion gives the stated diagonal. A pair with intersection size
+$k\ge j$ has multiplicity $\binom{k}{j}$ and
+$c^{j-1}\le2(c^{k-1}-1)$. Cauchy--Schwarz applied to
+$c^{j-1}\sum_{|S|=j}w_1(S)w_2(S)$ now bounds the sum of covariances
+between layers over all exact intersection sizes $2\le j<r$ by
+$C_R(V_1+V_2+M/c)$.
+
+When $r<l$ there is also containment. Write $h_e$ for the number of
+larger edges containing $e\in\HH_1$ and $q_l=c^{1-l}$ for their
+individual intensity. Every pair of distinct larger edges contributes
+to at most $\binom lr$ of the terms counting pairs of extensions. Thus
+\[
+ q_l^2 c^{r-1}\sum_{e\in\HH_1} h_e(h_e-1)\le 2\binom lr V_2 .
+\]
+Using $h\le1+\sqrt{h(h-1)}$ for integers $h\ge0$ and
+$|\HH_1|=\mu_1 c^{r-1}$, we obtain the one-direction bound
+\begin{equation}\label{contained}
+ \sum_{e\subset f,\ e\in\HH_1,\ f\in\HH_2}\Cov(X_e,X_f)
+ \le q_l\sum_e h_e
+ \le \mu_1 c^{r-l}+\sqrt{2\binom lr\mu_1 V_2}.
+\end{equation}
+
+The within-layer terms and twice the cross bounds cover the ordered
+sum for the union, possibly with overcounting. Apply Theorem~\ref{upper}.
+A Poisson coordinate for an edge in both layers is summed into both
+counts, proving the first inequality of \eqref{joint}.
+For $r=l$ the common-edge contribution to $\Cov(T_1,T_2)$ is
+$\nu-\sum_{e\in\HH_1\cap\HH_2}q_e^2$, with the subtracted term at
+most $M/c$. The other contributions were bounded in \eqref{inc}.
+Finally, changing the means of independent Poisson variables costs
+at most the sum of the absolute changes by superposition. This gives
+the fixed-target assertions.
+\end{proof}
+
+\begin{example}\label{nested}
+The square root in \eqref{joint} can be necessary. Take $c$ disjoint pairs
+as the first layer. For each pair add $h=\lfloor c^{3/4}\rfloor$
+triples containing it, with a fresh vertex for each triple. Complete
+the second layer to $c^2$ edges with disjoint triples on fresh vertices.
+Both means are one, $V_1=0$, and
+\[
+ V_2=c h(h-1)c^{-4}(c-1)\sim (h/c)^2.
+\]
+When the first count is zero none of the extensions can hit. Hence
+\[
+ \PP(T_1=T_2=0)=(1-1/c)^c(1-1/c^2)^{c^2-ch}
+   =e^{-2}\bigl(1+h/c+o(h/c)\bigr).
+\]
+This gives a lower bound of order $\sqrt{V_2}$, whereas
+$H=O(c^{-1/2})$.
+\end{example}
+
+\begin{example}\label{linear}
+To see the order of the $V$ term already in a single layer, let $c$
+run through squares and take $c^2/h$ disjoint groups of $h=\sqrt c$
+triples. In each group all triples share a pair and have distinct
+third vertices. We have $\mu=1$, $V=(h-1)(c-1)/c^2$. Each group has a
+hit with probability $[1-(1-1/c)^h]/c$, so
+\[
+ \log\PP(T=0)=
+ \frac{c^2}{h}\log\left(1-\frac{1-(1-1/c)^h}{c}\right)
+ =-1+\frac{h-1}{2c}+O(h^2/c^2).
+\]
+The zero probability alone therefore differs from $e^{-1}$ by
+asymptotically $V/(2e)$.
+\end{example}
+
+\section{Joint convergence for overlapping layers}\label{multi}
+
+Consider $d$ simple families $\HH_i$ on the same vertices, allowing
+different edge sizes even within a layer. Let $d$ be fixed and
+$\sum_i\mu_i\le M$. Each distinct edge of $\mathcal U=\bigcup_i\HH_i$
+has a nonempty membership pattern $A(e)=\{i:e\in\HH_i\}$. Write
+\[
+ \nu_A=\sum_{A(e)=A}q_e,\qquad
+ \field_\nu=\Law\left(\left(\sum_{A\ni i}Y_A\right)_{1\le i\le d}\right),
+ \qquad Y_A\ \text{independent},\quad Y_A\sim\Poi(\nu_A).
+\]
+Only nonempty subsets of $[d]$ index these variables. Put
+$\xi=\sum_i\Delta_i+\eta$, where $\eta$ is computed on $\mathcal U$,
+and $\mathbf T=(T_1,\ldots,T_d)$.
+
+\begin{theorem}\label{layers}
+For $C$ depending on $d,R,M$,
+\[
+ \tv(\Law(\mathbf T),\field_\nu)\le\err(\mathcal U)
+ \le C\sqrt{\xi}.
+\]
+If all edges have one common size, the last bound improves to $C\xi$.
+Suppose $c\to\infty$ and $\Delta_i\to0$ for every $i$. Then $\mathbf T$
+converges in distribution if and only if every $\nu_A$ converges. In that
+case the convergence is in total variation, to $\field_{\lim\nu}$.
+\end{theorem}
+
+In particular the criterion applies when each mean and variance tend
+to the same finite limit within that layer. In the case of overlapping
+layers of the same uniform size left open in \cite[Section 1.3]{XB},
+suppose in addition that every pairwise covariance converges.
+The remaining data can equivalently be given by the intensities of
+all intersections of three or more layers. Indeed the singleton and pair
+intersection intensities are then determined up to $o(1)$ by the
+means and covariances, by Theorem~\ref{twolayer}. Ordinary
+inclusion--exclusion gives the exact patterns. No assumption about high
+moments of the counts is needed.
+
+\begin{proof}
+Take the retained families $J_i$ of Section~3. The total intensity
+lost in $\mathcal U$ when retaining $\bigcup_i J_i$ is at most $C\xi$,
+and $\sum_i V(J_i)\le C\xi$. Assign each retained edge to one $i$ for
+which it belongs to $J_i$ and split these groups by size. Each of the
+at most $dR$ groups has covariance sum at most $C\xi$. Apply
+\eqref{inc} and \eqref{contained} to each pair of groups. The resulting
+covariance sum is $O(\xi+\sqrt{\xi})$, with the square root absent
+for one common size. Use Theorem~\ref{upper} and restore the omitted
+coordinates. We may assume $\xi\le1$ since larger errors are trivial.
+Mapping each edge to all its original layers gives the first inequality.
+
+For $B\subseteq[d]$ put $s_\nu(B)=\sum_{A\cap B\ne\varnothing}\nu_A$.
+Under $\field_\nu$ the probability that all counts indexed by $B$ vanish
+is $\exp(-s_\nu(B))\ge e^{-M}$. If $\mathbf T$ converges, these
+probabilities converge by the approximation, using a threshold of
+$1/2$ in each coordinate of $B$. Their logarithms therefore converge.
+Since $\sum_{A\subseteq C}\nu_A=s_\nu([d])-s_\nu([d]\setminus C)$,
+inversion gives, for $A\ne\varnothing$,
+\begin{equation}\label{inversion}
+ \nu_A=-\sum_{C\subseteq A}(-1)^{|A|-|C|}s_\nu([d]\setminus C).
+\end{equation}
+Conversely changing the independent Poisson means costs at most their
+total absolute change, proving sufficiency.
+\end{proof}
+
+\begin{corollary}\label{inverse}
+Let $\lambda_A$ be nonnegative target intensities with
+$\sum_{A\ni i}\lambda_A=\mu_i$ for each $i$, and put
+$\rho=\tv(\Law(\mathbf T),\field_\lambda)$. Then
+\[
+ \sum_A|\nu_A-\lambda_A|
+ \le (3^d-1)e^M(\rho+\err(\mathcal U))
+ \le C_{d,R,M}\sqrt{\rho+\eta}.
+\]
+The last bound improves to $C_{d,R,M}(\rho+\eta)$ for one common size.
+\end{corollary}
+\begin{proof}
+Matching the marginal means gives $\Delta_i\le\rho$.
+The two pattern laws differ on any joint zero event by at most
+$\rho+\err(\mathcal U)$. Both probabilities are at least $e^{-M}$,
+so taking logs costs at most the factor $e^M$. Apply \eqref{inversion}
+and sum $2^{|A|}$ over nonempty $A$.
+\end{proof}
+
+\begin{example}\label{inverseexample}
+The square root in Corollary~\ref{inverse} is necessary with mixed sizes.
+For even $n$ set $c=n^6$, $h=n^5$, $k=(c-h)/2$. The first layer has $c$
+disjoint pairs. The second repeats $k$ of them. For $c/2$ other first-layer
+pairs include $h$ triples per pair in the second layer with private third
+vertices. Add $c^2/2$ disjoint triples on fresh vertices. Both means
+are one. Set each of the three target pattern intensities to $1/2$.
+Yet the actual common intensity is $k/c=1/2-1/(2n)$.
+
+Given a base pair hit, its number of triple hits has law $\mathrm{Bin}(h,1/c)$.
+Replacing this conditional law by $\mathrm{Bernoulli}(h/c)$ costs at
+most $h(h-1)/c^2$, by the deficit of the mass at one. Across the $c/2$
+bases, after weighting by $1/c$, this costs $O(n^{-2})$.
+The pair hits now carry independent marks indicating contribution to both
+layers. Replace the pair indicators by independent Poisson variables
+and mark each occurrence, at cost at most $1/c$. The fresh disjoint
+triples cost at most $1/(2c^2)$ to replace. Poisson splitting gives the
+target exactly since $k/c+h/(2c)=1/2$ and both means are preserved.
+Thus $\rho=O(n^{-2})$. Conversely,
+\[
+ \PP(T_2=0)=(1-1/c)^k
+ \left(1-\frac{1-(1-1/c)^h}{c}\right)^{c/2}
+ (1-1/c^2)^{c^2/2}.
+\]
+Its logarithm is $-1+1/(4n^2)+O(n^{-3})$ by expansion. Thus
+$\rho$ has order $n^{-2}$, while $\eta=n^{-3}$.
+\end{example}
+
+\section{Detecting a Poisson limit when means escape}\label{thin}
+
+A sequence with bounded means may converge to a Poisson law whose
+parameter is smaller than the limiting mean. We give a deterministic
+test for this case. It uses just two passes over the edge list.
+
+Scan a family $\HH$ in any fixed order. Start with $J$ empty. Retain an
+edge $e$ in $J$ exactly when, for the edges retained so far,
+\begin{equation}\label{accept}
+ u(e,J):=\sum_{\substack{f\in J\\ j=|e\cap f|\ge2}}
+               q_f(c^{j-1}-1)\le1 .
+\end{equation}
+At the end of the scan start a new pass with an empty family, applying
+the same rule to $\HH\setminus J$ alone. Denote its output by $J^*$.
+
+\begin{theorem}\label{greedy}
+Suppose $c\to\infty$, $\mu\le M$ and $R$ is fixed.
+For any choices of scan orders and any $\lambda\ge0$,
+\[
+ T\xrightarrow{\ d\ }\Poi(\lambda)
+ \quad\Longleftrightarrow\quad
+ \mu_J\longrightarrow\lambda,\qquad
+ V(J)\longrightarrow0,\qquad
+ \mu_{J^*}\longrightarrow0 .
+\]
+In particular the test requires no limit for the original means.
+\end{theorem}
+
+For fixed $R$, these quantities can be computed using a bounded
+number of dictionary operations and arithmetic operations per edge.
+Maintain $w(S)=\sum_{f\in J,\,f\supseteq S}q_f$. For the score use
+\[
+ u(e,J)=\sum_{\substack{S\subseteq e\\ |S|\ge2}}
+ \frac{(c-1)^{|S|}+(-1)^{|S|}(c-1)}{c}\, w(S).
+\]
+The binomial theorem on an intersection of size $j$ gives zero
+for $j\le1$ and $c^{j-1}-1$ otherwise. An acceptance increments
+$V(J)$ by $2q_e u(e,J)$. This count of operations excludes the bit
+cost of exact arithmetic.
+
+\begin{proof}
+For each $S$ with $2\le |S|\le R$, consider the last retained edge
+containing $S$, if any. Each earlier such edge $f$ contributed at least
+$q_f c^{|S|-1}/2$ to its score, and the last edge contributes at most
+one to $b_S(J)$. Thus $b_S(J)\le3$. For any $Q\subseteq J$, summing
+over possible intersections with each edge gives
+\begin{equation}\label{uniform}
+ V(Q)\le 3\cdot 2^R\mu_Q,\qquad
+ \E T_Q^2\le M^2+(1+3\cdot 2^R)M .
+\end{equation}
+In fact a single pass estimates the probability of any hit.
+\begin{equation}\label{pack}
+ \frac{\mu_J}{M+1+3\cdot 2^R}\le\PP(T>0)\le (2^R-R-1)\mu_J .
+\end{equation}
+The first bound follows from $\mu_J^2\le\E T_J^2\,\PP(T>0)$ using
+$\E T_J^2\le\mu_J^2+\mu_J+V(J)$. For the second, if $e$ is hit, all
+its subsets are hit. For a retained $e$, $b_e(J)\ge1$. For a rejected
+$e$ the sum of $b_S(J)$ over its subsets of size at least two exceeds
+one by \eqref{accept}. Hence the indicator of any hit is at most
+$\sum_{2\le |S|\le R} b_S(J)\1_{\{S\text{ hit}\}}$. Taking expectations
+counts each retained intensity at most $2^R-R-1$ times.
+These estimates apply to any input family, including the second pass. Sufficiency
+follows from Theorem~\ref{upper} on $J$ and \eqref{pack} on the omitted
+edges.
+
+For necessity let $\rho=\tv(\Law(T),\Poi(\lambda))\to0$.
+Convergence in law implies this since the laws are supported on the
+nonnegative integers, by truncation at a large fixed integer.
+We first find a family $P$ with
+\begin{equation}\label{good}
+ \mu_P\to\lambda,\qquad V(P)\to0,\qquad
+ \PP(T_{\HH\setminus P}>0)\to0 .
+\end{equation}
+Use the heavy-set deletion in Section~3 with threshold $L\to\infty$
+slowly enough that $L\rho\to0$, obtaining a family $I$.
+By \eqref{rare} the probability of a deleted hit is $O(1/L)$.
+Since $b_S(I)\le L$, the argument of \eqref{uniform} gives
+$\E T_I^2=O_{R,M}(1+L)$. Couple $T$ to $Y\sim\Poi(\lambda)$ with
+$\PP(T\ne Y)=\rho$, retaining the conditional law of the coloring
+given $T$. As $T_I\le T$,
+\[
+ \mu_I\le\lambda+\sqrt{\rho\,\E T_I^2},\qquad
+ \mu_I\ge\lambda-\sqrt{\E Y^2\,\PP(T_I\ne Y)} .
+\]
+Both errors vanish. The family $I$ now has matched Poisson approximation,
+so Theorem~\ref{void} gives $P\subseteq I$ with $V(P)+\mu_I-\mu_P\to0$.
+This proves \eqref{good}.
+
+Set $Q=J\setminus P$. By \eqref{uniform}, \eqref{good} and
+Cauchy--Schwarz we have $\mu_Q\to0$ and hence $V(Q)\to0$.
+Consequently $\Var T_Q\to0$, while $\Var T_P$ stays bounded by
+\eqref{cov} and \eqref{good}. Cauchy--Schwarz gives
+$\Cov(T_P,T_Q)\to0$. Since the families are disjoint we conclude
+$V(P\cup Q)=V(P)+V(Q)+2\Cov(T_P,T_Q)\to0$.
+
+Every edge in $P\setminus J$ failed \eqref{accept}. Multiplying its
+score by $q_e$ charges it to ordered covariance terms in $P\cup Q$,
+so $\mu_{P\setminus J}\le V(P\cup Q)\to0$. Thus
+$\mu_J\to\lambda$ and $V(J)\to0$. The omitted edges hit with vanishing
+probability by \eqref{good} and the last bound. Applying the lower bound
+in \eqref{pack} on the second pass proves $\mu_{J^*}\to0$.
+\end{proof}
+
+\begin{corollary}\label{losslayers}
+Under the boundedness assumptions of Theorem~\ref{layers}, suppose
+$T_i$ converges to a Poisson law for each $i$, possibly with loss of mean.
+Apply the first pass separately to each layer. The vector converges
+in distribution if and only if all pattern intensities computed on
+the retained layers converge. The independent Poisson pattern law
+with these limiting parameters is the joint limit.
+\end{corollary}
+\begin{proof}
+Each retained count agrees with its original count with probability
+tending to one. Its mean converges to its Poisson parameter and its
+covariance sum vanishes. Apply Theorem~\ref{layers} to the retained
+families, using membership in those families only.
+\end{proof}
+
+\begin{example}
+The original pattern intensities can fail this test. For three layers
+put in each layer $c^2$ disjoint triples and $c^2$ further triples
+sharing one pair with private third vertices. When $c$ is even, share
+the disjoint triples across all layers and use separate groups sharing
+pairs. When $c$ is odd, share the group with a common pair and use
+separate disjoint triples. Use fresh vertices for separate groups.
+In both cases each singleton intensity and the three-way intensity
+equal one, with all others zero. Each group sharing a pair contributes
+with probability at most $1/c$. Thus every count converges to
+$\Poi(1)$ with actual mean two, but the joint zero probability has
+subsequential limits $e^{-1}$ and $e^{-3}$.
+\end{example}
+
+\section{The sharp order for a graph}\label{graphs}
+
+Let $G$ be a simple graph with $m\ge1$ edges, $b$ triangles and
+$\mu=m/c\le M$. Here $T$ counts monochromatic edges. The classical
+total-count estimate of Barbour, Holst and Janson \cite[Theorem 5.G]{BHJ},
+also stated in \cite[(1.1)]{Fang}, is $\sqrt{8m}/c$. The Poisson limit
+for general graph sequences is treated in \cite[Theorem 1.1]{BDM}.
+We determine the order graph by graph in the bounded-mean regime.
+
+\begin{theorem}\label{sharp}
+There are $a_M,A_M>0$, independent of the graph, such that
+\[
+ a_M\frac{m+b}{c^2}\le \tv(\Law(T),\Poi(\mu))
+ \le \err(G)\le A_M\frac{m+b}{c^2}.
+\]
+In particular, for $m$ comparable to $c$, the rate is of order $1/c$
+on triangle-free graphs and $1/\sqrt c$ on cliques.
+\end{theorem}
+
+We prove a signed expansion for all edge labels. Use formal variables
+$x_e$ and put $y_e=x_e-1$. For a series $P$ in the $x_e$, let
+$\|P\|_1$ denote the sum of the absolute values of its coefficients.
+This norm is submultiplicative, and the distance between probability
+laws is half the norm of the difference of their generating functions.
+
+\begin{lemma}\label{expansion}
+With $\mathcal A$ the family of triangle edge sets,
+\begin{equation}\label{signed}
+ \E\prod_e x_e^{X_e}=
+ \exp\left(\sum_e y_e/c\right)
+ \left(1+\frac1{c^2}\sum_{A\in\mathcal A}\prod_{e\in A}y_e\right)
+ +\mathcal R,\qquad
+ \|\mathcal R\|_1\le C_M m/c^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The product expansion in the $y_e$ has coefficient $c^{-r(S)}$
+for a set $S$ of edges, where $r(S)$ is the size of a spanning forest
+of $S$. Indeed all vertices within each component must agree in color.
+This is the multivariate random-cluster expansion \cite[Section 2]{Sokal}.
+We use the forest argument also employed in \cite[Section 4]{Phases},
+keeping a variable for each edge.
+
+Fix an ordering of the edges. Scan $S$ in order, keeping an edge exactly
+when it joins two different current components. For a forest $F$ let
+$A(F)$ consist of the edges outside $F$ whose endpoints are joined by
+a path of earlier edges of $F$. The sets producing $F$ are precisely
+$F$ together with any subset of $A(F)$. Summing within each class gives
+\begin{equation}\label{forest}
+ \E\prod_e x_e^{X_e}
+ =\sum_{F\ \mathrm{forest}}\left(\prod_{e\in F} \frac{y_e}{c}\right)
+                               \prod_{e\in A(F)}x_e .
+\end{equation}
+
+For each $k\ge0$ draw $k$ edges $e_1,\ldots,e_k$ independently and
+uniformly with replacement. Let $W_k$ be zero unless the edges are
+distinct and form a forest $F$, in which case it is
+$\prod_{e\in A(F)}x_e$. The size-$k$ term of \eqref{forest} is
+\[
+ \frac{\mu^k}{k!}\E\left[W_k\prod_{i=1}^k y_{e_i}\right].
+\]
+A pair of positions is called broken if it carries the two earlier
+edges of a triangle. Write $e^*_{ij}$ for the remaining edge of that
+triangle. Replace $W_k$ in the last display by
+\[
+ \widetilde W_k=1+\sum_{\{i,j\}\ \mathrm{broken}} y_{e^*_{ij}}.
+\]
+Summing the constant contribution gives the exponential in
+\eqref{signed}. For the other contribution a given triangle has
+two orders for its two prescribed edges, with probability $2/m^2$
+at a fixed pair of positions. The other $k-2$ draws sum freely.
+Thus the factor $2\binom{k}{2}/k!$ gives precisely the second
+term in \eqref{signed}.
+
+The replacements agree unless there is a repetition, a cycle, a cycle
+of length at least four missing its last edge, or two broken pairs.
+The probability of this union is $O((1+k)^4/m)$. Here are details.
+Repetitions cost at most $\binom{k}{2}/m$. The number of cycles
+of length $l$ is at most $(2m)^{l/2}$, by bounding the trace of the
+$l$th power of the adjacency matrix by the sum of absolute eigenvalue
+powers and using the sum of their squares. In particular $b=O(m^{3/2})$.
+A prescribed set of $j$ edges occurs with probability at most $(k/m)^j$.
+When $\sqrt2\,k/\sqrt m\le 1/2$, the two geometric sums for cycles
+and for cycles missing their last edge begin at $l=3$ and $l=4$,
+respectively. They cost $O(k^3/m^{3/2})$ and $O(k^3/m)$.
+Otherwise the asserted bound is trivial.
+
+Disjoint broken pairs cost $O(k^4b^2/m^4)=O(k^4/m)$. For pairs with
+a common position, condition on its edge $uv$. Each other edge has
+at most twice the number $h_{uv}$ of common neighbors as choices.
+The bound is $O(k^3/m)$ since
+\[
+ \sum_{uv\in E(G)}h_{uv}^2
+ \le \sum_{uv\in E(G)}\deg(u)\deg(v)\le 2m^2 .
+\]
+Now $\|W_k\|_1\le1$, $\|\widetilde W_k\|_1\le 1+k^2$, and
+$\|\prod_i y_{e_i}\|_1\le 2^k$. The errors vanish for $k<2$
+and sum to at most
+\[
+ \frac{C}{m}\sum_{k\ge2}\frac{(2\mu)^k}{k!}(1+k)^6
+ \le C_M\mu^2/m .
+\]
+This includes all $k>m$ and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+The exponential has norm one. Each triangle product has norm eight,
+giving the upper bound. For a lower bound take all $x_e=1-t$ with
+$0<t<1$ and put $z=t\mu$. In the comparison just made, the errors
+for $k\ge3$ are now bounded in sum by $C_M z^3/m$, since each $y$
+has absolute value $t$. For $k=2$, on distinct edges $W_2=\widetilde W_2$
+while a repetition contributes $-1$ to their difference and occurs
+with probability $1/m$. Hence
+\[
+ \E(1-t)^T-e^{-z}=-\frac{z^2}{2m}
+       -e^{-z}\frac{bt^3}{c^2}+O_M(z^3/m).
+\]
+Fix $t>0$ small enough in terms of $M$ to bound the error by
+$z^2/(4m)$. Both main terms have the same sign. The test function
+$n\mapsto(1-t)^n$ takes values in $[0,1]$, so the absolute difference
+is a lower bound on total variation. This proves the result.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BB}
+A.~D. Barbour and T.~C. Brown, Stein's method and point process
+approximation, \emph{Stochastic Process. Appl.} \textbf{43} (1992), 9--31.
+\bibitem{BHJ}
+A.~D. Barbour, L. Holst and S. Janson,
+\emph{Poisson Approximation}, Clarendon Press, Oxford, 1992.
+\bibitem{BDM}
+B.~B. Bhattacharya, P. Diaconis and S. Mukherjee,
+Universal limit theorems in graph coloring problems with connections to
+extremal combinatorics, \emph{Ann. Appl. Probab.} \textbf{27} (2017),
+337--394. \href{https://arxiv.org/abs/1310.2336}{arXiv:1310.2336}.
+\bibitem{BMM}
+B.~B. Bhattacharya, S. Mukherjee and S. Mukherjee,
+The second moment phenomenon for monochromatic subgraphs,
+\href{https://arxiv.org/abs/1711.01465}{arXiv:1711.01465}.
+\bibitem{Fang}
+X. Fang, A universal error bound in the CLT for counting monochromatic
+edges in uniformly colored graphs,
+\href{https://arxiv.org/abs/1408.0509}{arXiv:1408.0509}.
+\bibitem{Sokal}
+A.~D. Sokal, The multivariate Tutte polynomial (alias Potts model)
+for graphs and matroids, \emph{Surveys in Combinatorics 2005},
+London Math. Soc. Lecture Note Ser. \textbf{327} (2005), 173--226.
+\href{https://arxiv.org/abs/math/0503607}{arXiv:math/0503607}.
+\bibitem{XB}
+Y. Xie and B.~B. Bhattacharya, Joint Poisson convergence of monochromatic
+hyperedges in multiplex hypergraphs,
+\href{https://arxiv.org/abs/2412.00610v1}{arXiv:2412.00610v1}.
+Numbering follows this version.
+\href{https://doi.org/10.1016/j.aam.2026.103151}{Adv. Appl. Math., 103151}.
+\bibitem{Phases}
+V. Zhu, Optimal part counts in random completion of cliques and chordal
+graphs, \href{https://github.com/vzhu08/math-results/tree/main/results/clique-phases}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification of Asymmetry in separating words · Vincent Zhu</title>
+<meta name="description" content="Verification of Asymmetry in separating words. Mathematical notes, evidence and sources from Vincent Zhu’s research catalog.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/word-separation/verification/">
+<meta property="og:title" content="Verification of Asymmetry in separating words · Vincent Zhu">
+<meta property="og:description" content="Verification of Asymmetry in separating words. Mathematical notes, evidence and sources from Vincent Zhu’s research catalog.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/word-separation/verification/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/results/word-separation/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Asymmetry in separating words</a></div><div class="reader guide">
+    <div class="page-body"><h1 id="verification-of-asymmetry-in-separating-words">Verification of Asymmetry in separating words</h1>
+    
+    <article class="prose">
+<p><a href="/math-results/results/word-separation/">Main note</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/word-separation/Gap.lean">Entry module</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/word-separation/check-lean.sh">Replay script</a></p>
+<p>The exponential lower bound for nondeterministic automata is formalized. Stronger rates, word lengths and deterministic reversal are separate written arguments.</p>
+<p>From this folder, with <a href="https://github.com/leanprover/elan">elan</a> installed, run</p>
+<pre><code class="language-sh">lake exe cache get
+sh check-lean.sh
+</code></pre>
+<p>The project pins Lean 4.36.0 and Mathlib <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The script builds the project and sends the following declarations, with their dependencies, to the default kernel.</p>
+<ul>
+<li><code>Gap.exponential</code></li>
+</ul>
+<p>The expected final message is <code>Lean default kernel accepts the solution</code>. A kernel check establishes the formal statements. It does not assess priority, correspondence with a historical problem, or claims outside those statements.</p>
+</article>
+    
+    
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    
+    
+    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/word-separation/VERIFICATION.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+</footer></body></html>

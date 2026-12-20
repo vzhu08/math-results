@@ -1,0 +1,294 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The numerical radius of the zero-mean ideal of a subdiagonal algebra},
+  pdfauthor={Vincent Zhu},pdfsubject={Question 6.6 of Sushant Pokhriyal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\wk}{weak$^*$}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The numerical radius of the zero-mean ideal]{The numerical radius of the zero-mean ideal\\ of a subdiagonal algebra}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the argument,
+wrote the manuscript and formalized two of its steps in Lean. A separate
+Codex session reviewed the argument.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+Let $k$ be the nilpotency index of the zero-mean ideal of a semifinite
+subdiagonal algebra, with $k=\infty$ allowed. The supremum of the numerical
+radii of its contractions is $\cos(\pi/(k+1))$, interpreted as one at
+infinity. This answers Pokhriyal's Question 6.6, including for type II
+algebras. At finite index a filtration by ranges produces a partial
+isometry attaining the bound. At infinite index we use a property of
+factorization algebras. If the $m$th power is nonzero somewhere in a
+two-sided ideal, then the norms of $m$th powers of contractions in that
+ideal have supremum one.
+\end{abstract}
+\maketitle
+
+\section{The problem and the answer}
+Let $\M\subseteq B(H)$ be a von Neumann algebra on a complex Hilbert
+space, equipped with a faithful normal semifinite trace $\tau$.
+Suppose that $\tau$ is semifinite on a von Neumann subalgebra
+$\D\subseteq\M$ containing the identity. Write $E:\M\to\D$ for
+the trace-preserving normal conditional expectation. A subdiagonal
+algebra $\A$ is a \wk-closed subalgebra containing $\D$ such that
+\[
+  \A\cap\A^*=\D,\qquad
+  \overline{\A+\A^*}^{\,w^*}=\M,\qquad
+  E(ab)=E(a)E(b)\quad(a,b\in\A).
+\]
+These are the assumptions of \cite[Definition 2.1]{P}. In particular
+$\J=\A\cap\ker E$, also denoted $H^\infty_0$, is a two-sided ideal of
+$\A$ and $\A=\D+\J$.
+
+For $T\in B(H)$ put $w(T)=\sup_{\norm{x}=1}|\ip{Tx}{x}|$.
+Let $\J^j$ be the linear span of products of $j$ elements of $\J$. Set
+\[
+ \nu(\A)=\sup_{\substack{T\in\J\\\norm{T}\le1}} w(T),\qquad
+ k=k(\A)=\min\{j\ge1:\J^j=0\},
+\]
+where the minimum of the empty set is infinity.
+Pokhriyal \cite[Theorem 6.4]{P} computed $\nu$ when every projection
+$e\in\D$ of finite trace has a finite-dimensional corner $e\M e$.
+Question 6.6 of that paper asks whether the formula persists without
+the dimension restriction.
+
+\begin{theorem}\label{main}
+For every subdiagonal algebra as above,
+\[
+ \nu(\A)=
+ \begin{cases}
+   \cos(\pi/(k+1)) & k<\infty,\\
+   1 & k=\infty.
+ \end{cases}
+\]
+If $2\le k<\infty$, a partial isometry in $\J$ attains the supremum
+and has a reducing subspace on which it is the shift of length $k$.
+If $\J\ne0$, the sharp Bohr bound of \cite[Theorem A]{P} is therefore
+$1/(1+2\cos(\pi/(k+1)))$, with value $1/3$ for $k=\infty$.
+\end{theorem}
+
+The two cases require different information about products. At finite
+index we must realize a long product by powers of one contraction. We
+recover all strictly lower blocks for a finite decomposition from the
+trace pairing. This avoids a finite-dimensional classification of
+triangular algebras such as those discussed in \cite{BK}. At infinite
+index a single uniform gap below one for the numerical radius would
+bound the nilpotency indices of all individual elements. We prove
+the necessary estimate first.
+
+\section{Powers in ideals of factorization algebras}
+Say that a unital subalgebra $\mathcal B$ of a unital $C^*$-algebra
+$\mathcal N\subseteq B(H)$ has factorization if each positive invertible
+$P\in\mathcal N$ equals $B^*B$ for some $B,B^{-1}\in\mathcal B$.
+The next argument uses the similarity principle of Rota \cite{R}.
+Factorization lets us choose the similarity inside the algebra.
+
+\begin{proposition}\label{power}
+Let $\mathcal I$ be a two-sided ideal of $\mathcal B$ and suppose
+$\mathcal B$ has factorization. For every integer $m\ge1$,
+\[
+ \sup_{\substack{Y\in\mathcal I\\\norm{Y}\le1}}\norm{Y^m}
+ =
+ \begin{cases}
+ 0 & X^m=0\text{ for all }X\in\mathcal I,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Only the second case needs proof. Choose $X\in\mathcal I$ and $v\in H$
+with $X^m v\ne0$. Write $\rho$ for the spectral radius. For $r>0$ with
+$r\rho(X)<1$ put $T=rX$ and
+\[
+ P=\sum_{j=0}^{\infty}(T^j)^* T^j.
+\]
+The spectral radius formula gives norm convergence. Since $P\ge I$
+and $P-T^*PT=I$, factorization supplies $P=B^*B$ as above and
+\begin{equation}\label{stein}
+ Y=BTB^{-1}\in\mathcal I,\qquad
+ \norm{Bx}^2=\norm{x}^2+\norm{YBx}^2\quad(x\in H).
+\end{equation}
+Thus $Y$ is a contraction. If $\rho(X)>0$, let $r$ increase to
+$1/\rho(X)$ and use $\norm{Y^m}\ge\rho(Y)^m=(r\rho(X))^m$.
+
+If $\rho(X)=0$, every $r\ge1$ is available. Suppose
+$\norm{Y^m}^2\le c<1$ uniformly in $r$. Iterating \eqref{stein} and
+using $Y^jBv=r^j BX^jv$ gives
+\begin{align*}
+ (1-c)r^{2m}\norm{X^m v}^2
+ &\le (1-c)\norm{Bv}^2\\
+ &\le \norm{Bv}^2-\norm{Y^mBv}^2
+   =\sum_{j=0}^{m-1}r^{2j}\norm{X^j v}^2.
+\end{align*}
+The first inequality follows from the term $j=m$ in the series for $P$.
+After division by $r^{2m}$ the right side tends to zero, a contradiction.
+This estimate requires no uniform control of the similarities.
+\end{proof}
+
+\begin{lemma}\label{gap}
+Under the hypotheses of Proposition~\ref{power}, if the numerical radii
+of all contractions in $\mathcal I$ are bounded by some $a<1$, then
+$\mathcal I$ is nilpotent.
+\end{lemma}
+\begin{proof}
+Choose $m\ge1$ such that $2a^m<1$. Berger's power inequality
+\cite{Pearcy} gives
+$\norm{Y^m}\le 2w(Y^m)\le 2w(Y)^m\le 2a^m$
+for every contraction $Y\in\mathcal I$. Proposition~\ref{power}
+forces $X^m=0$ for every $X\in\mathcal I$. The Nagata--Higman
+theorem \cite{H} turns this identity in the complex associative
+algebra $\mathcal I$ into the vanishing of all sufficiently long
+products.
+\end{proof}
+
+\section{A finite filtration and a shift}
+Assume in this section that $\tau(I)<\infty$ and $2\le k<\infty$.
+Let $p_0=I$ and let $p_j$ project onto the closed linear span of
+$\J^j H$ for $1\le j\le k$. These spaces reduce the commutant $\M'$
+and $\D$, since $\J$ is a $\D$-bimodule. Thus $p_j\in\M\cap\D'$.
+They decrease to $p_k=0$. Write $q_j=p_j-p_{j+1}$ for $0\le j<k$.
+
+\begin{lemma}\label{blocks}
+All $q_j$ are central in $\D$. Moreover
+$\J=\sum_{i>j}q_i\M q_j$.
+\end{lemma}
+\begin{proof}
+Each $X\in\J$ maps $p_jH$ into $p_{j+1}H$. Hence $X$ is strictly
+lower triangular for the decomposition by the $q_j$. For every $i$,
+$p_iX$ and $p_iX^*$ have zero diagonal. Their traces vanish, since
+$\tau(Z)=\sum_j\tau(q_j Z q_j)$.
+
+Fix $p=p_i$. For $d\in\D$ we have $\tau(pd)=\tau(E(p)d)$.
+Also $\tau(E(p)X)=\tau(E(p)E(X))=0$ for $X\in\J$, and likewise
+for $X^*$. Consequently the normal functional
+$Z\mapsto\tau((p-E(p))Z)$ vanishes on $\D+\J+\J^*$, hence on
+$\M$ by \wk\ density. Faithfulness gives $p=E(p)$. This proves
+the centrality assertion.
+
+For $i>j$ we have $q_i\A^*q_j=0$ and $q_i\A q_j\subseteq\J$.
+Compress $\A+\A^*$ between these projections and use the \wk\
+closedness of $\J$ to obtain $q_i\M q_j\subseteq\J$. Strict lower
+triangularity gives the reverse inclusion for the sum.
+\end{proof}
+
+\begin{proposition}\label{attain}
+Under the assumptions of this section a partial isometry $S\in\J$
+contains a reducing copy of the shift of length $k$. In particular,
+$\nu(\A)=w(S)=\cos(\pi/(k+1))$.
+\end{proposition}
+\begin{proof}
+Put $n=k-1$ and choose $X_1,\ldots,X_n\in\J$ with
+$X_n\cdots X_1\ne0$. On inserting $I=\sum_j q_j$ at both ends and
+between the factors, only strictly increasing paths can contribute.
+The only possible sequence is $0,1,\ldots,n$. Thus for
+$x_i=q_i X_i q_{i-1}$ we have $x_n\cdots x_1\ne0$.
+
+Let $p\le q_0$ be the initial projection of this product. Put $v_0=p$
+and take $v_i$ to be the partial isometry in the polar decomposition
+of $x_i\cdots x_1p$ for $1\le i\le n$. The full product is injective
+on $pH$, so each prefix is injective there as well. Each restricted
+prefix vanishes on $(I-p)H$. Hence $v_i^*v_i=p$ and $v_i v_i^*\le q_i$.
+In particular $v_i^*v_j=0$ for $i\ne j$.
+
+By Lemma~\ref{blocks},
+\[
+ S=\sum_{i=0}^{n-1}v_{i+1}v_i^*\ \in\J .
+\]
+Since $S^*S=\sum_{i<n}v_i v_i^*$ is a projection, $S$ is a partial
+isometry. For any unit $u\in pH$ the vectors $v_i u$ form an
+orthonormal family. On these vectors $S$ shifts forward and $S^*$
+shifts backward, with zero at the respective ends.
+For $\theta=\pi/(k+1)$ the vector
+$\xi=\sum_{i=0}^{n}\sin((i+1)\theta)v_i u$ is nonzero and satisfies
+$(S+S^*)\xi=2\cos(\theta)\xi$ by the sine addition formula.
+This gives $w(S)\ge\cos\theta$. Since $T^k=0$ for every $T\in\J$,
+the Haagerup--de la Harpe bound \cite{HdH} gives
+$w(T)\le\norm{T}\cos\theta$.
+\end{proof}
+
+\section{From finite trace to semifinite trace}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $k=1$, then $\J=0$. First suppose $\tau(I)<\infty$.
+Proposition~\ref{attain} covers the remaining finite indices.
+If $k=\infty$, normalize the trace to a state. The restriction of $E$ to
+$\A$ is a trace-preserving multiplicative projection onto
+$\A\cap\A^*$. By \wk\ density, Blecher and Labuschagne
+\cite[Proposition 4.1 and Theorem 5.6(1)]{BL} give factorization
+in $\M$, including membership of the inverse in $\A$.
+Lemma~\ref{gap} would give nilpotence if $\nu(\A)<1$.
+Thus $\nu(\A)=1$.
+
+For the general case we use the compression argument of
+\cite[Theorem 6.4]{P}. The finite-trace projections $e\in\D$ increase
+as a net to $I$ strongly by semifiniteness on $\D$. For $e\ne0$,
+$e\A e=\A\cap e\M e$ is \wk\ closed in $e\M e$, with diagonal
+$e\D e$ and expectation $E|_{e\M e}$. Bimodularity gives zero-mean
+ideal $e\J e$, and compression preserves the required density.
+The restricted trace is finite. Thus the preceding cases apply.
+
+Writing $k_e=k(e\A e)$, we have $k_e\le k$ since $e\J e\subseteq\J$.
+For any nonzero product $T_m\cdots T_1$ from $\J$,
+\[
+ (eT_m e)\cdots(eT_1 e)\longrightarrow T_m\cdots T_1
+ \quad\text{strongly}
+\]
+by uniform boundedness of each family of factors. Hence $k_e>m$
+for some $e$. It follows that $\sup_e k_e=k$ with attainment when
+$k<\infty$. Extension by zero preserves norms and numerical radii,
+so the corner formulas give the asserted lower bound, including
+attainment in the finite nontrivial case. The upper bound follows from
+\cite{HdH} for finite $k$ and $w(T)\le\norm{T}$ otherwise.
+The Bohr bound now follows from \cite[Theorem A]{P}.
+\end{proof}
+
+\section{Scope and verification}
+For infinite index the theorem concerns a supremum. The proof uses
+trace preservation both to identify the range projections and to
+apply finite factorization. Other expectations can occur even in
+type $\mathrm{II}_1$ \cite{Ji} and are outside these hypotheses.
+
+The accompanying Lean files check the partial isometry identity, orbit
+and exact index from the orthogonality relations on the $v_i$, and the
+vanishing of $X^m$ from \eqref{stein}, the intertwining relation and a
+uniform strict bound on $\norm{Y^m}$. The construction of those data,
+the operator-algebra arguments, numerical-radius bounds and cited
+results are part of the written proof.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BK} B. V. R. Bhat and M. Kumar,
+\href{https://doi.org/10.4171/PRIMS/60-3-3}{Lattices of logmodular algebras},
+Publ. Res. Inst. Math. Sci. \textbf{60} (2024), 507--537.
+\bibitem{BL} D. P. Blecher and L. E. Labuschagne,
+Logmodularity and isometries of operator algebras,
+\href{https://arxiv.org/abs/math/0205159v1}{arXiv:math/0205159v1} (2002).
+\bibitem{HdH} U. Haagerup and P. de la Harpe,
+\href{https://doi.org/10.1090/S0002-9939-1992-1072339-6}{The numerical radius of a nilpotent operator on a Hilbert space},
+Proc. Amer. Math. Soc. \textbf{115} (1992), 371--379.
+\bibitem{H} G. Higman, On a conjecture of Nagata,
+Proc. Cambridge Philos. Soc. \textbf{52} (1956), 1--4.
+\bibitem{Ji} G. Ji, A counterexample to Arveson's finiteness question for
+subdiagonal algebras, \href{https://arxiv.org/abs/2611.17636}{arXiv:2611.17636} (2026).
+\bibitem{Pearcy} C. Pearcy, An elementary proof of the power inequality for the
+numerical radius, Michigan Math. J. \textbf{13} (1966), 289--291.
+\bibitem{P} S. Pokhriyal, Bohr's inequality for subdiagonal algebras,
+\href{https://arxiv.org/abs/2612.25008v1}{arXiv:2612.25008v1} (2026).
+\bibitem{R} G.-C. Rota, \href{https://doi.org/10.1002/cpa.3160130309}{On models for linear operators},
+Comm. Pure Appl. Math. \textbf{13} (1960), 469--472.
+\end{thebibliography}
+\end{document}

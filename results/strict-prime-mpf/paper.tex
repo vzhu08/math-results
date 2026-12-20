@@ -1,0 +1,357 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={DP-completeness of strict primality for graph matrix products},
+  pdfauthor={Vincent Zhu},pdfsubject={Open Problem 1 of Bose et al.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\DP}{\mathsf{DP}}
+\newcommand{\Fix}{\mathsf{FPFInv}}
+\newcommand{\Strict}{\textnormal{\textsc{Strict-Prime-MPF}}}
+\newcommand{\Z}{\mathbb Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Strict primality for graph matrix products]{DP-completeness of strict primality\\ for graph matrix products}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+proof, wrote the paper and tests, and formalized four lemmas in Lean.
+A separate Codex session reviewed the reduction.}
+\date{17 December 2026, version 1}
+\begin{abstract}
+A graph is strictly prime if its adjacency matrix factors into two simple
+adjacency matrices and every such factorization has a perfect matching
+factor. We prove that recognition is $\DP$-complete, even for connected
+triangle-free graphs with exactly four distinct degrees, each twice
+an odd prime and the smallest equal to $26$. This answers Open Problem~1 of Bose et al. The reduction
+encodes two independent instances of the fixed-point-free involution
+problem. A matching factor detects the first instance through fibers
+of size three. A factorization without a matching detects the second
+through fibers of size two. A cycle on twelve indices connects the
+two constructions while preserving both tests.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $A_G$ for the adjacency matrix of a finite simple undirected graph.
+A matrix product factorization of $G$ is an equality $A_G=HK$ in which
+$H,K$ are themselves adjacency matrices of simple graphs on $V(G)$.
+Multiplication is ordinary integer matrix multiplication. We identify
+the factors with their graphs. Let $M(G)$ mean that some factorization
+has a perfect matching factor and let $N(G)$ mean that some
+factorization has neither factor a perfect matching. These are
+separate existence questions. Strict primality is $M(G)\land\neg N(G)$.
+
+Akbari, Elahimanesh and Miraftab characterized matching factors by
+involutions \cite[Theorem 3.4]{AEM}. Bose, Maheshwari, Miraftab and
+Mohammadi Mohammadi \cite[Corollary 4.6]{B} proved that \Strict{}
+belongs to $\DP$ and is both $\NP$-hard and $\coNP$-hard. Their
+Open Problem~1 asks whether it is complete for $\DP$, the class of
+intersections of an $\NP$ language with a $\coNP$ language.
+The two hardness results separately leave open whether one graph
+can encode two arbitrary instances with opposite acceptance conditions.
+
+\begin{theorem}\label{thm}
+\Strict{} is $\DP$-complete under polynomial-time many-one reductions,
+even on connected triangle-free graphs with exactly four distinct degrees,
+each twice an odd prime and the smallest equal to $26$.
+\end{theorem}
+
+We prove a stronger construction statement. Call an automorphism
+\emph{free} if it moves every vertex. Write $F(X)$ for the existence
+of a free involution of $X$. For two suitably preprocessed graphs $X,Y$
+we construct one graph $G$ with
+\begin{equation}\label{tests}
+ M(G)\ \Longleftrightarrow\ F(X), \qquad
+ N(G)\ \Longleftrightarrow\ F(Y).
+\end{equation}
+The construction works for all four truth assignments. In particular,
+when both inputs are positive there are two different kinds of
+factorization of the very same graph.
+
+\subsection*{Input and factor facts}
+Deciding $F$ is $\NP$-complete by \cite[Theorem 5.1]{AC} and the
+permutation certificate. We use the preprocessing in
+\cite[Lemma 3.1 and proof of Theorem 3.4]{B}. It preserves the answer
+and gives connected, nonempty, $C_4$-free graphs in which no free
+involution fixes an edge setwise. Briefly, complement a disconnected
+input, replace each edge by two paths of length two with distinct new
+internal vertices, and subdivide every resulting edge once. On inputs
+of order below three use the same construction on $C_4$ or $P_3$
+according to the answer. Throughout, a $4$-cycle need not be induced.
+In particular both outputs $X,Y$ are bipartite.
+
+Write $A=A_G$. In a factorization $A=HK$, symmetry gives $HK=KH$,
+so $H$ and $K$ each commute with $A$. We use the degree identities
+of \cite[Lemma 4.1]{B}. At every vertex $v$,
+\[
+ d_G(v)=d_H(v)d_K(v).
+\]
+Along an $H$-edge the $K$-degree is constant and along a $K$-edge
+the $H$-degree is constant. Also a matching factor is equivalent to a
+free involution $\tau$ of $G$ with $v$ nonadjacent to $\tau(v)$ for
+all $v$ \cite{AEM}. Indeed its permutation matrix $P$ commutes with
+$A$ and the other factor is $PA$. Conversely these two conditions
+make $PA$ symmetric and hollow, and $P(PA)=A$.
+
+\section{Construction}
+
+\subsection*{The base graph and the lift}
+Start a base graph $Q$ with disjoint copies of $X,Y$. To each original
+vertex $u$ attach its own new vertex $u'$ and join all the $u'$ to
+a single new vertex $o$. The original vertices of $X$ and their
+neighbors $u'$ have type $3$. Those on the $Y$ side have type $2$.
+The vertex $o$ has type $12$. Every cycle using $o$ has length at
+least five, so $Q$ is $C_4$-free. Later we will attach additional
+graphs by bridges.
+
+Replace each base vertex $u$ of type $s$ by the independent fiber
+$V_u=\{u\}\times\Z/s\Z$, using indices $0,\ldots,s-1$. Write
+\[
+ D_2=J_2,\qquad D_3=A_{C_3},\qquad D_{12}=A_{C_{12}},
+\]
+where $J_2$ is the all-ones matrix and the cycles use consecutive
+indices modulo their lengths. Each base edge of like types $s$
+has block $D_s$ between its two fibers. For an edge from type $s$
+to type $12$ use the block $B_s$ with entries
+\[
+ B_3(i,j)={\bf1}_{i\ne j\bmod 3},\qquad B_2(i,j)=1.
+\]
+The opposite block is the transpose. Nonedges and diagonal blocks
+are zero. In particular the diagonal of $J_2$ makes edges between
+distinct fibers, never loops. All these blocks have nonempty rows
+and columns. Their row and column sums are even, with two per row
+for like types, eight or twelve on the small side of a mixed edge
+and two on the large side.
+
+\subsection*{Degree adjustment}
+We need a connected $C_4$-free graph $R$ with one vertex of degree
+$12$ and all others of degree $13$. Take the incidence graph of the
+points of $\mathbb F_{13}^2$ and the lines $y=mx+b$. Delete the
+origin and add a matching on twelve of the thirteen lines through
+it. The remaining line is the distinguished vertex. The $337$-vertex
+graph is connected since points of different first coordinates share
+a line, and a third point connects two with the same first coordinate.
+Every line still contains points. Two points share at most one line.
+A $4$-cycle using a matching edge would have to use two such edges
+by parity. They are disjoint, leaving only lines on the cycle, which
+is impossible.
+
+Let $L$ be the larger of $13$ and the maximum degree of the lift so
+far. Choose distinct primes $p_X,p_Y,p_0>L$. Set $p(u)$ to $p_X$
+on the original $X$ vertices, $p_Y$ on the original $Y$ vertices,
+and $p_0$ elsewhere in the current base. For each such $u$ let
+$d(u)$ be the current degree of any member of $V_u$ in the lift.
+Attach $p(u)-d(u)/2$ disjoint copies of $R$ to $u$, each by a single
+bridge to its distinguished vertex. Give every vertex of each copy
+the type of $u$ and use the like-type blocks above. Call the final
+base $Q$ and the final lift $G$.
+
+Every bridge adds two to each degree at $V_u$. New fibers have degree
+$26$ since their base vertices now have degree $13$. Thus the four
+degrees are
+\[
+  2p_X,\quad 2p_Y,\quad 2p_0,\quad 26.
+\]
+In particular degree alone identifies each of the two sets of original
+fibers. Repeated use of Bertrand's postulate allows all three primes
+to be at most $8L$, and trial division in this range suffices.
+There are only linearly many copies per initial base vertex in the
+size of the preprocessed input. This is a polynomial construction.
+An automorphism of $X$ or $Y$ extends to the base by carrying along
+the corresponding $u'$ and matching the copies of $R$ by their indices.
+The required numbers agree because degrees are preserved.
+
+\begin{lemma}\label{lift}
+The graph $G$ is connected and triangle-free. Two vertices in different fibers have at
+most $12$ common neighbors. Two distinct vertices of a common original
+$X$ fiber have $p_X$ common neighbors.
+\end{lemma}
+\begin{proof}
+A type-$2$ fiber has both its vertices in the same component, since
+they share a neighbor. Whenever an entire fiber lies in that component,
+so do all fibers adjacent to it in $Q$, by the nonempty rows and
+columns. The base is connected. It is also triangle-free. Before the
+attachments this follows from bipartiteness of $X,Y$ and the cycle
+length bound at $o$. In $R$ two matched lines have no common point
+after deletion of the origin. Bridges add no cycles. A triangle in $G$
+would project to a triangle in the base since every fiber is independent.
+
+The bridges preserve $C_4$-freeness
+of the base, so different base vertices have at most one common
+base neighbor. Its fiber has at most $12$ vertices. Finally, an
+original type-$3$ vertex has $p_X$ neighbors in the base, all of
+type $3$. Two distinct rows of $D_3$ overlap in exactly one place.
+\end{proof}
+
+\section{Forcing the two types of factors}
+
+\begin{lemma}\label{degree}
+In every factorization of $G$, after possibly exchanging factors,
+$H$ is regular of degree $1$ or $2$, and $d_K(v)>12$ everywhere.
+\end{lemma}
+\begin{proof}
+At each vertex the degree product is $2p$ for an odd prime $p>12$.
+Hence the unordered pair of degrees is either $\{1,2p\}$ or
+$\{2,p\}$. Along any edge of the union of the factors one of the two
+degrees stays fixed. This determines which factor has small degree.
+It also determines the small degree itself, since the large degree
+is even precisely when the small degree is one. Every edge of $G$
+gives a two-step walk in the union, by $A=HK$. Lemma~\ref{lift}
+makes that union connected, proving the assertion.
+\end{proof}
+
+\begin{proposition}\label{match}
+$M(G)$ holds if and only if $F(X)$ holds.
+\end{proposition}
+\begin{proof}
+A matching factor gives a free involutive automorphism $\tau$ of $G$.
+It preserves the set of original $X$ fibers by degree. Within that set
+two distinct vertices are in the same fiber exactly when they have
+more than $12$ common neighbors, by Lemma~\ref{lift}. Thus $\tau$
+permutes these fibers. No fiber is fixed setwise because an involution
+on three elements has a fixed point. The induced permutation is an
+automorphism of $X$ since nonempty blocks record precisely the edges
+of $X$.
+
+Conversely, extend a free involution of $X$ to its entire type-$3$
+part of the base as above, preserving the index inside each fiber.
+In each type-$2$ fiber swap the two indices. In every type-$12$
+fiber add six to the index modulo twelve. This is a free involution
+and preserves the like-type blocks. The type-$3$ mixed block only
+uses residues modulo three, and the type-$2$ mixed block is constant.
+Thus all adjacencies are preserved. Partners inside one fiber are
+nonadjacent. Among original $X$ vertices this follows from the input
+condition on fixed edges. Distinct vertices $u'$ are pairwise
+nonadjacent, and a moved copy of $R$ has no edges to its partner
+copy. The matching criterion now gives $M(G)$.
+\end{proof}
+
+\begin{proposition}\label{nomatch}
+$N(G)$ holds if and only if $F(Y)$ holds.
+\end{proposition}
+\begin{proof}
+Suppose first that neither factor is a matching. By Lemma~\ref{degree}
+we may take $H$ to be $2$-regular. Its edges preserve $K$-degree
+and hence $G$-degree, so the union $U$ of the original $Y$ fibers is
+closed under $H$. For any $x\in U$ the two $H$-neighbors of $x$
+are both adjacent in $G$ to every $K$-neighbor of $x$, by $A=HK$.
+There are more than $12$ such common neighbors. By Lemma~\ref{lift}
+the two $H$-neighbors constitute a whole fiber $V_j$.
+
+If $x\in V_i$, each member of $V_j$ has an $H$-neighbor in $V_i$,
+so the same argument gives both of its neighbors in $V_i$.
+Consequently $H$ pairs whole fibers by all four edges. We have
+$j\ne i$ since $H$ has no loop. This gives a free involution $f$ on
+$V(Y)$. Write $P_f$ for its permutation matrix. On $U$ the matrices
+$H$ and $A$ restrict to
+\[
+ P_f\otimes J_2\quad\text{and}\quad A_Y\otimes J_2,
+\]
+respectively. As $H$ has no edges across the boundary of $U$, the
+$U\times U$ block of $HA=AH$ is the commutation of these restrictions.
+Cancelling the common nonzero block $J_2^2$ gives $P_f A_Y=A_Y P_f$,
+so $f$ is an automorphism.
+
+For the converse, let $D$ have diagonal blocks $D_s$ on the fibers
+and zero elsewhere. Construct a symmetric binary matrix $T$ supported
+on the base edges. On like-type edges its block is the identity.
+From a small fiber to the type-$12$ fiber use
+\[
+ T_3(i,j)={\bf1}_{i=j\bmod 3},\qquad
+ T_2(i,j)={\bf1}_{i=\lfloor j/2\rfloor\bmod 2}.
+\]
+Take transposes on reverse edges. Then
+\begin{equation}\label{bridge}
+ D_s T_s=B_s=T_s D_{12}\quad(s=2,3),\qquad DT=TD=A .
+\end{equation}
+Indeed $D_3$ selects the two other residues and $D_2$ sums both
+labels. The two neighbors of each $j$ in the $12$-cycle have the two
+other residues modulo three and opposite labels in the circular word
+$0011\,0011\,0011$. This proves the mixed identities. The remaining
+blocks follow by transposition or the identity block on a like-type edge.
+
+Extend a free involution of $Y$ over the type-$2$ part, keeping all
+fiber indices unchanged. Fix every type-$3$ and type-$12$ vertex.
+The resulting permutation matrix $P$ satisfies $P^2=I$ and commutes
+with both $D$ and $T$, since it preserves base edges, types and indices.
+Consequently
+\[
+ H=PD,\qquad K=PT,\qquad HK=DT=A .
+\]
+These are symmetric binary matrices. The only diagonal ones of $D$
+occur on type-$2$ fibers, and all such fibers move to different
+fibers. Thus $PD$ is hollow. No base vertex is adjacent to its image,
+by the fixed-edge condition on $Y$ and the construction of the
+extension. Hence $PT$ is hollow too. Finally $H$ has row sums two,
+so $K$ has degrees larger than twelve by the degree product.
+Neither is a matching. This construction works independently of $X$.
+\end{proof}
+
+\newpage
+\section{Complexity and scope}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Both $M$ and $N$ have polynomially checkable matrix witnesses, giving
+membership in $\DP$. The restrictions in the theorem are polynomial
+to test. For hardness write any $\DP$ language as $L_1\setminus L_2$
+with $L_1,L_2\in\NP$. Reduce membership in each $L_i$ independently
+to $\Fix$ and preprocess the two outputs to $X,Y$ as above. By
+Propositions~\ref{match} and~\ref{nomatch}, $G$ is strictly prime
+exactly when the input belongs to $L_1$ and does not belong to $L_2$.
+All steps have polynomial cost.
+\end{proof}
+
+For clarity, the two existential tests give the full classification.
+The third row is the accepting case.
+\begin{center}
+\begin{tabular}{cccl}
+$F(X)$ & $F(Y)$ & available small degrees & status of $G$\\[2pt]\hline
+no & no & none & nonfactorable\\
+no & yes & $2$ & nonprime\\
+yes & no & $1$ & strictly prime\\
+yes & yes & $1,2$ & nonprime
+\end{tabular}
+\end{center}
+
+\subsection*{Verification and limitations}
+The output contains a $5$-cycle. Take any edge of $Y$, its two new
+neighbors and the central vertex $o$. Choosing one vertex per fiber
+gives a cycle because the five relevant blocks are all ones. This
+argument does not establish hardness for bipartite graphs or graphs
+of bounded maximum degree.
+
+The accompanying
+Lean project proves the degree propagation from the product and
+connectivity conditions, the odd and even fiber implications under
+their respective adjacency hypotheses, and the product identity for
+compatible matrices under an involution. The construction of $Q,G$,
+the verification of those hypotheses and the complexity argument
+are written proofs. The program \texttt{check.py} checks $R$ and the
+products for the four ordered pairs from $C_5,C_6$, using one copy
+of $R$ on each original vertex and the central vertex. These are
+tests of the block identities and witnesses with sample attachments.
+They do not implement the full prime padding or certify hardness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AC} A. Abiad, G. Coutinho, E. Juliano, V. F. dos Santos and
+S. Zeijlemaker,
+Computing fixed point free automorphisms of graphs,
+\href{https://arxiv.org/abs/2603.26006v1}{arXiv:2603.26006v1} (2026).
+\bibitem{AEM} S. Akbari, M. P. Elahimanesh and B. Miraftab,
+On prime matrix product factorizations,
+\href{https://arxiv.org/abs/2512.24864v1}{arXiv:2512.24864v1} (2025).
+\bibitem{B} P. Bose, A. Maheshwari, B. Miraftab and F. Mohammadi Mohammadi,
+Matrix product factorizations: Complexity and randomness,
+\href{https://arxiv.org/abs/2612.22408v1}{arXiv:2612.22408v1} (2026).
+\end{thebibliography}
+\end{document}

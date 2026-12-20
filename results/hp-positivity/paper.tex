@@ -1,0 +1,219 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\title[The sharp nine-tenths bound]{The sharp nine-tenths mesh bound for the discrete maximum principle in one dimension}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI Codex agents developed the argument, performed exact computations, drafted the paper and checked the proof in a separate AI review.}
+\date{December 19, 2026}
+\begin{abstract}
+We prove the conjecture of Vejchodsk\'y and \v Sol\'in that a largest element of at most nine tenths of the interval suffices for positivity of the Dirichlet Poisson Galerkin solution at arbitrary local polynomial degrees. A spherical average transfers an endpoint estimate for two consecutive Legendre polynomials to the entire element Green kernel. The cubic endpoint determines the sharp constant. Reflection proves the companion Dirichlet--Neumann conjecture on every mesh.
+\end{abstract}
+\maketitle
+
+\section{The mesh bound}
+Let $0=X_0<X_1<\cdots<X_M=L$. Given integers $p_i\ge1$, let $V$ consist of the continuous functions vanishing at both endpoints whose restrictions to the successive elements are polynomials of degrees at most $p_i$. For $f\in L^2(0,L)$ let $u\in V$ solve
+\[
+ \int_0^L u'v'=\int_0^L fv\qquad(v\in V).
+\]
+The energy inner product makes this solution unique.
+
+\begin{theorem}\label{main}
+If $X_i-X_{i-1}\le 9L/10$ for every $i$, then $f\ge0$ almost everywhere implies $u\ge0$ everywhere. No larger universal fraction works.
+\end{theorem}
+
+Vejchodsk\'y and \v Sol\'in \cite[Theorem 6.1 and Conjecture 6.2]{VS} gave a degree-dependent test and proposed this uniform sufficient condition. Their analytic calculations through degree four and numerical values through degree one hundred singled out degree three. The obstacle is to control the negative part of a two-variable polynomial kernel simultaneously in its degree and both coordinates.
+
+Write $P_n$ for the Legendre polynomial with $P_n(1)=1$. We will use the following one-variable estimate, proved in Section~\ref{estimate}.
+\begin{lemma}\label{scalar}
+For every integer $p\ge1$ and $0\le t\le1$,
+\[
+ q_p(t):=\tfrac12\big(P_p(2t-1)+P_{p-1}(2t-1)\big)\le (1+9t)/10.
+\]
+\end{lemma}
+
+\section{From one endpoint to the whole element}
+The energy space $V$ is the orthogonal sum of its piecewise linear subspace and the separate spaces of element polynomials vanishing at both ends of their element, extended by zero. Indeed, each such bubble has derivative of integral zero on the element. The Green kernel $G$ of $V$ is the sum of the evaluation kernels of these spaces, so $u(X)=\int_0^L G(X,Y)f(Y)\,dY$.
+
+The piecewise linear contribution $N$ interpolates $\min(X,Y)-XY/L$ bilinearly on each element pair. For a mesh node $Y$ the continuous kernel already belongs to the linear space and represents evaluation by its unit downward slope jump. Linear interpolation in $Y$ gives all evaluations. In particular $N\ge0$, which settles pairs in different elements.
+
+On one element $[d,d+h]$ write $X=d+hx$, $Y=d+hy$ and set
+\[
+ A=xy,\qquad B=(1-x)(1-y).
+\]
+At fixed $x,y$, the interpolant is concave in $d$ since each corner value has quadratic coefficient $-1/L$. Its values at $d=0,L-h$ are respectively $h(1-h/L)A$ and $h(1-h/L)B$. Thus
+\begin{equation}\label{nodal}
+ N(X,Y)\ge h(1-h/L)\min(A,B).
+\end{equation}
+
+For local degree $p$ the bubble contribution is $hD_p(x,y)$, where
+\[
+ I_n(x)=\int_0^x P_n(1-2r)\,dr,\qquad
+ D_p(x,y)=\sum_{n=1}^{p-1}(2n+1)I_n(x)I_n(y).
+\]
+Indeed the shifted Legendre derivatives of the bubble basis have squared norms $1/(2n+1)$ on the reference interval, and physical energy scales by $1/h$. The Legendre differential equation gives
+\[
+ I_n(x)=x(1-x)R_n(1-2x),\qquad R_n(v)=P'_n(v)/P'_n(1),
+ \quad P'_n(1)=n(n+1)/2.
+\]
+Since $I_n'(0)=1$, the derivative at the left endpoint telescopes to
+\begin{equation}\label{endpoint}
+ F_p(z):=\partial_xD_p(0,z)=1-z-q_p(1-z).
+\end{equation}
+Here $2(2n+1)I_n(z)=(P_{n-1}-P_{n+1})(1-2z)$. These identities include the empty sum for $p=1$.
+
+\begin{lemma}\label{average}
+Let $s$ have density $2\sqrt{1-s^2}/\pi$ on $[-1,1]$. For interior coordinates put $z=x+y-2xy-2\sqrt{AB}\,s$. Then
+\[
+ \frac{D_p(x,y)}{AB}=\E\frac{F_p(z)}{z(1-z)},\qquad
+ \E\frac1{1-z}=\frac1{\max(A,B)}.
+\]
+The first quotient inside the expectation has removable endpoint singularities.
+\end{lemma}
+\begin{proof}
+We give the spherical argument for the Gegenbauer product formula needed here. Differentiating the Legendre equation shows that $R_n$ solves
+\[
+ (1-v^2)R_n''-4vR_n'+(n-1)(n+2)R_n=0.
+\]
+On the unit sphere in $\mathbb R^5$, the spherical Laplacian on functions of the coordinate $v$ along any unit axis acts by the first two terms of this equation. Indeed the tangential gradient of $v$ has squared length $1-v^2$ and the coordinate has Laplacian $-4v$.
+
+Fix a pole $e$. Average $R_n(\xi\cdot\eta)$ over unit $\eta$ with $e\cdot\eta=v$, holding $\xi$ fixed with $e\cdot\xi=u$. As a function of $\xi$ the average has the same Laplace eigenvalue and depends only on $u$. It is polynomial in $u$ since the odd moments of the transverse coordinate vanish. The differential equation has only one polynomial solution up to scale, by comparison of highest degrees and subtraction of leading terms. Evaluation at $u=1$ therefore gives
+\[
+ R_n(u)R_n(v)=\E R_n\big(uv+\sqrt{1-u^2}\sqrt{1-v^2}\,s\big).
+\]
+Indeed the transverse direction is uniform on the unit three-sphere, whose polar area element is proportional to $\sin^2\theta\,d\theta$ after integration over the remaining angles. This gives the stated law of $s=\cos\theta$.
+Taking $u=1-2x$, $v=1-2y$ makes the argument $1-2z$. Sum over $n$ and use the formula for $I_n$ to obtain the first identity.
+
+For $a=A+B$, $b=2\sqrt{AB}$ we have $1-z=a+bs$. When $a>b$,
+\[
+ \frac2\pi\int_0^\pi\frac{\sin^2\theta}{a+b\cos\theta}\,d\theta
+ =\frac{2}{a+\sqrt{a^2-b^2}}.
+\]
+Divide the numerator by the denominator and use
+$\int_0^\pi (a+b\cos\theta)^{-1}\,d\theta=\pi/\sqrt{a^2-b^2}$ by the tangent half-angle substitution. Monotone convergence as $a\downarrow b$ includes equality. Now $\sqrt{a^2-b^2}=|A-B|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Lemma~\ref{scalar}]
+By \eqref{endpoint}, $F_p(z)\ge-z/10$. Lemma~\ref{average} yields
+\[
+ D_p(x,y)\ge-\frac{AB}{10\max(A,B)}=-\tfrac1{10}\min(A,B).
+\]
+At the edges the bubble vanishes. Adding \eqref{nodal} proves the assertion, including equality in the mesh bound.
+
+For sharpness take a first element of degree three with $9L/10<h<L$ and one further linear element. At $y=9/10$ we have $F_3(y)=-y/10$ by the cubic identity below. The derivative in $x$ of $G(hx,hy)/h$ at zero is $(1-h/L)y-y/10<0$. The kernel vanishes there, so it is negative at some interior $x$ and throughout a neighborhood of this $y$ for that $x$. The indicator of the corresponding physical interval gives an admissible load.
+\end{proof}
+
+\section{The endpoint inequality}\label{estimate}
+\begin{proof}[Proof of Lemma~\ref{scalar}]
+For $p\ge42$ we use Laplace's integral \cite[Eq.~18.10.5]{DLMF}. With $\theta$ uniform on $[0,\pi]$, set
+\[
+ w=2t-1+2i\sqrt{t(1-t)}\cos\theta .
+\]
+Then $P_j(2t-1)=\E w^j$, $|1+w|/2\le\sqrt t$, and $|w|^2=1-4t(1-t)\sin^2\theta$. Using $(1-u)^r\le(1+ru)^{-1}$ for $0\le u\le1$ and $r=(p-1)/2$, we get
+\[
+ |q_p(t)|\le\sqrt t\,\E |w|^{p-1}
+ \le\sqrt{\frac{t}{1+2(p-1)t(1-t)}}.
+\]
+The reciprocal integral follows by substituting $\tan\theta$ on the first quadrant and using symmetry. After squaring and clearing denominators the desired comparison reduces to
+\[
+ (1-t)\big[1-81t+2(p-1)t(1+9t)^2\big]\ge0,
+\]
+which holds since $2(p-1)\ge82$.
+
+For the finite range put $H_p(t)=(1+9t)/10-q_p(t)$. The critical case factors as
+\[
+ H_3(t)=10(1-t)(t-1/10)^2.
+\]
+For the other degrees we give a short exact certificate. In the basis $\binom nk t^k(1-t)^{n-k}$ the coefficients of $P_n(2t-1)$ are $c_{n,k}=(-1)^{n-k}\binom nk$ by Rodrigues' formula and the product rule. Set $c_{n,k}=0$ outside $0\le k\le n$. Elevating degree $p-1$ once by multiplication by $t+(1-t)$ gives the coefficients of $10pH_p$ as
+\[
+ b_k=p+9k-5\big[p c_{p,k}+k c_{p-1,k-1}+(p-k)c_{p-1,k}\big].
+\]
+The following integer calculation specifies the entire check. For a list $b$ of length $p+1$ put $T^0=b$ and $T^{j+1}_k=T^j_k+T^j_{k+1}$ for $0\le k<p-j$. The left and right half-interval lists are
+\[
+ l_j=2^{p-j}T^j_0,\qquad r_{p-j}=2^{p-j}T^j_{p-j}\quad(0\le j\le p).
+\]
+By the binomial theorem these are the coefficients after substitution of $t/2$ and $(1+t)/2$, respectively, multiplied by $2^p$. Nonnegative lists certify nonnegativity on the entire corresponding interval. Here is pseudocode with inclusive bounds.
+\begin{verbatim}
+count(b,depth):
+    if min(b) >= 0: return 1
+    assert depth < 4
+    p = length(b)-1
+    for j = 0,...,p:
+        l[j]   = 2^(p-j) * b[0]
+        r[p-j] = 2^(p-j) * b[p-j]
+        b = [b[k]+b[k+1] for 0 <= k < p-j]
+    return count(l,depth+1) + count(r,depth+1)
+\end{verbatim}
+Summing \texttt{count}$(b,0)$ over $1\le p\le41$ excluding $3$ gives 268 intervals with no failed assertion. This proves the remaining cases.
+\end{proof}
+
+\section{An exact threshold for each degree}
+The same average reduces the two-variable minimization in
+\cite[Definition 5.2]{VS} to a single polynomial. Put
+\[
+ c_p=\max_{0\le z\le1}\frac{-F_p(z)}z,
+\]
+using the polynomial extension at zero. We have $c_p\ge0$ since $F_p(1)=0$.
+
+\begin{theorem}
+The critical relative length of \cite[Eq.~(5.12)]{VS} is $1-c_p$.
+This is the largest fraction guaranteeing a nonnegative local Green kernel
+independently of element placement. Moreover $c_p\le 2/\sqrt{p-1}$ for $p\ge3$.
+\end{theorem}
+\begin{proof}
+In our coordinates the minimum added to $1$ in that definition is
+$\min D_p(x,y)/(xy)$, with continuous extension. Indeed their integrated
+basis functions on $[-1,1]$ transform to
+$(-1)^n\sqrt{2(2n+1)}I_n(x)$ for index $n+1$, and the factor $1/2$
+in their formula cancels the factor two in the product.
+Lemma~\ref{average} with $F_p(z)\ge-c_pz$ gives
+$D_p\ge-c_p\min(A,B)\ge-c_pxy$. On the edge $x=0$ the extended
+quotient is $F_p(y)/y$, so the minimum is exactly $-c_p$.
+Equation~\eqref{nodal} gives sufficiency. If $h/L>1-c_p$, choose
+an interior $y$ with $F_p(y)/y<h/L-1$ by continuity and use the
+first-element derivative argument above. This also covers a single
+element when the inequality is strict.
+
+For the rate, the Laplace estimate in Section~\ref{estimate} holds
+already for $p\ge3$. For $t\ge1/2$ it gives $|q_p(t)|\le t$ since
+$2(p-1)t^2\ge1$. For $t<1/2$ it gives $|q_p(t)|\le1/\sqrt{p-1}$.
+Apply these bounds to $(q_p(t)-t)/(1-t)$ and take its maximum.
+\end{proof}
+
+\section{Mixed boundary conditions}
+Vejchodsk\'y and \v Sol\'in \cite[Conjecture 1]{mixed} ask whether the mesh restriction can be removed when the right endpoint has Neumann data. Although the abstract states an unrestricted conclusion, the discussion after Theorem 6.1 distinguishes the analytic verification through degree four from the numerical evidence for higher degrees.
+
+\begin{theorem}
+On any partition of $[0,L]$ with any local degrees $p_i\ge1$, let $W$ be the same continuous piecewise polynomial space as before with only the left endpoint constrained to vanish. Suppose $f\in L^2(0,L)$, $f\le0$ almost everywhere, and $g\le0$. The solution $w\in W$ of
+\[
+ \int_0^L w'v'=\int_0^L fv+g v(L)\qquad(v\in W)
+\]
+satisfies $w\le0$ everywhere. Its maximum is attained at the left endpoint.
+\end{theorem}
+\begin{proof}
+Reflect the mesh, degrees and load evenly about $L$ to $[0,2L]$. Each element occupies at most half the doubled interval. Solve the two-Dirichlet problem there with the reflected load. Theorem~\ref{main} applied with reversed sign gives a nonpositive solution, which is even about $L$ by uniqueness. Each $v\in W$ extends evenly to a conforming test function vanishing at both outer endpoints. Halving the doubled variational identity shows that the restriction $w_0$ solves the mixed problem for $g=0$. Now $w=w_0+gx$ by uniqueness, since $\int_0^L g v'=g v(L)$. Both terms are nonpositive and vanish at zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{DLMF}
+F. W. J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/18.10.E5}{Eq.~18.10.5}.
+\bibitem{VS}
+T. Vejchodsk\'y and P. \v Sol\'in,
+\emph{Discrete maximum principle for higher-order finite elements in 1D},
+Math. Comp. \textbf{76} (2007), 1833--1846.
+\href{https://doi.org/10.1090/S0025-5718-07-02022-4}{doi:10.1090/S0025-5718-07-02022-4}.
+\bibitem{mixed}
+T. Vejchodsk\'y and P. \v Sol\'in,
+\emph{Discrete maximum principle for Poisson equation with mixed boundary conditions solved by hp-FEM},
+Adv. Appl. Math. Mech. \textbf{1} (2009), 201--214.
+\href{https://doi.org/10.4208/aamm.v1.n2.p201}{doi:10.4208/aamm.v1.n2.p201}.
+\end{thebibliography}
+\end{document}
