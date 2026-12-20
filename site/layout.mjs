@@ -75,8 +75,8 @@ export function citeBox({ tree, bibs }, item) {
 }
 
 export function searchBox(label) {
-  return `<label class="search">${icon('search')}<input type="search" autocomplete="off" aria-label="${label}" placeholder="${label}" name="q">
-  <kbd>/</kbd><button type="button" aria-label="Clear search" hidden data-clear>${icon('close')}</button></label>`
+  return `<div class="search">${icon('search')}<input type="search" autocomplete="off" aria-label="${label}" placeholder="${label}" name="q">
+  <kbd>/</kbd><button type="button" aria-label="Clear search" hidden data-clear>${icon('close')}</button></div>`
 }
 
 export function tabs(items) {

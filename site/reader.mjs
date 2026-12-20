@@ -29,7 +29,7 @@ function sidebar(ctx, headings, file, entry, related) {
   const recordCount = entry ? ctx.log.forEntry(entry).length : 0
   const jumps = entry ? [
     ['catalog-evidence', 'Evidence &amp; prior work'], ...entry.papers.length ? [['catalog-papers','Documents']] : [],
-    ...related.length ? [['related-results','Companion results']] : [],
+    ...related.length ? [['catalog-companions','Companion results']] : [],
     ['external-record', 'External record (' + recordCount + ')'], ['cite','Cite this result']
   ] : []
   return `<aside class="sidebar"><nav aria-label="Page sections">
@@ -75,7 +75,7 @@ export function reader(ctx, file, note, entry) {
     <div class="page-body">${lead}${parts.heading}
     ${entry ? credit + controls + evidence(ctx, entry) + documents(ctx, entry) : ''}
     <article class="prose">${parts.content}</article>
-    ${related.length ? `<section id="related-results"><h2>Companion results</h2><ul>${related.map(r =>
+    ${related.length ? `<section id="catalog-companions"><h2>Companion results</h2><ul>${related.map(r =>
       `<li>${noteLink(r)}</li>`).join('')}</ul></section>` : ''}
     ${entry ? entryRecord(ctx, entry) + citeBox(ctx, entry) : ''}
     </div>${sidebar(ctx, fragment ? [] : note.headings, file, entry, related)}</div>`
