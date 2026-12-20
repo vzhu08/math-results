@@ -59,7 +59,7 @@ export function recordPage(ctx) {
     To add evidence or a correction, open a public GitHub issue with the exact claim, revision, author, date and link.
     We check the source before adding it here. ${link(base + 'record.json', 'Download the public record (JSON)')}.</p></details>
     <form data-directory class="directory record-list">
-    <div class="enhance" hidden>${searchBox('Search by result, author, theorem or receipt')}
+    <div class="enhance" hidden>${searchBox('Search results, authors or receipts')}
     <div class="tabstrip">${tabs(menu)}${countText}</div></div>
     ${[...log.works, ...log.checks].map(r => record(ctx,r)).join('')}
     ${noMatches}</form>

@@ -11,7 +11,7 @@ function row({ tree, index, log }, item, parent, isPaper = false) {
   const subject = e.subject
   const summary = isPaper ? plain(e.title) : plain(e.summary || e.highlights[0]?.summary || 'Companion to ' + parent.title)
   const url = isPaper ? paperUrl(item) : e.url
-  const keywords = [e.project, parent.title, e.comparison, e.evidence, e.summary,
+  const keywords = ['Vincent Zhu', e.project, parent.title, e.comparison, e.evidence, e.summary,
     ...e.highlights.map(f => f.title + ' ' + f.summary), ...e.papers.map(p => p.title),
     ...related.map(r => r.title + ' ' + r.by + ' ' + (r.theorems || []).join(' '))]
   const heading = tree.read(e.target.split('#')[0]).split('\n')[0].slice(2)
@@ -52,7 +52,7 @@ export function home(ctx) {
     <img class="knot" src="${base}trefoil.svg" width="480" height="318" alt="A wireframe trefoil knot"></section>
     <form class="directory" id="catalog" data-directory>
     <div class="enhance" hidden>
-    <div class="filters">${searchBox('Search results, authors or keywords')}
+    <div class="filters">${searchBox('Search results or keywords')}
     ${select('subject', 'All subjects', subjects.map(s => [s,s]))}
     ${select('evidence', 'All evidence', [['lean','Lean included'],['checks','Checks or tests'],['pdf','PDF available'],['record','External record']])}</div>
     <div class="tabstrip">${tabs(menu)}${countText}</div></div>
