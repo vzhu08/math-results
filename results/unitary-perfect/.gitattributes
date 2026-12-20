@@ -1,0 +1,3 @@
+AstraLive/*.lean text eol=lf
+size100/*.py text eol=lf
+check-size.sh text eol=lf
