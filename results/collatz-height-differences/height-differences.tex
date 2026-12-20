@@ -18,15 +18,16 @@
 \title[Collatz height differences]{The possible differences of nearby Collatz heights}
 \author{Vincent Zhu}
 \thanks{Vincent Zhu directed the research. OpenAI Codex developed the arguments,
-wrote the manuscript and prepared the computation. Separate AI sessions
+wrote the manuscript and Lean proof, and prepared the computation. Separate AI sessions
 identified the connection with the residue bound and reviewed the proofs.}
-\date{19 December 2026, version 1}
+\date{20 December 2026, version 2}
 \begin{abstract}
 For two positive integers reaching one, consider the difference between
 their first arrival times under the ordinary Collatz map. Using the
 residue estimates of Nikzad, Frinkle and Bagherzadeh, we show that
 at each fixed spacing the set of possible absolute differences has
-upper Banach density less than $0.32$. Apart from five indices,
+upper Banach density less than $0.32$. We formalize this implication
+in Lean. Apart from five indices,
 adjacent pairs have joint absolute differences in height and odd count
 of the form $x(5,2)+y(8,3)$ with $x,y$ nonnegative integers.
 This gives another derivation of two conjectures of Ya-Ping Lu.
@@ -51,7 +52,9 @@ assertion that $\T$ contains every positive integer.
 In November, contributors to Left to Solve~\cite{L2,L3} deduced
 Lu's two claims from the residue estimates in~\cite{NFB}. Here
 we use an integral basis for the pair of counts and study the
-possible differences at arbitrary fixed spacings.
+possible differences at arbitrary fixed spacings. For odd $n$ the two
+coordinates of an adjacent pair also follow by changing variables
+in \cite[Theorem~5.2, equations (96)--(99)]{NFB}.
 
 \begin{theorem}\label{thm:main}
 Under the inputs in Section~\ref{sec:input}, the following table gives
@@ -150,24 +153,68 @@ of Lemma~\ref{lem:cone} applies to the corresponding pair of
 height and odd-count differences. No two distinct absolute
 height differences from this range are consecutive integers.
 \end{theorem}
+The following elementary count explains why the position of the
+interval can be chosen after its length is fixed.
+
+\begin{lemma}\label{lem:count}
+Let $\theta$ be irrational and $r\ge0$. Suppose that for each
+$\epsilon>0$ all but finitely many $d\in A\subseteq\Z$ satisfy
+$\dist(d\theta,\Z)\le r+\epsilon$. Then $d^*(A)\le 2r$.
+\end{lemma}
+
 \begin{proof}
-For $v=H(n+s)-H(n)$ and $j=O(n+s)-O(n)$ the analogue of
-\eqref{eq:ratio} gives
+Fix $\epsilon>0$, let $F$ be the finite set of exceptional values and put
+$R=r+\epsilon$. By Dirichlet's approximation theorem~\cite{Dir},
+there are reduced fractions $p/q$ with arbitrarily large $q$ and
+$|\theta-p/q|<1/q^2$. Indeed the infinitely many such fractions
+lie in a bounded interval, so bounding their denominators would
+leave only finitely many numerators.
+
+Consider a block $[a,a+q)$ with $a\in\Z$. For each $d$ in the block
+with $\dist(d\theta,\Z)\le R$, choose an integer $j_d$ with
+$|d\theta-j_d|\le R$. Assign to $d$ the integer
 \[
- -\delta<v\alpha-j<\delta+\log_6(1+s/n).
+ m_d=(d-a)p-qj_d.
 \]
-Fix $\epsilon>0$. Apart from finitely many values, every
-$d\in A_s$ satisfies $\dist(d\alpha,\Z)<\delta+\epsilon$.
-The number $\alpha$ is irrational by unique factorization.
-Rotation by $\alpha$ is uniformly distributed, uniformly also
-in the starting point. Indeed, for every nonzero integer $k$,
-the geometric sum of $\exp(2\pi i k d\alpha)$ on $L$ consecutive
-integers has absolute value at most $2/|1-\exp(2\pi i k\alpha)|$.
-Approximating an arc indicator from above by continuous functions
-and then by trigonometric polynomials gives the desired uniform
-upper bound by the arc length. Finite sets have upper Banach
-density zero. Let $\epsilon$ decrease to zero. The numerical
-claim follows from $C^{25}<6^4$.
+If $m_d=m_{d'}$, coprimality gives $q\mid(d-d')$, hence $d=d'$
+in this block. Moreover,
+\[
+ |m_d+qa\theta|
+ =|q(d\theta-j_d)+(d-a)q(p/q-\theta)|
+ \le qR+1.
+\]
+The key point is that only $d-a$ multiplies the approximation
+error. The interval for $m_d$ has length $2qR+2$, so at most
+$2qR+3$ integers occur, independently of $a$.
+
+Choose $q>3/\epsilon$ and cover a length-$L$ interval by
+consecutive full blocks and a remainder shorter than $q$. We get
+\[
+ \#(A\cap[a,a+L))\le (2r+3\epsilon)L+q+\#F.
+\]
+Here $q$ and $F$ are fixed before $L$ tends to infinity. Dividing by
+$L$ and taking the supremum over $a$ and then the upper limit gives
+$d^*(A)\le2r+3\epsilon$. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rotation}]
+For $n,n+s\in\T$ put $v=H(n+s)-H(n)$ and $j=O(n+s)-O(n)$.
+Taking logarithms in the analogue of~\eqref{eq:ratio} gives
+\[
+ v\alpha-j=\log_6(1+s/n)+\log_6\rho(n+s)-\log_6\rho(n).
+\]
+The last two logarithms both lie in $[0,\delta)$, so their
+difference has absolute value at most $\delta$. Since
+$\log_6(1+s/n)\le s/(n\log 6)$, for each $\epsilon>0$ all
+sufficiently large starts satisfy $|v\alpha-j|\le\delta+\epsilon$.
+Changing the signs of both $v$ and $j$ when $v<0$ gives the same
+estimate for $|v|$. The finitely many smaller starts contribute
+only finitely many distinct gaps.
+
+The number $\alpha$ is irrational, since $2^q=6^p$ is impossible
+for positive integers $p,q$ by divisibility by $3$.
+Lemma~\ref{lem:count} now gives $d^*(A_s)\le2\delta$.
+The strict numerical inequality follows from $C^{25}<6^4$.
 
 For $n\ge973s$, the inequality $C(974/973)<4/3$ puts the
 ratio in the open interval of Lemma~\ref{lem:cone}. If two
@@ -176,14 +223,16 @@ $\dist(\alpha,\Z)<2\log_6(4/3)$. This contradicts
 $\dist(\alpha,\Z)=\log_6 2$ and $(4/3)^2<2$.
 \end{proof}
 
-The same argument has a local form for heights themselves.
+\subsection*{A local form for the heights}
 For real $X\ge1$ and $B\ge1$, the phases $H(n)\alpha$ modulo
 one for $n\in\T\cap[X,BX]$ lie in the projection of
 $[\log_6 X,\log_6 X+\log_6 B+\delta]$. For fixed $B$ the number
 of distinct such heights in any interval of $L$ integers is at
 most $(\min(1,\log_6 B+\delta)+o(1))L$, uniformly in $X$ and
-in the interval. To see uniformity as the arc moves, translate
-the rotation by $-\log_6 X$ in the same geometric sum.
+in the interval. Indeed, subtracting the midpoint of the indicated
+interval from every phase only translates the interval for $m_d$
+in the proof of Lemma~\ref{lem:count}. Its length is unchanged.
+Use radius $(\log_6 B+\delta)/2$ and the trivial bound $L$.
 
 \section{The residue input and finite checks}\label{sec:input}
 We give precise dependencies for the numerical constant in
@@ -239,10 +288,21 @@ The script \texttt{check.py} implements the census and comparisons.
 It recounts $H(D)=2456$, $O(D)=925$. The maximality of this
 record over all smaller starts remains an external computational
 input. Another proof of the positive four-thirds bound using
-sliding minima appears in~\cite{S}. The trajectory bounds are applied as written results.
-The code checks the stated finite computations only.
+sliding minima appears in~\cite{S}. The code checks only the stated finite computations.
+
+\subsection*{Scope of the formal argument}
+The Lean theorem \texttt{fixedSpacingDensity} proves the density
+inequalities of Theorem~\ref{thm:rotation}. It takes $1\le\rho(n)<C$
+on $\T$ as an explicit hypothesis. The analytic lemma
+\texttt{density\_of\_band} corresponds to Lemma~\ref{lem:count}.
+The numerical records, the derivation of the residue bound, the
+joint coordinates and the local statement for heights remain
+separate written arguments.
 
 \begin{thebibliography}{9}
+\bibitem{Dir} The Mathlib Community,
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/Basic.html}{\emph{Diophantine approximation}},
+Dirichlet's theorem and its consequence for irrational real numbers.
 \bibitem{FC} The Formal Conjectures Authors,
 \href{https://github.com/google-deepmind/formal-conjectures/blob/d824babbad769d5dfaf05b19bed6958b6649987b/FormalConjectures/OEIS/153330.lean}{\emph{Collatz step differences}},
 revision \texttt{d824babbad76}, Conjectures 2 and 3.
