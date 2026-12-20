@@ -28,5 +28,19 @@
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "source": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L27",
     "reference": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L43"
+  },
+  {
+    "id": "mathfell-young-runs",
+    "type": "citation",
+    "date": "2026-12-17",
+    "by": "Mathfell",
+    "title": "Two non-P-recursive counts of restricted three-row Young tableaux",
+    "description": "Mathfell credits Vincent Zhu and links the paper and both Lean receipts for Kauers–Zeilberger conjectures 1a and 1b. The entry covers non-P-recursiveness and leaves the predicted asymptotics outside its scope.",
+    "targets": [
+      "results/young-runs/README.md"
+    ],
+    "commit": "b1856fc6b81c2f6990843040de98fb664f394c2a",
+    "material": "results/young-runs/KZ-1a-1b.pdf",
+    "source": "https://mathfell.com/claims/kauers-zeilberger-young-tableaux-restricted-runs-2026-12-17"
   }
 ]
