@@ -51,7 +51,7 @@
 <tr>
 <td><a href="/math-results/results/subtree-polynomials/crossings/">Prescribed reliability intersections</a></td>
 <td>Any integer polynomial times the cube of the variable occurs as a subtree polynomial difference of equal-order trees of maximum degree at most four. Their reliability curves can meet at exactly any prescribed finite set of rational probabilities in (0,1).</td>
-<td><a href="/math-results/results/subtree-polynomials/verification/#crossings-and-reconstruction">Lean</a> · <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/verify.py">Finite checks</a></td>
+<td><a href="/math-results/results/subtree-polynomials/verification/#crossings-and-reconstruction">Lean</a> · <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/verify.py">Finite checks</a></td>
 </tr>
 <tr>
 <td><a href="/math-results/results/subtree-polynomials/reconstruction/">Reconstruction from local subtree counts</a></td>
@@ -67,7 +67,7 @@
 </table></div><p>The <a href="/math-results/results/subtree-polynomials/prior-work/">prior-work record</a> credits the previously known seven-vertex pair and explains why the 2022 claim for intersections of general graphs needs care. It includes the checks of public AI-assisted work. These are proposed results. The notes have not been peer reviewed.</p>
 <p><span id="formal-scope"></span></p>
 <h2 id="formal-scope-for-crossings-and-reconstruction">Formal scope for crossings and reconstruction</h2>
-<p><a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings.lean">Crossings.lean</a> imports the crossings and reconstruction modules and audits the following nine statements in namespace <code>Crossings</code>.</p>
+<p><a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings.lean">Crossings.lean</a> imports the crossings and reconstruction modules and audits the following nine statements in namespace <code>Crossings</code>.</p>
 <div class="scroll-table"><table><thead>
 <tr>
 <th>Statement</th>
@@ -81,7 +81,7 @@
 </tr>
 <tr>
 <td><code>subtree_realization</code></td>
-<td>Constructive existence for every integer polynomial difference divisible by the cube of the variable. <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings/Twins.lean">TwinGap</a> includes equal order, matching rooted polynomials and degree bounds.</td>
+<td>Constructive existence for every integer polynomial difference divisible by the cube of the variable. <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings/Twins.lean">TwinGap</a> includes equal order, matching rooted polynomials and degree bounds.</td>
 </tr>
 <tr>
 <td><code>tree_reliability</code></td>
@@ -100,7 +100,7 @@
 <td>Corresponding existence theorems for graphs, including a separate path and universal-vertex construction</td>
 </tr>
 </tbody>
-</table></div><p>The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings/Basic.lean">underlying definitions</a> count connected induced vertex sets using the Mathlib graph library. <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings/BridgeCount.lean">Rooted counts</a> and <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings/Reliability.lean">reliability</a> are finite sums over subsets. The 30-vertex <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings/Noniso.lean">nonisomorphism proof</a> compares degree patterns using kernel reduction. The <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/Crossings/Deck.lean">vertex bijection</a> is independent of the polynomial evaluation point.</p>
+</table></div><p>The <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings/Basic.lean">underlying definitions</a> count connected induced vertex sets using the Mathlib graph library. <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings/BridgeCount.lean">Rooted counts</a> and <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings/Reliability.lean">reliability</a> are finite sums over subsets. The 30-vertex <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings/Noniso.lean">nonisomorphism proof</a> compares degree patterns using kernel reduction. The <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/Crossings/Deck.lean">vertex bijection</a> is independent of the polynomial evaluation point.</p>
 <p>The exponential estimates, extension of the reconstruction example to all orders at least 30, necessity of the first three zero coefficients, algebraic conjugacy classification and interpretations in terms of multiplicity are proved in the notes. These have no separate Lean statements here.</p>
 <p><span id="checking-the-proofs"></span></p>
 <h2 id="checking-crossings-and-reconstruction">Checking crossings and reconstruction</h2>
@@ -125,7 +125,7 @@ lake env leanchecker --from-export .lake/cross.export
     <section id="external-record" class="external">
     <h2>External checks and use</h2>
     <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Subtree+polynomials+and+tree+reliability&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F79d1bbf77f0b8052091f4482c37aeba7611acc38%2Fresults%2Fsubtree-polynomials%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Subtree+polynomials+and+tree+reliability&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2Fa1d40b6839bc0be07f003f82385b8b1647273501%2Fresults%2Fsubtree-polynomials%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -138,15 +138,15 @@ lake env leanchecker --from-export .lake/cross.export
   title = {{Subtree polynomials and tree reliability}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision 79d1bbf77f0b},
-  url = {https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-19, revision a1d40b6839bc},
+  url = {https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/README.md">revision 79d1bbf77f</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/README.md">revision a1d40b6839</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#formal-scope-for-crossings-and-reconstruction">Formal scope for crossings and reconstruction</a><a href="#checking-crossings-and-reconstruction">Checking crossings and reconstruction</a><a href="#independent-arithmetic-checks">Independent arithmetic checks</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/subtree-polynomials/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/a1d40b6839bc0be07f003f82385b8b1647273501/results/subtree-polynomials/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -154,5 +154,5 @@ lake env leanchecker --from-export .lake/cross.export
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/79d1bbf77f0b8052091f4482c37aeba7611acc38">79d1bbf77f</a></div>
+<div class="revision">Catalog snapshot · 19 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/a1d40b6839bc0be07f003f82385b8b1647273501">a1d40b6839</a></div>
 </footer></body></html>
