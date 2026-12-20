@@ -1013,8 +1013,22 @@ On 17 December we checked [the catalog entry](https://isitsolved.com/posed/3933)
 
 ### Unitary perfect numbers
 
-**Screened** · 2026-12-13 · [Project](results/unitary-perfect/README.md) · [R1](results/unitary-perfect/R1.md) · [Size](results/unitary-perfect/SIZE.md) · [Sieve](results/unitary-perfect/SIEVE.md) · [Partial split](results/unitary-perfect/README.md#a-partial-split-at-exponent-18)\
-[Hargrave](https://zenodo.org/records/24734755) and [Maciejewski](https://github.com/tommac/unitary-perfect-numbers) use other restrictions. The size search, repeated-prime exclusions, sieve and partial exponent-18 certificate require separate comparisons as computations advance.
+**Screened** · 2026-12-13 · [Project](results/unitary-perfect/README.md) · [R1](results/unitary-perfect/R1.md) · [Sieve](results/unitary-perfect/SIEVE.md) · [Partial split](results/unitary-perfect/README.md#a-partial-split-at-exponent-18)\
+[Hargrave](https://zenodo.org/records/24734755) and [Maciejewski](https://github.com/tommac/unitary-perfect-numbers) use other restrictions. The repeated-prime exclusions, sieve and partial exponent-18 certificate require separate comparisons as computations advance.
+
+### The size bound for a sixth unitary perfect number
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Size theorem](results/unitary-perfect/SIZE.md)
+
+We believe the unconditional classification through $10^{100}$ first reported in our [12 December note](https://github.com/vzhu08/math-results/blob/13e71667f264c22e15a9a81be812d0a550feade2/results/unitary-perfect/SIZE.md) is new. We also believe the complete [Lean proof](results/unitary-perfect/AstraLive/Solution.lean) of this classification is new. The numerical cutoff is unchanged. The proof now covers the reduction from the divisor sum, the exhaustive search and both directions of the classification.
+
+[Subbarao and Warren](https://doi.org/10.4153/CMB-1966-018-4) give four examples and [Wall](https://doi.org/10.4153/CMB-1975-021-9) proves the fifth is next in increasing order. [Maciejewski’s corrected result](https://certxiv.org/abs/certxiv:2611.00005) excludes a sixth for $v_2(n)\le17$ and for $v_2(n)\in\{19,21,23,25\}$, without restricting the size of $n$. The broader reduction in that paper needs an additional hypothesis. [Hargrave](https://zenodo.org/records/24734755) restricts repeated odd prime factors. These results can apply to numbers far above our cutoff but leave cases inside it.
+
+[Nawaf Mujtaba’s component search](https://github.com/Epiqplayz/erdos-1052-unitary-perfect-obstructions/blob/54fca487fed010ab0227fcae9ce360252c864ab5/docs/CLAIM_LEDGER.md) reports that some maximal prime power $c$ in any sixth example exceeds $10^{16}$. Since $c$ and $c+1$ both divide $2n$ and are coprime, this gives $n\ge c(c+1)/2>5\cdot10^{31}$ directly. The same ledger’s $10^{25385}$ bound and [a Lean statement with $10^{11261}$](https://github.com/Zamirk/unitary-perfect-lean/blob/e0c6824d15d0ad3e917abb9359212459e4d09fba/03-size-bound/ThreeFree.lean#L14-L15) both require $3\nmid n$.
+
+We checked one [proposed exclusion for all higher exponents](https://github.com/zokoko/erdos1052/blob/5908e2761c06d9023e57217b87a63a326bf9f174/lean/Erdos1052/HighLayerExclusion.lean#L533-L534). Its [proof](https://github.com/zokoko/erdos1052/blob/5908e2761c06d9023e57217b87a63a326bf9f174/lean/Erdos1052/HighLayerExclusion.lean#L606-L617) uses a custom axiom asserting $533b\le10080$ for such a solution with $b=v_2(n)\ge19$. Already $533\cdot19=10127$. Thus the axiom itself assumes the exclusion at issue.
+
+The [Is It Solved entry IIS-C-5319](https://isitsolved.com/claims/5319) records our earlier catalog entry. It supplies no independent size result. We found no stronger explicit unconditional cutoff for the whole integer in the papers, citation records, [problem registry](https://isitsolved.com/erdos/1052), repositories and proof files reviewed. This comparison concerns the reported search range, apart from immediate rounding by divisibility. Unindexed or unpublished work could change it. Neither existence of a sixth example nor [finiteness](https://www.erdosproblems.com/1052) is settled here.
 
 ### Weird numbers
 

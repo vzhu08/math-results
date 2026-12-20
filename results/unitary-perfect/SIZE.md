@@ -1,20 +1,30 @@
 # No sixth unitary perfect number up to $10^{100}$
 
-**Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
+**Vincent Zhu** · Research direction · Research note v2 · 20 December 2026
 
-[Main note](README.md) · [Results index](../../README.md)
+[Preprint](size100.pdf) · [LaTeX source](size100.tex) · [Lean proof](AstraLive/Solution.lean) · [Replay guide](VERIFICATION.md) · [Main note](README.md)
 
-**Computer-assisted theorem.** If $n$ is a positive integer, $\sigma^*(n)=2n$ and $n\le10^{100}$, then $n$ is one of
+**Theorem proved in Lean.** A positive integer $n$ satisfies $n\le10^{100}$ and $\sigma^*(n)=2n$ if and only if it is one of
 
 $$
 6,\quad60,\quad90,\quad87360,\quad146361946186458562560000.
 $$
 
-Thus any sixth example has at least 101 decimal digits. This is a size bound on $n$ itself. It neither proves finiteness in [Erdős problem 1052](https://www.erdosproblems.com/1052) nor excludes larger examples with any given small 2-adic valuation.
+Thus every other unitary perfect number is strictly greater than $10^{100}$ and has at least 101 decimal digits. The sum $\sigma^*(n)$ includes every positive divisor $d$ with $\gcd(d,n/d)=1$, including $n$ itself. Equivalently, the proper unitary divisors sum to $n$. The classification is unconditional. The existence of a sixth example and the finiteness question in [Erdős problem 1052](https://www.erdosproblems.com/1052) remain open.
+
+The [12 December note](https://github.com/vzhu08/math-results/blob/13e71667f264c22e15a9a81be812d0a550feade2/results/unitary-perfect/SIZE.md) gave the same cutoff with two programs. This revision proves the full statement, including completeness, inside Lean.
 
 ## Verification
 
-Run the following from this directory with Python 3.9 or later, without optimization.
+With the pinned dependencies installed, run `sh check-size.sh` here. See the [verification guide](VERIFICATION.md) for setup, exact declaration names and the expected kernel verdict. No search program has to run for this check.
+
+The proof [derives the component formula](AstraLive/Divisors.lean) for the unitary divisor sum and [reduces the problem](AstraLive/Reduction.lean) to $1\le v_2(n)\le166$. A new certificate uses 459,062 rule applications. Each rule has a proof that a successful check accounts for every completion. When a reduced denominator forces a prime, the [forced split](AstraLive/Demand.lean) covers all its powers up to a checked least common multiple cutoff. A [split on the least component](AstraLive/Minimum.lean) keeps a branch for every larger minimum. The [ratio bound](AstraLive/Greedy.lean) removes one component at a time, using a component with the same prime base if one is present. This prevents counting a base twice. The [paper](size100.pdf) proves the rules and gives the counts by exponent.
+
+The kernel checks the primality witnesses, arithmetic, coverage of each split and [all five examples](AstraLive/Examples.lean). A separate check against an independently specified statement confirmed both divisor conventions and the strict lower bound.
+
+## Earlier searches
+
+The rest of this note describes the original computations. For those checks, use Python 3.9 or later without optimization.
 
 ~~~sh
 python3 size.py
@@ -74,8 +84,10 @@ The first program also charges some of the budget $k\le N/(Mb)$ in advance. For 
 
 The prime tables start with a sieve or trial division through 250000. In each subsequent certificate line, $p,g$ are followed by the distinct prime factors of $p-1$. Division checks completeness against the primes already verified. The programs check $g^{p-1}=1\bmod p$ and $g^{(p-1)/q}\ne1\bmod p$ for every listed $q$. The order of $g$ is therefore $p-1$, forcing primality since otherwise $\varphi(p)<p-1$. Factor hints contain an integer and a single certified prime divisor. The first program validates every line. The second checks each divisor at the point of use. Factoring software helped find the witnesses.
 
-[Size.lean](Unitary/Size.lean) formalizes the interval inequalities for the smallest remaining component and the identities $D=bk$, $S=uk$. The program and its traversal are outside the Lean proof.
+[Size.lean](Unitary/Size.lean) proves the interval inequalities for the smallest remaining component and the identities $D=bk$, $S=uk$. The full Lean proof checks its own certificate. It makes no assumption about the correctness of either earlier Python traversal.
 
-**Context.** [Maciejewski's small-exponent search](https://certxiv.org/abs/certxiv:2611.00005) works at fixed $a$ without a bound on $n$. [Epiqplayz's computational ledger](https://github.com/Epiqplayz/erdos-1052-unitary-perfect-obstructions/blob/main/docs/CLAIM_LEDGER.md) records a bound on the maximum component. Those are different search regions. The result here is independent of the R1 exclusion. Priority for this numerical range has not been established.
+## Comparison
 
-**Contributions.** Vincent Zhu directed the research. AI systems developed the arguments, prepared this text and assisted with checks. Prior results are credited where used.
+We believe the unrestricted classification through $10^{100}$ first reported in our December note is new. We also believe the complete Lean proof of that classification is new. As of 20 December 2026 we found no stronger reported unconditional numerical cutoff for the whole integer. The [dated comparison](../../PRIOR-WORK.md#the-size-bound-for-a-sixth-unitary-perfect-number) explains the search, the restrictions on larger bounds and the limits of this judgment. The proof is independent of the [two-square result](R1.md).
+
+**Contributions.** Vincent Zhu directed the research. AI systems developed the original searches. OpenAI Codex constructed the formal certificate, wrote the Lean proofs and prepared the exposition. Separate AI sessions reviewed the argument and assisted with replay.

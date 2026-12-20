@@ -254,7 +254,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Exclusion of a family with two repeated odd prime squares](results/unitary-perfect/R1.md) | Searches and Lean lemmas | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
-| [An exhaustive search through 10¹⁰⁰](results/unitary-perfect/SIZE.md) | Searches and Lean lemmas | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
+| [The complete classification through 10¹⁰⁰](results/unitary-perfect/SIZE.md) | [Lean proof](results/unitary-perfect/AstraLive/Solution.lean) · [Paper](results/unitary-perfect/size100.pdf) · [Replay](results/unitary-perfect/VERIFICATION.md) | [Believed novel](PRIOR-WORK.md#the-size-bound-for-a-sixth-unitary-perfect-number) |
 | [Bounds for repeated prime factors](results/unitary-perfect/SIEVE.md) | Written | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
 | [A partial certificate at exponent 18 with one unresolved prefix](results/unitary-perfect/README.md#a-partial-split-at-exponent-18) | Finite check | [Screened](PRIOR-WORK.md#unitary-perfect-numbers) |
 

@@ -180,7 +180,7 @@ sh check-lean.sh
 
 The script builds the project, exports the designated proofs and checks them with the default Lean kernel. The expected message is `Lean default kernel accepts the solution`.
 
-Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. The unitary perfect number searches require the accompanying prime certificates and factor hints. Numerical examples can check a formula at a cutoff without establishing it for every input.
+Python checkers use the standard library. Run them from the directory containing the relevant note with assertions enabled. The weird-number enumeration uses a C++17 compiler. The two earlier unitary perfect number searches use the accompanying prime certificates and factor hints. The [complete Lean classification through $10^{100}$](results/unitary-perfect/VERIFICATION.md) can be checked directly with the supplied Lean sources. Numerical examples can check a formula at a cutoff without establishing it for every input.
 
 ## Prime-generated streams
 

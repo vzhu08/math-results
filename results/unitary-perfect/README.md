@@ -1,8 +1,10 @@
 # Unitary perfect numbers
 
-**Vincent Zhu** · Research direction · Research note v1 · 12 December 2026
+**Vincent Zhu** · Research direction · Research note v2 · 20 December 2026
 
-**Partial Lean.** The classification uses Hargrave’s reduction. Lean checks selected estimates. The exhaustive searches and their completeness arguments are separate.
+**The full size bound is proved in Lean.** Every unitary perfect number outside the five known examples exceeds $10^{100}$. The proof starts from the divisor sum. Hargrave’s reduction enters the separate repeated-prime results.
+
+[Preprint](size100.pdf) · [LaTeX source](size100.tex) · [Lean proof](AstraLive/Solution.lean) · [Size theorem](SIZE.md)
 
 [Results index](../../README.md) · [Verification](VERIFICATION.md) · [Two repeated squares in a unitary perfect number](R1.md) · [Repeated prime factors of a unitary perfect number](SIEVE.md) · [No sixth unitary perfect number up to $10^{100}$](SIZE.md)
 
@@ -11,11 +13,13 @@ Four results related to [Erdős problem 1052](https://www.erdosproblems.com/1052
 1. **[The last family of two repeated squares](R1.md).** An exclusion for $K=5^2q^2$, $q>10^8$, where $K$ consists of the full repeated odd prime powers. Conditional on [Hargrave's version 6 reduction](https://zenodo.org/records/24734755), this gives exactly the five known numbers for $\Omega(K)\le4$. The new exclusion is a written proof with two exhaustive Python implementations. The no-return lemma and an estimate controlling all later primes have Lean proofs.
 2. **[A sieve for repeated primes](SIEVE.md).** If there are $k>0$ distinct repeated odd primes, the least one is at most a fixed power of $\log(3k)$ times an absolute constant. There is also a bound counting only primes whose exponents are divisible by large powers of two. This written proof uses Hargrave's squarefree gap.
 3. **[A partial split at exponent 18](#a-partial-split-at-exponent-18).** A separate finite certificate leaves only one unresolved prefix besides Wall's example.
-4. **[A size bound](SIZE.md).** Two exhaustive Python traversals give exactly the five known examples up to $10^{100}$, with no restriction on the exponents. Lean checks the interval and divisibility lemmas.
+4. **[A size bound](SIZE.md).** Lean proves both directions of the classification through $10^{100}$ and checks the completeness of the finite certificate. We believe the unrestricted cutoff first given in our December search is new. See the [dated comparison](../../PRIOR-WORK.md#the-size-bound-for-a-sixth-unitary-perfect-number) for scope and confidence.
 
 ## Reproduce the main result
 
-Run these from this directory. The Python scripts use the standard library (Python 3.9 or later). The Lean project uses the pinned versions of Lean and Mathlib.
+For the size theorem, run `lake exe cache get` followed by `sh check-size.sh` here. The [verification guide](VERIFICATION.md) lists the three exported declarations.
+
+For the two-square result and supplementary lemmas use the commands below. The Python scripts use the standard library (Python 3.9 or later). The Lean project pins Lean and Mathlib.
 
 ~~~sh
 python3 r1.py
@@ -26,7 +30,7 @@ lake env leanexport Unitary -- Unitary.no_return Unitary.Tail.bound Unitary.rese
 lake env leanchecker --from-export unitary.export
 ~~~
 
-The last two commands give a second kernel check of the Lean theorems. The only reported axioms in the build were propositional extensionality, classical choice and quotient soundness. The code and proof of completeness of the searches are separate from these formal statements.
+The last two commands replay the five supplementary lemmas. The proof of completeness of the two-square searches remains a written argument.
 
 ## A partial split at exponent 18
 
