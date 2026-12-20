@@ -18,6 +18,10 @@ Run `python -B check.py` with Python 3.8 or later in [the variable absorption pr
 
 ## Differences of nearby Collatz heights
 
+[HeightDensity.lean](results/collatz-height-differences/HeightDensity.lean) proves the density inequalities of Theorem 3 from `OeisA153330.ResidueBound`. For positive starts reaching one, this hypothesis places the first-arrival residue in $[1,1.331964)$. It does not assume all starts reach one.
+
+Use Lean 4.36.0 with [Mathlib at fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). Run `lake env lean HeightDensity.lean` in that environment. The main declaration `OeisA153330.fixedSpacingDensity` and five supporting theorems each report only `propext`, `Classical.choice` and `Quot.sound`. The residue bound appears in the statement. The derivation of that bound, joint coordinates, nonconsecutivity and local estimate remain written arguments.
+
 Run `python -B check.py` in [the height differences project](results/collatz-height-differences/README.md#verification). The script checks 524,288 odd cores, 972 early pairs, the threshold and a record witness. Lemma 2.20 and maximality of the delay record in (34) are external inputs to the written proof.
 
 ## Weak closure of sparse quadratic forms

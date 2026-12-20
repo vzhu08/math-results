@@ -73,7 +73,7 @@ absorption and coercive mixed boundary conditions. Sharpness is across that clas
 
 ### Differences of nearby Collatz heights
 
-**Believed novel** · 2026-12-19 · Moderate confidence · [Result](results/collatz-height-differences/README.md)
+**Believed novel** · 2026-12-20 · Moderate confidence · [Result](results/collatz-height-differences/README.md)
 
 [Nikzad, Frinkle and Bagherzadeh, Corollary 3.13 and Theorem 3.15](https://hexagonmath.org/pdf/2611.00033v1)
 give the adjacent ratio strip and the five exceptional indices.
@@ -86,10 +86,9 @@ A [later paper](https://hexagonmath.org/pdf/2612.00891v1) studies recurrence.
 A [sliding minimum argument](https://rstation.ai/problems/collatz/papers/196/v1)
 also uses a census up to $2^{20}$.
 
-We believe the extension to every fixed positive spacing and the upper Banach density bound for distinct absolute gaps are new. The proof uses Lemma 2.20 and the
-computational record in (34) of Nikzad, Frinkle and Bagherzadeh.
-The accompanying computation replaces the use of their (35).
-It leaves (34) as an external premise.
+We believe the extension to every fixed positive spacing and the upper Banach density bound for distinct absolute gaps are new. The written derivation of the residue bound uses Lemma 2.20 and the computational record in (34) of Nikzad, Frinkle and Bagherzadeh. The accompanying computation replaces the use of their (35). It leaves (34) as an external premise.
+
+[Version 1, Section 3](https://github.com/vzhu08/math-results/blob/4b56c98a850e7de88e6461e5d56b5b0defacc56b/results/collatz-height-differences/height-differences.pdf#page=2) already states the density bound, also recorded as [claim 5843](https://isitsolved.com/claims/5843). [Asli](https://arxiv.org/abs/2601.04289) studies logarithmic phases along one trajectory and the error in a single step. Here the set consists of distinct differences between two first-arrival times. Version 2 counts visits to a rotation interval using rational approximations centered at the start of each block. The [Lean proof](results/collatz-height-differences/HeightDensity.lean) takes the residue bound as a hypothesis and proves the same density inequalities. The novelty assessment is unchanged.
 
 ### Weak closure of sparse quadratic forms
 
