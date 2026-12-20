@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\U}{\sigma^*}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Lean}{\textsc{Lean}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Unitary perfect numbers through $10^{100}$]%
+{A formal classification of unitary perfect numbers through $10^{100}$}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the
+certificate argument, wrote the programs and Lean proofs, ran the checks
+and drafted the exposition. Separate AI sessions reviewed the argument
+and assisted with verification.}
+\date{20 December 2026, version 1}
+\begin{abstract}
+The only positive integers at most $10^{100}$ equal to the sum of their
+proper unitary divisors are the five known examples. We give a formal
+proof of this finite classification in Lean. The denominator of a
+partially satisfied divisor-sum equation forces particular prime powers
+into the remaining product. When the required ratio is too large, an
+exchange argument bounds the contribution of all unassigned components
+subject to both a product bound and a count bound. These two tests and a
+split on the least component give a certificate with $459\,062$ states.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A divisor $d$ of a positive integer $n$ is \emph{unitary} if
+$\gcd(d,n/d)=1$. Write $\U(n)$ for the sum of these divisors. Since $n$
+itself is unitary, the equation $\U(n)=2n$ says that the proper unitary
+divisors sum to $n$. Such an integer is called \emph{unitary perfect}.
+For instance, the proper unitary divisors of $90$ are
+$1,2,5,9,10,18,45$. The divisor $3$ is missing since $3$ also divides $90/3$.
+
+Subbarao and Warren \cite[p.~147]{sw} listed the first four solutions.
+Wall \cite[pp.~115--122]{wall} proved that his 24-digit example is the
+fifth. Set
+\[
+ W=146361946186458562560000,\qquad
+ \K=\{6,60,90,87360,W\},\qquad N=10^{100}.
+\]
+The question of finiteness is Erd\H{o}s problem~1052 \cite{bloom}.
+Even the existence of a sixth example is open. Here we consider the
+initial interval on which the list is complete.
+
+\begin{theorem}\label{main}
+For every positive integer $n$,
+\[
+  n\le N \ \text{and}\ \U(n)=2n
+     \quad\Longleftrightarrow\quad n\in\K .
+\]
+In particular every unitary perfect number outside $\K$ exceeds
+$10^{100}$ and has at least $101$ decimal digits.
+\end{theorem}
+
+Two searches in the earlier note \cite{size} gave this cutoff. We give
+a new certificate for the same statement. In particular, Lean verifies
+that every possible factorization belongs to a checked branch. The
+generator can choose where to split and which prime divisor to try.
+Each such choice comes with a local proof obligation.
+
+A size cutoff and a bound on $a=v_2(n)$ give different search regions.
+Maciejewski \cite[main theorem]{mac} classifies the solutions for
+$a\le17$ and $a\in\{19,21,23,25\}$ without a size restriction.
+Our argument starts all exponents from $1$ through $166$, including the
+one giving $W$, and uses the same size bound at every step. It uses no
+classification at fixed exponent.
+
+\section{The residual equation}
+
+Call a maximal prime power $p^{v_p(n)}$ with $p\mid n$ a
+\emph{component} of $n$. Thus $90$ has components $2,9,5$. For a list
+$X$ of components write
+\[
+   D(X)=\prod_{c\in X}c,\qquad S(X)=\prod_{c\in X}(c+1),
+   \qquad R(X)=\frac{S(X)}{D(X)}.
+\]
+Empty products are $1$. For the full list $X$ of $n$ one has
+$\U(n)=S(X)$ \cite[p.~147]{sw}. Indeed, in a coprime factorization
+$n=de$ each component belongs wholly to one of $d,e$. Conversely, every
+choice gives such a factorization. Removing the component $c$ splits the
+unitary divisors into the divisors from the shorter list and their
+multiples by $c$, proving the formula by induction. This proof also
+applies to any list of pairwise coprime nontrivial prime powers.
+
+A solution is even. Otherwise each successor is even and $2n$ has
+valuation one at $2$, so there is at most one component. Neither $1$
+nor a single prime power $c>1$ satisfies the equation. If $2^a$ is the
+even component, $2^a+1$ divides $2n$ and hence divides $n/2^a$.
+Consequently
+\begin{equation}\label{a}
+   2^a(2^a+1)\le n\le N .
+\end{equation}
+The left side increases strictly and lies on opposite sides of $N$ at
+$a=166$ and $a=167$. This gives the $166$ starting cases.
+
+Let $A$ be the assigned components, including $2^a$. Put $m=D(A)$ and
+write $u/b=2m/S(A)$ in lowest terms. Let $\ell$ be a lower bound on
+the unassigned components. A \emph{completion} of $(m,u,b,\ell)$
+is a list $X$ of pairwise coprime odd prime powers, each at least
+$\ell$ and greater than $1$, satisfying
+\begin{equation}\label{balance}
+ \gcd(m,D(X))=1,\qquad mD(X)\le N,\qquad uD(X)=bS(X).
+\end{equation}
+A state is \emph{closed} if every completion satisfies $mD(X)\in\K$.
+In particular, a state without completions is closed. We must close
+\begin{equation}\label{roots}
+    (2^a,\,2^{a+1},\,2^a+1,\,3),\qquad 1\le a\le166.
+\end{equation}
+
+\begin{lemma}\label{necessary}
+At a state with a completion $X$,
+\[
+ b\mid D(X),\qquad mb\le N,\qquad \gcd(m,b)=1,\qquad
+ 2^{|X|}\mid u .
+\]
+If $X$ is empty, $u=b$. Otherwise $u>b$ and all its components are at
+least
+\begin{equation}\label{floor}
+ L=\max\left\{\ell,\left\lceil\frac b{u-b}\right\rceil\right\}
+  =\max\left\{\ell,\left\lfloor\frac{u-1}{u-b}\right\rfloor\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Coprimality of $u,b$ gives $b\mid D(X)$ in \eqref{balance}, proving
+the first three assertions. Since $D(X)$ is odd and each factor of
+$S(X)$ is even, $2^{|X|}\mid u$. Finally $u/b=R(X)$ is $1$ for the
+empty list and is at least $1+1/c$ for each $c\in X$.
+\end{proof}
+
+When $u=b$, closure therefore reduces to the test $m\in\K$. When
+$u<b$, or when $u\ne b$ and $u$ is odd, no completion exists.
+In the remaining cases we use $L$ from \eqref{floor}.
+
+For a proposed component $c$, put
+\begin{equation}\label{child}
+ g_c=\gcd(uc,b(c+1)),\qquad
+ u_c=\frac{uc}{g_c},\qquad b_c=\frac{b(c+1)}{g_c}.
+\end{equation}
+If $c\in X$, removing it gives a completion of $(mc,u_c,b_c,L)$
+by cancellation in \eqref{balance}. The product represented by the
+parent and the child is the same. Thus a necessary test for $c$ is
+\begin{equation}\label{viable}
+ c\ge L,\qquad \gcd(m,c)=1,\qquad m c b_c\le N,\qquad
+ \gcd(mc,b_c)=1 .
+\end{equation}
+At the first root $u/b=4/3$, both $3$ and $9$ are possible components.
+Taking $3$ leaves ratio $1$ and gives $6$. Taking $9$ leaves ratio
+$6/5$, then taking $5$ gives $90$. It is important that requiring a
+power of $3$ does not force this power to be the least component.
+
+
+\section{Splitting a state}
+
+\begin{lemma}[Forced prime]\label{force}
+Suppose a prime $q$ divides $b$. For each $c=q^j$, $j\ge1$, consider
+the child in \eqref{child} with lower bound $L$. It suffices to close
+the children passing \eqref{viable} up to, but excluding, the first
+power for which
+\begin{equation}\label{forceend}
+       m\lcm(b,c)>N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $q\mid b\mid D(X)$, the list $X$ must contain a power $c$ of $q$.
+Its occurrence is unique by pairwise coprimality. Both $b$ and $c$ divide
+$D(X)$, so their least common multiple does too. The least common
+multiples form a divisibility chain as $j$ increases. Thus \eqref{forceend}
+excludes that power and all later powers. Any remaining completion passes
+to its child with unchanged product.
+\end{proof}
+
+This rule needs just one prime divisor of $b$. It also permits a short
+certificate when every power tried fails \eqref{viable}. If it is
+preferable to use small components first, one can instead split the
+possible minima.
+
+\begin{lemma}[Least component]\label{min}
+Suppose $u>b$ and $c_1<\dots<c_h$ list all odd prime powers in $[L,c_h]$,
+where $h\ge1$. Close the children with $c=c_i$ passing \eqref{viable},
+using lower bound $c_i+1$ in each. Close also the single state
+$(m,u,b,c_h+1)$. Then the parent is closed.
+\end{lemma}
+\begin{proof}
+For a nonempty completion the least component is either one of the
+$c_i$ or larger than $c_h$. In the first case all components left after
+its removal are strictly larger, and in the second the whole list
+satisfies the increased lower bound.
+\end{proof}
+
+The list for Lemma~\ref{min} can contain several powers of the same
+prime. Suppressing a later power on account of an earlier one would
+lose possibilities. The next test may ignore such later powers because
+it only needs an upper bound for a ratio.
+
+\section{A bound for all remaining ratios}
+
+Even when many children are possible, the remaining components may be
+unable to supply the required factor $u/b$. The following test keeps
+the original $m,u,b$ fixed, including in the definition of $b_c$ in
+\eqref{child}. It makes a sequence of optimistic replacements using
+a running quadruple
+\[
+   (z,s,x,y)=(m,u,u,b)
+\]
+at the start. Here $z$ accounts for the product already used, $v_2(s)$
+bounds the number of further components, and $x/y$ is the ratio
+still sought after the replacements.
+
+Scan any initial segment of the odd prime powers starting at $L$, in
+increasing order. At a value $c$ test
+\begin{equation}\label{eligible}
+   \gcd(z,c)=1,\qquad \gcd(mc,b_c)=1 .
+\end{equation}
+If both hold, replace
+\begin{equation}\label{charge}
+   (z,s,x,y)\longleftarrow
+      (zc,\lfloor s/2\rfloor,xc,y(c+1)).
+\end{equation}
+Otherwise skip $c$. After the scan let $T$ be a lower bound for all
+odd prime powers still unscanned, for instance the next table entry
+or one more than the last examined value. With no scan one may take
+$T=L$.
+
+\begin{proposition}[Strict shortfall]\label{prune}
+Suppose $T\ge1$ and there is an integer $k\ge0$ such that
+\begin{align}
+ zT^{k+1}>N \quad &\text{or}\quad 2^{k+1}\nmid s, \label{tail1}\\
+ y(T+1)^k &<xT^k. \label{tail2}
+\end{align}
+Then the original state has no completion.
+\end{proposition}
+\begin{proof}
+Suppose $X$ is a completion. Start with $Y=X$. Until $Y$ becomes empty,
+maintain the following conditions just before testing $c$.
+\begin{enumerate}
+\item Every element of $Y$ is at least $c$, and $Y$ is a sublist
+of $X$ up to permutation.
+\item $zD(Y)\le N$, $\gcd(z,D(Y))=1$ and $2^{|Y|}\mid s$.
+\item $R(Y)\ge x/y$.
+\end{enumerate}
+These hold at the start by Lemma~\ref{necessary}. If $c$ fails
+\eqref{eligible}, then $c\notin Y$ by the second condition and
+\eqref{viable} applied in the \emph{original} state. Skipping is safe.
+
+Suppose now that $c$ passes. If any element $d$ of $Y$ has the same
+prime base as $c$, remove that element. There is at most one. In its
+absence remove any element $d$ of $Y$. In either case $d\ge c$ and
+$\gcd(c,D(Y\setminus\{d\}))=1$. Thus charging $c$ in \eqref{charge}
+uses no more product than removing $d$ frees. One factor $2$ is available
+in $s$ since $Y$ was nonempty. Moreover
+\[
+ R(Y\setminus\{d\})=R(Y)\frac d{d+1}
+       \ge\frac{x}{y}\frac c{c+1}.
+\]
+Every remaining element exceeds $c$, since an occurrence of $c$ would
+have been removed. This proves the conditions for the next step.
+
+If $Y$ becomes empty, its ratio is $1$. Subsequent replacements can
+only decrease $x/y$, contradicting \eqref{tail2}, which implies
+$x/y>1$. Otherwise at the end the elements of $Y$ are at least $T$.
+By \eqref{tail1} and the second condition, $|Y|\le k$. It follows that
+\[
+  \frac{x}{y}\le R(Y)\le\left(1+\frac1T\right)^k
+    <\frac{x}{y},
+\]
+again a contradiction.
+\end{proof}
+
+The strict inequality in \eqref{tail2} is essential. For example, the
+state after taking $9$ at the first root needs exactly $6/5$. A last
+component of size $5$ can attain the bound with $k=1$ and $T=5$.
+
+
+\section{The finite certificate}
+
+The computation has two parts. The search produces a tree of proposed
+rules for each root. The proof checks an implication at every node of
+the proposed trees. The search is free to choose a prime, an exponent
+range and a scan length. The verifier proves that these choices cover
+every possible completion.
+
+\subsection{Auxiliary certificates}
+We use $19\,052$ different primes in forced splits. To certify a new
+prime $p>2$, supply a list $Q$ of previously verified primes, a positive
+integer $e$ and a residue $g$. The checks are
+\[
+ p-1\mid \Big(\prod_{q\in Q}q\Big)^e,\qquad
+ g^{p-1}\equiv1\pmod p,\qquad
+ g^{(p-1)/q}\not\equiv1\pmod p\quad(q\in Q,\ q\mid p-1).
+\]
+Indeed, every prime divisor of $p-1$ occurs in $Q$. The order of $g$ in
+the units modulo $p$ therefore equals $p-1$, which forces $p$ to be
+prime. The formal proof uses the Lucas primality criterion in Mathlib.
+Modular exponentiation proceeds in base $32$, with a proof of equality
+to ordinary exponentiation followed by reduction. Including $2$,
+smaller primes needed for the table and recursive prerequisites, there
+are $29\,512$ certified primes.
+
+The increasing scans use a table covering every integer from $2$
+through $571$. Each retained value is odd, and the checker verifies that
+it is a positive power of a certified prime. For each omitted odd integer $v$, it
+checks a factorization $v=de$ with $d,e>1$ and $\gcd(d,e)=1$. Such an
+integer cannot be a prime power. The end of the table gives no exclusion
+of larger components. A scan must prove its own tail bound or retain a
+state allowing all the larger components.
+
+\subsection{Verification of a tree}
+A rule has a Boolean function of $m,u,b,\ell$ and a proof that a true
+value implies closure. The four rules are as follows.
+\begin{enumerate}
+\item \emph{End.} Check an impossibility from Lemma~\ref{necessary}
+or check $u=b$ and $m\in\K$.
+\item \emph{Force.} Check $q\mid b$, use the supplied prime certificate
+and iterate multiplication by $q$ from $q$ itself. Check a child at each
+required power, and check \eqref{forceend} at the first unexamined power.
+\item \emph{Minimum.} Starting at $L$, take the indicated number of
+prime powers from the table. Check the required children and the
+remaining interval as in Lemma~\ref{min}.
+\item \emph{Shortfall.} Check the indicated scan and the two tail
+conditions of Proposition~\ref{prune} for the supplied $k$.
+\end{enumerate}
+Each recursive call that needs a child consumes a subtree. A missing
+subtree fails the check. The implementation partitions the forest into
+$6\,504$ separately proved subtrees, including its roots. At a reference
+to such a proof, the checker compares \emph{all four} state parameters
+with those in the proof. This permits small proof terms without a
+separate assumption about the identity of a state.
+
+\begin{table}[ht]
+\centering
+\caption{Rule counts by initial exponent. References to proved
+subtrees are omitted from the counts.}
+\label{counts}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$a$ & Force & Shortfall & Minimum & End & Total\\
+\midrule
+$1$--$18$    & $20\,582$ & $10\,993$ & $337$ & $302$ & $32\,214$\\
+$19$--$24$   & $79\,071$ & $30\,809$ & $951$ & $43$ & $110\,874$\\
+$25$--$40$   & $138\,237$ & $54\,756$ & $6\,523$ & $75$ & $199\,591$\\
+$41$--$65$   & $73\,916$ & $32\,785$ & $5\,290$ & $9$ & $112\,000$\\
+$66$--$166$  & $3\,622$ & $689$ & $72$ & $0$ & $4\,383$\\
+\midrule
+All & $315\,428$ & $130\,032$ & $13\,173$ & $429$ & $459\,062$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the forward implication, \eqref{a} and the component formula reduce
+the problem to \eqref{roots}. The certificate \cite{proof} checks
+successfully at every one of these roots. Table~\ref{counts} reports
+the sizes of the checks. More precisely, the computation for each
+subtree proves the Boolean equality by kernel reduction. Applying the
+soundness proof of its rule gives closure. The root proofs are combined
+over adjacent half-open intervals of exponents, giving closure for all
+$1\le a<167$. Hence $n\in\K$.
+
+Conversely, for the five numbers in order, their lists of components are
+\begin{gather*}
+ (2,3),\quad(4,3,5),\quad(2,9,5),\quad(64,3,5,7,13),\\
+ (2^{18},3,5^4,7,11,13,19,37,79,109,157,313).
+\end{gather*}
+For each list, the components are pairwise coprime, their product is
+at most $N$, and the product of their successors is twice their product.
+This proves the converse by the component formula.
+\end{proof}
+
+\subsection{Reading the formal proof}
+Here is a small example of the arithmetic the checker reproduces.
+At the first root one may choose the prime $3$. The test on exponents
+includes $c=3^4=81$. Equation~\eqref{child} then gives
+\[
+ (m,u,b,\ell)=(162,54,41,3),\qquad L=4 .
+\]
+A divisibility check alone would allow this child, since $162\cdot41<N$
+and $\gcd(162,41)=1$. Nevertheless $4\nmid54$ allows at most one
+further component. Even assigning this component the optimistic value
+$4$ would yield only $5/4<54/41$. This is Proposition~\ref{prune}
+with an empty scan, $T=4$ and $k=1$. In contrast, taking $3^2$ instead
+of $3^4$ gave equality at the ratio bound and led to $90$.
+
+The formal proof \cite{proof} has twelve general modules and thirty
+generated modules. The latter supply the prime certificates, the table
+and the trees. All decisions needed for closure are checked inside
+the logic. Reproducing the heuristics used to find the trees is
+unnecessary. The assertion about $\U$ is \texttt{Unitary.through100}.
+Erasing $n$ from the unitary divisors gives
+\texttt{Unitary.proper\_through100}, with the sum taken over the divisors
+in $[1,n)$ satisfying the coprimality test. The strict inequality for
+every further example is \texttt{Unitary.sixth\_gt}.
+The default Lean kernel accepted the three exported proofs. Their only
+axioms are propositional extensionality, classical choice and quotient
+soundness. The argument gives no upper bound for the number of unitary
+perfect numbers exceeding $N$.
+
+\begin{thebibliography}{9}
+\bibitem{bloom}
+T.~F. Bloom, \emph{Erd\H{o}s problem \#1052},
+\url{https://www.erdosproblems.com/1052}, accessed 20 December 2026.
+
+\bibitem{mac}
+T.~Maciejewski, \emph{Unitary perfect numbers with a small power of two,
+and a conditional bounded-box reduction}, certXiv \textbf{1} (2026), article 2611.00005,
+\href{https://doi.org/10.5281/zenodo.24543262}{doi:10.5281/zenodo.24543262}.
+
+\bibitem{sw}
+M.~V. Subbarao and L.~J. Warren, \emph{Unitary perfect numbers},
+Canad. Math. Bull. \textbf{9} (1966), 147--153,
+\href{https://doi.org/10.4153/CMB-1966-018-4}{doi:10.4153/CMB-1966-018-4}.
+
+\bibitem{wall}
+C.~R. Wall, \emph{The fifth unitary perfect number},
+Canad. Math. Bull. \textbf{18} (1975), 115--122,
+\href{https://doi.org/10.4153/CMB-1975-021-9}{doi:10.4153/CMB-1975-021-9}.
+
+\bibitem{size}
+V.~Zhu, \emph{Unitary perfect numbers through $10^{100}$},
+\href{https://github.com/vzhu08/math-results/blob/13e71667f264c22e15a9a81be812d0a550feade2/results/unitary-perfect/SIZE.md}{earlier computational note and programs}, 2026.
+
+\bibitem{proof}
+V.~Zhu, \emph{A formal classification of unitary perfect numbers
+through $10^{100}$}, accompanying Lean proof and generator, 2026,
+\href{https://github.com/vzhu08/math-results/tree/14e3a334d3d1f54a10ee5d1521826f53e08f1dbd/results/unitary-perfect}{\texttt{vzhu08/math-results}, directory \texttt{results/unitary-perfect}}.
+\end{thebibliography}
+\end{document}
