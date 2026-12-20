@@ -9,7 +9,8 @@
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node check.mjs",
-    "pages": "node pages.mjs"
+    "pages": "node pages.mjs",
+    "receipts": "node receipts.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

@@ -2,6 +2,8 @@
 
 Research directed by **Vincent Zhu**. These AI-assisted notes give the precise claim, the argument or computation, and the limits of the evidence.
 
+**[Search the catalog](https://vzhu08.github.io/math-results/)** · [External checks, citations and subsequent use](https://vzhu08.github.io/math-results/record/) · [Download BibTeX](https://vzhu08.github.io/math-results/citations.bib)
+
 [Results by subject](results/README.md) · [Companion results](COMPANIONS.md) · [Conjectures and open questions](conjectures/README.md) · [Observations](observations/README.md) · [Verification guide](VERIFY.md)
 
 ## Featured results
@@ -57,6 +59,8 @@ Research directed by **Vincent Zhu**. These AI-assisted notes give the precise c
 
 ## Evidence and citation
 
+Each result and document has a **Cite** section on the [website](https://vzhu08.github.io/math-results/). Its BibTeX points to the exact Git revision in that snapshot. For the whole collection, use [CITATION.cff](CITATION.cff). The [immutable releases](https://github.com/vzhu08/math-results/releases) preserve published snapshots. Their dates record when the archive was made.
+
 Each verification label applies to the claim in its row. See the [verification guide](VERIFY.md) for theorem names, pinned toolchains and replay instructions.
 
 - **Complete Lean** means Lean checks the stated result.
@@ -67,5 +71,7 @@ Each verification label applies to the claim in its row. See the [verification g
 The [prior-work index](PRIOR-WORK.md) records dated comparisons and the [claims we believe are new](PRIOR-WORK.md#claims-we-believe-are-new). **Screened** means we reviewed prior work and reserve judgment on novelty. The [version history](VERSIONS.md) provides permanent citation links.
 
 ## Review and corrections
+
+The [external record](https://vzhu08.github.io/math-results/record/) distinguishes citations, applications, independent confirmations, corrections and external Lean runs. A receipt covers only the named declarations at the checked commit. Use **Report evidence** on a result page to suggest an entry with a public source and the precise scope of the check or use. Reports are public and reviewed before inclusion.
 
 These are research notes. A formal proof checks the stated definitions and hypotheses. The literature comparisons do not establish priority or peer review. To report an error, please identify the note, version and exact statement in a [GitHub issue](https://github.com/vzhu08/math-results/issues).
