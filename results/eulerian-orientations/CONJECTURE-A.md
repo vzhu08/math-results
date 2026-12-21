@@ -4,13 +4,13 @@ Vincent Zhu · Research direction
 
 Mathematical development, writing and formalization with OpenAI Codex · 17 December 2026
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean proof of (1)](uniform/README.md)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean proof of (1)](uniform/README.md) · [Lean proof of (2)](packing/README.md)
 
 **Version 4 · Uniform bound verified in Lean.** We believe the uniform
 numerical bound (1) is new. See the [dated comparison](../../PRIOR-WORK.md#eulerian-orientations)
-and the [project and verification guide](README.md). The packing
-refinements below have written proofs. The work has not received
-independent peer review.
+and the [project and verification guide](README.md). A separate
+Lean supplement covers the weighted packing bound (2). The work
+has not received independent peer review.
 
 ## Statement and comparison
 
@@ -139,9 +139,11 @@ stated multiplier.
 
 ## Checks and scope
 
-The [Lean theorem](uniform/AstraLive/Solution.lean) proves (1) under
-the same convention for loops and parallel edges. See the
-[build instructions](uniform/README.md) for this separate project.
+The [first Lean proof](uniform/AstraLive/Solution.lean) verifies (1).
+The [second Lean proof](packing/AstraLive/Result.lean) verifies (2)
+with the same conventions for loops and parallel edges. Run
+`lake build Check` separately in the [uniform](uniform/README.md)
+and [packing](packing/README.md) projects.
 The written proof uses the analytic and graph-limit inputs in the
 linked notes. Run these finite checks from this folder.
 
@@ -154,5 +156,6 @@ The first compares the two ways to count marked subsets through
 1,460 conditional identities, including loops and digons. The second
 tests both identities (2)–(3) in the color argument at a fixed field
 on 88,200 locally even assignments. These checks test individual identities.
-The formal conclusion is uniform for each fixed even degree.
-It excludes (2), the further packing gain and optimality.
+Both formal bounds are uniform for each fixed even degree at least four.
+The additional gain from very short cycles in the last paragraph of
+the proof remains written. The best universal coefficient is open.

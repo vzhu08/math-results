@@ -4,7 +4,7 @@ Vincent Zhu · Research direction
 
 Mathematical development, writing and formalization with OpenAI Codex · 17 December 2026
 
-[Preprint](paper.pdf) · [LaTeX source](paper.tex) · [Lean proof and build instructions](uniform/README.md)
+[Preprint](paper.pdf) · [LaTeX source](paper.tex) · [Lean uniform bound](uniform/README.md) · [Lean packing bound](packing/README.md)
 
 **Version 4 · Uniform bound verified in Lean.** For each fixed even $d\ge4$, the
 [numerical bound](CONJECTURE-A.md) gives every $d$-regular
@@ -310,8 +310,12 @@ A clean build and an isolated comparison with the independently stated
 target passed with only `propext`, `Classical.choice` and `Quot.sound`.
 The [preprint](paper.pdf) gives the mathematical proof.
 
-The packing refinement (2), the variable-degree moment argument on this
-page and the greedy and random graph results remain written arguments.
+The [weighted packing proof](packing/README.md) verifies equation (2)
+of the same note. Run `lake build Check` in `packing` to check
+[`PortField.uniform_packing`](packing/AstraLive/Result.lean) and its
+three supporting declarations. The additional very short cycle gain,
+the variable-degree moment argument on this page and the greedy and
+random graph results remain written arguments.
 The earlier three formal lemmas and the finite tests below have their
 own narrower scopes. Vincent Zhu directed the research. OpenAI Codex
 developed and formalized the argument, wrote the paper and checkers
