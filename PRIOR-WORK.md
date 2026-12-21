@@ -12,6 +12,27 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Odd regular graphs and bisections
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Construction and proof](results/external-bisections/README.md)
+
+[Shapko, Yurov, Iarochkin, Mamleev and Solganik](https://arxiv.org/abs/2612.27709v1)
+already disprove the weak external bisection conjecture for regular
+graphs. Their Section 4 uses weighted blow-ups of even degree $d$ and
+rules out $d/2$ opposite neighbours at every vertex. At even degree the
+threshold in [Question 8.7](https://arxiv.org/pdf/2612.27709v1#page=64)
+is $d/2-1$. The paper reports finding no odd-degree example.
+[Is It Solved claim 4350](https://isitsolved.com/claims/4350) describes
+that earlier work. The [maximum-degree-five result](https://arxiv.org/abs/2612.19394)
+handles small degrees and gives a counterexample with varying vertex degrees.
+
+The new claim concerns **odd** degree and a linear gap from balance.
+For $d=80803T$ and odd $T\ge3$ even the rounded threshold forces the
+two sizes to differ by more than $T$ on graphs of order $174020T$.
+We found no matching result in searches of the registry, citing work
+or equivalent formulations using balanced cuts and neighbour imbalance.
+Recent work may still be missing from indexes.
+
 ### Local monotone decomposition
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Continuous counterexample](results/local-monotone-decomposition/README.md)

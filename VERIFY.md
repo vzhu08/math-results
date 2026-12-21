@@ -1,5 +1,16 @@
 # Checking the results
 
+## Odd regular graphs and bisections
+
+In the [project directory](results/external-bisections/README.md#verification)
+run `python -B check.py` with Python 3.7 or later. The [integer certificate](results/external-bisections/check.py)
+is part of the [proof](results/external-bisections/paper.pdf). It checks
+262,142 mixed sets and rules out 3,019 assignments by size and 18 by
+the pure-part condition after the equation tests. The pinned Comparator
+verified only [AstraLive.row_reject](results/external-bisections/AstraLive/Solution.lean),
+the scalar implication in Lemma 3. Run `lake build Check` for its type
+and axioms. The construction and enumeration are outside Lean.
+
 ## Local monotone decompositions of nonlocal diffusion
 
 In the [project directory](results/local-monotone-decomposition/README.md#verification),
