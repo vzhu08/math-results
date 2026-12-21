@@ -1,5 +1,17 @@
 # Checking the results
 
+## Local monotone decompositions of nonlocal diffusion
+
+In the [project directory](results/local-monotone-decomposition/README.md#verification),
+run `python -B check.py` with Python 3.7 or later. The [examples](results/local-monotone-decomposition/check.py)
+give 1,296 fibre comparisons and 640 power comparisons on 128 blocks.
+All operator arguments are in the [paper](results/local-monotone-decomposition/paper.pdf).
+The pinned Comparator verified only [AstraLive.fibre_energy](results/local-monotone-decomposition/AstraLive/Solution.lean),
+the scalar step from (5) to (6) given the minimizing amplitude and
+positivity of the first coefficient. Run `lake build Check` to print
+the type and axioms. The choice of amplitude, the weak limit and the
+two directions of the defect criterion have written proofs.
+
 ## Distinct cycle lengths and higher caps
 
 Run `python -B check.py` with Python 3.7 or later in the

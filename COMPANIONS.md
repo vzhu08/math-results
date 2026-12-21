@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Local monotone decomposition](results/local-monotone-decomposition/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [A weighted energy test on a closed ball](results/local-monotone-decomposition/README.md#the-weighted-energy-test) | [Written proof](results/local-monotone-decomposition/paper.pdf#page=2) · Exact criterion and least axial increments for scalar nonlocal diffusion. [Lean](results/local-monotone-decomposition/AstraLive/Solution.lean) covers one scalar inequality. | [Believed novel](PRIOR-WORK.md#energy-of-the-diffusion-coefficient) |
+| [Which defects force a splitting?](results/local-monotone-decomposition/README.md#which-defects-force-a-splitting) | [Written proof](results/local-monotone-decomposition/paper.pdf#page=3) · Sharp small-scale condition for a universal guarantee with a Hilbertian compact seminorm. | [Believed novel](PRIOR-WORK.md#the-quadratic-defect-threshold) |
+
 ## [Cycle multiplicities in permutations](results/distinct-cycles/README.md)
 
 | Result | Evidence | Novelty |

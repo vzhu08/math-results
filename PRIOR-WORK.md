@@ -12,6 +12,54 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Local monotone decomposition
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Continuous counterexample](results/local-monotone-decomposition/README.md)
+
+[Kasyanov, Problem 3, p. 26](https://arxiv.org/pdf/2612.25675#page=26)
+asks whether radial continuity and semibounded variation on a reflexive
+space guarantee a monotone plus compact-modulus decomposition on each ball.
+[Theorem 5.7(b)](https://arxiv.org/pdf/2612.25675#page=16) rules out
+one global decomposition for nonconstant diffusion coefficients.
+[Example 5.9](https://arxiv.org/pdf/2612.25675#page=17) gives a
+discontinuous counterexample. The new continuous example in
+Kasyanov’s diffusion family (5.3) precludes separate decompositions on all
+positive-radius closed balls centered at zero. The obstruction even
+applies to sequentially weak-to-strong continuous corrections.
+
+The [registration](https://github.com/the-omega-institute/trureturing/issues/45637)
+and [proof](https://github.com/the-omega-institute/trureturing/pull/45650)
+about reflexivity concern Problem 1. The source paper appeared on
+16 December, so very recent work may be missing from this comparison.
+
+### Energy of the diffusion coefficient
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Sharp criterion on a ball](results/local-monotone-decomposition/README.md#the-weighted-energy-test)
+
+[Kasyanov, Theorem 5.7(c)](https://arxiv.org/pdf/2612.25675#page=16)
+characterizes semibounded variation by the small-scale modulus of the
+coefficient. [Remark 5.8](https://arxiv.org/pdf/2612.25675#page=17)
+gives a local decomposition for Lipschitz coefficients. For bounded,
+uniformly positive continuous coefficients, the paper here gives an
+equivalence on one fixed closed ball using local Sobolev regularity
+and a weighted derivative integral. It also attains the least possible
+increments of the axial component of the monotone summand. Varying
+the radius gives the criterion for separate decompositions on every ball.
+
+### The quadratic defect threshold
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Universal defect criterion](results/local-monotone-decomposition/README.md#which-defects-force-a-splitting)
+
+[Kasyanov, Proposition 4.8(b)](https://arxiv.org/pdf/2612.25675#page=12)
+gives the linear correction for a quadratic defect measured by a
+Hilbertian seminorm. The paper here shows that a finite lower limit
+of the defect divided by the squared distance at zero suffices for a
+quadratic estimate on the full ball. For every admissible defect whose
+ratio tends to infinity it constructs a continuous counterexample
+with a rank-one seminorm. This characterizes which small-scale bounds guarantee
+splitting for Hilbertian compact seminorms. An individual operator may
+still split when its given bound is weaker.
+
 ### Oscillations under higher cycle caps
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Scaled limits and signs](results/distinct-cycles/README.md#when-repeated-lengths-are-allowed)
