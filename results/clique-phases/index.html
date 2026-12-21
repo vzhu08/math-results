@@ -29,9 +29,9 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     <p>Proposed proof of Zhao, Wang and Zhou’s Conjecture 6.2 for every fixed clique size. The finite switches move strictly left for sufficiently large orders.</p>
-    <dl><dt>Evidence</dt><dd><a href="/math-results/results/clique-phases/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/AstraLive/Solution.lean">Partial Lean</a> · <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/shifts.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#consecutive-clique-phases">Believed novel</a></dd></dl>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/clique-phases/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/AstraLive/Solution.lean">Partial Lean</a> · <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/shifts.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#consecutive-clique-phases">Believed novel</a></dd></dl>
     <details><summary>Featured claims and proof scope</summary><div><strong>Optimal part counts in random completion</strong>
-    <p>Proposed proof of Conjecture 6.2 of Zhao, Wang and Zhou. At every switch exactly two consecutive choices tie. The same phases occur for sufficiently large finite hosts.</p><a href="/math-results/results/clique-phases/paper.pdf">Written proof</a> · <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/AstraLive/Solution.lean">Two Lean lemmas</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+    <p>Proposed proof of Conjecture 6.2 of Zhao, Wang and Zhou. At every switch exactly two consecutive choices tie. The same phases occur for sufficiently large finite hosts.</p><a href="/math-results/results/clique-phases/paper.pdf">Written proof</a> · <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/AstraLive/Solution.lean">Two Lean lemmas</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
   <a href="/math-results/papers/clique-phases/paper/">Optimal part counts in random completion of cliques and chordal graphs</a><div class="sources">
@@ -100,14 +100,14 @@ gives a two-sided total variation bound.</p>
 chordal switch estimates are new. See the <a href="/math-results/prior-work/#completion-for-graph-targets">comparison for graph targets</a>.
 Optimality among unrestricted hosts is asserted here only for cliques.</p>
 <h2 id="verification">Verification</h2>
-<p>The two <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/AstraLive/Solution.lean">Lean proofs</a> establish the discrete
+<p>The two <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/AstraLive/Solution.lean">Lean proofs</a> establish the discrete
 maximization steps under strict increase of the coordinate and strict
 decrease of successive normalized slopes. The first identifies the
 maximizers at a tie. The second certifies the unique maximizer from the
-neighboring comparisons. <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/Check.lean">Check.lean</a> names both declarations
+neighboring comparisons. <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/Check.lean">Check.lean</a> names both declarations
 and prints their axioms. The allocation, finite-host and asymptotic
 arguments have written proofs.</p>
-<p>With <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/lean-toolchain">Lean 4.36.0</a> and the <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/lakefile.toml">pinned Mathlib</a>
+<p>With <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/lean-toolchain">Lean 4.36.0</a> and the <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/lakefile.toml">pinned Mathlib</a>
 run the following in this directory. The Python checks use only the
 standard library, version 3.7 or later.</p>
 <pre><code class="language-sh">lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Order.Interval.Set.Basic Mathlib.Order.Monotone.Basic
@@ -116,11 +116,11 @@ python3 -B check.py
 python3 -B shifts.py
 </code></pre>
 <p>The Lean axiom check uses only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
-The <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/check.py">occupancy check</a> tests 25 histograms, 2,752 ratios
-and 4,032 slope signs. The <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/shifts.py">finite check</a> finds 45 strictly
+The <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/check.py">occupancy check</a> tests 25 histograms, 2,752 ratios
+and 4,032 slope signs. The <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/shifts.py">finite check</a> finds 45 strictly
 ordered triples of root brackets at orders 100003, 200003 and in
 the limit, for clique sizes 4 through 8. The brackets alone do not
-prove uniqueness. The <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/monochromatic-poisson/graph_check.py">forest check</a>
+prove uniqueness. The <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/monochromatic-poisson/graph_check.py">forest check</a>
 tests the underlying polynomial identity on all labeled five-vertex
 graphs for two and three colors.</p>
 <p>Vincent Zhu directed the research. OpenAI Codex agents identified the
@@ -132,7 +132,7 @@ The paper has not been peer reviewed.</p>
     <section id="external-record" class="external">
     <h2>External checks and use</h2>
     <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Clique+completion+phases&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2Fb25cb4cb177182ac3b83ab8cdfe6efebfaabd23e%2Fresults%2Fclique-phases%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Clique+completion+phases&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F9e2d69ab158be7bb85946040a82f2bcdc1991f45%2Fresults%2Fclique-phases%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -145,15 +145,15 @@ The paper has not been peer reviewed.</p>
   title = {{Clique completion phases}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-21, revision b25cb4cb1771},
-  url = {https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-21, revision 9e2d69ab158b},
+  url = {https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/README.md">revision b25cb4cb17</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/README.md">revision 9e2d69ab15</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#the-phase-theorem">The phase theorem</a><a href="#other-target-graphs">Other target graphs</a><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e/results/clique-phases/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/clique-phases/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -161,5 +161,5 @@ The paper has not been peer reviewed.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 21 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/b25cb4cb177182ac3b83ab8cdfe6efebfaabd23e">b25cb4cb17</a></div>
+<div class="revision">Catalog snapshot · 21 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/9e2d69ab158be7bb85946040a82f2bcdc1991f45">9e2d69ab15</a></div>
 </footer></body></html>

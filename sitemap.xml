@@ -116,6 +116,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/routing/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/saturation/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/packing/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/uniform/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/evolution-variation/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/evolution-variation/sections/two-strict-separations/</loc></url>
@@ -196,6 +197,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/sections/two-passes-when-means-escape/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/sections/sharp-error-for-graphs/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/labelled/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monomial-envelopes/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monotone-tree/construction/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monotone-tree/finite/</loc></url>
@@ -215,6 +217,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/occupancy/rate/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/occupancy/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/occupancy/zero/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/occupancy/finite-disk/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/odd_cubature/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/operator-persistence/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/pierce-expansions/curvature/</loc></url>
@@ -247,11 +250,13 @@
 <url><loc>https://vzhu08.github.io/math-results/results/rare-counts/read-two/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-counts/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-counts/split/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/rare-counts/finite-blocks/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-events/one/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-events/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-events/thinning/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-patterns/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rare-patterns/sections/local-constraints-and-the-zero-event/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/rare-patterns/truncation/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/relu-plane/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/representation-profiles/origin/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/representation-profiles/profiles/</loc></url>
