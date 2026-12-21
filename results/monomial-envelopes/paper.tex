@@ -1,0 +1,348 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\vex}{vex}
+\DeclareMathOperator{\cav}{cav}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Convexification errors on boxes]{The largest convexification error of a monomial\\ on a nonnegative box}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents found the
+arguments, prepared the manuscript and checked the proofs in separate
+sessions. These checks are AI-assisted and do not constitute peer review.}
+\date{December 20, 2026}
+\begin{abstract}
+For a product of real powers with exponents at least one on any compact
+nonnegative box, we show that the largest vertical error in the convex
+hull of its graph is the largest chord gap on the main diagonal.
+This proves a conjecture of Adams, Gupte and Xu. In their setting, even
+the two outermost lower supporting planes suffice to preserve the worst
+error. We prove this stronger assertion using a sharp mean absolute
+deviation inequality for log-concave densities. A separate midpoint
+comparison gives one-sided error dominance for nonnegative sums of
+monomials and characterizes equality for multi-affine polynomials.
+\end{abstract}
+\maketitle
+
+\section{The diagonal formula}
+
+Let $f$ be continuous on a compact box $B$. Write $\vex f$ for its
+greatest convex minorant and $\cav f$ for its least concave majorant
+on $B$. The lower and upper errors are
+\[
+ D(f)=\max_B(f-\vex f),\qquad E(f)=\max_B(\cav f-f).
+\]
+The convex hull of the graph has vertical sections
+$[\vex f(x),\cav f(x)]$, so its largest vertical error is
+$\max\{D(f),E(f)\}$. Compactness of the hull gives attainment.
+Such hulls are used to relax polynomial optimization problems
+\cite{AGX}.
+
+\begin{theorem}\label{main}
+Let $0\le a_i<b_i$, $B=\prod_{i=1}^n[a_i,b_i]$, and
+$f(x)=\prod_{i=1}^n x_i^{p_i}$ with real $p_i\ge1$. Set
+$g(t)=f(a+t(b-a))$. Then
+\begin{equation}\label{diag}
+ D(f)\le E(f)=\max_{0\le t\le1}
+ \bigl((1-t)g(0)+t g(1)-g(t)\bigr).
+\end{equation}
+\end{theorem}
+
+In particular, one scalar equation $g'(t)=g(1)-g(0)$ determines
+the error when $g$ is strictly convex. Fixed coordinates can first
+be absorbed into a constant factor. For example, on
+$[0,1]\times[1,3]$ the product $x_1^2 x_2$ gives $g(t)=t^2+2t^3$,
+and the maximizing parameter is $(\sqrt{19}-1)/6$.
+
+For $n\ge 2$, $p_i=1$ and $B=[1,r]^n$, $r>1$, Adams, Gupte and Xu
+\cite[Theorem~1.3 and \S4.1.2]{AGX} identified both errors and
+conjectured that $\mathcal D_{r,n}\le\mathcal E_{r,n}$.
+More precisely, their formula and Theorem~\ref{mid} give
+\[
+ \mathcal D_{r,n}=\max_{1\le i<n}
+ \bigl((1+(i/n)(r-1))^n-r^i\bigr)
+ \le \frac{1+r^n}2-\left(\frac{1+r}2\right)^n
+ \le\mathcal E_{r,n}.
+\]
+They obtained asymptotic bounds and reported numerical evidence
+also for a relaxation retaining just two lower planes. We prove the
+latter comparison in Section~\ref{twoplane}. The two parts of
+\eqref{diag} use different properties of the product. We first compare
+the errors for sums, then locate the upper error for a single product.
+
+\section{A simultaneous midpoint bound}
+
+Normalize the box to the unit cube by the affine change
+$x_i=a_i+u_i(b_i-a_i)$. This preserves vertical errors. Affine
+summands translate both envelopes by the same amount.
+
+\begin{theorem}\label{mid}
+Suppose that on $[0,1]^n$ the function $F$ is an affine function
+plus a finite nonnegative linear combination of products of continuous
+nonnegative, nondecreasing convex functions of individual coordinates.
+Then
+\[
+ D(F)\le \tfrac12(F(0)+F(\one))-F(\one/2)\le E(F).
+\]
+\end{theorem}
+
+\begin{proof}
+Combine repeated factors in a coordinate, since products preserve
+these three properties. Write a nonconstant factor as
+$A+Bz_i(u_i)$, with $A\ge0$, $B>0$, $z_i(0)=0$ and $z_i(1)=1$.
+Then $0\le z_i(u_i)\le u_i$. Expand each product, dropping constants.
+Every resulting term has a nonnegative coefficient multiplying
+$P=\prod_{i\in S}z_i(u_i)$, where $k=|S|\ge1$.
+For $k=1$ use $P$ itself as a convex minorant. Otherwise use
+\[
+ H=\max\bigg\{0,\sum_{i\in S} z_i(u_i)-k+1\bigg\}.
+\]
+Indeed $1-P\le\sum_{i\in S}(1-z_i(u_i))$. If $v$ is the mean
+of the $k$ values $z_i(u_i)$, the arithmetic-geometric mean
+inequality gives
+\[
+ P-H\le v^k-\max\{0,kv-k+1\}\le (1-1/k)^k.
+\]
+The expression increases up to $1-1/k$ and decreases thereafter.
+This is the unit-cube estimate used in \cite[Theorem~1.1]{AGX}.
+The point of using the midpoint is that
+\[
+ (1-1/k)^k\le \tfrac12-2^{-k}
+ \le \tfrac12(P(0)+P(\one))-P(\one/2).
+\]
+The first comparison is equality at $k=2$ and strict for $k\ge3$,
+since $(1-1/k)^k<1/e<3/8$. For $k=1$ the chord gap is nonnegative.
+The sum of the chosen minorants with their coefficients and the affine
+part is a convex minorant of $F$. Its error is bounded by the sum of
+the midpoint gaps. The last inequality follows by concavity of
+$\cav F$ along the common diagonal.
+\end{proof}
+
+\begin{corollary}\label{equality}
+For a multi-affine polynomial on the unit cube whose coefficients
+of degrees at least two are nonnegative, $D=E$ if and only if
+all coefficients of degree at least three vanish and the graph of
+positive quadratic coefficients is bipartite.
+\end{corollary}
+\begin{proof}
+A positive coefficient of degree at least three forces strictness
+above. Discard the affine part and write the remaining quadratic
+as $\sum_{ij} c_{ij}u_i u_j$ over the positive edges. Its upper
+error is $\sum c_{ij}/4$ by the midpoint and the concave majorant
+$\sum c_{ij}\min(u_i,u_j)$. The lower error can reach this value
+only at a point with $u_i=u_j=1/2$ on each edge, by equality in
+the two-variable minorant bound.
+
+The graph hull is the convex hull of the vertex data, as independent
+Bernoulli coordinates of means $u_i$ reproduce all multi-affine
+moments. At equality a minimizing vertex mixture has expected
+quadratic value zero. Each edge therefore has at most one selected
+endpoint almost surely, and the marginal sum one forces exactly one.
+Any vertex in the support gives a bipartition. Conversely the equal
+mixture of complementary color classes attains zero at the midpoint.
+This also handles the empty graph.
+\end{proof}
+For related exactness criteria for the entire McCormick relaxation
+see Boland et al.\ \cite[Theorem~4]{BDKMR}.
+
+\begin{corollary}\label{coeff}
+Fix integers $0\le i\le n$ with $n\ge2$. The polynomial
+\[
+ \frac{1+(1+u)^n}{2}-(1+u/2)^n
+ -\bigl((1+(i/n)u)^n-(1+u)^i\bigr)
+\]
+has nonnegative coefficients.
+\end{corollary}
+\begin{proof}
+The constant and linear coefficients vanish. For $2\le k\le n$
+put $v=i/n$. Choose a uniform $k$-subset of an $n$-set in which
+$i$ elements are marked. The probability of choosing only marked
+elements is $\binom ik/\binom nk$. The union bound on the $k$
+draws gives a lower bound $\max\{0,1-k(1-v)\}$ on this probability.
+Thus the coefficient of $u^k$, divided by $\binom nk$, is at least
+\[
+ \tfrac12-2^{-k}-\bigl(v^k-\max\{0,kv-k+1\}\bigr)\ge0
+\]
+by the scalar bound in Theorem~\ref{mid}. Setting $u=r-1$ yields
+the comparison for each term in the finite maximum defining
+$\mathcal D_{r,n}$.
+\end{proof}
+
+\section{Where the upper error occurs}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{mid} proves $D\le E$. Write
+$F(u)=\prod_i q_i(u_i)$ in normalized coordinates, where
+$q_i(s)=(a_i+(b_i-a_i)s)^{p_i}$. The concave envelope can be
+obtained from chains of vertices, as in Benson's description
+\cite{Ben}. We include the argument to track the error.
+
+Replace each factor by its endpoint chord to get a multi-affine
+majorant $Q$ agreeing at the vertices. In the expansion
+$Q(u)=\sum_S c_S\prod_{i\in S}u_i$ all $c_S$ are nonnegative.
+Consequently
+\[
+ U(u)=c_\varnothing+\sum_{S\ne\varnothing}c_S\min_{i\in S}u_i
+\]
+is a concave majorant. If $V_i=\mathbf 1_{\{T\le u_i\}}$ for one
+uniform $T$ on $[0,1]$, then $\E V=u$ and $\E F(V)=U(u)$.
+Concavity gives $\cav F=U$. In particular $U$ is affine on each
+simplex obtained by fixing the weak order of the coordinates.
+The vertices of each such simplex form a chain under coordinatewise
+order.
+
+On one simplex choose a maximizer of $U-F$ in a face of least
+dimension. If the face has dimension at least two, there is a line
+through that point in the face along which $U$ is constant. The
+point lies in the relative interior, so the resulting segment has
+both endpoints in smaller faces. The product $F$ is log-concave,
+hence its value is at least the smaller endpoint value. This holds
+also at zeros, by continuity or directly by nonnegativity. One
+endpoint therefore does at least as well, a contradiction.
+It suffices to consider edges, since vertex errors vanish.
+
+An edge joins comparable vertices. The varying coordinates all have
+the same parameter $t$ from zero to one, and $U$ is the endpoint
+chord of $F$ there. To free a fixed coordinate, write $P(t)$ for
+the product of the other factors, $q$ for the factor in this coordinate,
+$A=q(0)$ and $B=q(1)$. If it was fixed at zero, replacing it by $t$
+changes the chord gap by
+\[
+ t(B-A)P(1)-(q(t)-A)P(t)\ge0.
+\]
+If it was fixed at one, the change is
+\[
+ (B-q(t))P(t)-(1-t)(B-A)P(0)\ge0.
+\]
+Both signs follow from the chord bound on $q$ and monotonicity
+of $P$. Freeing all fixed coordinates gives the full diagonal,
+where $U$ equals the chord in \eqref{diag}.
+\end{proof}
+
+The proof applies equally to products of continuous nonnegative,
+nondecreasing convex factors that are log-concave wherever positive. The reduction to an edge uses
+only quasi-concavity of the product. For a sum, the midpoint
+comparison remains available even when quasi-concavity fails.
+
+\section{Retaining only two lower planes}\label{twoplane}
+
+\begin{theorem}\label{outer}
+For $f(x)=\prod_{i=1}^n x_i$ on $[1,r]^n$, $n\ge2$, $r>1$, set
+\[
+ L(x)=\max\bigg\{\sum_i x_i-(n-1),\
+ r^{n-1}\bigg(\sum_i x_i-(n-1)r\bigg)\bigg\}.
+\]
+Then $D(f)\le\max_x(f(x)-L(x))\le E(f)$. The second inequality
+is strict for $n>2$. For $n=2$ all three errors equal $(r-1)^2/4$.
+\end{theorem}
+
+These are the first and last planes in \cite[Proposition~4.1]{AGX}.
+Their maximum is generally weaker than the sum of minorants in
+Theorem~\ref{mid}. We compare it to the diagonal chord using the
+following one-dimensional estimate.
+
+\begin{lemma}\label{mad}
+If $X$ has a positive log-concave density on $[0,1]$ and mean $m$,
+then $\E|X-m|\le m(1-m)$. Equality holds only for the uniform law.
+\end{lemma}
+\begin{proof}
+First consider the mean $M$ of the density proportional to $e^{sy}$
+on $[0,d]$, $d>0$. Then
+\begin{equation}\label{recip}
+ 1/M\ge 2/d-s/3,
+\end{equation}
+with equality precisely at $s=0$. Indeed the zero case is immediate.
+For $z=sd\ne0$ integration gives
+\[
+ \frac Md=\frac{(z-1)e^z+1}{z(e^z-1)}.
+\]
+Numerator and denominator are positive. After multiplication,
+\eqref{recip} becomes $H(z)=(z^2-4z+6)e^z-2z-6\ge0$.
+Now $H(0)=H'(0)=0$ and $H''(z)=z^2e^z$, proving the assertion.
+
+Let $w$ be the density of $X$ and take a supporting slope $c$ for
+$\log w$ at $m$. Set
+\[
+ a=\E[m-X\mid X<m],\qquad b=\E[X-m\mid X>m].
+\]
+On the two distance intervals the ratios $w(m-y)/e^{-cy}$ and
+$w(m+y)/e^{cy}$ are nonincreasing, since their logarithms are
+concave with a maximum at zero. Thus $a,b$ are at most the two
+exponential means with slopes $-c,c$ and lengths $m,1-m$.
+Indeed, under the exponential law an increasing variable $Y$
+and a decreasing density ratio $R(Y)$ have nonpositive covariance,
+as seen by averaging
+$(Y-Y')(R(Y)-R(Y'))$ over independent copies. Equality requires
+the ratio to be constant almost everywhere.
+
+The slopes cancel in \eqref{recip}, giving
+\[
+ \frac1a+\frac1b\ge\frac2m+\frac2{1-m}.
+\]
+Both one-sided unconditioned deviations have the same expectation
+$h=\E|X-m|/2$. Hence $h/a+h/b=1$, proving the claim. Equality
+requires $c=0$ and constant density on each side, hence uniformity
+by continuity in the interior. The uniform law attains equality.
+\end{proof}
+
+\begin{lemma}\label{curv}
+Let $g\in C^2[0,1]$ have positive log-concave second derivative.
+Let $C$ be its endpoint chord and $T_0,T_1$ its endpoint tangents.
+At their intersection parameter $m$ one has
+\[
+ \max_t\bigl(g(t)-\max\{T_0(t),T_1(t)\}\bigr)
+ \le C(m)-g(m),
+\]
+with equality exactly for constant second derivative.
+\end{lemma}
+\begin{proof}
+Put $W=\int_0^1 g''(s)\,ds$ and give $X$ density $g''/W$.
+Taylor's integral formula yields
+\[
+ g(t)-T_0(t)=W\E(t-X)_+,\qquad
+ g(t)-T_1(t)=W\E(X-t)_+.
+\]
+The first expression increases and the second decreases.
+Their difference is $W(t-\E X)$, so $m=\E X$ and their minimum
+is largest there, with value $Wh$ for $h=\E|X-m|/2$.
+Since $g(1)-T_0(1)=W(1-m)$, the chord gap at $m$ equals
+$W(m(1-m)-h)$. Apply Lemma~\ref{mad}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{outer}]
+Expanding about $\one$ proves the first plane is a minorant.
+For the second, use $\prod_i y_i\ge 1-\sum_i(1-y_i)$ at $y_i=x_i/r$.
+Thus $L\le\vex f$. At fixed arithmetic mean the product is largest
+on the diagonal while $L$ stays fixed. On that diagonal $L$ is
+the maximum of the two endpoint tangents of
+$g(t)=(1+(r-1)t)^n$. Its second derivative is a positive multiple
+of $(1+(r-1)t)^{n-2}$, log-concave and constant only for $n=2$.
+Lemma~\ref{curv} and \eqref{diag} give the comparison and strictness.
+When $n=2$, the chord gap is $(r-1)^2t(1-t)$, and
+Corollary~\ref{equality} after normalization gives $D=E$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AGX} W.~Adams, A.~Gupte and Y.~Xu,
+Error bounds for monomial convexification in polynomial optimization,
+\emph{Math. Program.} \textbf{175} (2019), 355--393.
+Numbering follows \href{https://arxiv.org/abs/1704.00424v3}{arXiv:1704.00424v3}.
+\bibitem{Ben} H.~P. Benson,
+Concave envelopes of monomial functions over rectangles,
+\emph{Naval Res. Logist.} \textbf{51} (2004), 467--476.
+\bibitem{BDKMR} N.~Boland, S.~S. Dey, T.~Kalinowski, M.~Molinaro
+and F.~Rigterink, Bounding the gap between the McCormick relaxation
+and the convex hull for bilinear functions,
+\href{https://arxiv.org/abs/1507.08703v2}{arXiv:1507.08703v2} (2016).
+\end{thebibliography}
+\end{document}
