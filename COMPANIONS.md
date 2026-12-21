@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Random signed sums](results/signed-local-limit/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [How much weight can we add?](results/signed-local-limit/README.md#how-much-weight-can-we-add) | [Written proof](results/signed-local-limit/paper.pdf#page=3) · A single crossing, its second-order location and the gain for regularly varying Roth–Szekeres weights. | [Believed novel](PRIOR-WORK.md#the-cutoff-for-an-additional-weight) |
+| [Infinitely many reversals](results/signed-local-limit/README.md#infinitely-many-reversals) | [Written proof](results/signed-local-limit/paper.pdf#page=5) · A strictly increasing sequence between $k$ and $6k$ with both signs of the change infinitely often. | [Believed novel](PRIOR-WORK.md#sparse-jumps-in-the-weights) |
+
 ## [Local monotone decomposition](results/local-monotone-decomposition/README.md)
 
 | Result | Evidence | Novelty |

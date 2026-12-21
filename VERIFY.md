@@ -1,5 +1,16 @@
 # Checking the results
 
+## Random signed sums
+
+From the [project directory](results/signed-local-limit/README.md#verification)
+run `python -B check.py` with Python 3.7 or later. The [integer check](results/signed-local-limit/check.py)
+finds the three decreases, 104 increases from 16 through 224, and verifies
+the endpoint inequality used in the tail bound. Run `lake build Check`
+for the type and axioms of [AstraLive.quartic_gain](results/signed-local-limit/AstraLive/Solution.lean).
+The pinned Comparator verifies only the rational inequality in Lemma 2.
+The [paper](results/signed-local-limit/paper.pdf) gives the analytic proof,
+including the single crossing and the sparse-jump construction.
+
 ## Odd regular graphs and bisections
 
 In the [project directory](results/external-bisections/README.md#verification)

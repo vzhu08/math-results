@@ -12,6 +12,51 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### The last decrease for random signed sums
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 1](results/signed-local-limit/README.md)
+
+[TheoremDB P2538](https://theoremdb.org/statements/P2538/) reports
+492 exact comparisons through 1,000. It asks for a proof of strict
+increase at successive admissible indices starting at 16.
+[Sullivan](https://cs.uwaterloo.ca/journals/JIS/VOL16/Sullivan/sullivan8.pdf)
+proved the leading asymptotic. [Baker and Wagner, Theorem 1](https://arxiv.org/pdf/1506.04555#page=3)
+give a correction term. For weights $1,\ldots,n$ the normalized error
+in the displayed theorem is of order $O(n^{-2+\epsilon})$, too large
+to settle every adjacent sign directly. They explicitly describe the
+possibility of higher expansions.
+
+The new step is an effective comparison of the scaled cosine products
+on their first positive interval. It gives a strict increase of the
+integrals for every $n\ge224$, so an exact finite check completes the
+threshold. The finite recurrence and the earlier numerical evidence
+are credited to the existing record.
+
+### The cutoff for an additional weight
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 3 and Corollary 5](results/signed-local-limit/README.md#how-much-weight-can-we-add)
+
+[Baker and Wagner](https://arxiv.org/abs/1506.04555) use the same
+Roth–Szekeres hypotheses and cosine integrals to estimate representation
+counts. Here the added weight varies across the support. Control of two
+derivatives near zero gives a unique positive crossing and its
+second-order location. The same argument yields an asymptotic for
+successive integral gains under regular variation. The claim concerns
+these comparisons. The Gaussian expansion method is classical.
+
+### Sparse jumps in the weights
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 6](results/signed-local-limit/README.md#infinitely-many-reversals)
+
+The hypotheses in [Baker and Wagner, Section 1.2](https://arxiv.org/pdf/1506.04555#page=2)
+allow sparse changes of scale. The new example retains all three
+hypotheses and linear upper and lower bounds, yet the standardized
+central masses have infinitely many increases and decreases.
+Searches covered the registry, citing papers, the signum equation,
+the signed-rank distribution and monotonicity of standardized local
+probabilities. We found no equivalent proof of these comparisons.
+Related work may use other terminology.
+
 ### Odd regular graphs and bisections
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Construction and proof](results/external-bisections/README.md)
