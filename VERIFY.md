@@ -175,6 +175,10 @@ Run `python -B scott.py` in [the spherical cubature project](results/odd_cubatur
 
 From [the square project](results/square13/positive.md#proof-and-checks), run `python -B lower37.py` with SymPy 1.14 and `python -B upper37.py` for the exclusions and the contraction certificate. [Three Lean lemmas](results/square13/AstraLive/Positive.lean) check two identities and a nonnegative determinant. The reduction and existence argument are written.
 
+## Poisson approximation for monochromatic hyperedges
+
+Run `lake build Check` in the [labeled Poisson package](results/monochromatic-poisson/labelled/README.md) for the Section 2 upper bound on all events and the explicit bounded-mean rates. The [project checks](results/monochromatic-poisson/README.md#verification) include two earlier Lean inequalities and finite coloring tests. The zero-count converse and the two-pass theorem remain written.
+
 ## Poisson limits of sparse polynomials
 
 In [the sparse polynomial project](results/rare-patterns/README.md#verification), run `lake build Check` and `python -B check.py`. The first command checks the finite weighted-tail inequality (8.1) for signed sequences. The second tests event projections, covariances, recurrences and codegree examples. In the [truncation package](results/rare-patterns/truncation/README.md), run `lake build Check` for the bounded-mean equivalence of Corollary 2.1 with real cutoffs. The two-pass theorem and the extensions to local constraints remain written.

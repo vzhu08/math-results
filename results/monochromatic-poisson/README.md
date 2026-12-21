@@ -105,11 +105,18 @@ The paper makes no assertion of uniform constants as $m/c$ grows unbounded.
 
 ## Verification
 
-The [Lean source](AstraLive/Solution.lean) proves two deterministic
-inequalities only. One bounds a sum of pair weights times the smaller
+The [labeled Poisson proof](labelled/README.md) verifies the Section 2
+upper bound for every event of the count vector and gives an explicit
+constant for the bounded-mean rates. Run `lake build Check` inside
+`labelled` for the eight checked declarations. The proof uses the
+ordered overlap sum directly. The variance identity, the converse
+from zero hits, the two-pass test and the sharp graph rates remain
+written arguments.
+
+The [earlier Lean source](AstraLive/Solution.lean) proves two deterministic
+inequalities. One bounds a sum of pair weights times the smaller
 endpoint intensity. The other absorbs a square-root error in two coupled
-inequalities, as needed at the end of Section 3. The probability laws
-and limit results have written arguments. [Check.lean](Check.lean) lists
+inequalities, as needed at the end of Section 3. [Check.lean](Check.lean) lists
 both theorem statements and prints their axioms.
 
 With [Lean 4.36.0](lean-toolchain), the [pinned Mathlib](lakefile.toml)
@@ -132,6 +139,6 @@ entire labeled histogram on all 1,024 five-vertex graphs at two and
 three colors, giving 2,048 comparisons.
 
 Vincent Zhu directed the research. OpenAI Codex agents developed the
-proofs, computations and manuscript and formalized two lemmas.
+proofs, computations and manuscript and wrote the Lean formalizations.
 Separate Codex sessions reviewed the arguments. The paper has not
 been peer reviewed.
