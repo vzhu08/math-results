@@ -1,0 +1,383 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\mathrm{loc}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Adding a weight to a random sign sum]{When does adding a weight increase the\\ standardized central mass of a random sign sum?}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the proofs, prepared the manuscript and computational checks, and reviewed
+the arguments.}
+\date{December 20, 2026}
+\begin{abstract}
+For a sum of independent random signs with weights $1,\ldots,n$, the
+probability of zero times the standard deviation increases strictly
+along the admissible indices from $16$ onwards. The last decrease is
+from $15$ to $16$. We prove an effective comparison by majorizing the
+squared weights on the first lobe of the Fourier integral. For general
+Roth--Szekeres sequences we prove a single crossing as the weight of
+one additional sign varies. For the first $n$ integers the critical
+weight is $\sqrt{6/5}\,(n+8/7)+O(n^{-1})$. Regular variation gives an
+asymptotic for the gains, whereas sparse jumps can cause infinitely
+many decreases.
+\end{abstract}
+\maketitle
+
+\section{Central mass and the last decrease}
+Let $\varepsilon_i$ be independent uniform signs and let $a_i$ be
+positive integers. Write
+\[
+ X_n=\sum_{i=1}^n a_i\varepsilon_i,\qquad
+ S_n=\sum_{i=1}^n a_i^2,\qquad
+ A_n=\sqrt{S_n}\,\Pr(X_n=0).
+\]
+Call $n$ admissible if $\sum_{i\le n}a_i$ is even. Fourier inversion
+and symmetry give $A_n=B_n$ at admissible indices, where
+\begin{equation}\label{B}
+ B_n=\frac2\pi\sqrt{S_n}\int_0^{\pi/2}\prod_{i=1}^n\cos(a_i x)\,dx .
+\end{equation}
+Indeed the characteristic function is then even and $\pi$-periodic.
+The integral $B_n$ is useful also at intervening indices, where
+$A_n$ vanishes.
+
+\begin{theorem}\label{main}
+For $a_i=i$, among consecutive positive admissible indices the only
+decreases in $A_n$ are $3$ to $4$, $8$ to $11$ and $15$ to $16$.
+All other comparisons are strict increases.
+\end{theorem}
+
+This answers TheoremDB P2538~\cite{T}. Here the admissible indices are
+$0,3$ modulo four. Sullivan~\cite{S} proved the asymptotic giving
+$A_n\to\sqrt{2/\pi}$. Baker and Wagner~\cite{BW} obtained the first
+correction for a much larger class of sequences. For $a_i=i$ their
+error bound after normalization is $O(n^{-2+\epsilon})$ for every
+$\epsilon>0$, while individual gains can be of order $n^{-2}$.
+We compare two integrals directly to obtain an explicit threshold.
+
+\section{A comparison on the first lobe}
+For now $a_i=i$. Put $u_{n,i}=i^2/S_n$,
+$V_n=\sum_i u_{n,i}^2$ and
+\[
+ P_n(t)=\prod_{i=1}^n\cos(t\sqrt{u_{n,i}}),\qquad
+ L_n=\frac{\pi\sqrt{S_n}}{2n}.
+\]
+The substitution $t=x\sqrt{S_n}$ in~\eqref{B} puts the first
+positive lobe on $[0,L_n)$.
+
+\begin{lemma}\label{major}
+For $n\ge4$ we have $L_{n+1}\ge L_n$ and
+\[
+ P_{n+1}(t)\ge P_n(t)\exp\left(\frac{t^4}{12n^2}\right)
+ \qquad(0\le t<L_n).
+\]
+\end{lemma}
+\begin{proof}
+The sequence $S_n=n(n+1)(2n+1)/6$ is log concave, as a product of
+positive log concave sequences for $n\ge1$. Thus
+\[
+ \frac{S_{n-j}}{S_n}\le\frac{S_{n+1-j}}{S_{n+1}}
+ \qquad(1\le j\le n),\qquad S_0=0 .
+\]
+Taking complements compares the sums of the largest $j$ entries.
+The vector $u_n$ padded by a zero majorizes $u_{n+1}$.
+The largest entry gives the assertion on $L_n$, and convexity gives
+$\sum_i u_{n,i}^k\ge\sum_i u_{n+1,i}^k$ for integers $k\ge2$.
+
+The even Taylor coefficients of $-\log\cos x$ from degree two on are
+positive. This follows by integrating the series of $\tan x$, whose
+odd coefficients are positive by $(\tan x)'=1+\tan^2x$. The series
+converges for $|x|<\pi/2$. The quadratic terms cancel, hence
+\[
+ \log(P_{n+1}(t)/P_n(t))\ge t^4(V_n-V_{n+1})/12 .
+\]
+Summation gives $V_n=6(3n^2+3n-1)/(5n(n+1)(2n+1))$.
+With $z=n-4$ we obtain
+\[
+ n^2(V_n-V_{n+1})-1=
+ \frac{16z^4+264z^3+1493z^2+3207z+1710}
+ {5(n+1)(n+2)(2n+1)(2n+3)}>0 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On $0\le t\le1<L_n$, the bound $\cos x\ge1-x^2/2$ gives
+$P_n(t)\ge1-t^2/2\ge1/2$. By Lemma~\ref{major} the increase
+of the first-lobe integral is at least
+\[
+ \int_0^1\frac{t^4}{24n^2}\,dt=\frac1{120n^2}.
+\]
+To bound the tail, return to $\pi/(2n)\le x\le\pi/2$. Since
+$\sin x\ge1/n$,
+\[
+ \sum_{k=1}^n\sin^2(kx)=
+ \frac n2+\frac14-\frac{\sin((2n+1)x)}{4\sin x}\ge\frac n4 .
+\]
+Using $|\cos y|\le\exp(-\sin^2 y/2)$ bounds the absolute product
+by $e^{-n/8}$. The sum of the two absolute integral errors in scaled
+coordinates is at most $4(n+3)^{3/2}e^{-n/8}$, using $\sqrt{S_j}\le j^{3/2}$
+for $j=n,n+1$. This is smaller than the gain for $n\ge224$.
+Indeed $n^2(n+3)^{3/2}e^{-n/8}$ is decreasing there by logarithmic
+differentiation, and the endpoint follows from
+\[
+ 480\cdot224^2\cdot227\cdot16<(8/3)^{28}<e^{28}.
+\]
+Thus $B_{n+1}>B_n$ for every $n\ge224$. This comparison passes
+through any intervening inadmissible indices.
+
+For completeness the finite part can be reproduced by the following
+integer recurrence, also used in~\cite{T}. Start with $c_0(0)=1$,
+taking all entries outside the possible range to be zero. For
+$n=1,\ldots,224$ form
+\[
+ c_n(j)=c_{n-1}(j)+c_{n-1}(j-n)\qquad(0\le j\le n(n+1)/2).
+\]
+It counts subsets with sum $j$ by separating those containing $n$.
+At each admissible $n$ put $h_n=c_n(n(n+1)/4)$, the number of sign
+choices with sum zero. For successive admissible $k<n$ compare
+$S_n h_n^2$ with $4^{n-k}S_k h_k^2$. The only nonpositive
+differences of the squared masses are
+\[
+\begin{array}{c|ccc}
+(k,n)&(3,4)&(8,11)&(15,16)\\ \hline
+A_n^2-A_k^2&-13/32&-9947/524288&-80657/134217728 .
+\end{array}
+\]
+All $104$ comparisons with $16\le k<n\le224$ are positive.
+This completes the proof.
+\end{proof}
+
+\section{The effect of an additional weight}
+
+We now use the hypotheses of Roth and Szekeres in the form given
+in~\cite[Section 1.2]{BW}. The positive integer sequence $(a_i)$ is
+eventually nondecreasing, $\log a_n/\log n\to s$ for some $0<s<\infty$,
+and, writing $\|x\|$ for distance to the nearest integer, we assume
+\begin{equation}\label{rs}
+ \inf_{1/(2a_n)<x\le1/2}\ \frac1{\log n}\sum_{i=1}^n\|a_i x\|^2
+ \longrightarrow\infty .
+\end{equation}
+The notation below suppresses $n$ on the right when convenient. Put
+\[
+ u_i=a_i^2/S_n,\qquad \delta=\max_{i\le n}u_i,\qquad
+ V=\sum_i u_i^2,\qquad W=\sum_i u_i^3,\qquad c=\sqrt{2/\pi}.
+\]
+Since $S_n=n^{2s+1+o(1)}$ by the growth hypothesis, we have
+$\delta=n^{-1+o(1)}$, $1/n\le V\le\delta$ and $W\le\delta^2$.
+Define a continuous comparison for $r\ge0$ by
+\begin{equation}\label{F}
+ F_n(r)=c\sqrt{1+r}\int_0^{\pi\sqrt{S_n}/2}
+  \cos(\sqrt r\,t)\prod_{i=1}^n\cos(t\sqrt{u_i})\,dt .
+\end{equation}
+Then $cF_n(0)=B_n$ and $cF_n(b^2/S_n)$ gives the same integral
+normalization as~\eqref{B} after appending the weight $b$.
+
+\begin{theorem}\label{cross}
+For all sufficiently large $n$, the equation $F_n(r)=F_n(0)$ has
+exactly one solution $\rho_n$ in $0<r\le n$, and
+\begin{equation}\label{rho}
+ \rho_n=2V+4W-\frac{10}{3}V^2+O(\delta^3).
+\end{equation}
+The difference is positive for $0<r<\rho_n$ and negative for
+$\rho_n<r\le n$. Thus for admissible $n$ appending any positive
+even integer $b$ increases the standardized central mass precisely
+when $b<\sqrt{S_n\rho_n}$ and decreases it precisely when
+$b>\sqrt{S_n\rho_n}$.
+\end{theorem}
+
+The distinction between the orders of the error terms is important
+near $r=0$. We need an estimate on the \emph{difference} after
+division by $r$. A uniform bound on function values alone would
+lose precision for small added weights.
+
+\begin{lemma}\label{expansion}
+Let $g(r)=\sqrt{1+r}\,e^{-r/2}$ and let $H_j$ be the probabilists'
+Hermite polynomials, defined by
+$H_j(x)e^{-x^2/2}=(-1)^j(d/dx)^je^{-x^2/2}$.
+On every compact interval $[0,R]$,
+\begin{equation}\label{edge}
+ F_n(r)=g(r)\left[1-\frac{V}{12}H_4(\sqrt r)
+ +\frac W{45}H_6(\sqrt r)+\frac{V^2}{288}H_8(\sqrt r)\right]
+ +O_R(\delta^3),
+\end{equation}
+where the same error bound holds for the first two derivatives of
+the approximation. Uniformly for $0\le r\le n$ we also have
+\begin{equation}\label{uniform}
+ F_n(r)=g(r)+O(\sqrt{1+r}\,\delta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $P(t)=\prod_{i\le n}\cos(t\sqrt{u_i})$ and extend it by zero
+beyond the upper limit in~\eqref{F}. For large $n$ the maximal weight
+is $a_n$. Up to $t=\pi/(2\sqrt\delta)$ we have
+$0\le P(t)\le e^{-t^2/2}$ by $\cos x\le e^{-x^2/2}$ on
+$[0,\pi/2]$. Farther out, apply~\eqref{rs} with
+$x=t/(\pi\sqrt{S_n})$ and use
+$|\cos(\pi y)|\le e^{-2\|y\|^2}$. The absolute product there is
+smaller than every fixed inverse power of $n$ for large $n$.
+The integration range grows only polynomially.
+
+For $0\le t\le\sqrt{40\log n}$, Taylor expansion gives
+\[
+ \log P(t)=-t^2/2-Vt^4/12-Wt^6/45+O(\delta^3t^8)
+\]
+because $\sum u_i^4\le\delta^3$ and $t\sqrt\delta=o(1)$ uniformly.
+The terms after $-t^2/2$ are uniformly small. Exponentiating gives
+\[
+ P(t)=e^{-t^2/2}
+ \left(1-\frac{Vt^4}{12}-\frac{Wt^6}{45}
+       +\frac{V^2t^8}{288}\right)+E(t),
+ \qquad
+ \int_0^\infty(1+t^4)|E(t)|\,dt=O(\delta^3).
+\]
+Indeed on the short interval the pointwise error is bounded by
+a constant times $\delta^3 e^{-t^2/2}(1+t^{12})$. Beyond it the
+Gaussian tail and the preceding bound from~\eqref{rs} suffice.
+
+For $j=0,1,2$ the $j$th derivative in $r$ of $\cos(\sqrt r\,t)$
+is bounded by a constant times $t^{2j}$, since $v\mapsto\cos\sqrt v$
+has bounded derivatives of these orders on $[0,\infty)$. This follows
+from its series near zero and direct differentiation elsewhere.
+The Gaussian cosine transform is
+$c\int_0^\infty e^{-t^2/2}\cos(xt)\,dt=e^{-x^2/2}$.
+Differentiating it in $x$ gives~\eqref{edge} with the asserted
+control in $r$. Keeping only the Gaussian in the integral and
+bounding the rest in absolute value gives~\eqref{uniform}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cross}]
+Since $g''(0)=-1/2$, Lemma~\ref{expansion} gives strict concavity
+on a fixed short interval $[0,\eta]$ for all large $n$. For
+$\eta\le r\le n$ we have $g(r)\le g(\eta)<1$ and
+$\sqrt{1+n}\,\delta=o(1)$, so $F_n(r)<F_n(0)$. At the origin,
+\[
+ F_n'(0)=V/2+W-35V^2/24+O(\delta^3)>0
+\]
+since $\delta^2=o(V)$. This proves existence, uniqueness and the signs.
+
+For the location, the secant slope for $0<r\le3\delta$ satisfies
+\begin{equation}\label{slope}
+ \frac{F_n(r)-F_n(0)}r
+  =\frac V2-\frac r4+W-\frac{35}{24}V^2
+   -\frac{Vr}{48}+\frac{r^2}6+O(\delta^3).
+\end{equation}
+Indeed $g(r)=1-r^2/4+r^3/6+O(r^4)$,
+$H_4(\sqrt r)=3-6r+r^2$, and the linear coefficients of
+$H_6(\sqrt r)$ and $H_8(\sqrt r)$ are $45$ and $-420$.
+The derivative bound in~\eqref{edge} controls the divided error.
+The slope is negative at $3\delta$, so the root lies in this range.
+First $\rho_n=2V+O(\delta^2)$, and substituting this in the
+second-order terms proves~\eqref{rho}.
+Finally $b^2>nS_n$ implies $b>\sum a_i$ by Cauchy--Schwarz, so
+the new central mass is zero, whereas $F_n(0)\to1$.
+\end{proof}
+
+For $a_i=i$ we have
+\[
+ 2S_nV=\frac{2(3n^2+3n-1)}5,\quad
+ V=\frac9{5n}+O(n^{-2}),\quad W=\frac{27}{7n^2}+O(n^{-3}).
+\]
+It follows that $S_n\rho_n=6n^2/5+96n/35+O(1)$, or
+\[
+ \sqrt{S_n\rho_n}=\sqrt{6/5}\,(n+8/7)+O(n^{-1}).
+\]
+For example, the recurrence in Section~2 gives largest improving
+even weights $36,70,140,246$ at $n=32,64,128,224$, respectively.
+For this test replace $h_n$ by $c_n(n(n+1)/4+b/2)$ and $S_n$ by
+$S_n+b^2$, using symmetry of $X_n$.
+
+\section{Successive gains and sparse jumps}
+
+\begin{corollary}\label{rv}
+Suppose in addition that $a_{\lfloor xn\rfloor}/a_n\to x^s$
+for each $x>0$. Then
+\[
+ n^2(B_{n+1}-B_n)\longrightarrow
+ \frac{c}{4}\,\frac{(2s+1)^2}{4s+1}.
+\]
+In particular $A_n$ is eventually strictly increasing along admissible
+indices. This applies to the primes and to positive nonconstant
+integer-valued polynomial sequences with $\gcd\{a_k:k\in\mathbb Z\}=1$,
+where for polynomials we evaluate the same polynomial on all integers.
+\end{corollary}
+\begin{proof}
+Monotonicity and the scaling hypothesis imply $a_{n+1}/a_n\to1$
+by comparison with $a_{\lfloor(1+\epsilon)n\rfloor}$. For $j=2,4$,
+integrate the bounded step functions $(a_{\lceil nx\rceil}/a_n)^j$
+on $0<x\le1$. Bounded convergence gives
+\[
+ \sum_{i\le n}a_i^j\sim n a_n^j/(js+1).
+\]
+Consequently, setting
+$r=a_{n+1}^2/S_n$ and $D=(2s+1)^2/(4s+1)$, we have $nr\to2s+1$,
+$nV\to D$ and $r\sim\delta$. Apply~\eqref{slope} and use
+$(2s+1)(2D-(2s+1))=D$. The positive differences telescope through
+any gaps in admissibility. The Roth--Szekeres hypotheses for these
+examples are recorded in~\cite[Section 1.2]{BW}. The scaling condition
+for primes follows from the prime number theorem.
+\end{proof}
+
+\begin{theorem}\label{jumps}
+There is a strictly increasing Roth--Szekeres sequence with
+$k\le a_k\le6k$ for which $A_n$ has infinitely many strict increases
+and infinitely many strict decreases, each between consecutive
+integers that are both admissible.
+\end{theorem}
+\begin{proof}
+Put $N_j=2^{2^j}$ for $j\ge1$ and
+\[
+ a_k=k+\sum_{N_j<k}(4N_j-1).
+\]
+It is strictly increasing. For $j\ge2$ the earlier terms satisfy
+$\sum_{i<j}N_i\le N_j/4$, by induction using $N_{j+1}=N_j^2$.
+This gives the claimed bounds and the logarithmic growth condition.
+
+For large $n$ the first $n$ weights include a block of $m\ge n/3$
+consecutive integers. Indeed when $N_j<n\le N_{j+1}$ take the longer
+of the blocks of lengths $N_j-N_{j-1}$ and $n-N_j$.
+For $1/(2a_n)<x\le1/2$, we have $mx\ge1/36$. Uniformly there,
+\[
+ \frac{|\sin(m\pi x)|}{m\sin(\pi x)}\le1-\eta
+\]
+for some $\eta>0$ and all large $m$. For $mx\ge1$ use
+$\sin(\pi x)\ge2x$. For $1/36\le mx\le1$, the ratio is uniformly
+within $o(1)$ of $|\sin(\pi mx)|/(\pi mx)$, whose maximum on this
+compact interval in $mx$ is strictly below one. Summing
+$\sin^2(\pi a_i x)$ over the block by the geometric series therefore
+gives at least $\eta m/2$. Since $|\sin(\pi y)|\le\pi\|y\|$,
+condition~\eqref{rs} follows.
+
+Take $n=N_j$ with $j$ odd, or $n=N_j/2$ with $j$ even and large.
+In either case $4\mid n$ and every completed jump contributes
+$(n-N_i)(4N_i-1)$ to the total, an even number. Also $a_{n+1}$ is
+even, since an odd number of odd offsets then occur. Throughout
+the first $n$ terms $a_k=k+o(n)$ uniformly, because the offsets there
+sum to $O(N_{j-1})$. Thus $S_n\sim n^3/3$, $nV\to9/5$ and
+$n\rho_n\to18/5$. At the first choice $a_{n+1}\sim5n$, giving
+$na_{n+1}^2/S_n\to75$. At the second $a_{n+1}\sim n$, giving
+limit $3$. Theorem~\ref{cross} gives the two strict signs.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BW} L.~Baker and S.~Wagner,
+\emph{Erd\H{o}s--Sur\'anyi sequences and trigonometric integrals},
+2015, \href{https://arxiv.org/abs/1506.04555}{arXiv:1506.04555}.
+\bibitem{S} B.~D.~Sullivan, \emph{On a conjecture of Andrica and
+Tomescu}, J. Integer Seq. \textbf{16} (2013),
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Sullivan/sullivan8.pdf}{Article 13.3.1}.
+\bibitem{T} TheoremDB, \emph{Eventual monotonicity in a signed
+subset-sum local limit}, \href{https://theoremdb.org/statements/P2538/}{P2538},
+accessed December 20, 2026.
+\end{thebibliography}
+\end{document}

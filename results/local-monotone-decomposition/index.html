@@ -29,7 +29,7 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     <p>A continuous diffusion operator with semibounded variation admits no monotone plus compact-modulus decomposition on any positive-radius ball centered at zero, answering Kasyanov’s Problem 3.</p>
-    <dl><dt>Evidence</dt><dd><a href="/math-results/results/local-monotone-decomposition/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/check.py">Exact examples</a> · <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/AstraLive/Solution.lean">Lean scalar inequality</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#local-monotone-decomposition">Believed novel</a></dd></dl>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/local-monotone-decomposition/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/check.py">Exact examples</a> · <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/AstraLive/Solution.lean">Lean scalar inequality</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#local-monotone-decomposition">Believed novel</a></dd></dl>
     </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
@@ -39,7 +39,7 @@
   <a href="/math-results/results/local-monotone-decomposition/paper.tex">LaTeX</a><a href="/math-results/papers/local-monotone-decomposition/paper/#cite">Cite document</a></div></div></div></section>
     <article class="prose">
 <p><strong>Vincent Zhu</strong> · Research direction · 20 December 2026 · Version 1</p>
-<p><a href="/math-results/results/local-monotone-decomposition/paper.pdf">Paper</a> · <a href="/math-results/results/local-monotone-decomposition/paper.tex">LaTeX</a> · <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/check.py">Exact examples</a> · <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/AstraLive/Solution.lean">Lean lemma</a> · <a href="/math-results/prior-work/#local-monotone-decomposition">Prior work</a></p>
+<p><a href="/math-results/results/local-monotone-decomposition/paper.pdf">Paper</a> · <a href="/math-results/results/local-monotone-decomposition/paper.tex">LaTeX</a> · <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/check.py">Exact examples</a> · <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/AstraLive/Solution.lean">Lean lemma</a> · <a href="/math-results/prior-work/#local-monotone-decomposition">Prior work</a></p>
 <h2 id="a-counterexample-on-every-ball">A counterexample on every ball</h2>
 <p><a href="https://arxiv.org/pdf/2612.25675#page=26">Kasyanov’s Problem 3</a>
 asks whether an operator with semibounded variation and radial
@@ -99,15 +99,15 @@ in this directory with Python 3.7 or later and the pinned Lean toolchain.</p>
 <pre><code class="language-console">python -B check.py
 lake build Check
 </code></pre>
-<p>The <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/check.py">script</a> checks 1,296 scalar comparisons and 640 power
+<p>The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/check.py">script</a> checks 1,296 scalar comparisons and 640 power
 bounds on 128 dyadic blocks using rational arithmetic. They illustrate
 the minimizer and tent construction.</p>
-<p>The pinned Comparator verified only <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/AstraLive/Solution.lean">AstraLive.fibre_energy</a>.
+<p>The pinned Comparator verified only <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/AstraLive/Solution.lean">AstraLive.fibre_energy</a>.
 Given the scalar inequality (5), positivity of the first coefficient
 and the equation for the minimizing amplitude, it proves the bound
 in (6) after clearing the denominator. The weak limit, admissibility
 of the amplitude and the analytic arguments remain outside Lean.
-The <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/Check.lean">build check</a> uses Lean 4.36.0 and Mathlib
+The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/Check.lean">build check</a> uses Lean 4.36.0 and Mathlib
 <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code> and reports only
 <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 <p>Vincent Zhu directed the research. OpenAI Codex agents developed
@@ -119,7 +119,7 @@ not been peer reviewed.</p>
     <section id="external-record" class="external">
     <h2>External checks and use</h2>
     <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Local+monotone+decomposition&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F1f6863017580192a50380555aa5a8e3568178715%2Fresults%2Flocal-monotone-decomposition%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Local+monotone+decomposition&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F17f5f0c9fef4905a06040fc60441ae34165c4220%2Fresults%2Flocal-monotone-decomposition%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -132,15 +132,15 @@ not been peer reviewed.</p>
   title = {{Local monotone decomposition}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-20, revision 1f6863017580},
-  url = {https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-20, revision 17f5f0c9fef4},
+  url = {https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/README.md">revision 1f68630175</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/README.md">revision 17f5f0c9fe</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#a-counterexample-on-every-ball">A counterexample on every ball</a><a href="#the-weighted-energy-test">The weighted energy test</a><a href="#which-defects-force-a-splitting">Which defects force a splitting?</a><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/1f6863017580192a50380555aa5a8e3568178715/results/local-monotone-decomposition/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/local-monotone-decomposition/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -148,5 +148,5 @@ not been peer reviewed.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 20 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/1f6863017580192a50380555aa5a8e3568178715">1f68630175</a></div>
+<div class="revision">Catalog snapshot · 20 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/17f5f0c9fef4905a06040fc60441ae34165c4220">17f5f0c9fe</a></div>
 </footer></body></html>
