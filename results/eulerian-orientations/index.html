@@ -285,7 +285,7 @@ in <a href="/math-results/results/eulerian-orientations/conjecture-a/">the regul
 <h2 id="verification">Verification</h2>
 <p>The <a href="/math-results/results/eulerian-orientations/uniform/">standalone project</a> proves equation (1) of
 <a href="/math-results/results/eulerian-orientations/conjecture-a/">the numerical bound</a>. Its final declaration
-<a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/uniform/AstraLive/Solution.lean"><code>PortField.uniform</code></a> quantifies over
+<a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/uniform/AstraLive/Solution.lean"><code>PortField.uniform</code></a> quantifies over
 all port pairings, with one threshold for each degree and tolerance.
 A clean build and an isolated comparison with the independently stated
 target passed with only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
@@ -297,7 +297,7 @@ own narrower scopes. Vincent Zhu directed the research. OpenAI Codex
 developed and formalized the argument, wrote the paper and checkers
 and performed the local checks. There has been no independent peer review.</p>
 <p>From this project directory run <code>python3 -B check_packings.py</code> with
-Python 3.7 or later and assertions enabled. The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/check_packings.py">checker</a>
+Python 3.7 or later and assertions enabled. The <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/check_packings.py">checker</a>
 compares the polynomial in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> for each number and maximum length
 of retained marked circuits. It enumerates both the original
 matchings and degree-two edge subsets on the suppressed graph.
@@ -307,18 +307,18 @@ ports on paths through degree eight. Expected output follows.</p>
 Distinct port matchings: [3, 15, 105]
 </code></pre>
 <p>The formal lemma
-<a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/CircuitDescent.lean"><code>CircuitDescent.uniform_bound</code></a> verifies
+<a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/CircuitDescent.lean"><code>CircuitDescent.uniform_bound</code></a> verifies
 the last recurrence argument. Set <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F(0)=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. We may weaken the loss
 to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi mathvariant="normal">/</mi><mi>log</mi><mo>⁡</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">C/\log n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord">/</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span> above a fixed threshold. Since <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>5</mn></msup><mo>≤</mo><msup><mi>n</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">t^5\le n^4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9501em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span>, the
 quantity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><mi>C</mi><mi mathvariant="normal">/</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(n)\exp(-4C/\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord">/</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> is bounded below by its value at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>.
 Lean assumes positivity and this proof's one-step estimate for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span>.
 The pairing, spectral and packing estimates are outside that lemma.</p>
 <p>For version 2, also run <code>python3 -B check_colors.py</code> and
-<code>python3 -B check_ports.py</code>. The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/check_colors.py">color check</a>
+<code>python3 -B check_ports.py</code>. The <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/check_colors.py">color check</a>
 compares exact sums for 88,200 assignments on ten graphs.
-The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/check_ports.py">port check</a> tests 61,983 inequalities in
+The <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/check_ports.py">port check</a> tests 61,983 inequalities in
 948 systems and gives the four-point counterexample.</p>
-<p>Two further lemmas are in <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/CircuitChecks.lean">CircuitChecks.lean</a>.</p>
+<p>Two further lemmas are in <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/CircuitChecks.lean">CircuitChecks.lean</a>.</p>
 <ul>
 <li><code>CircuitDisk.contract</code> proves the scalar Asano contraction used
 to <a href="/math-results/results/eulerian-orientations/pressure/#a-circle-argument">locate zeros</a>. It tests
@@ -336,20 +336,20 @@ The formal statement assumes the derivative relations.</li>
 of the limiting differential inequality to the written argument. The
 standalone project above proves the uniform numerical conclusion.</p>
 <p>For version 3 run <code>python3 -B check_greedy.py</code> and
-<code>python3 -B check_routing.py</code>. The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/check_greedy.py">path checker</a>
+<code>python3 -B check_routing.py</code>. The <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/check_greedy.py">path checker</a>
 enumerates 150,500 partial matchings and checks open path tails,
 closability and the unrestricted moment recurrence. The
-<a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/check_routing.py">routing checker</a> tests the projection and
+<a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/check_routing.py">routing checker</a> tests the projection and
 internal-edge identities on 10,503 matchings and the sign formula
 on 46,232 permutations. The limiting estimates and the
 concentration and routing theorems have written proofs only.</p>
 <p>For the three earlier lemmas, install <a href="https://github.com/leanprover/elan">elan</a> and use the
-<a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/lean-toolchain">pinned Lean 4.36.0 toolchain</a> and
-<a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/lakefile.toml">mathlib revision</a>. Both commands should exit successfully.</p>
+<a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/lean-toolchain">pinned Lean 4.36.0 toolchain</a> and
+<a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/lakefile.toml">mathlib revision</a>. Both commands should exit successfully.</p>
 <pre><code class="language-sh">lake exe cache get
 sh check-lean.sh
 </code></pre>
-<p>The <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/check-lean.sh">script</a> builds the modules, exports the three
+<p>The <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/check-lean.sh">script</a> builds the modules, exports the three
 theorems and replays them in the Lean kernel.</p>
 </article>
     <section id="catalog-companions"><h2>Companion results</h2><ul><li><a href="/math-results/results/eulerian-orientations/conjecture-a/">A stronger coefficient than Conjecture A</a></li><li><a href="/math-results/results/eulerian-orientations/ports/">Correlations at free ports</a></li><li><a href="/math-results/results/eulerian-orientations/greedy/">Smaller upper examples by greedy pairing</a></li><li><a href="/math-results/results/eulerian-orientations/saturation/">Orientation concentration and marked lengths</a></li><li><a href="/math-results/results/eulerian-orientations/routing/">Conditional limits for ranked circuit sizes</a></li></ul></section>
@@ -389,7 +389,7 @@ theorems and replays them in the Lean kernel.</p>
     
     <a href="https://github.com/vzhu08/math-results/tree/5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2/results/eulerian-orientations">Checked revision 5d8dbdf</a>
     <a href="/math-results/record/#event-d78bc03e8198">Permalink</a></div></div></article>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Eulerian+orientations&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F17f5f0c9fef4905a06040fc60441ae34165c4220%2Fresults%2Feulerian-orientations%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Eulerian+orientations&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F7e5ee55bdbefdf633c38a8be70fa9e61813f99a8%2Fresults%2Feulerian-orientations%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -402,15 +402,15 @@ theorems and replays them in the Lean kernel.</p>
   title = {{Eulerian orientations}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-20, revision 17f5f0c9fef4},
-  url = {https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-20, revision 7e5ee55bdbef},
+  url = {https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/README.md">revision 17f5f0c9fe</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/README.md">revision 7e5ee55bdb</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (3)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#result">Result</a><a href="#reduction-to-degree-four">Reduction to degree four</a><a href="#packing-short-cycles">Packing short cycles</a><a href="#a-supply-of-additional-cycles">A supply of additional cycles</a><a href="#smoothing-with-a-packing-carried-forward">Smoothing with a packing carried forward</a><a href="#closing-the-induction">Closing the induction</a><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/17f5f0c9fef4905a06040fc60441ae34165c4220/results/eulerian-orientations/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8/results/eulerian-orientations/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -418,5 +418,5 @@ theorems and replays them in the Lean kernel.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 20 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/17f5f0c9fef4905a06040fc60441ae34165c4220">17f5f0c9fe</a></div>
+<div class="revision">Catalog snapshot · 20 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/7e5ee55bdbefdf633c38a8be70fa9e61813f99a8">7e5ee55bdb</a></div>
 </footer></body></html>
