@@ -1,0 +1,339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\mathrm{loc}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Semibounded variation on evolution spaces]{A sequential test for semibounded variation\\ on evolution spaces}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the arguments, prepared the manuscript and examples, and reviewed
+the proofs.}
+\date{December 20, 2026}
+\begin{abstract}
+We give a necessary and sufficient condition for semibounded variation
+on balls of a Bochner space relative to a space with one time derivative.
+The test takes weak sequential closures of sets defined by negative
+pairings. It involves no auxiliary seminorm or modulus. For every
+$1<p<\infty$ we separate the condition strictly from both of Kasyanov's
+pointwise tests. We also show that nonlocal scalar diffusion satisfies
+the estimate on Bochner balls only for constant coefficients. These
+results answer Problem~4 of Kasyanov.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Let $W$ be a separable reflexive Banach space continuously embedded in
+a real Banach space $X$. Use norms with $\|w\|_X\le\|w\|_W$.
+Let $B:X\to X^*$ be continuous and bounded on bounded sets. Define
+\[
+ D(u,v)=\max\{0,-\ip{Bu-Bv}{u-v}\}.
+\]
+A continuous seminorm $q$ on $X$ is $W$-admissible if every bounded
+sequence in $W$ has a $q$-Cauchy subsequence. Following
+Kasyanov~\cite[Definition 2.7]{K}, we say that $B$ has
+$(X;W)$-semibounded variation if one such $q$ satisfies
+\begin{equation}\label{sv}
+ D(u,v)\le C_R(q(u-v))\qquad(\|u\|_X,\|v\|_X\le R)
+\end{equation}
+for every $R>0$ with a continuous nonnegative function $C_R$ on
+$[0,\infty)$ such that $C_R(0)=0$ and $C_R(t)=o(t)$ at zero.
+
+In the evolution setting of~\cite[Section 6]{K}, $X=L^p(0,T;V)$ and
+$W$ also controls a time derivative. On $W$-balls compactness gives
+a useful estimate by~\cite[Theorem 6.3]{K}. On $X$-balls a function
+can concentrate on a short time interval while retaining a large
+spatial amplitude. Problem~4 of~\cite{K} asks to close the gap between
+a necessary estimate involving the strong spatial norm and a sufficient
+one involving a weaker norm, and to decide the case of nonlocal
+diffusion. We first remove the unknown $q$ in~\eqref{sv}.
+
+\section{A test by weak sequential closure}
+For $E\subset W$, write $[E]$ for the smallest weakly sequentially
+closed subset of $W$ containing $E$. Equivalently, intersect all such
+supersets. This allows repeated passage to weak limits of sequences.
+Taking just one round of limits is not assumed to suffice.
+
+For positive integers $n,m$ define $E_{n,m}$ to consist of the $w\in W$
+for which there are $u,v\in X$ and $t$ satisfying
+\begin{equation}\label{bad}
+ \|u\|_X,\|v\|_X<n,\quad 0<t<1/m,\quad
+ \|u-v-tw\|_X<t,\quad D(u,v)>t/n.
+\end{equation}
+Thus $w$ approximates a rescaled difference for which the defect is
+too large. All four tests are strict.
+
+\begin{theorem}\label{criterion}
+The operator $B$ has $(X;W)$-semibounded variation if and only if
+\begin{equation}\label{crit}
+ \text{for every positive integer $n$ there is an $m$ with }
+ 0\notin[E_{n,m}].
+\end{equation}
+In~\eqref{bad} one may restrict $u,v$ to any dense subset of $X$
+and $t$ to the rationals.
+\end{theorem}
+
+\begin{proof}
+The density assertion follows by continuity and strictness.
+For necessity, rescale $q$ so $q\le\|\cdot\|_X$, adjusting the moduli.
+If $w_i\rightharpoonup0$ in $W$, then $q(w_i)\to0$. Indeed, from
+every subsequence take a $q$-Cauchy subsequence. Weak lower
+semicontinuity of $q$ on $W$ gives
+$q(w_i)\le\liminf_j q(w_i-w_j)$ along it, proving the assertion.
+Thus $q$ is weakly sequentially continuous on $W$. If $q(w)\le1$,
+the distance test gives $q(u-v)<2t$. For sufficiently large $m$,
+\eqref{sv} gives $D(u,v)\le t/n$ whenever $0<t<1/m$ on the ball of
+radius $n$. Hence $[E_{n,m}]\subset\{q\ge1\}$.
+
+Conversely, assume~\eqref{crit}. We first choose $m_n$ so that
+\begin{equation}\label{ball}
+ [E_{n,m_n}]\cap\{w:\|w\|_W\le n\}=\varnothing .
+\end{equation}
+Put $L=n+1$ and take $m$ from~\eqref{crit} at the integer $nL$.
+Set $m_n=Lm$. For every $\|w_0\|_W\le n$ the map
+$w\mapsto(w-w_0)/L$ sends $E_{n,m_n}$ into $E_{nL,m}$.
+Use $Lt$ in place of $t$, since
+\[
+ \|u-v-t(w-w_0)\|_X<t+tn=Lt,\qquad t/n=Lt/(nL).
+\]
+The inverse image of a weakly sequentially closed set under this
+map is weakly sequentially closed. Thus the map also sends the
+first closure into the second. This excludes $w_0$ and proves~\eqref{ball}.
+
+Consequently $F=\bigcup_{n\ge1}[E_{n,m_n}]$ is weakly sequentially
+closed and omits zero. In fact each weakly convergent sequence is
+bounded, and on a bounded ball this union is finite.
+
+We construct an increasing sequence of balanced convex weakly compact
+sets $K_j$ disjoint from $F$. Start with $K_0=\{0\}$. Choose a sequence
+$(f_i)$ dense in the unit ball of $W^*$, possible by separability and
+reflexivity. Given $K_{j-1}$ put
+\[
+ U_{j,k}=\{w:\|w\|_W\le j,\ |f_i(w)|\le1/k\ (1\le i\le k)\}.
+\]
+For some $k=k_j$ we have $(K_{j-1}+U_{j,k})\cap F=\varnothing$.
+Otherwise choose $v_k\in K_{j-1}$ and $w_k\in U_{j,k}$ with
+$v_k+w_k\in F$. The sequence $w_k$ is weakly null by density and
+boundedness. Taking a weakly convergent subsequence of $v_k$ gives
+a point of $K_{j-1}\cap F$, a contradiction. Set
+$K_j=K_{j-1}+U_{j,k_j}$. Both summands are weakly compact, so the
+induction continues.
+
+Write $U=\bigcup_j K_j$ and let $q$ be the Minkowski functional of
+the sum of $U$ and the open unit ball of $X$. This sum is open,
+balanced and convex. Thus $q$ is a continuous seminorm bounded by
+$\|\cdot\|_X$. For a weakly null sequence in $W$ and any
+$\epsilon>0$, divide the sequence by $\epsilon$ and choose $j$ larger
+than the resulting norm bound. Eventually all $k_j$ functional tests
+hold, so the divided sequence lies in $U$. Hence $q$ tends to zero
+on the original sequence. Weak subsequence compactness of bounded
+balls in $W$ now gives admissibility.
+
+If $q(u-v)<t<1/m_n$ and $\|u\|_X,\|v\|_X<n$, there is a $w\in U$
+with $\|u-v-tw\|_X<t$. Since $U$ misses $E_{n,m_n}$ we get $D(u,v)\le t/n$.
+Letting $t$ decrease to $q(u-v)$ gives the same bound with that
+seminorm in place of $t$. For fixed $R$ take arbitrarily large $n>R$.
+The supremum of $D$ on the ball pairs with $q(u-v)\le s$ is therefore
+$o(s)$ and zero at zero. It is finite and nondecreasing by construction
+and boundedness of $B$ on the ball. Denote it by $h(s)$. For $s>0$ the
+continuous majorant $s^{-1}\int_s^{2s}h(y)\,dy$ extends by zero and
+is $o(s)$. This proves~\eqref{sv}.
+\end{proof}
+
+\section{Pointwise tests and their strict separation}
+
+Let $S=(0,T)$, $0<T<\infty$, $1<p<\infty$, $p'=p/(p-1)$.
+Let $V$ be separable reflexive and densely and continuously embedded
+in a Hilbert space $H$, using $H$ as pivot between $V$ and $V^*$.
+Use
+\[
+ X=L^p(S;V),\qquad
+ W=\{u\in X:u'\in L^{p'}(S;V^*)\},\qquad
+ \|u\|_W=\|u\|_X+\|u'\|_{L^{p'}(S;V^*)}.
+\]
+The derivative is distributional. The graph is a closed subspace of
+the product of two separable reflexive spaces, so $W$ has the properties
+used above. Suppose $V$ embeds continuously in a Banach space $Y$ and
+$W$ embeds compactly in $Z=L^p(S;Y)$. Let $b:Y\to Y^*$ be continuous,
+with $\|b(y)\|_{Y^*}\le C(1+\|y\|_Y^{p-1})$, and let $Bu=b\circ u$.
+By~\cite[Lemma 6.1]{K} and the growth bound this defines a continuous
+map $X\to X^*$ bounded on bounded sets.
+
+In this setting Theorem~\ref{criterion} uses only finite integral
+sums to define the sets $E_{n,m}$. Use step functions with values
+in a countable dense subset of $V$ on intervals with endpoints at
+rational multiples of $T$. The pairing on a common subdivision is
+\[
+ \sum_I |I|\,\ip{b(u_I)-b(v_I)}{u_I-v_I}.
+\]
+The distance test still involves $w\in W$, and the closure step is
+an infinite condition.
+
+For a spatial pair $v,w\in V$ set $d=\|v-w\|_V$ and
+$\rho=\max(\|v\|_V,\|w\|_V)$. Put
+$D_b(v,w)=\max(0,-\ip{b(v)-b(w)}{v-w})$.
+Absorbing fixed constants into the modulus, the necessary estimate
+in~\cite[Theorem 6.4, (6.5)]{K} takes the form
+\begin{equation}\label{nec}
+ D_b(v,w)\le \theta(d/\rho)\rho^{p-1}d
+ \qquad\text{for sufficiently large $\rho$}.
+\end{equation}
+The sufficient estimate in~\cite[Theorem 6.5, (6.6)]{K} is
+\begin{equation}\label{suff}
+ D_b(v,w)\le\epsilon(d_Y/\mu)\mu^{p-1}d_Y\qquad(v,w\in Y),
+\end{equation}
+where $d_Y=\|v-w\|_Y$ and $\mu=1+\|v\|_Y+\|w\|_Y$. Both moduli
+tend to zero at zero, and $\epsilon$ is bounded.
+
+\begin{theorem}\label{strict}
+For each $1<p<\infty$, condition~\eqref{nec} is insufficient for
+\eqref{sv} and condition~\eqref{suff} is unnecessary. Both separations
+occur for the same Hilbert triple.
+\end{theorem}
+
+\begin{proof}
+Take $T=1$, $H=Y=\ell^2(\mathbb N_0)$ with coordinate vectors $e_j$,
+and let $V$ have squared norm $\sum_{j\ge0}\lambda_j^2 y_j^2$,
+where $\lambda_0=1$ and $\lambda_j=r_j^2$ with $r_j=4^j$ for $j\ge1$.
+Then $V$ embeds compactly in $Y$, and $W$ embeds compactly in $Z$
+by the compactness theorem recalled in~\cite[Section 6.1]{K}.
+We identify $Y^*$ with $Y$.
+
+\smallskip\noindent
+\emph{A hidden transverse pulse.}
+Let $\phi(x)=\min(1,\max(0,x))$. Take a piecewise linear function
+$\chi$ vanishing off $(3/4,3/2)$, equal to one on $[1,5/4]$ and
+linear on the connecting intervals. Define
+\[
+ b(y)=e_0\sum_{j\ge1}r_j^{p-1}\chi(y_0/r_j)
+                         \phi(\lambda_j y_j/r_j).
+\]
+The sum is locally finite, and at most one summand is nonzero at any
+point, so $b$ is continuous and has the required growth. In a difference
+there are at most two active scales $r$, each at most $4\rho/3$.
+At each scale the size and Lipschitz bounds give
+\[
+ C\min(r^{p-1},r^{p-2}d)\le
+ C_p\rho^{p-1}(d/\rho)^{\min(1,p-1)}
+\]
+when $\rho>0$. For $p<2$ split at $r=d$, and for $p\ge2$ use the
+second bound. Pairing with $v-w$ gives~\eqref{nec}.
+
+Fix $0<\alpha<1/4$. For $r=r_j$ and $\lambda=\lambda_j$, choose
+an interval $I$ of length $r^{-p}$ centered at $1/2$. Let $\psi_j$
+be one on $I$, decrease linearly to zero on the two adjacent intervals
+of the same length, and vanish elsewhere. Set
+\[
+ h_j=(r/\lambda)\psi_j e_j,\qquad
+ u_j=r\mathbf1_I e_0+h_j,\qquad
+ v_j=(1+\alpha)r\mathbf1_I e_0.
+\]
+These functions lie in one fixed $X$-ball, uniformly in $j,\alpha$.
+Though the axial steps need not belong to $W$, the transverse term
+satisfies
+\[
+ \|h_j\|_X^p=1+2/(p+1),\quad
+ \|h'_j\|_{L^{p'}(V^*)}=2^{1/p'}r^2/\lambda^2,\quad
+ \|h_j\|_Z=\|h_j\|_X/\lambda .
+\]
+Thus $h_j$ is bounded in $W$ and tends to zero in $Z$. By reflexivity
+and injectivity of the embedding every weak subsequential limit in
+$W$ is zero, so $h_j\rightharpoonup0$ in $W$.
+
+On $I$ the outputs are $r^{p-1}e_0$ and zero, and off $I$ the
+outputs vanish. Hence $D(u_j,v_j)=\alpha$. For any admissible
+$q\le\|\cdot\|_X$ we have $q(u_j-v_j)\le\alpha+q(h_j)$ and
+$q(h_j)\to0$. Choosing $j$ large for each $\alpha$ gives a cost at
+most $2\alpha$ for a defect $\alpha$, contradicting~\eqref{sv} as
+$\alpha\downarrow0$.
+
+\smallskip\noindent
+\emph{Bounded output with steep ramps.}
+More generally, in the setting of this section the condition
+\begin{equation}\label{sub}
+ \|b(v)\|_{Y^*}=o(\|v\|_V^{p-1})\qquad(\|v\|_V\to\infty)
+\end{equation}
+suffices for the two-sided version of~\eqref{sv} with $q=\|\cdot\|_Z$.
+Indeed, constant functions show that $V$ embeds compactly in $Y$.
+On each $X$-ball the functions $\|b(u(\cdot))\|_{Y^*}^{p'}$ are
+uniformly integrable by the bound
+$C_\eta+\eta\|u(\cdot)\|_V^p$ for arbitrary $\eta>0$. If
+$\|u_i-v_i\|_Z\to0$ on that ball, then $b(u_i)-b(v_i)\to0$ in
+measure. To see this, discard the sets where either $V$-norm exceeds
+$M$, of uniformly small measure as $M\to\infty$. Use uniform continuity
+of $b$ on the compact $Y$-closure of the remaining spatial ball.
+Uniform integrability gives convergence in $L^{p'}(S;Y^*)$. By
+Hölder's inequality the absolute pairing is therefore uniformly
+$o(\|u-v\|_Z)$, with zero pairing at zero distance. The continuous
+majorization in Theorem~\ref{criterion} applies.
+
+In the triple above let $b(y)$ be the radial projection onto the
+closed unit ball of $Y$ of the vector
+\[
+ -\sum_{j\ge1}\phi(j(y_j-1))e_j .
+\]
+The sum is locally finite because $y_j\to0$. This bounded continuous
+map satisfies~\eqref{sub}. But on the pair $e_j,(1+1/j)e_j$ the
+output changes from zero to $-e_j$, giving $D_b=d_Y=1/j$ with
+$\mu=3+1/j$. This violates~\eqref{suff}.
+\end{proof}
+
+\section{Nonlocal diffusion}
+Let $V$ be a real Hilbert space of dimension at least two with Riesz
+map $J$, let $0\ne\ell\in V^*$, and let $a:\R\to[a_0,a_1]$ be
+continuous with $a_0>0$. On $X=L^2(0,T;V)$ consider
+\[
+ (Bu)(x)=a(\ell(u(x)))Ju(x).
+\]
+For $V=H^1_0(\Omega)$ with the Dirichlet inner product and
+$\ell(v)=\int_\Omega\kappa v$ with nonzero $\kappa\in L^2(\Omega)$,
+this is the operator of~\cite[Theorem 7.5(c)]{K}.
+
+\begin{theorem}\label{diffusion}
+For a nonconstant $a$, estimate~\eqref{sv} fails on every positive
+radius ball centered at zero, even if $q$ may be any continuous
+seminorm on $X$. For constant $a$ the operator is monotone.
+\end{theorem}
+\begin{proof}
+Choose $r,s$ with $a(r)>a(s)$, put $A=a(r)$, $B_0=a(s)$ and take
+$e$ along the Riesz representative of $\ell$ with $\ell(e)=1$.
+Let $z$ be a unit vector in $\ker\ell$, so $e\perp z$.
+On an interval of length $\tau t^2$ put
+\[
+ u=z/t+re,\qquad v=(1+t)z/t+se
+\]
+and set both to zero elsewhere. For any $R>0$ choose $0<\tau<R^2$.
+As $t\downarrow0$ both squared norms tend to $\tau$, and
+$\|u-v\|_X=t\sqrt{\tau(1+(r-s)^2\|e\|^2)}$.
+The integrated pairing divided by $\tau$ is
+\begin{align*}
+ &t^2\|e\|^2(Ar-B_0s)(r-s)+(A-B_0(1+t))(1-(1+t))\\
+ &\qquad=-(A-B_0)t+t^2\left(B_0+\|e\|^2(Ar-B_0s)(r-s)\right).
+\end{align*}
+This is at most $-(A-B_0)t/2$ for sufficiently small $t$.
+For every continuous seminorm $q$, the right side of~\eqref{sv}
+is $o(t)$, a contradiction. A positive constant coefficient gives a
+positive multiple of the Riesz map pointwise.
+\end{proof}
+
+This argument uses no compactness of the derivative space.
+It leaves intact the estimate on $W$-balls under the modulus
+assumption of~\cite[Theorem 7.5(c)]{K}.
+
+\begin{thebibliography}{1}
+\bibitem{K} P.~O. Kasyanov, Compact moduli of continuity and
+semibounded variation of nonlinear operators,
+\href{https://arxiv.org/abs/2612.25675v1}{arXiv:2612.25675v1}
+(December 16, 2026).
+\end{thebibliography}
+\end{document}
