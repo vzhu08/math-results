@@ -12,6 +12,37 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Laplacian entropy of connected graphs and trees
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Star minimum](results/laplacian-entropy/README.md) · [Sharp path deficit](results/laplacian-entropy/README.md#the-cost-of-an-extra-leaf)
+
+[Dairyko et al.](https://doi.org/10.1016/j.laa.2017.01.037) conjectured
+that the star minimizes the entropy of the trace-normalized combinatorial
+Laplacian over connected graphs of a given order. Their
+[Conjecture 1.2](https://arxiv.org/pdf/1609.00420#page=2) concerns von
+Neumann entropy and [Conjecture 3.3](https://arxiv.org/pdf/1609.00420#page=7)
+concerns Rényi orders above one. Their Theorem 3.8 proves the order-two case.
+
+[Correia](https://www.tomdco.com/research/dairyko-hogben-lin-graph-entropies)
+proved the star minimum for all connected graphs at orders at least two.
+For lower orders his [statement check](https://github.com/Toolbloxindex/solved-problems/blob/main/research/dairyko-hogben-lin-graph-entropies/verify/lean4/STATEMENT_CHECK.md#L41-L45)
+gives a sufficient condition of at least $(m/(n-1))^{n-1}$ spanning trees,
+where $n$ and $m$ count vertices and edges. It explicitly leaves the general
+case for $1\le\alpha<2$ outside its scope. We believe the new step is
+proving the minimum and uniqueness throughout this interval without a
+spanning-tree hypothesis. Correia also gives counterexamples below one.
+
+For trees, Correia already proved the path maximum in Conjecture 1.3.
+The weak von Neumann ordering also follows from
+[Liu and Tang, Theorem 1.3](https://arxiv.org/pdf/2605.22730v3#page=3)
+by taking a right derivative for the subdivision trees.
+[Mohar](https://users.fmf.uni-lj.si/mohar/Reprints/2007/BM07_LAA422_Mohar_LaplacianCoefficient.pdf) and
+[Ilić](https://arxiv.org/abs/1104.4280) compare Laplacian coefficients by
+tree transformations. We believe the sharp loss per additional leaf is
+new. It follows from a uniform lower bound on the relative determinant
+gain at each merge of two pendant paths. We claim no priority for the
+tree maximum, the integral method or the star minimum at orders at least two.
+
 ### Monomial errors on nonnegative boxes
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Result](results/monomial-envelopes/README.md)

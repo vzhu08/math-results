@@ -6,6 +6,12 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Laplacian entropy of trees](results/laplacian-entropy/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Sharp path deficit per extra leaf](results/laplacian-entropy/README.md#the-cost-of-an-extra-leaf) | [Written proof](results/laplacian-entropy/paper.pdf#page=5) · [Exact tree tests](results/laplacian-entropy/check.py) · [Lean gain inequality](results/laplacian-entropy/AstraLive/Solution.lean) | [Believed novel](PRIOR-WORK.md#laplacian-entropy-of-connected-graphs-and-trees) |
+
 ## [Vertex sampling and graphex convergence](results/graphex-sampling/README.md)
 
 | Result | Evidence | Novelty |

@@ -1,5 +1,26 @@
 # Checking the results
 
+## Laplacian entropy of connected graphs and trees
+
+[The paper](results/laplacian-entropy/paper.pdf) proves the star minimum
+and the sharp deficit from the path. Run these commands in the
+[project directory](results/laplacian-entropy/README.md#verification)
+with Python 3.7 or later and the pinned Lean toolchain.
+
+```console
+python -B degrees.py
+python -B check.py
+lake build Check
+```
+
+[degrees.py](results/laplacian-entropy/degrees.py) is part of the proof
+of Lemma 4. It certifies the residual degree lists by exact arithmetic.
+[check.py](results/laplacian-entropy/check.py) tests the determinant
+inequalities on trees through 13 vertices. The pinned Comparator verified
+[two algebraic steps](results/laplacian-entropy/AstraLive/Solution.lean),
+`AstraLive.degree_slack` and `AstraLive.leaf_gain`. The graph reductions,
+the finite certificate and the entropy arguments remain outside Lean.
+
 ## Monomial errors on nonnegative boxes
 
 [The paper](results/monomial-envelopes/paper.pdf) proves the midpoint
