@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Semibounded variation on evolution spaces](results/evolution-variation/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Two strict separations](results/evolution-variation/README.md#two-strict-separations) | [Written proof](results/evolution-variation/paper.pdf#page=3) · Examples for each $1<p<\infty$ rule out both converses of the pointwise tests. | [Believed novel](PRIOR-WORK.md#separating-the-two-pointwise-tests) |
+| [Nonlocal diffusion](results/evolution-variation/README.md#nonlocal-diffusion) | [Written proof](results/evolution-variation/paper.pdf#page=4) · Only constant coefficients work on Bochner balls. [Lean scalar step](results/evolution-variation/AstraLive/Solution.lean). | [Believed novel](PRIOR-WORK.md#diffusion-on-bochner-balls) |
+
 ## [Random signed sums](results/signed-local-limit/README.md)
 
 | Result | Evidence | Novelty |

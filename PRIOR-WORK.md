@@ -12,6 +12,51 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### An evolution space criterion
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 1](results/evolution-variation/README.md)
+
+[Kasyanov, Problem 4](https://arxiv.org/pdf/2612.25675v1#page=26)
+asks for a characterization for general continuous nonlinearities in
+the evolution setting. [Corollary 6.7](https://arxiv.org/pdf/2612.25675v1#page=20)
+settles the scalar superposition case. Our test uses the weak sequential
+closures of sets of approximate differences with large negative pairings.
+It constructs one admissible seminorm for all radii. We claim novelty
+for this criterion, with no priority claim for the underlying weak
+topology or compactness arguments.
+
+Searches covered semibounded variation, admissible seminorms, Nemytskii
+operators and nonlocal diffusion on Bochner spaces. The
+[reflexivity question](https://the-omega-institute.github.io/trureturing-mdbook/Problems/kasyanov-2026-compact-modulus-reflexivity.html)
+is Problem 1. Our [local splitting result](results/local-monotone-decomposition/README.md)
+answers Problem 3. We found no equivalent solution to Problem 4. The
+source is recent. Two citation searches were rate limited, and separate
+OpenAlex and DataCite checks found no citations.
+
+### Separating the two pointwise tests
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 2](results/evolution-variation/README.md#two-strict-separations)
+
+[Kasyanov, Theorems 6.4 and 6.5](https://arxiv.org/pdf/2612.25675v1#page=19)
+give a necessary estimate in the stronger spatial norm at large scales
+and a sufficient one in the weaker norm at all scales. For every
+$1<p<\infty$ we give two examples on the same triple that rule out
+both converses. Corollary 6.6 assumes uniform continuity on bounded
+sets. The steep ramps in our second example violate this assumption.
+The comparison shares the search limitations above.
+
+### Diffusion on Bochner balls
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 3](results/evolution-variation/README.md#nonlocal-diffusion)
+
+[Kasyanov, Theorem 7.5(c)](https://arxiv.org/pdf/2612.25675v1#page=25)
+gives an estimate on balls with a time derivative bound under a
+modulus assumption. Theorem 6.4 uses time concentration for a necessary
+condition. We use two amplitudes sharing a transverse direction to
+rule out every continuous nonconstant coefficient in the stated class
+on every centered positive-radius Bochner ball, even for an arbitrary
+continuous seminorm. The comparison shares the search limitations above.
+
 ### The last decrease for random signed sums
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 1](results/signed-local-limit/README.md)

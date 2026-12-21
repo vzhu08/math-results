@@ -1,5 +1,16 @@
 # Checking the results
 
+## Semibounded variation on evolution spaces
+
+In the [project directory](results/evolution-variation/README.md#verification)
+run `python -B check.py` with Python 3.7 or later for
+[432 concentration and 432 diffusion examples](results/evolution-variation/check.py).
+Run `lake build Check` for the type and axioms of
+[AstraLive.diffusion_pulse](results/evolution-variation/AstraLive/Solution.lean).
+The pinned Comparator verifies only the scalar inequality on page 5.
+The [paper](results/evolution-variation/paper.pdf) proves the closure test,
+the two strict separations and the classification of scalar diffusion.
+
 ## Random signed sums
 
 From the [project directory](results/signed-local-limit/README.md#verification)
