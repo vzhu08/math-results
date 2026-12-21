@@ -1,0 +1,2 @@
+# Preserve the reviewed TeX archive byte for byte, including its final CRLF.
+paper.tex -text whitespace=trailing-space,cr-at-eol
