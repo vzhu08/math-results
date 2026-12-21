@@ -1,0 +1,297 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\mathrm{loc}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Local monotone decompositions]{Local monotone decompositions of nonlocal diffusion\\ and the sharp quadratic defect threshold}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed
+the arguments, wrote the manuscript and verification examples, and
+reviewed the proofs.}
+\date{December 20, 2026}
+\begin{abstract}
+We answer Kasyanov's Problem 3 negatively. A continuous operator on a
+Hilbert space can have semibounded variation with a rank-one seminorm
+and fail to be a sum of a monotone operator and a weak-to-strong
+continuous operator on every positive-radius ball centered at zero.
+For scalar nonlocal diffusion we give an exact weighted Sobolev
+criterion on a fixed ball and identify the least correction in scalar
+increments. We also determine exactly which small-scale defect bounds
+force a decomposition for Hilbertian compact seminorms.
+\end{abstract}
+\maketitle
+
+\section{The local question}
+Let $X$ be a real Banach space and $B_R$ its closed ball of radius
+$R>0$ centered at zero. As in~\cite{K}, weak-to-strong continuity is
+understood sequentially. A continuous seminorm $p$ is compact if
+every bounded sequence has a $p$-Cauchy subsequence. An operator
+$A:X\to X^*$ has \emph{semibounded variation} if some such $p$ satisfies
+\begin{equation}\label{sbv}
+ \ip{Au-Av}{u-v}\ge-C_R(p(u-v))\qquad(u,v\in B_R)
+\end{equation}
+for each radius $R$. Here $C_R$ is continuous and nonnegative, with
+$C_R(t)=o(t)$ at zero. Following Kasyanov~\cite[Definitions 2.6--2.9]{K}, we ask
+for a decomposition $A=M+K$ on $B_R$ where $M$ is monotone there
+and $K$ has a compact modulus of continuity. The latter means
+\begin{equation}\label{cm}
+ |\ip{Ku-Kv}{w}|\le \omega_R(q(u-v))q(w)
+ \qquad(u,v\in B_R,\ w\in X)
+\end{equation}
+for a compact seminorm $q$ and a nondecreasing function $\omega_R$
+vanishing continuously at zero. The splitting may depend on $R$.
+The corrections we construct satisfy \eqref{cm} on all bounded balls.
+
+Problem 3 in \cite[Section 8]{K} asks whether radial continuity and
+\eqref{sbv} on a reflexive space always suffice. Global failure was
+known from \cite[Theorem 5.7]{K}, and Example 5.9 there treats a
+discontinuous operator. The obstruction below works on bounded balls
+and with norm continuity, which implies radial continuity.
+
+\begin{theorem}\label{negative}
+On every infinite-dimensional real Hilbert space there is a continuous
+operator satisfying \eqref{sbv} with a rank-one seminorm and
+$C_R(t)=c_R t^{3/2}$ which admits no such splitting on any $B_R$.
+This holds even if $K$ need only take weakly convergent sequences
+to norm convergent sequences with the corresponding limit.
+\end{theorem}
+
+We prove the theorem within the diffusion family from
+\cite[Section 5.3]{K}. A sharp criterion for this family is given
+first. We then construct counterexamples for every admissible defect
+whose ratio to $t^2$ tends to infinity.
+
+\section{A weighted energy on a closed ball}
+Identify an infinite-dimensional real Hilbert space with its dual.
+Fix a unit vector $e$, write $u=te+x$ with $x\perp e$, and put
+\[
+ A(te+x)=a(t)(te+x),\qquad
+ a:\R\to[a_0,a_1]\ \text{continuous},\quad 0<a_0\le a_1<\infty.
+\]
+This is (5.3) of \cite{K} after absorbing the norm of the defining
+functional into $a$. In the Chipot--Lovat model~\cite{CL}, one may take
+$X=H^1_0(\Omega)$ with the gradient inner product and use the Riesz
+representative of a nonzero averaging functional. In dual coordinates
+the resulting operator is $-a(\ell(u))\Delta u$ with normalized $\ell$.
+
+\begin{theorem}\label{criterion}
+On $B_R$ the following are equivalent.
+\begin{enumerate}
+\item $A=M+K$ there with $M$ monotone on $B_R$ and $K$ satisfying
+\eqref{cm}.
+\item Such a decomposition exists with $K$ weak-to-strong continuous
+on $B_R$.
+\item $a\in H^1_{\loc}(-R,R)$ and
+\begin{equation}\label{weight}
+ \int_{-R}^R(R^2-t^2)|a'(t)|^2\,dt<\infty .
+\end{equation}
+\end{enumerate}
+For any decomposition in the second assertion, put
+$h(t)=\ip{M(te)}e$. For $-R\le s<t\le R$,
+\begin{equation}\label{least}
+ h(t)-h(s)\ \ge\ \int_s^t\frac{(R^2-v^2)|a'(v)|^2}{4a(v)}\,dv .
+\end{equation}
+A single rank-one correction attains equality for all $s,t$ when
+\eqref{weight} and the local Sobolev condition hold.
+\end{theorem}
+
+\begin{proof}
+A compact seminorm sends weakly null sequences to zero. Indeed, on any
+$q$-Cauchy subsequence $(z_i)$, weak lower semicontinuity gives
+$q(z_i)\le\liminf_j q(z_i-z_j)$, so $q(z_i)\to0$. Apply this to
+subsequences of the original bounded sequence. Now \eqref{cm} and
+$q(w)\le C\|w\|$ give the first implication.
+
+Suppose the second assertion holds. Write $r(t)=\sqrt{R^2-t^2}$.
+The function $h$ is continuous and nondecreasing on $[-R,R]$.
+Take an orthonormal sequence $(e_j)$ in $e^\perp$. Compare the points
+$te+u e_j$ and $se+c e_j$ with $|u|\le r(t)$ and $|c|\le r(s)$.
+As $j\to\infty$, the two $K$ values converge in norm to $K(te)$ and
+$K(se)$, while $e_j$ tends weakly to zero. Monotonicity of $M$ gives
+\begin{equation}\label{fibre}
+ (h(t)-h(s))(t-s)+(a(t)u-a(s)c)(u-c)\ge0 .
+\end{equation}
+Whenever the choice $u=(a(t)+a(s))c/(2a(t))$ is allowed, this yields
+\begin{equation}\label{increment}
+ (h(t)-h(s))(t-s)\ge\frac{c^2(a(t)-a(s))^2}{4a(t)} .
+\end{equation}
+
+On a closed interval $I=[b,d]\subset(-R,R)$ of positive length,
+take $c=(a_0/a_1)\min_I r>0$. This works simultaneously for all
+$s,t\in I$. Summing \eqref{increment} after division by $t-s$ over
+successive points of any partition $\mathcal P$ gives
+\[
+ \sum_{[s,t]\in\mathcal P}\frac{(a(t)-a(s))^2}{t-s}
+ \le \frac{4a_1}{c^2}(h(d)-h(b)).
+\]
+The left side is the squared $L^2$ norm of the derivative of the
+piecewise linear interpolant. As the mesh tends to zero the interpolants
+converge uniformly to $a$. Weak compactness in $H^1(I)$ now gives
+$a\in H^1(I)$.
+
+At almost every interior $s$, both $a$ and $h$ are differentiable.
+For any $0<c<r(s)$ our choice of $u$ is admissible for $t$ sufficiently
+close to $s$. Divide \eqref{increment} by $(t-s)^2$, let $t\downarrow s$
+and then $c\uparrow r(s)$. This gives
+$h'(s)\ge r(s)^2|a'(s)|^2/(4a(s))$. A nondecreasing function dominates
+the integral of its derivative in increments, so \eqref{least} follows,
+including the endpoints by limits. The upper bound on $a$ gives
+\eqref{weight}.
+
+Conversely let $h$ be a primitive of the integrand in \eqref{least}
+on $[-R,R]$. Define
+\[
+ K(te+x)=(ta(t)-h(t))e,\qquad
+ M(te+x)=h(t)e+a(t)x .
+\]
+Extend the scalar coefficient of $K$ constantly at both ends. Its
+ordinary modulus gives \eqref{cm} with $q(te+x)=|t|$. Along a segment
+in the open ball of direction $de+y$, $y\perp e$, with $d\ne0$,
+the pairing of $M$ with the direction is absolutely continuous.
+Its derivative almost everywhere is
+\[
+ h'(t)d^2+a(t)\|y\|^2+a'(t)d\ip{x}y
+ \ge h'(t)d^2-\frac{|a'(t)|^2d^2\|x\|^2}{4a(t)}\ge0.
+\]
+The case $d=0$ follows from $a(t)>0$. Integration and continuity
+up to the closed ball prove monotonicity and attain \eqref{least}.
+\end{proof}
+
+\begin{corollary}\label{global}
+The operator $A$ splits on every $B_R$ if and only if
+$a\in H^1_{\loc}(\R)$. The same criterion holds if, for each $R$,
+both summands must be defined on the whole space, with $M$ monotone
+everywhere and $M+K=A$ required only on $B_R$.
+\end{corollary}
+\begin{proof}
+The local equivalence follows by varying $R$. For the extension, fix
+$R$ and choose a primitive $h$ on $\R$ with
+$h'=R^2|a'|^2/(4a)$. Keep $K(te+x)=(ta(t)-h(t))e$ on the entire
+space. With $P_R$ the metric projection onto the radius-$R$ ball of
+$e^\perp$, take
+\[
+ M(te+x)=h(t)e+a_1 x+(a(t)-a_1)P_R x .
+\]
+This gives equality on $B_R$. On any line in direction $de+y$,
+the scalar function $\ip{P_R x}y$ is Lipschitz with constant
+$\|y\|^2$ in the line parameter. Thus the terms in the derivative
+from motion in $x$ contribute at least $a(t)\|y\|^2$, as
+$a(t)-a_1\le0$. For $d\ne0$ the other terms are
+$h'(t)d^2+a'(t)d\ip{P_R x}y$. The preceding square completion applies
+since $\|P_R x\|\le R$. Again $d=0$ is immediate.
+\end{proof}
+
+A single splitting on the whole space is a different condition.
+For nonconstant $a$ it fails by \cite[Theorem 5.7(b)]{K}. Indeed,
+\eqref{increment} would then hold with arbitrarily large $c$ for
+fixed $s,t$ with $a(s)\ne a(t)$.
+
+\section{Which defects force a splitting?}
+Call a compact seminorm Hilbertian if $p(w)=\|Tw\|$ for a compact
+linear map $T$ into a Hilbert space. A quadratic bound in \eqref{sbv}
+can be removed by adding a multiple of $T^*T$ to $A$, as in
+\cite[Proposition 4.8(b)]{K}. We give the exact small-scale condition
+for this implication to hold universally.
+
+\begin{theorem}\label{dichotomy}
+Let $C:[0,\infty)\to[0,\infty)$ be continuous with $C(t)=o(t)$
+at zero and let $L=\liminf_{t\downarrow0} C(t)/t^2$.
+\begin{enumerate}
+\item If $L<\infty$ and on $B_R$ the inequality
+\[
+ \ip{Au-Av}{u-v}\ge -c_R C(p(u-v))
+\]
+holds whenever $0\le p(u-v)\le\delta_R$, for a seminorm $p$ and constants $c_R\ge0$, $\delta_R>0$, then it holds on the whole ball with $C(t)$ replaced
+by $Lt^2$. For Hilbertian $p$ a decomposition follows.
+\item If $L=\infty$, on every infinite-dimensional real Hilbert
+space there is a continuous diffusion operator as above with
+semibounded variation satisfying this small-scale bound for each $R$
+with $p(te+x)=|t|$. It admits no decomposition even as in the second
+assertion of Theorem~\ref{criterion} on any $B_R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the first case let $P=p(u-v)>0$ and choose $t_j\downarrow0$ with
+$C(t_j)/t_j^2\to L$. Divide the segment from $v$ to $u$ into
+$\lfloor P/t_j\rfloor$ pieces of $p$-length $t_j$ and a possible
+remainder of length $\eta_j<t_j$. For each piece of positive length
+$b$, multiply the pairing inequality by $P/b$. Summing telescopes
+against the common direction $u-v$. Hence for large $j$,
+\[
+ \ip{Au-Av}{u-v}\ge
+ -c_R\left(P^2\frac{C(t_j)}{t_j^2}
+ +P\frac{C(\eta_j)}{\eta_j}\right),
+\]
+omitting the last term for zero remainder. Take the limit.
+The case $P=0$ is part of the hypothesis. For $p=\|T\cdot\|$ take
+$M=A+c_R L T^*T$ on the ball. The negative of the added term satisfies
+\eqref{cm} by Cauchy's inequality.
+
+Now let $L=\infty$. Choose $\delta_0>0$ with $C>0$ on $(0,\delta_0]$.
+For each $j\ge1$ choose $0<\delta_j<\delta_0$ so that
+$\sqrt{C(b)}\ge2^j b$ for $0<b\le\delta_j$. Tile
+$I_j=[2^{-j-1},2^{-j}]$ with equal triangular tents of slopes
+$\pm2^j$, vanishing at the endpoints of each tile. Choose the number
+of tiles large enough that the common height does not exceed
+\[
+ \min\left\{2^{-j},\ \min_{\delta_j\le b\le\delta_0}\sqrt{C(b)}\right\}.
+\]
+Let $a$ be one plus these tents, equal to one elsewhere.
+Then $1\le a\le2$ and $a$ is continuous, including at zero.
+If $b=|t-s|\le\delta_0$ and the two values differ, consider the
+tent with the larger value. Within this tent the difference is at
+most $2^j b$. If the other point is outside it, a zero endpoint of
+the tent is within distance $b$, giving the same bound.
+The difference is also at most the height, so
+\begin{equation}\label{mod}
+ |a(t)-a(s)|^2\le C(|t-s|).
+\end{equation}
+But $\int_{I_j}|a'|^2=2^{j-1}$, ruling out $H^1$ on any neighborhood
+of zero. Theorem~\ref{criterion} excludes all the splittings claimed.
+
+Finally, for $u,v\in B_R$ with scalar coordinates $t,s$ we have
+\begin{align*}
+ \ip{Au-Av}{u-v}
+ &\ge a_0\|u-v\|^2-R|a(t)-a(s)|\|u-v\|\\
+ &\ge -\frac{R^2}{4a_0}|a(t)-a(s)|^2 .
+\end{align*}
+This yields the small-scale bound. For \eqref{sbv} on all pairs take
+$C_R(b)=R^2\omega(b)^2/(4a_0)$, where $\omega$ is the ordinary
+modulus of $a$ on $[-R,R]$. It is continuous by subadditivity and
+continuity at zero. By \eqref{mod},
+$\omega(b)^2\le\sup_{0\le t\le b} C(t)=o(b)$ as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+Take $C(t)=t^{3/2}$ in Theorem~\ref{dichotomy}. For $t\ge\delta_0$
+the difference of coefficient values is at most one, so enlarging
+$c_R$ yields the asserted power bound on all pairs.
+\end{proof}
+
+The same construction works for every power strictly between one
+and two. It also covers, for example, $C(t)=t^2\log(e+1/t)$ for
+$t>0$, extended by zero. Thus even this logarithmic relaxation of
+the quadratic bound permits failure.
+
+\begin{thebibliography}{9}
+\bibitem{CL} M.~Chipot and B.~Lovat, Some remarks on non local elliptic
+and parabolic problems, \emph{Nonlinear Anal.} \textbf{30} (1997),
+4619--4627.
+\bibitem{K} P.~O. Kasyanov, Compact moduli of continuity and
+semibounded variation of nonlinear operators,
+\href{https://arxiv.org/abs/2612.25675v1}{arXiv:2612.25675v1}
+(December 16, 2026).
+\end{thebibliography}
+\end{document}
