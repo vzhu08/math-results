@@ -1,5 +1,19 @@
 # Checking the results
 
+## Distinct cycle lengths and higher caps
+
+Run `python -B check.py` with Python 3.7 or later in the
+[project directory](results/distinct-cycles/README.md#verification).
+The [integer certificate](results/distinct-cycles/check.py) supplies
+the comparisons through 8,000 and the initial coefficient bounds
+in [Theorem 1](results/distinct-cycles/paper.pdf#page=3).
+The written estimates cover the tail. The pinned Comparator verified
+only [the final sign implication](results/distinct-cycles/AstraLive/Solution.lean)
+`AstraLive.parity_sign` from its four bounds for sizes at least 8,001.
+Run `lake build Check` to inspect its type and axioms.
+The [limits and oscillations](results/distinct-cycles/README.md#when-repeated-lengths-are-allowed)
+for higher caps have a separate written proof.
+
 ## Laplacian entropy of connected graphs and trees
 
 [The paper](results/laplacian-entropy/paper.pdf) proves the star minimum

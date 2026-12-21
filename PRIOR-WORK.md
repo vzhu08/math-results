@@ -12,6 +12,24 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Oscillations under higher cycle caps
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Scaled limits and signs](results/distinct-cycles/README.md#when-repeated-lengths-are-allowed)
+
+[Knopfmacher and Warlimont, Lemma 2 and Theorem 3](https://www.academia.edu/64777810/Counting_permutations_and_polynomials_with_a_restricted_factorization_pattern)
+give the generating function and the limiting probability for each
+fixed bound on the number of cycles of a given length. For distinct
+lengths [Flajolet et al.](https://arxiv.org/pdf/math/0606370#page=16)
+give a more detailed expansion. The withdrawn
+[Zeng announcement](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7380519)
+also concerns distinct lengths. Its full scope could not be checked.
+
+Allowing up to $m-1$ cycles of each length, we believe the scaled
+first-difference limit on each residue class and the two opposite
+eventual signs for every fixed $m\ge3$ are new. The argument
+establishes increases in class two and decreases in class zero modulo
+$m$. It gives no uniform onset or assertion of nonvanishing in every class.
+
 ### Laplacian entropy of connected graphs and trees
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Star minimum](results/laplacian-entropy/README.md) · [Sharp path deficit](results/laplacian-entropy/README.md#the-cost-of-an-extra-leaf)
@@ -933,6 +951,26 @@ For Erdős 28 we believe the proposed upper bound $C\log n/(\log\log n)^2$ with 
 We believe the extension to independently chosen folding signs is new. The seven-letter regular construction was announced by [Cora and Jeffrey Shallit](https://arxiv.org/pdf/2612.10148v2#page=8). [Blake Stone](https://github.com/blakestone-x/math/blob/3db429c650ceb1102d8e09b7d6909ab5815d7883/Shallit-Hankel/extensions/README.md) gave an earlier proof for that case. The unrestricted minimum remains open here.
 
 ## Prior results and corrections
+
+### Distinct cycle lengths after thirty
+
+**Known in part** · 2026-12-20 · [Independent threshold proof](results/distinct-cycles/README.md)
+
+[TheoremDB P2540](https://theoremdb.org/statements/P2540/) asks when
+the probability of distinct cycle lengths in a uniform permutation
+begins to decrease permanently. Its 24 July 2026 snapshot records exact
+comparisons through 5,000. [OEIS A007838](https://oeis.org/A007838)
+counts the permutations. [Flajolet et al., Proposition 1](https://arxiv.org/pdf/math/0606370#page=16)
+give a full asymptotic expansion. It implies eventual decrease without
+an explicit cutoff.
+
+[X. Zeng, SSRN 7380519](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7380519)
+announced the same threshold on 31 August 2026. SSRN lists that
+preprint as withdrawn. Its text was unavailable for comparison. We
+make no claim of first announcement or of method priority over Zeng.
+The independent proof here combines an integer certificate through
+8,000 with explicit bounds on even and odd coefficient sums for the
+remaining tail.
 
 ### Zero-boundary uniqueness
 

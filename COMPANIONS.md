@@ -6,6 +6,12 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Cycle multiplicities in permutations](results/distinct-cycles/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Oscillations under every higher cap](results/distinct-cycles/README.md#when-repeated-lengths-are-allowed) | [Written proof](results/distinct-cycles/paper.pdf#page=3) · Scaled limits for first differences and opposite eventual signs in two classes for each fixed cap of at least two. | [Believed novel](PRIOR-WORK.md#oscillations-under-higher-cycle-caps) |
+
 ## [Laplacian entropy of trees](results/laplacian-entropy/README.md)
 
 | Result | Evidence | Novelty |
