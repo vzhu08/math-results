@@ -1,0 +1,465 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\st}{K_{1,n-1}}
+\newcommand{\dlog}{\mathcal D}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Minimum graph entropy and a path stability bound]{Minimum Laplacian entropy of connected graphs\\ and a sharp stability bound for paths}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed
+the proofs, wrote the manuscript and verification programs, and reviewed
+the arguments. The finite part of Lemma~\ref{deg} uses exact computation.}
+\date{December 20, 2026}
+\begin{abstract}
+Among connected simple graphs of a given order the star uniquely minimizes
+the von Neumann entropy of the trace-normalized Laplacian and its
+R\'enyi entropy of every order greater than one. We prove the remaining
+range from one up to two by eliminating vertices in degree order. A
+Schur complement estimate reduces the spectral comparison to a scalar
+inequality on pairs of degrees. On trees we also determine the best
+linear lower bound for the entropy deficit from the path in terms of
+the number of additional leaves. The bound holds pointwise for log
+determinants and is attained by a tree with three arms.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $G$ be a finite, connected, simple undirected graph with $n\ge2$
+vertices and $m$ edges. Its combinatorial Laplacian is $L=D_G-A_G$,
+the degree matrix minus the adjacency matrix. Write $\rho=L/(2m)$, and put
+\[
+ S(G)=-\tr(\rho\log_2\rho),\qquad
+ H_\alpha(G)=\frac{\log_2\tr(\rho^\alpha)}{1-\alpha}
+ \quad(0<\alpha\ne1).
+\]
+We use $0\log 0=0$, $H_1=S$ and natural logarithms elsewhere.
+The positive Laplacian eigenvalues of the star $\st$ are $n$ and
+$n-2$ copies of $1$.
+
+\begin{theorem}\label{min}
+For every real $\alpha\ge1$,
+$H_\alpha(G)\ge H_\alpha(\st)$, with equality only for the star
+up to isomorphism. In particular
+\[
+ S(G)\ge\log_2(2n-2)-\frac{n}{2n-2}\log_2 n .
+\]
+\end{theorem}
+
+Dairyko et al.~\cite{D} posed the two assertions in Conjectures 1.2
+and 3.3, proved the order-two case and showed that adding an edge can
+reduce $S$. Thus the tree minimum alone does not settle the problem.
+Correia~\cite{C} proved the minimum for $\alpha\ge2$ and for graphs
+having at least $(m/(n-1))^{n-1}$ spanning trees. The remaining issue is to handle
+$1\le\alpha<2$ without a restriction on the graph. Our proof covers
+this range by comparing a logarithmic cost on edges with the cost of
+the star after accounting for the change of trace.
+
+Our second result quantifies the tree maximum in Conjecture 1.3 of
+\cite{D}. Let $P=P_n$ be the path and let $B=B_n$ be the tree formed
+by three paths of lengths $1,1,n-3$ with one common endpoint.
+Put $Z_G(x)=\det(I+xL_G)$.
+
+\begin{theorem}\label{path}
+If $T$ is a tree of order $n\ge4$ with $\ell$ leaves, then for every $x>0$
+\begin{equation}\label{leaf}
+ \log\frac{Z_P(x)}{Z_T(x)}
+ \ge(\ell-2)\log\frac{Z_P(x)}{Z_B(x)}.
+\end{equation}
+Consequently
+\begin{equation}\label{entropy}
+ S(P)-S(T)\ge(\ell-2)\bigl(S(P)-S(B)\bigr).
+\end{equation}
+In either inequality equality holds precisely for $P$ and $B$. The same
+bound as in \eqref{entropy} holds with $S$ replaced by
+$\tr L^\alpha$ for $0<\alpha<1$ or by $-\tr L^\alpha$ for $1<\alpha<2$.
+\end{theorem}
+
+The coefficient in \eqref{entropy} is optimal since $B$ has three leaves.
+Tree comparisons via Laplacian coefficients, including the role of
+brooms, appear in Mohar~\cite{M} and Ili\'c~\cite{I}. Correia~\cite{C}
+obtained the entropy maximum by a determinant integral. The weak maximum
+also follows by applying Liu and Tang~\cite[Theorem 1.3]{LT} to the
+subdivision tree and taking the right derivative of adjacency energy
+at exponent two. Indeed the nonzero subdivision eigenvalues are
+$\pm\sqrt{\lambda_i(L_T)}$ by the bipartite incidence representation,
+and the energies agree at two. Our refinement is a lower bound on the
+\emph{relative} gain at each merge of two pendant paths.
+
+\section{From determinants to edge costs}
+We use the following integral rule. Let $\dlog$ be a finite signed
+combination of point masses at $y\ge0$, and use $\dlog f$ for its
+action on $f$. Suppose $\dlog y=0$ and
+$g(x)=\dlog\log(1+xy)\ge0$ for $x>0$. Then
+\begin{equation}\label{int}
+ \int_0^\infty g(x)\frac{dx}{x^2}=-\dlog(y\log y).
+\end{equation}
+Indeed $g(x)=O(x^2)$ at zero and grows at most logarithmically.
+Integration by parts up to $R$ gives
+$-g(R)/R-\dlog(y\log(1+Ry))$. Let $R\to\infty$ and cancel
+$(\log R)\dlog y$. Likewise the integral with weight $x^{-1-\alpha}$
+equals $c_\alpha\dlog(y^\alpha)$ for $0<\alpha<2$, $\alpha\ne1$.
+For $\alpha<1$ integrate each logarithm separately and scale by $y$.
+For $\alpha>1$ first subtract $xy$ in each summand. The resulting
+scalar integral at $y=1$ converges and has sign $\operatorname{sgn}(1-\alpha)$.
+In particular, if $g$ is positive somewhere, all these comparisons
+are strict.
+
+\begin{lemma}\label{pivot}
+On each edge write $a\le b$ for the endpoint degrees. For $f(y)=y\log y$
+or $f(y)=y^\alpha$ with $1<\alpha\le2$,
+\begin{equation}\label{edge}
+ \tr f(L)\le\sum_{E(G)}
+ \left(\frac{f(a)}a+\frac{f(b+1)-f(1)}b\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Order the vertices by nonincreasing original degree, breaking ties
+arbitrarily. In $tI+L$, $t>0$, take successive trailing principal
+submatrices. At a vertex of degree $d$ with $k$ later neighbors, let
+$w$ indicate these neighbors and $C$ be the next trailing submatrix.
+The ratio of successive determinants is $t+d-w^\top C^{-1}w$.
+The induced Laplacian on the later vertices is positive semidefinite.
+In addition to it, $C$ contains $tI$ and a diagonal counting edges
+back to discarded vertices, including the current vertex. Thus
+$C\succeq tI+\operatorname{diag}(w)$ and the ratio is at least
+$t+d-k/(t+1)$. For the last vertex the ratio is simply $t+d$.
+
+By concavity in $k$ the logarithm of this bound is at least
+\[
+ (1-k/d)\log(t+d)
+ + (k/d)\bigl(\log t+\log(t+d+1)-\log(t+1)\bigr).
+\]
+Sum, subtract $n\log t$ and set $x=1/t$. At each vertex the comparison
+measure for the right side has first moment
+$(1-k/d)d+(k/d)((d+1)-1)=d$. Subtract this measure from the spectrum
+and apply \eqref{int} and its power version. Each edge contributes
+one later neighbor at the endpoint of degree $b$ and one earlier
+neighbor at the endpoint of degree $a$. This gives \eqref{edge},
+including $\alpha=2$ by continuity.
+\end{proof}
+
+\section{A degree inequality for graphs with cycles}
+Write $N=n-1$, $s=m-N$, $\mu=m/N$ and $K=n/N$.
+The following estimate absorbs the cost of increasing the trace.
+\begin{lemma}\label{deg}
+For $s\ge1$ and $a,b$ as in Lemma~\ref{pivot},
+\begin{equation}\label{W}
+ W=\sum_{E(G)}\bigl(\log a+(1+1/b)\log(b+1)\bigr)
+ < m(K\log n+2\log\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $F(b)=(b+1)^{1+1/b}-b$ and
+$\phi(b)=(1+1/b)\log(b+1)-\log b$. On $b\ge1$,
+$\phi'(b)=-\log(b+1)/b^2<0$ and $F$ is increasing.
+Indeed, $u=\log(1+b)/b$ satisfies $u\le\log 2$ by concavity and
+$u\le1/\sqrt{1+b}$ by $2\sinh(v/2)\ge v$ at $v=\log(1+b)$.
+Then $1-e^u(1-u)=\int_0^u te^t\,dt\le u^2\le1/(1+b)$,
+so $F'(b)=(1+1/b)e^u(1-u)-1\ge0$.
+
+By concavity of the logarithm, it suffices to prove
+\begin{equation}\label{jensen}
+ A+F(N)\sum_{E(G)}a<
+ \frac{m^3}{N}\left(1+\frac{F(N)}{N}\right),\qquad
+ A=\sum_{E(G)}ab .
+\end{equation}
+Indeed the left side dominates $\sum a(b+F(b))$, and the right side
+equals $m n^K\mu^2$.
+
+\smallskip\noindent\textit{The product term.}
+Put $e_i=d_i-1$ for the degrees $d_i$, and
+\[
+ M=\sum_i e_i=N-1+2s,\qquad D=\max e_i,\qquad H=M-D.
+\]
+Expanding the product and bounding $\sum_{ij\in E}e_i e_j$ by the sum
+over all unordered pairs gives
+\begin{align}
+ A &\le m+M+(M^2+U)/2, \label{A}\\
+ U &=\min\{DM,D^2+H^2,(N-1)^2+(N-1)s+2s^2/N\} .\notag
+\end{align}
+Here each entry bounds $\sum_i e_i^2$. For the last one we recall
+de Caen's bound~\cite{DC}. Put $z_i=d_i-2m/n$.
+Then $\sum_{ij\in E}(z_i+z_j)=\sum z_i^2$.
+Write the left side as the inner product over all pairs of $z_i+z_j$
+with $\mathbf1_{ij\in E}-m/\binom n2$. The two squared norms are
+$(n-2)\sum z_i^2$ and $m(1-m/\binom n2)$. Cauchy's inequality thus
+bounds $\sum z_i^2$ by $(n-2)m(1-m/\binom n2)$. Substitution gives
+the last entry.
+
+Write $Q=6m^3-6NA$. Using the last and first entries of $U$ in turn
+in \eqref{A} and expanding gives
+\[
+ Q\ge 3NMs+6s^2(s-1),\qquad
+ Q\ge 3NMH-6NMs+6s^2(N+s).
+\]
+Adding twice the first bound to the second yields
+\begin{equation}\label{slack}
+ m^3/N-A\ge MH/6 .
+\end{equation}
+
+\smallskip\noindent\textit{The smaller degrees.}
+Extend the edges incident to a vertex of maximum degree to a spanning
+tree rooted at that vertex. Each tree edge contributes at most the
+child's $e_i$ to $\sum(a-1)$, hence at most $H$ in total. The other $s$
+edges avoid the root. Since $\min(e_i,e_j)^2\le e_i e_j$, summing over
+all nonroot pairs and using Cauchy's inequality gives
+\begin{equation}\label{small}
+ \sum a\le m+H(1+\sqrt{s/2}).
+\end{equation}
+Since $H\ge2s$ and $m^3/N^2\ge m$, \eqref{slack} and \eqref{small}
+prove \eqref{jensen} whenever
+\begin{equation}\label{fast}
+ M>6F(N)(1+\sqrt{s/2}).
+\end{equation}
+
+\smallskip\noindent\textit{Range reduction.}
+For $N\ge256$, writing $z=\sqrt{s/2}$, we have
+\[
+ \frac M{1+z}=4(1+z)+\frac{N+3}{1+z}-8
+ \ge4\sqrt{N+3}-8\ge\tfrac72\sqrt N .
+\]
+Also $\log(N+1)\le(2/5)\sqrt N$ by differentiation and $\log257<6$.
+Using $e^u\le1/(1-u)$ gives
+\[
+ F(N)\le1+\frac{(N+1)\log(N+1)}{N-\log(N+1)}
+ \le1+\tfrac54\log(N+1)\le\tfrac9{16}\sqrt N .
+\]
+This proves \eqref{fast}. For $N\le255$, we have $F(N)\le F(255)<7$
+since $262^{255}>256^{256}$. If $s\ge300$, then
+$2s/(1+\sqrt{s/2})>42$ by monotonicity, again giving \eqref{fast}.
+
+\smallskip\noindent\textit{Finite part.}
+For the remaining $2\le N\le255$ and $1\le s\le299$ we use
+\eqref{fast}, then \eqref{jensen} with \eqref{A} and \eqref{small}.
+For the surviving triples $(N,s,D)$ we use a second estimate directly
+on the logarithms. With $\Delta=D+1$ it is
+\begin{equation}\label{seq}
+ W\le\sum_i\bigl(d_i\log d_i+(d_i-1)\phi(d_i)\bigr)
+ +\phi(\Delta)+s\bigl(\phi(2)-2\phi(\Delta)\bigr).
+\end{equation}
+Indeed $W=\sum d_i\log d_i+\sum_{E(G)}\phi(b)$. On tree edges,
+$\phi(b)$ is at most the parent's value. Counting children gives the
+terms with $d_i-1$ and one extra root term, less the values at the
+$2s$ incidences outside the tree. Each subtracted value is at least
+$\phi(\Delta)$. Each remaining edge has both degrees at least two,
+so contributes at most $\phi(2)$.
+
+The exact calculation in the appendix tests \eqref{seq} against the
+right side of \eqref{W} on every remaining degree list satisfying two
+necessary prefix bounds. The certified difference exceeds $0.047$ in
+every test. This proves \eqref{W}.
+\end{proof}
+
+\section{Proof of the minimum}
+\begin{proof}[Proof of Theorem~\ref{min}]
+For $s\ge1$, Lemmas~\ref{pivot} and \ref{deg} give
+$\tr(L\log L)<m(K\log n+2\log\mu)$. Since
+\[
+ (\log 2) S(G)=\log(2m)-\frac{\tr(L\log L)}{2m},
+\]
+this proves the strict comparison at one.
+
+For $p=\alpha-1\in(0,1]$, put $c=(n^p-1)/\log n$ and
+$J=2+K(n^p-1)=(n^{1+p}+n-2)/N$. The chord of $e^{pt}$ on
+$[0,\log n]$ gives $y^p\le1+c\log y$ for $1\le y\le n$. Thus
+\[
+ \frac{\tr L^{1+p}}m
+ \le\frac1m\sum_{E(G)}\left(a^p+(1+1/b)(b+1)^p-1/b\right)
+ \le 2+c W/m < J+2c\log\mu \le J\mu^p .
+\]
+The last step uses $2c/p\le1+n^p\le J$ by integrating the same
+chord, and $1+p\log\mu\le\mu^p$. Division by $(2m)^{1+p}$ after
+multiplication by $m$ gives a strictly smaller normalized power sum
+than for the star, hence strictly larger entropy.
+
+For $s=0$, $G$ is a tree. Its $Z_G(x)$ counts matchings of the tree
+obtained by subdividing each edge once, with weight $x$ per matched
+edge. Indeed $L$ is a signed incidence matrix times its transpose.
+By Cauchy--Binet the coefficient of $x^k$ sums squares of its
+$k$-row, $k$-column minors. Each nonzero determinant term corresponds
+to a perfect matching of the selected rows and columns in the subdivision.
+There is at most one because a forest has no alternating cycle.
+
+Fix $k$ original edges. Matchings covering precisely their midpoint
+vertices number $\prod_j(1+k_j)$, where $k_j$ are the edge counts in
+their nontrivial components. In each component choose the unique
+uncovered original vertex and match each edge to its endpoint farther
+from it. The product is at least $1+k$, with equality for all choices
+in the star. Any other tree has two disjoint edges, giving strictness
+already at $k=2$. Therefore $Z_G(x)>Z_{\st}(x)$ for every $x>0$
+unless $G$ is a star. Apply \eqref{int} and its power version.
+At order two use $[x^2] Z_G=((\tr L)^2-\tr L^2)/2$.
+
+Finally let $\alpha>2$. The $N$ positive eigenvalues $y_i$ of $L/\mu$
+sum to $2N$ and satisfy $y_i\le n$ since the complement Laplacian is
+positive semidefinite. For $f(y)=y^\alpha$ the ratio
+\[
+ \frac{f(y)-f(1)-f'(1)(y-1)}{(y-1)^2}
+ =\int_0^1(1-t)f''(1+t(y-1))\,dt
+\]
+extends continuously and is increasing. Replacing it by its value at
+$n$ gives a quadratic majorant with positive leading coefficient and
+equality at both star values $1,n$. Sum this majorant and apply the
+strict second moment bound for every nonstar. Since
+$\rho=(L/\mu)/(2N)$ this proves the result.
+\end{proof}
+
+\section{The cost of an extra leaf}
+\begin{proof}[Proof of Theorem~\ref{path}]
+Fix $x>0$ and use the matching interpretation from the preceding
+proof. Let $F_j$ count matchings with weight $x$ per edge on a path
+of $j$ vertices. Thus $F_0=F_1=1$ and $F_j=F_{j-1}+xF_{j-2}$ for
+$j\ge2$. Set $r_0=0$ and $r_j=F_{2j-1}/F_{2j}$ for $j\ge1$. Then
+\[
+ r_{j+1}=h(r_j),\qquad h(u)=\frac{1+xu}{1+x+xu}.
+\]
+Since $0<h'(u)=x^2/(1+x+xu)^2<1$ for $u\ge0$, the $r_j$ increase
+strictly with strictly decreasing increments. In particular
+$r_i+r_j>r_{i+j}$ for $i,j\ge1$.
+
+For a tree $R$ rooted at $v$, put $X=Z_R(x)$ and let $Y$ count
+matchings of its subdivision after deleting $v$. Write $X/Y=1+xq$.
+For the original children of $v$ let $q_i$ denote the corresponding
+quantities on their rooted subtrees. Then $q=\sum_i h(q_i)$.
+Indeed, if the root avoids the edge to a given midpoint, that branch
+has weight $X_i+xY_i$. If the edge is used, the weight is $x X_i$.
+At most one such edge can be used. Consequently, if $R$ has $c$ edges,
+$q\ge r_c$, with equality precisely on a path rooted at an endpoint,
+including the one-vertex tree. This follows by induction since a branch
+with $c_i$ edges including its stem contributes at least $r_{c_i}$,
+and multiple branches give strict inequality.
+
+If $T$ is not a path, choose a branch vertex $v$ with two pendant
+paths of lengths $a,b\ge1$. For example take an endpoint of the minimal
+subtree spanning vertices of degree at least three, or the only such
+vertex. Remove the two arms, retaining $v$ as root of $R$, so
+$c=n-1-a-b\ge1$. Merge the arms into a single arm of length $a+b$
+to obtain $T'$. The root has degree at least two afterwards, and
+the leaf count drops by one. Before merging,
+\[
+ Z_T=Y F_{2a} F_{2b}\bigl(1+x(q+r_a+r_b)\bigr).
+\]
+When no root edge into $R$ is used, the two arms together with the
+root form the same path before and after merging. The other matchings
+gain weight
+\[
+ Z_{T'}-Z_T=xYq(F_{2a+2b}-F_{2a}F_{2b})
+ =x^2Yq F_{2a-1}F_{2b-1},
+\]
+by splitting at the joining edge. The relative increase is
+\begin{equation}\label{gain}
+ \frac{Z_{T'}}{Z_T}-1=\frac{x^2 r_a r_b q}{1+x(r_a+r_b+q)} .
+\end{equation}
+This increases strictly with $q$. Replace $q$ by $r_c$ for a lower
+bound symmetric in the three lengths.
+
+To minimize this bound, maximize its reciprocal. Apart from a constant
+factor the latter is
+\[
+ \frac1{r_a r_b r_c}
+ +x\left(\frac1{r_a r_b}+\frac1{r_b r_c}+\frac1{r_c r_a}\right).
+\]
+For two lengths $2\le i\le j$, replacing them by $i-1,j+1$ strictly
+decreases $r_i r_j$ and strictly increases $1/r_i+1/r_j$.
+Indeed $\log r_i$ has strictly decreasing increments and $1/r_i$
+has strictly increasing increments by the corresponding properties
+of $r_i$ and composition. Thus each transfer strictly increases
+the reciprocal, until the lengths are $1,1,n-3$ in some order.
+These lengths with $q=r_c$ give $B$ before the merge and $P$ afterwards.
+It follows that $Z_{T'}/Z_T\ge Z_P/Z_B>1$, with equality precisely
+when $T$ is $B$.
+
+After $\ell-2$ merges we have $P$. Multiplying the ratios and taking
+logarithms proves \eqref{leaf}, strictly if any merge started at a tree
+other than $B$. Finally apply \eqref{int} and its power version to
+the difference of the two sides, since all the traces are $2(n-1)$.
+This also preserves strictness.
+\end{proof}
+
+\appendix
+\section{An integer certificate for Lemma~\ref{deg}}
+The following specifies the whole calculation. The accompanying
+\texttt{degrees.py} uses only Python integers and rational numbers.
+Take $R=10^4$. For $2\le N\le255$ and
+$1\le s\le\min(299,N(N-1)/2)$ compute
+\[
+ f=\lceil R(N+1)^{(N+1)/N}\rceil-RN,\qquad
+ t=R+\lceil R\sqrt{s/2}\rceil
+\]
+by integer powers. Skip the pair if $R^2M>6ft$ by \eqref{fast}.
+For each integer $\lfloor(2m-1)/(N+1)\rfloor\le D\le N-1$
+(the lower endpoint is $\lceil2m/n\rceil-1$), put
+$A_2=2(m+M)+M^2+\lfloor U\rfloor$ with $U$ from \eqref{A}.
+Skip the triple if
+\[
+ (2m^3-NA_2)NR^2+
+ 2f\min\{0,R(m^3-N^2m)-N^2Ht\}>0 .
+\]
+This is a lower bound for $2N^2R^2$ times the right side minus the
+left side of \eqref{jensen}. Rounding $U$ down is valid because it
+bounds an integer. The minimum with zero allows use of the upper
+bound for $F(N)$ regardless of sign.
+
+Generate the remaining $N$ excesses in nonincreasing order with sum
+$H$, each at most $D$. At each step choose every positive value up to
+the preceding value and the sum still required, then recurse with one
+fewer slot. Reject a sum above the remaining capacity and pad a zero
+sum with zeros. Prepend $D$ and add one to each entry to obtain $d$.
+Skip if $\sum_{i\le j}d_i>m+\binom j2$ for $j=2$ or $3$, since
+only edges internal to those $j$ vertices count twice.
+
+For the last comparison put $C=10^9$, $h=\lfloor\log_2 i\rfloor$ and
+\[
+ p(y)=2\sum_{k=0}^{13}\frac{y^{2k+1}}{2k+1},\qquad
+ L_i=\left\lfloor C\left(hp(1/3)+
+ p\left(\frac{i-2^h}{i+2^h}\right)\right)\right\rfloor.
+\]
+For $1\le i\le555$, $L_i\le C\log i\le L_i+2$. Each omitted tail
+is at most $2(1/3)^{29}/(29(1-1/9))$ and $h+1\le10$.
+Enclose $C\phi(j)$ between
+\[
+ l_j=\left\lfloor (j+1)L_{j+1}/j\right\rfloor-L_j-2,\qquad
+ u_j=\left\lfloor (j+1)(L_{j+1}+2)/j\right\rfloor+1-L_j .
+\]
+For each retained list we test positivity of the integer
+\begin{align*}
+ &m\big((N+1)L_{N+1}+2N(L_m-L_N-2)\big)\\
+ &\quad-N\left[\sum_{j\in d}
+ \big(j(L_j+2)+(j-1)u_j\big)+u_\Delta+s(u_2-2l_\Delta)\right].
+\end{align*}
+Here the sum includes repetitions. Dividing by $NC$ gives a lower
+bound on the desired margin in \eqref{seq}. The computation visits
+$71\,369$ pairs, leaves $388$ triples and checks $23\,430$ lists.
+The smallest margin rounded down to a multiple of $1/C$ is
+$47\,276\,597/C$.
+
+\begin{thebibliography}{9}
+\bibitem{C} T.~Correia, Extremal von Neumann and R\'enyi entropies of graphs:
+resolution of conjectures of Dairyko et al.,
+\href{https://doi.org/10.5281/zenodo.25074860}{Zenodo, v1.0} (2026).
+See the author's
+\href{https://www.tomdco.com/research/dairyko-hogben-lin-graph-entropies}{scope statement}.
+\bibitem{D} M.~Dairyko, L.~Hogben, J.~C.-H. Lin, J.~Lockhart,
+D.~Roberson, S.~Severini and M.~Young,
+Note on von Neumann and R\'enyi entropies of a graph,
+\emph{Linear Algebra Appl.} \textbf{521} (2017), 240--253.
+\href{https://arxiv.org/abs/1609.00420}{arXiv:1609.00420}.
+\bibitem{DC} D.~de Caen, An upper bound on the sum of squares of
+degrees in a graph, \emph{Discrete Math.} \textbf{185} (1998), 245--248.
+\bibitem{I} A.~Ili\'c, On the ordering of trees by the Laplacian
+coefficients, \href{https://arxiv.org/abs/1104.4280}{arXiv:1104.4280} (2011).
+\bibitem{LT} Y.~Liu and Q.~Tang, Path-minimality of $p$-energy for connected
+graphs, \href{https://arxiv.org/abs/2605.22730v3}{arXiv:2605.22730v3} (2026).
+\bibitem{M} B.~Mohar, On the Laplacian coefficients of acyclic graphs,
+\emph{Linear Algebra Appl.} \textbf{422} (2007), 736--741.
+\end{thebibliography}
+\end{document}
