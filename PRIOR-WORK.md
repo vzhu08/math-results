@@ -12,6 +12,38 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Monomial errors on nonnegative boxes
+
+**Believed novel** · 2026-12-20 · Moderate confidence · [Result](results/monomial-envelopes/README.md)
+
+[Adams, Gupte and Xu](https://doi.org/10.1007/s10107-018-1246-8)
+give the two error formulas for the multilinear product on identical
+positive intervals in Theorem 1.3. In
+[§4.1.2 of version 3](https://arxiv.org/pdf/1704.00424v3#page=24)
+they conjecture that the upper error dominates the lower error for all
+dimensions and ratios. They establish an asymptotic comparison and give
+numerical evidence in Figure 1, including for the relaxation that retains
+only the first and last lower planes.
+
+[Benson](https://doi.org/10.1002/nav.20011) gives the concave envelope
+of a monomial on a rectangle. [Xu, Adams and Gupte](https://arxiv.org/abs/2012.06394)
+study convex hull descriptions under symmetry. The additional step here
+is to locate a maximum of the vertical error on the full diagonal, even
+for unequal intervals and real exponents at least one. We believe this
+formula on nonnegative boxes, the comparison at every finite dimension
+and ratio, and the two-plane strengthening are new.
+
+[Boland et al., Theorem 4](https://arxiv.org/pdf/1507.08703v2#page=3)
+give a cycle criterion for exactness of the McCormick relaxation.
+For nonnegative bilinear coefficients their criterion reduces to
+bipartiteness. Corollary 3 here concerns equality of the two maximum
+errors. We make no separate priority claim for that criterion or for
+the mean absolute deviation lemma.
+
+[Xu’s 2018 dissertation abstract](https://open.clemson.edu/all_dissertations/2094/)
+describes related worst-case error analysis. We could not access the full
+text to check its precise overlap. This limits our confidence in priority.
+
 ### Sharp tail constants for Poisson sums
 
 **Believed novel** · 2026-12-19 · Moderate confidence · [Signed sums](results/poisson-tails/README.md) · [Independent marks](results/poisson-tails/README.md#when-the-mean-of-each-mark-vanishes)

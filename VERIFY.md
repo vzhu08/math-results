@@ -1,5 +1,20 @@
 # Checking the results
 
+## Monomial errors on nonnegative boxes
+
+[The paper](results/monomial-envelopes/paper.pdf) proves the midpoint
+comparison in Section 2, the diagonal reduction in Section 3 and the
+two-plane bound in Section 4. Run `lake build Check` in the project directory for
+[the discrete inequality](results/monomial-envelopes/AstraLive/Solution.lean)
+`AstraLive.monomial_chord`. The pinned Comparator verified this bound
+for each candidate in the lower error formula. Applying the formula
+and comparing the midpoint gap to the upper error are written steps.
+The general diagonal formula and the two-plane argument are also written.
+
+Run `python -B check.py` in the [project directory](results/monomial-envelopes/README.md#verification)
+with Python 3.7 or later for 121,831 coefficient checks and 693 exact
+plane comparisons. These finite checks cover the example ranges only.
+
 ## Sharp tail constants for Poisson sums
 
 Run `python -B check.py` in [the tail project](results/poisson-tails/README.md#verification) for 96 moment polynomials covering 6,816 coefficient slots. The asymptotic estimates and the graph interpretation have written proofs.
