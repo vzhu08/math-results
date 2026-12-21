@@ -92,8 +92,15 @@ extension to simultaneous constraints are new.
 
 ## Verification
 
-The probability theorems have written proofs. They have not been peer
-reviewed. The finite weighted-tail estimate (8.1) is proved in
+The [Lean proof of Corollary 2.1](truncation/README.md) verifies the
+bounded-mean test in both directions for real cutoffs. The bound is
+on the expected number of hits. Convergence means convergence of
+every point probability of the marked count. Run `lake build Check`
+in `truncation` to check the five declarations.
+
+Corollary 2.2, the two-pass theorem, quantitative bounds, subgroup
+constraints and labeled approximation have written proofs. The paper
+has not been peer reviewed. The finite weighted-tail estimate (8.1) is proved in
 [Lean](AstraLive/Solution.lean). It holds for every signed sequence
 through any finite index and every nonnegative parameter.
 Run the following in this directory.
@@ -110,4 +117,4 @@ event pairs, 1,200 projections, 384 passes, 500 signed recurrences and
 45 choices of parameters in the codegree examples.
 
 Vincent Zhu directed the research. OpenAI Codex agents developed the
-arguments, checked the proofs and prepared the text, code and Lean lemma.
+arguments, checked the proofs and prepared the text, code and Lean proofs.

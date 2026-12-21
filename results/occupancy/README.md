@@ -59,10 +59,12 @@ python3 -B check_joint.py
 sh check-lean.sh
 ```
 
-[Lean](Tilt.lean) verifies the complex one-row contraction only.
-It passed statement comparison and local kernel replay with Lean
-4.36.0 and [pinned mathlib](lakefile.toml). The induction and all
-normal approximation results are written.
+The [one-row contraction](Tilt.lean) and the
+[finite vacancy theorem](finite-disk/README.md) have separate Lean
+proofs. In `finite-disk`, run `lake build Check` to verify the full
+finite induction, including the closed polydisc and the tilted ratio
+in [(1)](ZERO.md). The countable and Poisson extensions and the
+normal approximation results remain written.
 
 The [group tests](check_groups.py) check 5,120 complex ratios and
 614 variance orders. The [frequency tests](check_frequencies.py)

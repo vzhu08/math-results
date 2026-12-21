@@ -3,7 +3,9 @@
 **Vincent Zhu** · Research direction · 14 December 2026
 
 OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
-See the [project page](README.md) for the scope of verification.
+The [Lean proof](finite-disk/README.md) verifies finite nonvanishing and
+the ratio bound (1), including the boundary. See the
+[project page](README.md#verification) for the remaining scope.
 
 Let $R_1,\ldots,R_n$ be independent random subsets of a finite label
 set, of size at most $B\ge1$. Their laws may all differ. Let $D_i$

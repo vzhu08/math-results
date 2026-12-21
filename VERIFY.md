@@ -177,7 +177,7 @@ From [the square project](results/square13/positive.md#proof-and-checks), run `p
 
 ## Poisson limits of sparse polynomials
 
-In [the sparse polynomial project](results/rare-patterns/README.md#verification), run `lake build Check` and `python -B check.py`. The first command checks the finite weighted-tail inequality (8.1) for signed sequences. The second tests event projections, covariances, recurrences and codegree examples. The limit theorems have written proofs.
+In [the sparse polynomial project](results/rare-patterns/README.md#verification), run `lake build Check` and `python -B check.py`. The first command checks the finite weighted-tail inequality (8.1) for signed sequences. The second tests event projections, covariances, recurrences and codegree examples. In the [truncation package](results/rare-patterns/truncation/README.md), run `lake build Check` for the bounded-mean equivalence of Corollary 2.1 with real cutoffs. The two-pass theorem and the extensions to local constraints remain written.
 
 ## Four gradient queries in Nesterov’s fast gradient method
 
@@ -276,7 +276,7 @@ For [exactly one rare label](results/rare-events/README.md#verification), the Le
 
 For [rare counts with limited input reuse](results/rare-counts/README.md#verification), the Lean module proves a finite estimate for summing projected martingale energies. The probability and limit arguments are written. The two exact scripts exercise the projections, the orthogonal graph expansion and its matching terms.
 
-For [group counts](results/occupancy/README.md#verification), the formal result is the one-row contraction for complex weights. Three scripts check the tilt, variance terms and frequency estimates on finite examples. The zero-free induction, variance comparisons, martingale and normal approximation results are written.
+For [group counts](results/occupancy/README.md#verification), Lean checks the one-row contraction for complex weights. Run `lake build Check` in the [finite vacancy package](results/occupancy/finite-disk/README.md) for the zero-free polydisc and the tilted ratio in (1). Three scripts check the tilt, variance terms and frequency estimates on finite examples. The countable and Poisson extensions, variance comparisons, martingale and normal approximation results remain written.
 
 [Featured results](README.md) · [Results by subject](results/README.md) · [Conjectures](conjectures/README.md) · [Observations](observations/README.md) · [Version history](VERSIONS.md) · [Novelty and prior work](PRIOR-WORK.md)
 

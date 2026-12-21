@@ -269,7 +269,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Vacancy polynomials](results/occupancy/ZERO.md) | Written induction and [Lean row contraction](results/occupancy/Tilt.lean). | [Believed novel](PRIOR-WORK.md#vacancy-polynomials) |
+| [Vacancy polynomials](results/occupancy/ZERO.md) | [Lean finite polydisc and tilted ratio](results/occupancy/finite-disk/README.md) · [Row contraction](results/occupancy/Tilt.lean). The countable and Poisson extensions are written. | [Believed novel](PRIOR-WORK.md#vacancy-polynomials) |
 | [Frequency counts](results/occupancy/FREQUENCIES.md) | Written proof and [variance checks](results/occupancy/check_frequencies.py). | [Believed novel](PRIOR-WORK.md#frequencies-in-groups) |
 | [Joint frequency counts](results/occupancy/JOINT.md) | Written proof and [projection checks](results/occupancy/check_joint.py). | [Believed novel](PRIOR-WORK.md#joint-occupancy-approximation) |
 | [Read-$k$ scores](results/occupancy/MARTINGALE.md) | Written proof using a predictable covariance estimate. | [Believed novel](PRIOR-WORK.md#predictable-variation-under-limited-reuse) |
