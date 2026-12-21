@@ -59,8 +59,14 @@ test Walsh expansions and matching terms on 67,732 configurations and
 argument. Its hypotheses include the row estimate from deleting the users
 of one input and the column estimate from orthogonality. The proof passed
 statement comparison and local kernel replay with Lean 4.36.0 and
-[pinned mathlib](lakefile.toml). The probabilistic identities and the
-limit argument are written.
+[pinned mathlib](lakefile.toml).
+
+A [separate Lean package](finite-blocks/README.md) proves (2)–(4)
+of the [bounded reuse note](READ-K.md) on finite alphabets. Run
+`lake build Check` in `finite-blocks` for the projection and variance
+bounds and one adaptive split with the original $2^k$ factor.
+The measurable extension, improved polynomial bound, iteration and
+limit theorems remain written.
 
 Vincent Zhu directed the research. OpenAI's Astra model developed the
 arguments, reviewed prior work, wrote the notes and performed the

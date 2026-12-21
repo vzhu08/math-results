@@ -274,7 +274,7 @@ For [limits of covariance tests](results/higher-fkg/README.md#verification), the
 
 For [exactly one rare label](results/rare-events/README.md#verification), the Lean proof covers directed thinning with exponent between one and two. Composition to arbitrary exponents and the Poisson exposure argument are written. Rational checks test small products.
 
-For [rare counts with limited input reuse](results/rare-counts/README.md#verification), the Lean module proves a finite estimate for summing projected martingale energies. The probability and limit arguments are written. The two exact scripts exercise the projections, the orthogonal graph expansion and its matching terms.
+For [rare counts with limited input reuse](results/rare-counts/README.md#verification), the original Lean module bounds a sum of projected martingale energies. Run `lake build Check` in the [finite block package](results/rare-counts/finite-blocks/README.md) for equations (2)–(4) with independent inputs on finite alphabets. Iteration and the limit arguments remain written. The two exact scripts exercise the projections, the orthogonal graph expansion and its matching terms.
 
 For [group counts](results/occupancy/README.md#verification), Lean checks the one-row contraction for complex weights. Run `lake build Check` in the [finite vacancy package](results/occupancy/finite-disk/README.md) for the zero-free polydisc and the tilted ratio in (1). Three scripts check the tilt, variance terms and frequency estimates on finite examples. The countable and Poisson extensions, variance comparisons, martingale and normal approximation results remain written.
 

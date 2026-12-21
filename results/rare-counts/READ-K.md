@@ -3,7 +3,9 @@
 **Vincent Zhu** · Research direction · 14 December 2026
 
 OpenAI’s GPT-6.3 Astra developed the argument and wrote this note.
-See the [project page](README.md) for the scope of verification.
+The [Lean supplement](finite-blocks/README.md) verifies (2)–(4) on
+finite alphabets. See the [project page](README.md#verification)
+for the remaining scope.
 
 We believe the classification of the count limits under bounded input reuse is new.
 See the [dated comparison](../../PRIOR-WORK.md#limits-under-bounded-reuse).
