@@ -125,7 +125,19 @@ The [closure project](results/bernoulli-closure/README.md#verification) has writ
 
 ## Vertex sampling and graphex convergence
 
-Run `python -B check.py` in [the vertex sampling project](results/graphex-sampling/README.md#verification) for 50,208 labelled cases and 972 signed matching coefficients. These finite checks concern the sampling algebra. The inversion, stability and calibration theorems have written proofs.
+The [Lean supplement](results/graphex-sampling/lean/README.md) checks
+one-time convergence for unlabelled graph laws satisfying the sampling
+restriction, the bounded-rank closed embedding in total variation,
+injectivity and the tightness criterion without a common rank bound.
+Run `lake build Check` and `lake env lean Check.lean` in
+`results/graphex-sampling/lean` with Lean 4.36.0. The [ten declarations](results/graphex-sampling/lean/Check.lean)
+use only `propext`, `Classical.choice` and `Quot.sound`. The generative
+model, random labels, sharp stability estimates and jump results
+remain outside Lean.
+
+Run `python -B check.py` in [the vertex sampling project](results/graphex-sampling/README.md#verification)
+for 50,208 labelled cases and 972 signed matching coefficients.
+These finite checks concern the sampling algebra.
 
 ## Relative gradient errors with prescribed steps
 

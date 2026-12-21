@@ -1,8 +1,8 @@
 # Recovering graphex processes from sampled graphs
 
-**Vincent Zhu** · 19 December 2026 · Version 1
+**Vincent Zhu** · Paper version 1, 19 December 2026 · Lean supplement, 21 December 2026
 
-[Preprint](paper.pdf) · [LaTeX source](paper.tex) · [Verification](#verification) · [Prior work](../../PRIOR-WORK.md#vertex-sampling-and-graphex-convergence)
+[Preprint](paper.pdf) · [LaTeX source](paper.tex) · [Lean supplement](lean/README.md) · [Verification](#verification) · [Prior work](../../PRIOR-WORK.md#vertex-sampling-and-graphex-convergence)
 
 Suppose we keep each vertex of a random graph independently with
 probability $p$, then throw away every isolated vertex. Do the graphs
@@ -78,8 +78,30 @@ distance stays at least one half.
 
 ## Verification
 
-The general theorems have written proofs. They have not been formally
-verified or peer reviewed. Run `python -B check.py` in this directory.
+The [Lean supplement](lean/README.md) of 21 December 2026 verifies
+the one-time criterion for unlabelled graph laws satisfying the
+sampling rule. Both the sequence and the specified limiting family
+must obey this rule. For each positive time, the proof also controls
+all invariant event probabilities uniformly. It does not construct
+the graphex process or random labels, or derive the sampling rule
+from a process construction.
+
+The [inversion proof](lean/AstraLive/Solution.lean) verifies the
+closed embedding in total variation in Theorem 1.2. Without a common
+rank bound, sampling remains injective. If the samples converge to
+the sample of a specified law, the inputs converge to that law exactly
+when their maximum edge sizes are tight. The sharp damping estimate,
+quantitative stability bounds and jump sequence results have written
+proofs.
+
+In the `lean` directory, run `lake build Check` and then
+`lake env lean Check.lean` with Lean 4.36.0. The [ten declarations](lean/Check.lean)
+and their axiom lists match the pinned Comparator checks. The
+[proof guide](lean/README.md) gives the assumptions, exact statements
+and dependency versions.
+
+The paper remains at version 1 and has not been peer reviewed.
+Run `python -B check.py` in the project directory.
 The [exact arithmetic checks](check.py) cover 50,208 labelled input
 hypergraphs at specified parameter values and 972 signed matching
 coefficients. They test the finite identities and bounds.
@@ -89,3 +111,4 @@ the converse with time calibration are new. See the
 [dated comparison](../../PRIOR-WORK.md#vertex-sampling-and-graphex-convergence).
 Vincent Zhu provided research direction. OpenAI Codex agents developed
 and checked the arguments and prepared the manuscript and code.
+OpenAI GPT-6.3 Astra developed and reviewed the Lean proofs.
