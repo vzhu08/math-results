@@ -1,0 +1,239 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\mathrm{loc}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Odd regular graphs and bisections]{Odd regular graphs whose weakly external cuts\\ are far from bisections}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents found the
+construction, developed the proof, wrote the manuscript and verification
+code, and reviewed the arguments.}
+\date{December 20, 2026}
+\begin{abstract}
+For every odd integer $T\ge3$ we construct a connected $80803T$-regular
+graph on $174020T$ vertices in which every cut giving each vertex at least
+$\lfloor(d-1)/2\rfloor$ opposite neighbours has side sizes differing by
+more than $T$. This answers Question~8.7 of Shapko, Yurov, Iarochkin,
+Mamleev and Solganik. The construction uses a fixed graph on eighteen
+vertices. An arithmetic obstruction rules out cuts splitting all eighteen
+parts. A finite integer computation handles the other cuts simultaneously
+for all scales.
+\end{abstract}
+\maketitle
+
+\section{The question}
+A cut is a partition of the vertex set into two colours. A bisection is
+a cut with side sizes differing by at most one. Call a cut \emph{weakly
+external} if each vertex has at most one more neighbour of its own
+colour than of the opposite colour. In odd degree $d$ this requires
+at least $(d-1)/2$ opposite neighbours.
+
+Shapko, Yurov, Iarochkin, Mamleev and Solganik~\cite{S} give regular
+graphs with no weakly external bisection. Their examples have even
+degree, for which weak externality requires $d/2$ opposite neighbours.
+Question~8.7 of~\cite{S} asks if there is a regular graph in which even
+the requirement of $\lfloor(d-1)/2\rfloor$ opposite neighbours cannot
+be met in a bisection. At even degree this permits one fewer opposite
+neighbour. We answer yes by using odd degree.
+
+\begin{theorem}\label{main}
+For each odd integer $T\ge3$ there exists a connected simple graph of
+degree $80803T$ and order $174020T$ in which every weakly external
+cut has side sizes differing by more than $T$.
+\end{theorem}
+
+Thus even an allowance of $o(n)$ for the difference in sizes cannot
+guarantee such a cut on regular graphs of order $n$ and varying degree.
+The condition on individual vertices is always attainable without
+balance, since moving a vertex with more like than unlike neighbours
+increases the number of crossing edges. The first graph here has
+$522060$ vertices and degree $242409$.
+
+\section{The construction}
+As in~\cite{S}, we replace vertices of a base graph by independent sets.
+Index the base vertices from $0$ to $17$. Take $A_{ij}$ to be bit $j$
+of $r_i$, with bit zero the least significant. The row masks $r$ and
+multiplicities $p$ are
+\[
+\begin{aligned}
+r={}&(134492,258116,83123,110705,18381,241804,\\
+     &\quad74651,82804,121553,158160,194581,231169,\\
+     &\quad58666,185962,14230,15658,2542,11811),\\
+p={}&(9042,4533,12651,2649,3653,17060,8844,10350,11898,\\
+     &\quad5873,15341,12818,368,16136,4155,9031,16669,12949).
+\end{aligned}
+\]
+Direct inspection gives a connected symmetric adjacency matrix with
+zero diagonal and
+\[
+ Ap=q\mathbf1,\qquad q=80803,\qquad \sum_i p_i=174020.
+\]
+Give part $i$ size $Tp_i$. Join every pair of vertices in different
+parts $i,j$ precisely when $A_{ij}=1$. The resulting graph is connected
+and regular of the stated order and degree.
+
+Write $x_i$ for the number of red vertices minus the number of blue
+vertices in part $i$. Put $u=\sum_i x_i$ and $y=Ax$. At a red vertex
+in part $i$ the excess of like over unlike neighbours is $y_i$.
+At a blue vertex it is $-y_i$. For a weakly external cut we therefore have
+\begin{align}
+ |x_i|&\le Tp_i &&\text{for every part},\label{box}\\
+ |y_i|&=1 &&\text{for a mixed part},\label{mixed}\\
+ \varepsilon_i y_i&\le1,\quad x_i=T\varepsilon_i p_i
+ &&\text{for a pure part of sign $\varepsilon_i\in\{1,-1\}$}.\label{pure}
+\end{align}
+Indeed, both colours in a part imply $|y_i|\le1$, and $y_i$ has the
+parity of the odd degree.
+
+\begin{lemma}\label{ends}
+If $|u|\le T$ in a weakly external cut, the set of mixed parts is
+nonempty and proper.
+\end{lemma}
+\begin{proof}
+Start with $S=\{0\}$ and, successively for each entry $p_i$, replace
+$S$ by $(S+p_i)\cup(S-p_i)$. The resulting set of signed sums satisfies
+\[
+ \min_{s\in S}|s-kq|=68,\ 3,\ 2,\ 3,\ 68
+ \qquad(k=-2,-1,0,1,2\text{ in order}).
+\]
+These five minima can be checked by the indicated eighteen updates.
+All sums have absolute value at most $174020<3q$. If every part is
+pure, then $|u|\ge2T$. If all are mixed, then $p^\top y$ is a signed
+sum by~\eqref{mixed}, yet $p^\top Ax=q u$ by symmetry. No signed sum
+is divisible by $q$.
+\end{proof}
+
+\section{Eliminating the mixed parts}
+Suppose $|u|\le T$. Fix a nonempty proper set $M$ of mixed parts,
+write $P$ for its complement and put $s_i=\varepsilon_i p_i$ on $P$.
+Use the auxiliary vector $z=((y_i)_{i\in M},u)$, in increasing index
+order followed by the imbalance. An equation row $[l\mid w]$ means
+$l\cdot x=w\cdot z$. Set
+\[
+ C(w)=\sum_{i\in M}|w_i|,\qquad D(w)=|w_{\rm last}|,\qquad
+ B(w)=C(w)+3D(w).
+\]
+The initial rows are the rows of $A$ indexed by $M$, followed by the
+all-ones row, with the identity matrix on the right.
+
+\filbreak
+\begin{lemma}\label{test}
+For a row with $l_M=0$, put $a=\sum_{i\in P}l_i s_i$.
+An equation row necessarily satisfies
+\begin{equation}\label{eq}
+ 3|a|\le B(w).
+\end{equation}
+An inequality row $l\cdot x-w\cdot z\le bT+k$ with $k\ge0$
+necessarily satisfies
+\begin{equation}\label{ineq}
+ 3(a-b)\le k+B(w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $l\cdot x=Ta$ and $|w\cdot z|\le C(w)+D(w)|u|$.
+For the inequality, divide $T(a-b)\le k+C(w)+D(w)|u|$ by $T$,
+use $T\ge3$ and $|u|\le T$, and multiply by three.
+Apply the same calculation to both signs of an equation.
+\end{proof}
+
+Here is the integer computation completing the proof. Details of
+the pivot choices fix the counts and allow reproduction independently
+of the accompanying program. For a pivot equation $v$ in column $j$
+and a row $h$ with $h_j\ne0$, put
+\[
+ g=\operatorname{sgn}(v_j)\gcd(|v_j|,|h_j|),\qquad
+ h\ \longleftarrow\ (v_j/g)h-(h_j/g)v.
+\]
+This operation clears column $j$. For an inequality multiply both
+$b$ and $k$ by the positive integer $v_j/g$. Leave rows with $h_j=0$
+unchanged.
+
+\begin{enumerate}
+\item For each $M$, process its columns in increasing order. Remove
+the first remaining equation with nonzero entry in the current column,
+save it as a pivot, and clear the column in all remaining equations.
+Skip a column with no pivot. The remaining equations have $l_M=0$,
+and there is at least one since there were $|M|+1$ equations.
+\item Enumerate all signs on $P$ up to simultaneous reversal.
+Discard an assignment if any remaining equation fails~\eqref{eq}.
+\item For each surviving assignment try the two rows $\pm x_j\le Tp_j$
+for each $j\in M$, in increasing order with the positive sign first.
+Then try $\varepsilon_i A_i x\le1$ for $i\in P$ in increasing order.
+Start each such row with $w=0$ and clear its pivot columns using the
+saved equations in their original pivot order. Ignore a resulting row
+if any coefficient in $M$ remains. Otherwise reject the assignment
+at the first failure of~\eqref{ineq}.
+\end{enumerate}
+
+The following are counts of rejections in step~3. The columns give
+$|M|$, with the two rows distinguishing the inequalities
+\eqref{box} and~\eqref{pure}.
+\begingroup\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrrrr}
+ &1&2&3&4&5&6&7&8&9\\\hline
+ \text{box}&0&0&84&46&514&361&647&553&423\\
+ \text{pure}&0&0&2&0&7&5&3&1&0
+\end{array}
+\qquad
+\begin{array}{c|rrrrrrrr}
+ &10&11&12&13&14&15&16&17\\\hline
+ \text{box}&244&97&35&8&7&0&0&0\\
+ \text{pure}&0&0&0&0&0&0&0&0
+\end{array}
+\]
+\endgroup
+For speed, in step~2 take the first remaining row and order the
+indices in $P$ by decreasing $|l_i p_i|$. Fix the first sign positive.
+At each partial sum $v$ skip the remaining choices if
+\[
+ |v|>\lfloor B(w)/3\rfloor+
+             \sum_{\text{unassigned }i}|l_i p_i|.
+\]
+The triangle inequality ensures that no extension could pass~\eqref{eq}.
+Reversing all signs preserves feasibility by interchanging colours.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{ends} leaves $2^{18}-2=262142$ sets $M$. The finite
+computation above leaves $3037$ sign assignments after step~2.
+Of these, $3019$ fail a box inequality and the remaining $18$ fail
+a pure-part inequality. Each rejection violates a necessary condition
+of Lemma~\ref{test}, including when the mixed columns have deficient
+rank. Thus $|u|>T$ in every weakly external cut.
+\end{proof}
+
+\filbreak
+\subsection*{The other scales}
+For even $T$ every part can be divided equally, giving $x=0$ and a
+bisection with exactly half of each vertex's neighbours across the cut.
+The lower endpoint for odd $T$ also matters for this base graph. For $T=1$ the vector
+\[
+\begin{aligned}
+x={}&(9042,4533,2599,-2531,-419,15634,-8844,7374,11898,\\
+     &\quad-43,-15341,-12304,-368,-1520,-4155,3143,-16669,7971)
+\end{aligned}
+\]
+has zero sum. Each $(p_i+x_i)/2$ is an integer between zero and $p_i$.
+Giving that many vertices in part $i$ the red colour satisfies
+\eqref{mixed} and~\eqref{pure} by direct multiplication. This gives
+a weakly external bisection at that scale.
+
+\begin{thebibliography}{1}
+\bibitem{S} D.~Shapko, E.~Yurov, D.~Iarochkin, A.~Mamleev and
+A.~Solganik, \emph{Regular graphs without internal partitions or
+external bisections}, 2026,
+\href{https://arxiv.org/abs/2612.27709v1}{arXiv:2612.27709v1},
+Section~4 and Question~8.7.
+\end{thebibliography}
+\end{document}
