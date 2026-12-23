@@ -158,6 +158,12 @@ identification and reflection remain written. Run `python -B check.py` in the
 [project directory](results/legendre-bounds/README.md#verification)
 for numerical checks in 44 degrees.
 
+Run `lake build Check` in the [deficit package](results/legendre-bounds/deficit/README.md).
+The matched statement and kernel replay cover
+[`LegendreDeficit.all_node`](results/legendre-bounds/deficit/AstraLive/Solution.lean).
+It establishes the positive integral transfer under the representation,
+integrability and center-bound hypotheses.
+
 ## Gaussian weights at Chebyshev points
 
 Run `python -B signs.py` in [the quadrature project](results/hermite_fejer/README.md#evidence). Exact integer and rational bounds cover 4,005 weights in each family and bracket both critical zeros. The paper treats the tail and rules out a return to simultaneous positivity.

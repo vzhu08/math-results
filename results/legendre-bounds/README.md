@@ -4,7 +4,7 @@
 
 **Written.** The original upper bounds in Conjectures 3 and 7 were disproved earlier. High-precision tests accompany the written argument.
 
-[Results index](../../README.md) · [Finite checks](check.py) · [Lean proof of the finite sum](moment/README.md)
+[Results index](../../README.md) · [Finite checks](check.py) · [Lean proof of the finite sum](moment/README.md) · [Lean proof of the integral transfer](deficit/README.md)
 
 This is a mathematical proof for review. It concerns Conjectures 1 and 6 and two corrected inequalities in [Óscar López Pouso and Javier Segura, *Uniform relations between the Gauss–Legendre nodes and weights* (2025)](https://link.springer.com/article/10.1186/s13660-025-03283-w). The two original upper bounds in Conjectures 3 and 7 were already disproved by [Cinna Davis in AI-assisted work](https://itsdavis.com/solved-conjectures/results/lopez-pouso-segura-quadrature/proof/). We use that work for context. No assertion of historical priority is intended.
 
@@ -250,6 +250,14 @@ assumes both strict node bounds. It proves the telescoping identity
 and transfers those bounds to the moment ratio. Deriving the node
 estimates, identifying the quadrature data and reflecting the remaining
 indices are steps in the written argument.
+
+The [second Lean supplement](deficit/README.md) checks the transfer in
+equation (6).
+[`LegendreDeficit.all_node`](deficit/AstraLive/Solution.lean) proves
+strict positivity and the upper bound throughout the interval assuming
+a positive, integrable probability-measure representation and the center
+bound. Deriving the representation, center bound and identification with
+the quadrature weights are separate steps.
 
 For finite numerical checks, run `python -B check.py` here. The
 [script](check.py) checks 44 degrees at 80 decimal digits.
