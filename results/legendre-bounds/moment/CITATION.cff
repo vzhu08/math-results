@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this Lean package when using its proof."
+type: software
+title: "From node bounds to partial moments in Lean"
+version: "1.0.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: Zhu
+    given-names: Vincent
+license: Apache-2.0
+url: "https://github.com/vzhu08/math-results/tree/main/results/legendre-bounds/moment"
+abstract: >-
+  A Lean proof of the finite-sum step in Section 5 of A phase proof of uniform
+  Gauss–Legendre inequalities. The strict node bounds are hypotheses.
+  Vincent Zhu directed the research. OpenAI Codex prepared the statement
+  and GPT-6.3 Astra generated the Lean proof.
