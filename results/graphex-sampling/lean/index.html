@@ -35,23 +35,23 @@ Its main application is a one-time convergence test for unlabelled
 graph laws. The input includes a specified limiting family of laws.</p>
 <h2 id="reproduce-the-checks">Reproduce the checks</h2>
 <p>With Lean 4.36.0, run these commands in the directory containing
-<a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/lakefile.toml">lakefile.toml</a>. The <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/lake-manifest.json">manifest</a>
+<a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/lakefile.toml">lakefile.toml</a>. The <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/lake-manifest.json">manifest</a>
 pins Mathlib at <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code> and its
 dependencies.</p>
 <pre><code class="language-sh">lake build Check
 lake env lean Check.lean
 </code></pre>
-<p><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/Check.lean">Check.lean</a> prints ten types and their axiom lists.
+<p><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/Check.lean">Check.lean</a> prints ten types and their axiom lists.
 The pinned Comparator and Lean kernel checked all ten declarations.
 A separate build and import of this package reproduced those types.
 Each uses only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 <h2 id="from-one-window-to-every-window">From one window to every window</h2>
-<p><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Model.lean">Model.lean</a> represents a finite hypergraph by
+<p><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Model.lean">Model.lean</a> represents a finite hypergraph by
 a finite set of edges. Vertices are their union. Laws exclude empty
 edges and allow the empty graph. A singleton edge represents a loop.
 The kernel sums over subsets of the vertices, keeping exactly the
 edges inside the selected subset. This removes isolates automatically.</p>
-<p>In <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Laws.lean">Laws.lean</a>, <code>Family</code> requires a graph law
+<p>In <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Laws.lean">Laws.lean</a>, <code>Family</code> requires a graph law
 at each positive time with edge sizes at most two. For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">0&lt;s\le t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>,
 sampling the time-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> law with probability <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi mathvariant="normal">/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">s/t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mord">/</span><span class="mord mathnormal">t</span></span></span></span> must give the
 time-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> law. Convergence at time <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> then gives convergence at
@@ -65,23 +65,23 @@ earlier times by sampling and at later times by inversion.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Distribution.lean">one_time_discrete</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Distribution.lean">one_time_discrete</a></td>
 <td>Convergence of the probability of each isomorphism class at one fixed positive time is equivalent to such convergence at every positive time.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Solution.lean">one_time</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Solution.lean">one_time</a></td>
 <td>The same equivalence holds in total variation.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Distribution.lean">window_events</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Distribution.lean">window_events</a></td>
 <td>At each fixed positive time, errors tend to zero uniformly over invariant tests with values in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span>.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Distribution.lean">discrete_tv</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Distribution.lean">discrete_tv</a></td>
 <td>For convergence to a law, convergence on each isomorphism class is equivalent to total variation convergence.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Weights.lean">weights_law</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Weights.lean">weights_law</a></td>
 <td>Nonnegative weights summing to one on valid finite representatives define a law.</td>
 </tr>
 </tbody>
@@ -100,7 +100,7 @@ discrepancies for tests bounded by one in absolute value is twice
 the usual total variation distance.</p>
 <div class="scroll-table"><table><thead>
 <tr>
-<th>Declaration in <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Solution.lean">Solution.lean</a></th>
+<th>Declaration in <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Solution.lean">Solution.lean</a></th>
 <th>Checked conclusion</th>
 </tr>
 </thead>
@@ -126,15 +126,15 @@ the usual total variation distance.</p>
 <td>Given convergence to the sample of a specified law, input convergence is equivalent to tightness of the maximum edge sizes.</td>
 </tr>
 </tbody>
-</table></div><p><a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Exposure.lean">Exposure</a> bounds the signed inverse for a
+</table></div><p><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Exposure.lean">Exposure</a> bounds the signed inverse for a
 short sampling step on tests supported on graphs of bounded order.
-<a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Iteration.lean">Iteration</a> composes these steps.
-<a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/AstraLive/Unbounded.lean">Truncation</a> removes the common rank bound.
+<a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Iteration.lean">Iteration</a> composes these steps.
+<a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/AstraLive/Unbounded.lean">Truncation</a> removes the common rank bound.
 The paper's sharp damping bound, quantitative stability rates and jump
 sequence results have written proofs.</p>
 <h2 id="credits-and-license">Credits and license</h2>
 <p>Vincent Zhu directed the research. OpenAI GPT-6.3 Astra developed and
-reviewed the Lean proofs. The <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/LICENSE">Apache License 2.0</a> applies
+reviewed the Lean proofs. The <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/LICENSE">Apache License 2.0</a> applies
 to this standalone proof package only. The paper and external
 dependencies retain their own terms.</p>
 </article>
@@ -143,7 +143,7 @@ dependencies retain their own terms.</p>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     
     <div class="contents"><b>In this note</b><a href="#reproduce-the-checks">Reproduce the checks</a><a href="#from-one-window-to-every-window">From one window to every window</a><a href="#inversion-at-a-known-sampling-probability">Inversion at a known sampling probability</a><a href="#credits-and-license">Credits and license</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/9e2d69ab158be7bb85946040a82f2bcdc1991f45/results/graphex-sampling/lean/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/graphex-sampling/lean/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -151,5 +151,5 @@ dependencies retain their own terms.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 21 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/9e2d69ab158be7bb85946040a82f2bcdc1991f45">9e2d69ab15</a></div>
+<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c">8d491c2b88</a></div>
 </footer></body></html>
