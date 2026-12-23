@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this Lean package when using its proof."
+type: software
+title: "The positive integral transfer of the circle deficit in Lean"
+version: "1.0.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: Zhu
+    given-names: Vincent
+license: Apache-2.0
+url: "https://github.com/vzhu08/math-results/tree/main/results/legendre-bounds/deficit"
+abstract: >-
+  A Lean proof transferring the center bound to a positive integral representation
+  in equations (5) and (6) of A phase proof of uniform Gauss–Legendre inequalities.
+  The representation, integrability and center bound are hypotheses.
+  Vincent Zhu directed the research. OpenAI Codex prepared the statement and
+  GPT-6.3 Astra generated the proof.
