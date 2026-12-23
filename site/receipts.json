@@ -1,5 +1,165 @@
 [
   {
+    "id": "a2f140c22bd1",
+    "date": "2026-12-23",
+    "subdir": "results/legendre-bounds/moment",
+    "commit": "8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c",
+    "title": "Conditional finite-sum Gauss–Legendre partial moment transfer",
+    "theorems": ["LegendreMoment.partial_moment"]
+  },
+  {
+    "id": "fe288ad1234a",
+    "date": "2026-12-23",
+    "subdir": "results/progression-coloring",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Finite list detection and digit-moment rank bound",
+    "theorems": ["ScoreLists.detect","DigitMoments.rank_le_half"]
+  },
+  {
+    "id": "bb3dd0c83133",
+    "date": "2026-12-22",
+    "subdir": "results/subtree-polynomials",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Tree reconstruction counterexample, polynomial crossings and inflections",
+    "theorems": ["Crossings.reconstruction_counterexample","Crossings.realize","Crossings.realize_reliability","Crossings.prescribe","Crossings.exactly","Crossings.subtree_realization","Crossings.tree_reliability","Crossings.tree_prescribe","Crossings.tree_exactly","NodeReliability.tree_one","NodeReliability.tree_three","NodeReliability.counterexample","NodeReliability.brown_mol_false"]
+  },
+  {
+    "id": "2c47ac6ecebc",
+    "date": "2026-12-22",
+    "subdir": "results/cotrain",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Two scalar estimates for co-training query and packing bounds",
+    "theorems": ["PairLaw.query","PairLaw.packing"]
+  },
+  {
+    "id": "d1e4753c0ff2",
+    "date": "2026-12-22",
+    "subdir": "results/monomial-envelopes",
+    "commit": "fbafc24d1b5edf10d5baeb21e409ba021dd55330",
+    "title": "A supporting monomial lower-envelope chord inequality",
+    "theorems": ["AstraLive.monomial_chord"]
+  },
+  {
+    "id": "50d433bc8801",
+    "date": "2026-12-22",
+    "subdir": "results/weiss",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Finite scalar separation and band-weight bounds",
+    "theorems": ["Weiss.separation","Weiss.band_weights"]
+  },
+  {
+    "id": "7e1d27a717dd",
+    "date": "2026-12-22",
+    "subdir": "results/slice-als",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Slice ALS diagonal span and sweep-step equations",
+    "theorems": ["SliceALS.diagonal","SliceALS.transfer"]
+  },
+  {
+    "id": "b99663fd81da",
+    "date": "2026-12-22",
+    "subdir": "results/nevai",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Three positive quartic Freud recurrence solutions and two finite-array bounds",
+    "theorems": ["FreudShooting.three","FreudArrays.step","FreudArrays.propagate"]
+  },
+  {
+    "id": "50039ac4fb31",
+    "date": "2026-12-21",
+    "subdir": "results/lucas-values",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Fifth-term lower estimate for distinct Lucas values",
+    "theorems": ["LucasValues.fifth_box"]
+  },
+  {
+    "id": "3eef275b32de",
+    "date": "2026-12-21",
+    "subdir": "results/gauss-sampling",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Gauss and Radau sampling bounds and sharpness",
+    "theorems": ["Hager.interval_bound","Hager.gauss_weights","Hager.gauss_bound","Hager.hager_gauss","Hager.radau","Hager.sharp"]
+  },
+  {
+    "id": "a826247eb52d",
+    "date": "2026-12-21",
+    "subdir": "results/monotone-tree",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Open path survival with recurring labels",
+    "theorems": ["TreeSurvival.survival_le"]
+  },
+  {
+    "id": "318b6c047437",
+    "date": "2026-12-21",
+    "subdir": "results/representation-range",
+    "commit": "6040c12e64f5b6252ae827ee9704323f2ddfc9aa",
+    "title": "A counterexample to the enlarged ternary representation range",
+    "theorems": ["Tafula.obstruction","Tafula.regularity","Tafula.no_triples","Tafula.counterexample"]
+  },
+  {
+    "id": "304f49095f0f",
+    "date": "2026-12-21",
+    "subdir": "results/rare-counts",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "Projected martingale energy estimate",
+    "theorems": ["RareProjection.energy"]
+  },
+  {
+    "id": "cbfae747d149",
+    "date": "2026-12-21",
+    "subdir": "results/eulerian-orientations/uniform",
+    "commit": "8be346da82505b2e1db7eb339eb16706331f0c40",
+    "title": "Uniform lower bound for Eulerian orientations",
+    "theorems": ["PortField.uniform"]
+  },
+  {
+    "id": "6701b393ff6f",
+    "date": "2026-12-20",
+    "subdir": "results/bidual-witnesses",
+    "commit": "5e73094a294451772ffee1d289c3ccb4a7d3238f",
+    "title": "bidual witnesses - reviewed Lean declarations",
+    "theorems": ["SmallRows.graph_extension","SmallRows.missing_row","SmallRows.threshold_iff","SmallRows.positive_iff"]
+  },
+  {
+    "id": "3e80dde91883",
+    "date": "2026-12-20",
+    "subdir": "results/occupancy",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "occupancy - supporting Lean declaration(s)",
+    "theorems": ["OccupancyTilt.row_ratio"]
+  },
+  {
+    "id": "a202648a0a93",
+    "date": "2026-12-20",
+    "subdir": "results/monochromatic-poisson",
+    "commit": "79d1bbf77f0b8052091f4482c37aeba7611acc38",
+    "title": "monochromatic poisson - supporting Lean declaration(s)",
+    "theorems": ["Monochromatic.weighted_pair_estimate","Monochromatic.quantitative_absorption"]
+  },
+  {
+    "id": "b15750403c07",
+    "date": "2026-12-20",
+    "subdir": "results/clique-phases",
+    "commit": "79d1bbf77f0b8052091f4482c37aeba7611acc38",
+    "title": "clique phases - supporting Lean declaration(s)",
+    "theorems": ["DiscreteArgmax.maximizers_of_tie","DiscreteArgmax.unique_maximizer_of_neighbors"]
+  },
+  {
+    "id": "1f8fa0c20b87",
+    "date": "2026-12-20",
+    "subdir": "results/fibonacci-density",
+    "commit": "52fec148ba2f0f92916650033db0d20b748d91ed",
+    "title": "fibonacci density - reviewed Lean declarations",
+    "theorems": ["FibSums.Gap.sharp_density","FibSums.Gap.lower_limit","FibSums.Gap.maximum_count","FibSums.Gap.finite_upper","FibSums.Gap.mstd","FibSums.Gap.lacunary_gap","FibSums.exact_counts","FibSums.all_r","FibSums.half_limit","FibSums.symmetric_extension","FibSums.excess_one","FibSums.size_bounds","FibSums.star_deficit","FibSums.difference_gap"]
+  },
+  {
+    "id": "3074a931ed27",
+    "date": "2026-12-20",
+    "subdir": "results/rare-patterns",
+    "commit": "79d1bbf77f0b8052091f4482c37aeba7611acc38",
+    "title": "rare patterns - supporting Lean declaration(s)",
+    "theorems": ["RarePatterns.weighted_tail"]
+  },
+  {
     "id": "038e93ef7aaa",
     "date": "2026-12-19",
     "subdir": "results/graph-alignment",
