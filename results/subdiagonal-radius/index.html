@@ -29,7 +29,7 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     <p><strong>Pokhriyal, Question 6.6.</strong> The product index gives the exact radius in every semifinite subdiagonal algebra, including type II. A partial isometry attains the nontrivial finite-index bounds.</p>
-    <dl><dt>Evidence</dt><dd>Written proof · <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/AstraLive/Shift.lean">Lean shift</a> · <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/AstraLive/Solution.lean">Lean scaling</a> · <a href="/math-results/results/subdiagonal-radius/paper.pdf">Paper</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#numerical-radius-of-subdiagonal-algebras">Believed novel</a></dd></dl>
+    <dl><dt>Evidence</dt><dd>Written proof · <a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/AstraLive/Shift.lean">Lean shift</a> · <a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/AstraLive/Solution.lean">Lean scaling</a> · <a href="/math-results/results/subdiagonal-radius/paper.pdf">Paper</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#numerical-radius-of-subdiagonal-algebras">Believed novel</a></dd></dl>
     </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
@@ -65,19 +65,19 @@ on these corners. It gives a supremum at infinite index.</p>
 is new. See the <a href="/math-results/prior-work/#numerical-radius-of-subdiagonal-algebras">comparison</a>
 for the role of factorization and the earlier finite-dimensional case.</p>
 <h2 id="verification">Verification</h2>
-<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/lakefile.toml">pinned Mathlib revision</a>.</p>
+<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/lakefile.toml">pinned Mathlib revision</a>.</p>
 <pre><code class="language-sh">lake exe cache get Mathlib.Analysis.Normed.Module.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Algebra.Star.BigOperators Mathlib.Algebra.BigOperators.Ring.Finset
 lake build Check
 </code></pre>
 <ul>
-<li><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/AstraLive/Shift.lean">Subdiag.chain_shift</a> checks the partial isometry,
+<li><a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/AstraLive/Shift.lean">Subdiag.chain_shift</a> checks the partial isometry,
 orbit and exact nilpotency index given orthogonal copies of one support.</li>
-<li><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/AstraLive/Solution.lean">Subdiag.power_vanishes</a> checks the scaling
+<li><a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/AstraLive/Solution.lean">Subdiag.power_vanishes</a> checks the scaling
 obstruction assuming the intertwining relation, energy identity and
 uniform power bound. Complex Hilbert spaces may be viewed as real
 normed spaces for this step.</li>
 </ul>
-<p><a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/Check.lean">Check.lean</a> reports only <code>propext</code>, <code>Classical.choice</code> and
+<p><a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/Check.lean">Check.lean</a> reports only <code>propext</code>, <code>Classical.choice</code> and
 <code>Quot.sound</code>. The corner reduction, production of the algebraic data,
 numerical-radius estimates and use of cited theorems are written.</p>
 <p>Vincent Zhu directed the research. OpenAI Codex developed the argument,
@@ -99,7 +99,7 @@ reviewed the argument. The paper has not been peer reviewed.</p>
     
     <a href="https://github.com/vzhu08/math-results/tree/d530c2cce84dd47df34b4c71b99da02811826136/results/subdiagonal-radius">Checked revision d530c2c</a>
     <a href="/math-results/record/#event-8cb5c5e1c523">Permalink</a></div></div></article>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Numerical+radius+of+subdiagonal+algebras&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c%2Fresults%2Fsubdiagonal-radius%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Numerical+radius+of+subdiagonal+algebras&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F8a770e2ebe816c63257680b171c81111bb7fc456%2Fresults%2Fsubdiagonal-radius%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -112,15 +112,15 @@ reviewed the argument. The paper has not been peer reviewed.</p>
   title = {{Numerical radius of subdiagonal algebras}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-23, revision 8d491c2b8854},
-  url = {https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-23, revision 8a770e2ebe81},
+  url = {https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/README.md">revision 8d491c2b88</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/README.md">revision 8a770e2ebe</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#why-both-cases-work">Why both cases work</a><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c/results/subdiagonal-radius/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/8a770e2ebe816c63257680b171c81111bb7fc456/results/subdiagonal-radius/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -128,5 +128,5 @@ reviewed the argument. The paper has not been peer reviewed.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c">8d491c2b88</a></div>
+<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/8a770e2ebe816c63257680b171c81111bb7fc456">8a770e2ebe</a></div>
 </footer></body></html>
