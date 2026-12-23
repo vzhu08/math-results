@@ -147,6 +147,17 @@ Run `python -B check.py` in [the inexact gradient project](results/inexact-steps
 
 Run `python -B check.py` in [the stencil project](results/stencil-interface/README.md#the-result). Rational arithmetic checks three inverse columns and a compact witness of mass −4 and first moment zero. The paper proves the criterion and the planar obstruction.
 
+## Gauss–Legendre nodes and weights
+
+Run `lake build Check` in the [partial moment package](results/legendre-bounds/moment/README.md).
+The statement comparison and kernel replay cover
+[`LegendreMoment.partial_moment`](results/legendre-bounds/moment/AstraLive/Solution.lean).
+It transfers strict node bounds to the moment ratio on a nonempty suffix
+starting at a nonnegative cumulative value. The node estimates, quadrature
+identification and reflection remain written. Run `python -B check.py` in the
+[project directory](results/legendre-bounds/README.md#verification)
+for numerical checks in 44 degrees.
+
 ## Gaussian weights at Chebyshev points
 
 Run `python -B signs.py` in [the quadrature project](results/hermite_fejer/README.md#evidence). Exact integer and rational bounds cover 4,005 weights in each family and bracket both critical zeros. The paper treats the tail and rules out a return to simultaneous positivity.

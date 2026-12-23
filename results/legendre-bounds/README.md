@@ -4,7 +4,7 @@
 
 **Written.** The original upper bounds in Conjectures 3 and 7 were disproved earlier. High-precision tests accompany the written argument.
 
-[Results index](../../README.md) · [Finite checks](check.py)
+[Results index](../../README.md) · [Finite checks](check.py) · [Lean proof of the finite sum](moment/README.md)
 
 This is a mathematical proof for review. It concerns Conjectures 1 and 6 and two corrected inequalities in [Óscar López Pouso and Javier Segura, *Uniform relations between the Gauss–Legendre nodes and weights* (2025)](https://link.springer.com/article/10.1186/s13660-025-03283-w). The two original upper bounds in Conjectures 3 and 7 were already disproved by [Cinna Davis in AI-assisted work](https://itsdavis.com/solved-conjectures/results/lopez-pouso-segura-quadrature/proof/). We use that work for context. No assertion of historical priority is intended.
 
@@ -241,4 +241,17 @@ For the first expansion take both adjacent nodes in the compact interval. All in
 
 For the moment ratio take even $n$ and $i=n/2$. The positive weights $2z_jw_j$ for $j>i$ sum to one. The weight of terms with $x_j>1-\epsilon$ is bounded by $2\sum_{x_j>1-\epsilon}w_j$, tending to $2\epsilon$ by weak convergence of the Gauss rules to Lebesgue measure. This convergence follows from polynomial exactness, positivity and uniform polynomial approximation. On the remaining terms the normalized excess $(x_j/z_j-1)/h^2$ tends uniformly to $1/12$. Since the other terms have nonnegative excess, the lower limit of the weighted average is at least $(1-2\epsilon)/12$. Let $\epsilon\downarrow0$ and use (3) for the upper limit. This proves the last sharpness assertion. ∎
 
-**Contributions.** Vincent Zhu directed the research. AI systems developed the arguments, prepared this text and assisted with checks. Prior results are credited where used.
+## Verification
+
+The [Lean supplement](moment/README.md) of 23 December 2026 checks the
+last summation in Section 5 for $\bar z_i\ge0$.
+[`LegendreMoment.partial_moment`](moment/AstraLive/Solution.lean)
+assumes both strict node bounds. It proves the telescoping identity
+and transfers those bounds to the moment ratio. Deriving the node
+estimates, identifying the quadrature data and reflecting the remaining
+indices are steps in the written argument.
+
+For finite numerical checks, run `python -B check.py` here. The
+[script](check.py) checks 44 degrees at 80 decimal digits.
+
+**Contributions.** Vincent Zhu directed the research. AI systems developed the arguments, prepared this text and assisted with checks. OpenAI Codex prepared the formal statement and GPT-6.3 Astra generated the Lean proof. Prior results are credited where used.
