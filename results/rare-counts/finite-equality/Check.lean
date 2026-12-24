@@ -1,0 +1,4 @@
+import AstraLive.Solution
+
+#check StrongFKG.finite_equality_classification
+#print axioms StrongFKG.finite_equality_classification
