@@ -1,0 +1,476 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\sgn}{\operatorname{sgn}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Abelian orbits in the sup norm]{Stretching finite abelian orbits and the sharp\\
+period bound in the sup norm}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the mathematical
+argument and drafted the manuscript. Separate AI sessions checked the argument.}
+\date{December 24, 2026}
+\begin{abstract}
+Let a finite subset of $\R^n$ admit a transitive abelian group of
+sup-norm isometries. We assign each point a sign vector so that moving
+every point by $\varepsilon$ times its vector increases every nonzero
+distance by $2\varepsilon$. In particular the vectors are distinct.
+This proves the stretching conjecture of Lemmens, Scheutzow and Sparrow
+and gives Nussbaum's sharp bound $2^n$ for periods of sup-norm
+nonexpansive maps. We minimize the number of coordinates attaining
+pairwise distances. Two perturbations by distance profiles then force the
+triangle equalities into complete bipartite components. Within each
+component a coordinate order reduces the sign choices to one decision per point.
+The two diagonals of a group parallelogram make the decisions consistent.
+\end{abstract}
+\maketitle
+
+\section{The sign assignment}
+
+Nussbaum conjectured that a periodic orbit of a sup-norm nonexpansive
+map on $\R^n$ has at most $2^n$ points \cite[p.~525]{N}.
+On such an orbit the map acts by isometries. Lemmens and Scheutzow
+\cite[Theorem~2.1]{LS} proved the bound
+$\max_{0\le k\le n}2^k\binom nk$ for the more general case of a
+transitive abelian group of isometries. Lemmens, Scheutzow and Sparrow
+\cite[\S 2]{LSS} asked whether in this setting one could simultaneously
+increase all distances by the largest amount allowed by a prescribed
+displacement. We prove this by choosing a direction at each point once
+and for all.
+
+\begin{theorem}\label{main}
+Let $X\subset\R^n$ be finite and let an abelian group act transitively
+on $X$ by isometries for $\norm{\cdot}$. There is a map
+$\sigma:X\to\{-1,1\}^n$ such that for each distinct $x,y\in X$
+some coordinate $i$ satisfies
+\begin{equation}\label{separate}
+ x_i-y_i=\norm{x-y},\qquad \sigma_i(x)=1,\quad \sigma_i(y)=-1
+\end{equation}
+after interchanging $x,y$ if necessary. In particular, for every
+$\varepsilon>0$ and all distinct $x,y\in X$,
+\[
+ \norm{(x+\varepsilon\sigma(x))-(y+\varepsilon\sigma(y))}
+ =\norm{x-y}+2\varepsilon .
+\]
+\end{theorem}
+
+Indeed, \eqref{separate} gives the lower bound and the triangle
+inequality gives the upper bound. This proves Conjecture~D of
+\cite{LSS}. The labelled group still acts by isometries, and all triangle inequalities on three distinct
+points become strict. Thus Conjectures~B and~C follow as well.
+Keeping one coordinate as in \eqref{separate} per pair gives the
+coloured subgraph in Conjecture~A$'$ of \cite[\S 5]{LSS}, since
+a point cannot be both the larger and the smaller endpoint in a
+single retained colour.
+
+\begin{corollary}\label{bound}
+Under the hypotheses of Theorem~\ref{main}, $|X|\le 2^n$.
+Every periodic point of a sup-norm nonexpansive map $T:D\to D$,
+$D\subseteq\R^n$, has least period at most $2^n$. Equality is possible
+even for $D=\R^n$.
+\end{corollary}
+\begin{proof}
+The signs distinguish every pair. On an orbit of least period $p$,
+the distance between any two points cannot increase under $T$ and
+returns to its original value after $p$ steps. Thus the cyclic group
+of shifts acts isometrically and the first assertion applies.
+For sharpness let $S$ permute the vertices $V=\{0,1\}^n$ in one cycle.
+Distinct vertices have distance one, so each coordinate of $S$ is
+$1$-Lipschitz on $V$. The functions
+$T_i(x)=\min_{v\in V}\big(S_i(v)+\norm{x-v}\big)$
+are $1$-Lipschitz extensions and together give the required map.
+\end{proof}
+
+The cardinality statement is Conjecture~A of \cite{LSS}. The use of
+coordinate directions to count points goes back to Blokhuis and
+Wilbrink \cite{BW}. Our proof starts with the minimization and
+minimal-point method of \cite[\S 4]{LSS}. Their Theorem~2.7 assumes
+there is no pair of nonzero steps for which both the sum and the difference
+have length equal to the sum of the lengths. We show that after minimization
+\emph{every} remaining equality has precisely this symmetry. It supplies
+the second diagonal needed to make the coordinate choices consistent.
+The profile reduction was outlined in \cite{Z}. Here we retain the
+original signed witnesses as constraints and resolve the remaining
+sign choices directly. For real analytic maps on $\R^n$, Lins
+\cite[Theorem~3.1]{Lins} obtains a stronger divisibility conclusion
+by another method.
+
+\section{Signed witnesses and distance profiles}
+
+For $|X|\le 1$ any assignment works. Suppose $|X|>1$. Quotient the acting group by a point stabilizer.
+Since the group is abelian, the stabilizer fixes the entire orbit.
+We obtain a finite abelian group $G$ indexing the points $z_g$ of $X$
+so that distances depend only on differences of indices.
+Call any injective family $(x_g)_{g\in G}$ in $\R^n$ with this property
+a realization. Write
+\[
+ \ell(d)=\norm{x_{g+d}-x_g},\qquad
+ W(x)=\{(g,h,i): g\ne h,\ x_{g,i}-x_{h,i}=\ell(g-h)\}.
+\]
+We say that $i$ \emph{witnesses} a pair if one of the two orders
+occurs in $W(x)$. The order records the sign.
+
+Among realizations satisfying $W(x)\subseteq W(z)$ choose one
+minimizing $|W(x)|$. This is possible because $z$ is eligible and the
+count is integer valued. It suffices to prove \eqref{separate} for $x$,
+since each selected signed witness then works for $z$.
+For every sufficiently close realization $y$ we have
+\begin{equation}\label{rigid}
+ W(y)=W(x).
+\end{equation}
+Indeed all strict inequalities defining absent triples persist by
+finiteness, and minimality precludes a loss. The lengths themselves
+are allowed to change.
+
+Call a list of nonzero steps $d_1,\dots,d_m$ \emph{additive} if
+$\ell(\sum_j d_j)=\sum_j\ell(d_j)$. Along the path from any starting
+point with these steps, every witness of the endpoints witnesses all
+steps in the same direction. This follows by equality in the scalar
+triangle inequality and the bound on each coordinate difference.
+The same holds in any order by commutativity, so every sublist is
+additive. By \eqref{rigid} the signed differences telescope in $y$
+as well. Thus every additive list persists in all sufficiently close
+realizations.
+
+Join $d,e\in G\setminus\{0\}$ in a graph $\Gamma$ when
+\begin{equation}\label{edge}
+ \ell(d-e)=\ell(d)+\ell(e).
+\end{equation}
+Call an isolated vertex \emph{terminal}. By symmetry of $\ell$,
+negation preserves $\Gamma$. A step $d$ is terminal precisely when
+no nonzero $r$ satisfies $\ell(d+r)=\ell(d)+\ell(r)$.
+Repeated extension strictly increases length and must stop. Thus each
+$d\ne0$ has a terminal extension $t=d+r$ with
+$\ell(t)=\ell(d)+\ell(r)$, allowing $r=0$. Indeed, the sum of
+the added steps has length equal to the sum of their lengths by
+the sublist property.
+
+\subsection*{Perturbing the orbit}
+The following construction lets us vary the lengths while keeping
+the dimension and the group action. We prescribe distances to the
+old points and use a tight triangle at each old point to force the
+prescribed distances to be attained.
+
+\begin{lemma}\label{profile}
+Suppose $f:G\to\R$ satisfies
+\[
+ f(u)+f(v)\ge\ell(u-v)\quad(u,v\in G),
+ \qquad\text{with equality for some $v$ for each $u$.}
+\]
+Define $Y_i(f)=\max_{u\in G}(x_{u,i}-f(u))$. Then
+$\norm{Y(f)-x_u}=f(u)$ for all $u$, and $Y$ preserves sup distances
+between such functions. For $f$ sufficiently close to $\ell$ the points
+$y_g=Y(f(\cdot-g))$ are a nearby realization of lengths
+\begin{equation}\label{length}
+ L(d)=\max_v|f(v+d)-f(v)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The defining inequalities imply $f(u)\ge0$ and
+$x_{u,i}-f(u)\le Y_i(f)\le x_{u,i}+f(u)$.
+An equality partner $v$ forces equality in the distance bound by
+$\ell(u-v)\le\norm{x_u-Y(f)}+\norm{Y(f)-x_v}$.
+The maxima defining $Y$ make it $1$-Lipschitz. Comparing distances
+to each $x_u$ gives the reverse inequality. Translates satisfy the
+same hypotheses, and $Y(\ell(\cdot-g))=x_g$. Hence the asserted
+points are close to $x$, remain distinct, and have distances
+\eqref{length} by translation of the argument.
+\end{proof}
+
+We use $f=\ell+\delta s$ with $|s|\le 1$. One choice of
+$\delta>0$ works even if we first reflect any coordinates and then
+undo the reflections. To see this, let $\eta$ be the least strictly
+positive number among the entries
+\begin{gather*}
+ \ell(d),\quad \ell(d)-(x_{g+d,i}-x_{g,i}),\\
+ \ell(u)+\ell(v)-\ell(u-v),\quad
+ \ell(d)-|\ell(v+d)-\ell(v)|,
+\end{gather*}
+where $d\ne0$ and the other indices range freely.
+Choose $0<\delta<\eta/5$. Reflection leaves the collection unchanged
+by reversing the ordered pairs. Each coordinate of each point moves
+by at most $\delta$ by the maximum formula. Hence distinctness
+persists and any signed witness slack changes by at most $4\delta$.
+Thus \eqref{rigid} applies after undoing the reflections whenever the
+profile conditions hold. In $Y$ each term moves by at most $\delta$,
+so an old nonmaximizer stays at least $\eta-2\delta$ below the maximum.
+In \eqref{length} each term and the maximum move by at most $2\delta$,
+so every old nonmaximizer satisfies
+\[
+ L(d)-|f(v+d)-f(v)|\ \ge\ \eta-4\delta>0.
+\]
+Strict profile inequalities also persist. Thus we need only check the
+old profile equalities, namely pairs involving zero and edges of
+$\Gamma$, and retain an equality partner for each point.
+
+\section{The equality graph}
+
+\begin{lemma}\label{short}
+There is no additive list of three nonzero steps in the minimizing
+realization. In particular the difference of adjacent vertices of
+$\Gamma$ is terminal.
+\end{lemma}
+\begin{proof}
+Take $s(0)=1$, $s(t)=-1$ for terminal $t$, and $s=0$ elsewhere.
+Zero and the terminals are equality partners, and every nonterminal
+vertex has a neighbour with which it retains equality. Thus
+Lemma~\ref{profile} applies. For terminal $t$ the only maximizers for
+\eqref{length} at $\delta=0$ are $v=0,-t$. Indeed, any other maximizer
+would give either $\ell(v+t)=\ell(v)+\ell(t)$ or
+$\ell(v)=\ell(v+t)+\ell(-t)$, extending $t$ or $-t$.
+Both centre comparisons give $L(t)=\ell(t)-2\delta$.
+
+If three nonzero steps were additive, extend their sum to a terminal
+$t$, appending a nonzero step only if needed. For each term $d$ of the
+resulting list take a term $e$ at a different position, allowing repeated
+values. Both $e$ and $e+d$ are
+nonterminal, since one more term remains and all sublists are
+additive. Thus $L(d)\ge f(e+d)-f(e)=\ell(d)$. The list remains
+additive by \eqref{rigid}, contradicting the strict decrease of
+the length of $t$. Finally, extending the difference in \eqref{edge}
+would give three additive steps.
+\end{proof}
+
+\begin{proposition}\label{structure}
+Each component of $\Gamma$ with an edge is complete bipartite, and
+each of its two parts is closed under negation.
+\end{proposition}
+\begin{proof}
+Fix any inclusion-maximal independent set $P$ of $\Gamma$.
+It contains every terminal. Take $s=-1$ on $P$ and $s=1$ elsewhere,
+including zero. Independence ensures the profile inequalities.
+The set $P$ is nonempty. Zero pairs with every member of $P$,
+and every vertex of $\Gamma$ outside $P$ has a neighbour in $P$ by
+maximality. For $d\ne0$ we claim that
+\begin{equation}\label{drop}
+ L(d)=\ell(d)-2\delta \ \text{if }d\in P,\qquad
+ L(d)\ge\ell(d) \ \text{if }d\notin P.
+\end{equation}
+The second assertion follows by comparing $f(d)$ and $f(0)$.
+
+For $d\in P$, take a terminal extension $t=d+r$ as above.
+Choose a coordinate $i$ witnessing $d,-r$ and orient it so that
+\[
+ x_{d,i}<x_{0,i}\le x_{-r,i},\qquad
+ x_{0,i}-x_{d,i}=\ell(d),\qquad x_{-r,i}-x_{d,i}=\ell(t).
+\]
+These relations follow from additivity, including when $r=0$.
+Here we may reflect the coordinate before using Lemma~\ref{profile},
+then undo the reflection on the resulting points. This gives a nearby
+realization to which \eqref{rigid} applies. The lengths in
+\eqref{length} do not depend on the orientation, so the choice may be
+made separately for each $d$.
+
+In these oriented coordinates
+$y_{g,i}=\max_v(x_{g+v,i}-f(v))$.
+At $g=d$ the term $v=-t$ gives $x_{d,i}+\delta$ because $-t$ is
+terminal. No term can rise by more than $\delta$, so this is the
+maximum. At $g=0$ each nonzero old maximizer $v$ satisfies
+$x_{v,i}-x_{0,i}=\ell(v)$. Hence
+$x_{v,i}-x_{d,i}=\ell(v)+\ell(d)$, so $v$ is adjacent to $d$
+and lies outside $P$. Zero also lies outside $P$. Every old maximizer
+therefore drops by $\delta$, giving $y_{0,i}=x_{0,i}-\delta$.
+The signed witness for $0,d$ persists, giving
+\[
+ L(d)=y_{0,i}-y_{d,i}=x_{0,i}-x_{d,i}-2\delta=\ell(d)-2\delta .
+\]
+This proves \eqref{drop}.
+
+If $d\in P$ but $-d\notin P$, \eqref{drop} contradicts
+$L(-d)=L(d)$. Thus $P=-P$. For an edge $d,e$, the difference
+$d-e$ is terminal by Lemma~\ref{short} and belongs to $P$.
+Since $L(d-e)=L(d)+L(e)$, \eqref{drop} forces at least one endpoint
+into $P$. Independence gives exactly one.
+
+Consequently $P$ and its complement bipartition each component with
+edges. Every maximal independent set must choose one whole side on
+such a component, by connectedness. If opposite sides contained
+nonadjacent vertices, the two could be extended to a maximal independent
+set, a contradiction. Finally if $d,e$ are adjacent, then $-d,e$
+are adjacent too. Otherwise there would be a maximal independent set
+containing $-d$ and $e$, and hence also $d$. Thus $-d$ lies in the
+same component and on the same side as $d$.
+\end{proof}
+
+\section{Choosing signs on the two sides}
+
+For $g\in G$ and a coordinate $i$, consider all steps $d\ne0$
+for which $i$ witnesses $g,g+d$. Each asks for the sign
+$\sgn(x_{g,i}-x_{g+d,i})$ at $(g,i)$.
+If there are no requests, choose either sign. If all requests agree,
+honour them. Call $(g,i)$ \emph{mixed} if both signs are requested.
+
+Two steps requesting opposite signs at $(g,i)$ are adjacent in
+$\Gamma$, since their lengths add in coordinate $i$. Thus at a
+mixed position all requesting steps belong to one component.
+Those requesting one sign form a subset of one side, and those
+requesting the other sign a subset of the opposite side. To choose
+the sign there it suffices to specify which side to honour.
+
+\begin{lemma}\label{ends}
+If $i$ witnesses $g,h$, then $(g,i)$ and $(h,i)$ cannot both be mixed.
+\end{lemma}
+\begin{proof}
+If $x_{g,i}<x_{h,i}$, mixing at both ends supplies a point below $g$
+and one above $h$ in this coordinate, with $i$ witnessing both
+extensions. The three consecutive distances add to the endpoint
+distance by telescoping, contrary to Lemma~\ref{short}.
+\end{proof}
+
+Thus an honoured mixed request suffices for both endpoints. Terminal
+steps never occur at mixed positions and are already covered.
+
+Treat each component with edges separately. Fix its sides $A,B$.
+For $a\in A$, $b\in B$ put
+\begin{align*}
+ U_g(a)&=\{i:(g,i)\text{ is mixed and }i\text{ witnesses }g,g+a\},\\
+ V_g(b)&=\{i:(g,i)\text{ is mixed and }i\text{ witnesses }g,g+b\}.
+\end{align*}
+By Proposition~\ref{structure}, $\ell(a-b)=\ell(a)+\ell(b)$.
+Every witness of $g+a,g+b$ therefore passes through $g$ with
+opposite requests there. It follows that
+\begin{equation}\label{meet}
+ U_g(a)\cap V_g(b)\ne\varnothing\qquad(a\in A,\ b\in B).
+\end{equation}
+
+\subsection*{One undecided coordinate}
+Use the same order $1,\ldots,n$ at every point. Set
+\[
+ p_g=\max_{a\in A}\min U_g(a).
+\]
+By \eqref{meet}, $\min U_g(a)\le p_g\le\max V_g(b)$ for all $a,b$.
+At mixed positions of this component honour $A$ for $i<p_g$ and
+$B$ for $i>p_g$. The position $p_g$ is mixed, by the definition of
+the maximum. Only the steps satisfying
+\[
+ \min U_g(a)=p_g\quad\text{or}\quad \max V_g(b)=p_g
+\]
+respectively still need consideration at $g$. Call them critical
+there. Each has $p_g$ as a witness.
+
+Keep an undirected edge between $g$ and $h$ if $h-g$ is critical
+at $g$ and $g-h$ is critical at $h$. Colour it $A$ or $B$ according
+to its step, which is well defined by negation symmetry. Every pair
+from this component outside these edges already has an honoured mixed
+request at some endpoint. On every retained edge $p_g\ne p_h$, by
+Lemma~\ref{ends}.
+
+\subsection*{The other diagonal}
+For each retained $A$-edge ask the endpoint with the \emph{smaller}
+index $p$ to honour $A$ there. For each retained $B$-edge ask the
+endpoint with the \emph{larger} index to honour $B$ there.
+Suppose $g$ has neighbours $h=g+a$ and $k=g+b$ on retained edges
+of colours $A$ and $B$ respectively. The diagonal $h,k$ gave
+\eqref{meet}. Consider now the other diagonal, from $g$ to
+$l=g+a+b$. Since $-b\in B$, we have
+\[
+ \ell(a+b)=\ell(a)+\ell(b).
+\]
+Thus any coordinate $j$ witnessing $g,l$ witnesses both successive
+steps along \emph{each} of $g,h,l$ and $g,k,l$. In particular it is
+mixed at both intermediate points, so
+$j\in U_h(-a)\cap V_k(-b)$. Criticality at $h$ and $k$ gives
+\begin{equation}\label{order}
+ p_h=\min U_h(-a)\ \le\ j\ \le\ \max V_k(-b)=p_k.
+\end{equation}
+Conflicting instructions at $g$ would require $p_h>p_g>p_k$.
+This contradicts \eqref{order}.
+
+Follow these instructions, breaking any remaining ties arbitrarily.
+Each retained edge now has both signs by Lemma~\ref{ends}. This gives
+\eqref{separate} for $x$ after treating all components.
+Since $W(x)\subseteq W(z)$, the same signs work for $z$, proving
+Theorem~\ref{main}.\qed
+
+\begin{samepage}
+\subsection*{Example}
+Consider the four points at the end of \cite[\S 4]{LSS}, with the
+Klein four-group $G=\{0,a,b,a+b\}$ acting by translation of labels.
+The two steps of length one are $a,b$, and $\ell(a+b)=2$.
+The sole edge of $\Gamma$ is $\{a,b\}$. The sign rule above needs
+only Lemma~\ref{short} and Proposition~\ref{structure}, both of
+which hold here. With $A=\{a\}$ and $B=\{b\}$ it gives
+\[
+\begin{array}{c|rrrr}
+ g&0&a&b&a+b\\ \hline
+ x_g &(1,0)&(0,1)&(0,-1)&(-1,0)\\
+ p_g &2&1&1&2\\
+ \sigma(x_g)&(1,1)&(-1,1)&(1,-1)&(-1,-1)
+\end{array}
+\]
+Each zero entry of a point is its mixed coordinate. The two points
+with $p_g=1$ honour $A$, and the two with $p_g=2$ honour $B$.
+\end{samepage}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(218,154)(-109,-77)
+\thinlines
+\put(-40,0){\line(1,1){40}}
+\put(-40,0){\line(1,-1){40}}
+\put(40,0){\line(-1,1){40}}
+\put(40,0){\line(-1,-1){40}}
+\put(40,0){\circle*{4}}
+\put(-40,0){\circle*{4}}
+\put(0,40){\circle*{4}}
+\put(0,-40){\circle*{4}}
+\put(46,-5){\makebox(0,0)[l]{$x_0$}}
+\put(-46,5){\makebox(0,0)[r]{$x_{a+b}$}}
+\put(6,45){\makebox(0,0)[l]{$x_a$}}
+\put(-6,-45){\makebox(0,0)[r]{$x_b$}}
+\thicklines
+\put(40,0){\vector(1,1){18}}
+\put(-40,0){\vector(-1,-1){18}}
+\put(0,40){\vector(-1,1){18}}
+\put(0,-40){\vector(1,-1){18}}
+\put(60,20){\circle{5}}
+\put(-60,-20){\circle{5}}
+\put(-20,60){\circle{5}}
+\put(20,-60){\circle{5}}
+\end{picture}
+
+\small Moving from the solid points to the open points with
+$\varepsilon=\tfrac12$ increases each side length from $1$ to $2$
+and each diagonal length from $2$ to $3$ in the sup norm.
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{BW}
+A. Blokhuis and H. A. Wilbrink,
+Alternative proof of Sine's theorem on the size of a regular polygon
+in $\R^k$ with the $\ell_\infty$-metric,
+\emph{Discrete Comput. Geom.} \textbf{7} (1992), 433--434.
+\bibitem{LS}
+B. Lemmens and M. Scheutzow,
+\href{https://doi.org/10.1017/S0143385704000665}{On the dynamics of
+sup-norm non-expansive maps},
+\emph{Ergodic Theory Dynam. Systems} \textbf{25} (2005), 861--871.
+\bibitem{LSS}
+B. Lemmens, M. Scheutzow and C. Sparrow,
+\href{https://doi.org/10.1016/j.ejc.2006.02.003}{Transitive actions
+of finite abelian groups of sup-norm isometries},
+\emph{European J. Combin.} \textbf{28} (2007), 1163--1179.
+\bibitem{Lins}
+B. Lins,
+\href{https://arxiv.org/abs/2407.16671v2}{Real analytic nonexpansive
+maps on polyhedral normed spaces}, arXiv:2407.16671v2 (2024).
+\bibitem{N}
+R. D. Nussbaum,
+Omega limit sets of nonexpansive maps: finiteness and cardinality estimates,
+\emph{Differential Integral Equations} \textbf{3} (1990), 523--540.
+\bibitem{Z}
+V. Zhu, \href{https://github.com/vzhu08/math-results/blob/15a032b2b407c50d6aef7a54ca239827e2f16e26/results/ternary-periods/REAL.md}{Beyond the ternary grid},
+research note, December 15, 2026.
+\end{thebibliography}
+\end{document}

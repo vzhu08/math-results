@@ -29,7 +29,7 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     <p>A continuum of pairwise incomparable noncomputable atoms answers both parts of Open Problem 5 of Endrullis, Klop and Bakhshi.</p>
-    <dl><dt>Evidence</dt><dd><a href="https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/proof/Atoms/Noncomputable.lean">Lean</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#transducer-atoms">Screened</a></dd></dl>
+    <dl><dt>Evidence</dt><dd><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/proof/Atoms/Noncomputable.lean">Lean</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#transducer-atoms">Screened</a></dd></dl>
     <details><summary>Featured claims and proof scope</summary><div><strong>Endrullis–Klop–Bakhshi Open Problem 5</strong>
     <p>There are continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees.</p><a href="/math-results/results/transducer-atoms/#verification">Complete Lean</a> · <a href="/math-results/results/transducer-atoms/note.pdf">Two-page paper</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -41,7 +41,7 @@
     <article class="prose">
 <p><strong>Vincent Zhu</strong> · Research direction</p>
 <p><strong><a href="https://github.com/vzhu08/math-results/releases/tag/transducer-atoms-v1.1">Preprint v1.1</a> · 12 December 2026</strong></p>
-<p><a href="/math-results/results/transducer-atoms/note.pdf">Two-page paper</a> · <a href="/math-results/results/transducer-atoms/note.tex">LaTeX source</a> · <a href="https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/proof/Atoms/Noncomputable.lean">Lean theorem</a> · <a href="/math-results/results/transducer-atoms/#verification">Verification</a></p>
+<p><a href="/math-results/results/transducer-atoms/note.pdf">Two-page paper</a> · <a href="/math-results/results/transducer-atoms/note.tex">LaTeX source</a> · <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/proof/Atoms/Noncomputable.lean">Lean theorem</a> · <a href="/math-results/results/transducer-atoms/#verification">Verification</a></p>
 <p>We propose affirmative answers to both parts of <a href="https://ir.cwi.nl/pub/29157/29157.pdf#page=9">Open Problem 5 in Endrullis, Klop and Bakhshi, <em>Transducer degrees: atoms, infima and suprema</em></a>. The authors ask how many atoms there are and whether any can be noncomputable.</p>
 <p><strong>Theorem.</strong> There are continuum many pairwise incomparable noncomputable atoms in the finite-state transducer degrees.</p>
 <p>An atom is a degree immediately above the ultimately periodic streams. If a transducer reads a representative of an atom and produces an infinite output, either that output is ultimately periodic or another finite-state transducer can recover the input. A transition can emit any finite word, including the empty word.</p>
@@ -51,7 +51,7 @@
 <h2 id="prior-work">Prior work</h2>
 <p><a href="https://doi.org/10.1007/978-3-662-53132-7_14">Endrullis, Karhumäki, Klop and Saarela</a> constructed infinitely many atoms using polynomials. <a href="https://joerg.endrullis.de/research/finite-state-transducers/">Endrullis's problem list</a> traces the counting question to 2011 and the noncomputability question to 2018. The <a href="https://joerg.endrullis.de/assets/research/transducer-degrees-note.pdf">October 2026 note by Claude and Endrullis</a> gives structural results on atoms. The separate Thue–Morse question was answered by Marcel Horbach with ChatGPT, as credited on that list.</p>
 <h2 id="verification">Verification</h2>
-<p>The <a href="https://github.com/vzhu08/math-results/tree/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/proof">standalone Lean project</a> pins Lean 4.36.0 and Mathlib revision <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The <a href="https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/proof/Atoms/Basic.lean">definitions</a> require the output lengths on finite prefixes to be unbounded. The formal theorem <code>Atoms.continuum_noncomputable_atoms</code> gives a continuum-sized set of binary streams. Every member represents an atom and is noncomputable under Mathlib's <code>Computable</code> predicate. No member transduces to any other.</p>
+<p>The <a href="https://github.com/vzhu08/math-results/tree/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/proof">standalone Lean project</a> pins Lean 4.36.0 and Mathlib revision <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/proof/Atoms/Basic.lean">definitions</a> require the output lengths on finite prefixes to be unbounded. The formal theorem <code>Atoms.continuum_noncomputable_atoms</code> gives a continuum-sized set of binary streams. Every member represents an atom and is noncomputable under Mathlib's <code>Computable</code> predicate. No member transduces to any other.</p>
 <p>With <a href="https://github.com/leanprover/elan">elan</a> installed, run these commands in a POSIX shell from the repository root.</p>
 <pre><code class="language-sh">cd results/transducer-atoms/proof
 lake exe cache get
@@ -61,7 +61,7 @@ lake env leanexport Atoms -- \
   Atoms.continuum_atoms Atoms.family &gt; .lake/atoms.export
 lake env leanchecker --from-export .lake/atoms.export
 </code></pre>
-<p>The <a href="https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/proof/Atoms.lean">entry file</a> reports the axioms of all four results. The local build reported only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The separate replay ended with <code>Lean default kernel accepts the solution</code>.</p>
+<p>The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/proof/Atoms.lean">entry file</a> reports the axioms of all four results. The local build reported only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The separate replay ended with <code>Lean default kernel accepts the solution</code>.</p>
 <h2 id="provenance-and-review">Provenance and review</h2>
 <p>Vincent Zhu directed the research. OpenAI Codex developed the construction, proof, Lean formalization and text. The kernel check covers the formal statements. Independent review of their correspondence to the published question and of historical priority is pending. Corrections and references to earlier work are welcome.</p>
 </article>
@@ -80,7 +80,7 @@ lake env leanchecker --from-export .lake/atoms.export
     
     <a href="https://github.com/vzhu08/math-results/tree/5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2/results/transducer-atoms/proof">Checked revision 5d8dbdf</a>
     <a href="/math-results/record/#event-5ab825a904c0">Permalink</a></div></div></article>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Transducer+atoms&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F838deaa056664f8059e29bcf573698dae0d782d5%2Fresults%2Ftransducer-atoms%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Transducer+atoms&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F031e7be58338259ea267c541e3728d1f31d228aa%2Fresults%2Ftransducer-atoms%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -93,15 +93,15 @@ lake env leanchecker --from-export .lake/atoms.export
   title = {{Transducer atoms}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-24, revision 838deaa05666},
-  url = {https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-24, revision 031e7be58338},
+  url = {https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/README.md">revision 838deaa056</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/README.md">revision 031e7be583</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#proof-idea">Proof idea</a><a href="#prior-work">Prior work</a><a href="#verification">Verification</a><a href="#provenance-and-review">Provenance and review</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/838deaa056664f8059e29bcf573698dae0d782d5/results/transducer-atoms/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -109,5 +109,5 @@ lake env leanchecker --from-export .lake/atoms.export
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/838deaa056664f8059e29bcf573698dae0d782d5">838deaa056</a></div>
+<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/031e7be58338259ea267c541e3728d1f31d228aa">031e7be583</a></div>
 </footer></body></html>
