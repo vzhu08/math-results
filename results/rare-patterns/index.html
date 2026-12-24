@@ -29,9 +29,9 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     <p>Two passes characterize convergence for rare nonnegative products of bounded support size, even when the original mean diverges. A truncated second moment criterion covers every fixed degree at bounded intensity.</p>
-    <dl><dt>Evidence</dt><dd><a href="/math-results/results/rare-patterns/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/AstraLive/Solution.lean">Lean tail bound</a> · <a href="/math-results/results/rare-patterns/truncation/">Lean bounded-mean criterion</a> · <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/check.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#poisson-limits-of-sparse-polynomials">Believed novel</a></dd></dl>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/rare-patterns/paper.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/AstraLive/Solution.lean">Lean tail bound</a> · <a href="/math-results/results/rare-patterns/truncation/">Lean bounded-mean criterion</a> · <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/check.py">Checks</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#poisson-limits-of-sparse-polynomials">Believed novel</a></dd></dl>
     <details><summary>Featured claims and proof scope</summary><div><strong>Poisson limits of sparse polynomials</strong>
-    <p>Two passes detect Poisson convergence for rare products with bounded support size, even with divergent original means. The same rule handles local subgroup constraints under a projection bound.</p><a href="/math-results/results/rare-patterns/paper.pdf">Written proof</a> · <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/AstraLive/Solution.lean">Lean tail estimate</a> · <a href="/math-results/results/rare-patterns/truncation/">Lean bounded-mean criterion</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+    <p>Two passes detect Poisson convergence for rare products with bounded support size, even with divergent original means. The same rule handles local subgroup constraints under a projection bound.</p><a href="/math-results/results/rare-patterns/paper.pdf">Written proof</a> · <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/AstraLive/Solution.lean">Lean tail estimate</a> · <a href="/math-results/results/rare-patterns/truncation/">Lean bounded-mean criterion</a></div></details></aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
   <a href="/math-results/papers/rare-patterns/paper/">A two-pass criterion for Poisson limits of sparse polynomials and local constraints</a><div class="sources">
@@ -126,7 +126,7 @@ in <code>truncation</code> to check the five declarations.</p>
 <p>Corollary 2.2, the two-pass theorem, quantitative bounds, subgroup
 constraints and labeled approximation have written proofs. The paper
 has not been peer reviewed. The finite weighted-tail estimate (8.1) is proved in
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/AstraLive/Solution.lean">Lean</a>. It holds for every signed sequence
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/AstraLive/Solution.lean">Lean</a>. It holds for every signed sequence
 through any finite index and every nonnegative parameter.
 Run the following in this directory.</p>
 <pre><code class="language-console">lake build Check
@@ -134,7 +134,7 @@ python -B check.py
 </code></pre>
 <p>Lean 4.36.0 with Mathlib <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>
 reports only propext, Classical.choice and Quot.sound for
-<code>RarePatterns.weighted_tail</code>. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/check.py">Exact checks</a> cover 11,325
+<code>RarePatterns.weighted_tail</code>. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/check.py">Exact checks</a> cover 11,325
 event pairs, 1,200 projections, 384 passes, 500 signed recurrences and
 45 choices of parameters in the codegree examples.</p>
 <p>Vincent Zhu directed the research. OpenAI Codex agents developed the
@@ -155,7 +155,7 @@ arguments, checked the proofs and prepared the text, code and Lean proofs.</p>
     
     <a href="https://github.com/vzhu08/math-results/tree/79d1bbf77f0b8052091f4482c37aeba7611acc38/results/rare-patterns">Checked revision 79d1bbf</a>
     <a href="/math-results/record/#event-3074a931ed27">Permalink</a></div></div></article>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Poisson+limits+of+sparse+polynomials&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F031e7be58338259ea267c541e3728d1f31d228aa%2Fresults%2Frare-patterns%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Poisson+limits+of+sparse+polynomials&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F487565ccb1e688ac45e57de28c6bf8a0f6283e21%2Fresults%2Frare-patterns%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -168,15 +168,15 @@ arguments, checked the proofs and prepared the text, code and Lean proofs.</p>
   title = {{Poisson limits of sparse polynomials}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-24, revision 031e7be58338},
-  url = {https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-24, revision 487565ccb1e6},
+  url = {https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/README.md">revision 031e7be583</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/README.md">revision 487565ccb1</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#a-second-moment-test-in-every-degree">A second moment test in every degree</a><a href="#no-bound-on-the-original-mean">No bound on the original mean</a><a href="#local-constraints-and-the-zero-event">Local constraints and the zero event</a><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-patterns/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-patterns/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -184,5 +184,5 @@ arguments, checked the proofs and prepared the text, code and Lean proofs.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/031e7be58338259ea267c541e3728d1f31d228aa">031e7be583</a></div>
+<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/487565ccb1e688ac45e57de28c6bf8a0f6283e21">487565ccb1</a></div>
 </footer></body></html>

@@ -34,7 +34,7 @@ labelings of a finite Boolean product. Fix deterministic bits first, so
 each remaining bias lies strictly between zero and one. The labels are
 bottom, top and a finite family of mutually incomparable branches.
 An occupied branch has positive probability.</p>
-<p><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/Solution.lean">StrongFKG.finite_equality_classification</a>
+<p><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/Solution.lean">StrongFKG.finite_equality_classification</a>
 gives both directions of the criterion.</p>
 <ul>
 <li>Given two occupied branches, equality holds exactly when all other
@@ -43,27 +43,27 @@ top to each chosen branch depend on disjoint sets of coordinates.</li>
 <li>With at most one occupied branch, equality holds exactly when the
 bottom or the top has mass zero.</li>
 </ul>
-<p>The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/Gap.lean">gap</a> subtracts the sum of pairwise branch
+<p>The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/Gap.lean">gap</a> subtracts the sum of pairwise branch
 products from the product of the bottom and top masses.
-The proof uses <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/Edges.lean">edge colors</a> and
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/Separate.lean">separation of witnesses</a> to
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/NoThird.lean">exclude a third occupied branch</a>.
-The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/TwoGap.lean">two-branch argument</a> then identifies
+The proof uses <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/Edges.lean">edge colors</a> and
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/Separate.lean">separation of witnesses</a> to
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/NoThird.lean">exclude a third occupied branch</a>.
+The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/TwoGap.lean">two-branch argument</a> then identifies
 equality through disjoint influences. The quantitative projection
 estimate and the limiting statements remain written arguments.</p>
 <h2 id="verification">Verification</h2>
-<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/lakefile.toml">pinned Mathlib revision</a>.
+<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/lakefile.toml">pinned Mathlib revision</a>.
 From this directory run</p>
 <pre><code class="language-sh">lake exe cache get
 lake build Check
 </code></pre>
-<p><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/Check.lean">Check.lean</a> prints the statement and its dependencies on
+<p><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/Check.lean">Check.lean</a> prints the statement and its dependencies on
 propositional extensionality, classical choice and quotient soundness.
 The pinned Comparator checked the theorem against the separate statement.
 The exported proof also passed kernel replay.</p>
 <p>Vincent Zhu directed the research. Codex prepared and reviewed the
 formal statements and assembled the proof. GPT-6.3 Astra generated
-component proofs and repairs. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/LICENSE">Apache 2.0 license</a>
+component proofs and repairs. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/LICENSE">Apache 2.0 license</a>
 covers this standalone proof package.</p>
 </article>
     
@@ -71,7 +71,7 @@ covers this standalone proof package.</p>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     
     <div class="contents"><b>In this note</b><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -79,5 +79,5 @@ covers this standalone proof package.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/031e7be58338259ea267c541e3728d1f31d228aa">031e7be583</a></div>
+<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/487565ccb1e688ac45e57de28c6bf8a0f6283e21">487565ccb1</a></div>
 </footer></body></html>

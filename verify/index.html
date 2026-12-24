@@ -29,47 +29,47 @@
     
     <article class="prose">
 <h2 id="real-sup-norm-periods">Real sup-norm periods</h2>
-<p>The <a href="/math-results/results/sup-norm-periods/paper.pdf">December 24 manuscript</a> contains the proposed written proof of uniform stretching and the sharp real-coordinate period bound. Its <a href="/math-results/results/sup-norm-periods/paper.tex">LaTeX source</a> matches the reviewed manuscript. Separate AI sessions reviewed the argument. There is no Lean verification for this result.</p>
+<p>The <a href="/math-results/results/sup-norm-periods/paper.pdf">December 24 manuscript</a> contains the proposed written proof of uniform stretching and the sharp real-coordinate period bound. Its <a href="/math-results/results/sup-norm-periods/paper.tex">LaTeX source</a> matches the reviewed manuscript. Separate AI sessions reviewed the argument. The <a href="/math-results/results/sup-norm-periods/lean/">Lean supplement</a> checks the sharp period theorem and the finite abelian sign assignment.</p>
 <h2 id="finite-strong-fkg-equality">Finite strong FKG equality</h2>
 <p>In the <a href="/math-results/results/rare-counts/finite-equality/">standalone package</a>,
 run <code>lake build Check</code> with Lean 4.36.0. The declaration
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/rare-counts/finite-equality/AstraLive/Solution.lean">StrongFKG.finite_equality_classification</a>
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/rare-counts/finite-equality/AstraLive/Solution.lean">StrongFKG.finite_equality_classification</a>
 checks the <a href="/math-results/results/rare-counts/equality/#equality">equality criterion</a>
 for a finite Boolean product with strictly interior biases. The quantitative
 projection estimate and limiting statements remain outside this check.</p>
 <h2 id="semibounded-variation-on-evolution-spaces">Semibounded variation on evolution spaces</h2>
 <p>In the <a href="/math-results/results/evolution-variation/#verification">project directory</a>
 run <code>python -B check.py</code> with Python 3.7 or later for
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/evolution-variation/check.py">432 concentration and 432 diffusion examples</a>.
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/evolution-variation/check.py">432 concentration and 432 diffusion examples</a>.
 Run <code>lake build Check</code> for the type and axioms of
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/evolution-variation/AstraLive/Solution.lean">AstraLive.diffusion_pulse</a>.
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/evolution-variation/AstraLive/Solution.lean">AstraLive.diffusion_pulse</a>.
 The pinned Comparator verifies only the scalar inequality on page 5.
 The <a href="/math-results/results/evolution-variation/paper.pdf">paper</a> proves the closure test,
 the two strict separations and the classification of scalar diffusion.</p>
 <h2 id="random-signed-sums">Random signed sums</h2>
 <p>From the <a href="/math-results/results/signed-local-limit/#verification">project directory</a>
-run <code>python -B check.py</code> with Python 3.7 or later. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/signed-local-limit/check.py">integer check</a>
+run <code>python -B check.py</code> with Python 3.7 or later. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/signed-local-limit/check.py">integer check</a>
 finds the three decreases, 104 increases from 16 through 224, and verifies
 the endpoint inequality used in the tail bound. Run <code>lake build Check</code>
-for the type and axioms of <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/signed-local-limit/AstraLive/Solution.lean">AstraLive.quartic_gain</a>.
+for the type and axioms of <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/signed-local-limit/AstraLive/Solution.lean">AstraLive.quartic_gain</a>.
 The pinned Comparator verifies only the rational inequality in Lemma 2.
 The <a href="/math-results/results/signed-local-limit/paper.pdf">paper</a> gives the analytic proof,
 including the single crossing and the sparse-jump construction.</p>
 <h2 id="odd-regular-graphs-and-bisections">Odd regular graphs and bisections</h2>
 <p>In the <a href="/math-results/results/external-bisections/#verification">project directory</a>
-run <code>python -B check.py</code> with Python 3.7 or later. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/external-bisections/check.py">integer certificate</a>
+run <code>python -B check.py</code> with Python 3.7 or later. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/external-bisections/check.py">integer certificate</a>
 is part of the <a href="/math-results/results/external-bisections/paper.pdf">proof</a>. It checks
 262,142 mixed sets and rules out 3,019 assignments by size and 18 by
 the pure-part condition after the equation tests. The pinned Comparator
-verified only <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/external-bisections/AstraLive/Solution.lean">AstraLive.row_reject</a>,
+verified only <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/external-bisections/AstraLive/Solution.lean">AstraLive.row_reject</a>,
 the scalar implication in Lemma 3. Run <code>lake build Check</code> for its type
 and axioms. The construction and enumeration are outside Lean.</p>
 <h2 id="local-monotone-decompositions-of-nonlocal-diffusion">Local monotone decompositions of nonlocal diffusion</h2>
 <p>In the <a href="/math-results/results/local-monotone-decomposition/#verification">project directory</a>,
-run <code>python -B check.py</code> with Python 3.7 or later. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/local-monotone-decomposition/check.py">examples</a>
+run <code>python -B check.py</code> with Python 3.7 or later. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/local-monotone-decomposition/check.py">examples</a>
 give 1,296 fibre comparisons and 640 power comparisons on 128 blocks.
 All operator arguments are in the <a href="/math-results/results/local-monotone-decomposition/paper.pdf">paper</a>.
-The pinned Comparator verified only <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/local-monotone-decomposition/AstraLive/Solution.lean">AstraLive.fibre_energy</a>,
+The pinned Comparator verified only <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/local-monotone-decomposition/AstraLive/Solution.lean">AstraLive.fibre_energy</a>,
 the scalar step from (5) to (6) given the minimizing amplitude and
 positivity of the first coefficient. Run <code>lake build Check</code> to print
 the type and axioms. The choice of amplitude, the weak limit and the
@@ -77,11 +77,11 @@ two directions of the defect criterion have written proofs.</p>
 <h2 id="distinct-cycle-lengths-and-higher-caps">Distinct cycle lengths and higher caps</h2>
 <p>Run <code>python -B check.py</code> with Python 3.7 or later in the
 <a href="/math-results/results/distinct-cycles/#verification">project directory</a>.
-The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/distinct-cycles/check.py">integer certificate</a> supplies
+The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/distinct-cycles/check.py">integer certificate</a> supplies
 the comparisons through 8,000 and the initial coefficient bounds
 in <a href="/math-results/results/distinct-cycles/paper.pdf#page=3">Theorem 1</a>.
 The written estimates cover the tail. The pinned Comparator verified
-only <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/distinct-cycles/AstraLive/Solution.lean">the final sign implication</a>
+only <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/distinct-cycles/AstraLive/Solution.lean">the final sign implication</a>
 <code>AstraLive.parity_sign</code> from its four bounds for sizes at least 8,001.
 Run <code>lake build Check</code> to inspect its type and axioms.
 The <a href="/math-results/results/distinct-cycles/#when-repeated-lengths-are-allowed">limits and oscillations</a>
@@ -95,18 +95,18 @@ with Python 3.7 or later and the pinned Lean toolchain.</p>
 python -B check.py
 lake build Check
 </code></pre>
-<p><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/laplacian-entropy/degrees.py">degrees.py</a> is part of the proof
+<p><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/laplacian-entropy/degrees.py">degrees.py</a> is part of the proof
 of Lemma 4. It certifies the residual degree lists by exact arithmetic.
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/laplacian-entropy/check.py">check.py</a> tests the determinant
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/laplacian-entropy/check.py">check.py</a> tests the determinant
 inequalities on trees through 13 vertices. The pinned Comparator verified
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/laplacian-entropy/AstraLive/Solution.lean">two algebraic steps</a>,
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/laplacian-entropy/AstraLive/Solution.lean">two algebraic steps</a>,
 <code>AstraLive.degree_slack</code> and <code>AstraLive.leaf_gain</code>. The graph reductions,
 the finite certificate and the entropy arguments remain outside Lean.</p>
 <h2 id="monomial-errors-on-nonnegative-boxes">Monomial errors on nonnegative boxes</h2>
 <p><a href="/math-results/results/monomial-envelopes/paper.pdf">The paper</a> proves the midpoint
 comparison in Section 2, the diagonal reduction in Section 3 and the
 two-plane bound in Section 4. Run <code>lake build Check</code> in the project directory for
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/monomial-envelopes/AstraLive/Solution.lean">the discrete inequality</a>
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/monomial-envelopes/AstraLive/Solution.lean">the discrete inequality</a>
 <code>AstraLive.monomial_chord</code>. The pinned Comparator verified this bound
 for each candidate in the lower error formula. Applying the formula
 and comparing the midpoint gap to the upper error are written steps.
@@ -123,7 +123,7 @@ plane comparisons. These finite checks cover the example ranges only.</p>
 <h2 id="variable-absorption">Variable absorption</h2>
 <p>Run <code>python -B check.py</code> with Python 3.8 or later in <a href="/math-results/results/variable-absorption/#comparison-and-checks">the variable absorption project</a>. The checks cover the load, 200-cell elimination, rational certificates and root bracket. The paper proves the exterior estimate and the mixed boundary argument.</p>
 <h2 id="differences-of-nearby-collatz-heights">Differences of nearby Collatz heights</h2>
-<p><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/collatz-height-differences/HeightDensity.lean">HeightDensity.lean</a> proves the density inequalities of Theorem 3 from <code>OeisA153330.ResidueBound</code>. For positive starts reaching one, this hypothesis places the first-arrival residue in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>1.331964</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[1,1.331964)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.331964</span><span class="mclose">)</span></span></span></span>. It does not assume all starts reach one.</p>
+<p><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/collatz-height-differences/HeightDensity.lean">HeightDensity.lean</a> proves the density inequalities of Theorem 3 from <code>OeisA153330.ResidueBound</code>. For positive starts reaching one, this hypothesis places the first-arrival residue in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>1.331964</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[1,1.331964)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.331964</span><span class="mclose">)</span></span></span></span>. It does not assume all starts reach one.</p>
 <p>Use Lean 4.36.0 with <a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842">Mathlib at fc4f59e</a>. Run <code>lake env lean HeightDensity.lean</code> in that environment. The main declaration <code>OeisA153330.fixedSpacingDensity</code> and five supporting theorems each report only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The residue bound appears in the statement. The derivation of that bound, joint coordinates, nonconsecutivity and local estimate remain written arguments.</p>
 <p>Run <code>python -B check.py</code> in <a href="/math-results/results/collatz-height-differences/#verification">the height differences project</a>. The script checks 524,288 odd cores, 972 early pairs, the threshold and a record witness. Lemma 2.20 and maximality of the delay record in (34) are external inputs to the written proof.</p>
 <h2 id="weak-closure-of-sparse-quadratic-forms">Weak closure of sparse quadratic forms</h2>
@@ -134,7 +134,7 @@ one-time convergence for unlabelled graph laws satisfying the sampling
 restriction, the bounded-rank closed embedding in total variation,
 injectivity and the tightness criterion without a common rank bound.
 Run <code>lake build Check</code> and <code>lake env lean Check.lean</code> in
-<code>results/graphex-sampling/lean</code> with Lean 4.36.0. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/graphex-sampling/lean/Check.lean">ten declarations</a>
+<code>results/graphex-sampling/lean</code> with Lean 4.36.0. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/graphex-sampling/lean/Check.lean">ten declarations</a>
 use only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The generative
 model, random labels, sharp stability estimates and jump results
 remain outside Lean.</p>
@@ -148,7 +148,7 @@ These finite checks concern the sampling algebra.</p>
 <h2 id="gausslegendre-nodes-and-weights">Gauss–Legendre nodes and weights</h2>
 <p>Run <code>lake build Check</code> in the <a href="/math-results/results/legendre-bounds/moment/">partial moment package</a>.
 The statement comparison and kernel replay cover
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/legendre-bounds/moment/AstraLive/Solution.lean"><code>LegendreMoment.partial_moment</code></a>.
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/legendre-bounds/moment/AstraLive/Solution.lean"><code>LegendreMoment.partial_moment</code></a>.
 It transfers strict node bounds to the moment ratio on a nonempty suffix
 starting at a nonnegative cumulative value. The node estimates, quadrature
 identification and reflection remain written. Run <code>python -B check.py</code> in the
@@ -156,7 +156,7 @@ identification and reflection remain written. Run <code>python -B check.py</code
 for numerical checks in 44 degrees.</p>
 <p>Run <code>lake build Check</code> in the <a href="/math-results/results/legendre-bounds/deficit/">deficit package</a>.
 The matched statement and kernel replay cover
-<a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/legendre-bounds/deficit/AstraLive/Solution.lean"><code>LegendreDeficit.all_node</code></a>.
+<a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/legendre-bounds/deficit/AstraLive/Solution.lean"><code>LegendreDeficit.all_node</code></a>.
 It establishes the positive integral transfer under the representation,
 integrability and center-bound hypotheses.</p>
 <h2 id="gaussian-weights-at-chebyshev-points">Gaussian weights at Chebyshev points</h2>
@@ -166,35 +166,35 @@ integrability and center-bound hypotheses.</p>
 <h2 id="sharp-reaction-bound">Sharp reaction bound</h2>
 <p>Run <code>python -B check.py</code> with Python 3.8 or later and assertions enabled in <a href="/math-results/results/sharp-reaction/#method-and-evidence">the reaction project</a>. Exact arithmetic checks 388 squares, 72 cubic signs, 1,705 scalar intervals, two tail intervals and a negative witness. The reduction and the all-degree argument are written.</p>
 <h2 id="douglasrachford-splitting">Douglas–Rachford splitting</h2>
-<p>Run <code>python -B check.py</code> with SymPy 1.14 in <a href="/math-results/results/drs-relax/#verification">the relaxation project</a> for four propagation ranges and three terminal certificates. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/drs-relax/lean/submission/AstraLive/Solution.lean">Lean proof</a> joins the assumed inequalities on the upper relaxation interval. The paper proves the inequalities and treats small relaxations.</p>
+<p>Run <code>python -B check.py</code> with SymPy 1.14 in <a href="/math-results/results/drs-relax/#verification">the relaxation project</a> for four propagation ranges and three terminal certificates. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/drs-relax/lean/submission/AstraLive/Solution.lean">Lean proof</a> joins the assumed inequalities on the upper relaxation interval. The paper proves the inequalities and treats small relaxations.</p>
 <h2 id="hybrid-diffusion-network">Hybrid diffusion network</h2>
-<p>Run <code>python -B check.py</code> with Python 3.8 or newer in <a href="/math-results/results/hybrid-diffusion/#checks-and-limits">the diffusion project</a>. Six rational examples check the signed flux and reduced two-cell matrices. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/hybrid-diffusion/Star.lean">Lean</a> checks the two-edge elimination identity. The general construction and convergence arguments are written.</p>
+<p>Run <code>python -B check.py</code> with Python 3.8 or newer in <a href="/math-results/results/hybrid-diffusion/#checks-and-limits">the diffusion project</a>. Six rational examples check the signed flux and reduced two-cell matrices. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/hybrid-diffusion/Star.lean">Lean</a> checks the two-edge elimination identity. The general construction and convergence arguments are written.</p>
 <h2 id="odd-spherical-cubature">Odd spherical cubature</h2>
 <p>Run <code>python -B scott.py</code> in <a href="/math-results/results/odd_cubature/#how-the-proof-works">the spherical cubature project</a> with assertions enabled. It verifies 126 moments of the positive 22-node construction. The rank gap and the lower bounds have written proofs.</p>
 <h2 id="positive-degree-thirteen-cubature-on-the-square">Positive degree-thirteen cubature on the square</h2>
-<p>From <a href="/math-results/results/square13/positive/#proof-and-checks">the square project</a>, run <code>python -B lower37.py</code> with SymPy 1.14 and <code>python -B upper37.py</code> for the exclusions and the contraction certificate. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/square13/AstraLive/Positive.lean">Three Lean lemmas</a> check two identities and a nonnegative determinant. The reduction and existence argument are written.</p>
+<p>From <a href="/math-results/results/square13/positive/#proof-and-checks">the square project</a>, run <code>python -B lower37.py</code> with SymPy 1.14 and <code>python -B upper37.py</code> for the exclusions and the contraction certificate. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/square13/AstraLive/Positive.lean">Three Lean lemmas</a> check two identities and a nonnegative determinant. The reduction and existence argument are written.</p>
 <h2 id="poisson-approximation-for-monochromatic-hyperedges">Poisson approximation for monochromatic hyperedges</h2>
 <p>Run <code>lake build Check</code> in the <a href="/math-results/results/monochromatic-poisson/labelled/">labeled Poisson package</a> for the Section 2 upper bound on all events and the explicit bounded-mean rates. The <a href="/math-results/results/monochromatic-poisson/#verification">project checks</a> include two earlier Lean inequalities and finite coloring tests. The zero-count converse and the two-pass theorem remain written.</p>
 <h2 id="poisson-limits-of-sparse-polynomials">Poisson limits of sparse polynomials</h2>
 <p>In <a href="/math-results/results/rare-patterns/#verification">the sparse polynomial project</a>, run <code>lake build Check</code> and <code>python -B check.py</code>. The first command checks the finite weighted-tail inequality (8.1) for signed sequences. The second tests event projections, covariances, recurrences and codegree examples. In the <a href="/math-results/results/rare-patterns/truncation/">truncation package</a>, run <code>lake build Check</code> for the bounded-mean equivalence of Corollary 2.1 with real cutoffs. The two-pass theorem and the extensions to local constraints remain written.</p>
 <h2 id="four-gradient-queries-in-nesterovs-fast-gradient-method">Four gradient queries in Nesterov’s fast gradient method</h2>
-<p>Run <code>python -B check.py</code> in <a href="/math-results/results/fgm-three/#evidence-and-reproduction">the three-update project</a> for the momentum enclosures and the four rational corner checks. The <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/fgm-three/lean/submission/AstraLive/Solution.lean">Lean lemma</a> proves the minimum bound and equality criterion given the weighted inequality, row decomposition, nonnegative slack and kernel condition. The paper proves these hypotheses and gives an extremizer.</p>
+<p>Run <code>python -B check.py</code> in <a href="/math-results/results/fgm-three/#evidence-and-reproduction">the three-update project</a> for the momentum enclosures and the four rational corner checks. The <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/fgm-three/lean/submission/AstraLive/Solution.lean">Lean lemma</a> proves the minimum bound and equality criterion given the weighted inequality, row decomposition, nonnegative slack and kernel condition. The paper proves these hypotheses and gives an extremizer.</p>
 <h2 id="catch-up">Catch-Up</h2>
 <p>In <a href="/math-results/results/catch-up/#verification">the Catch-Up project</a>, build the two independent Lean 4.36.0 projects with <code>lake build</code>. The main directory checks a conditional step forcing a larger deficit. The <code>model/</code> directory checks a table of 28 values. The full bounds and strategies have written arguments. Run <code>python -B endpoints.py</code>, <code>python -B verify.py</code> and <code>python -B three_pairs.py</code> from the project directory.</p>
 <h2 id="quartic-freud-recurrence">Quartic Freud recurrence</h2>
-<p>In <a href="/math-results/results/nevai/checks/">the Nevai project</a>, run <code>lake build</code> and <code>python -B check.py</code> with Python 3.12. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/nevai/AstraLive/Shooting.lean">FreudShooting.three</a> verifies three positive infinite sequences for one fixed boundary and parameter. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/nevai/AstraLive/Arrays.lean">FreudArrays</a> covers two steps of the zero-boundary argument. The general classification and multiplicity bound are written proofs.</p>
+<p>In <a href="/math-results/results/nevai/checks/">the Nevai project</a>, run <code>lake build</code> and <code>python -B check.py</code> with Python 3.12. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/nevai/AstraLive/Shooting.lean">FreudShooting.three</a> verifies three positive infinite sequences for one fixed boundary and parameter. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/nevai/AstraLive/Arrays.lean">FreudArrays</a> covers two steps of the zero-boundary argument. The general classification and multiplicity bound are written proofs.</p>
 <h2 id="soifers-six-class">Soifer's six class</h2>
-<p>In <a href="/math-results/results/soifer/checks/">the Soifer project</a>, run <code>lake build</code>, then <code>python -B check.py</code> and <code>python -B crosscheck.py</code> with Python 3.12 and <code>z3-solver==4.13.4.0</code>. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/soifer/AstraLive/Solution.lean">ThreeChords</a> checks four parts of the geometric argument. The full criterion and polygon reduction are written proofs.</p>
+<p>In <a href="/math-results/results/soifer/checks/">the Soifer project</a>, run <code>lake build</code>, then <code>python -B check.py</code> and <code>python -B crosscheck.py</code> with Python 3.12 and <code>z3-solver==4.13.4.0</code>. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/soifer/AstraLive/Solution.lean">ThreeChords</a> checks four parts of the geometric argument. The full criterion and polygon reduction are written proofs.</p>
 <h2 id="co-training-from-low-rank-pairs">Co-training from low-rank pairs</h2>
-<p>In <a href="/math-results/results/cotrain/#proof-status-and-reproducibility">the project</a> run <code>lake build</code> and <code>python -B check.py</code>. <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/cotrain/AstraLive/Solution.lean">PairLaw.query and PairLaw.packing</a> check two arithmetic inequalities. The <a href="/math-results/results/cotrain/sq/">query learner</a>, simulation and <a href="/math-results/results/cotrain/labels/">label complexity</a> have written proofs. Finite checks exercise the bounds and transfer identity on small distributions.</p>
+<p>In <a href="/math-results/results/cotrain/#proof-status-and-reproducibility">the project</a> run <code>lake build</code> and <code>python -B check.py</code>. <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/cotrain/AstraLive/Solution.lean">PairLaw.query and PairLaw.packing</a> check two arithmetic inequalities. The <a href="/math-results/results/cotrain/sq/">query learner</a>, simulation and <a href="/math-results/results/cotrain/labels/">label complexity</a> have written proofs. Finite checks exercise the bounds and transfer identity on small distributions.</p>
 <h2 id="two-stochastic-weiss-conditions">Two stochastic Weiss conditions</h2>
-<p>Run <code>lake build</code> in <a href="/math-results/results/weiss/#proof-status-and-reproducibility">results/weiss</a> for <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/weiss/AstraLive/Separation.lean">Weiss.separation</a> and <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/weiss/AstraLive/Bands.lean">Weiss.band_weights</a>. These check the weighted finite estimate, the divergent diagonal terms via finite identities and the pointwise spectral bounds. The stationary laws and the <a href="/math-results/results/weiss/bands/">operator criterion</a> have written arguments.</p>
+<p>Run <code>lake build</code> in <a href="/math-results/results/weiss/#proof-status-and-reproducibility">results/weiss</a> for <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/weiss/AstraLive/Separation.lean">Weiss.separation</a> and <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/weiss/AstraLive/Bands.lean">Weiss.band_weights</a>. These check the weighted finite estimate, the divergent diagonal terms via finite identities and the pointwise spectral bounds. The stationary laws and the <a href="/math-results/results/weiss/bands/">operator criterion</a> have written arguments.</p>
 <h2 id="alternating-least-squares-with-fixed-ties">Alternating least squares with fixed ties</h2>
-<p>In <a href="/math-results/results/slice-als/#checks-and-proof-status">results/slice-als</a>, run <code>lake build</code> for <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/slice-als/AstraLive/Transfer.lean">SliceALS.transfer</a> and <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/slice-als/AstraLive/Diagonal.lean">SliceALS.diagonal</a>. Run <code>python -B check.py</code> with Python 3.12 and SymPy 1.14.0 for <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/slice-als/check.py">244 full-mode checks</a> on ten tensors. The update equations and interpolation lemma have Lean proofs. The algorithmic guarantee and the random-start argument are written proofs.</p>
+<p>In <a href="/math-results/results/slice-als/#checks-and-proof-status">results/slice-als</a>, run <code>lake build</code> for <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/slice-als/AstraLive/Transfer.lean">SliceALS.transfer</a> and <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/slice-als/AstraLive/Diagonal.lean">SliceALS.diagonal</a>. Run <code>python -B check.py</code> with Python 3.12 and SymPy 1.14.0 for <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/slice-als/check.py">244 full-mode checks</a> on ten tensors. The update equations and interpolation lemma have Lean proofs. The algorithmic guarantee and the random-start argument are written proofs.</p>
 <h2 id="middle-levels-in-equal-blocks">Middle levels in equal blocks</h2>
-<p>In <code>results/middle-levels</code> follow the <a href="/math-results/results/middle-levels/#reproduce">C++17 commands</a>. The complete generator and successor occupy 3,355 ASCII bytes with LF line endings. The checker compares both interfaces over 3,660,538 visits through n = 11 and exercises larger blocks, including symmetric pairs. Run <code>lake build</code> for <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/middle-levels/AstraLive/Solution.lean">MiddleBlocks.join</a> in Lean 4.36.0. The <a href="/math-results/results/middle-levels/#what-the-formal-theorem-proves">written application</a> verifies the hypotheses. The formal theorem concerns permutations only.</p>
+<p>In <code>results/middle-levels</code> follow the <a href="/math-results/results/middle-levels/#reproduce">C++17 commands</a>. The complete generator and successor occupy 3,355 ASCII bytes with LF line endings. The checker compares both interfaces over 3,660,538 visits through n = 11 and exercises larger blocks, including symmetric pairs. Run <code>lake build</code> for <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/middle-levels/AstraLive/Solution.lean">MiddleBlocks.join</a> in Lean 4.36.0. The <a href="/math-results/results/middle-levels/#what-the-formal-theorem-proves">written application</a> verifies the hypotheses. The formal theorem concerns permutations only.</p>
 <h2 id="finite-searches-for-squares-of-cubes">Finite searches for squares of cubes</h2>
-<p>In <code>results/cube-diagonals</code> compile <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/cube-diagonals/center.cpp">center.cpp</a> and <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/cube-diagonals/diagonals.cpp">diagonals.cpp</a> separately with GCC or Clang, C++17 and optimization. Run <code>./center 200</code> and <code>./diagonals 48</code>. Compare all counts in <a href="/math-results/results/cube-diagonals/center/">the progression argument</a> and <a href="/math-results/results/cube-diagonals/diagonals/">the diagonal argument</a>. Both checks finish with zero survivors under their respective hypotheses. These are finite computations, without Lean verification.</p>
+<p>In <code>results/cube-diagonals</code> compile <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/cube-diagonals/center.cpp">center.cpp</a> and <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/cube-diagonals/diagonals.cpp">diagonals.cpp</a> separately with GCC or Clang, C++17 and optimization. Run <code>./center 200</code> and <code>./diagonals 48</code>. Compare all counts in <a href="/math-results/results/cube-diagonals/center/">the progression argument</a> and <a href="/math-results/results/cube-diagonals/diagonals/">the diagonal argument</a>. Both checks finish with zero survivors under their respective hypotheses. These are finite computations, without Lean verification.</p>
 <h2 id="bounded-real-trajectories">Bounded real trajectories</h2>
 <p>Read the stopping convention and the distinction between two-adic and integer starts in <a href="/math-results/results/random-collatz/traps/">the proof</a>. Run <code>python3 -B results/random-collatz/traps.py</code> with Python 3.8 or newer and assertions enabled. Expect 24,998 deep transitions, four surviving residue classes after fifteen steps and an exact fourteen-step witness. The probabilistic argument uses separation before selecting disjoint trials. No Lean verification or general absorption claim.</p>
 <h2 id="position-profiles-in-kimberlings-walk">Position profiles in Kimberling's walk</h2>
@@ -208,11 +208,11 @@ integrability and center-bound hypotheses.</p>
 <h2 id="squares-of-cubes">Squares of cubes</h2>
 <p>In <a href="/math-results/results/cube-diagonals/">the cube directory</a>, run <code>python -B cube_square.py</code> with Python 3.8 or later. It checks the integer example, both diagonal errors of 3100545 and sample tangent identities. The density and limiting statements have written proofs only.</p>
 <h2 id="inversions-and-upward-lengths">Inversions and upward lengths</h2>
-<p>In <a href="/math-results/results/kimberling-coverage/order/">the walk directory</a>, run <code>python -B order_check.py</code> with Python 3.9 or later and <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/kimberling-coverage/rises.py">rises.py</a> alongside it. Expect 177485361 inversions at 50000 rises. This checks the rational comparisons and finite counts. The limiting arguments are written proofs.</p>
+<p>In <a href="/math-results/results/kimberling-coverage/order/">the walk directory</a>, run <code>python -B order_check.py</code> with Python 3.9 or later and <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/kimberling-coverage/rises.py">rises.py</a> alongside it. Expect 177485361 inversions at 50000 rises. This checks the rational comparisons and finite counts. The limiting arguments are written proofs.</p>
 <h2 id="grammars-for-shared-substitutions">Grammars for shared substitutions</h2>
 <p><a href="/math-results/results/word-separation/grammars/">Read the argument</a> and run <code>python -B substitutions.py</code> from its directory using Python 3.8 or later. The parser checks 5,334 short pairs and 750 generated examples. The upper and lower bounds and the obstruction for local counts have written proofs. There is no Lean claim.</p>
 <h2 id="rise-sums-in-the-greedy-walk">Rise sums in the greedy walk</h2>
-<p><a href="/math-results/results/kimberling-coverage/#verification">The finite check</a> compares two generators through 1,000 and tests the coverage criterion through 100,000. Run <code>lake build Check</code> in the <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/kimberling-coverage/lean/Check.lean">Lean directory</a> to audit three rational inequalities. The counting arguments and the passage to a limit are written. No unconditional coverage conclusion follows.</p>
+<p><a href="/math-results/results/kimberling-coverage/#verification">The finite check</a> compares two generators through 1,000 and tests the coverage criterion through 100,000. Run <code>lake build Check</code> in the <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/kimberling-coverage/lean/Check.lean">Lean directory</a> to audit three rational inequalities. The counting arguments and the passage to a limit are written. No unconditional coverage conclusion follows.</p>
 <h2 id="proofs-and-computations">Proofs and computations</h2>
 <p>The <a href="/math-results/results/eulerian-orientations/#verification">Eulerian orientation checks</a> cover finite marking, color, port, path and routing identities. The <a href="/math-results/results/eulerian-orientations/uniform/">standalone Lean project</a> proves the uniform coefficient in <a href="/math-results/results/eulerian-orientations/conjecture-a/">equation (1)</a>, strengthening Conjecture A. The three earlier Lean helpers check an induction, a disk contraction and a differential comparison. Run <code>lake build Check</code> in the separate <a href="/math-results/results/eulerian-orientations/packing/">weighted packing project</a> for equation (2) of the orientation note. The further gain from very short cycles, greedy construction and conditional limit theorems have written proofs.</p>
 <p>The <a href="/math-results/results/ternary-triangles/#verification">ternary density certificate</a> checks two inequalities on finite sections using integers. The proof also supplies two Lean lemmas, on paths in coordinate graphs and on the polynomial for independent labels. The enumeration and the remaining asymptotic argument are outside Lean.</p>
@@ -237,7 +237,7 @@ sh check-lean.sh
 <h2 id="sums-of-adjacent-products">Sums of adjacent products</h2>
 <p><a href="/math-results/results/sun-products/verification/">The Lean theorems</a> give the score bounds and uniqueness when the last entry is the maximum. The <a href="/math-results/results/sun-products/">spectrum proof</a> and <a href="/math-results/results/sun-products/powers/">application of Ridout’s theorem</a> are written. From the project directory, run <code>python -B check.py --limit 15</code> for the induction bases and the million-exponent check.</p>
 <h2 id="random-graph-alignment">Random graph alignment</h2>
-<p><a href="/math-results/results/graph-alignment/checks/">The formal result</a> bounds the cost of simultaneous edge coincidences in anchored forests. The <a href="/math-results/results/graph-alignment/">probability proof</a> and <a href="/math-results/results/graph-alignment/algorithm/">work bound</a> are written. From the project directory, run <code>python -B check.py</code> for tests of the <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/graph-alignment/match.py">implementation</a>, including the deletion invariant and work limits.</p>
+<p><a href="/math-results/results/graph-alignment/checks/">The formal result</a> bounds the cost of simultaneous edge coincidences in anchored forests. The <a href="/math-results/results/graph-alignment/">probability proof</a> and <a href="/math-results/results/graph-alignment/algorithm/">work bound</a> are written. From the project directory, run <code>python -B check.py</code> for tests of the <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/graph-alignment/match.py">implementation</a>, including the deletion invariant and work limits.</p>
 <p><a href="/math-results/results/graph-alignment/trimming/">The critical-window checks</a> include a second Lean theorem for discarding duplicate edge images and numerical examples via <code>python -B constants.py</code>. The claims about optimal overlap, online performance and stability have written proofs.</p>
 <p><a href="/math-results/results/graph-alignment/merges/">The forest checks</a> give the exact formal scope of the merge bound. Run <code>python -B check-forest.py</code> for the direct algorithm. The local matching and quantitative error arguments are written.</p>
 <p><a href="/math-results/results/graph-alignment/staircase/">Sparse online thresholds</a> are proved on paper. The numerical example uses the eighth and ninth partial sums of an alternating series. The exponential rates condition on a typical second input.</p>
@@ -253,7 +253,7 @@ sh check-lean.sh
 <h2 id="subtree-polynomials-and-tree-reliability">Subtree polynomials and tree reliability</h2>
 <p>The <a href="/math-results/results/subtree-polynomials/verification/">project verification page</a> gives the commands for <a href="/math-results/results/subtree-polynomials/verification/#crossings-and-reconstruction">crossings and reconstruction</a> and for <a href="/math-results/results/subtree-polynomials/verification/#inflection-points">the exact inflection counts</a>. Both use the same pinned project directory.</p>
 <h2 id="transducer-degrees">Transducer degrees</h2>
-<p>Follow the <a href="/math-results/results/transducer-atoms/#verification">build and kernel replay instructions</a> for the <a href="https://github.com/vzhu08/math-results/tree/031e7be58338259ea267c541e3728d1f31d228aa/results/transducer-atoms/proof">standalone Lean project</a>.</p>
+<p>Follow the <a href="/math-results/results/transducer-atoms/#verification">build and kernel replay instructions</a> for the <a href="https://github.com/vzhu08/math-results/tree/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/transducer-atoms/proof">standalone Lean project</a>.</p>
 <h2 id="december-15-studies">December 15 studies</h2>
 <p><strong>Eight-hour investigation, 15 December 2026 · Updated for the completed tableau proofs</strong></p>
 <p>Research direction by Vincent Zhu. AI developed proofs, formalizations and computations and carried out internal reviews. These notes have not been peer reviewed. The record includes subsequent Lean work on the two tableau conjectures. See the <a href="/math-results/prior-work/#december-15-studies">dated source comparisons</a> for earlier solutions and the limits of the novelty assessment. No prize submission, sponsor ruling or first-solver credit is claimed.</p>
@@ -353,32 +353,32 @@ sh check-lean.sh
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/young-runs/1a/Check.lean">Tableau runs, 1a</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/young-runs/1a/Check.lean">Tableau runs, 1a</a></td>
 <td style="text-align:right">7</td>
 <td>Unconditional nonrecurrence, literal maximal intervals and unbounded logarithmic degrees.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/young-runs/1b/Check.lean">Tableau runs, 1b</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/young-runs/1b/Check.lean">Tableau runs, 1b</a></td>
 <td style="text-align:right">2</td>
 <td>Unconditional nonrecurrence in named and expanded form. The broader comparison covered 150 declarations.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/ternary-periods/lean/Check.lean">Ternary periods</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/ternary-periods/lean/Check.lean">Ternary periods</a></td>
 <td style="text-align:right">4</td>
 <td>Period bounds, attainment with constants and abelian face packing. Elimination of neutral constants is explained in the text.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/kimberling-23/lean/Check.lean">Special numbers</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/kimberling-23/lean/Check.lean">Special numbers</a></td>
 <td style="text-align:right">3</td>
 <td>Full classification and two supplementary lemmas. The dimension calculation is written.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/absolute-gap/lean/Check.lean">Permutation recurrence</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/absolute-gap/lean/Check.lean">Permutation recurrence</a></td>
 <td style="text-align:right">1</td>
 <td>A general transfer lemma. The specific operator and optimality results use separate calculations and arguments.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/results/collatz-game/lean/Check.lean">Collatz game</a></td>
+<td><a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/results/collatz-game/lean/Check.lean">Collatz game</a></td>
 <td style="text-align:right">2</td>
 <td>Peak and depth bounds for finite certificates under the stated assumptions.</td>
 </tr>
@@ -387,14 +387,14 @@ sh check-lean.sh
 <h3 id="reproducing-the-computations">Reproducing the computations</h3>
 <p>Run the commands in each note from its own directory. The release checks used Python 3.12 with assertions enabled, SymPy 1.14.0, python-flint 0.8.0 and NumPy 2.3.5 as applicable. The C++ checks used Linux and <code>g++ -O3 -std=c++17</code>. External tables and coefficient files are linked in the notes. Check file hashes where given.</p>
 <p>The replays included all 400 restricted tableau counts supplied by the authors, 27 determinant tests for A110128, the walk through 250 million, the Hankel calculation through 8,192 and the solid-tableau tests. For the <a href="/math-results/observations/paired-columns/">paired-column search</a> we rebuilt the program, regenerated the keys and rechecked all 94,465 saved hits from the original enumeration. All 1,296 candidate rows failed. The release check did not repeat that full enumeration. The linked instructions allow an independent run from the source table.</p>
-<p>For <a href="/math-results/observations/superperm7/#replay-and-limitations">seven-symbol cycle splicing</a>, compile <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/observations/superperm7/kernel.cpp">kernel.cpp</a> with GCC 15.2.0 and assertions enabled. The control must succeed, followed by a table and nine counts totaling 96,315 rejected encodings. This is a finite computation without Lean verification.</p>
+<p>For <a href="/math-results/observations/superperm7/#replay-and-limitations">seven-symbol cycle splicing</a>, compile <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/observations/superperm7/kernel.cpp">kernel.cpp</a> with GCC 15.2.0 and assertions enabled. The control must succeed, followed by a table and nine counts totaling 96,315 rejected encodings. This is a finite computation without Lean verification.</p>
 </article>
     
     
     </div><aside class="sidebar"><nav aria-label="Page sections">
     
     
-    <a href="https://github.com/vzhu08/math-results/blob/031e7be58338259ea267c541e3728d1f31d228aa/VERIFY.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/487565ccb1e688ac45e57de28c6bf8a0f6283e21/VERIFY.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -402,5 +402,5 @@ sh check-lean.sh
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/031e7be58338259ea267c541e3728d1f31d228aa">031e7be583</a></div>
+<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/487565ccb1e688ac45e57de28c6bf8a0f6283e21">487565ccb1</a></div>
 </footer></body></html>
