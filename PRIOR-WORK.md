@@ -1339,7 +1339,7 @@ The [authors’ update](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarim
 
 **Screened** · 2026-12-15 · [Ternary formula periods](results/ternary-periods/README.md) · [Minimal real sup-norm orbits](results/ternary-periods/REAL.md)
 
-[Rutgers, item 2](https://sites.math.rutgers.edu/~zeilberg/math640_10.html) records Myers’s sharpness example. [Davis](https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/bounty-continuation-2026-11-21/nussbaum/prime-power-periods.md) established special cases including prime powers. The face argument here treats arbitrary finite abelian groups, giving the upper bound for every period in the ternary problem. For [real sup-norm actions](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf), the companion restricts equality patterns in a minimizing orbit. The [December 24 manuscript](results/sup-norm-periods/README.md) gives a proposed proof for the general real case.
+[Rutgers, item 2](https://sites.math.rutgers.edu/~zeilberg/math640_10.html) records Myers’s sharpness example. [Davis](https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/bounty-continuation-2026-11-21/nussbaum/prime-power-periods.md) established special cases including prime powers. The face argument here treats arbitrary finite abelian groups, giving the upper bound for every period in the ternary problem. For [real sup-norm actions](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf), the companion restricts equality patterns in a minimizing orbit. The general real case remains unresolved here.
 
 ### Absolute gap permutations
 
