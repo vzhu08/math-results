@@ -13,9 +13,11 @@ multiplicity bound are new, with moderate confidence. See the
 
 Fix $A,K\in\mathbb R$. We seek sequences satisfying
 
+**(1)**
+
 $$
  x_0=A,\qquad x_n>0,\qquad
- n=x_n(x_{n-1}+x_n+x_{n+1}+K)\quad(n\ge1).                 \tag{1}
+ n=x_n(x_{n-1}+x_n+x_{n+1}+K)\quad(n\ge1).
 $$
 
 Let $N(A,K)$ be the number of possible $x_1$, allowing infinity. All
@@ -24,9 +26,11 @@ later entries are determined by $x_1$.
 **Theorem.** There is always a solution. When $K\ge0$ or $A\le0$ it is
 unique. For each fixed $A>0$,
 
+**(2)**
+
 $$
  \liminf_{T\to+\infty}\frac{N(A,-T)}{\log T}
- \ \ge\ \frac{4}{3\log 3}.                                  \tag{2}
+ \ \ge\ \frac{4}{3\log 3}.
 $$
 
 In particular the starts $A$ for which there is uniqueness for **every**
@@ -111,9 +115,11 @@ $X_i(s)$ satisfying (1) at parameter $k(s)$ with a possibly moving
 nonpositive boundary. For $i\ge1$ use the Volterra flow and at index
 zero use the following auxiliary law, with dots denoting derivatives.
 
+**(3)**
+
 $$
  \dot X_i=X_i(X_{i-1}-X_{i+1}),\qquad
- \dot X_0=X_0(X_2-X_1-1/X_1).                                \tag{3}
+ \dot X_0=X_0(X_2-X_1-1/X_1).
 $$
 
 The auxiliary law provides bounds before we know that (1) persists.
@@ -168,9 +174,11 @@ For $i\ge1$ set
 $F_i=X_i(X_{i-1}+X_i+X_{i+1}+k)-i$ and put $F_0=0$.
 Differentiating and substituting (3) and $\dot k=2$ gives
 
+**(4)**
+
 $$
  \dot F_1=X_0 F_1-X_1 F_2,\qquad
- \dot F_i=X_i(F_{i-1}-F_{i+1})\quad(i\ge2).                  \tag{4}
+ \dot F_i=X_i(F_{i-1}-F_{i+1})\quad(i\ge2).
 $$
 
 The first equation is where the auxiliary boundary law matters.
@@ -200,9 +208,11 @@ along (3).
 
 Set $u=X_0\le0$ and $v=X_1>0$. Eliminate $X_2$ using $F_1=0$ to get
 
+**(5)**
+
 $$
  \dot u=-u(u+2v+k),\qquad
- \dot v=v(2u+v+k)-1.                                          \tag{5}
+ \dot v=v(2u+v+k)-1.
 $$
 
 Consider two such transports with the same initial $u=A$ and

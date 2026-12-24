@@ -30,20 +30,24 @@ To see the mechanism, for $n=r+3k$ put
 $u_k=x_n,\ v_k=x_{n+1},\ L_k=x_{n+2}$. While the required denominators
 are positive the recurrence gives
 
+**(1)**
+
 $$
  \begin{aligned}
  L_k&=T-u_k-v_k+(n+1)/v_k,\\
  u_{k+1}&=u_k-(n+1)/v_k+(n+2)/L_k,\\
  v_{k+1}&=v_k-(n+2)/L_k+(n+3)/u_{k+1}.
- \end{aligned}                                                \tag{1}
+ \end{aligned}
 $$
 
 Put $q_k=u_kv_k=p+r+2k+e_k$. Thus
 
+**(2)**
+
 $$
  \begin{aligned}
  u_{k+1}v_k &= j-k-1/2+e_k+(n+2)v_k/L_k,\\
- e_{k+1} &= e_k+(n+2)(v_k-u_{k+1})/L_k.                       \tag{2}
+ e_{k+1} &= e_k+(n+2)(v_k-u_{k+1})/L_k.
  \end{aligned}
 $$
 
@@ -60,10 +64,12 @@ In both families $0<u_0,v_0\le H$ and $|e_0|\le 2B/T$.
 
 For $0\le k\le j$ we show
 
+**(3)**
+
 $$
  0<u_k\le H,\quad
  0<v_k\le H\prod_{i=1}^{k}\frac{j+2i+3}{j-i+1/4}\le B,\quad
- |e_k|\le(2+2k(3m+4))B/T<1/8.                               \tag{3}
+ |e_k|\le(2+2k(3m+4))B/T<1/8.
 $$
 
 Here is the product bound. For $j\ge1$ each factor is greater than
