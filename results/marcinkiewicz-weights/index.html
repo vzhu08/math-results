@@ -29,7 +29,7 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     <p><strong>Araújo et al., Question 11.1.</strong> Distance one from the summability domain holds exactly for unbounded nondecreasing weights, even for functionals that do not attain their norms.</p>
-    <dl><dt>Evidence</dt><dd><a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/AstraLive/Solution.lean">Lean distance theorem</a> · <a href="/math-results/results/marcinkiewicz-weights/paper.pdf">Paper</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#distance-one-without-concavity">Believed novel</a></dd></dl>
+    <dl><dt>Evidence</dt><dd><a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/AstraLive/Solution.lean">Lean distance theorem</a> · <a href="/math-results/results/marcinkiewicz-weights/paper.pdf">Paper</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#distance-one-without-concavity">Believed novel</a></dd></dl>
     </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
@@ -77,19 +77,19 @@ attain their norms.</p>
 are new. The <a href="/math-results/prior-work/#distance-one-without-concavity">comparison with prior work</a>
 discusses earlier results about scalar quotients and equivalent weights.</p>
 <h2 id="verification">Verification</h2>
-<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/lakefile.toml">pinned Mathlib revision</a>.</p>
+<p>Use Lean 4.36.0 with the <a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/lakefile.toml">pinned Mathlib revision</a>.</p>
 <pre><code class="language-sh">lake exe cache get Mathlib.Analysis.Normed.Operator.Basic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Analysis.Complex.Basic Mathlib.Data.Finset.Sort Mathlib.Tactic.Linarith Mathlib.Topology.Algebra.InfiniteSum.Real
 lake build Check
 </code></pre>
-<p><a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/Check.lean">Check.lean</a> prints five statements and their axioms.
+<p><a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/Check.lean">Check.lean</a> prints five statements and their axioms.
 Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> occur.</p>
 <ul>
-<li><a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/AstraLive/Defs.lean">Definitions</a> use an arbitrary injection,
+<li><a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/AstraLive/Defs.lean">Definitions</a> use an arbitrary injection,
 real or complex normed blocks and the finite-sum norm.</li>
-<li><a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/AstraLive/Greedy.lean">Greedy recursion</a> and
-<a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/AstraLive/Rates.lean">positive lower rates</a> prove existence of
+<li><a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/AstraLive/Greedy.lean">Greedy recursion</a> and
+<a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/AstraLive/Rates.lean">positive lower rates</a> prove existence of
 coefficients in both cases.</li>
-<li><a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/AstraLive/Solution.lean">The exact distance theorem</a> proves
+<li><a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/AstraLive/Solution.lean">The exact distance theorem</a> proves
 <code>BlockWeight.distance_iff</code>, including the bounded-weight converse.</li>
 </ul>
 <p>The quotient maps, weak nullity, comparisons of weights and extension
@@ -114,7 +114,7 @@ sessions reviewed the arguments. This preprint has not been peer reviewed.</p>
     
     <a href="https://github.com/vzhu08/math-results/tree/36135e6b1ad374f6a2346a0c1afea5475f046f0f/results/marcinkiewicz-weights">Checked revision 36135e6</a>
     <a href="/math-results/record/#event-62c17aae437f">Permalink</a></div></div></article>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Marcinkiewicz+blocks&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F1c4944c4adedae6f6080b35f9be993b4d79777c6%2Fresults%2Fmarcinkiewicz-weights%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Marcinkiewicz+blocks&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2Fcc7a47ce4111ce3e66eb680d91e12ec8672f1c3d%2Fresults%2Fmarcinkiewicz-weights%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -127,15 +127,15 @@ sessions reviewed the arguments. This preprint has not been peer reviewed.</p>
   title = {{Marcinkiewicz blocks}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-23, revision 1c4944c4aded},
-  url = {https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/README.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-23, revision cc7a47ce4111},
+  url = {https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/README.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/README.md">revision 1c4944c4ad</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/README.md">revision cc7a47ce41</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (1)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#two-exact-criteria">Two exact criteria</a><a href="#verification">Verification</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/marcinkiewicz-weights/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d/results/marcinkiewicz-weights/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -143,5 +143,5 @@ sessions reviewed the arguments. This preprint has not been peer reviewed.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/1c4944c4adedae6f6080b35f9be993b4d79777c6">1c4944c4ad</a></div>
+<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d">cc7a47ce41</a></div>
 </footer></body></html>
