@@ -111,5 +111,20 @@
     ],
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "source": "https://mathfell.com/claims/lucas-fifth-term-distinct-values-finite-box-2026-12-14"
+  },
+  {
+    "id": "paperlane-additive-basis-build",
+    "type": "citation",
+    "date": "2026-12-23",
+    "by": "Paperlane",
+    "title": "Paperlane build of the mixed-plane uniqueness package",
+    "description": "Paperlane reports a successful Lean 4.36.0 build with zero sorries for the additive-basis package. The exported MixedPlane.mixed_plane_unique declaration covers the finite uniqueness step in MASKS.md under the stated coloring and label hypotheses.",
+    "targets": [
+      "results/additive-basis/README.md"
+    ],
+    "commit": "50ff2e3b52e4585645cf0e779786fea8a4df0754",
+    "material": "results/additive-basis/VERIFICATION.md",
+    "source": "https://github.com/pragyaangaur/paperlane/blob/6fe10817fbd828742e6794fc3fa82d6577b9d345/data/lean.json",
+    "reference": "https://github.com/pragyaangaur/paperlane/actions/runs/51395526765"
   }
 ]
