@@ -4,7 +4,7 @@ Vincent Zhu (research direction) · 15 December 2026 · Version 1
 
 AI developed the arguments and any accompanying computations or formalizations. [Prior work](../../PRIOR-WORK.md#ternary-periods) · [Study index](../../VERIFY.md#december-15-studies)
 
-[Nussbaum’s question](https://sites.math.rutgers.edu/~zeilberg/EM10/RogerNussbaumMessage.txt) about real sup-norm periods extends beyond the [ternary formula problem](README.md). The [earlier group study](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf) and the [analytic case](https://arxiv.org/abs/2407.16671) require different hypotheses. We derive a restriction on minimal witnesses, leaving the general period bound open.
+[Nussbaum’s question](https://sites.math.rutgers.edu/~zeilberg/EM10/RogerNussbaumMessage.txt) about real sup-norm periods extends beyond the [ternary formula problem](README.md). The [earlier group study](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf) and the [analytic case](https://arxiv.org/abs/2407.16671) require different hypotheses. The December 15 argument below derives a restriction on minimal witnesses. The [December 24 manuscript](../sup-norm-periods/README.md) gives a proposed proof of the general period bound.
 
 ## A reduction by minimizing the number of equalities
 
@@ -108,8 +108,7 @@ as free thus produces distinct ternary faces. A nonterminal pair might
 have opposite velocities on a coordinate that did **not** witness its
 original distance. The resulting intersections need not be controlled
 by the original metric. Our verified face theorem needs invariance
-of intersections. A resolution of that issue or a separate counting
-argument is still required.
+of intersections. The [December 24 proof](../sup-norm-periods/README.md) instead uses signed distance witnesses and does not require that intersection relation.
 
 A direct case of the verified theorem applies whenever diameter
 extremes alone give distinct faces. Use only coordinates of global

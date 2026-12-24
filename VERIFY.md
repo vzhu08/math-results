@@ -1,5 +1,9 @@
 # Checking the results
 
+## Real sup-norm periods
+
+The [December 24 manuscript](results/sup-norm-periods/paper.pdf) contains the proposed written proof of uniform stretching and the sharp real-coordinate period bound. Its [LaTeX source](results/sup-norm-periods/paper.tex) matches the reviewed manuscript. Separate AI sessions reviewed the argument. There is no Lean verification for this result.
+
 ## Finite strong FKG equality
 
 In the [standalone package](results/rare-counts/finite-equality/README.md),

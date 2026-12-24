@@ -145,6 +145,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Stretching finite abelian orbits](sup-norm-periods/README.md) | A uniform stretch gives the sharp $2^n$ period bound for real sup-norm nonexpansive maps. | Written · [Paper](sup-norm-periods/paper.pdf) | [Believed novel](../PRIOR-WORK.md#stretching-finite-abelian-orbits) |
 | [Soifer's six class](soifer/README.md) | A three-chord criterion for a given convex figure to admit five points with all ten triangle areas greater than one quarter of the figure's area. | Written · [Partial Lean](soifer/AstraLive/Solution.lean) · [Checks](soifer/CHECKS.md) | [Screened](../PRIOR-WORK.md#soifers-six-class) |
 
 ## Computational complexity

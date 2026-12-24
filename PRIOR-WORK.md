@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Stretching finite abelian orbits
+
+**Believed novel** · 2026-12-24 · Moderate confidence · [Theorem 1 and Corollary 2](results/sup-norm-periods/README.md)
+
+[Lemmens and Scheutzow, Theorem 2.1](https://doi.org/10.1017/S0143385704000665) give the general binomial bound. [Lemmens, Scheutzow and Sparrow](https://doi.org/10.1016/j.ejc.2006.02.003) formulate Conjecture D and obtain stretching with additional chain hypotheses. [Lins, Theorem 3.1](https://arxiv.org/abs/2407.16671v2) assumes real analyticity for the divisibility result. The proposed proof gives a uniform stretch for arbitrary finite transitive abelian sup-norm orbits, and hence the sharp real-coordinate period bound. We believe these general conclusions are new. The sharpness example and the passage from a periodic orbit to a cyclic isometry action are classical.
+
 ### An evolution space criterion
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 1](results/evolution-variation/README.md)
@@ -1333,7 +1339,7 @@ The [authors’ update](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarim
 
 **Screened** · 2026-12-15 · [Ternary formula periods](results/ternary-periods/README.md) · [Minimal real sup-norm orbits](results/ternary-periods/REAL.md)
 
-[Rutgers, item 2](https://sites.math.rutgers.edu/~zeilberg/math640_10.html) records Myers’s sharpness example. [Davis](https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/bounty-continuation-2026-11-21/nussbaum/prime-power-periods.md) established special cases including prime powers. The face argument here treats arbitrary finite abelian groups, giving the upper bound for every period in the ternary problem. For [real sup-norm actions](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf), the companion restricts equality patterns in a minimizing orbit. The general real case remains unresolved here.
+[Rutgers, item 2](https://sites.math.rutgers.edu/~zeilberg/math640_10.html) records Myers’s sharpness example. [Davis](https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/bounty-continuation-2026-11-21/nussbaum/prime-power-periods.md) established special cases including prime powers. The face argument here treats arbitrary finite abelian groups, giving the upper bound for every period in the ternary problem. For [real sup-norm actions](https://www.kent.ac.uk/smsas/personal/bl81/ejclemmens2.pdf), the companion restricts equality patterns in a minimizing orbit. The [December 24 manuscript](results/sup-norm-periods/README.md) gives a proposed proof for the general real case.
 
 ### Absolute gap permutations
 
