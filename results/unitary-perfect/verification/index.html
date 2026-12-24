@@ -34,7 +34,7 @@
 <pre><code class="language-sh">lake exe cache get
 sh check-size.sh
 </code></pre>
-<p>The project pins Lean 4.36.0 and Mathlib <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/check-size.sh">script</a> builds <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/AstraLive/Solution.lean">the solution</a>, exports all three proofs and their dependencies and submits the export to the default Lean kernel. The expected final line is <code>Lean default kernel accepts the solution</code>. Use a fresh checkout with the checked-in manifest for a clean replay. On Linux the verification runs used a 128 MiB stack limit. Where needed, set it with <code>ulimit -s 131072</code> before starting the script.</p>
+<p>The project pins Lean 4.36.0 and Mathlib <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/check-size.sh">script</a> builds <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/AstraLive/Solution.lean">the solution</a>, exports all three proofs and their dependencies and submits the export to the default Lean kernel. The expected final line is <code>Lean default kernel accepts the solution</code>. Use a fresh checkout with the checked-in manifest for a clean replay. On Linux the verification runs used a 128 MiB stack limit. Where needed, set it with <code>ulimit -s 131072</code> before starting the script.</p>
 <div class="scroll-table"><table><thead>
 <tr>
 <th>Declaration</th>
@@ -57,13 +57,13 @@ sh check-size.sh
 </tbody>
 </table></div><p>The 20 December 2026 checks included a fresh export replay on a second machine and a sandboxed Lean Comparator run against a separate specification of all three types. For each theorem Lean reported exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The checked proofs use kernel reduction for the finite certificate. No assumption about the search programs, prime tables, earlier classifications or the R1 reduction enters these statements.</p>
 <h3 id="optional-regeneration">Optional regeneration</h3>
-<p>The <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/size100/generate.py">generator</a> and its <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/size100/search.py">search heuristics</a> use Python's standard library. With an unused output directory, run</p>
+<p>The <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/size100/generate.py">generator</a> and its <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/size100/search.py">search heuristics</a> use Python's standard library. With an unused output directory, run</p>
 <pre><code class="language-sh">python3 -B size100/generate.py . /tmp/unitary-rebuild
 diff -r AstraLive /tmp/unitary-rebuild/AstraLive
 </code></pre>
-<p>The generator reads <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/primes.txt">primality witnesses</a> and <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/factors.txt">factor hints</a>. It copies twelve proof modules and regenerates thirty more. The comparison should be empty with LF line endings. The expected counts are 459,062 rule applications, 6,504 separately proved subtrees and 166 starting exponents. The <a href="/math-results/results/unitary-perfect/size/#earlier-searches">earlier searches</a> are separate numerical checks and have different counts.</p>
+<p>The generator reads <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/primes.txt">primality witnesses</a> and <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/factors.txt">factor hints</a>. It copies twelve proof modules and regenerates thirty more. The comparison should be empty with LF line endings. The expected counts are 459,062 rule applications, 6,504 separately proved subtrees and 166 starting exponents. The <a href="/math-results/results/unitary-perfect/size/#earlier-searches">earlier searches</a> are separate numerical checks and have different counts.</p>
 <h2 id="supplementary-lemmas">Supplementary lemmas</h2>
-<p>In the same project, run <code>sh check-lean.sh</code>. This <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/check-lean.sh">script</a> builds <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/Unitary.lean">the earlier entry module</a> and sends the following declarations, with their dependencies, to the default kernel. The two-square classification remains conditional on Hargrave’s reduction and uses separate exhaustive programs.</p>
+<p>In the same project, run <code>sh check-lean.sh</code>. This <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/check-lean.sh">script</a> builds <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/Unitary.lean">the earlier entry module</a> and sends the following declarations, with their dependencies, to the default kernel. The two-square classification remains conditional on Hargrave’s reduction and uses separate exhaustive programs.</p>
 <ul>
 <li><code>Unitary.no_return</code></li>
 <li><code>Unitary.Tail.bound</code></li>
@@ -78,7 +78,7 @@ diff -r AstraLive /tmp/unitary-rebuild/AstraLive
     </div><aside class="sidebar"><nav aria-label="Page sections">
     
     <div class="contents"><b>In this note</b><a href="#full-classification-through-10¹⁰⁰">Full classification through 10¹⁰⁰</a><a href="#supplementary-lemmas">Supplementary lemmas</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/50ff2e3b52e4585645cf0e779786fea8a4df0754/results/unitary-perfect/VERIFICATION.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/1c4944c4adedae6f6080b35f9be993b4d79777c6/results/unitary-perfect/VERIFICATION.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -86,5 +86,5 @@ diff -r AstraLive /tmp/unitary-rebuild/AstraLive
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/50ff2e3b52e4585645cf0e779786fea8a4df0754">50ff2e3b52</a></div>
+<div class="revision">Catalog snapshot · 23 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/1c4944c4adedae6f6080b35f9be993b4d79777c6">1c4944c4ad</a></div>
 </footer></body></html>
