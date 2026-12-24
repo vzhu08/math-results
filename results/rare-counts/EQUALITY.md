@@ -24,6 +24,10 @@ In that case the two increasing events $U\cup S_1$ and $U\cup S_2$
 depend on disjoint sets of coordinates, and this condition suffices.
 With fewer branches equality is just $du=0$.
 
+The [Lean proof](finite-equality/README.md) checks both directions
+of this finite classification after deterministic bits are fixed.
+The quantitative estimate and limiting statements remain written.
+
 For the proof, fix a coordinate of bias $p$. In the remaining cube let
 $x_i,y_i,z$ be the probabilities that its up-edge goes respectively
 from $D$ to $S_i$, from $S_i$ to $U$, or from $D$ to $U$. Writing $H_0,H_1$

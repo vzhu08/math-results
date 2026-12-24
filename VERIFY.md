@@ -1,5 +1,14 @@
 # Checking the results
 
+## Finite strong FKG equality
+
+In the [standalone package](results/rare-counts/finite-equality/README.md),
+run `lake build Check` with Lean 4.36.0. The declaration
+[StrongFKG.finite_equality_classification](results/rare-counts/finite-equality/AstraLive/Solution.lean)
+checks the [equality criterion](results/rare-counts/EQUALITY.md#equality)
+for a finite Boolean product with strictly interior biases. The quantitative
+projection estimate and limiting statements remain outside this check.
+
 ## Semibounded variation on evolution spaces
 
 In the [project directory](results/evolution-variation/README.md#verification)

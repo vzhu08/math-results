@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 24 December 2026 · [Finite strong FKG equality in Lean](https://github.com/vzhu08/math-results/blob/50f0af7fc4ae1f58bc8bf274fa81d33eaebfdc38/results/rare-counts/finite-equality/README.md) · [Checked declaration](https://github.com/vzhu08/math-results/blob/50f0af7fc4ae1f58bc8bf274fa81d33eaebfdc38/results/rare-counts/finite-equality/AstraLive/Solution.lean) · [Current note](results/rare-counts/EQUALITY.md#equality). Proof supplement 1 covers the finite classification after fixing deterministic bits.
+
 - 23 December 2026 · [Gauss–Legendre circle deficit in Lean, proof supplement 2](https://github.com/vzhu08/math-results/blob/5ccd92343222498aef85a0cb4f137e1dd0232059/results/legendre-bounds/deficit/README.md) · [Checked declaration](https://github.com/vzhu08/math-results/blob/5ccd92343222498aef85a0cb4f137e1dd0232059/results/legendre-bounds/deficit/AstraLive/Solution.lean) · [Current project](results/legendre-bounds/README.md#verification). Conditional positive integral transfer from the center estimate.
 - 23 December 2026 · [Gauss–Legendre partial moments in Lean, proof supplement 1](https://github.com/vzhu08/math-results/blob/ab06210f5b4f36c2fc9b996ebab46a42bae4e7b1/results/legendre-bounds/moment/README.md) · [Checked declaration](https://github.com/vzhu08/math-results/blob/ab06210f5b4f36c2fc9b996ebab46a42bae4e7b1/results/legendre-bounds/moment/AstraLive/Solution.lean) · [Current project](results/legendre-bounds/README.md#verification). The proof checks the finite sum in Section 5 under the strict node bounds.
 
