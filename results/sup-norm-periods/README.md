@@ -16,4 +16,4 @@ The proof minimizes over configurations whose signed distance witnesses are inhe
 
 ## Verification
 
-This is a proposed written proof reviewed by separate AI sessions. OpenAI Codex developed the argument and drafted the manuscript under Vincent Zhu's research direction. Theorem 1 and Corollary 2 have no Lean verification or independent human review.
+OpenAI Codex developed the argument and drafted the manuscript under Vincent Zhu's research direction. Separate AI sessions reviewed the written argument. The [Lean supplement](lean/README.md) verifies the period bound, sharpness in each dimension, and the separating-sign statement for finite abelian labels. Its [verification file](lean/Check.lean) lists the exact declarations. The written manuscript has no independent human review.
