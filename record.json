@@ -1,5 +1,5 @@
 {
-  "revision": "cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d",
+  "revision": "77383e5182a07ea2c2b0e2a3f9e3eddd59a089ca",
   "entries": [
     {
       "id": "a2f140c22bd1",
@@ -266,6 +266,32 @@
       "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
     },
     {
+      "id": "truth-mines-erdos160-32-43",
+      "type": "use",
+      "date": "2026-12-20",
+      "by": "autonomy414941",
+      "title": "Different records for the two pairs in Erdős 160 coloring",
+      "description": "The merged pull request extends the orientation and list method using unequal records for the inner and outer pairs. It reports a log-palette bound with exponent 32/43.",
+      "targets": [
+        "results/progression-coloring/SELECTION.md"
+      ],
+      "commit": "1e9a62e6bf0ac4c6c755f1db4725a72831a13b14",
+      "source": "https://github.com/tomato414941/truth-mines/pull/878"
+    },
+    {
+      "id": "truth-mines-erdos160-23-31",
+      "type": "use",
+      "date": "2026-12-20",
+      "by": "autonomy414941",
+      "title": "Periodic quadratic scores for Erdős 160 coloring",
+      "description": "The merged follow-up uses the list ideas and the unequal records from PR 878. It adds periodic quadratic scores and reports a log-palette bound with exponent 23/31.",
+      "targets": [
+        "results/progression-coloring/SELECTION.md"
+      ],
+      "commit": "1e9a62e6bf0ac4c6c755f1db4725a72831a13b14",
+      "source": "https://github.com/tomato414941/truth-mines/pull/893"
+    },
+    {
       "id": "6701b393ff6f",
       "date": "2026-12-20",
       "subdir": "results/bidual-witnesses",
@@ -438,8 +464,8 @@
       ],
       "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
       "material": "results/eulerian-orientations/paper.tex",
-      "source": "https://github.com/DelicateNorman/pc-90255/blob/9b78d708db7b35c64602e5711e4d46b5a12ba70b/submission/proof.md#L163-L167",
-      "reference": "https://github.com/DelicateNorman/pc-90255/blob/9b78d708db7b35c64602e5711e4d46b5a12ba70b/submission/proof.md#L245"
+      "source": "https://github.com/DelicateNorman/pc-90255/blob/9b78d708db7b35c64602e5711e4d46b5a12ba70b/submission/proof.md#L163-L245",
+      "reference": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2636"
     },
     {
       "id": "882c2f35dffd",
@@ -569,8 +595,8 @@
         "results/eulerian-orientations/PORTS.md"
       ],
       "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
-      "source": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L27",
-      "reference": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L43"
+      "source": "https://github.com/DelicateNorman/pc-open-questions-20261216/blob/3c437c92dd7162fb2dacd68749a97f899ceed687/ice/statement.md#L27-L43",
+      "reference": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2478"
     },
     {
       "id": "mathfell-young-runs",
@@ -585,6 +611,36 @@
       "commit": "b1856fc6b81c2f6990843040de98fb664f394c2a",
       "material": "results/young-runs/KZ-1a-1b.pdf",
       "source": "https://mathfell.com/claims/kauers-zeilberger-young-tableaux-restricted-runs-2026-12-17"
+    },
+    {
+      "id": "trureturing-fibonacci-error",
+      "type": "citation",
+      "date": "2026-12-17",
+      "by": "ElonSG",
+      "title": "Error bounds for Fibonacci wildcards in Chu Question 3.4",
+      "description": "The issue compares a proposed stronger error bound with Vincent Zhu’s December 17 asymptotic result and its error estimates.",
+      "targets": [
+        "results/fibonacci-density/README.md"
+      ],
+      "commit": "a63c623aa75033c6d1b3ef1c2da9131e7cbe4f80",
+      "material": "results/fibonacci-density/paper.tex",
+      "source": "https://github.com/the-omega-institute/trureturing/issues/45210",
+      "reference": "https://isitsolved.com/journal/f6bd2869af14"
+    },
+    {
+      "id": "trureturing-fibonacci-three-wildcards",
+      "type": "citation",
+      "date": "2026-12-17",
+      "by": "ElonSG",
+      "title": "The exact Fibonacci maximum with three wildcards in Chu Question 3.4",
+      "description": "The issue cites Vincent Zhu’s December 17 asymptotic result as background for the separate question of the exact maximum with three wildcards.",
+      "targets": [
+        "results/fibonacci-density/README.md"
+      ],
+      "commit": "a63c623aa75033c6d1b3ef1c2da9131e7cbe4f80",
+      "material": "results/fibonacci-density/paper.tex",
+      "source": "https://github.com/the-omega-institute/trureturing/issues/45231",
+      "reference": "https://isitsolved.com/journal/f6bd2869af14"
     },
     {
       "id": "8cb5c5e1c523",
@@ -805,6 +861,19 @@
       ],
       "source": "https://isitsolved.com/lean/receipts/5ab825a904c0",
       "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "mathfell-lucas-fifth-box",
+      "type": "citation",
+      "date": "2026-12-14",
+      "by": "Mathfell",
+      "title": "A finite-box distinct-value estimate for the fifth Lucas term",
+      "description": "Mathfell credits Vincent Zhu for the finite-box distinct-value estimate and links the exact Lean declaration and its receipt. The entry is confined to the fifth Lucas term in the stated parameter box.",
+      "targets": [
+        "results/lucas-values/README.md"
+      ],
+      "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+      "source": "https://mathfell.com/claims/lucas-fifth-term-distinct-values-finite-box-2026-12-14"
     }
   ]
 }
