@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 24 December 2026 · [Stretching finite abelian orbits, version 1](https://github.com/vzhu08/math-results/blob/4f2dbfb58f480e69c15b7921601b05eda2c25f09/results/sup-norm-periods/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/4f2dbfb58f480e69c15b7921601b05eda2c25f09/results/sup-norm-periods/paper.tex) · [Current note](results/sup-norm-periods/README.md). Proposed written proof of uniform stretching and the sharp real sup-norm period bound.
+
 - 24 December 2026 · [Finite strong FKG equality in Lean](https://github.com/vzhu08/math-results/blob/50f0af7fc4ae1f58bc8bf274fa81d33eaebfdc38/results/rare-counts/finite-equality/README.md) · [Checked declaration](https://github.com/vzhu08/math-results/blob/50f0af7fc4ae1f58bc8bf274fa81d33eaebfdc38/results/rare-counts/finite-equality/AstraLive/Solution.lean) · [Current note](results/rare-counts/EQUALITY.md#equality). Proof supplement 1 covers the finite classification after fixing deterministic bits.
 
 - 23 December 2026 · [Gauss–Legendre circle deficit in Lean, proof supplement 2](https://github.com/vzhu08/math-results/blob/5ccd92343222498aef85a0cb4f137e1dd0232059/results/legendre-bounds/deficit/README.md) · [Checked declaration](https://github.com/vzhu08/math-results/blob/5ccd92343222498aef85a0cb4f137e1dd0232059/results/legendre-bounds/deficit/AstraLive/Solution.lean) · [Current project](results/legendre-bounds/README.md#verification). Conditional positive integral transfer from the center estimate.
