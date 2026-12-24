@@ -16,4 +16,4 @@ The proof minimizes over configurations whose signed distance witnesses are inhe
 
 ## Verification
 
-OpenAI Codex developed the argument and drafted the manuscript under Vincent Zhu's research direction. Separate AI sessions reviewed the written argument. The [Lean supplement](lean/README.md) verifies the period bound, sharpness in each dimension, and the separating-sign statement for finite abelian labels. Its [verification file](lean/Check.lean) lists the exact declarations. The written manuscript has no independent human review.
+OpenAI Codex developed the argument and drafted the manuscript under Vincent Zhu's research direction. Separate AI sessions reviewed the written argument. The [Lean supplement](lean/README.md) verifies the period bound, sharpness in each dimension, the separating-sign statement for finite abelian labels, and the uniform stretching conclusion for transitive abelian actions. Its [verification file](lean/Check.lean) lists the exact declarations. The written manuscript has no independent human review.

@@ -16,3 +16,9 @@ The combined module AstraLive.Solution exposes three declarations from the [publ
 - [SupPeriods.signs_full](AstraLive/Signs.lean) gives separating signs for an injective finite abelian labelling with translation-invariant sup distances.
 
 Each declaration was compared against its frozen statement with the pinned Comparator. Check.lean reports the types and axioms. The Lean package covers the three declarations listed above. It contains no manuscript or ternary proof supplement.
+
+## Stretching for a transitive action
+
+[SupPeriods.action_full](AstraLive/Action.lean) takes an injective real-coordinate labelling of a finite set and a transitive abelian action by sup-norm isometries. It supplies one sign assignment that works for every positive displacement. Each distinct pair gains twice the displacement in distance, the action remains isometric, and each triangle on distinct points becomes strict. The theorem also gives the cardinality bound, including the empty set and dimension zero.
+
+The declaration is exposed by AstraLive.Action. The original AstraLive.Solution module still exposes the three declarations in the first supplement.
