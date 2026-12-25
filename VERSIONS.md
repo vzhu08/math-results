@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 25 December 2026 · [Joint diagonalization by complex similarity, version 1](https://github.com/vzhu08/math-results/blob/21aa1ba0ca800a2f72fdb5ad8e8f67dedfdfbff5/results/joint_similarity/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/21aa1ba0ca800a2f72fdb5ad8e8f67dedfdfbff5/results/joint_similarity/paper.tex) · [Current note](results/joint_similarity/README.md). Written additive approximation and an explicit irreducible mesh.
+
 - 25 December 2026 · [Weighted primitive inequality, version 1](https://github.com/vzhu08/math-results/blob/18507250287de764aad7cc4e798aa3b7f780579f/results/weighted-primitive/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/18507250287de764aad7cc4e798aa3b7f780579f/results/weighted-primitive/paper.tex) · [Current note](results/weighted-primitive/README.md). Written sharp bound, equality cases, and optimal squared-distance estimate.
 
 - 24 December 2026 · [Stretching finite abelian orbits, version 1](https://github.com/vzhu08/math-results/blob/4f2dbfb58f480e69c15b7921601b05eda2c25f09/results/sup-norm-periods/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/4f2dbfb58f480e69c15b7921601b05eda2c25f09/results/sup-norm-periods/paper.tex) · [Current note](results/sup-norm-periods/README.md). Proposed written proof of uniform stretching and the sharp real sup-norm period bound.
