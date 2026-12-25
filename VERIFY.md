@@ -1,5 +1,9 @@
 # Checking the results
 
+## Joint diagonalization by complex similarity
+
+The [paper](results/joint_similarity/paper.pdf) gives written proofs of the additive approximation procedure and the irreducible mesh bound. Independent Codex review covered both proofs and the example.
+
 ## Weighted primitive inequality
 
 Run `python -B check.py` in the [project directory](results/weighted-primitive/README.md). It checks four rational signs and the bound on the squared residual kernel norm. The [paper](results/weighted-primitive/paper.pdf) contains the written sharpness, stability and equality arguments.

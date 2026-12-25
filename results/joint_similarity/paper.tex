@@ -1,0 +1,133 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}[1]{\lVert #1\rVert_F}
+\newcommand{\op}[1]{\lVert #1\rVert_2}
+\newcommand{\off}{\operatorname{off}}
+\raggedbottom
+\begin{document}
+\title[Joint similarity on a finite grid]{Global approximation of joint diagonalization\\
+by complex similarity on a finite grid}
+\author{Vincent Zhu}
+\date{December 25, 2026}
+\begin{abstract}
+We give an additive approximation algorithm for the sum of two off-diagonal
+Frobenius norms under simultaneous similarity. A polynomial sign test certifies
+termination even when the infimum is unattained. For irreducible pairs we
+prove attainment and give a finite mesh bound using only a spanning list
+of matrix words. The bounds concern accuracy and may be expensive to use.
+\end{abstract}
+\maketitle
+
+\section{The unrestricted problem}
+Given $A_1,A_2\in M_n(\mathbb C)$ with $n\ge2$, put
+\[
+ f(V)=\sum_{i=1}^2\F{\off(VA_iV^{-1})},\qquad
+ S=\F{A_1}+\F{A_2},\qquad d=\inf_{V\in GL_n(\mathbb C)} f(V).
+\]
+Here $\off$ deletes the diagonal. We use the unsquared loss in \cite{mo},
+including nonnormal, noncommuting input. The choice of similarity matters
+even for two nilpotents. For $A_1=E_{12}, A_2=E_{21}$ in dimension two,
+$d=\sqrt2$. Indeed any conjugate $T$ has diagonal $a,-a$ and off-diagonal
+entries $b,c$ with $bc=-a^2$. Hence $\F{T}^2\le 2\F{\off T}^2$.
+The trace of the product is one, so the product of the two full norms is
+at least one. The arithmetic-geometric mean bound is attained by the matrix
+with rows $(1,1)$ and $(1,-1)$.
+
+For an integer $N\ge1$ take $G_N$ to be all invertible matrices whose real
+and imaginary coordinates belong to $\{-N,\ldots,N\}/N$. Let $g_N$ be the
+minimum on this finite set, which contains the identity.
+\begin{theorem}
+For any invertible $X$ with $\F X=1$, if $\F{X^{-1}}\le K$ and $N\ge2nK$ then
+\begin{equation}\label{eq:grid}
+ 0\le g_N-d,\qquad g_N\le f(X)+2nK(1+K)S/N.
+\end{equation}
+Thus $g_N\to d$. For any $\epsilon>0$ one can return a grid point of cost
+at most $d+\epsilon$ in finitely many exact real arithmetic and sign operations.
+For real algebraic input coordinates and tolerance this is a Turing algorithm.
+\end{theorem}
+\begin{proof}
+Round each coordinate of $X$ to the nearest grid coordinate. The error $E$
+satisfies $\op E\le\F E\le n/N$, where the first norm is spectral.
+Since $\op{EX^{-1}}\le1/2$, the rounded matrix $Y=X+E$ is invertible
+and $\op{Y^{-1}}\le2K$. For $T_i=XA_iX^{-1}$ we have
+\[
+ YA_iY^{-1}-T_i=(EA_i-T_iE)Y^{-1},
+ \qquad \F{T_i}\le K\F{A_i}.
+\]
+Deleting the diagonal contracts Frobenius distance, proving \eqref{eq:grid}.
+Choose a comparator within $\epsilon/2$ of $d$ and divide it by its Frobenius
+norm. Scalar multiplication preserves $f$, so \eqref{eq:grid} gives the
+desired accuracy for every sufficiently large $N$.
+
+For $N=1,2,4,\ldots$ select a grid minimizer $Y$. Test whether there exist
+complex matrices $V,W$ and nonnegative reals $t_1,t_2$ satisfying
+\[
+ VW=WV=I,\quad
+ t_i^2=\sum_{j\ne k}|(VA_iW)_{jk}|^2,\quad
+ t_1+t_2<f(Y)-\epsilon .
+\]
+Return $Y$ upon a negative answer. This test is exact by real quantifier
+elimination \cite{bpr}. Split all complex coordinates into real and imaginary
+parts. The two radicals defining $f(Y)$ are represented by the same square
+equations with nonnegative witnesses and the inverse of $Y$. Grid comparisons
+work identically. The resulting Boolean combinations of polynomial signs
+use only the given real parameters. A negative answer is equivalent to
+$f(Y)\le d+\epsilon$, so convergence proves termination.
+\end{proof}
+
+\section{One mesh from a spanning family}
+An irreducible pair has no common nonzero proper invariant subspace.
+By Burnside's theorem \cite{burnside}, its words, including $I$, span
+$M_n(\mathbb C)$. Compute a basis $\mathcal W$ by extending the span of $I$
+by right multiplication by the two inputs until it stabilizes. Write
+$E_{jk}=\sum_{w\in\mathcal W} c_{jkw}w(A_1,A_2)$.
+Set $s=f(I)$, $\rho=\sqrt{n-1}\,s$ and
+\[
+ M=\max\{1,s+\sqrt n\,(\max_i\F{A_i}+(2n-1)\rho)\},
+ \qquad K_*=\left[\sum_{j,k}\Big(\sqrt n\sum_{w\in\mathcal W}
+ |c_{jkw}|M^{|w|}\Big)^2\right]^{1/2}.
+\]
+\begin{theorem}
+For an irreducible pair the infimum is attained. One may take any positive
+integer $N\ge 2nK_*\max\{1,(1+K_*)S/\epsilon\}$ to guarantee
+$g_N\le d+\epsilon$ without the existential test.
+\end{theorem}
+\begin{proof}
+If $f(V)\le s$ the row Gershgorin radii of $T_i=VA_iV^{-1}$ are at most
+$\rho$ by Cauchy--Schwarz. Every connected component of the disks contains
+an eigenvalue. Indeed scaling the off-diagonal entries continuously from
+zero to full size keeps the eigenvalues inside the original union, so the
+count in each component stays fixed. A chain of at most $n$ intersecting
+disks places any center within $(2n-1)\rho$ of an eigenvalue of $A_i$.
+Thus $\F{T_i}\le M$. Each word on the conjugates has norm at most
+$\sqrt n M^{|w|}$, including the empty word. Consequently
+\[
+ \F V^2\F{V^{-1}}^2=\sum_{j,k}\F{VE_{jk}V^{-1}}^2\le K_*^2 .
+\]
+The identity follows by multiplying the squared Euclidean norms of column
+$j$ of $V$ and row $k$ of $V^{-1}$ and summing. After normalization the
+sublevel lies on the unit sphere with smallest singular value at least
+$1/K_*$. It is closed there by continuity, nonempty and compact.
+A minimizer on it is global. Apply \eqref{eq:grid} to that minimizer.
+\end{proof}
+
+\noindent\textit{Limitations and credit.}
+The grid has up to $(2N+1)^{2n^2}$ points. No efficient numerical implementation
+or finite-precision guarantee is asserted. The nonattainment issue was already
+raised in \cite{pr}. Vincent Zhu directed the research. OpenAI Codex assisted
+with the arguments, scope checks and writing.
+\begin{thebibliography}{9}
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real
+Algebraic Geometry}, 2nd ed., Springer, 2006, Ch.~14.
+\bibitem{burnside} W. Burnside, On the condition of reducibility of any group
+of linear substitutions, \emph{Proc. London Math. Soc.} (2) \textbf{3}
+(1905), 430--434.
+\bibitem{mo} MathOverflow, question \href{https://mathoverflow.net/q/315215}{315215},
+catalogued as \href{https://lefttosolve.com/p/mo-315215}{Left to Solve mo-315215}.
+\bibitem{pr} F. Graeber, Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/171879}{pull request 171879}.
+\end{thebibliography}
+\end{document}

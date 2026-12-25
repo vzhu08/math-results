@@ -1117,6 +1117,12 @@ We believe the extension to independently chosen folding signs is new. The seven
 
 ## Prior results and corrections
 
+### Joint diagonalization by similarity
+
+**Screened** · 2026-12-25 · [Finite-grid approximation and irreducible attainment](results/joint_similarity/README.md)
+
+The [MathOverflow problem](https://mathoverflow.net/q/315215) asks about the unsquared sum of off-diagonal Frobenius norms under complex simultaneous similarity. [F. Graeber](https://github.com/lefttosolve2/open-math-agents/pull/171879) gives nonattainment in dimension two. [ATDS](https://arxiv.org/abs/2010.06305) fits a nearby jointly diagonalizable tuple. [JDTE](https://www.eurasip.org/Proceedings/Eusipco/Eusipco2015/papers/1570099233.pdf) gives an iterative approach for real input. For the stated complex similarity objective, the paper gives finite additive approximation and a sufficient mesh for irreducible pairs. It uses standard real quantifier elimination and [Burnside's theorem](https://doi.org/10.1112/plms/s2-3.1.430). We reserve judgment on priority and make no speed claim.
+
 ### Weighted primitive inequality
 
 **Known in part** · 2026-12-25 · [Sharp bound and stability](results/weighted-primitive/README.md)
