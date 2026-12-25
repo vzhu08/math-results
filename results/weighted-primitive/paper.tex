@@ -1,0 +1,205 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Sharp bounds for a weighted primitive]{A sharp integral inequality for a weighted primitive\\
+and its optimal stability constant}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents investigated
+the problem, developed the proofs, checked the rational bounds and prepared
+the manuscript.}
+\date{25 December 2026}
+\begin{abstract}
+We determine the largest possible ratio of the squared norm of a weighted
+primitive, including an endpoint term, to the squared norm of its input.
+A square identity proves sharpness and identifies every extremizer.
+We also determine the exact loss per unit of squared distance from the
+extremizing line. Two explicit eigenfunctions account for enough of the
+squared integral of the kernel to certify this second constant.
+\end{abstract}
+\maketitle
+
+\section{The inequality}
+For a real continuous function $f$ on $[0,1]$ write
+\[
+ F_f(r)=\int_0^r t f(t)\,dt,\qquad
+ Q(f)=4\int_0^1 F_f(r)^2\,\frac{dr}{r}+F_f(1)^2.
+\]
+Use $d\mu(r)=r\,dr$ and the associated real $L^2$ inner product and norm.
+Lira asked for the least $C$ such that $Q(f)\le C\norm f^2$ and later
+reported a numerical value with a suggestion to use multipliers
+\cite{lira}. The question also appears in Left to Solve \cite{lts}.
+A proposed formal statement \cite{proposal} specifies an equation for
+the reciprocal of $C$. We prove that characterization and determine the
+sharp stability estimate.
+
+For $c>0$ set
+\begin{equation}\label{series}
+ u_c(r)=\sum_{k=0}^{\infty}\frac{(-r^2/c)^k}{(k!)^2},
+ \qquad H(c)=u_c(1)-c^{-1} F_{u_c}(1).
+\end{equation}
+The equation in \cite{proposal} is $H(c)=0$, with parameter $1/c$.
+Define the two open intervals
+\begin{align*}
+ I_1&=(1.0986702957852257,\ 1.0986702957852258),\\
+ I_2&=(0.1888843198743729,\ 0.1888843198743730).
+\end{align*}
+
+\begin{theorem}\label{main}
+There is a unique zero $A$ of $H$ in $I_1$ and a unique zero $B$ in $I_2$.
+For every real $f\in C[0,1]$,
+\begin{equation}\label{sharp}
+ Q(f)\le A\norm f^2.
+\end{equation}
+The constant is optimal and equality holds precisely on $\R u_A$.
+Moreover,
+\begin{equation}\label{stability}
+ A\norm f^2-Q(f)\ \ge\
+ (A-B)\min_{a\in\R}\norm{f-a u_A}^{2}.
+\end{equation}
+The coefficient $A-B$ is optimal. Equality in \eqref{stability} holds
+precisely on $\operatorname{span}\{u_A,u_B\}$.
+\end{theorem}
+
+\section{Two zeros and a square identity}
+The series in \eqref{series} and its derivatives converge uniformly on
+compact subsets of $c>0$, $0\le r\le 1$. Indeed, on $c\ge c_0>0$ each
+fixed order of differentiation costs at most a polynomial in $k$ and a
+constant depending on $c_0$ in the majorant $c_0^{-k}/(k!)^2$.
+With $V_c=F_{u_c}$ we obtain
+\begin{equation}\label{diff}
+ u_c'(r)=-\frac{4V_c(r)}{cr}\quad(r>0),\qquad
+ H(c)=\sum_{k=0}^{\infty}\frac{(k+2)(-1/c)^k}{2(k!)^2}.
+\end{equation}
+Indeed, the coefficient of $r^{2k+2}$ in $V_c$ is
+$(-1/c)^k/((2k+2)(k!)^2)$.
+
+\begin{lemma}\label{exist}
+Each of $I_1$ and $I_2$ contains a zero of $H$.
+\end{lemma}
+\begin{proof}
+Write $H_m$ for the sum through $k=m$. For $c\ge 0.18$ the ratio of
+successive absolute terms is $(k+3)/(c(k+2)(k+1)^2)<1$ for $k\ge2$.
+Thus $H_{19}<H<H_{18}$. For the four rational endpoints the following
+bounds are obtained by integer arithmetic.
+\[
+\begin{array}{@{}rcr@{}}
+\toprule
+ c & m & \text{bound on }10^{17}H_m(c)\\
+\midrule
+1.0986702957852257 &18& < -2\\
+1.0986702957852258 &19& > 4\\
+0.1888843198743729 &19& >44\\
+0.1888843198743730 &18& <-28\\
+\bottomrule
+\end{array}
+\]
+For a direct check at $c=p/q$, multiply each comparison by
+$2(m!)^2p^m$. The left side becomes
+$10^{17}\sum_{k=0}^m (k+2)(-q)^k p^{m-k}(m!/k!)^2$.
+Continuity now gives both zeros.
+\end{proof}
+
+Choose such zeros $A,B$ for the moment. Since $A>1$, the alternating
+series gives $u=u_A\ge1-r^2/A>0$. Write $V=V_A$ and $F=F_f$.
+For $r>0$, the quotient $w=u/V$ satisfies
+\[
+ w'=-4/(Ar)-rw^2,\qquad w(1)=1/A.
+\]
+Using $F'=rf$, expand $r(f-wF)^2$ and replace $-2rwFf$ by
+$-(wF^2)'+w'F^2$. Integration gives
+\begin{equation}\label{square}
+ A\norm f^2-Q(f)=A\int_0^1 r
+ \left(f(r)-\frac{u(r)F(r)}{V(r)}\right)^2\,dr.
+\end{equation}
+Here one can integrate first on $[\varepsilon,1]$. The omitted boundary
+term tends to zero because $F(r)=O(r^2)$ and $V(r)\sim r^2/2$ at zero.
+This proves \eqref{sharp}. Equality forces $f=wF$ on $(0,1]$ by continuity,
+so $(F/V)'=0$ there. Hence $f$ is a multiple of $u$ on the whole interval.
+Every such multiple gives equality, proving optimality.
+
+\section{The optimal loss away from equality}
+For $s,t>0$ put $K(s,t)=1-4\log\max(s,t)$ and
+$Tf(s)=\int_0^1 K(s,t)f(t)\,d\mu(t)$. The identity
+\[
+ K(s,t)=1+4\int_{\max(s,t)}^1\frac{dr}{r}
+\]
+gives $Q(f)=\ip{Tf}{f}$ by interchanging integrals. Absolute integrability
+follows by bounding $f$ by its supremum. Symmetry makes $T$ self-adjoint,
+and its kernel has squared norm
+\begin{equation}\label{mass}
+ \iint K(s,t)^2\,d\mu(s)d\mu(t)=\int_0^1 s^3(1-4\log s)^2\,ds
+ =\frac54,
+\end{equation}
+by symmetry across the diagonal and the substitution $s=e^{-x}$.
+
+Every positive zero $c$ of $H$ gives $Tu_c=c u_c$. Indeed,
+$Tu_c(s)=V_c(1)+4\int_s^1 V_c(r)\,dr/r$ agrees with $c u_c$ at $1$
+and has the same derivative by \eqref{diff}. Since $T$ is self-adjoint,
+$(A-B)\ip{u_A}{u_B}=0$. Both vectors are nonzero since $u_c(0)=1$.
+
+In classical notation $u_c(r)=J_0(2r/\sqrt c)$, and the boundary
+condition is $u_c'(1)+4u_c(1)=0$. This is the radial Robin problem on
+the disk \cite[\S5]{robin}. Only radial functions occur here.
+
+Normalize $u_A,u_B$ to unit vectors $e_1,e_2$ and subtract their kernels,
+\[
+ R(s,t)=K(s,t)-A e_1(s)e_1(t)-B e_2(s)e_2(t).
+\]
+The two product functions are orthonormal in $L^2(\mu\times\mu)$ and
+have inner products $A,B$ with $K$. Consequently
+\[
+ \norm R_{L^2(\mu\times\mu)}^2=\tfrac54-A^2-B^2
+ <\tfrac54-1.098^2-0.18^2=0.011996<0.18^2.
+\]
+If $h$ is orthogonal to both vectors, Cauchy--Schwarz gives
+\[
+ Q(h)=\iint R(s,t)h(s)h(t)\,d\mu(s)d\mu(t)
+ \le\norm R_{L^2(\mu\times\mu)}\norm h^2.
+\]
+A different zero in either interval would provide such an $h=u_c$
+with $Q(h)=c\norm h^2$ and $c>0.18$, a contradiction. This proves
+uniqueness in both intervals.
+
+Finally write $f=a e_1+b e_2+h$ with $h$ orthogonal to both.
+The eigenfunction identities give $Q(f)=Aa^2+Bb^2+Q(h)$. Hence
+\[
+ A\norm f^2-Q(f)=(A-B)b^2+A\norm h^2-Q(h)
+ \ge (A-B)(b^2+\norm h^2).
+\]
+Orthogonal projection gives
+\[
+ \min_{\alpha\in\R}\norm{f-\alpha u_A}^2
+ =\norm f^2-\frac{\ip{f}{u_A}^2}{\norm{u_A}^2}=b^2+\norm h^2.
+\]
+The inequality is strict if $h\ne0$, and taking $f=e_2$ proves that
+the coefficient cannot be increased. This completes the proof of
+Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{lira} Lira, \emph{A best constant in an integral inequality},
+MathOverflow, \href{https://mathoverflow.net/q/364141}{question 364141}
+and \href{https://mathoverflow.net/a/364994}{answer 364994}, 2020.
+\bibitem{lts} Left to Solve, \href{https://lefttosolve.com/p/mo-364141}
+{\emph{A best constant in an integral inequality}}, mo-364141,
+accessed 25 December 2026.
+\bibitem{proposal} unbowedgod, \href{https://github.com/lefttosolve2/open-math-agents/pull/130358}
+{\emph{Statement for mo-364141}}, Open Math Agents, proposed statement
+no.~130358, 2026.
+\bibitem{robin} P. Freitas and R. S. Laugesen,
+\href{https://doi.org/10.4153/S0008414X19000154}{From Steklov to Neumann and
+beyond, via Robin: the Szeg\H{o} way}, \emph{Canad. J. Math.}
+\textbf{72} (2020), 1024--1043.
+\end{thebibliography}
+\end{document}

@@ -1117,6 +1117,12 @@ We believe the extension to independently chosen folding signs is new. The seven
 
 ## Prior results and corrections
 
+### Weighted primitive inequality
+
+**Known in part** · 2026-12-25 · [Sharp bound and stability](results/weighted-primitive/README.md)
+
+[Lira](https://mathoverflow.net/a/364994) gave the numerical value and suggested Lagrange multipliers. The [earlier proposal](https://github.com/lefttosolve2/open-math-agents/pull/130358) gives the equation for the sharp constant in reciprocal form. The written proof establishes the inequality globally, determines the extremizing line, and proves the optimal squared-distance bound with equality cases. [Freitas and Laugesen, Section 5](https://doi.org/10.4153/S0008414X19000154) give the classical radial Robin equations related to the two modes. The second mode here is radial. The comparison claims no priority for the constants or method.
+
 ### Distinct cycle lengths after thirty
 
 **Known in part** · 2026-12-20 · [Independent threshold proof](results/distinct-cycles/README.md)

@@ -1,5 +1,9 @@
 # Checking the results
 
+## Weighted primitive inequality
+
+Run `python -B check.py` in the [project directory](results/weighted-primitive/README.md). It checks four rational signs and the bound on the squared residual kernel norm. The [paper](results/weighted-primitive/paper.pdf) contains the written sharpness, stability and equality arguments.
+
 ## Real sup-norm periods
 
 The [December 24 manuscript](results/sup-norm-periods/paper.pdf) contains the proposed written proof of uniform stretching and the sharp real-coordinate period bound. Its [LaTeX source](results/sup-norm-periods/paper.tex) matches the reviewed manuscript. Separate AI sessions reviewed the argument. The [Lean supplement](results/sup-norm-periods/lean/README.md) checks the sharp period theorem, the finite abelian sign assignment, and uniform stretching for a transitive abelian action.
