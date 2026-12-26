@@ -1,5 +1,13 @@
 # Checking the results
 
+## Dissecting two copies of a polyomino
+
+The [written paper](results/polyomino-doubling/paper.pdf) proves the transfer to arbitrary area. The [checker](results/polyomino-doubling/check.py) verifies all small-shape assemblies and the finite potential inequalities.
+
+## Summable trial steps for BFGS on the unit ball
+
+The [written paper](results/unit-ball-bfgs/paper.pdf) proves the trace-drop inequality and summability. The [checker](results/unit-ball-bfgs/check.py) reproduces exact updates and equality cases.
+
 ## Counting the Sylvester–Lipschitz numbers
 
 The [written paper](results/sylvester-lipschitz/paper.pdf) proves the tree and walk interpretation. The [checker](results/sylvester-lipschitz/check.py) reproduces the signed Bernoulli comparisons, small trees and exact walk counts.

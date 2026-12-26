@@ -1,0 +1,259 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Dissecting two copies of a polyomino]{Dissecting two copies of a polyomino\\into one copy of twice the area}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the arguments,
+implemented the checks and drafted this article. A separate AI reviewed
+both arguments and independently reproduced the finite calculation.}
+\date{December 26, 2026}
+\begin{abstract}
+How many pieces suffice to dissect two copies of a polyomino of area $A$
+into one copy of double area? We give a construction using at most
+$A+3\lfloor(3A+13)/16\rfloor$ pieces, allowing holes and using rotations
+and translations only. We prove the conjectured bound $A+3$ for $A\le10$
+by a calculation on $6\,473$ shapes. A separate matching argument
+gives $2A+2-\lceil(A-1)/4\rceil$ without enumeration.
+\end{abstract}
+\maketitle
+
+\section{The dissection problem}
+Let $P$ be a nonempty finite set of lattice unit squares connected across
+sides. Write $A=|P|$ and use $P$ also for their union. Let $f(P)$ be the
+least total number of polygonal pieces with connected interiors into
+which two copies of $P$ can be cut and reassembled by translations and
+rotations into a copy of $P$ at scale $\sqrt2$. Boundaries may coincide.
+In 2012 Apple~\cite{Apple} conjectured that $f(P)\le A+3$ for shapes
+without holes, reported the rectangle case, and asked for a weaker
+bound improving $4A$. Lopsy suggested in a comment that splitting off
+connected parts of size at least two could give an estimate of $5A/2$
+for $A>1$. We use the same principle with larger parts.
+
+\begin{theorem}\label{thm}
+For $P$ as above, with or without holes,
+\[
+ f(P)\ \le\ A+3\left\lfloor\frac{3A+13}{16}\right\rfloor.
+\]
+Moreover $f(P)\le A+3$ if $A\le10$. The pieces can be taken to be
+simple polygons with lattice vertices, and the rotations are quarter
+turns or their multiples when the target is rotated through $45^\circ$.
+\end{theorem}
+The general $A+3$ question remains open. For the small cases we construct
+and check one dissection per shape. We make no claim of minimality.
+The construction differs from a rep-tile, which uses intact scaled copies
+as pieces~\cite{rep}. Universal hinged dissections~\cite{hinge} have the
+additional constraint of a common hinging.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.03,line join=round,line width=.5pt,every node/.style={font=\scriptsize\bfseries}]
+\draw[fill=cyan!25] (1,0.5)--(2,0.5)--(2,1.5)--cycle;
+\node at (1.715,0.785) {1};
+\draw[fill=orange!30] (5,0.5)--(6,0.5)--(5,1.5)--cycle;
+\node at (5.285,0.785) {2};
+\draw[fill=lime!30] (1,2.5)--(1,3.5)--(2,3.5)--cycle;
+\node at (1.285,3.215) {3};
+\draw[fill=red!25] (6,2.5)--(7,2.5)--(7,1.5)--cycle;
+\node at (6.715,2.215) {4};
+\draw[fill=yellow!38] (2,1.5)--(3,1.5)--(3,2.5)--cycle;
+\node at (2.715,1.785) {5};
+\draw[fill=violet!23] (1,2.5)--(2,1.5)--(3,2.5)--(2,2.5)--(2,3.5)--cycle;
+\node at (1.87,2.27) {6};
+\draw[fill=blue!17] (0,1.5)--(0,2.5)--(1,2.5)--(2,1.5)--(1,0.5)--(1,1.5)--cycle;
+\node at (0.94,1.72) {7};
+\draw[fill=teal!26] (4,1.5)--(5,1.5)--(6,0.5)--(6,1.5)--(7,1.5)--(6,2.5)--(6,3.5)--(5,3.5)--(5,2.5)--(4,2.5)--cycle;
+\node at (5.48,1.98) {8};
+\draw[fill=cyan!25] (12,3)--(11,3)--(11,2)--cycle;
+\node at (11.285,2.715) {1};
+\draw[fill=orange!30] (9,3)--(8,3)--(9,2)--cycle;
+\node at (8.715,2.715) {2};
+\draw[fill=lime!30] (9,4)--(9,3)--(8,3)--cycle;
+\node at (8.715,3.285) {3};
+\draw[fill=red!25] (10,3)--(9,3)--(9,4)--cycle;
+\node at (9.285,3.285) {4};
+\draw[fill=yellow!38] (9,0)--(9,1)--(8,1)--cycle;
+\node at (8.715,0.715) {5};
+\draw[fill=violet!23] (11,0)--(12,1)--(11,2)--(11,1)--(10,1)--cycle;
+\node at (11.23,0.87) {6};
+\draw[fill=blue!17] (11,2)--(10,2)--(10,3)--(11,4)--(12,3)--(11,3)--cycle;
+\node at (10.78,2.94) {7};
+\draw[fill=teal!26] (9,3)--(9,2)--(8,1)--(9,1)--(9,0)--(10,1)--(11,1)--(11,2)--(10,2)--(10,3)--cycle;
+\node at (9.48,1.52) {8};
+\end{tikzpicture}
+\caption{The cross of area five. The two sources at left yield eight
+pieces in all. The labels identify their positions in the target.}
+\label{fig}
+\end{figure}
+
+\section{Triangles and fans}
+Index a square by its lower left corner $p=(x,y)$, and number its
+corners $0,1,2,3$ counterclockwise from that corner. Let $R$ be the
+positive quarter turn and let $e=(1,0)$. At corner $q$ with index $j$ put
+the triangle with legs $R^je,R^{j+1}e$ in copy $q_1+q_2\bmod 2$.
+Opposite corners give the two halves of a square in one copy.
+These $4A$ triangles give the elementary bound $4A$.
+Indeed, write $L(x,y)=(x-y,x+y)$. Around $Lp$ we have four target
+sectors with the same pairs of leg vectors. Their union is a diamond,
+the image of the square by $L$ followed by translation by $(0,-1)$.
+
+Choose a spanning tree $T$ of the side contacts. Keep the two triangles
+sharing each tree side together in each copy. The resulting groups are
+\emph{fans} of consecutive sectors with a common right-angle vertex.
+Contacts outside $T$ impose no condition. Link the two fans containing
+the opposite corners of each square, once per copy. This gives two trees,
+one in each copy. In fact a single cell gives one link per copy. Adding
+a new cell along a tree side extends a fan at each endpoint of that side
+and introduces two singletons at the far corners, each linked as a new
+leaf. The number of fans is $2A+2$.
+
+Sector $j$ of a target cell $p$ faces the neighbor $p+R^je$ along
+its hypotenuse. The opposite sector has index $j+2$ in that neighbor.
+If two linked fans are placed with their linked sectors facing each
+other here, they use the same rotation. They also use the same
+translation, because the opposite-corner displacement in the source
+rotates to $L(R^je)$. They can thus be moved as a single piece.
+
+\begin{lemma}\label{match}
+Without any enumeration one has $f(P)\le2A+2-\lceil(A-1)/4\rceil$.
+\end{lemma}
+\begin{proof}
+Let $b_j$ count fans of size $j$. Counting fans and sectors gives
+$b_1-b_3-2b_4=4$ and $b_2\equiv b_4\pmod 2$.
+Group four singletons together, including one leaf of each tree.
+Give each triple a singleton and leave each quadruple alone.
+Group pairs of size-two fans together. If one is left, give it two
+singletons, available because $b_4$ is then odd. Group all remaining
+singletons in fours. Each group can fill a diamond by rotating its fans.
+
+Identify the fans of each group in the two trees of links. This gives
+a connected multigraph on $A$ groups, since the first group meets both
+trees. Its degrees are four, counting a loop twice.
+A spanning tree of this graph and $T$ each have a matching of size
+at least $\lceil(A-1)/4\rceil$. Indeed each tree admits a proper edge
+coloring with four colors by working outwards from a root.
+Pair this many matching edges of the two trees. Place each matched pair
+of groups at the corresponding target neighbors and rotate each group
+so that the linked sectors face each other. Each selected link now saves
+one piece, independently of the others. Place the remaining groups
+arbitrarily.
+\end{proof}
+
+\section{The finite calculation}
+For every shape of size at most ten we can preserve all $A-1$ links
+required by the target tree. This leaves $(2A+2)-(A-1)=A+3$ pieces.
+Here are details of the calculation and of its separate geometric check.
+
+Generate shapes from the single cell by adding one side neighbor in every
+possible way. Normalize by translations and the eight grid symmetries.
+Keep the lexicographically least sorted coordinate list after setting
+both coordinate minima to zero. Deleting a leaf of a spanning tree proves
+that this generates all shapes, including those with holes.
+For a source symmetry with linear part $U$, use $LUL^{-1}$ on the
+target. Both preserve the integer grid and have the same determinant.
+Thus a reflected example still uses only direct motions. The parity of all corners changes by the same amount, so the sources
+may interchange globally.
+
+Use breadth first search from the first cell, scanning east, north,
+west and south in order. Form an exact cover problem whose columns are
+the source fans and the individual target sectors. To obtain a row, choose
+one fan, a target center and a quarter-turn multiple. Place the fan there.
+Whenever one of its sectors faces a tree neighbor, place the linked
+opposite fan at that neighbor with the same rotation. Repeat to closure,
+omitting the return along each link. Discard repetitions and overlaps.
+Every retained row consists of one connected piece moved by a single
+isometry. The row covers its source fans and its target sectors. Require
+its boundary edges after canceling common sides to form a single cycle.
+The triangles belong to a planar triangulation, so this certifies a
+simple polygon.
+
+The empty set of columns has a cover. Otherwise choose a column of
+minimum frequency among rows still contained in the set. Try removing
+each such row through the column and recurse on the remaining columns.
+The search stops upon success. In any cover each target tree contact
+requires one distinct link, and these links form a forest as they
+belong to the two source trees. The calculation gives the following
+counts of shapes with a cover, equal in every column to the counts
+generated.
+\[
+\begin{array}{c|rrrrrrrrrr}
+A&1&2&3&4&5&6&7&8&9&10\\ \hline
+\text{shapes}&1&1&2&5&12&35&108&369&1285&4655
+\end{array}
+\]
+The accompanying \texttt{check.py} also tests the witnesses without
+using the spanning tree or the row definitions. It reconstructs both
+copies and the target as lists of ordered triangle vertices. Each piece
+uses triangles of one copy, connected through shared edges, with a
+single boundary cycle. For each piece the check applies one rotation
+and one translation to all its vertices. It tests exact equality of
+the two inventories, before and after moving the pieces, with no
+repetitions. There are $81\,541$ pieces and $248\,488$ triangles over
+the full calculation. Figure~\ref{fig} is one of these assemblies.
+
+\section{From small shapes to the general bound}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The calculation proves the second assertion. For the first, root
+a spanning tree at a leaf, or at its unique vertex if $A=1$.
+Every vertex then has at most three children. Work upwards.
+At a vertex combine it with the surviving block from each child.
+While the total exceeds ten, remove and close a largest child block.
+The surviving block is connected. Close the final survivor at the root.
+
+To bound the number of blocks, assign the following potential $h$
+to the size of a survivor.
+\[
+\begin{array}{c|rrrrrrrrrr}
+r&1&2&3&4&5&6&7&8&9&10\\ \hline
+h(r)&3&6&9&12&15&16&17&20&23&26
+\end{array}
+\]
+Suppose that at a vertex the child sizes are $s_i$, there are $q$
+closures during the combination and the survivor has size $r$. Then
+\begin{equation}\label{balance}
+ 16q+h(r)\ \le\ 3+\sum_i h(s_i).
+\end{equation}
+Indeed $h(a+b)\le h(a)+h(b)$ when $a+b\le10$, and every removed block
+of size at least six pays $16$ from its own potential. When a smaller
+block is removed, its size $s$ is four or five, since $1+3\cdot3=10$.
+All children still present at this point have size at most $s$.
+If just one small block is removed, $r\ge11-s$. The table gives
+$3r-h(r)\ge16-3s$ in either case, and each small child's potential
+is three times its size. Two small removals require three children
+of size five, leaving a survivor of size six and giving equality
+in~\eqref{balance}. There can be no third small removal.
+The accompanying program checks~\eqref{balance} on all $286$ unordered
+inputs.
+
+If there are $b$ blocks, the sum of~\eqref{balance} over the tree
+gives $16(b-1)+h(r_{\rm root})\le3A$. The final potential is at least
+three, hence $16b\le3A+13$. Apply the small dissection independently
+to each block, using the same global coordinate systems. Blocks are
+disjoint in their interiors in both sources and in the target.
+The pieces total at most $A+3b$, as desired.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Apple}
+Apple, \emph{Dissecting a polyomino to tile a copy rotated
+$45^\circ$ and scaled by $\sqrt2$}, Mathematics Stack Exchange,
+8 December 2012, including comments by Lopsy.
+\url{https://math.stackexchange.com/questions/253518}.
+\bibitem{rep}
+M.~Banbara et al., \emph{Solving rep-tile by computers:
+Performance of solvers and analyses of solutions}.
+\url{https://arxiv.org/abs/2110.05184}.
+\bibitem{hinge}
+E.~D.~Demaine, M.~L.~Demaine, D.~Eppstein, G.~N.~Frederickson and
+E.~Friedman, \emph{Hinged dissection of polyominoes and polyforms}.
+\url{https://arxiv.org/abs/cs/9907018}.
+\end{thebibliography}
+\end{document}

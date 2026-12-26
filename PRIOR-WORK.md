@@ -36,6 +36,13 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Garoni et al., Remark 2.3](https://doi.org/10.1007/s11831-018-9295-y) conjecture the disjoint ranges. [Puzyrev, Deng and Calo](https://arxiv.org/abs/1709.09815) describe stopping bands for particular separators. [Sande, Manni and Speleers](https://arxiv.org/abs/1810.13418) discuss observed branches and convergence, and [Lamsahel et al.](https://doi.org/10.1007/s00211-025-01470-x) study outlier-free maximally smooth spaces. The written theorem proves strict global separation for every degree and admissible continuity of the generalized symbol.
 
+
+### Summable trial steps for BFGS on the unit ball
+
+**Believed novel** · 2026-12-26 · Moderate confidence · [Result](results/unit-ball-bfgs/README.md)
+
+[Guo and Lewis, Theorem 7.4](https://arxiv.org/pdf/1802.06453v1#page=19) give determinant and largest-eigenvalue bounds. Their inverse blocks with a common Schur complement also yield a trace estimate. The manuscript gives a direct proof and the trial-length summability conclusion. Related work of [Guo and Lewis](https://arxiv.org/abs/1703.06690) and [Xie](https://arxiv.org/abs/2611.39599) concerns accepted steps or line-search settings.
+
 ### Private colors in triangle-free graph extensions
 
 **Believed novel** · 2026-12-26 · Moderate confidence · [Result](results/erdos-1013/README.md)
@@ -1236,6 +1243,12 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Dissecting two copies of a polyomino
+
+**Screened** · 2026-12-26 · [Result](results/polyomino-doubling/README.md)
+
+[Apple's question](https://math.stackexchange.com/questions/253518) gives the rectangle observation. Lopsy's comment on the question proposes splitting into smaller shapes and describes an upper-bound method. [Hinged polyabolo dissections](https://arxiv.org/abs/cs/9907018) and [replication by intact smaller copies](https://arxiv.org/abs/2110.05184) impose different conditions. The paper gives the finite-cover and block-potential bounds for simple pieces. Priority remains open.
 
 ### Counting the Sylvester–Lipschitz numbers
 

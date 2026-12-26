@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Trial steps for BFGS on the unit ball]{Summable trial steps for BFGS on the unit ball}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents
+identified the problem, developed the argument, implemented the
+checks and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+Guo and Lewis conjectured that the trial steps of a BFGS rescaling
+iteration for the Euclidean unit ball converge to zero. We show
+that the trace of the inverse metric drops by at least half the
+trial length at each step. Consequently the sum of all trial lengths
+is at most twice the initial trace. The constant is sharp already
+in dimension one.
+\end{abstract}
+\maketitle
+
+\section{The iteration}
+
+Consider a unit vector $g\in\RR^n$ and a real symmetric positive
+definite matrix $H$. In the unit ball iteration of Guo and Lewis
+\cite[Conj.~7.3]{GL}, one first computes the trial step $s=-Hg$.
+The linear functional $x\mapsto s\T x$ attains its maximum on the
+closed unit ball at $s/\norm{s}$. Using this maximizer as the next
+vector gives the inverse BFGS update
+\begin{equation}\label{eq:step}
+\begin{aligned}
+ s&=-Hg,& g_+&=\frac{s}{\norm{s}},& y&=g_+-g,\\
+ V&=I-\frac{s y\T}{s\T y},&
+ H_+&=VHV\T+\frac{ss\T}{s\T y}.
+\end{aligned}
+\end{equation}
+All norms are Euclidean. The new state is $(g_+,H_+)$.
+There is no line search. The question concerns the sequence of
+trials produced by repeated updates of the metric at one point.
+
+Guo and Lewis \cite[Thm.~7.4]{GL} proved that the determinant
+decreases by a factor of at least two and that the largest eigenvalue
+cannot increase. The same conjecture and bounds appear in Guo's
+thesis \cite[Conj.~3.6.3 and Thm.~3.6.4]{G}. These bounds allow a
+direction of fixed positive scale to persist. What we need is an
+estimate involving the particular direction being tested. A trace
+bound can also be read from their proof by inverting its two block
+matrices, which share a Schur complement. Here we obtain the drop
+directly from \eqref{eq:step} without a change of basis.
+
+\begin{theorem}\label{thm:main}
+For every initial state $(g_0,H_0)$ as above, the iteration
+\eqref{eq:step} is well defined for all $k\ge0$. Its trial steps
+satisfy
+\[
+ \sum_{k=0}^{\infty}\norm{s_k}\le 2\tr H_0 .
+\]
+In particular $s_k\to0$, as conjectured.
+\end{theorem}
+
+\section{The trace calculation}
+
+Write $t=\norm{s}$, $v=s/t$ and $a=-g\T v$.
+Since $g\T H g>0$, we have $s\ne0$ and
+\begin{equation}\label{eq:relations}
+ Hg=-tv,\qquad a=\frac{g\T H g}{t}\in(0,1],\qquad
+ s\T y=t(1+a)>0.
+\end{equation}
+The upper bound on $a$ follows from $\norm{g}=\norm{v}=1$.
+In particular the update is defined and preserves unit length.
+It also preserves symmetry and positive definiteness. Indeed,
+\[
+ x\T H_+x=(V\T x)\T H(V\T x)+\frac{(s\T x)^2}{s\T y}.
+\]
+If $s\T x\ne0$, the second term is positive. If $s\T x=0$,
+then $V\T x=x$ and the first term is positive for $x\ne0$.
+
+\begin{lemma}\label{lem:drop}
+Let $D=\tr H-\tr H_+$. Then
+\begin{equation}\label{eq:id}
+ (1+a)^2(2D-t)
+ =2(1+2a)(g+v)\T H(g+v)+t(1-a)(1+5a).
+\end{equation}
+In particular $D\ge t/2$.
+\end{lemma}
+
+\begin{proof}
+Set $w=v\T H v$. Substituting $V=I-vy\T/(1+a)$ in
+\eqref{eq:step} and taking the trace yields
+\begin{equation}\label{eq:expanded}
+ D=\frac{2 y\T H v}{1+a}
+   -\frac{y\T H y}{(1+a)^2}
+   -\frac{t}{1+a}.
+\end{equation}
+Here the two cross terms agree by symmetry, and $\tr(vv\T)=1$.
+Using \eqref{eq:relations} in $y=v-g$ gives
+\[
+ y\T H v=w+t,\qquad y\T H y=w+(2+a)t.
+\]
+Hence $(1+a)^2D=(1+2a)w-t$.
+Now $(g+v)\T H(g+v)=w-(2-a)t$. Eliminating $w$
+gives \eqref{eq:id}, whose right side is nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By induction each state has the properties required by the lemma.
+Summing the trace drops gives, for every integer $K\ge1$,
+\[
+ \sum_{k=0}^{K-1}\norm{s_k}\le
+ 2(\tr H_0-\tr H_K)\le 2\tr H_0.
+\]
+The increasing partial sums are bounded, so the series converges
+and its terms tend to zero.
+\end{proof}
+
+In dimension one write $H_0=[b]$ with $b>0$. At each step
+$g_+=-g$, $V=0$ and $H_+=H/2$. Thus the lengths are
+$b, b/2, b/4,\ldots$, with sum $2b$.
+
+\section{Scope}
+
+The proof uses the special relation $g_+=s/\norm{s}$.
+It does not give a linear rate, nor does it imply that all entries of
+$H_k$ tend to zero. For instance, with $H_0=I$ and $g_0$ a coordinate
+vector, the update halves the corresponding diagonal entry and leaves
+the other coordinates unchanged.
+
+The convergence questions for nonsmooth objectives with a line
+search, as in \cite{P,X}, instead concern a sequence of accepted
+points and gradients. Even for the Euclidean norm the two settings
+differ. At the origin every nonzero step increases the norm, while
+\eqref{eq:step} uses every trial to update the matrix.
+
+\begin{thebibliography}{4}
+\bibitem{G}
+J. Guo, \emph{Smooth quasi-Newton methods for nonsmooth optimization},
+Ph.D. thesis, Cornell University, 2018.
+\href{https://doi.org/10.7298/X4QV3JSG}{doi:10.7298/X4QV3JSG}.
+\bibitem{P}
+J. Guo and A. Lewis,
+\emph{BFGS convergence to nonsmooth minimizers of convex functions},
+2017. \href{https://arxiv.org/abs/1703.06690}{arXiv:1703.06690}.
+\bibitem{GL}
+J. Guo and A.~S. Lewis,
+\emph{Rescaling nonsmooth optimization using BFGS and Shor updates},
+2018. \href{https://arxiv.org/abs/1802.06453v1}{arXiv:1802.06453v1}.
+\bibitem{X}
+Y. Xie, \emph{BFGS on convex nonsmooth functions:
+convergence and failure}, 2026.
+\href{https://arxiv.org/abs/2611.39599}{arXiv:2611.39599}.
+\end{thebibliography}
+\end{document}
