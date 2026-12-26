@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 25 December 2026 · [Recovered finite elements on graded meshes, version 1](https://github.com/vzhu08/math-results/blob/eef260d34592436cb6b9b766899438299aa71fd2/results/rfem/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/eef260d34592436cb6b9b766899438299aa71fd2/results/rfem/paper.tex) · [Current note](results/rfem/README.md). Written quasiuniform rates and a sharp graded energy bound.
+
 - 25 December 2026 · [Distinct squares in a strip, version 1](https://github.com/vzhu08/math-results/blob/17106e908d2f86b58367559452ce4a0db2a5d54d/results/square-stacks/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/17106e908d2f86b58367559452ce4a0db2a5d54d/results/square-stacks/paper.tex) · [Current note](results/square-stacks/README.md). Written analysis and reproducible exhaustive checks for all 61 listed widths.
 
 - 25 December 2026 · [Entropy loss under projected translation, version 1](https://github.com/vzhu08/math-results/blob/573cf2437b98deeea3e439d1babe5db3691011dd/results/sldg-entropy/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/573cf2437b98deeea3e439d1babe5db3691011dd/results/sldg-entropy/paper.tex) · [Verification](results/sldg-entropy/lean/README.md) · [Current note](results/sldg-entropy/README.md). Three checked results share the article.
