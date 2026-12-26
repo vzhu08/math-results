@@ -1,5 +1,21 @@
 # Versions and citation
 
+- 26 December 2026 · [Strict bounds for the Stanley partition difference, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/stanley-partition-bounds/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/stanley-partition-bounds/paper.tex) · [Current note](results/stanley-partition-bounds/README.md).
+
+- 26 December 2026 · [A finite-state rule for Wythoff value one, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.tex) · [Current note](results/wythoff-value-one/README.md).
+
+- 26 December 2026 · [Fibonacci digits and Wythoff value two, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-two/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-two/paper.tex) · [Current note](results/wythoff-value-two/README.md).
+
+- 26 December 2026 · [Unbounded growth in Life with three-step majority memory, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/life-with-three-step-memory/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/life-with-three-step-memory/paper.tex) · [Current note](results/life-with-three-step-memory/README.md).
+
+- 26 December 2026 · [An octic tube around a trefoil, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/octic-trefoil-tube/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/octic-trefoil-tube/paper.tex) · [Current note](results/octic-trefoil-tube/README.md).
+
+- 26 December 2026 · [A geometric construction of planar extensions with dilation three, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/planar-extension-dilation/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/planar-extension-dilation/paper.tex) · [Current note](results/planar-extension-dilation/README.md).
+
+- 26 December 2026 · [A Brownian limit for the size of strict odd core partitions, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/odd-core-size-limit/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/odd-core-size-limit/paper.tex) · [Current note](results/odd-core-size-limit/README.md).
+
+- 26 December 2026 · [Counting convex pentagons with a mutually avoiding core, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/convex-pentagons-avoiding-core/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/convex-pentagons-avoiding-core/paper.tex) · [Current note](results/convex-pentagons-avoiding-core/README.md).
+
 - 26 December 2026 · [An entire homoclinic orbit at a hyperbolic equilibrium, version 1](https://github.com/vzhu08/math-results/blob/c39cfab37f72e18969a54a21ff5e98623ed859c8/results/entire-homoclinic/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c39cfab37f72e18969a54a21ff5e98623ed859c8/results/entire-homoclinic/paper.tex) · [Current note](results/entire-homoclinic/README.md). Written 44-dimensional existence construction with exact checks of local identities and estimates.
 
 - 26 December 2026 · [A relative upper bound for a dyadic series, version 1](https://github.com/vzhu08/math-results/blob/cf1494156a9727f35aaff103cdf6c8baea218a3e/results/dyadic-series/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cf1494156a9727f35aaff103cdf6c8baea218a3e/results/dyadic-series/paper.tex) · [Current note](results/dyadic-series/README.md). Uniform relative upper bound with an explicit term limit and the coefficient-recurrence obstruction.
