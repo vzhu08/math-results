@@ -26,6 +26,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/hybrid-diffusion/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/hyperpfaffian-duality/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/inexact-steps/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/joint_similarity/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/laplacian-entropy/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/local-monotone-decomposition/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/marcinkiewicz-weights/paper/</loc></url>
@@ -43,6 +44,8 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/sharp-reaction/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/shifted-prime-covers/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/signed-local-limit/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/sldg-entropy/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/square-stacks/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/square13/positive/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/square13/square/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/square15/fifteen/</loc></url>
@@ -55,6 +58,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/triangular-wiener/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/unitary-perfect/size100/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/variable-absorption/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/weighted-primitive/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/weighted-uniform-recurrence/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/young-runs/KZ-1a-1b/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/companions/</loc></url>
@@ -171,6 +175,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/independent-set-counts/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/independent-set-counts/verification/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/inexact-steps/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/joint_similarity/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/kimberling-12/dilation/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/kimberling-12/law/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/kimberling-12/</loc></url>
@@ -280,6 +285,10 @@
 <url><loc>https://vzhu08.github.io/math-results/results/signed-local-limit/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/signed-local-limit/sections/how-much-weight-can-we-add/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/signed-local-limit/sections/infinitely-many-reversals/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sldg-entropy/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sldg-entropy/sections/a-quantitative-degree-one-example/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sldg-entropy/sections/a-nodal-strang-step/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sldg-entropy/lean/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/slice-als/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sliding-windows/closing/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sliding-windows/expansions/</loc></url>
@@ -292,6 +301,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/soifer/polygons/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/soifer/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/solid-tableaux/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/square-stacks/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/square13/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/square13/positive/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/square15/</loc></url>
@@ -333,6 +343,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/unitary-perfect/size/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/unitary-perfect/verification/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/variable-absorption/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/weighted-primitive/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/weighted-uniform-recurrence/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/weird-numbers/counting/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/weird-numbers/</loc></url>

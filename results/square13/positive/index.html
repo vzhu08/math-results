@@ -29,7 +29,7 @@
     <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
     <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
     
-    <dl><dt>Evidence</dt><dd><a href="/math-results/results/square13/positive.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/lower37.py">Exact exclusions</a> · <a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/upper37.py">Attainment</a> · <a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/AstraLive/Positive.lean">Three Lean lemmas</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#degree-thirteen-on-the-square">Believed novel</a></dd></dl>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/square13/positive.pdf">Paper</a> · <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/lower37.py">Exact exclusions</a> · <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/upper37.py">Attainment</a> · <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/AstraLive/Positive.lean">Three Lean lemmas</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#degree-thirteen-on-the-square">Believed novel</a></dd></dl>
     </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
   <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
@@ -55,14 +55,14 @@ corank one forces a determinant equation and a sign. Eight of the ten
 real roots fail this sign. The other two fail moment tests on the axes
 or on the diagonals. The tests allow boundary nodes.</p>
 <p>Run the commands below in this directory with Python and SymPy 1.14.
-Leave assertions enabled. The first imports <a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/lower.py">lower.py</a> and
+Leave assertions enabled. The first imports <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/lower.py">lower.py</a> and
 rechecks the unrestricted lower certificates as well.</p>
 <pre><code class="language-sh">python -B lower37.py
 python -B upper37.py
 </code></pre>
-<p><a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/lower37.py">Exact elimination</a> checks both degree-54 resultants,
+<p><a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/lower37.py">Exact elimination</a> checks both degree-54 resultants,
 the two degree-eight eliminants and ten Sturm exclusions.
-<a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/upper37.py">Attainment</a> uses rational arithmetic to check contraction
+<a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/upper37.py">Attainment</a> uses rational arithmetic to check contraction
 and strict support near the rule in Table A1. A separate AI reviewer
 verified the eliminations independently, including a modular check
 at 101. Another reproduced the Newton steps and certified the inverse
@@ -85,13 +85,13 @@ the numerator recurrence step and the nonnegative determinant for
 finite positive measures. Apply the determinant lemma to the residual
 weights multiplied by the respective support factors. The reduction,
 eliminations, sign evaluations and existence proof remain written.</p>
-<p><a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/AstraLive/Positive.lean">Lean source</a> can be replayed in a Mathlib project pinned at <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code> with <code>lake env lean AstraLive/Positive.lean</code>.</p>
+<p><a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/AstraLive/Positive.lean">Lean source</a> can be replayed in a Mathlib project pinned at <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code> with <code>lake env lean AstraLive/Positive.lean</code>.</p>
 </article>
     
     <section id="external-record" class="external">
     <h2>External checks and use</h2>
     <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
-    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Positive+weights+and+closed-square+support&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F653937ecfd8c3504f45e58ad1f31b10fdddd14d3%2Fresults%2Fsquare13%2Fpositive.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Positive+weights+and+closed-square+support&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F98b0333b5ee4df4b7aa925342a2459a8f1c8edcd%2Fresults%2Fsquare13%2Fpositive.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
@@ -104,15 +104,15 @@ eliminations, sign evaluations and existence proof remain written.</p>
   title = {{Degree thirteen on the square: Positive weights and closed-square support}},
   year = {2026},
   howpublished = {Mathematical results catalog},
-  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-24, revision 653937ecfd8c},
-  url = {https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/positive.md}
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-25, revision 98b0333b5ee4},
+  url = {https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/positive.md}
 }</code></pre>
-  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/positive.md">revision 653937ecfd</a>.
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/positive.md">revision 98b0333b5e</a>.
   See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
     </div><aside class="sidebar"><nav aria-label="Page sections">
     <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
     <div class="contents"><b>In this note</b><a href="#proof-and-checks">Proof and checks</a><a href="#comparison-on-19-december-2026">Comparison on 19 December 2026</a><a href="#formal-scope">Formal scope</a></div>
-    <a href="https://github.com/vzhu08/math-results/blob/653937ecfd8c3504f45e58ad1f31b10fdddd14d3/results/square13/positive.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/square13/positive.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav></aside></div></main>
 <footer class="wrap"><div class="foot">
@@ -120,5 +120,5 @@ eliminations, sign evaluations and existence proof remain written.</p>
 <div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
 <a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
-<div class="revision">Catalog snapshot · 24 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/653937ecfd8c3504f45e58ad1f31b10fdddd14d3">653937ecfd</a></div>
+<div class="revision">Catalog snapshot · 25 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd">98b0333b5e</a></div>
 </footer></body></html>

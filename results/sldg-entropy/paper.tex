@@ -1,0 +1,350 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Entropy loss under projected translation]{Entropy loss under projected translation\\
+in semi-Lagrangian discontinuous Galerkin methods}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents found the
+examples, developed the arguments, checked the rational arithmetic and
+drafted the paper. Separate Codex sessions reviewed the arguments and
+formalized all three results in Lean.}
+\date{December 25, 2026}
+\begin{abstract}
+Translation followed by cellwise orthogonal projection can decrease
+the integral entropy $-\int u\log u$ even when both states are strictly
+positive. On two periodic cells we give a rational example for degree one
+and prove failure at every positive degree. The construction converts an
+endpoint error in the projection of a logarithm into a first-order entropy
+loss at a single interface. Complementary profiles on two velocity cells
+give a second counterexample for a complete nodal Strang step for
+Vlasov--Poisson transport. Initial neutrality makes the electric kick
+a second-order perturbation.
+\end{abstract}
+\maketitle
+
+\section{The question and the two-cell result}
+
+A translation preserves the integral of any function of the transported
+density. Projecting the result onto cellwise polynomials preserves mass
+and can only decrease the $L^2$ norm. What happens to the entropy
+\[
+   S(u)=-H(u),\qquad H(u)=\int\phi(u),\qquad \phi(s)=s\log s\quad(s>0)?
+\]
+Einkemmer \cite[eq.~(3.1) and the discussion after Theorem~2]{E}
+conjectured entropy nondecrease for a semi-Lagrangian discontinuous
+Galerkin discretization of the Vlasov equation. That discussion suggests
+a convexity argument for degree one and notes a possible loss of entropy
+when negative values are clipped. See also \cite[p.~2]{short}.
+We give strictly positive counterexamples using the exact integral.
+
+Write $\PP_p$ for polynomials of degree at most $p$.
+On a circle of length two, use two unit cells, each with local coordinate
+$x\in[0,1]$ and its own endpoint traces. For $0\le t<1$ translate
+the data to the right by $t$, then apply the $L^2$ projection $\Pi_p$
+onto $\PP_p$ separately on each cell. Denote this map by $T_{p,t}$.
+It is the one-dimensional advection update in \cite[pp.~5--6]{E}.
+
+\begin{theorem}\label{thm:all}
+For every integer $p\ge1$ there are $0<\delta\le1/2$ and $0<\epsilon\le1$
+such that the two affine cells
+\[
+    f(x)=1+x,\qquad g(x)=2+(\delta-1)x
+\]
+satisfy, for every $0<t<\epsilon$,
+\[
+     T_{p,t}(f,g)>0,\qquad S(T_{p,t}(f,g))<S(f,g).
+\]
+Positivity includes both traces at each interface.
+\end{theorem}
+
+For $p=0$, Jensen's inequality applied to each translated cell average
+gives entropy nondecrease. Thus among the polynomial degrees, exactly
+degree zero guarantees it for the remap. The threshold in
+Theorem~\ref{thm:all} may depend on $p$. We first prove the theorem,
+then exhibit a finite shift with a certified loss. Section~\ref{sec:full}
+treats a complete split step, where later updates could in principle
+erase the loss of the first one.
+
+\section{The endpoint error and the first variation}
+
+\begin{lemma}\label{lem:log}
+For $p\ge1$ let $q=\Pi_p \log(1+x)$ on $[0,1]$. Then $q(0)>0$.
+\end{lemma}
+\begin{proof}
+The derivative of order $p+1$ of the residual $r=\log(1+x)-q(x)$
+has strict sign $(-1)^p$. Rolle's theorem bounds the number of distinct
+zeros of $r$ by $p+1$. If it changed sign at only $m\le p$ interior
+points, multiplying it by the product of $x-\xi$ over those points
+would give a continuous function of constant weak sign, nonzero on
+some interval. Its integral would contradict orthogonality.
+
+Consequently $q$ interpolates $\log(1+x)$ at $p+1$ distinct interior
+points $\xi_1,\ldots,\xi_{p+1}$. The interpolation remainder at zero is
+\[
+   -q(0)=\frac{(-1)^p p!}{(p+1)!(1+\zeta)^{p+1}}
+          \prod_{j=1}^{p+1}(-\xi_j)
+\]
+for some $\zeta\in(0,1)$. The right side is strictly negative.
+\end{proof}
+
+Let $K_p\in\PP_p$ represent evaluation at zero, so that
+$\int_0^1 K_p w=w(0)$ for $w\in\PP_p$. For a cell $c$ with
+upstream cell $b$ and projected output $u_t$, the defining moments are
+\begin{equation}\label{eq:mom}
+ \int_0^1 w u_t\dd x
+ =\int_0^t w(x)b(1+x-t)\dd x+\int_t^1 w(x)c(x-t)\dd x,
+ \qquad w\in\PP_p .
+\end{equation}
+The right side is polynomial in $t$ for polynomial data. The fixed
+Gram matrix is positive definite, so the output coefficients are
+polynomial in $t$ as well. For $c,b\in\PP_p$ we have $u_0=c$.
+Differentiating \eqref{eq:mom} at zero from the right gives
+\begin{equation}\label{eq:variation}
+       \dot u_0=-c'+\bigl(b(1)-c(0)\bigr)K_p .
+\end{equation}
+For strictly positive closed-cell inputs the outputs remain uniformly
+positive for small shifts by continuity. Thus the integral of $\phi$
+can be differentiated under the integral sign.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Put $R=q(0)$ and choose $\delta=\min(R,1/2)$, positive by
+Lemma~\ref{lem:log}. The only jump in \eqref{eq:variation}
+enters the cell $f$, since $g(1)-f(0)=\delta$ and $f(1)=g(0)$.
+The derivatives are $-f'+\delta K_p$ and $-g'$. Orthogonality yields
+\[
+  \int_0^1 K_p\phi'(f)\dd x=\int_0^1 K_p(1+q)\dd x=1+R .
+\]
+The terms involving $-f'$ and $-g'$ integrate to the telescoping
+endpoint difference $\phi(1)-\phi(1+\delta)$. We obtain
+\begin{align*}
+ \left.\frac{\mathrm d}{\mathrm dt}H(T_{p,t}(f,g))\right|_{0+}
+ &=\delta(1+R)-(1+\delta)\log(1+\delta)\\
+ &>\delta(R-\delta)\ge0,
+\end{align*}
+where strictness follows from $\log(1+\delta)<\delta$.
+The asserted entropy loss follows for every sufficiently small positive shift.
+\end{proof}
+
+The Lean proof of Theorem~\ref{thm:all}, named
+\texttt{SLDGEntropy.every\_positive\_degree}, uses a different proof
+of the endpoint sign. Write $A(x)=1-\int_0^x K_p=(1-x)Q(x)$.
+Here $A(1)=0$ and $Q(0)=1$. Integrating by parts against primitives
+vanishing at zero gives $A\perp\PP_{p-1}$. For $y<0$ test this
+orthogonality with $(Q(x)-Q(y))/(x-y)$ to obtain
+\[
+  Q(y)\int_0^1\frac{A(x)}{x-y}\dd x
+     =\int_0^1\frac{(1-x)Q(x)^2}{x-y}\dd x>0.
+\]
+Hence $Q$ has no negative zero and $Q(-1)>0$. Taking $y=-1$
+and integrating by parts yields
+$\int_0^1 K_p(x)\log(1+x)\dd x=\int_0^1 A(x)/(1+x)\dd x>0$.
+
+\section{An explicit degree-one example}
+
+\begin{proposition}\label{prop:finite}
+For a shift of $1/8$ the affine input in Table~\ref{tab:cells} loses
+more than $3/100$ in entropy under $T_{1,1/8}$.
+\end{proposition}
+
+\begin{table}[ht]
+\caption{Each pair of traces specifies an affine polynomial. The two
+moments are integrals against $1$ and $x$ in local coordinates.}
+\label{tab:cells}
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Cell & Input & Output & Zeroth moment & First moment\\
+\midrule
+$1$ & $(1,10)$ & $(161,4439)/512$ & $575/128$ & $3013/1024$ \\
+$2$ & $(7,1)$ & $(4439,689)/512$ & $641/128$ & $1939/1024$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Substitution in \eqref{eq:mom} with $w=1,x$ gives the displayed
+moments for both the translated inputs and the proposed outputs.
+All traces are positive. For endpoints $a<b$ in either order, the
+cell contribution to $H$ is
+\[
+ \frac{G(b)-G(a)}{b-a},\qquad G(s)=\frac{s^2}{2}\left(\log s-\frac12\right).
+\]
+Here is a rational certificate for the logarithms. For $z=(s-1)/(s+1)$,
+the geometric series integrated from zero to $z$ gives
+\[
+  \left|\log s-2\sum_{j=0}^{39}\frac{z^{2j+1}}{2j+1}\right|
+      \le \frac{2|z|^{81}}{81(1-z^2)}.
+\]
+In the following array each integer $m$ gives
+$m<10^6\log s<m+1$, obtained by substituting in this bound.
+\[
+\begin{array}{c|rrrrr}
+ s&7&10&161/512&4439/512&689/512\\ \hline
+ m&1945910&2302585&-1156921&2159859&296916
+\end{array}
+\]
+Using these intervals and $\log 1=0$ in the four divided differences
+gives $0.03064<H_{\rm out}-H_{\rm in}<0.03067$.
+\end{proof}
+
+The Lean declaration \texttt{SLDGEntropy.affine\_loss} verifies
+Proposition~\ref{prop:finite}. It checks positivity on each closed cell,
+both split moment identities and the strict loss exceeding $3/100$ for
+the exact entropy integral. The tighter decimal interval above comes
+from the separate rational calculation.
+
+\section{A complete Strang step}\label{sec:full}
+
+We next consider the periodic transport splitting in
+\cite[eqs.~(2.1)--(2.4)]{E}. The first and last stages are half drifts
+in space. Between them the velocity kick uses the charge after the first
+drift. We specify the nodal realization because the meaning of projection
+in two variables matters here.
+
+Use $[0,2]\times[-1,1]$ with two unit cells on each axis and periodic
+boundary conditions. Each rectangle carries an independent polynomial
+of degree at most one in each variable. Write $x,y\in[0,1]$ for local
+coordinates. The physical velocity is $v=y-1$ on the lower velocity
+cell and $v=y$ on the upper one. At each stage apply the line remap
+at the two Gauss nodes $(1\pm1/\sqrt3)/2$ of the transverse variable,
+then interpolate affinely in that variable. A negative displacement
+uses \eqref{eq:mom} in the reflected local coordinate with the positive
+travel distance. On a two-cell circle the adjacent cell is the same
+in either direction.
+
+More precisely, for time step $t$ perform the following operations.
+\begin{enumerate}
+\item Drift in space by $tv/2$ at each velocity node.
+\item Integrate the resulting state over velocity at each of the four
+spatial nodes and subtract one. Multiply this four-vector by a fixed
+real $4\times4$ matrix $M$ to obtain four field values. At each spatial
+node translate in velocity by $t$ times the corresponding field value.
+\item Drift again in space by $tv/2$ at each velocity node.
+\end{enumerate}
+Denote the resulting update by $U_t$. A fixed linear field solve on
+the charge perturbation, including linear transfers to and from a
+Poisson grid, has this matrix form because the four values determine
+the piecewise affine density. The entropy is integrated over the full
+phase rectangle. We use no limiting or clipping.
+
+\begin{theorem}\label{thm:split}
+Set $d=1/64$. Let $F(x)=1+x$ and $G(x)=2-(1-d)x$. On the two
+spatial cells take the initial state $W$ given by
+\[
+\begin{array}{c|cc}
+ &\text{first cell}&\text{second cell}\\ \hline
+ 0<v<1 & F/3 & G/3\\
+ -1<v<0 &(3-F)/3 &(3-G)/3
+\end{array}
+\]
+with the corresponding one-sided traces. The initial spatial density
+is identically one. For every fixed $M$, all three stages stay strictly
+positive for every sufficiently small $t>0$, and
+\[
+                 S(U_t W)< S(W)-t/20000 .
+\]
+\end{theorem}
+
+\begin{proof}
+We first show that the full linear term comes from the drifts.
+For either fixed direction, the line remap is a polynomial matrix
+in travel distance near zero by \eqref{eq:mom}. Its constant term
+is the identity. Thus the remap differs from the identity by $O(|s|)$
+for displacement $s$ of either sign. These estimates hold in a fixed
+coefficient norm and persist through the fixed nodal interpolation.
+
+The half drift has expansion $I+(t/2)D+O(t^2)$ as $t\downarrow0$.
+On $W$, the function $DW$ is the derivative \eqref{eq:variation}
+in the direction of travel times $|v|$. Indeed $W$ is independent
+of velocity within each velocity cell, and $|v|$ is affine there,
+so that interpolation of this derivative is exact.
+
+The two velocity profiles sum to one at each $x$. Thus after the first
+drift the charge perturbation is $O(t)$. For fixed $M$ the kick
+displacements are $O(t^2)$ and its effect on the bounded state is
+$O(t^2)$. All shifts have magnitude below one for small $t$. Applying
+the second drift gives
+\[
+       U_t W=W+tDW+O(t^2).
+\]
+On these finite-dimensional spaces the estimates hold uniformly up to
+each trace. Every stage converges uniformly cell by cell to $W$, whose
+values lie in $[1/3,2/3]$. This proves positivity and justifies
+\begin{equation}\label{eq:rate}
+   H(U_tW)-H(W)=t\iint\phi'(W)DW\dd x\dd v+O(t^2).
+\end{equation}
+
+To estimate the coefficient, first omit the division by three and
+work at unit travel speed in each orientation. In the positive direction
+the only jump enters $F$ with local value one and incoming value $1+d$.
+In the negative direction the receiving cell is $3-G$, viewed in the
+reflected coordinate. Its local value is $2-d$ and its incoming value
+is two. In both cases the jump is $d$, the other interface is continuous,
+and the receiving affine function $c(x)=a+bx$ satisfies
+\[
+          a\ge1,\qquad |b|\ge1-d,\qquad 1\le c(x)\le2 .
+\]
+Equation~\eqref{eq:variation} gives the line rate of $H$ as
+\begin{align*}
+   \phi(a)-\phi(a+d)+d\int_0^1 K_1\phi'(c)\dd x
+      &= dR_c-\bigl(\phi(a+d)-\phi(a)-d\phi'(a)\bigr),\\
+   R_c&=\int_0^1 K_1\log c\dd x-\log a .
+\end{align*}
+Here $K_1=4-6x$, as its first two moments are $1,0$. Put
+$B(x)=x(1-x)^2$. Then $B''=-K_1$, $B(0)=B(1)=B'(1)=0$ and
+$B'(0)=1$. Two integrations by parts give
+\[
+  R_c=b^2\int_0^1\frac{B(x)}{c(x)^2}\dd x
+       \ \ge\ \frac{(1-d)^2}{48},
+\]
+since $\int_0^1 B=1/12$. The Taylor remainder in parentheses is at
+most $d^2/2$ by $\phi''(s)=1/s\le1$ for $s\ge1$. Hence each line
+rate is at least
+\[
+            d\left(\frac{(1-d)^2}{48}-\frac d2\right)
+              =\frac{811}{4194304}.
+\]
+Restoring the division by three divides the rate by three. The extra
+constant in the logarithm contributes zero by conservation of line mass.
+Each velocity cell has weight $\int |v|\dd v=1/2$. The coefficient
+in \eqref{eq:rate} is therefore at least $811/12582912>1/20000$.
+For sufficiently small $t>0$ this strict margin absorbs the remainder.
+\end{proof}
+
+The Lean proof of Theorem~\ref{thm:split}, named
+\texttt{SLDGEntropy.strang\_loss}, takes a different route to the
+strict margin. It writes the final state as $W+tU(t)$ with $U$
+continuous at zero and integrates the supporting line of $\phi$ at
+$W$. Evaluating the resulting logarithmic integrals gives
+$\iint\phi'(W)U(0)\dd x\dd v>1/20000$.
+
+The time threshold may depend on $M$. The argument uses the stated
+line projections and transverse interpolation. It leaves open the
+behavior of a joint projection of a two-dimensional shear. The examples
+address an inequality for general positive data, independently of the
+behavior of particular simulation trajectories.
+
+\begin{thebibliography}{9}
+\bibitem{E}
+L.~Einkemmer, \emph{A study on conserving invariants of the Vlasov
+equation in semi-Lagrangian computer simulations},
+J. Plasma Phys. \textbf{83} (2017), no.~2, 705830203.
+\href{https://doi.org/10.1017/S0022377817000216}{doi:10.1017/S0022377817000216}.
+Page references are to \href{https://arxiv.org/abs/1601.02280v2}{arXiv:1601.02280v2}.
+\bibitem{short}
+L.~Einkemmer, \emph{Structure preserving numerical methods for the
+Vlasov equation}, 2016, \href{https://arxiv.org/abs/1604.02616}{arXiv:1604.02616}.
+\end{thebibliography}
+\end{document}

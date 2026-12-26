@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy loss under projected translation · Vincent Zhu</title>
+<meta name="description" content="Exact integrated entropy can decrease for strictly positive data under cellwise projection after translation at every positive degree.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/sldg-entropy/">
+<meta property="og:title" content="Entropy loss under projected translation · Vincent Zhu">
+<meta property="og:description" content="Exact integrated entropy can decrease for strictly positive data under cellwise projection after translation at every positive degree.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/sldg-entropy/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Analysis and quadrature · Research project</div><h1 id="entropy-loss-under-projected-translation">Entropy loss under projected translation</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>Exact integrated entropy can decrease for strictly positive data under cellwise projection after translation at every positive degree.</p>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/sldg-entropy/lean/">Lean</a> · <a href="/math-results/results/sldg-entropy/paper.pdf">Paper</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#entropy-loss-under-projected-translation">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/sldg-entropy/paper/">Entropy loss under projected translation in semi-Lagrangian discontinuous Galerkin methods</a><div class="sources">
+  <a href="/math-results/results/sldg-entropy/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/sldg-entropy/paper.tex">LaTeX</a><a href="/math-results/papers/sldg-entropy/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · Research direction · Version 1 · 25 December 2026</p>
+<p><a href="/math-results/results/sldg-entropy/paper.pdf">Paper (PDF)</a> · <a href="/math-results/results/sldg-entropy/paper.tex">LaTeX source</a> · <a href="/math-results/prior-work/#entropy-loss-under-projected-translation">Prior work</a> · <a href="/math-results/results/sldg-entropy/#verification">Verification</a></p>
+<p>Translation followed by cellwise orthogonal projection can decrease the exact integral entropy even when the input and output are strictly positive. The paper answers the monotonicity question raised after Theorem 2 of <a href="https://arxiv.org/pdf/1601.02280v2#page=13">Einkemmer’s study</a> at the scopes below.</p>
+<h2 id="every-positive-degree">Every positive degree</h2>
+<p>For each degree at least one, Theorem 1 gives two fixed positive affine input cells. Every sufficiently small positive shift followed by cellwise projection keeps all traces positive and strictly decreases the integral entropy. The choice of cells and threshold can depend on degree. Jensen’s inequality gives entropy nondecrease in degree zero. Lean checks the positive-degree conclusion and the translated moment conditions.</p>
+<h2 id="a-quantitative-degree-one-example">A quantitative degree-one example</h2>
+<p><a href="/math-results/prior-work/#quantitative-affine-entropy-loss">Prior work</a></p>
+<p>Proposition 3 gives explicit affine cells, with shift one eighth, that lose more than 0.03 in integrated entropy. Lean checks the strict bound, positivity and both moment equations. The <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/sldg-entropy/check.py">rational check</a> gives a separate, tighter enclosure.</p>
+<h2 id="a-nodal-strang-step">A nodal Strang step</h2>
+<p><a href="/math-results/prior-work/#entropy-loss-in-a-nodal-strang-cycle">Prior work</a></p>
+<p>Theorem 4 gives a counterexample for a full degree-one tensor nodal Strang cycle for Vlasov–Poisson transport. The scope is the specified transverse Gauss evaluation and projection with a fixed linear field solver. Initial neutrality makes the kick a second-order perturbation. Lean checks strict positivity throughout and loss greater than t/20000 for all sufficiently small positive time steps.</p>
+<h2 id="verification">Verification</h2>
+<p><a href="/math-results/results/sldg-entropy/lean/">Lean supplement</a> · <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/sldg-entropy/check.py">Rational checks</a>. Independent Codex reviews support all three written arguments. The pinned Lean Comparator checked the two one-dimensional results and the specified nodal Strang step. Vincent Zhu directed the research. OpenAI Codex agents found the examples, developed the arguments, wrote the checks, drafted the manuscript and formalized the three results.</p>
+</article>
+    <section id="catalog-companions"><h2>Companion results</h2><ul><li><a href="/math-results/results/sldg-entropy/sections/a-quantitative-degree-one-example/">Quantitative degree-one example</a></li><li><a href="/math-results/results/sldg-entropy/sections/a-nodal-strang-step/">Nodal Strang step</a></li></ul></section>
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Entropy+loss+under+projected+translation&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F98b0333b5ee4df4b7aa925342a2459a8f1c8edcd%2Fresults%2Fsldg-entropy%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-sldg-entropy.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-sldg-entropy,
+  author = {Zhu, Vincent},
+  title = {{Entropy loss under projected translation}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-25, revision 98b0333b5ee4},
+  url = {https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/sldg-entropy/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/sldg-entropy/README.md">revision 98b0333b5e</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#every-positive-degree">Every positive degree</a><a href="#a-quantitative-degree-one-example">A quantitative degree-one example</a><a href="#a-nodal-strang-step">A nodal Strang step</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd/results/sldg-entropy/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 25 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/98b0333b5ee4df4b7aa925342a2459a8f1c8edcd">98b0333b5e</a></div>
+</footer></body></html>

@@ -1,6 +1,134 @@
 {
-  "revision": "653937ecfd8c3504f45e58ad1f31b10fdddd14d3",
+  "revision": "98b0333b5ee4df4b7aa925342a2459a8f1c8edcd",
   "entries": [
+    {
+      "id": "5e3db43d005e",
+      "date": "2026-12-25",
+      "subdir": "results/sup-norm-periods/lean",
+      "commit": "487565ccb1e688ac45e57de28c6bf8a0f6283e21",
+      "title": "The sharp real sup-norm period bound in Lean",
+      "theorems": [
+        "SupPeriods.period_full",
+        "SupPeriods.sharp_full",
+        "SupPeriods.signs_full"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/sup-norm-periods/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/5e3db43d005e",
+      "description": "External Lean build requested by the project. The receipt covers only the 3 named declarations at this revision."
+    },
+    {
+      "id": "0cea66c6cfee",
+      "date": "2026-12-24",
+      "subdir": "results/word-separation",
+      "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+      "title": "Exponential lower bound for reversing nondeterministic separation of equal-length binary words",
+      "theorems": [
+        "Gap.exponential"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/word-separation/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/0cea66c6cfee",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "fef1d2d83b54",
+      "date": "2026-12-24",
+      "subdir": "results/soifer",
+      "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+      "title": "Four steps of the three-chord argument",
+      "theorems": [
+        "ThreeChords.choose",
+        "ThreeChords.project",
+        "ThreeChords.turn",
+        "ThreeChords.stretch"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/soifer/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/fef1d2d83b54",
+      "description": "External Lean build requested by the project. The receipt covers only the 4 named declarations at this revision."
+    },
+    {
+      "id": "bf99c2f26bc9",
+      "date": "2026-12-24",
+      "subdir": "results/higher-fkg",
+      "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+      "title": "Shared switches, curvature and a cube covariance identity",
+      "theorems": [
+        "HigherFKG.shared_switch",
+        "KahnBound.curvature",
+        "CubeCertificate.covariance"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/higher-fkg/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/bf99c2f26bc9",
+      "description": "External Lean build requested by the project. The receipt covers only the 3 named declarations at this revision."
+    },
+    {
+      "id": "0a9f9d78f989",
+      "date": "2026-12-24",
+      "subdir": "results/laplacian-entropy",
+      "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+      "title": "Two algebraic steps in Laplacian entropy bounds",
+      "theorems": [
+        "AstraLive.degree_slack",
+        "AstraLive.leaf_gain"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/laplacian-entropy/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/0a9f9d78f989",
+      "description": "External Lean build requested by the project. The receipt covers only the 2 named declarations at this revision."
+    },
+    {
+      "id": "aad873c83afc",
+      "date": "2026-12-24",
+      "subdir": "results/sliding-windows",
+      "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+      "title": "A stopped-chain potential bound and a discrete interval energy estimate",
+      "theorems": [
+        "StoppedChain.potential",
+        "WindowEnergy.interval"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/sliding-windows/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/aad873c83afc",
+      "description": "External Lean build requested by the project. The receipt covers only the 2 named declarations at this revision."
+    },
+    {
+      "id": "d94b10459491",
+      "date": "2026-12-24",
+      "subdir": "results/legendre-bounds/deficit",
+      "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+      "title": "Gauss-Legendre deficit under a positive integral representation",
+      "theorems": [
+        "LegendreDeficit.all_node"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/legendre-bounds/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/d94b10459491",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
     {
       "id": "paperlane-additive-basis-build",
       "type": "citation",
