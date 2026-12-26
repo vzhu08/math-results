@@ -1,5 +1,9 @@
 # Checking the results
 
+## Private colors in triangle-free graph extensions
+
+The [written paper](results/erdos-1013/paper.pdf) proves a finite list lemma and a necessary condition for the stated graph-extension construction. The Erdős ratio question remains open.
+
 ## Real column selection versus volume sampling
 
 The [written paper](results/volume-gap/paper.pdf) gives both selection bounds and their attainment conditions. The [Python checker](results/volume-gap/check.py) checks the finite examples and original trace objective in exact arithmetic.

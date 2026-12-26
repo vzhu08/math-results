@@ -33,6 +33,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Independent sets in caterpillars and trees](independent-set-counts/README.md) | Distinct independent-set counts have density zero for caterpillars. For all trees, their lower growth exponent is at least 13/20. | [Lean](independent-set-counts/VERIFICATION.md) · [Checks](independent-set-counts/check.py) | [Screened](../PRIOR-WORK.md#independent-sets) |
 | [Subtree polynomials and tree reliability](subtree-polynomials/README.md) | Trees of maximum degree at most four can realize any finite set of rational reliability intersections in (0,1). A 30-vertex pair defeats reconstruction from local counts. A [33-vertex tree](subtree-polynomials/INFLECTIONS.md) refutes the Brown–Mol inflection conjecture. | [Lean and exact checks](subtree-polynomials/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#subtree-polynomials) |
 | [Four-cycles versus stars](cycle-star/README.md) | Proposed exact Ramsey numbers for infinitely many stars with three more leaves than an odd square (Erdős 552). | [Partial Lean](cycle-star/VERIFICATION.md) · [Checks](cycle-star/check.py) | [Screened](../PRIOR-WORK.md#four-cycles-and-stars) |
+| [Private colors in triangle-free graph extensions](erdos-1013/README.md) | A necessary palette condition for one family of extensions in Erdős 1013(ii). The ratio question remains open. | Written · [Paper](erdos-1013/paper.pdf) | [Believed novel](../PRIOR-WORK.md#private-colors-in-triangle-free-graph-extensions) |
 
 ## Combinatorial games
 

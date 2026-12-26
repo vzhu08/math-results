@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\operatorname{ch}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Private colors in graph extensions]{Private colors force nearly full palettes\\in triangle-free graph extensions}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex investigated the
+construction, developed the proof and drafted the paper. A separate
+Codex session checked the argument.}
+\date{26 December 2026}
+\begin{abstract}
+Let $n$ be the least order of a triangle-free graph $G$ of chromatic
+number $k$. We study extensions formed by linking $G$ to a disjoint
+triangle-free graph through independent new vertices called shadows.
+Suppose the extension needs more than $k$ colors and has order $n+o(n)$.
+Outside a fixed vertex set inducing a graph of chromatic number $o(k)$,
+give a vertex $v$ its own color in any optimal coloring of $G$.
+Every legal assignment on the shadows adjacent to $v$ must use all
+but $o(\log k)$ of the other colors. A list-coloring argument in two
+stages reduces the final uncolored set to a union of three forbidden
+sets. The conclusion depends on no uniformity assumption on the
+shadow neighborhoods.
+\end{abstract}
+\maketitle
+
+\section{The extension problem}
+
+Write $h_3(k)$ for the least number of vertices in a triangle-free
+graph of chromatic number $k$. Erd\H{o}s asked whether
+\begin{equation}\label{eq:ratio}
+  \lim_{k\to\infty}\frac{h_3(k+1)}{h_3(k)}=1
+\end{equation}
+as a separate question from the asymptotic formula for $h_3(k)$
+\cite[item 6, pp.~98--99]{Erdos}. If one could start at order
+$n=h_3(k)$ and raise the chromatic number by adding $o(n)$ vertices
+while retaining triangle-freeness for every large $k$, then
+\eqref{eq:ratio} would follow. Indeed, deleting vertices one at a time
+allows one to attain chromatic number exactly $k+1$.
+
+All graphs are finite and simple. Take disjoint triangle-free graphs
+$G$ and $D$ of orders $n$ and $m$, with $\chi(G)=k$. Add $Q$ mutually
+nonadjacent vertices $x_1,\dots,x_Q$, called \emph{shadows}, with
+\[
+  N(x_i)=T_i\cup I_i,\qquad
+  T_i\subseteq V(G),\quad I_i\subseteq V(D),
+\]
+where both sets are independent in their respective graphs.
+There are no edges between $G$ and $D$. The resulting graph $H$ is
+triangle-free. The Mycielski construction \cite{Mycielski} takes one
+shadow for each open neighborhood in $G$ and uses a single vertex
+of $D$ adjacent to every shadow.
+
+For a proper coloring $f:V(G)\to[k]=\{1,\dots,k\}$, write $f(T)$ for
+the set of colors on $T$. A color is \emph{private} at $v$ if
+$f^{-1}(f(v))=\{v\}$. Put $J_v=\{i:v\in T_i\}$. A legal assignment
+at $v$ is a choice of $b_i\in[k]\setminus f(T_i)$ for every $i\in J_v$.
+This definition concerns only the base $G$.
+
+The earlier obstruction in \cite{Shared} treats open neighborhoods.
+It derives a linear cost under separate hypotheses on the omissions
+of colors from the sets $I_i$ and the multiplicities in assignments
+on the base. We use its private-color argument and sampling idea.
+Here we start directly from $\chi(H)>k$ and retain the locations of
+the forbidden colors in $D$. The conclusion is a necessary condition
+for arbitrary independent $T_i$.
+
+\begin{theorem}\label{thm:main}
+Consider any sequence of these extensions with $k\to\infty$,
+$n=h_3(k)$, $m,Q=o(n)$ and $\chi(H)>k$. Put
+\[
+  t=\max\left\{1,\left\lceil\frac{\sqrt{Q\log k}}{k}\right\rceil\right\},
+  \qquad E=\{v\in V(G):4|J_v|>kt\}.
+\]
+Then $t=o(\log k)$ and $\chi(G[E])=o(k)$. For all sufficiently large
+indices, for every $v\notin E$, every proper $k$-coloring of $G$
+with private color $p$ at $v$, and every legal assignment at $v$,
+\begin{equation}\label{eq:near}
+ \bigl|[k]\setminus(\{p\}\cup\{b_i:i\in J_v\})\bigr|<3t .
+\end{equation}
+\end{theorem}
+
+Every vertex admits a private coloring since $G-v$ is
+$(k-1)$-colorable by minimality. A legal assignment may fail to
+exist if an incident $T_i$ already sees every color. For open
+neighborhoods $T_i=N_G(w_i)$, one may always take $b_i=f(w_i)$.
+In that case the selected centers adjacent to $v$ must display all but
+$o(\log k)$ of the other colors in \emph{every} private coloring.
+The set $E$ is fixed before choosing the coloring or the assignment.
+Its cardinality need not be controlled by the stated bound on
+its chromatic number.
+
+\section{A list-coloring lemma}
+
+Say a graph is $s$-choosable if it admits a proper coloring from any
+assignment of lists of at least $s$ colors to its vertices. Write
+$\ch(D)$ for the least such $s$. We use disjoint pools of colors so
+that edges between successive sets of colored vertices cause no
+conflicts.
+
+\begin{lemma}\label{lem:pools}
+Let $D$ be an $s$-choosable graph of order $m$ and let $A,B,C$ be
+pairwise disjoint sets of colors of sizes $a,a,3t$, respectively.
+For each $i\in A\cup B$ the color $i$ is forbidden on a set $F_i$,
+where $\chi(D[F_i])\le t$. There are no restrictions on $C$.
+Let $a,s,t,g,u$ be positive integers, and put $h=gt$. If
+\begin{equation}\label{eq:thresholds}
+ m(s-1)^g<a^g,\qquad m(h-1)^u<h^u,\qquad m(u-1)^3<a^3,
+\end{equation}
+then $D$ has a proper coloring from $A\cup B\cup C$ respecting
+all the prohibitions.
+\end{lemma}
+
+\begin{proof}
+Color the vertices having at least $s$ available colors in $A$ from
+these lists. Choosability passes to induced subgraphs, since one can
+provide arbitrary lists on the other vertices and then restrict the
+coloring.
+
+Each vertex of the remaining set $X$ has at most $s-1$ available
+colors in $A$. Draw $g$ independent uniform colors from $A$ with
+replacement. For each $x\in X$, the probability that none of the
+corresponding forbidden sets contains it is at most $((s-1)/a)^g$.
+The first inequality of \eqref{eq:thresholds} gives a choice covering
+$X$. Assign each vertex to the first selected set containing it.
+Since every such set induces a $t$-colorable graph, $X$ partitions
+into $h$ independent classes, allowing empty classes.
+
+We claim $D[X]$ is $u$-choosable. Trim arbitrary lists to $u$ colors
+and assign every distinct color in their union independently and
+uniformly to one of the $h$ classes. The probability that a vertex has
+no listed color assigned to its class is $(1-1/h)^u$. The second
+inequality of \eqref{eq:thresholds} allows every vertex to choose
+a listed color assigned to its class. The coloring is proper because
+a color is assigned to only one independent class.
+
+Now color the vertices of $X$ having at least $u$ available colors in
+$B$ from those lists. Each remaining vertex has at most $u-1$ choices
+in $B$. The last inequality of \eqref{eq:thresholds} gives three
+colors of $B$ whose forbidden sets cover the remaining vertices,
+by the first sampling argument. Again assign each vertex to its
+first covering set. Color the resulting three parts with disjoint
+blocks of $t$ colors from $C$.
+\end{proof}
+
+\section{From shadow assignments to lists}
+
+The utility of a private color $p$ is that every shadow outside $J_v$
+can take $p$. If we avoid $p$ throughout $D$, we have to account
+only for the shadows indexed by $J_v$.
+
+\begin{proposition}\label{prop:finite}
+Let $H$ be an extension as above. Assume $k\ge12t+4$ and suppose
+$D$ is $s$-choosable with \eqref{eq:thresholds} holding for positive
+integers $s,t,g,u$, $a=\lfloor k/4\rfloor$ and $h=gt$.
+Let $f$ be a proper $k$-coloring of $G$ with private color $p$ at
+$v$, where $4|J_v|\le kt$. If a legal assignment at $v$ omits at
+least $3t$ colors other than $p$, then $f$ and that assignment
+extend to a proper $k$-coloring of $H$.
+\end{proposition}
+\begin{proof}
+Color $x_i$ by $b_i$ for $i\in J_v$ and by $p$ otherwise.
+For each $c\ne p$, the forbidden set on $D$ is exactly
+\[
+  F_c=\bigcup_{\substack{i\in J_v\\ b_i=c}} I_i .
+\]
+At most $\lfloor k/4\rfloor$ colors occur more than $t$ times on the
+shadows indexed by $J_v$. Set aside $3t$ unused colors other than
+$p$ for $C$. There remain at least
+\[
+ k-1-\lfloor k/4\rfloor-3t\ \ge\ 2\lfloor k/4\rfloor
+\]
+colors other than $p$ used at most $t$ times. Choose disjoint pools
+$A,B$ of size $a$ from these colors. For each color in these pools
+the set $F_c$ is a union of at most $t$ independent sets and hence
+induces a $t$-colorable graph. Lemma~\ref{lem:pools} finishes the
+coloring without using $p$ on $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use the order estimates
+\begin{equation}\label{eq:size}
+ h_3(k)=\Theta(k^2\log k),\qquad
+ \ch(D)=O\left(\sqrt{m/\log m}\right)\quad(m\to\infty).
+\end{equation}
+Davies and Illingworth \cite[Theorems 1 and 2]{DI} give the lower
+bound on $h_3$ and the list bound. For the upper bound on $h_3$ take
+$N=\lceil10 k^2\log k\rceil$. By \cite[Theorem 1.3]{HHKP} there
+is, for large $k$, a triangle-free graph of order $N$ with independence
+number less than $\tfrac32\sqrt{N\log N}$. Its chromatic number is at
+least $N$ divided by its independence number, hence greater than $k$.
+Delete vertices to reach $k$.
+
+Take $s=\max\{1,\ch(D)\}$. If $m\le\sqrt k$ the trivial bound gives
+$s=o(k)$, and otherwise $\log m\ge\tfrac12\log k$, so
+\eqref{eq:size} and $m=o(n)$ give the same conclusion. Since
+$Q=o(k^2\log k)$, we have $t=o(\log k)$ and $Q/(k^2t)\to0$.
+Take
+\[
+  a=\lfloor k/4\rfloor,\qquad g=\lceil10\log k\rceil,\qquad
+  h=gt,\qquad u=\lceil10h\log k\rceil.
+\]
+Eventually $(s-1)/a\le1/2$, $(1-1/h)^u\le k^{-10}$ and
+$u=O((\log k)^3)$. The three left sides of \eqref{eq:thresholds}
+divided by their respective right sides are bounded by
+\[
+ m2^{-g},\qquad mk^{-10},\qquad O\bigl((\log k)^{10}/k\bigr),
+\]
+all tending to zero. Thus Proposition~\ref{prop:finite} and
+$\chi(H)>k$ imply \eqref{eq:near} at every $v\notin E$.
+
+It remains to estimate $\chi(G[E])$. If $Q=0$ the set is empty.
+Otherwise fix $\epsilon>0$ and make $j=\lceil\epsilon k\rceil$
+independent uniform draws from the indexed sets $T_i$ with replacement.
+Since $|J_v|>kt/4$ on $E$, the expected number of vertices in $E$
+missed by all draws is at most
+\[
+  n\exp\bigl(-jkt/(4Q)\bigr)=o(n).
+\]
+Some choice leaves $o(n)$ vertices. Their induced graph has chromatic
+number $o(k)$ by \eqref{eq:size}, since needing at least $\delta k$
+colors for fixed $\delta>0$ would require $\Omega(k^2\log k)$ vertices.
+The covered vertices require at most $j$ colors. Consequently
+$\limsup\chi(G[E])/k\le\epsilon$ for every $\epsilon>0$.
+\end{proof}
+
+Theorem~\ref{thm:main} does not give an unconditional linear cost.
+For the ratio problem, the outstanding issue is whether a small
+extension can force such nearly full palettes simultaneously, or
+can already rule out each assignment through a rainbow independent
+set. Extensions using direct edges between $G$ and $D$ also remain
+outside the argument. Equation~\eqref{eq:ratio} remains open.
+
+\begin{thebibliography}{9}
+\bibitem{DI} E.~Davies and F.~Illingworth,
+The $\chi$-Ramsey problem for triangle-free graphs,
+\emph{SIAM J. Discrete Math.} \textbf{36} (2022), 1124--1134.
+\href{https://arxiv.org/abs/2107.12288}{arXiv:2107.12288}.
+\bibitem{Erdos} P.~Erd\H{o}s,
+Some unsolved problems in graph theory and combinatorial analysis,
+in \emph{Combinatorial Mathematics and its Applications}
+(Proc. Conf., Oxford, 1969), Academic Press, London, 1971, 97--109.
+\href{https://www.renyi.hu/~p_erdos/1971-25.pdf}{Original paper}.
+\bibitem{HHKP} Z.~Hefty, P.~Horn, D.~King and F.~Pfender,
+Improving $R(3,k)$ in just two bites, 2026,
+\href{https://arxiv.org/abs/2510.19718v3}{arXiv:2510.19718v3}.
+\bibitem{Mycielski} J.~Mycielski, Sur le coloriage des graphs,
+\emph{Colloq. Math.} \textbf{3} (1955), 161--162.
+\href{https://doi.org/10.4064/cm-3-2-161-162}{doi:10.4064/cm-3-2-161-162}.
+\bibitem{Shared} 1337isnot1337/solved-conjectures contributors,
+\emph{A linear cost obstruction for shared neighborhood tests},
+12 December 2026, research note,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/0f868dec4ca00983b8f27dfd0e8bf078100a7809/research/erdos-1013-chromatic-ratio/plateaus/README.md}{revision 0f868dec4},
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1368}{issue 1368}.
+\end{thebibliography}
+\end{document}
