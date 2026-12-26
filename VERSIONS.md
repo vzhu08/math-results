@@ -1,5 +1,9 @@
 # Versions and citation
 
+- 25 December 2026 · [Marked interval walks, version 1](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/cigler-intervals/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/cigler-intervals/paper.tex) · [Current note](results/cigler-intervals/README.md). Written interpretation and Lean-verified recurrence equivalence.
+
+- 25 December 2026 · [Sulanke's two-mark bijection, version 1](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/sulanke-two-marks/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/sulanke-two-marks/paper.tex) · [Current note](results/sulanke-two-marks/README.md). Written dimension-two proof of the known recurrence.
+
 - 25 December 2026 · [Recovered finite elements on graded meshes, version 1](https://github.com/vzhu08/math-results/blob/eef260d34592436cb6b9b766899438299aa71fd2/results/rfem/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/eef260d34592436cb6b9b766899438299aa71fd2/results/rfem/paper.tex) · [Current note](results/rfem/README.md). Written quasiuniform rates and a sharp graded energy bound.
 
 - 25 December 2026 · [Distinct squares in a strip, version 1](https://github.com/vzhu08/math-results/blob/17106e908d2f86b58367559452ce4a0db2a5d54d/results/square-stacks/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/17106e908d2f86b58367559452ce4a0db2a5d54d/results/square-stacks/paper.tex) · [Current note](results/square-stacks/README.md). Written analysis and reproducible exhaustive checks for all 61 listed widths.
