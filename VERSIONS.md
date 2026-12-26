@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 25 December 2026 · [Entropy loss under projected translation, version 1](https://github.com/vzhu08/math-results/blob/573cf2437b98deeea3e439d1babe5db3691011dd/results/sldg-entropy/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/573cf2437b98deeea3e439d1babe5db3691011dd/results/sldg-entropy/paper.tex) · [Verification](results/sldg-entropy/lean/README.md) · [Current note](results/sldg-entropy/README.md). Three checked results share the article.
+
 - 25 December 2026 · [Joint diagonalization by complex similarity, version 1](https://github.com/vzhu08/math-results/blob/21aa1ba0ca800a2f72fdb5ad8e8f67dedfdfbff5/results/joint_similarity/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/21aa1ba0ca800a2f72fdb5ad8e8f67dedfdfbff5/results/joint_similarity/paper.tex) · [Current note](results/joint_similarity/README.md). Written additive approximation and an explicit irreducible mesh.
 
 - 25 December 2026 · [Weighted primitive inequality, version 1](https://github.com/vzhu08/math-results/blob/18507250287de764aad7cc4e798aa3b7f780579f/results/weighted-primitive/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/18507250287de764aad7cc4e798aa3b7f780579f/results/weighted-primitive/paper.tex) · [Current note](results/weighted-primitive/README.md). Written sharp bound, equality cases, and optimal squared-distance estimate.
