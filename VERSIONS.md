@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 26 December 2026 · [An entire homoclinic orbit at a hyperbolic equilibrium, version 1](https://github.com/vzhu08/math-results/blob/c39cfab37f72e18969a54a21ff5e98623ed859c8/results/entire-homoclinic/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c39cfab37f72e18969a54a21ff5e98623ed859c8/results/entire-homoclinic/paper.tex) · [Current note](results/entire-homoclinic/README.md). Written 44-dimensional existence construction with exact checks of local identities and estimates.
+
 - 26 December 2026 · [A relative upper bound for a dyadic series, version 1](https://github.com/vzhu08/math-results/blob/cf1494156a9727f35aaff103cdf6c8baea218a3e/results/dyadic-series/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cf1494156a9727f35aaff103cdf6c8baea218a3e/results/dyadic-series/paper.tex) · [Current note](results/dyadic-series/README.md). Uniform relative upper bound with an explicit term limit and the coefficient-recurrence obstruction.
 
 - 26 December 2026 · [Summable trial steps for BFGS on the unit ball, version 1](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/unit-ball-bfgs/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/unit-ball-bfgs/paper.tex) · [Current note](results/unit-ball-bfgs/README.md). Written summability bound and dimension-one equality.
