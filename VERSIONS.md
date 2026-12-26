@@ -1,5 +1,9 @@
 # Versions and citation
 
+- 26 December 2026 · [An improved one-sided error bound for the randomized cross-validation classifier, version 1](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/kfold-risk/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/kfold-risk/paper.tex) · [Current note](results/kfold-risk/README.md).
+
+- 26 December 2026 · [An exact distribution for pure equilibria in three-player games by counting column types, version 1](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/three-player-nash/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/three-player-nash/paper.tex) · [Current note](results/three-player-nash/README.md).
+
 - 26 December 2026 · [Strict bounds for the Stanley partition difference, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/stanley-partition-bounds/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/stanley-partition-bounds/paper.tex) · [Current note](results/stanley-partition-bounds/README.md).
 
 - 26 December 2026 · [A finite-state rule for Wythoff value one, version 1](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b682b2cd11581fbffe1eb2231ad304099668a8a7/results/wythoff-value-one/paper.tex) · [Current note](results/wythoff-value-one/README.md).
