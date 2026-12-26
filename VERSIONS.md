@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 26 December 2026 · [A relative upper bound for a dyadic series, version 1](https://github.com/vzhu08/math-results/blob/cf1494156a9727f35aaff103cdf6c8baea218a3e/results/dyadic-series/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cf1494156a9727f35aaff103cdf6c8baea218a3e/results/dyadic-series/paper.tex) · [Current note](results/dyadic-series/README.md). Uniform relative upper bound with an explicit term limit and the coefficient-recurrence obstruction.
+
 - 26 December 2026 · [Summable trial steps for BFGS on the unit ball, version 1](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/unit-ball-bfgs/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/unit-ball-bfgs/paper.tex) · [Current note](results/unit-ball-bfgs/README.md). Written summability bound and dimension-one equality.
 
 - 26 December 2026 · [Dissecting two copies of a polyomino, version 1](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/polyomino-doubling/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/polyomino-doubling/paper.tex) · [Current note](results/polyomino-doubling/README.md). Written and computational upper bounds.
