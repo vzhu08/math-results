@@ -1,0 +1,150 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\av}{\operatorname{av}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[A one-sided bound for cross-validation]{An improved one-sided error bound for the randomized cross-validation classifier}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI Codex agents identified the question, developed the argument, performed the numerical checks and prepared this manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+For binary classification with equally sized folds we give an upper confidence bound on the error of the predictor that draws uniformly among the fitted classifiers for each new example. The bound uses the individual validation error counts. It is never larger than the clipped one-sided Hoeffding bound of Blum, Kalai and Langford, and is strictly smaller wherever their unclipped bound is at most one. The result holds at finite sample sizes for arbitrary measurable training rules. A separate comparison illustrates the tradeoff with simultaneous binomial intervals.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+
+Langford \cite{Langford} asked for a predictor derived from the classifiers fitted in cross-validation and an improved error bound under independent identically distributed sampling. We use the randomized predictor in \cite{BKL}. The comparison throughout the theorem is with the one-sided bound of \cite[Theorem~3]{BKL}. This is a comparison of confidence bounds for the \emph{same} predictor. No claim about a predictor refitted on the entire sample is intended.
+
+Let $K,n$ be positive integers. Let $S=(Z_{ij})_{1\le i\le K,1\le j\le n}$ consist of $Kn$ independent draws from a distribution $\mu$ on $\mathcal X\times\{0,1\}$, with $Z_{ij}=(A_{ij},Y_{ij})$. Row $i$ is fold $i$. Thus a fixed partition, or an independent random choice of partition after conditioning on it, is allowed.
+
+For each $i$, write $h_i(S,x)$ for a binary prediction measurable jointly in the sample and test feature. It may use every row of $S$ except row $i$. The fitting rules need not be identical. Define
+\[
+ X_i=\sum_{j=1}^n \mathbf 1\{h_i(S,A_{ij})\ne Y_{ij}\},\qquad
+ p_i=\int \mathbf 1\{h_i(S,x)\ne y\}\,d\mu(x,y).
+\]
+Use $\av_i$ for the equally weighted average over the $K$ folds. At each prediction choose $I$ independently and uniformly on $\{1,\ldots,K\}$ and return $h_I(S,x)$. Given $S$, the test risk of this predictor is
+\[
+ P=\av_i p_i .
+\]
+Write $\widehat P=\av_i X_i/n$ for its cross-validation estimate. The random choice of classifier is included in $P$. The confidence level below is over the training sample. Independent training randomness may also be allowed by fixing all seeds, applying the result and integrating.
+
+\section{Bound and proof}
+
+Fix $0<\delta<1$. Set
+\[
+ r=\sqrt{\frac{\log(1/\delta)}{2n}},\qquad s=4r,\qquad a=1-e^{-s}.
+\]
+The one-sided Hoeffding upper bound from \cite[Theorem~3]{BKL}, before clipping to one, is $B=\widehat P+r$. Form the observable quantities
+\begin{equation}\label{eq:upper}
+ W=\av_i\exp\!\left(-\frac{s X_i}{n+1}\right),\qquad
+ U=\min\left\{1,\frac{1-(\delta W^{n+1})^{1/n}}{a}\right\}.
+\end{equation}
+
+\begin{theorem}\label{main}
+For every distribution and training procedure as above,
+\[
+ \Pp\{P\le U\}\ge 1-\delta.
+\]
+For every sample, $U\le\min\{1,B\}$, with $U<B$ whenever $B\le1$.
+\end{theorem}
+
+\begin{proof}
+Given the sample outside fold $i$, the error count in that fold has the binomial law with parameters $n$ and $p_i$. Consequently
+\[
+ \E\!\left[e^{-s X_i}\mid S_{-i}\right]=(1-p_i+p_i e^{-s})^n
+       =(1-a p_i)^n ,
+\]
+where $S_{-i}$ denotes all rows other than $i$. This identity holds by integration over that row, including when $p_i=0$ or $1$. In particular
+\[
+ Q_i=1-a p_i\ge e^{-s}>0,\qquad
+ E_i=\frac{e^{-sX_i}}{Q_i^n},\qquad
+ \E E_i=1 .
+\]
+Linearity of expectation and Markov's inequality give $\av_i E_i\le1/\delta$ with probability at least $1-\delta$. No independence across the $E_i$ is required.
+
+Apply H\"older's inequality to the uniform measure on the fold indices, with conjugate exponents $n+1$ and $(n+1)/n$. It gives
+\[
+ W=\av_i E_i^{1/(n+1)}Q_i^{n/(n+1)}
+ \le (\av_i E_i)^{1/(n+1)}(1-aP)^{n/(n+1)}.
+\]
+On the displayed probability event this yields
+$(\delta W^{n+1})^{1/n}\le 1-aP$. Since $P\le 1$ and $a>0$, we obtain the first claim.
+
+For the samplewise comparison put $d=(\delta W^{n+1})^{1/n}$. By convexity of the exponential function,
+\begin{equation}\label{eq:jensen}
+ d\ge \exp\!\left(-s\widehat P-\frac{\log(1/\delta)}{n}\right)
+     =\exp(-sB+s^2/8).
+\end{equation}
+Indeed $sr=4r^2$ and $\log(1/\delta)/n=2r^2=s^2/8$.
+
+For $0\le p\le1$ define $g(t)=\log(1-p+p e^{-t})$. Then
+$g(0)=0$, $g'(0)=-p$ and
+\[
+ g''(t)=v(t)(1-v(t)),\qquad v(t)=\frac{p e^{-t}}{1-p+p e^{-t}}.
+\]
+This second derivative is bounded by $1/4$. For $0<p<1$ the function $v$ is strictly decreasing, so equality can hold at most once. At $p=0,1$ the second derivative vanishes. Integrating twice and using $s>0$ gives the strict Bernoulli inequality
+\[
+ \log(1-ap)<-sp+s^2/8.
+\]
+If $B\le1$, take $p=B$ and use \eqref{eq:jensen}. We find $1-aB<d$, so $(1-d)/a<B$. If $B>1$, the desired comparison follows by clipping.
+\end{proof}
+
+
+\section{What the individual counts contribute}
+
+Replacing $W$ by its Jensen lower bound yields the computable, generally weaker upper bound
+\[
+ U_{\rm mean}=\min\left\{1,\frac{1-\delta^{1/n}e^{-s\widehat P}}{1-e^{-s}}\right\}.
+\]
+This quantity depends only on the average error. With that average fixed, distinct fold counts give strict inequality in \eqref{eq:jensen}. Thus $U<U_{\rm mean}$ whenever $U_{\rm mean}<1$ and the counts are not all equal. This gain comes from retaining the observed variation among the counts. It does not require an estimate of covariance between fold errors. The parameter $s$ is fixed by $n$ and $\delta$ before seeing the data. The proof provides no permission to optimize it after seeing the sample.
+
+When all folds give the same count, the bound reduces to $U_{\rm mean}$. The theorem does not promise the accuracy of $Kn$ independent tests. For instance, in Langford's parity example \cite{Langford} with $n=1$ and fair binary labels, every training rule predicts the parity of the remaining labels. All validation errors are the same random bit. The true risk is $1/2$.
+
+\section{Numerical checks}
+
+For a second comparator, let $b_j$ be the one-sided binomial upper endpoint at error probability $\delta/K$ with $j$ errors out of $n$. For $j<n$ it solves
+\[
+ \sum_{\ell=0}^j\binom n\ell b_j^\ell(1-b_j)^{n-\ell}=\delta/K,
+ \qquad b_n=1 .
+\]
+Use $U_{\rm bin}=\av_i b_{X_i}$. Conditional binomial validity followed by the union bound gives simultaneous coverage, so $U_{\rm bin}$ bounds $P$ at confidence $1-\delta$. This is the randomized-predictor step of the resampling method in \cite[p.~3]{KL}, with all the error budget used on those intervals and no final derandomization.
+
+\begin{table}[ht]
+\centering
+\caption{Upper bounds at $K=10$, $n=100$, $\delta=0.05$. Each error pair occurs five times.}\label{numbers}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Pair of counts & $U$ & $U_{\rm mean}$ & $\min(1,B)$ & $U_{\rm bin}$ \\
+\midrule
+$(50,50)$ & 0.62058 & 0.62058 & 0.62239 & 0.63114\\
+$(20,80)$ & 0.59958 & 0.62058 & 0.62239 & 0.60641\\
+$(10,90)$ & 0.58320 & 0.62058 & 0.62239 & 0.58188\\
+$(0,100)$ & 0.56207 & 0.62058 & 0.62239 & 0.52580\\
+$(0,0)$ & 0.07624 & 0.07624 & 0.12239 & 0.05160\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first four rows of Table~\ref{numbers} have the same average. They also show that neither $U$ nor $U_{\rm bin}$ dominates the other. Taking their minimum at the same confidence level would require further justification.
+
+We checked small examples on a constant feature space, allowing a different arbitrary truth table in every fold. With two folds of size two each classifier sees two ordered labels and has $16$ possible tables. With three folds of size one there are again $16$ tables per classifier. We enumerated the resulting 256 and 4096 tuples of rules, respectively. The label probabilities were
+$u/20$ for $u\in\{1,3,7,10,13,17,19\}$ and the failure levels were
+$0.01,0.05,0.10,0.25,0.50,0.75,0.90$.
+All $213\,248$ checks satisfied the required coverage. Sample masses were computed as integer numerators over $20^{Kn}$. Threshold comparisons used 50 and 90 decimal digits and agreed at both precisions. These checks are numerical illustrations of Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{BKL} A. Blum, A. Kalai and J. Langford, \emph{Beating the hold-out: Bounds for $k$-fold and progressive cross-validation}, \href{https://home.ttic.edu/~avrim/Papers/kfold.pdf}{COLT 1999}, 203--208.
+\bibitem{KL} M. K\"a\"ari\"ainen and J. Langford, \emph{A comparison of tight generalization error bounds}, \href{https://icml.cc/Conferences/2005/proceedings/papers/052_Comparison_KaeaeriaeinenLangford.pdf}{ICML 2005}.
+\bibitem{Langford} J. Langford, \emph{The cross validation problem}, \href{https://doi.org/10.1007/11503415_47}{COLT 2005}. See also the author's \href{https://hunch.net/?p=29}{discussion}.
+\end{thebibliography}
+\end{document}

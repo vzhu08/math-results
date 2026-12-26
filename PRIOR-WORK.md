@@ -1244,6 +1244,18 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Randomized Cross Validation Risk
+
+**Screened** · 2026-12-26 · [Result](results/kfold-risk/README.md)
+
+[Langford, Sections 2 and 3](https://doi.org/10.1007/11503415_47) asks for this type of bound. [Blum, Kalai and Langford, Theorem 3](https://doi.org/10.1145/307400.307439) supplies the one-sided comparison on the same predictor. [Kääriäinen and Langford, p. 3](https://icml.cc/Conferences/2005/proceedings/papers/052_Comparison_KaeaeriaeinenLangford.pdf#page=3) give the separate simultaneous binomial approach. [Kumar et al.](https://theory.stanford.edu/~sergei/papers/ics11-cv.pdf) analyze stability and variance. The 26 December searches did not locate this exact pointwise bound in the sources checked. We reserve judgment on priority and novelty.
+
+### Three Player Pure Equilibrium Distribution
+
+**Screened** · 2026-12-26 · [Result](results/three-player-nash/README.md)
+
+The computational question is [Zeilberger's April 27 exercise](https://sites.math.rutgers.edu/~zeilberg/math640_20.html) and the baseline is the [C26 program](https://sites.math.rutgers.edu/~zeilberg/EM20/C26.txt). [Stanford (1995)](https://doi.org/10.1006/game.1995.1019) already gives a general distribution formula. [Falcón, Table 3](https://arxiv.org/abs/1107.3248) and [Falcón and Stones, Section 7](https://arxiv.org/abs/1908.10610) supply prior enumeration, including the order-four totals and the covered rectangular counts. [Briand, Theorem 3 and Proposition 4](https://arxiv.org/abs/2607.05214v2) gives an earlier rook polynomial formula. The 26 December comparison is limited to the stated algorithm and the C26 baseline. We reserve judgment on priority and novelty.
+
 ### stanley partition bounds
 
 **Screened** · 2026-12-26 · [Result](results/stanley-partition-bounds/README.md)

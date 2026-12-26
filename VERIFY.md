@@ -1,5 +1,13 @@
 # Checking the results
 
+## An improved one-sided error bound for the randomized cross-validation classifier
+
+The [written paper](results/kfold-risk/paper.pdf) gives the argument. The [result page](results/kfold-risk/README.md) records the scope and statement-only Lean check.
+
+## An exact distribution for pure equilibria in three-player games by counting column types
+
+The [written paper](results/three-player-nash/paper.pdf) gives the argument. The [result page](results/three-player-nash/README.md) records the scope and statement-only Lean check.
+
 ## Strict bounds for the Stanley partition difference
 
 The [written paper](results/stanley-partition-bounds/paper.pdf) describes the argument and the [result page](results/stanley-partition-bounds/README.md) gives its verification scope and reproduction files.
