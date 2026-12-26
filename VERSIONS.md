@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 26 December 2026 · [Strict spectral gaps for the uniform spline Laplacian, version 1](https://github.com/vzhu08/math-results/blob/c3db2448a9db41088bb2c78ffbc529344b44e5c8/results/spline-spectral-gaps/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c3db2448a9db41088bb2c78ffbc529344b44e5c8/results/spline-spectral-gaps/paper.tex) · [Current note](results/spline-spectral-gaps/README.md). Written strict global separation of adjacent generalized symbol branches at all degrees and admissible continuities.
+
 - 26 December 2026 · [Signs in multiple Hermite quadrature, version 1](https://github.com/vzhu08/math-results/blob/5dd2196182bf32e743f6de07fea33df08cf6c6ea/results/hermite-signs/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/5dd2196182bf32e743f6de07fea33df08cf6c6ea/results/hermite-signs/paper.tex) · [Current note](results/hermite-signs/README.md). Written first-rule signs at the critical threshold and a sufficient general leftmost-center criterion.
 
 - 26 December 2026 · [Three cycle counts under opposite shifts, version 1](https://github.com/vzhu08/math-results/blob/52e54a2e73ecc7e7344628c1adb3f31989b16ba9/results/shifted-cycles/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/52e54a2e73ecc7e7344628c1adb3f31989b16ba9/results/shifted-cycles/paper.tex) · [Current note](results/shifted-cycles/README.md). Written histogram and trace–determinant formulas.
