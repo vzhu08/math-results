@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 26 December 2026 · [Two logarithm sums of Piezas, version 1](https://github.com/vzhu08/math-results/blob/9fc43987cbaa2939a0f014e161abe471d26b4710/results/piezas-sums/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/9fc43987cbaa2939a0f014e161abe471d26b4710/results/piezas-sums/paper.tex) · [Current note](results/piezas-sums/README.md). Written derivation of the two all-degree identities.
+
 - 26 December 2026 · [Negative discrete Green values in three dimensions, version 1](https://github.com/vzhu08/math-results/blob/6bdeaad76f36b364f5b05485f4b092fefe8acbee/results/green3d/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/6bdeaad76f36b364f5b05485f4b092fefe8acbee/results/green3d/paper.tex) · [Current note](results/green3d/README.md). Written persistence results on two families of strictly Delaunay meshes.
 
 - 26 December 2026 · [Private colors in triangle-free graph extensions, version 1](https://github.com/vzhu08/math-results/blob/6f841a00f5efa9ace3166c76638b78ece73fe409/results/erdos-1013/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/6f841a00f5efa9ace3166c76638b78ece73fe409/results/erdos-1013/paper.tex) · [Current note](results/erdos-1013/README.md). Written necessary condition for one graph-extension family.
