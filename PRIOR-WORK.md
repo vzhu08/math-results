@@ -1199,6 +1199,18 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Marked interval walks
+
+**Screened** · 2026-12-25 · [Result](results/cigler-intervals/README.md)
+
+[Cigler's edit](https://mathoverflow.net/questions/49878) gives Bernoulli formulas and asks for another natural occurrence. [Aigner matrices](https://arxiv.org/abs/1103.2610) provide related Catalan and Motzkin constructions. The paper treats the signed binomial inverse with marked intervals. Priority for this interpretation remains open.
+
+### Two marks for Sulanke's recurrence
+
+**Screened** · 2026-12-25 · [Result](results/sulanke-two-marks/README.md)
+
+[Sulanke](https://doi.org/10.37236/1807) proves equation (10) algebraically. The [cycle lemma](https://doi.org/10.1215/S0012-7094-47-01423-3) is classical. [Fixed-shape symmetries](https://arxiv.org/abs/2501.07573) and [marked-valley enumeration](https://isitsolved.com/journal/7edb458c647b) treat different constructions. The contribution is the dimension-two bijection.
+
 ### Soifer's six class
 
 **Screened** · 2026-12-16 · [Membership criterion](results/soifer/README.md) · [Polygon decision](results/soifer/POLYGONS.md)

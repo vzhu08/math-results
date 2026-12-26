@@ -1,5 +1,13 @@
 # Checking the results
 
+## Marked intervals and a binomial inverse
+
+The [Lean package](results/cigler-intervals/lean/README.md) verifies the all-index inverse-column equivalence. The [paper](results/cigler-intervals/paper.pdf) gives the counting interpretation.
+
+## Two marks for Sulanke's recurrence
+
+The [written paper](results/sulanke-two-marks/paper.pdf) gives both inverse maps. The [checker](results/sulanke-two-marks/check.py) runs the finite enumeration.
+
 ## Mesh grading in recovered finite elements
 
 The [written paper](results/rfem/paper.pdf) gives the recovery estimates and graded lower bound. Run the [Python check](results/rfem/check.py) for the exact mesh identities in the finite examples.

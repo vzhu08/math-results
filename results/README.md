@@ -13,6 +13,8 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
 | [Hyperpfaffian minors](hyperpfaffian-duality/README.md) | **Aboud, Belbachir and Luque, Conjecture 4.4.** A negative term at eight families and blocks of size two refutes the proposed square identity. | [Partial Lean](hyperpfaffian-duality/AstraLive/Solution.lean) · [Checks](hyperpfaffian-duality/check.py) · [Paper](hyperpfaffian-duality/paper.pdf) | [Believed novel](../PRIOR-WORK.md#complementary-hyperpfaffian-minors) |
+| [Marked intervals and a binomial inverse](cigler-intervals/README.md) | A marked-interval walk counts the normalized first inverse column for all indices. | [Lean recurrence](cigler-intervals/lean/README.md) · [Paper](cigler-intervals/paper.pdf) | [Screened](../PRIOR-WORK.md#marked-interval-walks) |
+| [A two-mark bijection for Sulanke's recurrence](sulanke-two-marks/README.md) | A cycle-cut bijection proves the known recurrence in dimension two for all admissible indices. | Written · [Paper](sulanke-two-marks/paper.pdf) · [Checks](sulanke-two-marks/check.py) | [Screened](../PRIOR-WORK.md#two-marks-for-sulankes-recurrence) |
 
 ## Graph theory
 
