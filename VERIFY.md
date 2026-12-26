@@ -1,5 +1,9 @@
 # Checking the results
 
+## Real column selection versus volume sampling
+
+The [written paper](results/volume-gap/paper.pdf) gives both selection bounds and their attainment conditions. The [Python checker](results/volume-gap/check.py) checks the finite examples and original trace objective in exact arithmetic.
+
 ## Marked intervals and a binomial inverse
 
 The [Lean package](results/cigler-intervals/lean/README.md) verifies the all-index inverse-column equivalence. The [paper](results/cigler-intervals/paper.pdf) gives the counting interpretation.
