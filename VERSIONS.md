@@ -1,5 +1,9 @@
 # Versions and citation
 
+- 26 December 2026 · [Summable trial steps for BFGS on the unit ball, version 1](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/unit-ball-bfgs/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/unit-ball-bfgs/paper.tex) · [Current note](results/unit-ball-bfgs/README.md). Written summability bound and dimension-one equality.
+
+- 26 December 2026 · [Dissecting two copies of a polyomino, version 1](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/polyomino-doubling/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/cc0ab2b52fd4b6d07b50832bbabc7deb7a6f9dfc/results/polyomino-doubling/paper.tex) · [Current note](results/polyomino-doubling/README.md). Written and computational upper bounds.
+
 - 26 December 2026 · [Counting the Sylvester–Lipschitz numbers, version 1](https://github.com/vzhu08/math-results/blob/91f5261e39184ddc36f39ce43931b9b8e9672f1f/results/sylvester-lipschitz/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/91f5261e39184ddc36f39ce43931b9b8e9672f1f/results/sylvester-lipschitz/paper.tex) · [Current note](results/sylvester-lipschitz/README.md). Written all-integer interpretation by increasing trees and closed walks, with the exact sign and even-parameter correction.
 
 - 26 December 2026 · [Strict spectral gaps for the uniform spline Laplacian, version 1](https://github.com/vzhu08/math-results/blob/c3db2448a9db41088bb2c78ffbc529344b44e5c8/results/spline-spectral-gaps/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c3db2448a9db41088bb2c78ffbc529344b44e5c8/results/spline-spectral-gaps/paper.tex) · [Current note](results/spline-spectral-gaps/README.md). Written strict global separation of adjacent generalized symbol branches at all degrees and admissible continuities.
