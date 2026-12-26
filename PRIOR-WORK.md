@@ -24,6 +24,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Austin and Trefethen](https://arxiv.org/abs/1612.04018v1) ask about continuous functions. [Yu and Townsend, Theorem 4.2](https://arxiv.org/pdf/2202.04722v1#page=12) cover perturbations below one quarter of a spacing. [Chen, Lin and Zhang](https://arxiv.org/pdf/2608.21960v4#page=7) give a separate regularity-dependent estimate. The spectral mass formula is credited to [Golinskii and Kudryavtsev](https://arxiv.org/pdf/0705.4353). We believe the full range for continuous-function quadrature, the stated mean weight bound, and its matching leading growth are new at this scope.
 
+### Signs in multiple Hermite quadrature
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/hermite-signs/README.md)
+
+[Van Assche and Vuerinckx, Theorem 5.4](https://arxiv.org/pdf/1812.01446v1#page=11) prove the first-rule signs at large separation and conjecture the critical range. [Lubinsky and Van Assche](https://arxiv.org/abs/1603.06069) give a related result for disjoint supports. [Golub–Welsch matrix methods](https://doi.org/10.1007/s11075-024-01767-2) compute simultaneous rules. The contribution is a finite-order sign theorem throughout the conjectured range, including the endpoint, and a general sufficient first-gap condition for the leftmost center.
+
 ### Private colors in triangle-free graph extensions
 
 **Believed novel** · 2026-12-26 · Moderate confidence · [Result](results/erdos-1013/README.md)

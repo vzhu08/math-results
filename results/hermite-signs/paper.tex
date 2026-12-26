@@ -1,0 +1,365 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,tikz}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\T}{\mathcal T}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Signs in multiple Hermite quadrature]{Signs in multiple Hermite quadrature}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified
+the question, developed and reviewed the argument, implemented the
+checks and prepared the manuscript.}
+\date{December 25, 2026}
+\begin{abstract}
+We prove the conjecture of Van Assche and Vuerinckx on the signs of the
+first simultaneous quadrature rule for three Gaussian measures. The
+sign pattern holds at every degree down to and including the transition
+where the limiting zero distribution changes support. For general
+multiple Hermite polynomials, we give a sufficient separation condition
+involving only the centers, their multiplicities and the common variance.
+A zero weight would force a rational solution of a differential equation
+to be regular at the first center. An integral along a line in the
+first gap excludes such a solution.
+\end{abstract}
+\maketitle
+
+\section{The sign problem}
+
+Fix an integer $n\ge1$. Consider simultaneous quadrature on $\RR$
+for the three densities
+\begin{equation}\label{three}
+ e^{-n(x^2+cx)},\qquad e^{-nx^2},\qquad e^{-n(x^2-cx)} .
+\end{equation}
+There are $3n$ common nodes, the ordered zeros of the monic multiple
+Hermite polynomial of multi-index $(n,n,n)$. Each rule integrates
+polynomials of degree at most $4n-1$ exactly. The polynomial and the
+rules are also constructed below. We write $\lambda_k$ for the weights
+of the first rule in increasing order of the nodes. Write $c_*$ for
+the positive root of
+\begin{equation}\label{critical}
+ 2c^6-27c^4-108c^2-108=0,\qquad c_*\approx 4.10938818.
+\end{equation}
+This is the critical value from \cite[Theorem 3.2 and p.~188]{VV},
+with $c$ here denoting their $\hat c$.
+
+\begin{theorem}\label{main}
+For every $n\ge1$ and every $c\ge c_*$ the first rule in \eqref{three}
+satisfies
+\[
+ \lambda_k>0\quad(1\le k\le n),\qquad
+ \sgn\lambda_k=(-1)^{k-n+1}\quad(n<k\le 3n).
+\]
+\end{theorem}
+
+Van Assche and Vuerinckx \cite[Theorem 5.4]{VV} proved this pattern
+for large $c$. In a footnote on p.~191 they gave $c>8$ as sufficient
+and conjectured $c>c_*$ would suffice. Theorem~\ref{main} proves the
+conjecture and includes equality. We do not assert necessity of this
+condition or treat the middle rule.
+
+\section{Separation in the first gap}
+
+Let $G$ be a standard real normal random variable. Consider a list
+of $N=m+s$ centers
+\[
+ \underbrace{u,\ldots,u}_{m},\quad v_1,\ldots,v_s,\qquad
+ v_j>u,\qquad m,s\ge1.
+\]
+Repetitions among the $v_j$ are allowed. Write $d_a$ for the
+multiplicity of a distinct center $a$ and set
+\[
+ P(z)=(z-u)^m\prod_{j=1}^s(z-v_j),\qquad
+ (\T q)(z)=\E q(z+G).
+\]
+The map $\T$ is unit triangular on polynomials in the monomial
+basis. Define $H=\T^{-1}P$. Write $r_1<\cdots<r_N$ for its zeros
+and $w_k$ for the interpolatory weights of the measure of $u+G$ at
+these nodes.
+
+\begin{theorem}\label{general}
+Suppose some real $b$ satisfies
+\begin{equation}\label{sep}
+ u<b<\min_j v_j,\qquad
+ S(0)=\frac{m}{(b-u)^2}+\sum_{j=1}^s\frac{1}{(v_j-b)^2}\le 1.
+\end{equation}
+Then $w_k>0$ for $1\le k\le m$, and
+$\sgn w_{m+j}=(-1)^{j-1}$ for $1\le j\le s$.
+\end{theorem}
+
+For common variance $\sigma^2>0$, multiply the left side of the
+inequality in \eqref{sep} by $\sigma^2$, by rescaling the real line.
+The pattern resembles that of simultaneous quadrature for measures
+with disjoint supports \cite[Theorem 1.1]{LA}. Here every support is
+the entire line. The proof will use the gap between centers.
+
+\subsection*{Nodes and exactness}
+Gaussian integration by parts gives
+\begin{equation}\label{stein}
+ \T((x-a)q)=(z-a)\T q+(\T q)' .
+\end{equation}
+Thus multiplying a transformed polynomial by $z-a$ corresponds to
+replacing $q$ by $(x-a)q-q'$. Starting from $1$ and inserting the
+centers one by one yields $H$. All zeros are simple and real at each
+step. Indeed, if the preceding zeros are $\rho_i$, the quotient
+\[
+ x-a-\frac{q'(x)}{q(x)}=x-a-\sum_i\frac1{x-\rho_i}
+\]
+increases from $-\infty$ to $+\infty$ in each complementary interval.
+No $\rho_i$ remains a zero since $q'(\rho_i)\ne0$. This also proves
+simplicity when centers coincide. The ordered zeros vary continuously
+with the centers by simplicity and continuity of the coefficients.
+
+For every polynomial $q$, its transform is
+$\T q=\exp(D^2/2)q$ by the Gaussian moments, where $D$ denotes
+differentiation and the exponential is a finite sum on $q$.
+At any center $a$ we have
+\[
+ (\T H)^{(\ell)}(a)
+ =\E[H^{(\ell)}(a+G)]
+ =\E[H(a+G)\He_\ell(G)],
+\]
+by repeated integration by parts, with $\He_\ell$ the monic
+probabilists' Hermite polynomial. These derivatives vanish for
+$0\le\ell<d_a$. The $\He_\ell$ form a monic basis, so $H$ satisfies
+the multiple orthogonality conditions, and conversely these conditions
+uniquely determine the monic polynomial since they force $\T H=P$.
+Division by $H$ now shows that interpolation at its zeros integrates
+every polynomial of degree at most $N+d_a-1$ exactly for $a+G$.
+Conversely, if $N$ ordered distinct real nodes admit all these
+exactness degrees, their monic product satisfies the same multiple
+orthogonality conditions by testing against its products with
+monomials of degree below $d_a$. Thus this product is $H$ and all
+weights are determined by interpolation. Normalizing a Gaussian
+divides its weights by a positive constant. In particular,
+\begin{equation}\label{weight}
+ w_k=\frac{(\T Q_k)(u)}{H'(r_k)},\qquad
+ Q_k(x)=H(x)/(x-r_k).
+\end{equation}
+These real weights are continuous in the centers.
+
+\newpage
+\section{Excluding zero weights}
+
+\begin{lemma}\label{exclude}
+Under \eqref{sep}, none of the $w_k$ is zero.
+\end{lemma}
+
+\begin{proof}
+Suppose $w_k=0$. Write $r=r_k$ and $h=\T Q_k$.
+By \eqref{stein} and \eqref{weight},
+\begin{equation}\label{ode}
+ h'+(z-r)h=P,\qquad h(u)=0 .
+\end{equation}
+We show more generally that \eqref{ode} has no real polynomial
+solution for any real $r$. In fact, comparison of leading terms
+forces any such $h$ to be monic of degree $N-1$.
+At $u$, differentiation lowers the order of the zero of $h$ by
+one, whereas the second term has at least the original order.
+Consequently $h$ has a zero of order $m+1$ at $u$.
+The real rational function
+\[
+ f(z)=\frac{h(z)}{(z-u)P(z)}
+\]
+therefore has poles only among the $v_j$ and is $O(|z|^{-2})$
+at infinity. Equation \eqref{ode} becomes
+\begin{equation}\label{rational}
+ f'(z)+\left(z-r+\frac{P'(z)}{P(z)}+\frac1{z-u}\right)f(z)
+ =\frac1{z-u}.
+\end{equation}
+
+Set $z=b+\ii y$ and $F(y)=f(z)$. Multiply by $y\overline{F(y)}$
+and integrate over the real $y$-axis. The right side integrates to
+zero. Indeed $\overline{F(y)}=f(2b-z)$, so the integral equals
+\[
+ -\int_{b-\ii\infty}^{b+\ii\infty}
+      \frac{z-b}{z-u} f(2b-z)\,dz=0 .
+\]
+The poles lie strictly to the left of the line and the integrand is
+$O(|z|^{-2})$, allowing closure by a semicircle to the right
+as in Figure~\ref{contour}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,font=\small,>=stealth]
+  \fill[blue!5] (0,1.75) arc (90:-90:1.75) -- cycle;
+  \draw[->,gray] (-5.4,0) -- (5.4,0) node[right,black] {$\Re z$};
+  \draw[very thick,blue!60!black] (0,-1.75) -- (0,1.75)
+      arc (90:-90:1.75);
+  \draw[->,very thick,blue!60!black] (0,0.5) -- (0,1.1);
+  \draw[->,very thick,blue!60!black] (45:1.75) arc (45:30:1.75);
+  \node[left] at (0,1.32) {$b+\ii y$};
+  \node[below left] at (0,0) {$b$};
+  \fill (-2.05,0) circle (2pt) node[above] {$u$};
+  \foreach \p/\j in {3.0/1,4.65/2}{
+    \draw (\p,0) circle (2.2pt) node[below=3pt] {$v_{\j}$};
+    \draw[thick] (-\p-.08,-.08) -- (-\p+.08,.08)
+      (-\p-.08,.08) -- (-\p+.08,-.08);
+    \node[below=3pt] at (-\p,0) {$2b-v_{\j}$};
+  }
+\end{tikzpicture}
+\caption{Reflection across the integration line. The possible poles
+of the reflected integrand are $u$ and the crosses. The open circles
+mark the original centers to the right. The arc expands to infinity.}
+\label{contour}
+\end{figure}
+
+On taking imaginary parts, the derivative term contributes
+\[
+ -\frac12\int_{\RR} y (|F(y)|^2)'\,dy
+ =\frac12\int_{\RR}|F(y)|^2\,dy ,
+\]
+since $f'(z)=-\ii F'(y)$. All integrals converge absolutely by the
+decay just noted and $f'(z)=O(|z|^{-3})$. Define
+\[
+ S(y)=\sum_a\frac{d_a}{(b-a)^2+y^2}.
+\]
+The imaginary part of $P'/P$ is $-yS(y)$ and $r$ is real. We obtain
+\begin{equation}\label{energy}
+ 0=\int_{\RR}\left(\frac12+y^2(1-S(y))
+           -\frac{y^2}{(b-u)^2+y^2}\right)|F(y)|^2\,dy .
+\end{equation}
+Put $t=y^2/(b-u)^2$. The hypothesis $S(0)\le1$ gives
+\[
+ y^2(1-S(y))\ge y^2(S(0)-S(y))\ge \frac{mt^2}{1+t}
+\]
+by retaining just the term for $u$. The coefficient in
+\eqref{energy} is at least
+\[
+ \frac{2mt^2-t+1}{2(1+t)}>0 .
+\]
+This is impossible since $h$ is monic and $F$ cannot vanish
+identically.
+\end{proof}
+
+\section{Determining the signs}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Translate so $u=0$. For $R>\max_j v_j$, move every $v_j$ continuously
+to $R$ along the segment from $v_j$ to $R$. The same $b$ satisfies
+\eqref{sep} throughout. Lemma~\ref{exclude} and continuity preserve
+each sign even at coalescence of centers. It suffices to compute
+the signs when the transformed polynomial is $z^m(z-R)^s$ for
+sufficiently large $R$.
+
+Write $H_R$ for the corresponding nodal polynomial. Since
+$\T^{-1}=\exp(-D^2/2)$ commutes with translation and sends $z^k$
+to $\He_k$, coefficientwise we have
+\begin{equation}\label{clusters}
+ \frac{H_R(x)}{(-R)^s}\longrightarrow\He_m(x),\qquad
+ \frac{H_R(R+x)}{R^m}\longrightarrow\He_s(x).
+\end{equation}
+Each limiting polynomial has simple real roots. On short disjoint
+intervals surrounding these roots the endpoint signs are opposite.
+For large $R$ the two families of intervals, the second translated
+by $R$, are disjoint and already account for all $m+s$ zeros.
+The first $m$ nodes thus converge to the zeros of $\He_m$, while the
+remaining $s$ nodes have the form $R+O(1)$.
+
+For $k\le m$, the cardinal polynomial $Q_k/H_R'(r_k)$ converges
+coefficientwise to the corresponding cardinal polynomial for
+$\He_m$, by \eqref{clusters} and division by the monic linear
+factor. Its Gaussian mean is positive in the limit. Indeed the
+limiting cardinal polynomial has the same mean as its square,
+since the difference is divisible by $\He_m$ with quotient of degree
+less than $m$. The square is nonzero and nonnegative.
+
+For $k=m+j$, write $r=r_k$ and $Q=H_R/(x-r)$. The product over the
+remaining roots gives
+\[
+ \frac{Q(x)}{(-R)^{s-1}}\longrightarrow\He_m(x)
+\]
+coefficientwise. Orthogonality to degrees below $m$ gives
+\[
+ r^m\E Q(G)=\E[G^m Q(G)],
+\]
+because $(x^m-r^m)Q(x)$ equals $H_R$ times a polynomial of degree
+$m-1$. Hence
+\[
+ \frac{r^m\E Q(G)}{(-R)^{s-1}}
+ \longrightarrow \E[G^m\He_m(G)]=m! .
+\]
+The numerator of \eqref{weight} has sign $(-1)^{s-1}$ for large $R$,
+since $r>0$. The denominator has sign $(-1)^{s-j}$. This proves
+the desired signs throughout the original parameter range.
+\end{proof}
+
+\newpage
+\section{The transition parameter}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Normalize each density in \eqref{three} to mass one and use the
+variable $\sqrt{2n}\,x$. This changes neither signs nor ordering.
+The new centers are $-a,0,a$ with $a=c\sqrt{n/2}$, all with
+multiplicity $n$ and variance one. Put $b=-a\sqrt{q}$ for $0<q<1$.
+Then
+\[
+ S(0)=\frac{D(q)}{c^2},\qquad
+ D(q)=2\left(\frac{1}{(1-\sqrt q)^2}+\frac1q+
+              \frac{1}{(1+\sqrt q)^2}\right)
+     =\frac{2(1+3q^2)}{q(1-q)^2}.
+\]
+Write $B(q)=3q^3+3q^2+3q-1$. Then
+$D'(q)=2B(q)/(q^2(1-q)^3)$. The unique zero $q_0$ of $B$ in
+$(0,1)$ minimizes $D$. To identify the value exactly, put
+$A(X)=2X^3-27X^2-108X-108$. Direct expansion gives
+\[
+ q^3(1-q)^6 A(D(q))
+ =4(4-3q+6q^2-3q^3)B(q)^2 .
+\]
+Thus $D(q_0)=c_*^2$, since $A$ has only one positive root by
+Descartes' rule of signs. For $c>0$,
+$A(c^2)\ge0$ is therefore equivalent to $c^2\ge D(q_0)$,
+or to existence of a line in the first gap satisfying \eqref{sep}.
+This includes equality. Apply
+Theorem~\ref{general} with $m=n$ and $s=2n$.
+\end{proof}
+
+\subsection*{Exact checks}
+The accompanying script \texttt{check.py} checks 161 individual
+weights in 16 rules using integer and rational arithmetic. Eight
+rules use \eqref{three} with $1\le n\le 8$ and
+$4.109390<c<4.109400$. The other eight vary the multiplicities and
+centers, including four cases of equality in \eqref{sep}.
+
+Here is how to check signs without a numerical tolerance. After a
+common change of origin and scale, all centers and the variance are
+integers. The script constructs the monic nodal polynomial $H$
+and checks orthogonality by Gaussian moments. For the first Gaussian
+$X$, form the polynomial
+\[
+ M(t)=\E\left[\frac{H(X)-H(t)}{X-t}\right],
+\]
+where the divided difference is taken as a polynomial before
+integration. At a zero $r_k$, this is exactly the numerator in
+\eqref{weight} in the new coordinates. Isolate all roots of $H$
+by sign changes on disjoint intervals, bisect and evaluate $M$ by
+interval arithmetic on each enclosure. Combining its strict sign
+with $\sgn H'(r_k)=(-1)^{N-k}$ checks the weight. The all-degree
+argument above is independent of these calculations.
+
+\begin{thebibliography}{2}
+\bibitem{LA}
+D.~S. Lubinsky and W. Van Assche,
+\emph{Simultaneous Gaussian quadrature for Angelesco systems},
+Ja\'en J. Approx. \textbf{8} (2016), 113--149.
+\href{https://arxiv.org/abs/1603.06069}{arXiv:1603.06069}.
+\bibitem{VV}
+W. Van Assche and A. Vuerinckx,
+\emph{Multiple Hermite polynomials and simultaneous Gaussian quadrature},
+Electron. Trans. Numer. Anal. \textbf{50} (2018), 182--198.
+\href{https://doi.org/10.1553/etna_vol50s182}{doi:10.1553/etna\_vol50s182}.
+\end{thebibliography}
+\end{document}

@@ -12,6 +12,10 @@ The [written paper](results/young-path-minimizers/paper.pdf) proves the strict m
 
 The [written paper](results/perturbed-quadrature/paper.pdf) proves the weight bound, uniform convergence and sharp leading growth. The [checker](results/perturbed-quadrature/check.py) reproduces the rational identities and floating-point diagnostics.
 
+## Signs in multiple Hermite quadrature
+
+The [written paper](results/hermite-signs/paper.pdf) proves the first-rule sign pattern and general sufficient criterion. The [Python checker](results/hermite-signs/check.py) checks the threshold identity and exact finite examples.
+
 ## Two logarithm sums of Piezas
 
 The [written paper](results/piezas-sums/paper.pdf) proves the two all-degree identities. The [checker](results/piezas-sums/check.py) runs exact polynomial moment checks and separate numerical diagnostics.
