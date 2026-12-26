@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Entropy loss under projected translation
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Projected translation, degree-one witness and nodal Strang cycle](results/sldg-entropy/README.md)
+
+[Einkemmer](https://arxiv.org/pdf/1601.02280v2#page=13) proves quadratic contraction and raises entropy nondecrease. The [shorter report](https://arxiv.org/abs/1604.02616) notes the gap in the entropy argument. Here the input and output stay positive throughout. We believe the exact two-cell counterexample and the obstruction at every positive degree are new. We also believe the full counterexample is new for the specified two-by-two degree-one tensor nodal update with transverse Gauss evaluation and a fixed linear field solver. The scope is exact integrated entropy. [Rossmanith and Seal](https://arxiv.org/abs/1012.2494) use quadrature diagnostics and discuss limiting. [Hakim et al.](https://arxiv.org/abs/1908.01814) treat a time-continuous Hamiltonian DG method. Neither comparison covers the stated finite split update.
+
 ### Stretching finite abelian orbits
 
 **Believed novel** · 2026-12-24 · Moderate confidence · [Theorem 1 and Corollary 2](results/sup-norm-periods/README.md)

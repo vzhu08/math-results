@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Entropy loss under projected translation](results/sldg-entropy/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Quantitative degree-one example](results/sldg-entropy/README.md#a-quantitative-degree-one-example) | [Lean](results/sldg-entropy/lean/AstraLive/Affine.lean) and [rational checks](results/sldg-entropy/check.py). | [Believed novel](PRIOR-WORK.md#entropy-loss-under-projected-translation) |
+| [Nodal Strang step](results/sldg-entropy/README.md#a-nodal-strang-step) | [Lean](results/sldg-entropy/lean/AstraLive/Strang.lean) for the specified positive periodic bilinear Gauss scheme. | [Believed novel](PRIOR-WORK.md#entropy-loss-under-projected-translation) |
+
 ## [Semibounded variation on evolution spaces](results/evolution-variation/README.md)
 
 | Result | Evidence | Novelty |

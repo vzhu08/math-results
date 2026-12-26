@@ -1,5 +1,9 @@
 # Checking the results
 
+## Entropy loss under projected translation
+
+The [Lean package](results/sldg-entropy/lean/README.md) checks the affine loss, the obstruction at every positive degree, and loss under the stated nodal Strang cycle. The separate [rational check](results/sldg-entropy/check.py) gives a tighter interval for the degree-one example.
+
 ## Joint diagonalization by complex similarity
 
 The [paper](results/joint_similarity/paper.pdf) gives written proofs of the additive approximation procedure and the irreducible mesh bound. Independent Codex review covered both proofs and the example.
