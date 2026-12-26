@@ -1,5 +1,37 @@
 # Checking the results
 
+## Strict bounds for the Stanley partition difference
+
+The [written paper](results/stanley-partition-bounds/paper.pdf) describes the argument and the [result page](results/stanley-partition-bounds/README.md) gives its verification scope and reproduction files.
+
+## A finite-state rule for Wythoff value one
+
+The [written paper](results/wythoff-value-one/paper.pdf) describes the argument and the [result page](results/wythoff-value-one/README.md) gives its verification scope and reproduction files.
+
+## Fibonacci digits and Wythoff value two
+
+The [written paper](results/wythoff-value-two/paper.pdf) describes the argument and the [result page](results/wythoff-value-two/README.md) gives its verification scope and reproduction files.
+
+## Unbounded growth in Life with three-step majority memory
+
+The [written paper](results/life-with-three-step-memory/paper.pdf) describes the argument and the [result page](results/life-with-three-step-memory/README.md) gives its verification scope and reproduction files.
+
+## An octic tube around a trefoil
+
+The [written paper](results/octic-trefoil-tube/paper.pdf) describes the argument and the [result page](results/octic-trefoil-tube/README.md) gives its verification scope and reproduction files.
+
+## A geometric construction of planar extensions with dilation three
+
+The [written paper](results/planar-extension-dilation/paper.pdf) describes the argument and the [result page](results/planar-extension-dilation/README.md) gives its verification scope and reproduction files.
+
+## A Brownian limit for the size of strict odd core partitions
+
+The [written paper](results/odd-core-size-limit/paper.pdf) describes the argument and the [result page](results/odd-core-size-limit/README.md) gives its verification scope and reproduction files.
+
+## Counting convex pentagons with a mutually avoiding core
+
+The [written paper](results/convex-pentagons-avoiding-core/paper.pdf) describes the argument and the [result page](results/convex-pentagons-avoiding-core/README.md) gives its verification scope and reproduction files.
+
 ## An entire homoclinic orbit at a hyperbolic equilibrium
 
 The [written paper](results/entire-homoclinic/paper.pdf) gives the existence construction. The [Levi-form checker](results/entire-homoclinic/levi.py) and [rational estimates](results/entire-homoclinic/estimates.py) test selected local identities and constants.

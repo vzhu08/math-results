@@ -1,0 +1,306 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Strict bounds for the Stanley partition difference]{Strict bounds for the even and odd values\\ of the Stanley partition difference}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed the proof, wrote the arithmetic checks and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+Berkovich and Garvan asked whether the leading asymptotic terms for the Stanley partition difference give strict bounds of opposite kinds on even and odd arguments. We prove both inequalities over their proposed ranges. The two products in their dissection have different shifts in the exponential. Keeping these shifts and one common correction term separates the two signs. We give an effective estimate by elementary Gaussian integrals and Fourier sums, then check the initial ranges with integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{The two inequalities}
+
+For a partition $\mu$ let $O(\mu)$ be its number of odd parts and let $\mu'$ be its conjugate. Write $p_j(m)$ for the number of partitions of $m$ satisfying $O(\mu)-O(\mu')\equiv j\pmod4$. Put
+\[
+ c_m=|p_0(m)-p_2(m)|,\qquad
+ D(n)=\frac{\sqrt{13/6}}{32n}\exp\left(\frac{\pi}{2}\sqrt{\frac{13n}{3}}\right).
+\]
+Berkovich and Garvan \cite[(4.8) and p.~12 of the preprint]{BG} obtained asymptotic equivalents for $c_{2n}$ and $c_{2n+1}$. They conjectured that the equivalents also bound the two sequences on opposite sides and asked for an elementary proof.
+
+\begin{theorem}\label{thm}
+For every integer $n\ge1$ we have $c_{2n}<D(n)/\sin(\pi/8)$.
+For every integer $n\ge2$ we have $c_{2n+1}>D(n)/\cos(\pi/8)$.
+\end{theorem}
+
+The earlier sign comparison \cite[Corollary~1.2]{BG} determines which class is larger. To estimate the size of the gap we use the dissection and the Jacobi triple product from \cite[Theorem~1.3]{BG}. The estimates below use real-variable calculus, including trigonometric orthogonality. We give the Gaussian sum and inversion arguments since the precise shifts are essential here.
+
+For $i\in\{0,1\}$ set
+\[
+ r=1+2i,\quad s=\sin(\pi r/8),\quad
+ A=\frac{13\pi^2}{48},\quad B=\frac{1}{4\sqrt{2\pi}\,s},\quad
+ \delta=\frac{24i-1}{48}.
+\]
+We keep $i$ fixed and put $x=n+\delta$, $L=\sqrt{Ax}$. Write
+\[
+ M=\frac{B\sqrt A}{2\sqrt\pi\,x}\e^{2L}
+   =\frac{\sqrt{13/6}}{32s x}\e^{2L}.
+\]
+
+\begin{proposition}\label{prop}
+For $n\ge1000$,
+\begin{equation}\label{estimate}
+ \left|\frac{c_{2n+i}}{M}-\left(1-\frac1{2L}\right)\right|<\frac1{4L}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm} for $n\ge1000$]
+In units of $M$ the conjectured comparison term is
+\[
+ \frac{D(n)}{sM}=\frac{x}{n}\exp(2\sqrt{An}-2L).
+\]
+Here $L\ge50$ and $L\le n/10$, since $2.6<A<2.75$.
+For $i=0$ the ratio is at least $1-1/(48n)>1-1/(4L)$.
+For $i=1$, $A\delta>1$ and hence
+\[
+ 2L-2\sqrt{An}=\frac{2A\delta}{L+\sqrt{An}}>\frac1L.
+\]
+The ratio is therefore at most $(1+1/(10L))/(1+1/L)<1-3/(4L)$.
+Now apply \eqref{estimate}, noting that $\sin(3\pi/8)=\cos(\pi/8)$.
+\end{proof}
+
+\section{Gaussian sums for the two products}
+
+Write $z=t+\ii y$ with $t>0$, $q=\e^{-z}$ and
+$E(z)=\prod_{m\ge1}(1-q^m)$. The dissection in \cite[(1.8), (1.12), (1.13)]{BG} gives
+\begin{equation}\label{prod}
+ F(q)=\frac{1}{E(z)}
+       \prod_{\substack{m\ge1\\m\bmod8\,\in\,\{r,8-r,2,4,6\}}}
+       \frac1{1-q^m},
+ \qquad [q^n]F(q)=c_{2n+i}.
+\end{equation}
+Indeed, the signed difference has coefficient $(-1)^n[q^n]F(q)$ at index $2n+i$, and all coefficients of $F$ are nonnegative. Jacobi's triple product \cite[(1.14)]{BG} yields
+\begin{align}
+ F(q)&=\frac{E(8z)^2}{E(z)E(2z)T(z)}, &
+ T(z)&=\sum_{j\in\mathbb Z}(-1)^j\e^{-z(4j^2+(r-4)j)},\label{T}\\
+ E(kz)&=\sum_{j\in\mathbb Z}(-1)^j\e^{-kz(3j^2-j)/2}.\notag
+\end{align}
+In fact the factors in $T$ have indices congruent to $0,r,-r$ modulo $8$, and $E(2z)/E(8z)$ accounts for the other three residues in the extra product.
+
+\begin{lemma}\label{gauss}
+For real $a$ and $\Real b>0$,
+\[
+ \sum_{j\in\mathbb Z}(-1)^j\e^{-b(j+a)^2}
+   =\sqrt{\frac{\pi}{b}}\sum_{u\in\mathbb Z+1/2}
+             \e^{-\pi^2 u^2/b}\e^{2\pi\ii u a}.
+\]
+Square roots on the open right half-plane have positive real part.
+\end{lemma}
+\begin{proof}
+The Gaussian integral over the line is $\sqrt{\pi/b}$, by squaring it and using polar coordinates, with the sign fixed by continuity from positive $b$. Differentiating the integral of $\exp(-bv^2-2\pi\ii u v)$ in the real parameter $u$ and integrating by parts gives the differential equation $I'(u)=-2\pi^2u I(u)/b$. All these integrals converge absolutely. Thus $I(u)=\sqrt{\pi/b}\exp(-\pi^2u^2/b)$.
+
+Both sides of the assertion are continuous in $a$ and change sign on adding one. Integrating the left side against $\e^{-2\pi\ii u a}$ on $[0,1]$ for a half-integer $u$ gives $I(u)$ by joining the translated intervals. The right side converges absolutely and has the same coefficients. To see uniqueness, multiply the difference by $\e^{-\pi\ii a}$ to get a periodic function with all integer coefficients zero. Its convolutions with
+$N^{-1}|\sum_{j=0}^{N-1}\e^{2\pi\ii j v}|^2$ vanish. These kernels are nonnegative with integral one and tend uniformly to zero away from any neighborhood of the integers, by the geometric sum. Uniform continuity now gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{local}
+If $w=A\Real(1/z)\ge10$, then
+\begin{equation}\label{approx}
+ \left|F(\e^{-z})-B\sqrt z\,\e^{A/z+\delta z}\right|
+ \le 24 B\sqrt{|z|}\,\e^{5w/13+\delta t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Complete the squares in \eqref{T}. For $E(kz)$ take $a=-1/6$ and $b=3kz/2$, and for $T(z)$ take $a=(r-4)/8$ and $b=4z$. The frequencies $\pm1/2$ in Lemma~\ref{gauss} give
+\begin{align*}
+ E(kz)&=\sqrt{\frac{2\pi}{kz}}
+   \exp\left(\frac{kz}{24}-\frac{\pi^2}{6kz}\right)(1+u_k),
+       \qquad k\in\{1,2,8\},\\
+ T(z)&=s\sqrt{\frac{\pi}{z}}
+   \exp\left(\frac{(r-4)^2z}{16}-\frac{\pi^2}{16z}\right)(1+v).
+\end{align*}
+Indeed $\cos(\pi a)$ is $\sqrt3/2$ or $s$, respectively. Each of $|u_k|,|v|$ is bounded by
+\[
+ \frac1{\cos(\pi a)}\sum_{j\ge1}\exp(-\pi^2 j(j+1)\Real(1/b))
+ \le\frac{3\e^{-8w/13}}{1-\e^{-8w/13}}
+ \le \epsilon:=4\e^{-8w/13}<\frac1{100},
+\]
+since $b/z\le12$ and $\cos(\pi a)>1/3$.
+Dividing the leading factors as in \eqref{T} gives $B\sqrt z\,\e^{A/z+\delta z}$.
+In particular the linear coefficient is $13/24-(r-4)^2/16$. The ratio of the remaining two numerator factors to the three denominator factors differs from one by at most
+\[
+ \frac{(1+\epsilon)^2-1+(1+\epsilon)^3-1}{(1-\epsilon)^3}
+ \le 6\epsilon .
+\]
+Multiplying by the modulus of the leading term proves \eqref{approx}.
+\end{proof}
+
+\section{An elementary coefficient integral}
+
+The square root in \eqref{approx} grows along a vertical line. Removing the first two terms of the exponential makes the integral absolutely convergent and leaves an explicit series.
+
+\begin{lemma}\label{inverse}
+For $x,t>0$, $z=t+\ii y$ and $L=\sqrt{Ax}$ put
+\[
+ R(z)=\sqrt z\,(\e^{A/z}-1-A/z).
+\]
+Then
+\begin{equation}\label{inv}
+ \frac1{2\pi}\int_{\mathbb R}R(z)\e^{xz}\,dy
+  =\frac{2L\sinh(2L)-\cosh(2L)+1-2L^2}{2\sqrt\pi\,x^{3/2}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $a=k-1/2$ with integral $k\ge2$, let $g(v)=\e^{-tv}v^{a-1}/\Gamma(a)$ for $v>0$, zero elsewhere. Here $\Gamma(1/2)=\sqrt\pi$ and $\Gamma(a+1)=a\Gamma(a)$. Substitution of a square in the Gaussian integral followed by integration by parts gives
+\[
+  \int_{\mathbb R}g(v)\e^{-\ii yv}\,dv=z^{-a}.
+\]
+To invert, multiply by $\e^{-hy^2+\ii xy}/(2\pi)$ with $h>0$ and integrate in $y$. The left side becomes the convolution of $g$ with the kernel $\e^{-v^2/(4h)}/\sqrt{4\pi h}$ at $x$, by the Gaussian integral in Lemma~\ref{gauss}. It tends to $g(x)$ as $h$ decreases to zero since $g$ is bounded and continuous and the kernel has unit mass concentrated near zero in the limit. On the right we may take the limit inside the integral by absolute convergence, since $a>1$.
+
+For $R$ the sum of the termwise moduli is at most $A^2\e^{A/t}|z|^{-3/2}/2$. Thus the left side of \eqref{inv} equals
+\[
+ \sum_{k\ge2}\frac{A^k x^{k-3/2}}{k!\,\Gamma(k-1/2)}
+   =\frac1{2\sqrt\pi\,x^{3/2}}
+       \sum_{k\ge2}\frac{(2k-1)(4L^2)^k}{(2k)!}.
+\]
+The last sum is obtained from $2L\sinh(2L)-\cosh(2L)$ by deleting the terms at $k=0,1$.
+\end{proof}
+
+\section{Uniform error bound}
+
+\begin{proof}[Proof of Proposition~\ref{prop}]
+Take $t=A/L$, so $xt=L$ and $0<t<1/10$. As before, $z=t+\ii y$ and $w=A\Real(1/z)=L/(1+(y/t)^2)$. Termwise integration in \eqref{prod} gives
+\begin{equation}\label{coefficient}
+ c_{2n+i}=\frac1{2\pi}\int_{-\pi}^\pi F(\e^{-z})\e^{nz}\,dy.
+\end{equation}
+We bound each error in units of $M$. It is useful that
+\[
+ \frac{B}{2\pi M}=\frac{x}{\sqrt{\pi A}}\e^{-2L}.
+\]
+
+\smallskip
+\noindent\emph{The outer interval.}
+Expand the logarithms of the factors of \eqref{prod} in absolutely convergent series. Every contribution to the logarithmic loss in modulus is nonnegative. Keeping only the first power from each unrestricted part gives
+\begin{align*}
+ \log\frac{F(\e^{-t})}{|F(\e^{-z})|}
+ &\ge\sum_{m\ge1}\e^{-mt}(1-\cos(my))\\
+ &=\frac12\coth(t/2)\,\frac{1-\cos y}{\cosh t-\cos y}
+ \ge\frac{3}{4t}
+ \qquad(2t\le |y|\le\pi).
+\end{align*}
+For the last inequality use $\tanh(t/2)\le t/2$ and the Taylor bounds $1-\cos(2t)\ge1.9t^2$ and $\cosh t-1\le0.6t^2$. Lemma~\ref{local} at $y=0$ gives
+$F(\e^{-t})\le 2B\sqrt t\,\e^{L+\delta t}$.
+Thus discarding this interval costs at most
+\[
+ \frac{2B\sqrt t\,\e^{2L}}{M}\e^{-3/(4t)}
+ \le 3 L^{3/2}\e^{-3L/11},
+\]
+since $4\sqrt\pi/A<3$ and $A<11/4$.
+
+\smallskip
+\noindent\emph{The central interval.}
+On $|y|\le2t$ we have $10\le L/5\le w\le L$ and $\sqrt{|z|}\le(3/2)\sqrt t$. Replacing the integrand in \eqref{coefficient} by $B\sqrt z\,\e^{A/z+xz}$ costs, by \eqref{approx}, at most
+\[
+ \frac{x}{\sqrt{\pi A}}\,4t\cdot24\cdot\frac32\sqrt t\,
+       \e^{-8L/13}
+ \le 90\sqrt L\,\e^{-8L/13}.
+\]
+Replacing $\sqrt z\,\e^{A/z}$ by $R(z)$ costs at most
+\[
+ \frac{x}{\sqrt{\pi A}}\,4t\cdot\frac32\sqrt t\,(1+L)\e^{-L}
+ \le 4\sqrt L(1+L)\e^{-L}.
+\]
+
+\smallskip
+\noindent\emph{Extending the integral.}
+Taylor's formula with integral remainder gives
+\[
+ |R(z)|\le A^2 |z|^{-3/2}\int_0^1(1-v)\e^{vw}\,dv
+          \le \tfrac12 A^2 |z|^{-3/2}\e^{w}.
+\]
+For $|y|\ge2t$ we have $w\le L/5$. Extending the integral of $BR(z)\e^{xz}$ to the real line therefore costs at most
+\[
+ \frac{x}{\sqrt{\pi A}}\,\frac{A^2}{2}\,
+ \frac4{\sqrt{2t}}\e^{-4L/5}
+ \le L^{5/2}\e^{-4L/5}.
+\]
+By Lemma~\ref{inverse} the extended integral, including the factor $1/(2\pi)$ and divided by $M$, equals
+\[
+ 1-\frac1{2L}
+ -\left(1+\frac1{2L}\right)\e^{-4L}
+ +\left(\frac1L-2L\right)\e^{-2L}.
+\]
+Discarding the last two terms costs at most $4L\e^{-2L}$.
+
+\smallskip
+\noindent\emph{Adding the estimates.}
+After multiplication by $L$, each of the five bounds decreases for $L\ge50$, as is seen by differentiation. At $L=50$ the first is less than $1/8$ and each of the other four is less than $1/100$. For example, $\e^3>20$ by its Taylor series, so $\e^{150/11}>\e^{13.5}>4\cdot20^4$ and $\e^{400/13}>20^{10}$. The sum is less than $1/4$, proving \eqref{estimate}.
+\end{proof}
+
+\section{The initial ranges}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm}]
+It remains to treat $1+i\le n\le999$. Squaring the desired comparison and using $4s^2=2+(2i-1)\sqrt2$ reduces it to comparing
+\[
+ 1536\bigl(2+(2i-1)\sqrt2\bigr)n^2 c_{2n+i}^2
+ \quad\text{with}\quad
+ 13\exp\left(\pi\sqrt{13n/3}\right).
+\]
+The left side should be smaller for $i=0$ and larger for $i=1$.
+Replacing $\sqrt2$ by the lower bound $14142/10000$ strengthens both requirements.
+
+Here are the integer details of the finite check. The bounds
+$3.14159<\pi<3.14160$ give
+$42.7682<13\pi^2/3<42.7685$. For instance the bounds for $\pi$ follow from $\pi=16\arctan(1/5)-4\arctan(1/239)$ using the first six terms of each alternating series and bounding the error by the next term. Put
+\[
+ u=\left\lfloor\sqrt{(42768200+300i)n}\right\rfloor+i.
+\]
+Then $u/1000$ bounds the exponential argument below for $i=0$ and above for $i=1$. Always $u/1000<210$. The Taylor sum through degree 420 bounds the exponential at this point below. Doubling the final term gives an upper bound because every subsequent ratio is less than $1/2$.
+
+Use inclusive loops and floor square roots. The ascending passes multiply by the geometric factors of \eqref{prod}. The descending loop uses Horner evaluation with denominator $Q=420!\,1000^{420}$.
+\begin{footnotesize}
+\begin{verbatim}
+for i = 0,1:
+    a[0] = 1;  a[1..999] = 0
+    for j = 1,...,999:
+        b = 1 + indicator(j mod 8 in {1+2*i,2,4,6,7-2*i})
+        repeat b times:
+            for k = j,...,999:  a[k] = a[k] + a[k-j]
+    for n = 1+i,...,999:
+        u = isqrt((42768200+300*i)*n) + i
+        P = 1+i;  W = 1
+        for j = 420,...,1 descending:
+            W = 1000*j*W;  P = u*P + W
+        H = 1536*n^2*a[n]^2*(20000+(2*i-1)*14142)*W
+        K = 130000*P
+        if i = 0:  check 1001*H < 1000*K
+        if i = 1:  check 1001*K < 1000*H
+\end{verbatim}
+\end{footnotesize}
+At the end of the descending loop $W=Q$ and $P/Q$ is the required Taylor bound. The last columns give the minimum of $\lfloor 10^6|H-K|/\min(H,K)\rfloor$ and its location.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$i$ & Comparisons passed & Minimum & Index $n$\\
+\midrule
+0 & 999 & 20\,721 & 998\\
+1 & 998 & 28\,066 & 999\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes both initial ranges.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+A.~Berkovich and F.~G.~Garvan,
+\emph{Dissecting the Stanley partition function},
+J. Combin. Theory Ser.~A \textbf{112} (2005), 277--291.
+\href{https://doi.org/10.1016/j.jcta.2005.03.001}{doi:10.1016/j.jcta.2005.03.001}.
+Preprint \href{https://arxiv.org/abs/math/0409480v2}{arXiv:math/0409480v2}.
+\end{thebibliography}
+\end{document}

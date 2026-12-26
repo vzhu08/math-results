@@ -1,0 +1,264 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Growth in LIFE with three-step memory]{Unbounded growth in LIFE with three-step majority memory}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed and checked the construction, and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+We exhibit two finite seeds whose populations tend to infinity in the three-step majority-memory version of Conway's LIFE.
+Two consecutive equal configurations force the subsequent evolution to
+repeat each generation of ordinary LIFE twice. A finite check and a
+locality argument prove exact growth by three cells every sixteen steps
+for one seed. The other needs only nineteen initial cells.
+\end{abstract}
+\maketitle
+\section{The growth problem}
+Alonso-Sanz \cite[pp.~14--15]{A} asks whether a finite configuration
+can grow without limit in LIFE with majority memory. He suggests
+restricting the memory to the most recent states. We treat that
+suggestion for three states, the shortest window giving a change from
+ordinary LIFE under his tie convention \cite[pp.~45--46]{A}.
+
+\begin{theorem}\label{thm}
+With three-step majority memory there is a seed of $87$ cells for which
+\[
+ |X_{t+16}|=|X_t|+3\qquad(t\ge3).
+\]
+There is also a seed of $19$ cells for which
+$|X_t|\ge32n$ whenever $n\ge0$ is an integer and $t\ge1399+576n$.
+Here $X_t$ is the set of cells alive at time $t$, with the seed at time
+one. Both populations tend to infinity.
+\end{theorem}
+
+The question with the full history of each cell remains separate.
+Our constructions use the same memory for every site and require no
+initial states before the seed.
+A configuration is a finite subset of $\Z^2$. Write $L(A)$ for the
+ordinary LIFE update. A site is in $L(A)$ when exactly three of its
+eight neighbors belong to $A$, or when it belongs to $A$ and exactly two
+of its neighbors do. Write
+\[
+ M(A,B,C)=(A\cap B)\cup(A\cap C)\cup(B\cap C).
+\]
+We consider the version of Alonso-Sanz with memory length $\tau=3$.
+At each site take the majority of the last three states, including the
+current state, then apply $L$ to the resulting configuration.
+Initially use all available states, breaking ties in favor of the latest.
+Thus, starting with a single finite seed $S$ at time one, we have
+\[
+ X_1=S,\quad X_2=L(S),\quad X_3=L^2(S),\quad
+ X_{t+3}=L(M(X_t,X_{t+1},X_{t+2}))\quad(t\ge1).
+\]
+Both the central cell and its neighbors use the majority operation.
+One may regard this short-memory system as a deterministic dynamics
+on triples of configurations. A repeated pair allows an especially
+simple description.
+
+\begin{lemma}\label{double}
+If $X_t=X_{t+1}=A$ for some $t\ge2$, then
+$X_{t+2j}=X_{t+2j+1}=L^j(A)$ for every $j\ge0$.
+\end{lemma}
+\begin{proof}
+Both $M(X_{t-1},A,A)$ and $M(A,A,X_{t+2})$ equal $A$.
+Thus $X_{t+2}=X_{t+3}=L(A)$, and induction proves the assertion.
+\end{proof}
+
+Alonso-Sanz observes doubled generations for a glider, but his example
+of a glider gun emits only twice \cite[pp.~57--59]{A}. Our approach
+is to choose a seed that forces a repeated pair at a prescribed phase
+of a growing ordinary configuration.
+
+\section{A return after eight ordinary steps}
+Here is the first seed. The bit strings in the table specify its rows.
+Their columns are $x=-1,0,\ldots,8$ from left to right. A one means
+that the site is alive. All other sites are dead.
+\[
+\begin{array}{rc@{\qquad}rc}
+\toprule
+ y&\text{row}& y&\text{row}\\
+\midrule
+ 1&\mathrm{0010010010}&11&\mathrm{1000000011}\\
+ 2&\mathrm{0010001110}&12&\mathrm{0101110110}\\
+ 3&\mathrm{0010101111}&13&\mathrm{1110111010}\\
+ 4&\mathrm{1000110010}&14&\mathrm{0100100110}\\
+ 5&\mathrm{0010000110}&15&\mathrm{0110001111}\\
+ 6&\mathrm{1011011100}&16&\mathrm{1101000001}\\
+ 7&\mathrm{0110000100}&17&\mathrm{1101001100}\\
+ 8&\mathrm{0010000101}&18&\mathrm{1111000101}\\
+ 9&\mathrm{1010111110}&19&\mathrm{0010100101}\\
+ 10&\mathrm{0001100010}&&\\
+\bottomrule
+\end{array}
+\]
+Write $C=L^2(S)$ and $Y_j=L^j(C)$. The configuration $C$ occurs one
+step after the displayed phase of Wainwright's blinker puffer
+\cite{W}. This is a moving pattern that leaves a row of three-cell
+oscillators. We searched for a seed by imposing
+$L^2(S)=C$ and $L(M(S,L(S),C))=C$ as Boolean constraints in a finite
+box, then deleting redundant cells. The verification uses only the
+displayed seed.
+
+Let $T$ be translation by $(-4,0)$ and put
+\[
+ D_0=\{(5,9),(5,10),(5,11)\},\qquad
+ D_1=\{(4,10),(5,10),(6,10)\}.
+\]
+Extend $D_j$ with period two. We have $L(D_j)=D_{j+1}$.
+The following are the finite checks. Section~\ref{checks} specifies
+how to reproduce them.
+\begin{enumerate}
+\item The successive populations starting from $S$ are $87,47,44$,
+and $L(M(S,L(S),C))=C$.
+\item The populations of $Y_0,\ldots,Y_7$ are
+$44,41,46,44,45,40,46,40$. All have $x\le7$, and
+$Y_8=TY_0\cup D_0$.
+\item For $0\le j<8$ we have
+\[
+ L(TY_j\cup D_j)=TY_{j+1}\cup D_{j+1}.
+\]
+For $j=0,1$ we also have
+\[
+ L(TD_j\cup D_j)=TD_{j+1}\cup D_{j+1}.
+\]
+\end{enumerate}
+
+\begin{lemma}
+For every $j\ge0$, $Y_j$ lies in $x\le7$ and
+\[
+ Y_{j+8}=TY_j\ \dot\cup\ D_j.
+\]
+\end{lemma}
+\begin{proof}
+The union is disjoint whenever $Y_j$ lies in $x\le7$, since $TY_j$
+then lies in $x\le3$ and $D_j$ lies in $4\le x\le6$. The return also
+propagates the bound on $x$. The initial checks prove the return at
+$j=0$ and propagate it from $j$ to $j+1$ for $0\le j<8$.
+
+Suppose it holds through $j\ge8$. We need to evaluate $L(TY_j\cup D_j)$.
+The return at $j-8$ gives
+\[
+ TY_j=T^2Y_{j-8}\cup TD_j.
+\]
+The first set lies in $x\le-1$. Every closed radius-one square meeting
+$D_j$ therefore misses $T^2Y_{j-8}$. At the center of such a square,
+the update of $TY_j\cup D_j$ agrees with that of $TD_j\cup D_j$.
+By the last finite check this gives exactly the union of the updates
+of $TY_j$ and $D_j$ there. A square missing $D_j$ sees only $TY_j$
+and gives the same conclusion. Translation commutes with $L$, so
+$Y_{j+9}=TY_{j+1}\cup D_{j+1}$, as required.
+\end{proof}
+
+Since $X_3=X_4=C$, Lemma~\ref{double} gives
+$X_{3+2j}=X_{4+2j}=Y_j$. Each return adds precisely three cells,
+proving the first assertion of Theorem~\ref{thm}.
+
+\section{A smaller seed}
+The second construction uses an ordinary pattern of Callahan
+\cite{C}. Its nineteenth iterate, counting the initial configuration as
+iterate zero, gives the following seed, grouped by $x$-coordinate.
+\[
+\begin{array}{c|rrrrrrrr}
+ x &2&3&4&5&8&9&10&11\\
+\hline
+ y &-2&-3&-3&-3&-3&-3&1&3\\
+   &-1&0&-1&-1&-2&-2&2&\\
+   &&&&&3&2&&\\
+   &&&&&4&5&&
+\end{array}
+\]
+Each listed value of $y$ contributes one site in its column.
+Use this new $S$ and set $A_j=L^j(S)$.
+The first finite check is
+\[
+ (|A_0|,|A_1|,|A_2|)=(19,21,22),\qquad
+ L(M(A_0,A_1,A_2))=A_2.
+\]
+Thus $X_{2j-1}=X_{2j}=A_j$ for every $j\ge2$.
+
+Split $A_{700}$ into $H,R,G$ by $x<9$, $9\le x<60$ and $x\ge60$,
+respectively. They have sizes $90,26,5$.
+Write $H_i=L^i(H)$ with similar notation for $R,G$.
+Let $V$ translate by $(-24,-24)$ and $U$ by $(1,1)$. Put
+$D=H_{288}\setminus VH$. The remaining finite checks give
+\[
+ H_{288}=VH\cup D,\quad L(D)=D,\quad |D|=32,\quad
+ R_2=R,\quad G_4=UG.
+\]
+Define $\mathcal H=\bigcup_{0\le i<288}H_i$,
+$\mathcal R=R_0\cup R_1$ and
+$\mathcal G=\bigcup_{0\le i<4}G_i$.
+The horizontal ranges, from minimum to maximum, are
+\[
+\begin{array}{c|cccc}
+ & \mathcal H & D & \mathcal R & \mathcal G\\
+\hline
+ x &[-66,6]&[-23,6]&[11,41]&[100,103].
+\end{array}
+\]
+For the minimum distance $d$ in the maximum norm the checks also give
+\[
+ d(D,V\mathcal H)=d(D,VD)=7.
+\]
+
+We claim that for $n\ge0$ and $0\le i<288$,
+\begin{equation}\label{decomp}
+ A_{700+288n+i}
+ =
+ V^n H_i\ \cup\
+ \bigcup_{j=0}^{n-1}V^jD\ \cup\
+ R_{288n+i}\ \cup\ G_{288n+i}.
+\end{equation}
+Indeed, the displayed component sets are pairwise at distance at least
+three. For consecutive translates involving $D$ this follows from the
+distance checks. For $k\ge2$, both $V^k\mathcal H$ and $V^kD$ lie in
+$x\le6-24k\le-42$, whereas $D$ lies in $x\ge-23$.
+The other separations follow from the table since $R$ returns after
+two steps and $G$ moves to the right after four.
+
+Consequently each closed radius-one square meets at most one
+component, and $L$ updates the components independently. Equation
+\eqref{decomp} follows by induction from the initial split. At the
+end of a cycle $V^nH_{288}$ separates into $V^{n+1}H$ and the new
+copy $V^nD$. In particular all $n$ copies of $D$ are simultaneously
+present. This proves the bound in Theorem~\ref{thm}.
+
+\section{Reproducing the finite checks}\label{checks}
+All computations above involve integer pairs on the infinite grid.
+To perform one update, use a map $c$ with default value zero.
+For each $(x,y)\in A$ and each
+$(i,j)\in\{-1,0,1\}^2\setminus\{(0,0)\}$ increment $c(x+i,y+j)$.
+Return the keys $v$ satisfying $c(v)=3$ or
+$c(v)=2$ and $v\in A$. Unlisted sites cannot survive or be born.
+Start with the two seed tables and apply this operation the specified
+numbers of times, comparing finite sets for equality. For the two
+distance checks take the minimum of
+$\max(|x-u|,|y-v|)$ over the indicated pairs of sites.
+The checks require neither a boundary convention nor an assumed
+growth property of the ordinary patterns.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+R.~Alonso-Sanz, \emph{Discrete Systems with Memory},
+World Scientific, 2011.
+\href{https://doi.org/10.1142/8119}{doi:10.1142/8119}.
+\bibitem{C}
+LifeWiki contributors, \emph{Infinite growth},
+\href{https://conwaylife.com/wiki/Infinite_growth}{LifeWiki},
+10-cell pattern by Paul Callahan (1997), accessed 26 December 2026.
+\bibitem{W}
+LifeWiki contributors, \emph{Blinker puffer 1},
+\href{https://conwaylife.com/wiki/Blinker_puffer_1}{LifeWiki},
+pattern by Robert Wainwright (1984), accessed 26 December 2026.
+\end{thebibliography}
+\end{document}

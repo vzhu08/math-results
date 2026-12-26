@@ -1,0 +1,206 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Brownian limit for the size of strict (s,s+2)-cores},pdfauthor={Vincent Zhu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The size of strict $(s,s+2)$-cores]{A Brownian limit for the size of strict $(s,s+2)$-cores}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed and checked the argument and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+For a uniform partition into distinct parts with no hooks of length $2n+1$ or $2n+3$, the size divided by $n^3$ converges to twice the squared $L^2$ norm minus the squared $L^1$ norm of Brownian motion shifted by half its terminal value. The two terms arise from the sum and the number of first-column hooks. We prove absolute continuity and convergence of moments. A reflected heat kernel gives the centering and scaling constants, identifying the standardized limit asked for by Zaleski and Zeilberger.
+\end{abstract}
+\maketitle
+
+\section{The limit law}
+A partition is \emph{strict} if its positive parts are distinct. A cell's hook contains that cell, the cells to its right in the same row, and those below it in the same column. An $(s,t)$-core has no hooks of length $s$ or $t$. Let $L_n$ count the cells in a uniform strict $(2n+1,2n+3)$-core, including the empty partition among the choices. Write $\mu_n=\E L_n$ and $\sigma_n^2=\var L_n$.
+
+Zaleski and Zeilberger \cite[pp.~6--9]{ZZ} gave expressions for several moments and asked for the limiting distribution. In the unrestricted simultaneous core problem Even-Zohar \cite{EZ} obtained Watson's $U^2$ distribution. Here distinctness makes the absolute area of the limiting path enter the law.
+
+\begin{theorem}\label{main}
+Let $B$ be standard real Brownian motion on $[0,1]$. Set
+\[
+ X(t)=B(t)-\tfrac12 B(1),\qquad
+ Y=2\int_0^1 X(t)^2\,dt-\left(\int_0^1\abs{X(t)}\,dt\right)^2 .
+\]
+Then $Y$ has an absolutely continuous law and
+\begin{equation}\label{limits}
+ \frac{L_n}{n^3}\ \Longrightarrow\ Y,\qquad
+ \frac{L_n-\mu_n}{\sigma_n}\ \Longrightarrow\
+ \frac{Y-5/16}{\sqrt{467/7680}}.
+\end{equation}
+Both convergences hold also in moments of every positive integer order.
+\end{theorem}
+
+In particular the limiting standardized distribution function is specified at every real argument. Cauchy--Schwarz gives $Y\ge\int_0^1 X(t)^2\,dt$, so the nondegenerate standardized law is bounded below. We compute its normalization directly, independently of any polynomiality assertion for the finite moments.
+
+\section{Counting first-column hooks along a walk}
+Put $s=2n+1$ with $n\ge1$. The number of partitions under consideration is $2^{s-1}$ by Yan, Qin, Jin and Zhou \cite{Y}, also \cite[Theorem~1.1]{BNY}. The empty partition corresponds to the empty ideal of first-column hooks. We use the balanced heights of Baek, Nam and Yu \cite[Definitions 3.10 and 3.13, Theorems 3.14 and 3.15]{BNY}. We give a direct check of the labels in these coordinates because their sizes matter below.
+
+The first-column hook set $H$ of a partition with $N$ positive rows consists of $\lambda_i+N-i$ for $1\le i\le N$. Every finite set of distinct positive integers gives a partition by reversing this formula in descending order. The size is
+\begin{equation}\label{size}
+ \sum_{x\in H}x-\binom{N}{2}.
+\end{equation}
+Strictness means that $H$ has no consecutive integers. The hook lengths in the row starting at $x$ are precisely $x-y$ for $0\le y<x$ missing from $H$. Indeed, if column $j$ has height $\lambda'_j$, then $y=N+j-1-\lambda'_j$ lies strictly between the first-column hooks of rows $\lambda'_j$ and $\lambda'_j+1$, using $-1$ below the last row. These increasing values exhaust the missing integers by counting. Thus for each $c=s,s+2$ we require $x-c\in H$ whenever $x\in H$ and $x\ge c$.
+
+Take a walk $p_0=0,p_1,\ldots,p_s=d>0$ with steps $\pm1$, and put
+\[
+ h_i=p_i-2\left\lfloor(d-1)/4\right\rfloor-1,\qquad
+ r_i=\lceil h_i/2\rceil\quad (0\le i\le s).
+\]
+Thus $h_i$ has parity opposite to $i$, and $h_i=p_i-d/2+\epsilon$ for a constant $\epsilon=\pm1/2$. Write $h_0=-k$ with $k$ positive and odd. Then $h_s=k\pm1$ is even and nonnegative.
+
+\begin{lemma}\label{columns}
+In column $i$ take every integer $q\equiv h_i\pmod 2$ satisfying $0<q\le h_i$ or $h_i<q\le0$. For each one take the label
+\[
+ x(i,j)=(s+1)j-i-1,\qquad
+ j=\begin{cases}q&q>0,\\1-q&q\le0.\end{cases}
+\]
+Their union $H$ runs bijectively over the first-column hook sets in question. Moreover
+\begin{equation}\label{sums}
+ N=\sum_{i=0}^s\abs{r_i},\qquad
+ \left|\sum_{x\in H}x-(s+1)\sum_{i=0}^s r_i^2\right|\le(s+1)N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both end columns use only even $j$. In particular all labels are positive. Reduction modulo $s+1$ recovers $i$, hence also $j$. Each column uses the first $\abs{r_i}$ positive odd or even integers as $j$. In a nonempty column their parity distinguishes the two branches, recovering the sign of $r_i$. This recovers $h_i=2r_i-\mathbf1_{\{i\ \mathrm{even}\}}$ and the walk. Summing the first $\abs{r_i}$ odd or even integers gives $r_i^2$ or $r_i^2+\abs{r_i}$, proving \eqref{sums}.
+
+Consecutive labels in adjacent columns would have the same $j$ and opposite branches. This requires one height at least $j$ and the other at most $-j-1$. Across the end columns the two $j$ would differ by one, also impossible.
+
+Subtracting $s$ gives $(i-1,j-1)$ for $i>0$, and subtracting $s+2$ gives $(i+1,j-1)$ for $i<s$. If $j\ge2$, the required level in the adjacent column is $q-1$ on the positive branch and $q+1$ on the other. The height changes by one, so these levels occur. If $j=1$, then $i>0$ and $x(i,j)<s$. At the ends, subtracting $s$ at $i=0$ gives $(s,j)$ with $j\le k-1\le h_s$. Subtracting $s+2$ at $i=s$ yields a nonnegative label only for $j\ge4$, when $(0,j-2)$ occurs since $j-2\le k-1$. This proves both closure conditions. Exactly $2^{s-1}$ walks end above zero by reflection, so injectivity and the count finish the proof.
+\end{proof}
+
+For example, when $s=3$ the walks $+++$, $++-$, $+-+$ and $-++$ give the respective hook sets $\{1,4\}$, $\{1\}$, $\varnothing$ and $\{2\}$. Their sizes are $4,1,0,2$. In general the alternating walk starting with a positive step has heights $-1,0,-1,0,\ldots,0$ and gives the empty set.
+
+\section{From the walk to Brownian motion}
+Let $W_s$ be the linear interpolation on the mesh $i/s$ of an unrestricted simple symmetric walk divided by $\sqrt{s}$. Define
+\[
+ M=\|W_s\|_\infty,\qquad X_s(t)=W_s(t)-W_s(1)/2,\qquad
+ F(f)=2\int_0^1 f^2-\left(\int_0^1 |f|\right)^2.
+\]
+Reflect the entire walk if it ends below zero. Since $s$ is odd, this gives the uniform walk of Lemma~\ref{columns}, and reflection preserves $F(X_s)$. Put $\eta=\operatorname{sgn}W_s(1)$. The height formula gives
+\[
+ \left|2r_i/\sqrt{s}-\eta X_s(i/s)\right|\le 3/(2\sqrt{s}).
+\]
+On each mesh interval the oscillation of $X_s$ is at most $1/\sqrt{s}$, and $\|X_s\|_\infty\le 3M/2$. Comparing first absolute powers and then squares gives
+\begin{align*}
+ \frac{N}{s^{3/2}}&=\frac12\int_0^1 |X_s|+
+     O\left(\frac{1+M}{\sqrt s}\right),\\
+ \frac{1}{s^3}\sum_{x\in H}x&=\frac14\int_0^1 X_s^2+
+     O\left(\frac{(1+M)^2}{\sqrt s}\right).
+\end{align*}
+Indeed, the extra right endpoint in the two sums costs at most $O((1+M)^2/s)$ after normalization. The error term in \eqref{sums} costs $O((1+M)/\sqrt s)$ by the first estimate. By \eqref{size} and $s/n=2+1/n$, this couples $L_n$ with the unrestricted walk so that
+\begin{equation}\label{bound}
+ \left|L_n/n^3-F(X_s)\right|\le C_0 (1+M)^2/\sqrt s
+\end{equation}
+for an absolute constant $C_0$.
+
+For $u\ge0$, the exponential martingale bound gives $\Pr(M\ge u)\le2e^{-u^2/2}$. Indeed, for the unscaled walk $S_j$ apply the maximal inequality to $\exp(\theta S_j)$ with $\theta=u/\sqrt{s}$, use $\cosh\theta\le e^{\theta^2/2}$ and repeat with $-S_j$. Donsker's invariance principle and continuity in the uniform norm give $F(X_s)\Rightarrow F(X)$. The functionals of Brownian motion depend only on its continuous path law. They are measurable up to completion by approximation on deterministic meshes. The tail bound and \eqref{bound} give convergence of the error to zero in every finite $L^p$ for $p\ge1$, as well as uniform integrability of every positive integer power of $L_n/n^3$. This proves the first limit with its moment assertion.
+
+\section{Normalization from the reflected heat kernel}
+Write $A=\int_0^1 X^2$ and $C=\int_0^1 |X|$. We compute the five quantities needed for the first two moments of $Y=2A-C^2$. For a duration $T>0$ write $X_T(t)=B(t)-B(T)/2$ using standard Brownian motion on $[0,T]$. For a list $a=(a_1,\ldots,a_m)$ in Table~\ref{table} define
+\[
+ I_a(T)=\E\prod_{j=1}^m\int_0^T |X_T(t)|^{a_j}\,dt,\qquad
+ d=m+\tfrac12\sum_j a_j.
+\]
+All entries after the first in each list are identical. Brownian scaling gives $I_a(T)=T^d I_a(1)$.
+
+For $u,v\in[0,T]$ the covariance is $T/4-|u-v|/2$. Extend by $X_T(t+T)=-X_T(t)$. This centered Gaussian process is stationary. Indeed, a shift that moves exactly one of two times past the endpoint replaces their distance $w$ by $T-w$ and reverses the covariance sign, leaving its value unchanged. The absolute value is periodic. Thus in $I_a(T)/T$ one may fix the first time at zero by translating the other times around the circle. Ordering the remaining times contributes $(m-1)!$.
+
+Write $0=t_1<t_2<\cdots<t_m<t_{m+1}=T$ and $x_{m+1}=-x_1$. The joint density of the first $m$ values is
+\[
+ 2\prod_{j=1}^m p_{t_{j+1}-t_j}(x_{j+1}-x_j),\qquad
+ p_t(x)=(2\pi t)^{-1/2}\exp(-x^2/(2t)).
+\]
+In fact $B(T)=-2x_1$ and $B(t_j)=x_j-x_1$ for $2\le j\le m$, giving the factor two by change of variables.
+
+Integrate $I_a(T)/T$ against $e^{-T/2}\,dT$ on $(0,\infty)$. The $m$ time gaps now range independently over $(0,\infty)$ with unit Jacobian. By Tonelli and the Gaussian integral $\int_0^\infty e^{-t/2}p_t(x)\,dt=e^{-|x|}$ we obtain
+\begin{equation}\label{green}
+ 2^d(d-1)!\,I_a(1)=2(m-1)!\,J_a,\qquad
+ J_a=\int_{\R^m}e^{-V(x)}\prod_j|x_j|^{a_j}\,dx,
+\end{equation}
+where $V(x)=\sum_{j=1}^m|x_{j+1}-x_j|$ uses the reflected endpoint. The Gaussian integral also follows by taking the Fourier transform in $x$, which gives $2/(1+\xi^2)$ on both sides with frequency $\xi$ in radians.
+
+\begin{table}[ht]
+\caption{Occupation moments from \eqref{green}.}\label{table}
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$a$ & $d$ & $J_a$ & \multicolumn{2}{c}{$I_a(1)$}\\
+\midrule
+$(2)$ & 2 & $1/2$ & $\E A$ & $1/4$ \\
+$(1,1)$ & 3 & $3/2$ & $\E C^2$ & $3/16$ \\
+$(2,2)$ & 4 & $5$ & $\E A^2$ & $5/48$ \\
+$(2,1,1)$ & 5 & $123/8$ & $\E AC^2$ & $41/512$ \\
+$(1,1,1,1)$ & 6 & $159/4$ & $\E C^4$ & $159/2560$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are details to reproduce the arithmetic in Table~\ref{table}. Sum over signs $\delta_i=\pm1$ and all permutations $\pi$ of $1,\ldots,m$. In one such region write
+\[
+ x_{\pi(j)}=\delta_{\pi(j)}(y_1+\cdots+y_j),\qquad y_j\ge0.
+\]
+The absolute Jacobian is one. The order and signs fix the sign of each difference in $V$, so $V=\sum c_j y_j$ with $c_j$ obtained by setting $y_j=1$ and all other gaps to zero. Each $c_j>0$ because a constant chain ending at the negative of its start must be zero. Add the following contribution from that region:
+\[
+ \sum_{b\in\mathbb N_0^m}
+ [y_1^{b_1}\cdots y_m^{b_m}]
+ \left(\prod_{j=1}^m(y_1+\cdots+y_j)^{a_{\pi(j)}}\right)
+ \prod_{j=1}^m\frac{b_j!}{c_j^{b_j+1}}.
+\]
+For example, for $(1,1)$ there are eight regions, each with $c_1=c_2=2$ and polynomial $y_1^2+y_1 y_2$. Each gives $3/16$. The largest row has $16\cdot24$ regions and degree four.
+
+The table gives
+\[
+ \E Y=5/16,\qquad
+ \E Y^2=4\E A^2-4\E AC^2+\E C^4=1217/7680,\qquad
+ \var Y=467/7680.
+\]
+Thus $\mu_n/n^3\to5/16$ and $\sigma_n/n^3\to\sqrt{467/7680}$ by moment convergence. For $n\ge1$ the empty partition and the one-box partition show $\sigma_n>0$. Standardizing proves the second limit in \eqref{limits}, again with convergence of moments.
+
+\section{Absolute continuity}
+Almost surely $X(1/2)\ne0$. By continuity some closed interval $[a,b]\subset(0,1)$ with rational endpoints has $a<b$ and $X$ strictly of one sign throughout. Fix such a deterministic interval and examine the event of either strict sign on it. Let $f$ be the piecewise linear tent supported on this interval, zero at the endpoints and one at $m=(a+b)/2$. Set
+\[
+ U=B(m)-\frac{B(a)+B(b)}{2},\qquad R=X-Uf.
+\]
+Then $U$ is centered normal of variance $(b-a)/4$, and $\E[U B(t)]=f(t)(b-a)/4$. As $f(1)=0$, the Gaussian coordinate $U$ is independent of $R$, first at finitely many times and hence as a continuous random path.
+
+For each fixed path $R$ and either choice of sign on $[a,b]$, the integral of $|R+Uf|$ is affine in $U$ on the corresponding event. Outside $[a,b]$ it does not vary. Thus $Y$ there is quadratic in $U$ with leading coefficient
+\[
+ 2\int_0^1 f^2-\left(\int_0^1 f\right)^2\ge\int_0^1 f^2>0 .
+\]
+The inverse image of a Lebesgue null set under a nonconstant quadratic is null by local invertibility off its critical point. Integrating first in $U$ gives zero probability for $Y$ to hit that set on either sign event. Taking the countable union over the intervals proves absolute continuity and completes Theorem~\ref{main}.
+
+\begin{thebibliography}{99}
+\bibitem{BNY}
+J. Baek, H. Nam and M. Yu,
+A bijective proof of Amdeberhan's conjecture on the number of $(s,s+2)$-core partitions with distinct parts,
+\href{https://arxiv.org/abs/1705.02691}{arXiv:1705.02691}.
+\bibitem{EZ}
+C. Even-Zohar,
+Sizes of simultaneous core partitions,
+\href{https://arxiv.org/abs/2003.13671}{arXiv:2003.13671}.
+\bibitem{Y}
+S. H. F. Yan, G. Qin, Z. Jin and R. D. P. Zhou,
+On $(2k+1,2k+3)$-core partitions with distinct parts,
+\href{https://arxiv.org/abs/1604.03729}{arXiv:1604.03729}.
+\bibitem{ZZ}
+A. Zaleski and D. Zeilberger,
+Explicit expressions for the expectation, variance and higher moments of the size of a $(2n+1,2n+3)$-core partition with distinct parts,
+\emph{J. Difference Equ. Appl.} \textbf{23} (2017), 1241--1254.
+\href{https://arxiv.org/abs/1611.05775}{arXiv:1611.05775}.
+\end{thebibliography}
+\end{document}

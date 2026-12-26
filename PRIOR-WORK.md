@@ -1244,6 +1244,54 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### stanley partition bounds
+
+**Screened** · 2026-12-26 · [Result](results/stanley-partition-bounds/README.md)
+
+Compare the [original question](https://arxiv.org/pdf/math/0409480v2) and [related work](https://doi.org/10.1016/j.jcta.2005.03.001). Berkovich and Garvan supply the dissection and ask for an elementary proof. This proof uses analytic tools. A separate private Lean check verifies both inequalities.
+
+### wythoff value one
+
+**Screened** · 2026-12-26 · [Result](results/wythoff-value-one/README.md)
+
+Compare the [original question](https://sites.math.rutgers.edu/~zeilberg/math640_12.html) and [related work](https://doi.org/10.1016/0304-3975(90)90098-3). The paper credits Blass and Fraenkel and compares the classification with Nivasch’s work. Private Lean verification covers the classification and the finite rule. No practical runtime or state minimality claim.
+
+### wythoff value two
+
+**Screened** · 2026-12-26 · [Result](results/wythoff-value-two/README.md)
+
+Compare the [original question](https://sites.math.rutgers.edu/~zeilberg/math640_12.html) and [related work](https://doi.org/10.1017/CBO9780511807251.019). Nivasch’s work provides the starting comparison. Earlier variants change the legal moves. The classification and bounded finite-state existence were checked privately in Lean. The paper makes no claim of state minimality.
+
+### life with three step memory
+
+**Screened** · 2026-12-26 · [Result](results/life-with-three-step-memory/README.md)
+
+Compare the [original question](https://doi.org/10.1142/8119) and [related work](https://doi.org/10.1007/978-1-84996-217-9_15). The model is the stated three-step specialization of Alonso-Sanz’s memory rule. Both growth claims passed private Lean checks. The full-history problem and seed minimality are outside the result.
+
+### octic trefoil tube
+
+**Screened** · 2026-12-26 · [Result](results/octic-trefoil-tube/README.md)
+
+Compare the [original question](https://arxiv.org/pdf/math/9712205v2#page=7) and [related work](https://doi.org/10.1142/S021821659400006X). The construction passed a private unconditional Lean check. The checked lower bound assumes the separated four-contact line for every competing tube. The paper invokes the published geometric result. The outside-knotted variant and singular cases are excluded.
+
+### planar extension dilation
+
+**Screened** · 2026-12-26 · [Result](results/planar-extension-dilation/README.md)
+
+Compare the [original question](https://doi.org/10.5565/PUBLMAT_35191_12) and [related work](https://doi.org/10.4171/RMI/673). Jones gives the numerical conclusion. The paper credits Bishop’s use of circular normalization and boundary-length gain. Private Lean proofs cover parts and conditional reductions. The full geometric construction remains written.
+
+### odd core size limit
+
+**Screened** · 2026-12-26 · [Result](results/odd-core-size-limit/README.md)
+
+Compare the [original question](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/armin.html) and [related work](https://doi.org/10.1080/10236198.2017.1318864). Zaleski and Zeilberger computed several limiting moments. The paper credits the earlier enumeration and gives the probability-law identification in writing.
+
+### convex pentagons avoiding core
+
+**Screened** · 2026-12-26 · [Result](results/convex-pentagons-avoiding-core/README.md)
+
+Compare the [original question](https://arxiv.org/abs/2311.03645v2) and [related work](https://doi.org/10.1007/BF01215345). The original authors gave the unrestricted conjecture and the upper construction. The new lower bound uses the mutually avoiding core. The unrestricted problem remains open. The proof is written.
+
 ### An entire homoclinic orbit at a hyperbolic equilibrium
 
 **Screened** · 2026-12-26 · [Result](results/entire-homoclinic/README.md)

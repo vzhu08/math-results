@@ -175,6 +175,19 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 |---|---|---|---|
 | [Surjectivity onto the plane](relu-plane/README.md) | **Myrisiotis's Open Problem 1.** Deciding surjectivity with one hidden ReLU layer and two outputs is Π₂ᴾ-complete even with hidden fan-in three and integer parameters bounded by four. Input dimension varies. | Written complexity proof · [Lean reduction](relu-plane/AstraLive/Solution.lean) · [Preprint](relu-plane/paper.pdf) · [Code](relu-plane/network.py) | [Believed novel](../PRIOR-WORK.md#surjectivity-onto-the-plane) |
 
+## December 26 results
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [Strict bounds for the Stanley partition difference](stanley-partition-bounds/README.md) | The paper proves both strict inequalities posed by Berkovich and Garvan, for the absolute Stanley partition difference over the required even and odd ranges. | Written · [Paper](stanley-partition-bounds/paper.pdf) | [Screened](../PRIOR-WORK.md#stanley-partition-bounds) |
+| [A finite-state rule for Wythoff value one](wythoff-value-one/README.md) | A 165-state rule classifies every pair of pile sizes with Grundy value one in ordinary Wythoff Nim, including equal and empty piles.. | Written · [Paper](wythoff-value-one/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-one) |
+| [Fibonacci digits and Wythoff value two](wythoff-value-two/README.md) | A 6,711-state Fibonacci-digit construction recognizes the positions of Grundy value two in ordinary Wythoff Nim. | Written · [Paper](wythoff-value-two/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-two) |
+| [Unbounded growth in Life with three-step majority memory](life-with-three-step-memory/README.md) | Two finite configurations give unbounded growth in Life with three-step majority memory. | Written · [Paper](life-with-three-step-memory/paper.pdf) | [Screened](../PRIOR-WORK.md#life-with-three-step-memory) |
+| [An octic tube around a trefoil](octic-trefoil-tube/README.md) | The paper constructs a degree-eight polynomial whose entire real zero set at the specified level is the smooth boundary of a tube around a trefoil, and obtains the matching degree minimum for that scope using Kuperberg’s geometric lower bound.. | Written · [Paper](octic-trefoil-tube/paper.pdf) | [Screened](../PRIOR-WORK.md#octic-trefoil-tube) |
+| [A geometric construction of planar extensions with dilation three](planar-extension-dilation/README.md) | A written construction enlarges a connected planar set of finite length by a controlled amount so that any pair of points of the enlarged set can be joined within three times its Euclidean distance. | Written · [Paper](planar-extension-dilation/paper.pdf) | [Screened](../PRIOR-WORK.md#planar-extension-dilation) |
+| [A Brownian limit for the size of strict odd core partitions](odd-core-size-limit/README.md) | For uniformly chosen distinct-part partitions with no hooks divisible by 2n+1 or 2n+3, the paper identifies the limiting law of the centered and scaled size by a functional of standard Brownian motion. | Written · [Paper](odd-core-size-limit/paper.pdf) | [Screened](../PRIOR-WORK.md#odd-core-size-limit) |
+| [Counting convex pentagons with a mutually avoiding core](convex-pentagons-avoiding-core/README.md) | For 2m+t planar points in general position, with m at least four and t in {0,1,2}, suppose two m-point subsets are mutually avoiding. | Written · [Paper](convex-pentagons-avoiding-core/paper.pdf) | [Screened](../PRIOR-WORK.md#convex-pentagons-avoiding-core) |
+
 ## December 15 studies
 
 | Study | Scope | Evidence | Novelty |
