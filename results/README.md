@@ -105,6 +105,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Finite Pierce expansions](pierce-expansions/README.md) | An argument for 19/65 plus epsilon. [Davies](https://hexagonmath.org/pdf/2612.01539v1#page=1) gives a stronger quarter-power bound up to subpower factors. | [Partial Lean](pierce-expansions/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#pierce-expansions) |
 | [A finite-prime tangent test](totient-tangents/README.md) | Alternative derivation of a previously stated criterion for the derivative of the totient-ratio distribution (Erdős 50). | Written | [Known](../PRIOR-WORK.md#totient-tangents) |
 | [Function-field Littlewood exceptional sets](littlewood/README.md) | Infinite logarithmic Hausdorff dimension for every odd finite field by descent from extensions. | [Lean](littlewood/VERIFICATION.md) | [Screened](../PRIOR-WORK.md#function-field-littlewood) |
+| [Counting the Sylvester–Lipschitz numbers](sylvester-lipschitz/README.md) | Increasing trees, folded-path walks and an even-parameter correction give the all-integer count with its exact sign. | Written · [Paper](sylvester-lipschitz/paper.pdf) · [Checks](sylvester-lipschitz/check.py) | [Screened](../PRIOR-WORK.md#counting-the-sylvesterlipschitz-numbers) |
 
 ## Analysis and quadrature
 

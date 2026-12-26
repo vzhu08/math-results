@@ -1,0 +1,243 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\NN}{N_k}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Counting the Sylvester--Lipschitz numbers]{Counting the Sylvester--Lipschitz numbers\\with increasing trees and closed walks}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the argument,
+checked finite cases and drafted the article. A separate AI reviewed
+the mathematical argument, including both endpoint conditions.}
+\date{December 25, 2026}
+\begin{abstract}
+We count a family of objects of cardinality
+$|a^{k+1}(a^{2k}-1)B_{2k}/(2k)|$ for each integer $a$ and $k\ge1$.
+An increasing tree determines the types of the steps of a closed walk.
+The edge multiplicities come from the inverse of a second difference
+on a finite path. When $a$ is even, a separate family of full binary
+trees accounts for the central term of the cotangent multiplication formula.
+\end{abstract}
+\maketitle
+
+\section{The objects}
+
+Write $t/(e^t-1)=\sum_{r\ge0}B_rt^r/r!$. The Sylvester--Lipschitz
+integrality theorem, discussed for instance in~\cite{S}, concerns
+\[
+ L_k(a)=a^{k+1}(a^{2k}-1)\frac{B_{2k}}{2k}.
+\]
+Chow~\cite{C} asked for a combinatorial interpretation beyond $a=2$.
+We use unordered trees so that all multiplicities, including those
+for $a=2$, count objects directly.
+
+Fix $n=|a|$ and set $m=\max(0,\lfloor(n-1)/2\rfloor)$.
+On the vertices $1,\dots,m$ define two types of directed edges, with
+loops allowed. Their multiplicities are the entries of $X$ and $Y$,
+where
+\begin{equation}\label{matrices}
+ K_{ih}=\min(i,h)\bigl(n-2\max(i,h)\bigr),\qquad
+ X=2K,\qquad Y=4K-nI.
+\end{equation}
+These entries are nonnegative integers. The only issue is the diagonal
+of $Y$, where
+\[
+ 4i(n-2i)-n=(4i-1)(n-2i)-2i\ge 2i-1.
+\]
+
+Let $\T_{r,j}$ consist of rooted trees on the labels $1,\ldots,r+1$,
+increasing away from the root, with at most two children at each
+vertex and exactly $j$ vertices having two children. Children are
+unordered. Write $U(r,j)=|\T_{r,j}|$. Counting the edges gives
+$j+1$ leaves and $r-2j$ vertices having just one child.
+
+For $k\ge1$, count the following two disjoint families.
+\begin{enumerate}
+\item Choose a tree in $\T_{2k-2,j}$, a color in $\{1,\ldots,n\}$,
+and a closed walk of length $k$ with a specified start. Its first
+$j+1$ edges have type $X$ and the rest have type $Y$. Parallel edges
+are distinct and we count walks with their step positions, without
+taking rotations.
+\item For even $n$, choose a tree in $\T_{2k-2,k-1}$ and a word of
+length $k+1$ on $n/2$ letters. Every internal vertex of this tree
+has two children.
+\end{enumerate}
+
+
+Write $\NN(n)$ for the total size. The empty vertex set contributes
+no walks. Matrix multiplication lists all choices of the intervening
+vertices and edges, so
+\begin{equation}\label{count}
+\begin{split}
+ \NN(n)={}& n\sum_{j=0}^{k-1} U(2k-2,j)
+      \tr\!\left(X^{j+1}Y^{k-1-j}\right)\\
+   &+ \mathbf 1_{2\mid n}\,(n/2)^{k+1}U(2k-2,k-1).
+\end{split}
+\end{equation}
+
+\begin{theorem}\label{main}
+For every integer $a$ and every $k\ge1$,
+\[
+ L_k(a)=(-1)^{k-1}
+ \begin{cases}
+   \NN(|a|), &a\ge0,\\
+   (-1)^{k+1}\NN(|a|), &a<0.
+ \end{cases}
+\]
+In particular, $\NN(n)=|L_k(n)|$ for $n\ge0$.
+\end{theorem}
+
+For $n=4$ the matrices have one entry each, $X=(4)$ and $Y=(4)$.
+At $k=2$ there are two trees, the chain and the root with two leaves.
+Each has $4\cdot16$ choices in the first family. Only the second
+tree contributes to the second family, in $2^3$ ways. The total is
+$136$, agreeing with $L_2(4)=-136$.
+
+\section{Derivatives and insertion}
+
+Let $U(r,j)=0$ outside $0\le 2j\le r$. Initially $U(0,0)=1$.
+The new largest label must be a leaf. Removing it gives the inverse
+to insertion at its parent. There are $j+1$ possible parents that
+are leaves, preserving $j$, and $r-2j$ unary parents, increasing $j$.
+Consequently
+\begin{equation}\label{insert}
+ U(r+1,j)=(j+1)U(r,j)+(r+2-2j)U(r,j-1).
+\end{equation}
+
+\begin{lemma}\label{diff}
+For $z=\tan u$ finite and $r\ge0$,
+\[
+ \frac{d^{r+1}}{du^{r+1}}\tan u
+ =\sum_{0\le2j\le r} U(r,j)W_{r,j}(z),
+ \qquad
+ W_{r,j}(z)=2^j(1+z^2)^{j+1}(2z)^{r-2j}.
+\]
+\end{lemma}
+\begin{proof}
+The base case is $(\tan u)'=1+z^2$. By the product rule,
+\[
+ (1+z^2)W'_{r,j}(z)
+ =(j+1)W_{r+1,j}(z)+(r-2j)W_{r+1,j+1}(z),
+\]
+where the final term is omitted if $r=2j$. These coefficients
+are exactly the two insertion counts in~\eqref{insert}.
+\end{proof}
+
+\section{From cotangents to walks}
+
+For $n=0,1$ both counts vanish, so take $n\ge2$. The function
+$G(t)=\cot t-n\cot(nt)$ has a removable singularity at zero.
+Since $\cot t=\ii+2\ii/(e^{2\ii t}-1)$, the coefficient of
+$t^{2k-1}$ in its Laurent expansion is $(2\ii)^{2k} B_{2k}/(2k)!$.
+Substituting $nt$ and multiplying by $n$ scales this coefficient
+by $n^{2k}$. Thus
+\begin{equation}\label{ber}
+ G^{(2k-1)}(0)=(-1)^{k-1}4^k(n^{2k}-1)\frac{B_{2k}}{2k}.
+\end{equation}
+The product of $\sin(t+\pi q/n)$ for $0\le q<n$ is proportional
+to $\sin(nt)$, by factoring $w^n-1$ at $w=e^{2\ii t}$. Its logarithmic
+derivative gives
+\begin{equation}\label{shift}
+ G(t)=\sum_{q=1}^{n-1} \tan(t+\theta_q-\pi/2),
+ \qquad \theta_q=\pi q/n .
+\end{equation}
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Multiply the derivative of order $2k-1$ in~\eqref{shift}, at zero,
+by $n(n/4)^k$. By~\eqref{ber} the left side becomes
+$(-1)^{k-1}L_k(n)$. For a tree in $\T_{2k-2,j}$,
+Lemma~\ref{diff} assigns the weight $W_{2k-2,j}(-\cot\theta_q)$
+before scaling.
+
+If $n$ is even, the index $q=n/2$ has $\cot\theta_q=0$.
+Its weight vanishes unless $j=k-1$, when the scaled weight is
+$n(n/4)^k2^{k-1}=(n/2)^{k+1}$. This gives the second family.
+
+For all other indices pair $q$ with $n-q$, using $1\le q\le m$
+as representatives. Their cotangents are opposite. Because the
+exponent $2k-2-2j$ is even, the scaled weight of a pair is
+\begin{align}
+ 2n(n/4)^k W_{2k-2,j}(-\cot\theta_q)
+ &= n\left(\frac{n}{2\sin^2\theta_q}\right)^{j+1}
+        \left(n\cot^2\theta_q\right)^{k-1-j}.\label{pair}
+\end{align}
+We show that the sum of~\eqref{pair} is the walk count with its
+$n$ colors. For $m=0$ both sides vanish. Otherwise consider
+\[
+ (Dv)_i=2v_i-v_{i-1}-v_{i+1},\quad 1\le i\le m,\qquad
+ v_0=0,\qquad
+ v_{m+1}=\begin{cases}0& n\text{ even},\\-v_m& n\text{ odd}.\end{cases}
+\]
+In the $h$th column of $K$ the two affine pieces are $i(n-2h)$
+for $i\le h$ and $h(n-2i)$ for $i\ge h$. Their slopes differ by $n$. At $i=m+1$ the second piece takes the value
+$0$ for $n=2m+2$ and $-h=-K_{mh}$ for $n=2m+1$. Thus the slope
+drop gives $DK=nI$, also at the last vertex.
+
+For $1\le q\le m$, the vector $v_i=\sin(2i\theta_q)$ satisfies
+both endpoint conditions and is an eigenvector of $D$ with eigenvalue
+$4\sin^2\theta_q$. Indeed the extended sine has value $\sin(n\theta_q)=0$ at
+the right endpoint for even $n$. For odd $n$ the values at $m$ and
+$m+1$ are $\sin((n-1)\theta_q)$ and $\sin((n+1)\theta_q)$, which
+sum to zero. The first coordinate is nonzero. The eigenvalues are
+distinct since the angles increase strictly within $(0,\pi/2)$.
+Hence these vectors give a basis. From $DK=nI$ we get
+\[
+ Kv=\frac{n}{4\sin^2\theta_q}v,\qquad
+ Xv=\frac{n}{2\sin^2\theta_q}v,\qquad
+ Yv=n\cot^2\theta_q\,v.
+\]
+Summing~\eqref{pair} now gives $n\tr(X^{j+1}Y^{k-1-j})$.
+This proves~\eqref{count} for the scaled derivative.
+Finally $L_k(-n)=(-1)^{k+1}L_k(n)$.
+\end{proof}
+
+\section{Specializations}
+
+For $n=5$ the two edge types give
+\[
+ X=\begin{pmatrix}6&2\\2&4\end{pmatrix},\qquad
+ Y=\begin{pmatrix}7&4\\4&3\end{pmatrix}.
+\]
+At $k=2$ the chain allows $\tr(XY)=70$ closed walks and the branching
+tree allows $\tr(X^2)=60$. For instance, the two off-diagonal terms
+in $\tr(XY)$ each count $2\cdot4$ walks, one term per starting vertex.
+There are five colors, giving $N_2(5)=650$.
+
+For $n=2$ the first family is empty and there is one word for each
+full tree. Ordering its children gives $2^{k-1}$ choices per tree,
+recovering the classical tangent number interpretation~\cite{HL}.
+For $n=3$ one has $X=(2)$ and $Y=(1)$. A tree with $j$ binary vertices
+contributes $3\cdot 2^{j+1}$ objects. Ordering the children gives
+$2^j$ choices, so $\NN(3)$ is six times the number of plane increasing
+trees of outdegree at most two on $2k-1$ labels. This proves the
+specialization pointed out by Claude Chaunier in a comment
+on~\cite{C}, using David Callan's description of A080635~\cite{OEIS}.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+T.~Chow, \emph{Combinatorial interpretation of Sylvester--Lipschitz
+formula?}, MathOverflow, 19 October 2023.
+\url{https://mathoverflow.net/questions/456764}.
+\bibitem{HL}
+G.-N.~Han and J.-Y.~Liu, \emph{Combinatorial proofs of some properties
+of tangent and Genocchi numbers}, 2018. \url{https://arxiv.org/abs/1707.08882}.
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+A080635, comment of D.~Callan, 30 March 2007.
+\url{https://oeis.org/A080635}.
+\bibitem{S}
+I.~Sh.~Slavutskii, \emph{A note on Bernoulli numbers},
+J. Number Theory \textbf{53} (1995), 309--310.
+\href{https://doi.org/10.1006/jnth.1995.1093}{doi:10.1006/jnth.1995.1093}.
+\end{thebibliography}
+\end{document}

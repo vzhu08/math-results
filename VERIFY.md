@@ -1,5 +1,9 @@
 # Checking the results
 
+## Counting the Sylvester–Lipschitz numbers
+
+The [written paper](results/sylvester-lipschitz/paper.pdf) proves the tree and walk interpretation. The [checker](results/sylvester-lipschitz/check.py) reproduces the signed Bernoulli comparisons, small trees and exact walk counts.
+
 ## Three cycle counts under opposite shifts
 
 The [written paper](results/shifted-cycles/paper.pdf) proves the histogram and contraction formulas. The [checker](results/shifted-cycles/check.py) reproduces exact fiber and polynomial comparisons.

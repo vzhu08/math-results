@@ -1237,6 +1237,12 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Counting the Sylvester–Lipschitz numbers
+
+**Screened** · 2026-12-25 · [Result](results/sylvester-lipschitz/README.md)
+
+The integrality theorem is classical, as discussed by [Slavutskii](https://doi.org/10.1006/jnth.1995.1093). [Han and Liu](https://arxiv.org/abs/1707.08882) cover tangent numbers at two. Claude Chaunier identifies the odd [A080635](https://oeis.org/A080635) terms at three in the comments on [Chow's question](https://mathoverflow.net/questions/456764), and David Callan gives the tree description there. This paper gives a uniform signed interpretation. The dated comparison located no earlier account of that scope and the paper makes no priority claim.
+
 ### Three cycle counts under opposite shifts
 
 **Screened** · 2026-12-25 · [Result](results/shifted-cycles/README.md)
