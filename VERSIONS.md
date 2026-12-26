@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 26 December 2026 · [Stable trigonometric quadrature, version 1](https://github.com/vzhu08/math-results/blob/91e56d10529e42e02531937a6d73670d4aba6419/results/perturbed-quadrature/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/91e56d10529e42e02531937a6d73670d4aba6419/results/perturbed-quadrature/paper.tex) · [Current note](results/perturbed-quadrature/README.md). Written continuous-function convergence and sharp leading weight growth.
+
 - 26 December 2026 · [Two logarithm sums of Piezas, version 1](https://github.com/vzhu08/math-results/blob/9fc43987cbaa2939a0f014e161abe471d26b4710/results/piezas-sums/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/9fc43987cbaa2939a0f014e161abe471d26b4710/results/piezas-sums/paper.tex) · [Current note](results/piezas-sums/README.md). Written derivation of the two all-degree identities.
 
 - 26 December 2026 · [Negative discrete Green values in three dimensions, version 1](https://github.com/vzhu08/math-results/blob/6bdeaad76f36b364f5b05485f4b092fefe8acbee/results/green3d/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/6bdeaad76f36b364f5b05485f4b092fefe8acbee/results/green3d/paper.tex) · [Current note](results/green3d/README.md). Written persistence results on two families of strictly Delaunay meshes.
