@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Mesh grading in recovered finite elements
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Recovery rates and graded obstruction](results/rfem/README.md)
+
+[Georgoulis and Pryer](https://arxiv.org/pdf/1705.03649#page=10) introduced recovered elements and reported higher-degree rates on uniform meshes. [Dong, Georgoulis and Pryer](https://arxiv.org/pdf/1804.08259#page=6) study equal degrees. The [orthogonal post-processor](https://arxiv.org/pdf/1906.04658#page=5) uses a different recovery procedure. We believe the stated estimates and sharp graded energy obstruction are new for arithmetic affine-to-quadratic recovery with the positive squared edge-size penalty in the Dirichlet Poisson problem. The proof uses standard Galerkin and duality arguments. The abstract flow bound and conditional intermediate steps carry no separate priority claim.
+
 ### Entropy loss under projected translation
 
 **Believed novel** · 2026-12-25 · Moderate confidence · [Projected translation, degree-one witness and nodal Strang cycle](results/sldg-entropy/README.md)

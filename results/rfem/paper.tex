@@ -1,0 +1,328 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\en}[1]{\lvert #1\rvert_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\jj}[1]{\lVert #1\rVert_J}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Linear-to-quadratic recovery on triangles]{Sharp dependence on mesh grading for\\
+linear-to-quadratic recovered finite elements}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified
+the problem, developed and independently reviewed the proofs, checked
+finite examples and drafted the paper.}
+\date{December 25, 2026}
+\begin{abstract}
+Can a discontinuous affine approximation reproduce the convergence
+rates of conforming quadratics? For the nodal recovery method of
+Georgoulis and Pryer we prove second-order energy and third-order
+$L^2$ convergence on quasi-uniform triangular meshes for the Dirichlet
+Poisson problem with the corresponding regularity. A weighted flow
+between vertices opposite each edge gives a right inverse for recovery.
+On shape-regular graded meshes the worst-case energy rate in the largest
+diameter is exactly $3/2$. For a fixed smooth solution, a signed sum
+of midpoint defects forces a penalty paid in a coarse region outside
+the support of the solution.
+\end{abstract}
+\maketitle
+
+\section{The method and the estimates}
+
+Georgoulis and Pryer \cite[after Corollary 4.4, (27) and \S7.1]{GP}
+observed an extra order of convergence when recovering discontinuous
+polynomials of degree $r$ into conforming polynomials of degree $r+1$.
+Their analysis of constants leaves open the first case with nonconstant
+trial functions. They suggested a dimension count as a possible
+explanation. We study $r=1$ with the positive $h^2$ jump coefficient.
+The experiments used uniform meshes. Our graded example concerns the
+extension of these rates to locally quasi-uniform meshes. The later
+polytopic analysis \cite[Remark 3.2]{poly} uses equal polynomial degrees.
+
+Let $\Omega$ be a bounded polygon in the plane. Let $\TT$ be a conforming
+straight triangular mesh, $h_T=\operatorname{diam}T$, $H=\max h_T\le1$
+and $\delta=\min h_T$. We assume a uniform positive minimum angle.
+Write $h_e$ for the mean of the incident diameters at an edge $e$,
+including the single diameter on the boundary. Let $V$ consist of
+arbitrary affine functions on each triangle, and let $W$ consist of
+continuous piecewise quadratics with zero boundary trace. The recovery
+$E:V\to W$ averages all incident values at each interior vertex and each
+interior edge midpoint, and sets all boundary nodes to zero. Use
+\[
+ a(w,z)=\int_\Omega\nabla w\cdot\nabla z\dd x,\qquad
+ s(v,q)=c\sum_e h_e^2\int_e [v][q]\dd s,\qquad c>0
+\]
+with fixed $c$, the signed trace difference across each interior edge
+and the trace on boundary edges. We take the coefficient to be
+$c h_e^2$ on every edge, including boundary edges. Put $\en w^2=a(w,w)$ and
+$\jj v^2=s(v,v)$. For $u\in H^3(\Omega)\cap H^1_0(\Omega)$, the
+solution with source $-\Delta u$, define $u_h\in V$ by
+\begin{equation}\label{eq:method}
+ a(Eu_h,Ev)+s(u_h,v)=a(u,Ev)\qquad (v\in V).
+\end{equation}
+Equivalently, $u_h$ minimizes $\en{u-Ev}^2+\jj v^2$ over $V$.
+For endpoint jumps $p,q$ on one edge the exact squared jump integral
+is $|e|((p+q)^2+p^2+q^2)/6$. The form is positive definite. A vector of zero penalty is a conforming
+affine function with zero boundary values, on which $E$ acts identically.
+
+\begin{theorem}\label{thm:main}
+Let $e_h=u-Eu_h$. Uniformly in the mesh,
+\begin{equation}\label{eq:upper}
+ \en{e_h}\lesssim
+ \min\{H^{3/2},\,H^2+H^3/\delta\}\norm{u}_{H^3(\Omega)} .
+\end{equation}
+If the Dirichlet Poisson problem has the $L^2$ to $H^2$ regularity
+estimate, then $\norm{e_h}_{L^2(\Omega)}\lesssim H\en{e_h}$.
+In particular $\delta\gtrsim H$ gives orders two and three, respectively.
+
+Conversely, on $\Omega=(-1,2)^2$ there is a single
+$u\in C_c^\infty(\Omega)$ with the following property. For all sufficiently
+large integers $i$ and all integers $j$ with $i\le j\le 3i/2$, put
+$b=2^{-i}$ and $t=2^{-j}$. Then there
+are conforming, uniformly shape-regular triangulations with
+$H\asymp b$, $\delta\asymp t$ and
+\begin{equation}\label{eq:lower}
+ \en{e_h}\gtrsim b^3/t .
+\end{equation}
+\end{theorem}
+
+Constants can depend on the polygon, shape bound and $c$, and on the
+regularity constant for the dual estimate. Taking $b=2^{-2k}$ and
+$t=2^{-3k}$ gives the sharp energy exponent $3/2$. The lower bound is
+for the energy error. We do not assert sharpness of the graded $L^2$ bound.
+
+\section{A flow between opposite vertices}
+
+For each edge choose a first incident triangle. Form a directed graph by
+joining the vertex $a_e$ opposite the edge in that triangle to the
+opposite vertex $b_e$ in the second triangle. Replace every boundary
+vertex and any missing opposite vertex by one ground node $o$. Keep
+multiple edges and loops. For a vector with $x_o=0$ put
+$\partial_e x=x_{a_e}-x_{b_e}$. Divergence is the transpose of this
+difference on the interior vertices.
+
+\begin{lemma}\label{lem:flow}
+Suppose a finite graph with ground as above has $K\ge0$, masses $m_v>0$ at
+its interior vertices and a real flow $f$ such that, for every grounded $x$,
+\[
+ \sum_e f_e\partial_e x=\sum_{v\ne o}m_vx_v,\qquad
+ \sum_e f_e^2(x_{a_e}^2+x_{b_e}^2)\le K\sum_{v\ne o}m_vx_v^2 .
+\]
+For any prescribed divergence $g$ on the interior vertices there is
+a flow $F$ of that divergence with
+$\sum_e F_e^2\le 2K\sum_{v\ne o}g_v^2/m_v$.
+\end{lemma}
+
+\begin{proof}
+Test with $x^2$ and factor the difference of squares. Cauchy--Schwarz gives
+\[
+ \sum_{v\ne o}m_vx_v^2
+ \le \Big(2K\sum_{v\ne o}m_vx_v^2\Big)^{1/2}
+      \Big(\sum_e(\partial_e x)^2\Big)^{1/2}.
+\]
+Thus the form $\sum_e\partial_e y\,\partial_e x$ is positive definite
+on grounded vectors. Solve with right side $\sum_{v\ne o}g_v x_v$.
+Taking $x=y$ and using weighted Cauchy--Schwarz gives the claim
+with $F_e=\partial_e y$.
+\end{proof}
+
+On our mesh take $m_v=2\sum_{T\ni v}|T|$. Let $f_e$ be the flux
+of the position vector across $e$ with the outward normal of its
+first triangle. Summing the divergence formula over the star of $v$,
+the edges containing $v$ cancel in pairs. The remaining fluxes run
+exactly over the edges opposite $v$, with the graph signs. This proves
+the first hypothesis. The second follows from $|f_e|\lesssim |e|$
+and $|e|^2\lesssim |T|$ for either incident triangle. This argument
+also works if several components touch the ground separately.
+
+Write $d_e(w)=w(\operatorname{mid} e)-(w(i)+w(j))/2$ for $e=[i,j]$.
+For $w\in W$ this is zero on boundary edges.
+
+\begin{lemma}\label{lem:lift}
+Each $w\in W$ admits a lift $v\in V$ with $Ev=w$ and
+\begin{equation}\label{eq:lift}
+ \jj v^2\lesssim H^3\sum_e h_e^{-2}d_e(w)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The continuous affine vertex interpolant $I_1 w$ has zero penalty.
+It suffices to lift the difference, with zero vertex values and
+midpoint values $d_e=d_e(w)$. Prescribe divergence
+\[
+ g_i=2\sum_{e\ni i}d_e-\sum_{T\ni i}d_{e(T,i)}
+\]
+for each interior vertex $i$, where $e(T,i)$ denotes the edge of
+$T$ opposite $i$. Bounded valence and $m_i\gtrsim h_e^2$ for every
+term give $\sum_i g_i^2/m_i\lesssim\sum_e h_e^{-2}d_e^2$.
+Take $F$ from Lemma~\ref{lem:flow}. In the first triangle at $e$ set
+the affine midpoint sample to $q_{T,e}=d_e+F_e$ and in the second,
+if present, to $d_e-F_e$. This imposes the desired midpoint averages.
+The unconstrained single sample at a boundary edge causes no difficulty
+because recovery sets the boundary to zero.
+
+Three midpoint samples determine an affine polynomial. Its value at
+$i$ is the sum of the two adjacent samples minus the opposite sample.
+Summing this formula around $i$ gives $g_i-(\operatorname{div}F)_i=0$.
+Thus recovery also gives the desired vertex averages. Finally, each
+trace is bounded by a fixed multiple of the largest absolute midpoint
+sample of its triangle. Hence the penalty is at most a constant times
+$H^3\sum_{T,e\subset T}q_{T,e}^2$, which proves \eqref{eq:lift}
+since $h_e\le1$.
+\end{proof}
+
+\section{The upper bound}
+
+Let $I_j$ denote conforming Lagrange interpolation of degree $j$.
+By reference triangle scaling,
+\[
+ |d_e(u)|\lesssim h_T |u|_{H^2(T)},\qquad
+ |d_e(w)|\lesssim |w|_{H^1(T)}\quad(w\in W,\ e\subset T).
+\]
+For the first estimate use $d_e(u)= (u-I_1u)(\operatorname{mid}e)$
+and the embedding $H^2\hookrightarrow C^0$ on the reference triangle
+after subtracting an affine polynomial. The second follows by norm
+equivalence modulo constants on $\PP_2$. For the interpolation estimates
+we use \cite[Theorem 11.13]{interp}. With $S=H^{3/2}$,
+Lemma~\ref{lem:lift} therefore gives $p\in V$ with
+\[
+ Ep=I_2u,\quad \en{u-Ep}\le A H^2,\quad \jj p\le B S,
+ \qquad A+B\lesssim\norm{u}_{H^3(\Omega)}.
+\]
+It also gives, for each $w\in W$, a $q$ with $Eq=w$ and
+$\jj q\le C S\en w/\delta$.
+
+Equation~\eqref{eq:method} minimizes $\en{u-Ev}^2+\jj v^2$,
+so both $\en{e_h}$ and $\jj{u_h}$ are at most $(A+B)S$. To sharpen
+the first estimate, take $w=Eu_h-Ep$ and test with its lift $q$. Then
+\[
+ \en w^2=a(u-Ep,w)-s(u_h,q)
+ \le \left(AH^2+C(A+B)H^3/\delta\right)\en w .
+\]
+The triangle inequality gives \eqref{eq:upper}. For the dual estimate,
+solve $-\Delta z=e_h$ with zero boundary data. Testing with $I_1 z$
+gives $a(e_h,I_1 z)=0$ because the penalty vanishes on that function.
+Thus $\norm{e_h}_{L^2}^2=a(e_h,z-I_1 z)\lesssim
+H\en{e_h}\norm{e_h}_{L^2}$ under the stated regularity assumption.
+
+\section{A smooth obstruction on graded meshes}
+
+\subsection*{The mesh}
+Tile $(-1,2)^2$ by squares of width $b$. Inside $Q=[0,1]^2$ use the
+uniform square grid of width $t$ and split each square by a diagonal
+specified below. Outside $Q$, recursively quarter each square touching
+$Q$ until its width is $t$. Two final squares meeting even at a point
+have widths in ratio at most two. Indeed, an exterior leaf of width
+$s>t$ has distance at least $s$ from $Q$ in the maximum norm, by grid
+alignment. A smaller leaf of width $r<b$ lies within distance $2r$ of
+$Q$, since its parent touched $Q$. In every exterior square connect the
+center to all corners and any side midpoints that are corners of smaller
+neighbors. This gives a conforming mesh with finitely many triangle
+shapes up to similarity. The sizes in Theorem~\ref{thm:main} follow.
+All triangles at a fixed positive distance from $Q$ have diameter
+comparable to $b$ for sufficiently small $b$.
+
+\subsection*{An exact midpoint sum}
+Take a smooth step $\eta$ from zero to one on $[0,1]$, constant off
+that interval and flat at its endpoints. For instance integrate and
+normalize the function $\exp(-1/(x(1-x)))$ on $(0,1)$, extended by zero.
+Put
+\[
+ F(x)=\eta(2x)-\eta(2x-1),\qquad u(x,y)=F(x)F(y).
+\]
+Then $u$ is smooth, supported in $Q$, and $F(x+1/2)=1-F(x)$ for
+$0\le x\le1/2$. Write $2n=1/t$ and set $f_i=F(it)$,
+$g_i=F((i+1/2)t)$, $p_i=(f_i+f_{i+1})/2$ and
+$r_i=\epsilon_i(f_{i+1}-f_i)/2$, with $\epsilon_i=1$ for $i<n$
+and $-1$ otherwise. In the square indexed by $i,j$ use the diagonal
+from lower left to upper right if $\epsilon_i=\epsilon_j$, and the
+other diagonal otherwise. Its endpoint average is $p_i p_j+r_i r_j$.
+
+Fix a Lipschitz function $\chi$ equal to one within maximum-norm
+distance $1/4$ of $Q$ and zero at distance at least $1/2$. Set
+\[
+ D(w)=\sum_e \chi(\operatorname{mid}e)d_e(w).
+\]
+Only edges of the fine grid contribute for $w=I_2u$. Counting the
+bottom, left and diagonal edges in each square misses only zero terms.
+Since $f_0=f_{2n}=0$, $f_n=1$ and the paired samples add to one,
+\[
+ \sum_{i=0}^{2n-1} f_i=\sum_i g_i=\sum_i p_i=n,\qquad \sum_i r_i=1.
+\]
+Consequently
+\begin{equation}\label{eq:defect}
+ D(I_2u)=\sum_{i,j=0}^{2n-1}
+ \big((g_i-p_i) f_j+f_i(g_j-p_j)+g_i g_j-p_i p_j-r_i r_j\big)=-1.
+\end{equation}
+
+\subsection*{Where the penalty is paid}
+For $w\in W$, the local defect estimate and $O(t^{-2})$ edges give
+$t|D(w)|\lesssim\en w$. We claim a second estimate
+\begin{equation}\label{eq:cut}
+ b^{3/2}|D(Ev)|\lesssim\jj v\qquad (v\in V).
+\end{equation}
+Write $z_{T,i}=v|_T(i)-(Ev)(i)$ for each interior corner.
+An interior edge $[i,j]$ with two interior endpoints has defect equal
+to one quarter the sum of these deviations at its four incident
+corners, counting both traces. All edges with nonzero weight have
+interior endpoints for small $b$. Thus the coefficient of $z_{T,i}$
+is one quarter the sum of the two weights on edges of $T$ meeting $i$.
+Subtract $\chi(i)/2$ from each such coefficient, using
+$\sum_{T\ni i}z_{T,i}=0$. Remaining coefficients are $O(b)$ and
+vanish except in a fixed coarse collar, since $\chi$ is constant on
+both sides away from its transition. Their squared sum is bounded.
+
+At a vertex in this collar the deviations from the mean are bounded
+by sums of consecutive differences around its star. These differences
+are endpoint jumps. For an affine jump on an edge of length comparable
+to $b$, an endpoint square is bounded by a constant times
+$b^{-1}\int_e[v]^2\dd s$. All incident diameters there are comparable
+to $b$. Bounded valence and bounded overlap give a sum of squared
+deviations at most $C b^{-3}\jj v^2$ over the collar. Cauchy--Schwarz
+now gives \eqref{eq:cut}.
+
+\subsection*{The lower bound}
+Let $R=\en{e_h}$, $L=I_1u$ and $w=I_2u$. Since $u$ is supported on
+the fine patch, $\en{u-L}\le Ct$ and $\en{u-w}\lesssim t^2$.
+Taking one $C\ge1$ large enough, we have
+\[
+ t|D(Ev)-D(w)|\le C\en{Ev-w},\quad
+ b^{3/2}|D(Ev)|\le C\jj v,\quad C\en{u-w}\le t/4
+\]
+for small $b$. If $R\ge t/(4C)$, the conclusion follows from $t^2\ge b^3$.
+Otherwise \eqref{eq:defect} gives $|D(Eu_h)|\ge 1/2$.
+Test \eqref{eq:method} with $u_h-L$. As $\jj L=0$, we obtain
+\[
+ \frac{b^3}{4C^2}\le\jj{u_h}^2=a(e_h,Eu_h-L)
+ \le R(R+Ct)\le 2CtR .
+\]
+Thus $b^3\le 8C^3tR$ in both cases, proving \eqref{eq:lower}.
+
+\begin{thebibliography}{9}
+\bibitem{poly}
+Z.~Dong, E.~H.~Georgoulis and T.~Pryer,
+\emph{Recovered finite element methods on polygonal and polyhedral meshes},
+ESAIM Math. Model. Numer. Anal. \textbf{54} (2020), 1309--1337.
+\href{https://doi.org/10.1051/m2an/2019047}{doi:10.1051/m2an/2019047}.
+Numbering follows \href{https://arxiv.org/abs/1804.08259v1}{arXiv:1804.08259v1}.
+\bibitem{GP}
+E.~H.~Georgoulis and T.~Pryer,
+\emph{Recovered finite element methods},
+Comput. Methods Appl. Mech. Engrg. \textbf{332} (2018), 303--324.
+\href{https://doi.org/10.1016/j.cma.2017.12.026}{doi:10.1016/j.cma.2017.12.026}.
+Numbering follows \href{https://arxiv.org/abs/1705.03649v1}{arXiv:1705.03649v1}.
+\bibitem{interp}
+J.-L.~Guermond, \emph{Local interpolation on affine meshes},
+\href{https://people.tamu.edu/~guermond/M661_FALL_2023/chap11.pdf}{Math 661 notes},
+Texas A\&M University, Fall 2023, Chapter 11.
+\end{thebibliography}
+\end{document}

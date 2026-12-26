@@ -1,5 +1,9 @@
 # Checking the results
 
+## Mesh grading in recovered finite elements
+
+The [written paper](results/rfem/paper.pdf) gives the recovery estimates and graded lower bound. Run the [Python check](results/rfem/check.py) for the exact mesh identities in the finite examples.
+
 ## Distinct squares in a strip
 
 The [reproduction commands](results/square-stacks/README.md#verification) run the lower witness checker and the C++ exhaustive upper checker. The [paper](results/square-stacks/paper.pdf) explains the geometric reduction, valley isolation and move ordering.

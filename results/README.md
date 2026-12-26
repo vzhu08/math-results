@@ -105,6 +105,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Mesh grading in recovered finite elements](rfem/README.md) | Gives second-order energy and third-order $L^2$ convergence on quasiuniform meshes and the sharp worst-case energy order $3/2$ under grading. | Written · [Paper](rfem/paper.pdf) · [Mesh checks](rfem/check.py) | [Believed novel](../PRIOR-WORK.md#mesh-grading-in-recovered-finite-elements) |
 | [Entropy loss under projected translation](sldg-entropy/README.md) | Exact integrated entropy can decrease for strictly positive data under cellwise projection after translation at every positive degree. | [Lean](sldg-entropy/lean/README.md) · [Paper](sldg-entropy/paper.pdf) | [Believed novel](../PRIOR-WORK.md#entropy-loss-under-projected-translation) |
 | [A sharp inequality for a weighted primitive](weighted-primitive/README.md) | Finds the least constant, equality cases, and optimal squared-distance stability coefficient. | Written · [Paper](weighted-primitive/paper.pdf) · [Checks](weighted-primitive/check.py) | [Known in part](../PRIOR-WORK.md#weighted-primitive-inequality) |
 | [Semibounded variation on evolution spaces](evolution-variation/README.md) | A weak sequential closure test characterizes the estimate on Bochner balls in Kasyanov’s Problem 4. | [Paper](evolution-variation/paper.pdf) · [Pulse examples](evolution-variation/check.py) | [Believed novel](../PRIOR-WORK.md#an-evolution-space-criterion) |
