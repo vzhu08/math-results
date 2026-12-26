@@ -14,7 +14,7 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ### Real column selection versus volume sampling
 
-**Believed novel in the stated scope** · 2026-12-25 · [Result](results/volume-gap/README.md)
+**Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/volume-gap/README.md)
 
 [Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36) asks for tightness bounds. The volume expectation is prior work. [Zampaglione](https://zenodo.org/records/24409674) settles single-column equality, and the workshop gives equality for one omitted column. [Continuable Intelligence](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/main/problems/volume-sampling-gap) gives the exact four-dimensional two-pair result. [The Blank Beyond](https://zenodo.org/records/24876046) gives a sharper limiting inverse-trace constant in that case. [Kozyrev and Osinsky](https://arxiv.org/abs/2610.08576) give the earlier volume bound. We believe the finite real split bound for both interior multiplicities, the strengthened squared inverse Frobenius guarantee and their dimension criterion are new. The paper credits the prior three-block family used in the attaining example.
 
