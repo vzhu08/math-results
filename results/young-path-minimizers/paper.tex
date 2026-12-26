@@ -1,0 +1,257 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cC}{\mathcal C}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Paths with few paths below them]{Lattice paths with the fewest paths below them\\
+at fixed area}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+argument, ran the enumerations and drafted the article. A separate AI
+session evaluated the proof, including the reflection step.}
+\date{December 25, 2026}
+\begin{abstract}
+Given the endpoint and area of a north-east lattice path, we describe
+all boundaries minimizing the number of paths weakly below them.
+The description uses a polynomial list of candidates in the path length.
+At a minimizer, the size and sum of a submultiset of east-step heights
+determine the submultiset uniquely. The same holds after transposing
+the diagram. These two restrictions bound the lengths and number of
+runs simultaneously. We obtain them from a strict midpoint inequality
+for the number of subdiagrams.
+\end{abstract}
+\maketitle
+
+\section{A rule for all minimizers}
+
+Fix nonnegative integers $k,a,S$. Write $\lambda$ for the heights of
+the successive east steps of a north-east path from $(0,0)$ to $(k,a)$.
+The feasible paths satisfy
+\[
+  0\le \lambda_1\le\cdots\le\lambda_k\le a,\qquad
+  \sum_i\lambda_i=S.
+\]
+First reject $S>ka$, when there are no feasible paths. Every integer
+$0\le S\le ka$ occurs by filling rows from the last one backwards.
+Mari~\cite{mari} asks which such paths minimize
+\[
+  F(\lambda)=\#\{\mu:0\le\mu_1\le\cdots\le\mu_k,\
+                        \mu_i\le\lambda_i\text{ for all }i\}.
+\]
+In the question's notation take $S=n-a$. The familiar determinant
+$\det[\binom{\lambda_i+1}{j-i+1}]_{i,j=1}^k$ evaluates $F$ for a
+specified path~\cite{kreweras}. We give a rule for selecting the paths,
+including ties, using polynomially many evaluations.
+
+List the rows of the diagram in increasing order of length, keeping
+the empty rows. Its transpose in the fixed rectangle is
+\[
+ \lambda^*_j=\#\{i:\lambda_i\ge a+1-j\},\qquad 1\le j\le a .
+\]
+Transposition preserves area and inclusion and is an involution with
+the sides exchanged. In particular $F(\lambda)=F(\lambda^*)$.
+For any list $v$ of nonnegative integers put
+\[
+ m_t(v)=\#\{i:v_i=t\},\qquad
+ \wt(v)=\prod_{t\ge0}(1+m_t(v)).
+\]
+Only finitely many factors differ from one.
+
+\begin{theorem}\label{thm:main}
+Form the list $\cC$ of feasible paths satisfying both
+\begin{equation}\label{eq:limits}
+  \wt(\lambda)\le(k+1)(S+1),\qquad
+  \wt(\lambda^*)\le(a+1)(S+1).
+\end{equation}
+Return precisely those $\lambda\in\cC$ for which
+$F(\lambda)\le F(\nu)$ for every $\nu\in\cC$.
+This returns every minimizer and only minimizers.
+Writing $M=(k+1)(a+1)(S+1)^2$, we have $|\cC|\le M^2$.
+The list can be generated and compared in polynomial time in $k+a$
+for feasible $S$.
+\end{theorem}
+
+\section{A strict inequality for subdiagram counts}
+
+For the weak inequality in the next lemma one can iterate the
+Klartag--Lehec discrete midpoint inequality~\cite[Theorem~3]{grst}
+over the coordinates. Indeed, the two coordinatewise rounded
+midpoints of a vector under $x$ and one under $y$ are both under
+$(x+y)/2$ when this cap is integral. We give a direct proof that
+compares each sum separately, so that we can obtain strictness.
+
+\begin{lemma}\label{lem:strict}
+Let $x,y$ be distinct weakly increasing lists of $k$ nonnegative
+integers with integral midpoint $m=(x+y)/2$. Then
+\[
+                    F(x)F(y)<F(m)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Count pairs of weakly increasing nonnegative integer lists $u\le x$
+and $v\le y$, first fixing $w=u+v$. We can restrict to weakly
+increasing $0\le w\le 2m$. Write $z=u-v$. The exact constraints are
+\[
+ z_i\equiv w_i\pmod 2,\qquad
+ |z_i|\le w_i,\qquad |z_i-(x_i-y_i)|\le 2m_i-w_i,
+\]
+\[
+ |z_{i+1}-z_i|\le w_{i+1}-w_i\qquad(1\le i<k).
+\]
+Indeed $u=(w+z)/2$ and $v=(w-z)/2$ give the inverse. For the count under two
+copies of $m$, the only change is that each interval centered at
+$x_i-y_i$ moves to center zero.
+
+Here is one step towards centering the intervals. Fix $p=1$ or $-1$.
+Reflect across $p$ all intervals whose centers are strictly on the
+side away from zero, leaving the other intervals fixed. Thus at
+$p=1$ we reflect centers $c>1$ to $2-c$. The intervals centered at
+zero never move. We show that the count cannot decrease.
+
+Fix all the distances $r_i=|z_i-p|$. The alternatives $p-r_i$ and
+$p+r_i$ have the same parity. A zero distance leaves a single point
+and imposes no choice of sign. Each interval separately admits the
+same number of these alternatives before and after the step.
+At positive distance, if it admits just one, after the step that
+point lies on the side towards zero. This follows because the point
+on the same side as the center is nearer to it.
+
+Consider an adjacent pair with positive distances. The absolute difference
+is $|r_i-r_{i+1}|$ for equal signs and $r_i+r_{i+1}$
+for opposite signs. Hence a constraint on the pair allows all signs,
+allows none or requires equality of signs. An edge at a zero distance
+has sign-independent feasibility. Discard distance choices with a
+parity failure, an empty local choice for an individual interval,
+or an impossible edge. These obstructions are unchanged by reflection.
+On each component formed by the equality edges we have two choices
+if no interval forces a sign. Otherwise we had at most one choice
+and now have exactly one, since all forced signs agree.
+Multiplication over the components proves the comparison.
+
+All moving centers are even. While a nonzero center remains, take
+$p$ of its sign. The sum of absolute values of the centers strictly
+decreases at each step. This gives the weak comparison for every $w$.
+
+Finally choose $i$ with $x_i<m_i$, interchanging $x$ and $y$ if
+necessary. Set $w_j=0$ for $j<i$ and $w_j=m_i$ for $j\ge i$.
+Both members of a pair must be constant on this suffix. At the
+midpoint all $m_i+1$ splits occur. Under $x,y$ exactly $x_i+1$ occur,
+since $y_i>m_i$ and both caps are weakly increasing. Thus at least one comparison is strict.
+\end{proof}
+
+\section{Submultisets and runs}
+
+\begin{lemma}\label{lem:collision}
+For a minimizing $\lambda$, a submultiset of its entries is uniquely
+determined by its cardinality and sum. The same holds for $\lambda^*$.
+\end{lemma}
+\begin{proof}
+Put $r_t=m_t(\lambda)$. Suppose two distinct multiplicity lists
+$p,q$ with $0\le p_t,q_t\le r_t$ satisfy
+\[
+  \sum_t p_t=\sum_t q_t,\qquad \sum_t t p_t=\sum_t t q_t .
+\]
+Then $r+(p-q)$ and $r-(p-q)$ are nonnegative multiplicities for two
+distinct feasible paths $\alpha,\beta$. Their transposes satisfy
+\[
+                \alpha^*+\beta^*=2\lambda^*,
+\]
+since every entry of a transpose is a tail sum of multiplicities.
+They are distinct because transposition is an involution.
+By Lemma~\ref{lem:strict} and transposition,
+$F(\alpha)F(\beta)<F(\lambda)^2$, contradicting minimality.
+Apply the same argument to the minimizer $\lambda^*$ in the
+transposed rectangle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+There are $\wt(\lambda)$ submultisets, with at most $k+1$ cardinalities
+and $S+1$ sums. Applying Lemma~\ref{lem:collision} in both orientations
+gives~\eqref{eq:limits}. Hence every minimizer belongs to $\cC$.
+If feasible paths exist, at least one is minimizing by finiteness,
+so comparing inside $\cC$ gives exactly the same minimum and all ties.
+
+The positive multiplicities of $\lambda$ are the lengths of the
+maximal east runs. The north step reaching level $h$ leaves
+$\#\{i:\lambda_i\ge h\}$ east steps to come. Thus the positive
+multiplicities of $\lambda^*$ are the lengths of the maximal north
+runs. This includes any east steps at height zero and any north
+steps after the last east step.
+
+Read the path in the Calkin--Wilf tree~\cite{cw}. Start at $(1,1)$
+and update by
+\[
+      E:(p,q)\mapsto(p+q,q),\qquad N:(p,q)\mapsto(p,p+q).
+\]
+This code is injective on all finite words. The larger coordinate
+specifies the last letter and subtraction recovers the preceding
+pair. A run of $d$ equal letters increases the maximum coordinate
+by a factor of at most $1+d$. Consequently a word in $\cC$ has code
+in $\{1,\ldots,M\}^2$, proving the stated bound.
+
+After the feasibility check, grow the path one letter at a time. Stop a branch if the endpoint
+would be exceeded or either running product of $1+d$ over runs of
+one direction exceeds its bound in~\eqref{eq:limits}. A product never
+decreases on extension. Check area at the endpoint. Every retained
+prefix also has its code in the same square, so in total there are
+at most $M^2$ retained prefixes, each with at most two children.
+
+For each surviving path begin with $D_0(0)=1$ and zero elsewhere.
+Compute
+\[
+  D_i(h)=\mathbf 1_{\{0\le h\le\lambda_i\}}\sum_{j=0}^h D_{i-1}(j),
+  \qquad F(\lambda)=\sum_{h=0}^a D_k(h).
+\]
+This counts prefixes by their last height and takes $O(k(a+1)+1)$
+additions using cumulative sums. All path counts have at most
+$k+a+1$ bits since there are at most $2^{k+a}$ words. As $S\le ka$,
+the whole procedure is polynomial in the explicit path length.
+\end{proof}
+
+One can also discard paths failing the stronger test of
+Lemma~\ref{lem:collision}. Process one distinct height $t$ at a time,
+starting with $(0,0)$. From each current pair $(b,s)$ produce
+$(b+j,s+jt)$ for $0\le j\le m_t$. A repeated pair rules the path out.
+The table has only $(k+1)(S+1)$ possible entries. Use the exchanged
+dimensions for the second test.
+
+For example, at $k=a=12$, $S=55$, there are $38{,}903$ feasible paths.
+The product bounds leave $20{,}201$ and the submultiset tests leave
+$199$. Comparing their counts gives precisely the two transposed
+rectangles
+\[
+     (0^7,11^5),\qquad (0,5^{11}),
+\]
+where exponents denote repetitions. Each contains
+$\binom{16}{5}=4{,}368$ subdiagrams. The general rule returns a list
+by explicit inequalities. Whether a simpler shape formula always
+suffices is left open.
+
+\begin{thebibliography}{9}
+\bibitem{cw}
+N.~Calkin and H.~S.~Wilf, \emph{Recounting the rationals},
+Amer. Math. Monthly \textbf{107} (2000), 360--363.
+\bibitem{grst}
+N.~Gozlan, C.~Roberto, P.-M.~Samson and P.~Tetali,
+\emph{Transport proofs of some discrete variants of the
+Pr\'ekopa--Leindler inequality},
+\href{https://arxiv.org/abs/1905.04038}{arXiv:1905.04038} (2019).
+\bibitem{kreweras}
+G.~Kreweras, \emph{Sur une classe de probl\`emes de d\'enombrement
+li\'es au treillis des partitions des entiers},
+Cahiers du Bureau universitaire de recherche op\'erationnelle,
+S\'erie Recherche \textbf{6} (1965), 9--107.
+\href{https://numdam.org/item/BURO_1965__6__9_0/}{Numdam}.
+\bibitem{mari}
+Mari, \emph{Minimize number of lattice paths below a given path},
+MathOverflow, 11 May 2019. \url{https://mathoverflow.net/questions/331279}.
+\end{thebibliography}
+\end{document}

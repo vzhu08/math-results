@@ -1,5 +1,13 @@
 # Checking the results
 
+## Three cycle counts under opposite shifts
+
+The [written paper](results/shifted-cycles/paper.pdf) proves the histogram and contraction formulas. The [checker](results/shifted-cycles/check.py) reproduces exact fiber and polynomial comparisons.
+
+## Paths minimizing the number of paths below them
+
+The [written paper](results/young-path-minimizers/paper.pdf) proves the strict midpoint comparison and all-minimizer rule. The [checker](results/young-path-minimizers/check.py) reproduces exhaustive small tests.
+
 ## Stable trigonometric quadrature on perturbed grids
 
 The [written paper](results/perturbed-quadrature/paper.pdf) proves the weight bound, uniform convergence and sharp leading growth. The [checker](results/perturbed-quadrature/check.py) reproduces the rational identities and floating-point diagnostics.

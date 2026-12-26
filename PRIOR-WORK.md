@@ -1225,6 +1225,18 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Three cycle counts under opposite shifts
+
+**Screened** · 2026-12-25 · [Result](results/shifted-cycles/README.md)
+
+The [answer to Jian's question](https://mathoverflow.net/a/250684) gives symmetry and specializations. The Wishart expression is prior work of [Fukuda and Śniady](https://arxiv.org/abs/1211.1525) and [Carrasco et al.](https://arxiv.org/abs/2212.10181). The determinant expansion uses the classical weighted master theorem of Foata and Zeilberger. The paper supplies an explicit histogram and contraction evaluation without a priority claim.
+
+### Paths minimizing the number of paths below them
+
+**Screened** · 2026-12-25 · [Result](results/young-path-minimizers/README.md)
+
+[Kreweras](https://numdam.org/item/BURO_1965__6__9_0/) counts paths for a fixed boundary. [Gozlan et al., Theorem 3](https://arxiv.org/abs/1905.04038) provide the weak comparison, and the coprime-pair encoding is classical Calkin–Wilf. The contribution is the strict comparison and its application to a finite all-minimizer procedure. The dated search did not locate an earlier rule of that scope. Priority remains open.
+
 ### Two logarithm sums of Piezas
 
 **Screened** · 2026-12-25 · [Result](results/piezas-sums/README.md)

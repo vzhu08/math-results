@@ -1,0 +1,204 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\F}{F_k}
+\newcommand{\Sn}{\mathfrak S_k}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Three cycle counts]{A formula for three cycle counts\\under opposite shifts}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the argument,
+ran the checks and drafted the article. A separate AI review of the
+mathematical argument checked the multiplicity of labeled arcs.}
+\date{December 25, 2026}
+\begin{abstract}
+We evaluate the joint cycle polynomial of a permutation and its products
+with a full cycle and its inverse. A shifted coloring contributes exactly when
+it has the same color multiplicities as the original coloring. Grouping its
+contribution by transitions gives a finite coefficient formula involving a
+trace and a determinant, with no sum over the symmetric group.
+\end{abstract}
+\maketitle
+
+\section{A shifted count of colorings}
+
+For $k\ge1$ let $\xi=(1\,2\,\dots\,k)$ and let $\cyc$ count all cycles,
+including fixed points. Chao-Ming Jian~\cite{Jian} asks for a closed
+formula for
+\begin{equation}\label{F}
+ \F(x,y,z)=\sum_{\pi\in\Sn}
+ x^{\cyc(\pi)} y^{\cyc(\pi\xi)} z^{\cyc(\pi\xi^{-1})}
+\end{equation}
+and its relation to P\'olya enumeration. We multiply permutations
+right to left. Our answer is a finite sum, valid for both parities.
+
+Write $[m]=\{1,\ldots,m\}$ for an integer $m\ge0$.
+For a word $w=(a_i,b_i,c_i)_{i\in[k]}$ on $[A]\times[B]\times[C]$
+write $h_w(t)$ for the number of positions with letter $t$ and put
+\[
+ (Rw)_i=(a_i,b_{\xi^{-1}(i)},c_{\xi(i)}).
+\]
+\begin{theorem}\label{hist}
+For any permutation $\xi$ of the positions, with the convention
+of~\eqref{F}, we have
+\begin{equation}\label{color}
+ \F(A,B,C)=\sum_{w:\,h_w=h_{Rw}}\prod_t h_w(t)!.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Color the cycles of $\pi,\pi\xi,\pi\xi^{-1}$ independently from the
+three alphabets. The resulting word is characterized by
+$w_{\pi(i)}=(Rw)_i$ for all $i$. Indeed, the second coordinate says
+$b_{\pi\xi(j)}=b_j$ on putting $i=\xi(j)$, and the third follows by
+putting $i=\xi^{-1}(j)$. For fixed $w$ the permitted permutations are
+exactly the independent bijections from the positions of each letter in
+$Rw$ to its positions in $w$. These exist precisely for matching
+histograms and give the indicated product.
+\end{proof}
+
+On a position-permutation orbit $\mathcal O$ the product equals
+$k!/|\mathcal O|$. Hence $\F(A,B,C)/k!$ is the sum over the orbits
+of the fractions $|\mathcal O\cap R^{-1}\mathcal O|/|\mathcal O|$.
+For $\xi=1$ each orbit contributes one, recovering the usual P\'olya
+count $\binom{ABC+k-1}{k}$. For a general shift this is a weighted
+orbit count. No action of $R$ on the orbit space is required.
+
+\section{A coefficient formula with one symbolic parameter}
+
+We now return to a full cycle and give a smaller expression when $B,C$
+are fixed. Put $V=[B]\times[C]$, and let $Z$ be a matrix on $V$ whose
+entries are distinct commuting indeterminates. Define
+\[
+ T_{(u,r),(v,s)}=Z_{(v,r),(u,s)},\qquad
+ P=\tr(T^k),\qquad
+ D=\sum_{j=0}^k\frac{x^{\overline j}}{j!}\bigl(1-\det(I-Z)\bigr)^j,
+\]
+where $x^{\overline j}=x(x+1)\cdots(x+j-1)$, including
+$x^{\overline 0}=1$. For a nonnegative integer array $q$ on $V\times V$,
+write $|q|=\sum_e q_e$, $q!=\prod_e q_e!$ and
+$Z^q=\prod_e Z_e^{q_e}$.
+
+\begin{theorem}\label{det}
+For nonnegative integers $B,C$ define
+\begin{equation}\label{pair}
+ K_{B,C}(x)=\sum_{|q|=k} q!\,[Z^q]P\, [Z^q]D.
+\end{equation}
+Then $\F(x,B,C)=K_{B,C}(x)$. In particular, for arbitrary indeterminates
+$x,y,z$,
+\begin{equation}\label{interpolation}
+ \F(x,y,z)=\sum_{B,C=0}^k L_B(y)L_C(z)K_{B,C}(x),
+ \qquad L_i(t)=\prod_{\substack{0\le j\le k\\ j\ne i}}\frac{t-j}{i-j}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use indices modulo $k$ in the order of $\xi$. Color the last two
+permutations as in Theorem~\ref{hist}, keeping the first weight symbolic.
+For fixed words $b,c$, create $k$ distinct labeled arcs on $V$,
+\begin{equation}\label{arc}
+  e_i\colon (b_i,c_i)\longrightarrow (b_{i-1},c_{i+1}).
+\end{equation}
+The cyclic state list $(b_{i-1},c_i)_{i\in[k]}$ determines and is determined
+by the two words. Its step from $(b_{i-1},c_i)$ to $(b_i,c_{i+1})$
+contributes the variable indexed by~\eqref{arc} in the diagonal sum
+of $T^k$. Hence $[Z^q]P$ counts the pairs with arc multiplicities $q$.
+The positions in the trace expansion are indexed, so a periodic list
+requires no adjustment.
+
+For one such pair, the permissible $\pi$ are exactly the permutations
+of the arc labels for which the head of $e_i$ equals the tail of
+$e_{\pi(i)}$. Their total weight $x^{\cyc(\pi)}$, summed over all these
+permutations, equals
+\[
+ q!\,[Z^q]\det(I-Z)^{-x}
+ =q!\,[Z^q]\exp\left(x\sum_{m\ge1}\frac{\tr(Z^m)}m\right).
+\]
+Here is the count behind this instance of the cycle-weighted master
+theorem~\cite[\S4]{FZ}. In the expansion on the right, assign the
+distinct labels of each arc type bijectively to its occurrences in
+the trace factors. Equivalently, substitute a sum of distinct label variables for each
+$Z_e$ and extract the squarefree product of all the labels. For type $e$
+there are $q_e!$ assignments, which explains $q!$. A compatible permutation with
+$j$ cycles yields $j!$ orders of its cycles and $m$ choices of first
+arc for each cycle of length $m$. Each choice gives a term with the
+assigned labels, and each such term gives exactly one permutation.
+The denominators cancel these choices even for loops or repeated
+types, since the labels distinguish the arcs. The remaining weight
+is $x^j$. The formal determinant identity follows by replacing $Z$
+by $tZ$ and noting that both sides have constant term one and logarithmic
+derivative $x\tr(Z(I-tZ)^{-1})$.
+
+The polynomial $1-\det(I-Z)$ has zero constant term. Consequently the
+rising-factorial expansion of $\det(I-Z)^{-x}$ through degree $k$ agrees
+with $D$. Multiplying the two counts and summing proves~\eqref{pair},
+including the zero answer when $V$ is empty. The degrees in $y$ and $z$
+are at most $k$ by~\eqref{F}, so ordinary interpolation proves
+\eqref{interpolation}.
+\end{proof}
+
+\newpage
+\section{Checks and scope}
+
+If $C=1$ the shift on $b$ need not preserve the histogram of pairs
+$(a_i,b_i)$, so the condition in Theorem~\ref{hist} can still matter.
+If instead $B=C=1$, both $T$ and $Z$ consist of a single variable $u$.
+Thus $P=u^k$ and $D$ is the degree-$k$ truncation of $(1-u)^{-x}$.
+Theorem~\ref{det} gives
+\[
+   \F(x,1,1)=k!\,[u^k](1-u)^{-x}=x^{\overline k},
+\]
+which is the one-variable identity in the original question.
+
+For example, with $k=4$ and $B=C=2$, the coefficients of
+$x^{\overline j}/j!$ from~\eqref{pair} in order $j=0,\dots,4$ are
+$(0,24,0,432,96)$. Thus
+\[
+ F_4(x,2,2)=4x^4+96x^3+260x^2+192x.
+\]
+The value at $x=2$ is $2256$. For all $k$, the coefficient of $y^k$ in~\eqref{F} comes from
+$\pi=\xi^{-1}$ alone. It is $xz^{\gcd(k,2)}$, as observed in
+the question.
+
+For fixed $d=BC$, one can discard monomials in $Z$ of degree greater
+than $k$ throughout. There are at most $\binom{k+d^2}{d^2}$ monomials
+to retain per polynomial in $Z$, and each coefficient in $x$ has degree
+at most $k$. Ordinary polynomial arithmetic therefore takes polynomially
+many arithmetic operations in $k$ for fixed $B,C$. This count uses arithmetic operations over the rationals.
+Its exponent depends on $d$. In~\eqref{interpolation} the matrix dimension reaches
+$k^2$. The closed form here is a finite coefficient sum.
+
+Fukuda and \'Sniady~\cite[(2.9)]{FS} already obtain~\eqref{F} as a
+moment of a partially transposed complex Wishart matrix. For their
+one-cycle permutation $\tau$, set $(l,m,n)=(x,y,z)$ at positive
+integer arguments and use $\cyc(\tau\pi)=\cyc(\pi\tau)$.
+The trace of a product of permutation operators also appears in
+Carrasco et al.~\cite[(7)]{C}. The factorial weights in
+\eqref{color} and the coefficient pairing~\eqref{pair} evaluate this
+sum without listing the group.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+J.~Carrasco et al., \emph{Entanglement phase diagrams from partial
+transpose moments}, 2022. \url{https://arxiv.org/abs/2212.10181}.
+\bibitem{FZ}
+D.~Foata and D.~Zeilberger, \emph{Weighted derangements and Laguerre
+polynomials}, S\'eminaire Lotharingien de Combinatoire \textbf{8}
+(1984), B08c. \href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/SLC/opapers/s08foazeil.pdf}{Article}.
+\bibitem{FS}
+M.~Fukuda and P.~\'Sniady, \emph{Partial transpose of random quantum
+states: exact formulas and meanders}, 2013.
+\url{https://arxiv.org/abs/1211.1525}.
+\bibitem{Jian}
+C.-M.~Jian, \emph{Sum over permutations and possible relations with
+the Polya enumeration theorem}, MathOverflow, 24 September 2016.
+\url{https://mathoverflow.net/questions/250617}.
+\end{thebibliography}
+\end{document}
