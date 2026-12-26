@@ -30,6 +30,8 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Erdős's 1971 question](https://www.renyi.hu/~p_erdos/1971-25.pdf) asks for the ratio of minimum triangle-free orders. The [earlier private-color obstruction](https://github.com/1337isnot1337/solved-conjectures/blob/0f868dec4ca00983b8f27dfd0e8bf078100a7809/research/erdos-1013-chromatic-ratio/plateaus/README.md) applies to a separated version under omission and load hypotheses. The written note credits those private-color and sampling ideas and proves a necessary condition on actual incidences with arbitrary independent neighborhoods in the base. The paper uses the bounds of [Davies and Illingworth](https://arxiv.org/abs/2107.12288) and [Hefty et al.](https://arxiv.org/abs/2510.19718). It makes no priority claim for those bounds or for a solution to the ratio question.
 
+The 26 December direct-edge comparison credits the [local occupancy estimate](https://arxiv.org/abs/1606.01043), which bounds total size in expectation, and work on [bipartite balanced independent sets](https://arxiv.org/abs/2107.02506) and [multipartite hypergraphs](https://arxiv.org/abs/2311.01940). The added finite lemma controls two populations simultaneously even when the sides have internal edges. The written application gives a size tradeoff for a single pair under the two cited asymptotic bounds.
+
 ### Real column selection versus volume sampling
 
 **Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/volume-gap/README.md)

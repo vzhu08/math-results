@@ -12,24 +12,26 @@
 \displaywidowpenalty=10000
 \raggedbottom
 \begin{document}
-\title[Private colors in graph extensions]{Private colors force nearly full palettes\\in triangle-free graph extensions}
+\title[Triangle-free graph extensions]{Private colors and independent pairs\\in triangle-free graph extensions}
 \author{Vincent Zhu}
 \thanks{Vincent Zhu directed the research. OpenAI Codex investigated the
-construction, developed the proof and drafted the paper. A separate
-Codex session checked the argument.}
+constructions, developed the proofs and drafted the paper. Separate
+Codex sessions checked the arguments.}
 \date{26 December 2026}
 \begin{abstract}
-Let $n$ be the least order of a triangle-free graph $G$ of chromatic
-number $k$. We study extensions formed by linking $G$ to a disjoint
-triangle-free graph through independent new vertices called shadows.
-Suppose the extension needs more than $k$ colors and has order $n+o(n)$.
-Outside a fixed vertex set inducing a graph of chromatic number $o(k)$,
-give a vertex $v$ its own color in any optimal coloring of $G$.
-Every legal assignment on the shadows adjacent to $v$ must use all
-but $o(\log k)$ of the other colors. A list-coloring argument in two
-stages reduces the final uncolored set to a union of three forbidden
-sets. The conclusion depends on no uniformity assumption on the
-shadow neighborhoods.
+We study two ways of increasing the chromatic number of a
+minimum-order triangle-free $k$-chromatic graph $G$. First, link
+$G$ to a disjoint graph through independent new vertices called
+shadows. If a sublinear extension of this form requires more than
+$k$ colors, then outside a fixed set of chromatic number $o(k)$,
+a vertex with a private color forces all but $o(\log k)$ of the
+other colors onto its incident shadows. The proof uses list coloring
+with three disjoint pools. Second, add edges directly to a minimum
+triangle-free $r$-chromatic graph, preserving triangle-freeness.
+For $k\ge r$ and large $r$, we obtain a common independent set
+with at least $\lfloor c r\log r\rfloor$ vertices on each side,
+and a tradeoff for unequal sizes. We weight independent sets by
+their two occupancies and use copies of the smaller graph.
 \end{abstract}
 \maketitle
 
@@ -47,7 +49,9 @@ while retaining triangle-freeness for every large $k$, then
 \eqref{eq:ratio} would follow. Indeed, deleting vertices one at a time
 allows one to attain chromatic number exactly $k+1$.
 
-All graphs are finite and simple. Take disjoint triangle-free graphs
+All graphs are finite and simple. We first consider extensions
+through shadows. Section~\ref{sec:direct} studies direct edges.
+Take disjoint triangle-free graphs
 $G$ and $D$ of orders $n$ and $m$, with $\chi(G)=k$. Add $Q$ mutually
 nonadjacent vertices $x_1,\dots,x_Q$, called \emph{shadows}, with
 \[
@@ -233,18 +237,255 @@ The covered vertices require at most $j$ colors. Consequently
 $\limsup\chi(G[E])/k\le\epsilon$ for every $\epsilon>0$.
 \end{proof}
 
-Theorem~\ref{thm:main} does not give an unconditional linear cost.
-For the ratio problem, the outstanding issue is whether a small
-extension can force such nearly full palettes simultaneously, or
-can already rule out each assignment through a rainbow independent
-set. Extensions using direct edges between $G$ and $D$ also remain
-outside the argument. Equation~\eqref{eq:ratio} remains open.
+\section{Direct edges and independent pairs}\label{sec:direct}
+
+We now allow any edges between $G$ and $D$ that keep their union
+triangle-free, and use no shadows. Call the resulting graph $H$.
+An \emph{independent pair} consists of sets $A\subseteq V(G)$ and
+$B\subseteq V(D)$ such that $A\cup B$ is independent in $H$.
+The following tradeoff allows the two sets to have different sizes.
+
+\begin{theorem}\label{thm:direct}
+There are absolute constants $c>0$ and $r_0$ with the following
+property. For integers $k\ge r\ge r_0$, let $G,D$ attain $h_3(k)$ and
+$h_3(r)$, respectively. For every choice of cross edges as above and
+each positive integer $L$ with $Lr^2\le k^2$, there is an independent
+pair satisfying
+\begin{equation}\label{eq:pair}
+  |A|\ge t,\qquad L|B|\ge t,\qquad
+  t=\lfloor c\sqrt L\,r\log r\rfloor .
+\end{equation}
+\end{theorem}
+
+Taking $L=1$ gives an independent set with at least
+$\lfloor c r\log r\rfloor$ vertices on each side. For $r\to\infty$
+and $r=o(k)$, choose $L=\lfloor k/r\rfloor$. Then
+\begin{equation}\label{eq:both}
+ \min\left\{\frac{|A|}{r\log r},\frac{|B|}{r^2\log r/k}\right\}
+ \ \ge\ \frac{t}{r\log r}\ \longrightarrow\ \infty .
+\end{equation}
+In particular $B$ is nonempty even when the second denominator
+is less than one.
+
+\subsection*{Why these scales arise}
+One way to try to force $\chi(H)>k$ is to require an edge between
+every independent set of $G$ of size at least $\eta r\log r$ and every
+independent set of $D$ of size at least $\eta r^2\log r/k$.
+Here $\eta$ is a small positive constant. To see why this would
+suffice, suppose $H$ has a proper $k$-coloring and put
+$\ell=\lceil r/2\rceil$. The union of any $\ell$ color classes in
+$G$ needs $\ell$ colors, since otherwise we could improve the coloring
+of $G$. It therefore contains at least $h_3(\ell)$ vertices.
+By \eqref{eq:size}, fewer than $\ell$ labels can occur fewer than
+$\eta r\log r$ times in $G$ when $\eta$ is small enough. Delete these
+labels from $D$. The remaining graph needs at least $r-\ell+1$ colors
+and so has order $\Omega(r^2\log r)$. Some remaining label occurs
+at least $\eta r^2\log r/k$ times there, contrary to the edge
+requirement. Equation~\eqref{eq:both} rules out the requirement for
+every fixed $\eta>0$ in this regime.
+
+\subsection*{A finite estimate}
+We adapt the local counting of independent sets used by Davies,
+Jenssen, Perkins and Roberts \cite[Theorem 1]{DJPR}. A bound on
+expected total size alone could be accounted for by one of the two
+parts. We penalize the size in each part separately while keeping
+the penalty nearly constant over short intervals of possible sizes.
+In the bipartite setting, Chakraborti \cite[Theorem 1.1]{Chak}
+gives a sharp order estimate for balanced independent sets with an
+average degree bound. Here both parts can have internal edges.
+
+\begin{lemma}\label{lem:balanced}
+Partition a triangle-free graph into two parts $V_1,V_2$ of orders
+$n_1,n_2$. Every vertex of the graph has at most $D_j$ neighbors in
+$V_j$, for $j=1,2$. Suppose positive integers $m,t$ satisfy
+\begin{equation}\label{eq:conditions}
+ \begin{aligned}
+  256m^2&\le t,\qquad n_1+n_2\le t2^{256m},\\
+  10t\bigl(m2^{13m}+2D_j\bigr)&<mn_j\qquad(j=1,2).
+ \end{aligned}
+\end{equation}
+There is an independent set meeting each part in at least $t$ vertices.
+\end{lemma}
+
+\begin{proof}
+Set $w(0)=1$ and define positive weights recursively by
+\[
+  p(i)=\frac{w(i)}{w(i-1)}
+   =2^{-\min\{256m,\lfloor(i-t)_+/m\rfloor\}}\qquad(i\ge1),
+\]
+where $x_+=\max\{x,0\}$. Draw an independent set $I$ with probability
+proportional to $w(|I\cap V_1|)w(|I\cap V_2|)$. Then
+\begin{equation}\label{eq:cap}
+  \mathbb E|I|\le 4t+(n_1+n_2)2^{-256m}\le 5t .
+\end{equation}
+In fact, if $v\in I\cap V_j$ and $|I\cap V_j|>2t$, deleting $v$
+multiplies the weight by $2^{256m}$. For fixed $v$ this deletion
+is injective, so the event has probability at most $2^{-256m}$.
+The parts of size at most $2t$ contribute at most $4t$ in total.
+
+Fix $v\in V_j$. Condition on $I$ outside the closed neighborhood
+$N[v]$, and write $s_i$ for the numbers chosen there in $V_i$.
+The event $|I\cap V_j|<t$ is impossible unless $s_j<t$, so assume
+this last inequality. Normalize the weight of choosing nothing inside
+$N[v]$ to one. Choosing just $v$ has weight one as well.
+All other choices consist of subsets of the neighbors of $v$ having
+no selected neighbor outside $N[v]$. These available vertices are
+independent since the graph is triangle-free. Let $z_i$ count them
+in $V_i$, and put
+\[
+  \lambda_i=p(s_i+1), \qquad Z=z_1\lambda_1+z_2\lambda_2 .
+\]
+
+If $Z\le8m$, the total weight of all neighbor subsets, including
+the empty subset, is at most $\prod_i(1+\lambda_i)^{z_i}\le e^{8m}$
+because $p$ is nonincreasing. Thus the conditional probability that
+$v\in I$ is at least $(1+e^{8m})^{-1}\ge2^{-13m}$.
+
+Suppose $Z>8m$. Let $W_l$ be the weight of all $l$-element subsets
+of available neighbors, so $W_0=1$. For $0\le l<m$, adding an available
+vertex of $V_i$ to such a subset multiplies the weight by at least
+$\lambda_i/2$. Indeed, fewer than $m$ increments have occurred
+since the initial ratio, so its exponent has dropped by at most one.
+The sum of the initial ratios of vertices already taken is at most
+$l$. Counting the additions in both directions gives
+\[
+  (l+1)W_{l+1}\ge \tfrac12(Z-l)W_l,\qquad W_{l+1}\ge3W_l .
+\]
+Consequently $\sum_{l<m}W_l\le W_m/2$ and the additional choice
+of $v$ alone has weight $1\le W_m/3$. At least half the conditional
+probability is on sets containing at least $m$ neighbors.
+
+Combining the cases, then averaging over the outside configuration,
+gives
+\[
+ \Pr(|I\cap V_j|<t)
+ \le 2^{13m}\Pr(v\in I)+\frac2m\,\mathbb E|N(v)\cap I|.
+\]
+Sum over $v\in V_j$. Every selected vertex contributes to at most
+$D_j$ neighborhood counts. By \eqref{eq:cap} and \eqref{eq:conditions},
+\[
+ n_j\Pr(|I\cap V_j|<t)
+ \le (2^{13m}+2D_j/m)\,\mathbb E|I|<n_j/2 .
+\]
+The probability that both parts reach $t$ is positive.
+\end{proof}
+
+\subsection*{The two cores and the copies}
+\begin{proof}[Proof of Theorem~\ref{thm:direct}]
+Use \eqref{eq:size} to fix $a,b>0$ with
+$a q^2\log q\le h_3(q)\le b q^2\log q$ for all large $q$.
+Write $a'=a/8$ and take $0<c<\min(1,a'/2)$, to be reduced by
+absolute factors below. Put $u=\lceil t/L\rceil$.
+We have
+\[
+  t\le c k\log r,\qquad u\le\lceil c r\log r\rceil .
+\]
+On the two original sides discard simultaneously all vertices
+of internal degree below $t$ in $G$ and below $u$ in $D$.
+On a side of chromatic number $q\in\{k,r\}$ the discarded graph
+has maximum degree at most $d=\lceil c q\log q\rceil$.
+By Molloy's bound \cite[Theorem 1]{Molloy}, this graph is
+$O(d/\log d)$-colorable. This costs at most $q/4$ colors for
+sufficiently small fixed $c$ and all large $r$.
+
+On each side repeatedly discard a whole remaining internal open
+neighborhood whenever it contains more than $8bq\log q$ vertices.
+These sets are independent and disjoint, so the cost is at most
+$q/8$ further colors. Each retained graph, called its side's core,
+has chromatic number at least $q/2$ and thus has at least
+$h_3(\lceil q/2\rceil)\ge a'q^2\log q$ vertices.
+Its internal maximum degree is at most $8bq\log q$.
+
+If a retained vertex in $G$ has at least $u$ neighbors across, or one
+in $D$ has at least $t$ neighbors across, its \emph{original} open
+neighborhood gives \eqref{eq:pair}. We may therefore assume that
+the two crossing degrees are bounded by $u-1$ and $t-1$ respectively.
+
+First suppose $k\le r^3$. Keep one copy of the core of $G$ and take
+$L$ disjoint copies of the core of $D$, repeating the crossing edges
+from the first core to each copy. The graph is triangle-free since a
+triangle could meet at most one of the copies. The degrees across
+are at most $L(u-1)<t$ and $t-1$. Take the two parts to be the first
+core and the union of all copies. Their orders and the degree bounds
+into them satisfy, allowing integer rounding,
+\[
+ \begin{aligned}
+ n_1&\ge a'k^2\log k, &D_1&\le(8b+2)k\log k,\\
+ n_2&\ge a'Lr^2\log r, &D_2&\le(8b+2)\sqrt L\,r\log r .
+ \end{aligned}
+\]
+Set $m=\lfloor(\log_2 r)/32\rfloor$. Now $n_1+n_2=O(r^6\log r)$,
+as $Lr^2\le k^2$. Also $2^{256m}\ge2^{-256}r^8$ and eventually
+$t\ge256m^2$. For either part, using $m\ge(\log r)/(64\log2)$
+and $2^{13m}\le r^{13/32}$, we obtain
+\[
+ \frac{10t(m2^{13m}+2D_j)}{m n_j}
+ \le \frac{10c}{a'} r^{-19/32}
+   +\frac{1280(\log 2)(8b+2)c}{a'} .
+\]
+Choose $c$ small enough that the constant term is below $1/2$.
+Then Lemma~\ref{lem:balanced} gives at least $t$ independent
+vertices from the first core and $t$ in total from the copies,
+all in one independent set. Project the vertices of a single copy
+containing at least $u$ of them back to $D$. The projected vertices
+retain exactly the same cross edges to the first core.
+
+Finally suppose $k>r^3$. An original $r$-coloring of $D$ gives
+a class with at least $a'r\log r\ge u$ vertices in its core.
+Select $u$ of them. They exclude at most $ut$ vertices from the
+larger core, where $ut\le c^2r^2(\log r)^2+t$. Hence
+\[
+ \frac{ut+kt}{k^2\log k}
+ \le \frac{c^2\log r}{r^4}+c(1+1/k)<a'
+\]
+for large $r$. At least $kt$ vertices remain, so one class of an
+original $k$-coloring of $G$ contains at least $t$ of them.
+All restrictions on $c$ preceded the choice of $r_0$ and were
+independent of $k,r,L$.
+\end{proof}
+
+\section{What remains}
+
+Theorem~\ref{thm:main} leaves open the possibility of forcing nearly
+full palettes simultaneously, or blocking assignments with rainbow
+independent sets. For direct edges, either nonempty trace in
+Theorem~\ref{thm:direct} can be a whole color class in an optimal
+coloring of its own side, since deleting it reduces the chromatic
+number by one. A common coloring requires compatibility of entire
+partitions. More precisely, take proper colorings of the two sides
+from $[k]$, retaining the empty classes. Join two classes on opposite
+sides if no edge of $H$ goes between them. A proper $k$-coloring
+of $H$ exists exactly when some such pair of colorings admits a
+perfect matching of classes. The matching allows the labels on one
+side to be permuted, and a common coloring gives the identity
+matching. The independent pairs found here guarantee individual
+compatible classes.
+
+For example, take two $5$-cycles with vertices $x_i$ and $y_i$ in
+cyclic order, indexed from $0$ to $4$. Add the four edges
+\[
+ x_4y_1,\quad x_1y_1,\quad x_1y_3,\quad x_3y_3 .
+\]
+The resulting graph is triangle-free, since the two cross neighbors
+of either vertex of crossing degree two are nonadjacent. It is
+$3$-colorable, as shown by $01012$ on the first cycle and $10102$
+on the second. The maximum independent sets $\{x_0,x_2\}$ and
+$\{y_0,y_2\}$ are independent together. They cannot share a label
+in any $3$-coloring, since deleting them leaves the odd cycle
+$x_3x_4y_1x_1y_3x_3$. The question in \eqref{eq:ratio} remains open.
 
 \begin{thebibliography}{9}
+\raggedright
+\bibitem{Chak} D.~Chakraborti, Extremal bipartite independence number
+and balanced coloring, 2023,
+\href{https://arxiv.org/abs/2107.02506v3}{arXiv:2107.02506v3}.
 \bibitem{DI} E.~Davies and F.~Illingworth,
 The $\chi$-Ramsey problem for triangle-free graphs,
 \emph{SIAM J. Discrete Math.} \textbf{36} (2022), 1124--1134.
 \href{https://arxiv.org/abs/2107.12288}{arXiv:2107.12288}.
+\bibitem{DJPR} E.~Davies, M.~Jenssen, W.~Perkins and B.~Roberts,
+On the average size of independent sets in triangle-free graphs,
+2017, \href{https://arxiv.org/abs/1606.01043v2}{arXiv:1606.01043v2}.
 \bibitem{Erdos} P.~Erd\H{o}s,
 Some unsolved problems in graph theory and combinatorial analysis,
 in \emph{Combinatorial Mathematics and its Applications}
@@ -253,6 +494,9 @@ in \emph{Combinatorial Mathematics and its Applications}
 \bibitem{HHKP} Z.~Hefty, P.~Horn, D.~King and F.~Pfender,
 Improving $R(3,k)$ in just two bites, 2026,
 \href{https://arxiv.org/abs/2510.19718v3}{arXiv:2510.19718v3}.
+\bibitem{Molloy} M.~Molloy,
+The list chromatic number of graphs with small clique number,
+2018, \href{https://arxiv.org/abs/1701.09133v2}{arXiv:1701.09133v2}.
 \bibitem{Mycielski} J.~Mycielski, Sur le coloriage des graphs,
 \emph{Colloq. Math.} \textbf{3} (1955), 161--162.
 \href{https://doi.org/10.4064/cm-3-2-161-162}{doi:10.4064/cm-3-2-161-162}.
