@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 25 December 2026 · [Real column selection, version 1](https://github.com/vzhu08/math-results/blob/68f9573af43b117d7e99463ee8cee9c6105238aa/results/volume-gap/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/68f9573af43b117d7e99463ee8cee9c6105238aa/results/volume-gap/paper.tex) · [Current note](results/volume-gap/README.md). Written finite split and inverse Frobenius bounds with exact attainment dimensions.
+
 - 25 December 2026 · [Marked interval walks, version 1](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/cigler-intervals/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/cigler-intervals/paper.tex) · [Current note](results/cigler-intervals/README.md). Written interpretation and Lean-verified recurrence equivalence.
 
 - 25 December 2026 · [Sulanke's two-mark bijection, version 1](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/sulanke-two-marks/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/c9f5a5d0ed1d8595cb1c34107883aadd122925cd/results/sulanke-two-marks/paper.tex) · [Current note](results/sulanke-two-marks/README.md). Written dimension-two proof of the known recurrence.
