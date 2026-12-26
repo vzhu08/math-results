@@ -30,6 +30,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Van Assche and Vuerinckx, Theorem 5.4](https://arxiv.org/pdf/1812.01446v1#page=11) prove the first-rule signs at large separation and conjecture the critical range. [Lubinsky and Van Assche](https://arxiv.org/abs/1603.06069) give a related result for disjoint supports. [Golub–Welsch matrix methods](https://doi.org/10.1007/s11075-024-01767-2) compute simultaneous rules. The contribution is a finite-order sign theorem throughout the conjectured range, including the endpoint, and a general sufficient first-gap condition for the leftmost center.
 
+### Strict spectral gaps for the uniform spline Laplacian
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/spline-spectral-gaps/README.md)
+
+[Garoni et al., Remark 2.3](https://doi.org/10.1007/s11831-018-9295-y) conjecture the disjoint ranges. [Puzyrev, Deng and Calo](https://arxiv.org/abs/1709.09815) describe stopping bands for particular separators. [Sande, Manni and Speleers](https://arxiv.org/abs/1810.13418) discuss observed branches and convergence, and [Lamsahel et al.](https://doi.org/10.1007/s00211-025-01470-x) study outlier-free maximally smooth spaces. The written theorem proves strict global separation for every degree and admissible continuity of the generalized symbol.
+
 ### Private colors in triangle-free graph extensions
 
 **Believed novel** · 2026-12-26 · Moderate confidence · [Result](results/erdos-1013/README.md)

@@ -12,6 +12,10 @@ The [written paper](results/young-path-minimizers/paper.pdf) proves the strict m
 
 The [written paper](results/perturbed-quadrature/paper.pdf) proves the weight bound, uniform convergence and sharp leading growth. The [checker](results/perturbed-quadrature/check.py) reproduces the rational identities and floating-point diagnostics.
 
+## Strict spectral gaps for the uniform spline Laplacian
+
+The [written paper](results/spline-spectral-gaps/paper.pdf) proves all-degree and all-continuity separation. The [checker](results/spline-spectral-gaps/check.py) verifies the quadratic pencil and exact certificates for the finite range through degree ten.
+
 ## Signs in multiple Hermite quadrature
 
 The [written paper](results/hermite-signs/paper.pdf) proves the first-rule sign pattern and general sufficient criterion. The [Python checker](results/hermite-signs/check.py) checks the threshold identity and exact finite examples.

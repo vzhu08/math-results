@@ -1,0 +1,477 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,tikz}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Strict spectral gaps for uniform splines]{Strict spectral gaps for the Laplacian\\ on uniform spline spaces}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified
+the question, developed and reviewed the argument, implemented the
+checks and prepared the manuscript.}
+\date{December 25, 2026}
+\begin{abstract}
+The generalized stiffness and mass symbol for uniform splines of degree
+$p$ and continuity $C^k$ has $p-k$ eigenvalues at each frequency.
+We prove that their ranges are pairwise disjoint, as conjectured by
+Garoni, Speleers, Ekstr\"om, Reali, Serra-Capizzano and Hughes.
+A Fourier expansion on one cell identifies the reciprocal eigenvalues
+with a compression of multiplication by $x^2$ on a discrete measure.
+The nodes of two consecutive Gaussian quadrature rules for this measure
+move strictly to the left with the frequency. Two interlacing
+inequalities turn a crossing of their squared nodes into a fixed
+separator for each spectral gap.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Fix integers $p\ge1$, $0\le k<p$ and write $d=p-k$. Take the knots
+$\tau_i=\lfloor i/d\rfloor$, $i\in\mathbb Z$. Let $\phi_j$ be the
+normalized degree-$p$ B-spline starting at knot index $j$,
+$0\le j<d$. Thus each integer has multiplicity $d$ and the complete
+family consists of the integer translates of these $d$ functions.
+They are the reference functions of \cite[(2.34)--(2.35)]{G},
+with numbering starting at zero.
+
+The mass and stiffness symbols in \cite[(2.36)--(2.40)]{G} are
+\begin{align*}
+ h_{ij}(\theta)&=\sum_{\ell\in\mathbb Z} e^{\ii\ell\theta}
+       \int_\RR\phi_i(t)\phi_j(t-\ell)\dd t,\\
+ f_{ij}(\theta)&=\sum_{\ell\in\mathbb Z} e^{\ii\ell\theta}
+       \int_\RR\phi_i'(t)\phi_j'(t-\ell)\dd t .
+\end{align*}
+Both sums are finite. Let $\lambda_1(\theta)\le\cdots\le\lambda_d(\theta)$
+be the eigenvalues of $h(\theta)^{-1}f(\theta)$, counted with multiplicity.
+
+\begin{theorem}\label{main}
+For each $1\le i<d$,
+\[
+ \max_{-\pi\le\theta\le\pi}\lambda_i(\theta)
+ <
+ \min_{-\pi\le\theta\le\pi}\lambda_{i+1}(\theta).
+\]
+\end{theorem}
+
+This is the conjecture in \cite[Remark 2.3, pp.~1660--1661]{G}.
+It concerns the ranges of the generalized symbol. Strict ordering
+at each individual frequency would still permit these ranges to
+overlap. The theorem does not place individual boundary modes of
+a finite discretization or describe the separate mass and stiffness
+spectra.
+
+Stopping bands for finite elements and for local reductions of
+spline continuity are analyzed by Puzyrev, Deng and Calo
+\cite[Section 5]{P}. Sande, Manni and Speleers discuss the $p-k$
+branches in connection with eigenfunction convergence
+\cite[pp.~16--18]{S}. For maximally smooth splines the symbol
+has just one branch, as in the analysis of outlier-free spaces
+in \cite{L}. Our aim here is a strict gap at every adjacent pair
+for every intermediate continuity as well. We do not need
+monotonicity of the $\lambda_i$.
+
+\section{One cell and a reciprocal lattice}
+
+We recall the local spline facts needed below. On each open cell
+start with $N_{i,0}=\mathbf1_{[\tau_i,\tau_{i+1})}$ and set
+\begin{equation}\label{rec}
+ N_{i,m}=\frac{t-\tau_i}{\tau_{i+m}-\tau_i}N_{i,m-1}
+ +\frac{\tau_{i+m+1}-t}{\tau_{i+m+1}-\tau_{i+1}}N_{i+1,m-1},
+\end{equation}
+with zero terms for zero denominators. Extending to negative indices
+uses exactly this recurrence and does not change the functions at
+nonnegative indices. Induction gives support in
+$[\tau_i,\tau_{i+m+1}]$ and $N_{i+d,m}(t+1)=N_{i,m}(t)$.
+Thus $\phi_j=N_{j,p}$, supported in $[0,p+1]$. Summing
+\eqref{rec} and pairing coefficients gives partition of unity on
+each cell, since an omitted lower spline has empty support there.
+
+On $(0,1)$ the possible indices are $d-1-m,\ldots,d-1$.
+For $m<d$ these functions are the Bernstein polynomials
+$\binom mj t^j(1-t)^{m-j}$ in order, by induction in \eqref{rec}.
+The derivative on open cells is
+\begin{equation}\label{deriv}
+ N_{i,m}'=
+ \frac{m N_{i,m-1}}{\tau_{i+m}-\tau_i}
+ -\frac{m N_{i+1,m-1}}{\tau_{i+m+1}-\tau_{i+1}},\qquad m\ge1.
+\end{equation}
+For $m<d$ this is Bernstein differentiation. At $m=d$ the two
+denominators are one. On the unit cell the nonzero terms in
+\eqref{rec} are $t$ times a Bernstein polynomial and $1-t$ times
+the next, with missing end terms set to zero. Differentiating gives
+\eqref{deriv} again. For $m>d$ differentiate \eqref{rec} and use
+\eqref{deriv} at order $m-1$. Collecting the three degree-$(m-2)$
+terms by \eqref{rec} gives \eqref{deriv} at order $m$.
+
+The Bernstein endpoint values at degree $d-1$ give, at each integer
+$r$, common left and right limits in degree $d$. Only $N_{rd-1,d}$
+has limit one, all others have limit zero. For every subsequent
+degree \eqref{rec} preserves continuity and \eqref{deriv} adds
+one matching derivative. Thus the functions of degree $p$ have
+$k$ continuous derivatives, with the right-continuous convention at
+the knots. For $k=0$ the first derivative in integrals is understood
+almost everywhere.
+
+The active functions on a cell are independent. Indeed, on $(0,1)$
+the degree-zero assertion is immediate. Differentiating a vanishing
+combination with coefficients $a_i$ gives the coefficients
+$m(a_i-a_{i-1})/(\tau_{i+m}-\tau_i)$ on the active splines of
+degree $m-1$. All these denominators are positive. Induction
+makes the $a_i$ equal and partition of unity makes their common
+value zero.
+
+Set $z=e^{\ii\theta}$. The $d$ polynomials on the unit cell given by
+\[
+ q_j(t)=\sum_{\ell\in\mathbb Z}z^\ell\phi_j(t-\ell),\qquad 0<t<1,
+\]
+satisfy $q_j^{(r)}(1)=zq_j^{(r)}(0)$ for $0\le r\le k$ by spline
+continuity. Unfolding one of the two sums in each inner product
+shows that $h$ and $f$ are the Gram matrices of the $q_j$ and
+$q_j'$ in $L^2(0,1)$, respectively, with the first argument conjugated.
+Indeed pairing shifts $m,m+\ell$ supplies the factor $z^\ell$ and
+summing the translated cell integrals over $m$ covers $\RR$.
+
+Since the active indices in degree $p$ include $0,\ldots,d-1$,
+this proves independence of the $q_j$. In particular $h$ is positive
+definite. The ordered eigenvalues are continuous by the Hermitian
+min--max principle and even by complex conjugation. It suffices to
+consider $0\le\theta\le\pi$.
+
+Take $0<\theta\le\pi$ and $q$ in the span of the $q_j$. Put
+$\omega_m=\theta+2\pi m$, $x_m=1/\omega_m$ for $m\in\mathbb Z$.
+The functions $e^{\ii\omega_m t}$ are an orthonormal basis on the
+cell. Integration by parts gives
+\[
+ \widehat{q'}_m=\ii\omega_m\widehat q_m
+ =\sum_{r=k+1}^p
+ \frac{q^{(r)}(0)-\bar z q^{(r)}(1)}{(\ii\omega_m)^r}
+ =x_m^{k+1}P(x_m).
+\]
+Here $P$ has degree less than $d$. This map to polynomials is
+injective since $q'=0$ forces $q=0$ when $z\ne1$, hence it is onto.
+By Parseval,
+\begin{equation}\label{measure}
+ \|q'\|^2=\int |P|^2\dd\sigma,\qquad
+ \|q\|^2=\int x^2|P|^2\dd\sigma,\qquad
+ \sigma=\sum_{m\in\mathbb Z} x_m^{2k+2}\delta_{x_m}.
+\end{equation}
+The finite positive measure $\sigma$ has infinite bounded support.
+Write $\PP_n$ for the polynomials of degree less than $n$. In
+$L^2(\sigma)$ let $H_d$ be the compression of multiplication by $x^2$
+to $\PP_d$. By \eqref{measure} its eigenvalues in decreasing order
+are $\mu_i=1/\lambda_i$.
+
+\section{Motion of the Gaussian nodes}
+
+Let $J_n$ be the compression of multiplication by $x$ to $\PP_n$,
+in the real orthonormal polynomial basis ordered by degree with
+positive leading coefficients. Orthogonality and comparison of leading
+coefficients make $J_n$ symmetric tridiagonal with strictly positive
+off-diagonal entries. Its eigenvectors have nonzero last coordinate,
+by back substitution. It follows that its eigenvalues are simple,
+and consecutive sizes strictly interlace. Indeed the last coordinate
+is cyclic, or one can use the three-term determinant recurrence to
+exclude a common eigenvalue and then apply Cauchy interlacing.
+
+\begin{lemma}\label{motion}
+Each eigenvalue $\xi$ of $J_n$ in decreasing signed order decreases
+strictly on $(0,\pi]$. If $P$ is a corresponding real polynomial
+of unit norm, then
+\[
+ \xi'=-\int x^2 P^2\dd\sigma
+       -2(k+n)\int(x-\xi)^2P^2\dd\sigma.
+\]
+\end{lemma}
+\begin{proof}
+Moments are differentiable term by term on compact subintervals
+away from zero since $x_m'=-x_m^2$ and the summands, together
+with their derivatives, are bounded by summable majorants.
+The Gram matrix is positive definite. A simple eigenvalue is
+differentiable, and the derivative of its Rayleigh quotient can
+be computed keeping the polynomial fixed by stationarity.
+Differentiating both weights and nodes gives
+\[
+ \xi'=-\int x^2 P^2\dd\sigma
+ -2\int (x-\xi)P\big((k+1)xP+x^2P'\big)\dd\sigma .
+\]
+Now $(x-\xi)P$ is orthogonal to $\PP_n$. Both
+$x^2P'-(n-1)xP$ and $\xi P$ belong to $\PP_n$.
+These two cancellations give the identity. Its first term is
+strictly negative.
+\end{proof}
+
+At $\theta=\pi$ the support points and weights are symmetric
+under reflection, so the spectrum is symmetric about zero.
+The limit at the other end has one exceptional node.
+
+\begin{lemma}\label{zero}
+As $\theta\downarrow0$, the largest node tends to $+\infty$.
+The other $n-1$ nodes converge in order to the spectrum of the
+compression of $x$ to $\PP_{n-1}$ for the symmetric measure
+\[
+ \sigma_*=\sum_{m\ne0}(2\pi m)^{-2k-2}\delta_{1/(2\pi m)}.
+\]
+\end{lemma}
+\begin{proof}
+Use the basis consisting of $\theta^{k+1}$ and
+$(1-\theta x)x^j$ for $0\le j<n-1$. Only the first function
+is nonzero at $x_0=1/\theta$. The other lattice points remain
+bounded and the sums over them converge by domination. In this
+basis the norm and first-moment matrices have the respective forms
+\[
+ \begin{pmatrix}1+o(1)&o(1)\\o(1)&A+o(1)\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\theta^{-1}+o(1)&o(1)\\o(1)&B+o(1)\end{pmatrix},
+\]
+where $A,B$ are the norm and first-moment matrices for $\sigma_*$
+on $\PP_{n-1}$. The largest Rayleigh quotient diverges. Multiplying
+the determinant of the second matrix minus $s$ times the first
+by $\theta$ gives a polynomial tending coefficientwise to
+$\det(B-sA)$. Its $n-1$ simple limiting zeros each attract a root
+by sign change. This includes $n=1$ with empty lower blocks.
+\end{proof}
+
+Write $\xi_1^{(n)}>\cdots>\xi_n^{(n)}$ in signed order, and put
+\begin{equation}\label{order}
+ u_{2j-1}^{(n)}=\xi_j^{(n)},\qquad
+ u_{2j}^{(n)}=-\xi_{n+1-j}^{(n)}
+\end{equation}
+whenever the left index is at most $n$. The odd entries strictly
+decrease with $\theta$ and the even entries strictly increase.
+At $\pi$ the odd entries are nonnegative, and at $0+$ the even
+entries are nonnegative by Lemma~\ref{zero}. Thus all are positive
+in the interior. At $\pi$ the pairs $(1,2),(3,4),\ldots$ agree.
+At $0+$ the pairs $(2,3),(4,5),\ldots$ agree. Moving into the
+interval from the corresponding endpoint proves
+\begin{equation}\label{strict}
+ u_1^{(n)}>u_2^{(n)}>\cdots>u_n^{(n)}>0
+ \qquad (0<\theta<\pi).
+\end{equation}
+In particular the squared nodes are simple in the interior.
+
+\section{Two interlacings and a fixed separator}
+
+Multiplication by $x$ sends $\PP_d$ into $\PP_{d+1}$. Consequently
+in the orthonormal polynomial basis,
+\begin{equation}\label{two}
+ H_d=J_d^2+b_d^2 e_de_d^T
+     =(J_{d+1}^2)_{1:d,1:d},
+\end{equation}
+where $b_d>0$ is the last off-diagonal entry of $J_{d+1}$ and
+$e_d$ is the last coordinate vector in dimension $d$.
+
+\begin{lemma}\label{bracket}
+Fix $1\le i<d$. On $0<\theta<\pi$ the two quantities
+\[
+ A(\theta)=u_i^{(d)}(\theta),\qquad
+ B(\theta)=u_{i+1}^{(d+1)}(\theta)
+\]
+satisfy
+\[
+ \mu_i>A^2>\mu_{i+1},\qquad
+ \mu_i>B^2>\mu_{i+1}.
+\]
+\end{lemma}
+\begin{proof}
+Apply positive rank-one interlacing to the first expression in
+\eqref{two} and principal submatrix interlacing to the second.
+Both are strict. Indeed \eqref{strict} makes each squared matrix
+have simple eigenvalues with the same eigenvectors as the
+unsquared matrix, each having nonzero last coordinate.
+For a simple eigenvalue of either square, the last principal
+cofactor of the characteristic matrix there is nonzero, being
+the product of the remaining eigenvalue differences times that
+last coordinate squared. This excludes both a common eigenvalue
+with the principal deletion and one with a nonzero update of the
+last diagonal entry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At $\pi$ the sequence $u^{(n)}$ lists each positive node twice,
+then a zero if $n$ is odd. At $0+$ it starts with $+\infty$,
+then has the corresponding doubled list and possible terminal
+zero for size $n-1$ and the measure $\sigma_*$.
+For either symmetric measure, the positive nodes of size $n+1$
+strictly alternate with those of size $n$, starting with the
+larger size, by strict interlacing in signed order. Hence
+\[
+\begin{array}{c|cc}
+ & 0+ & \pi\\ \hline
+ i\ \text{odd} & A>B & A<B\\
+ i\ \text{even}& A<B & A>B
+\end{array}
+\]
+Indeed for $i=2j-1$ the comparison at $\pi$ uses positive node
+$j$ at sizes $d$ and $d+1$. At $0+$ it uses node $j-1$ at
+size $d-1$ against node $j$ at size $d$, with $+\infty$ for
+$j=1$. For $i=2j$ it uses node $j$ at size $d$ against node
+$j+1$ at size $d+1$ at $\pi$, and node $j$ at both reduced
+sizes at $0+$. The restriction $i<d$ keeps all these finite
+entries positive.
+
+By Lemma~\ref{motion} the two curves move strictly in opposite
+directions. Let $a>0$ be their common value at their unique
+crossing. At every other interior point, one curve lies above
+$a$ and the other below it. Lemma~\ref{bracket} gives
+\[
+ \lambda_i(\theta)<a^{-2}<\lambda_{i+1}(\theta)
+ \qquad (0<\theta<\pi)
+\]
+including at the crossing itself. The inequalities remain strict
+at the endpoints. Indeed near each endpoint the larger curve
+stays above $a$ by a fixed positive amount and the smaller stays
+below $a$ by a fixed positive amount. Use the reciprocal squares
+of these bounds and continuity of the $\lambda_j$.
+Evenness and compactness complete the proof.
+\end{proof}
+
+\section{An example and exact checks}
+
+For $p=2$, $k=0$ and $0<\theta\le\pi$ use $1,\sqrt3(2t-1)$ as
+an orthonormal basis for $q'$ on $(0,1)$. The primitives satisfying
+$q(1)=zq(0)$ are
+$t-1/2-\ii\cot(\theta/2)/2$ and $\sqrt3(t^2-t)$. Writing
+$v=\cot(\theta/2)/2$, their Gram matrix is
+\[
+ M=\begin{pmatrix}v^2+1/12&-\ii v/\sqrt{12}\\
+                 \ii v/\sqrt{12}&1/10\end{pmatrix}.
+\]
+The equation $\det(I-\lambda M)=0$ reduces, with $s=\cos\theta$, to
+\begin{equation}\label{example}
+ (3-s)\lambda^2-(104+16s)\lambda+240(1-s)=0.
+\end{equation}
+It extends to zero frequency by continuity. At $\lambda=11$ the
+left side is $-541-537s\le-4$. Thus $11$ is a fixed separator.
+At $\pi$ the roots are $10$ and $12$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\pgfmathdeclarefunction{rootval}{2}{%
+ \pgfmathparse{(52+8*cos(#1)+#2*sqrt((52+8*cos(#1))^2-240*(3-cos(#1))*(1-cos(#1))))/(3-cos(#1))}}
+\begin{scope}[x=5.55cm,y=.048cm]
+ \draw[black!65] (0,61)--(0,0)--(1,0);
+ \foreach \y in {0,20,40,60}
+  \draw[black!65] (0,\y)--(-.015,\y) node[left,black] {\y};
+ \foreach \x/\s in {0/0,0.5/{\pi/2},1/{\pi}}
+  \draw[black!65] (\x,0)--(\x,-1.3) node[below,black] {$\s$};
+ \draw[dashed,black!65] (0,11)--(1,11);
+ \draw[very thick,blue!65!black] plot[domain=0:180,samples=90]
+   ({\x/180},{rootval(\x,-1)});
+ \draw[very thick,red!60!black] plot[domain=0:180,samples=90]
+   ({\x/180},{rootval(\x,1)});
+ \draw[black!45] (.8,4) rectangle (1,20);
+ \node[blue!65!black] at (.35,6.5) {$\lambda_1$};
+ \node[red!60!black] at (.57,39) {$\lambda_2$};
+\end{scope}
+\begin{scope}[xshift=7.48cm,x=5.55cm,y=.18cm]
+ \draw[black!65] (0,16)--(0,0)--(1,0);
+ \foreach \y in {4,8,12,16,20}
+  \draw[black!65] (0,\y-4)--(-.015,\y-4) node[left,black] {\y};
+ \foreach \x/\s in {0/{0.8\pi},.5/{0.9\pi},1/{\pi}}
+  \draw[black!65] (\x,0)--(\x,-.35) node[below,black] {$\s$};
+ \draw[dashed,black!65] (0,7)--(1,7) node[right,black] {$11$};
+ \clip (-.005,0) rectangle (1.005,16);
+ \draw[very thick,blue!65!black] plot[domain=144:180,samples=65]
+   ({(\x-144)/36},{rootval(\x,-1)-4});
+ \draw[very thick,red!60!black] plot[domain=144:180,samples=65]
+   ({(\x-144)/36},{rootval(\x,1)-4});
+\end{scope}
+\end{tikzpicture}
+\caption{The roots of \eqref{example} as functions of $\theta$.
+The right panel enlarges the rectangle at the lower right of
+the left panel. The dashed line lies in the gap.}
+\end{figure}
+
+The accompanying \texttt{check.py} tests all $45$ pairs with
+$2\le p\le10$ and $0\le k\le p-2$, a total of $165$ gaps.
+Here are details of the independent calculation. The cell space is
+exactly the polynomials of degree at most $p$ with the prescribed
+$k+1$ trace conditions. These conditions are independent by testing
+successively on monomials of degrees $0,\ldots,k$ for $z\ne1$,
+or $1,\ldots,k+1$ for $z=1$. Thus the dimension is $d$.
+
+Rescale the cell to $[-1,1]$. Use even monomials and $\ii$ times
+the odd monomials as basis, and put $u=\tan(\theta/2)$. With $E,O$
+the even and odd polynomial parts before multiplying $O$ by $\ii$,
+the trace rows at the right endpoint have the forms
+$-uE^{(r)}+O^{(r)}$ for even $r$ and
+$E^{(r)}+uO^{(r)}$ for odd $r$. Stack these rows in a matrix $C$.
+Let $D$ be the stiffness minus $\lambda$ times mass matrix in this
+basis. The cell length is one before rescaling, so integration
+over $[-1,1]$ uses the factor $1/2$ and differentiation the
+factor $2$. Thus $D_{ij}=0$ for odd $i+j$ and otherwise
+\[
+ D_{ij}=\frac{4ij}{i+j-1}-\frac{\lambda}{i+j+1},
+ \qquad 0\le i,j\le p.
+\]
+
+The bordered determinant
+\[
+ \det\begin{pmatrix}D&C^T\\C&0\end{pmatrix}
+\]
+is a nonzero scalar multiple of the characteristic polynomial
+on $\ker C$. To see this choose column blocks $U,V$ with $U$
+a basis of $\ker C$ and $CV=I$. A congruence by the corresponding
+basis change reduces the determinant to $(-1)^{k+1}\det(U^T D U)$
+up to a positive factor. Reflection changes $u$ to $-u$ by sign
+changes of corresponding rows and columns. The determinant is
+therefore even in $u$, of degree at most $k+1$ in $u^2$ by the
+border size and at most $d$ in $\lambda$. At $\theta=\pi$ use the leading
+coefficient in $u^2$, which replaces each trace row by its
+$u$ coefficient.
+
+The script interpolates the determinant exactly, after clearing
+constant denominators in $D$. Write it as
+$\sum_{r=0}^{k+1} P_r(\lambda)u^{2r}$. For each pair $(p,k)$
+the script proposes rational cuts $c_1<\cdots<c_{d-1}$ using
+approximate roots of $P_0$ and $P_{k+1}$. It then checks with
+rational arithmetic that all leading coefficients
+$L_r=[\lambda^d]P_r$ have the same strict sign and that
+\[
+ (-1)^{d-j}L_r P_r(c_j)>0
+ \qquad(1\le j<d,\quad 0\le r\le k+1).
+\]
+Thus every nonnegative combination with at least one positive weight
+changes sign between consecutive cuts and on both outer intervals.
+The $d$ resulting roots exhaust its degree. This certifies separation
+for every phase in these examples without relying on the accuracy of
+the proposed cuts. The general proof is independent of this check.
+
+\begin{thebibliography}{4}
+\bibitem{G}
+C. Garoni, H. Speleers, S.-E. Ekstr\"om, A. Reali, S. Serra-Capizzano
+and T.~J.~R. Hughes,
+\emph{Symbol-based analysis of finite element and isogeometric B-spline
+discretizations of eigenvalue problems: exposition and review},
+Arch. Comput. Methods Eng. \textbf{26} (2019), 1639--1690.
+\href{https://doi.org/10.1007/s11831-018-9295-y}{doi:10.1007/s11831-018-9295-y}.
+\bibitem{L}
+N. Lamsahel, C. Manni, A. Ratnani, S. Serra-Capizzano and H. Speleers,
+\emph{Outlier-free isogeometric discretizations for Laplace eigenvalue
+problems: closed-form eigenvalue and eigenvector expressions},
+Numer. Math. \textbf{157} (2025), 1397--1448.
+\href{https://doi.org/10.1007/s00211-025-01470-x}{doi:10.1007/s00211-025-01470-x}.
+\bibitem{P}
+V. Puzyrev, Q. Deng and V. Calo,
+\emph{Spectral approximation properties of isogeometric analysis with
+variable continuity}.
+\href{https://arxiv.org/abs/1709.09815}{arXiv:1709.09815}.
+\bibitem{S}
+E. Sande, C. Manni and H. Speleers,
+\emph{Sharp error estimates for spline approximation: explicit constants,
+$n$-widths, and eigenfunction convergence}.
+\href{https://arxiv.org/abs/1810.13418}{arXiv:1810.13418}.
+\end{thebibliography}
+\end{document}
