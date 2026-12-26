@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 26 December 2026 · [Private colors and independent pairs, version 2](https://github.com/vzhu08/math-results/blob/25eded8fed55e545f2e97da6189561936f3c27a5/results/erdos-1013/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/25eded8fed55e545f2e97da6189561936f3c27a5/results/erdos-1013/paper.tex) · [Current note](results/erdos-1013/README.md) · [Version 1](https://github.com/vzhu08/math-results/blob/6f841a00/results/erdos-1013/paper.pdf). Adds a written direct-edge pair bound.
+
 - 26 December 2026 · [Stable trigonometric quadrature, version 1](https://github.com/vzhu08/math-results/blob/91e56d10529e42e02531937a6d73670d4aba6419/results/perturbed-quadrature/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/91e56d10529e42e02531937a6d73670d4aba6419/results/perturbed-quadrature/paper.tex) · [Current note](results/perturbed-quadrature/README.md). Written continuous-function convergence and sharp leading weight growth.
 
 - 26 December 2026 · [Two logarithm sums of Piezas, version 1](https://github.com/vzhu08/math-results/blob/9fc43987cbaa2939a0f014e161abe471d26b4710/results/piezas-sums/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/9fc43987cbaa2939a0f014e161abe471d26b4710/results/piezas-sums/paper.tex) · [Current note](results/piezas-sums/README.md). Written derivation of the two all-degree identities.
