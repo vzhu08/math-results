@@ -1244,6 +1244,12 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### An entire homoclinic orbit at a hyperbolic equilibrium
+
+**Screened** · 2026-12-26 · [Result](results/entire-homoclinic/README.md)
+
+[Fiedler, Theorem 1.1](https://arxiv.org/pdf/2310.08136v2#page=12) excludes the real semisimple, separately nonresonant case. This construction uses nonreal conjugate modes. [Fiedler's later survey](https://arxiv.org/pdf/2510.27453v2) still describes the general problem as open. The written construction uses classical Stein theory and approximation. It does not supply an effective rate for the limits, and the comparison establishes no priority.
+
 ### A relative upper bound for a dyadic series
 
 **Screened** · 2026-12-26 · [Result](results/dyadic-series/README.md)

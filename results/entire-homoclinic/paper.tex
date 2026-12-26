@@ -1,0 +1,308 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Lev}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[An entire homoclinic orbit]{An entire homoclinic orbit at a hyperbolic equilibrium}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed and checked the argument and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+We construct an entire autonomous vector field on $\C^{44}$, real on $\R^{44}$, with a nonconstant real homoclinic orbit that extends to every complex time. A pair of conjugate exponential modes gives the orbit on a surface with two distinct limits. A logarithmic pole along the orbit and a separate estimate near the coordinate axes give a Stein neighborhood containing both limits. Identifying them in an affine space permits entire extension of the vector field with a prescribed hyperbolic linearization. We specify the embedding and extension by convergent limits.
+\end{abstract}
+\maketitle
+
+\section{Two ends of a complex trajectory}
+Fiedler asks whether an entire vector field can have a real orbit homoclinic to a hyperbolic equilibrium that stays holomorphic throughout the complex time plane \cite[\S1.8]{F1}. See also \cite[p.~72]{F2}. For real, separately nonresonant spectra under the hypotheses of \cite[Theorem~1.1]{F1}, such an orbit must encounter a singularity. We use nonreal eigenvalues on both sides of the equilibrium.
+
+\begin{theorem}\label{thm}
+There are entire maps $F:\C^{44}\to\C^{44}$ and $\gamma:\C\to\C^{44}$ commuting with conjugation such that
+\[
+ F(0)=0,\qquad \gamma'=F\circ\gamma,\qquad \gamma(0)\ne0,\qquad
+ \lim_{\R\ni t\to\pm\infty}\gamma(t)=0 .
+\]
+The eigenvalues of $F'(0)$ are $-1\pm2i$, $1\pm2i$ and forty copies of $-1$.
+\end{theorem}
+
+We give prescriptions for $F$ and $\gamma$ using countably many limits and comparisons of real numbers. They require no choice of an unspecified embedding or interpolant. We make no claim of an effective convergence rate. Only this trajectory needs to exist for all complex times.
+
+Put $\lambda=1+2i$ and consider
+\[
+ Y=(\PP^1)^2\setminus\{(0,\infty),(\infty,0)\},\qquad
+ \tau(z,w)=(\bar w,\bar z).
+\]
+The field $V=(-\lambda z,-\bar\lambda w)$ extends to $Y$, with the opposite rates in reciprocal coordinates. Its trajectory
+\begin{equation}\label{orbit}
+ c(t)=(e^{-\lambda t},e^{-\bar\lambda t})
+\end{equation}
+satisfies $c(\bar t)=\tau c(t)$ and approaches $p=(0,0)$ as real $t\to+\infty$ and $q=(\infty,\infty)$ as real $t\to-\infty$. The problem is to retain \emph{all} of $c(\C)$ while allowing holomorphic separation of points near both ends. We first build a Stein open set $D\subset Y$ with these properties. We then map $D$ properly into affine space, identifying exactly $p$ and $q$, and extend the resulting field.
+
+\section{A tube with two ends}
+On $(\C^*)^2$ use covering coordinates $(t,u)\in\C^2$ given by
+\[
+ z=e^{-\lambda t+iu},\qquad w=e^{-\bar\lambda t-iu}.
+\]
+The deck translations are
+\[
+ (\Delta t,\Delta u)=(-\pi i(k+l),\,\pi(k-l)-2\pi i(k+l)),\quad k,l\in\mathbb Z .
+\]
+The second components form a lattice $\Lambda$ and determine the first components. In particular there is at most one lift with $|u|<1$. Conjugation of $(t,u)$ lifts $\tau$. With $t=x+iy$ the following are single-valued:
+\[
+ x=-\tfrac12\log|zw|,\qquad v=\tfrac14\log|z/w|=y-\tfrac12\operatorname{Im}u .
+\]
+In fact $(x,v,[u])$ are global real coordinates with $[u]\in\C/\Lambda$.
+
+Let $\eta(a)=e^{-1/a}$ for $a>0$ and zero otherwise, and write
+$\Theta(a)=\eta(a)/(\eta(a)+\eta(1-a))$.
+On the quotient in $u$ put
+\[
+ G=-1+(1-\Theta(4|u|-2))\log|u|\quad (0<|u|<1).
+\]
+Use $G(0)=-\infty$ and $G=-1$ outside this disk. Then $G\le-1$, and its Levi derivative is bounded off the pole because the logarithm is harmonic there. Define
+\begin{align}
+ K&=10^6(1+\sup_{[u]\ne0}|G_{u\bar u}|),&
+ s&=1+x^2,& d&=1+v^2-x^2/2,\notag\\
+ P&=sd,& g&=\exp(KP),& r&=G+g. \label{tube}
+\end{align}
+Let $D$ consist of $\{r<0\}$ in the torus and all points of $Y$ outside the torus. Near each of the latter points $|x|\to\infty$ and $|v|\le |x|/2+O(1)$, so $g\to0$ uniformly there. This proves openness along the axes, including $p$ and $q$. The logarithmic pole includes \eqref{orbit} in the interior. The set is $\tau$-invariant since $v$ changes sign. It is connected as well. For fixed $x,v$, one can move $[u]$ to the pole without increasing $G$, first through the connected exterior of the cutoff disk if needed and then radially inward. Each axis point has a connected neighborhood in $D$ meeting the torus.
+
+\begin{lemma}\label{levi}
+The boundary of $D$ in $Y$ is smooth and strictly pseudoconvex.
+\end{lemma}
+\begin{proof}
+All boundary points have $r=0$ off the pole, and therefore $g\ge1$ and $d\ge0$. In the real variables $x,v$ put
+\[
+ M=\Hess P+K\nabla P\,\nabla P^{\mathsf T},\qquad \Hess g=KgM .
+\]
+The gradient and Hessian are
+\[
+ \nabla P=(x(2d-s),2sv)^{\mathsf T},\qquad
+ \Hess P=\begin{pmatrix}2d-s-4x^2&4xv\\4xv&2s\end{pmatrix}.
+\]
+For a complex increment $(T,U)$ the Levi form $\Lev g$ is $Kg$ times the Hermitian form of $M$ at
+\[
+ B(T,U)=\left(T/2,(T-U/2)/(2i)\right).
+\]
+The operator norm of $B$ is at most $3/4$ by the sum of squared entries. Its determinant has modulus $1/8$, so its least singular value is at least $1/6$.
+
+\smallskip\noindent\emph{The region $0\le d\le 1/40$.}
+Here $v^2\le x^2/2$ and $x^2\ge39/20$. The coefficient of $K$ in $\det M$ is
+\[
+ 2s\left(2s^2(1-d)+4ds(v^2-x^2)+4d^2x^2-16x^2v^2d\right).
+\]
+Since $x^2\le s$ and $v^2\le s/2$, the two possibly negative terms cost at most $4ds^2$ and $8ds^2$. The bracket is at least $(2-14d)s^2$. The coefficient of $K^2$ vanishes and $|\det\Hess P|\le20s^2$. Thus $\det M\ge 2Ks^3$. Since $M_{22}>0$, the matrix is positive definite. From $|\nabla P|^2\le3s^3$ and
+$\tr\Hess P=3+2v^2-4x^2$, we obtain $\tr M\le4Ks^3$. Therefore $M\ge\Id/2$ and $\Lev g\ge Kg\Id/72$, which dominates the possible negative part of $\Lev G$. Also $r_t\ne0$ since $P_x\ne0$.
+
+\smallskip\noindent\emph{The region $d>1/40$.}
+Here we only need positivity along the complex tangent. First,
+\[
+ \tr M=3+2v^2-4x^2+K|\nabla P|^2\ \ge\ 1/2.
+\]
+Indeed $x^2\le5/8$ suffices without the last term. Otherwise either $v^2\ge1/16$ and $P_v^2\ge s^2/4$, or $|P_x|\ge|x|/8$. Thus $g_{t\bar t}\ge Kg/8$.
+
+Let $R=KP\ge25000$. We have $s\le40P$, $d\le P$ and $v^2\le P+s/2$. In particular $|x|\le7\sqrt P$ and $|v|\le5\sqrt P$. Bounding the gradient by the sum of the entry moduli and the Hessian by the maximum absolute row sum gives $|\nabla P|\le 1300P^{3/2}$ and $\|\Hess P\|\le 500P$. Using $K\ge1$ and $\|B\|<1$ gives
+\[
+ |\partial g|\le g R^4,\qquad \|\Lev g\|\le g R^7 .
+\]
+At $r=0$ we must have $|u|<1/2$, since otherwise $G\ge-1-\log 2$. Thus $|u|=\exp(1-g)$ and $G_u=1/(2u)$. As $g=e^R$, we have
+\[
+ \log(2e^{1-g}gR^{14})=\log 2+1-g+R+14\log R
+ \le 2+15R-R^2/2<0 .
+\]
+Hence $|G_u|>|g_u|$, giving regularity. A unit complex tangent satisfies
+\[
+ |U|=2|u|\,|\partial g(T,U)|\le 2e^{1-g}gR^4\le R^{-10},
+\]
+so the Levi form on this tangent, where $G$ is pluriharmonic, is bounded below by
+\[
+ (1-|U|^2)Kg/8-3|U|gR^7>0.
+\]
+This covers the entire boundary.
+\end{proof}
+
+\begin{lemma}\label{stein}
+The domain $D$ admits a smooth strictly plurisubharmonic exhaustion.
+\end{lemma}
+\begin{proof}
+We construct a smooth strictly plurisubharmonic function $h$ on a neighborhood of the relative closure $\overline D$ in $Y$, proper on that closure. On the two ends $x\ge1$ and $x\le-1$ respectively take
+\[
+ A=|z|^2+|w|^2,\qquad B_0=|1/z|^2+|1/w|^2 .
+\]
+Each formula extends in its affine chart over the corresponding axes. In $|x|\le1$ one has $P\ge1$ by expansion of \eqref{tube}, so on $\overline D$ there is a unique lift with $|u|<10^{-3}$. Put
+\[
+ f=4e^{-4x^2}\cosh(4y),\qquad C=f(1+|u|^2).
+\]
+Here $f_{t\bar t}/f=2+16x^2$ and $|f_t|/f\le\sqrt{20}$. The Levi determinant of $C$ is $ff_{t\bar t}(1+|u|^2)-|f_t|^2|u|^2>0$.
+
+For $0\le x\le1$ use a regularized maximum of $C,A$ and for $-1\le x\le0$ one of $C,B_0$. In $(a+b+|a-b|)/2$ convolve the absolute value with the even kernel proportional to $\eta(10^{-4}-t^2)$ of integral one. The resulting convex increasing function of the entries preserves strict plurisubharmonicity, since its nonnegative first derivatives sum to one. It equals the maximum when $|a-b|\ge 1/100$. The two end functions on the torus are $2e^{\mp 2x}\cosh(4v)$. As $|v-y|\le |u|/2$, the ratio of $C$ to the relevant end function lies in the interval with endpoints
+\[
+ 2(1+|u|^2)e^{-4x^2+2|x|\ \pm\ 2|u|}.
+\]
+Thus $C$ wins by more than $1/100$ near $x=0$, and the end functions win by more than $1/100$ near $|x|=1$, uniformly in $y$. These formulas patch smoothly. The middle strip stays away from both missing corners on bounded sublevels of $h$ since the regularized maximum dominates each entry. In each end $h$ tends to infinity at either missing corner. This proves properness on $\overline D$.
+
+Set $b(r)=-\Theta(4r+2)\log(-r)$ for $r<0$, extended by zero near the axes and the pole. Close to each boundary point
+\[
+ \Lev b=\frac{\Lev r}{-r}+\frac{|\partial r|^2}{r^2},
+\]
+where the second numerator denotes the rank-one form. This is positive on the inside near the point by Lemma~\ref{levi}. Indeed on unit vectors close to complex tangencies the first numerator is positive, and on the compact set of other directions the second is bounded below locally by a positive constant.
+
+For integers $j\ge1$ let $B_j$ be the supremum of zero and the ratios $-\Lev b/\Lev h$ on nonzero tangent vectors over $D\cap\{h\le j\}$. These numbers are finite by compactness in $\overline D$ and the preceding boundary estimate. Define $\chi(0)=0$ and, for $a\ge0$,
+\[
+ \chi'(a)=2+B_1+\sum_{j\ge2}(1+B_j)\Theta(a-j+2).
+\]
+The sum is locally finite. Each step for $j\ge2$ starts at $j-2$ and is complete at $j-1$. Thus $\chi$ is smooth, convex and increasing, with $\chi'(a)\ge B_j+2$ throughout $[j-1,j]$ for every $j\ge1$. In this interval $\Lev(\chi(h)+b)\ge 2\Lev h$ wherever $h=a$, as the term from $\chi''$ is nonnegative. Hence
+$\psi=\chi(h)+b(r)$ is strictly plurisubharmonic. Its sublevels are compact in $D$ since $b$ is nonnegative and blows up at each relative boundary point.
+\end{proof}
+
+By Grauert's solution of the Levi problem $D$ is Stein. We use the classical equality of plurisubharmonic and holomorphic hulls on Stein manifolds, the Oka--Weil approximation theorem and Cartan's theorems A and B, as in \cite{Fo,FoS}. In particular the compact sublevels of $\psi$ are holomorphically convex in $D$.
+
+\section{Specifying a proper embedding}\label{embedding}
+The classical Stein embedding theorem would suffice for existence. To give a definite example we describe the coordinates of a particular proper embedding $H:D\to\C^{11}$. We use ordinary Euclidean norms on affine targets and the product of round metrics on the two unit spheres identified with $\PP^1$ by stereographic projection. Distances in the product are ambient distances.
+
+For clarity, all lists below use the following convention. Write rational numbers as reduced pairs with positive denominator. Represent finite lists by their length followed by the entries, using indices beginning at one for previously listed objects. Enumerate finite integer strings by length plus sum of absolute values, breaking ties by length and then lexicographically, retaining the admissible descriptions in this order. Number the four charts lexicographically with the finite coordinate first in each factor. Encode a disk by chart, center and radii in that order. Use real part then imaginary part for every complex entry, and increasing total degree then lexicographic order on monomials, retaining only nonzero coefficients. Write polynomials as lists of exponent pairs followed each time by the coefficient. For finite polynomial tuples list increasing summand indices paired with their nonzero polynomials, allowing the empty tuple for zero. Use list indices for entries in products of lists. Apply these rules also when selecting the first member satisfying strict inequalities. Extrema and comparisons have their exact real meanings. For example, if $I_r$ indicates success of entry $r$, the first successful index is
+\[
+ \sum_{m\ge0}\prod_{r=1}^{m}(1-I_r),\qquad
+ {\bf1}_{a>0}=\lim_{k\to\infty}\min(1,k\max(a,0)).
+\]
+The arguments below show that success occurs. These operations specify values even when testing the strict inequalities from approximations alone would not decide all earlier failures.
+
+Let $c_0$ be the first positive integer exceeding both $\psi(p)$ and $\psi(q)$. For $j\ge0$ put
+\[
+ K_j=\{\psi\le c_0+j\},\qquad U_j=\{\psi<c_0+j+1\}.
+\]
+We will need a dense list in $\OO(D)$ for the topology of uniform convergence on compact sets.
+
+\subsection*{A list of global holomorphic functions}
+For each $j$ take all polydisks with rational complex centers and positive rational radii compactly contained in $U_j$ in the four charts. They cover $U_j$. For polydisk number $i$ take the Hilbert space of holomorphic square-integrable functions with normalized volume and give its squared norm weight $2^{-i}$ in the direct sum. Project the finite polynomial tuples with rational complex coefficients orthogonally onto the subspace of compatible tuples, those agreeing on every overlap. The subspace is closed by continuity of evaluations. Its norm controls the sup norm on $K_j$ by a finite cover with smaller disks. It contains the restrictions of global holomorphic functions because $\overline{U_j}$ is compact in $D$.
+
+Here and below finite data suffice inside the limits defining projections. For compatibility, take all pairs of disks and all rational points in the first chart lying in their overlap. Impose equality of values at the first $m$ such tests. A disk product of center $a$ and radii $\rho_k$ has normalized evaluation kernel
+\[
+ k(z,w)=\prod_{k=1}^2
+ \left(1-\frac{(z_k-a_k)\overline{(w_k-a_k)}}{\rho_k^2}\right)^{-2},
+\]
+by the orthogonal monomials. Multiply by $2^i$ in the weighted summand. Projection with finitely many constraints uses only the Gram matrix of their representers, omitting dependent rows in order. The limiting constraints are exactly compatibility by density. Projections onto nested nonempty closed convex sets with nonempty intersection converge strongly to projection onto the intersection. Indeed the squared distance between an earlier and a later projection is bounded by the increase in squared distance from the point being projected. The projections are therefore Cauchy and the limit minimizes distance on the intersection.
+
+Polynomials are dense in each disk space by the monomial expansion. Projection thus gives a list dense in the compatible subspace and in particular approximating global restrictions uniformly on $K_j$. Start with any such list member at any $j$ and an integer $\ell\ge1$. At each stage $k\ge j$ take the first member at level $k+1$ differing from the current one by less than $2^{-\ell-k-1}$ on $K_k$. It exists by Oka--Weil on $K_k$ followed by the approximation just proved. The resulting functions converge locally uniformly to a global function. Listing these limits for every starting triple gives the required dense list $\mathcal H$. Approximation on compact neighborhoods controls first derivatives by Cauchy estimates.
+
+\subsection*{Six coordinates for properness}
+For $j\ge1$ write $S_j=\{c_0+j\le\psi\le c_0+j+1\}$. Take the first triple $P_j$ in $\mathcal H^3$ with
+\begin{equation}\label{shell}
+ \sup_{K_{j-1}}|P_j|<2^{-j},\quad
+ |P_j|> j+2+\sum_{i<j}\sup_{K_{j+1}}|P_i|
+ \quad\text{on } S_j .
+\end{equation}
+We justify that three components suffice even when the shell has interior. For a nonempty shell, separate each point from $K_{j-1}$ by holomorphic convexity. Scaling and taking powers, then passing to a finite cover, gives a tuple $(h_1,\ldots,h_m)$ of global functions with
+\[
+ \max_i|h_i|<1/2\ \text{on }K_{j-1},\qquad
+ \max_i|h_i|>2\ \text{on }S_j .
+\]
+For $k\ge1$ let $v_k=(h_1^k,\ldots,h_m^k)$ and $w_k=v_k/|v_k|$ near the shell. In a fixed finite system of relatively compact coordinate balls covering the shell, with $\max_i|h_i|>1$, the local Lipschitz constants of $w_k$ are $O(k)$. This follows from $|v_k|\ge(\max_i|h_i|)^k$ and differentiation.
+
+Take a $3$-by-$m$ matrix $A_k$ of independent standard complex Gaussians. For each unit vector $w$, the probability of $|A_kw|\le2k^{-3}$ is $O(k^{-18})$ by bounded density in six real dimensions. Choose $L$ with $\Pr(\|A_k\|>L)<1/2$. The shell has a net of mesh $\alpha k^{-4}$ in the coordinate balls, with centers on the shell and $O_\alpha(k^{16})$ points by real dimension four. With $\alpha$ sufficiently small the variation of $A_kw_k$ from a net point is at most $k^{-3}$ whenever $\|A_k\|\le L$. The union bound gives a matrix with this norm bound and $|A_kw_k|>k^{-3}$ throughout the shell for every sufficiently large $k$. Consequently $A_kv_k$ has norm above $2^k k^{-3}$ there and at most $L\sqrt m\,2^{-k}$ on the inner compact set. Approximation by $\mathcal H$ proves feasibility of \eqref{shell}. The empty shell needs only smallness. The matrices serve only in this feasibility argument.
+
+Sum odd and even triples separately. Both sums converge on compact sets. At a point of $S_j$ the later terms of the matching parity start at $j+2$, so their norms sum to less than one there by \eqref{shell}. Its parity sum has norm greater than $j$. The two sums together therefore define a proper map to $\C^6$.
+
+\subsection*{Five coordinates for an injective immersion}
+For a five-tuple $Q$ let $a_j(Q)$ be the infimum of $|dQ(\xi)|$ over unit tangent vectors based in $K_j$, and put
+\[
+ b_j(Q)=\inf_{\substack{x,y\in K_j\\x\ne y}}
+       \frac{|Q(x)-Q(y)|}{\operatorname{dist}(x,y)} .
+\]
+Let $\|Q\|_j$ be the maximum of its sup norm, the sup derivative norm and the Lipschitz seminorm on $K_j$. All three are controlled by uniform approximation on a slightly larger compact neighborhood, by local derivative estimates for nearby pairs and the sup norm for distant pairs. An injective immersion on a neighborhood has positive $a_j,b_j$ by local inverse coordinates and compactness.
+
+Such maps are dense on each $K_j$. Indeed finitely many global functions give an embedding $E$ of a neighborhood of $K_j$ into some $\C^m$. To see this, take local coordinates given by global holomorphic functions on a finite cover of $K_{j+1}$ and add finitely many separating functions for the remaining compact set of pairs outside the corresponding diagonal neighborhoods. Perturb any tuple by $AE$ with $A$ a complex $5$-by-$m$ matrix. For each distinct pair, coincidence imposes five independent complex linear conditions on $A$ up to translation. Vanishing on a given tangent line also imposes five. The spaces of pairs and projective tangent directions have complex dimensions four and three. The two incidence manifolds thus have dimension less than $5m$, so their projections to matrix space have measure zero by Sard's theorem. Arbitrarily small perturbations suffice. Approximation by $\mathcal H^5$ preserves the strict lower bounds on $K_j$.
+
+Choose $Q_0$ as the first entry in $\mathcal H^5$ with positive lower bounds on $K_0$. Start with
+\[
+ \epsilon_0=\tfrac18\min(1,a_0(Q_0),b_0(Q_0)).
+\]
+For $j\ge1$ take the first $Q_j$ with both bounds positive on $K_j$ and with change on $K_{j-1}$ less than $\epsilon_{j-1}$ in the norm just defined. Set
+\[
+ \epsilon_j=\min(\epsilon_{j-1}/2,\ a_j(Q_j)/8,\ b_j(Q_j)/8).
+\]
+The limit has both bounds positive on every $K_j$ since the tail in $\|\cdot\|_j$ is at most $2\epsilon_j$. Concatenate the odd sum, the even sum and this limit to obtain the promised proper holomorphic embedding $H$.
+
+\section{Identifying the limiting points}\label{node}
+Define $H^*(x)=\overline{H(\tau x)}$. The holomorphic map
+\[
+ \Phi=\big((H+H^*)/2,\ (H-H^*)/(2i)\big):D\longrightarrow\C^{22}
+\]
+commutes with the two real structures and is a proper embedding because a fixed linear combination of its two blocks recovers $H$. Translate $\Phi(p)$ to zero. Swap the first coordinate with the first nonzero coordinate of the translated value at $q$, divide the new first coordinate by its value at $q$, and subtract its appropriate multiples from all other coordinates to make them zero at $q$. This real affine change sends $\Phi(q)$ to $(1,0,\ldots,0)$.
+
+Write $(b,a)\in\C\times\C^{21}$ for the new coordinates and let $J$ be their composition with
+\[
+ \mathcal N(b,a)=\big(b(b-1),\,b^2(b-1),\,a,\,ba\big)\in\C^{44}.
+\]
+Bounded images force bounded $b,a$, so $\mathcal N$ is proper. It recovers $b$ from the first two coordinates if $b(b-1)\ne0$, and from $a,ba$ if $a\ne0$. The only identification is $(0,0)\sim(1,0)$. The derivatives of the first two polynomials never vanish simultaneously, and the third block retains $a$. Thus $\mathcal N$ is immersive. At the two exceptional points its differentials send $(B,A)$ respectively to
+\[
+ (-B,0,A,0),\qquad (B,B,A,A).
+\]
+The images are complementary, so the two smaller tangent spaces
+$E_p=dJ_p(T_pD)$ and $E_q=dJ_q(T_qD)$ are independent.
+
+The proper immersion $J$ has closed image $X$. Locally $X$ is a complex submanifold except at zero, where it has two smooth branches. Indeed properness rules out any other sheets approaching a given image point. To straighten the branches at zero, add local parametrizations of the two branches and the inclusion of the orthogonal complement $E_0=(E_p\oplus E_q)^\perp$. Their sum, in independent variables and centered at zero, has invertible differential. In these local coordinates $X$ is the union of the first two coordinate planes. In particular $X$ is a closed analytic subset.
+
+Define $W(J(x))=dJ_x(V(x))$ as an ambient vector function. Both values at the identification are zero. Define a complex linear map $L$ on $E_p\oplus E_q\oplus E_0$ by
+\[
+ L|_{E_a}=dJ_a\,dV_a\,(dJ_a)^{-1}\quad (a=p,q),
+ \qquad L|_{E_0}=-\Id .
+\]
+Here $dV_a$ is the linearization at the zero of $V$. The three spaces are invariant under conjugation, and $L$ is real. The derivative of $W$ on each branch agrees with the prescribed restriction of $L$ because $V(a)=0$. In the straightening coordinates, add the two branch restrictions of $W$ evaluated on their separate variables and $-1$ times the complementary variable. This gives a holomorphic local extension with derivative $L$ in the original coordinates. Elsewhere on $X$ one has local extensions by the submanifold charts.
+
+Let $\mathcal I_X$ be the ideal of $X$ and $\mathfrak m_0$ the ideal sheaf of the origin in $\C^{44}$. The local extensions agree modulo the coherent ideal
+\[
+ \mathcal I=\mathcal I_X\cap\mathfrak m_0^2 .
+\]
+They prescribe a global section of $(\OO/\mathcal I)^{44}$, zero as a quotient section off $X$. Cartan's theorem B on $\C^{44}$ lifts this section to an entire vector function. This proves existence with the required first jet.
+
+\section{A particular entire vector field}
+For $n\ge1$ let $B_n$ denote the open Euclidean ball of radius $n$ centered at zero in $\C^{44}$. In the holomorphic $L^2$ space on $B_{n+1}$ with normalized volume choose $F_n$ of least norm subject to
+\begin{align*}
+ F_n|_{X\cap B_{n+1}}&=W,\qquad F_n'(0)=L,\\
+ |F_n(z)-F_{n-1}(z)|&\le 2^{-n}\quad(z\in\overline B_{n-1},\ n\ge2).
+\end{align*}
+These are closed convex constraints by continuity of point and derivative evaluations. An entire lift $F_*$ as above is feasible for $n=1$. For $n\ge2$ the difference $F_{n-1}-F_*$ belongs to $\mathcal I^{44}$ on $B_n$. Finitely many global sections of $\mathcal I$ generate it near $\overline B_{n-1}$ by Cartan's theorem A, coherence and compactness. On a slightly larger concentric ball still in this neighborhood and in $B_n$, the difference is a sum of these generators with holomorphic vector coefficients. This follows from theorem B for the coherent kernel of the generating map. Approximate each coefficient by Taylor polynomials on $\overline B_{n-1}$ and add the resulting sum to $F_*$. The approximation can be arbitrarily good there, and retains all interpolation data globally. This proves feasibility. The Hilbert projection theorem now gives a unique minimizer at each step.
+
+For an equivalent limit prescription, impose the jet and then successively more value conditions on the images under $J$ of chart-rational points of $D$ mapping into $B_{n+1}$. These images are dense in $X\cap B_{n+1}$. For the comparison inequality use rational complex points in the compact comparison ball. Taking the first $m$ entries of each applicable list suffices in the limit by continuity and the nested projection argument of Section~\ref{embedding}. In a finite step the minimizer lies in the span of the evaluation and derivative representers in each component, since any perpendicular part only increases the norm. These are given by the normalized ball kernel
+\[
+ (1-\langle z,w\rangle/(n+1)^2)^{-45}
+\]
+and its derivatives in $\bar w$, with the inner product linear in $z$. Thus the choices reduce to finite-dimensional convex minima and limits. No auxiliary entire lift enters this prescription.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The comparison inequalities give locally uniform convergence to an entire map $F_\infty$. Set
+\[
+ F(z)=\tfrac12\left(F_\infty(z)+\overline{F_\infty(\bar z)}\right),
+ \qquad \gamma(t)=J(c(t)).
+\]
+The equivariance of $V,J$ implies the same for $W$ on $X$. Consequently $F|_X=W$ and $F'(0)=L$. On the two branch planes $L$ has the two conjugate pairs of rates from \eqref{orbit} and the reciprocal chart, and on the forty remaining dimensions it is $-\Id$. Hence zero is hyperbolic. Differentiation gives
+$\gamma'(t)=dJ_{c(t)}V(c(t))=F(\gamma(t))$ for every complex $t$. The only preimages of zero are $p,q$, so $\gamma(0)=J(1,1)\ne0$. The two real-time limits are $J(p)=J(q)=0$, and both maps commute with conjugation.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{F1} B.~Fiedler, \emph{Real chaos and complex time},
+\href{https://arxiv.org/abs/2310.08136v2}{arXiv:2310.08136v2} (2024).
+\bibitem{F2} B.~Fiedler, \emph{Beyond real blow-up: Masuda detours and complex holonomy},
+\href{https://arxiv.org/abs/2510.27453v2}{arXiv:2510.27453v2} (2026).
+\bibitem{Fo} F.~Forstneri\v c, \href{https://doi.org/10.1007/978-3-319-61058-0}{\emph{Stein Manifolds and Holomorphic Mappings}},
+2nd ed., Springer, Cham, 2017.
+\bibitem{FoS} F.~Forstneri\v c, \emph{Oka manifolds: From Oka to Stein and back},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{22} (2013), 747--809.
+\href{https://doi.org/10.5802/afst.1388}{doi:10.5802/afst.1388}.
+\end{thebibliography}
+\end{document}

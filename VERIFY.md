@@ -1,5 +1,9 @@
 # Checking the results
 
+## An entire homoclinic orbit at a hyperbolic equilibrium
+
+The [written paper](results/entire-homoclinic/paper.pdf) gives the existence construction. The [Levi-form checker](results/entire-homoclinic/levi.py) and [rational estimates](results/entire-homoclinic/estimates.py) test selected local identities and constants.
+
 ## A relative upper bound for a dyadic series
 
 The [written paper](results/dyadic-series/paper.pdf) proves the relative bound and cutoff counts. The [checker](results/dyadic-series/check.py) compares the bounds with exact rational intervals.
