@@ -12,9 +12,13 @@ For each degree at least one, Theorem 1 gives two fixed positive affine input ce
 
 ## A quantitative degree-one example
 
+[Prior work](../../PRIOR-WORK.md#quantitative-affine-entropy-loss)
+
 Proposition 3 gives explicit affine cells, with shift one eighth, that lose more than 0.03 in integrated entropy. Lean checks the strict bound, positivity and both moment equations. The [rational check](check.py) gives a separate, tighter enclosure.
 
 ## A nodal Strang step
+
+[Prior work](../../PRIOR-WORK.md#entropy-loss-in-a-nodal-strang-cycle)
 
 Theorem 4 gives a counterexample for a full degree-one tensor nodal Strang cycle for Vlasov–Poisson transport. The scope is the specified transverse Gauss evaluation and projection with a fixed linear field solver. Initial neutrality makes the kick a second-order perturbation. Lean checks strict positivity throughout and loss greater than t/20000 for all sufficiently small positive time steps.
 
