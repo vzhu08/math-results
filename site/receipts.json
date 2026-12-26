@@ -5,7 +5,9 @@
     "subdir": "results/legendre-bounds/moment",
     "commit": "8d491c2b88546bb3c749eda1cf1f7f8511c9ab5c",
     "title": "Conditional finite-sum Gauss–Legendre partial moment transfer",
-    "theorems": ["LegendreMoment.partial_moment"]
+    "theorems": [
+      "LegendreMoment.partial_moment"
+    ]
   },
   {
     "id": "fe288ad1234a",
@@ -13,7 +15,10 @@
     "subdir": "results/progression-coloring",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Finite list detection and digit-moment rank bound",
-    "theorems": ["ScoreLists.detect","DigitMoments.rank_le_half"]
+    "theorems": [
+      "ScoreLists.detect",
+      "DigitMoments.rank_le_half"
+    ]
   },
   {
     "id": "bb3dd0c83133",
@@ -21,7 +26,21 @@
     "subdir": "results/subtree-polynomials",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Tree reconstruction counterexample, polynomial crossings and inflections",
-    "theorems": ["Crossings.reconstruction_counterexample","Crossings.realize","Crossings.realize_reliability","Crossings.prescribe","Crossings.exactly","Crossings.subtree_realization","Crossings.tree_reliability","Crossings.tree_prescribe","Crossings.tree_exactly","NodeReliability.tree_one","NodeReliability.tree_three","NodeReliability.counterexample","NodeReliability.brown_mol_false"]
+    "theorems": [
+      "Crossings.reconstruction_counterexample",
+      "Crossings.realize",
+      "Crossings.realize_reliability",
+      "Crossings.prescribe",
+      "Crossings.exactly",
+      "Crossings.subtree_realization",
+      "Crossings.tree_reliability",
+      "Crossings.tree_prescribe",
+      "Crossings.tree_exactly",
+      "NodeReliability.tree_one",
+      "NodeReliability.tree_three",
+      "NodeReliability.counterexample",
+      "NodeReliability.brown_mol_false"
+    ]
   },
   {
     "id": "2c47ac6ecebc",
@@ -29,7 +48,10 @@
     "subdir": "results/cotrain",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Two scalar estimates for co-training query and packing bounds",
-    "theorems": ["PairLaw.query","PairLaw.packing"]
+    "theorems": [
+      "PairLaw.query",
+      "PairLaw.packing"
+    ]
   },
   {
     "id": "d1e4753c0ff2",
@@ -37,7 +59,9 @@
     "subdir": "results/monomial-envelopes",
     "commit": "fbafc24d1b5edf10d5baeb21e409ba021dd55330",
     "title": "A supporting monomial lower-envelope chord inequality",
-    "theorems": ["AstraLive.monomial_chord"]
+    "theorems": [
+      "AstraLive.monomial_chord"
+    ]
   },
   {
     "id": "50d433bc8801",
@@ -45,7 +69,10 @@
     "subdir": "results/weiss",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Finite scalar separation and band-weight bounds",
-    "theorems": ["Weiss.separation","Weiss.band_weights"]
+    "theorems": [
+      "Weiss.separation",
+      "Weiss.band_weights"
+    ]
   },
   {
     "id": "7e1d27a717dd",
@@ -53,7 +80,10 @@
     "subdir": "results/slice-als",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Slice ALS diagonal span and sweep-step equations",
-    "theorems": ["SliceALS.diagonal","SliceALS.transfer"]
+    "theorems": [
+      "SliceALS.diagonal",
+      "SliceALS.transfer"
+    ]
   },
   {
     "id": "b99663fd81da",
@@ -61,7 +91,11 @@
     "subdir": "results/nevai",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Three positive quartic Freud recurrence solutions and two finite-array bounds",
-    "theorems": ["FreudShooting.three","FreudArrays.step","FreudArrays.propagate"]
+    "theorems": [
+      "FreudShooting.three",
+      "FreudArrays.step",
+      "FreudArrays.propagate"
+    ]
   },
   {
     "id": "50039ac4fb31",
@@ -69,7 +103,9 @@
     "subdir": "results/lucas-values",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Fifth-term lower estimate for distinct Lucas values",
-    "theorems": ["LucasValues.fifth_box"]
+    "theorems": [
+      "LucasValues.fifth_box"
+    ]
   },
   {
     "id": "3eef275b32de",
@@ -77,7 +113,14 @@
     "subdir": "results/gauss-sampling",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Gauss and Radau sampling bounds and sharpness",
-    "theorems": ["Hager.interval_bound","Hager.gauss_weights","Hager.gauss_bound","Hager.hager_gauss","Hager.radau","Hager.sharp"]
+    "theorems": [
+      "Hager.interval_bound",
+      "Hager.gauss_weights",
+      "Hager.gauss_bound",
+      "Hager.hager_gauss",
+      "Hager.radau",
+      "Hager.sharp"
+    ]
   },
   {
     "id": "a826247eb52d",
@@ -85,7 +128,9 @@
     "subdir": "results/monotone-tree",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Open path survival with recurring labels",
-    "theorems": ["TreeSurvival.survival_le"]
+    "theorems": [
+      "TreeSurvival.survival_le"
+    ]
   },
   {
     "id": "318b6c047437",
@@ -93,7 +138,12 @@
     "subdir": "results/representation-range",
     "commit": "6040c12e64f5b6252ae827ee9704323f2ddfc9aa",
     "title": "A counterexample to the enlarged ternary representation range",
-    "theorems": ["Tafula.obstruction","Tafula.regularity","Tafula.no_triples","Tafula.counterexample"]
+    "theorems": [
+      "Tafula.obstruction",
+      "Tafula.regularity",
+      "Tafula.no_triples",
+      "Tafula.counterexample"
+    ]
   },
   {
     "id": "304f49095f0f",
@@ -101,7 +151,9 @@
     "subdir": "results/rare-counts",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Projected martingale energy estimate",
-    "theorems": ["RareProjection.energy"]
+    "theorems": [
+      "RareProjection.energy"
+    ]
   },
   {
     "id": "cbfae747d149",
@@ -109,7 +161,9 @@
     "subdir": "results/eulerian-orientations/uniform",
     "commit": "8be346da82505b2e1db7eb339eb16706331f0c40",
     "title": "Uniform lower bound for Eulerian orientations",
-    "theorems": ["PortField.uniform"]
+    "theorems": [
+      "PortField.uniform"
+    ]
   },
   {
     "id": "6701b393ff6f",
@@ -117,7 +171,12 @@
     "subdir": "results/bidual-witnesses",
     "commit": "5e73094a294451772ffee1d289c3ccb4a7d3238f",
     "title": "bidual witnesses - reviewed Lean declarations",
-    "theorems": ["SmallRows.graph_extension","SmallRows.missing_row","SmallRows.threshold_iff","SmallRows.positive_iff"]
+    "theorems": [
+      "SmallRows.graph_extension",
+      "SmallRows.missing_row",
+      "SmallRows.threshold_iff",
+      "SmallRows.positive_iff"
+    ]
   },
   {
     "id": "3e80dde91883",
@@ -125,7 +184,9 @@
     "subdir": "results/occupancy",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "occupancy - supporting Lean declaration(s)",
-    "theorems": ["OccupancyTilt.row_ratio"]
+    "theorems": [
+      "OccupancyTilt.row_ratio"
+    ]
   },
   {
     "id": "a202648a0a93",
@@ -133,7 +194,10 @@
     "subdir": "results/monochromatic-poisson",
     "commit": "79d1bbf77f0b8052091f4482c37aeba7611acc38",
     "title": "monochromatic poisson - supporting Lean declaration(s)",
-    "theorems": ["Monochromatic.weighted_pair_estimate","Monochromatic.quantitative_absorption"]
+    "theorems": [
+      "Monochromatic.weighted_pair_estimate",
+      "Monochromatic.quantitative_absorption"
+    ]
   },
   {
     "id": "b15750403c07",
@@ -141,7 +205,10 @@
     "subdir": "results/clique-phases",
     "commit": "79d1bbf77f0b8052091f4482c37aeba7611acc38",
     "title": "clique phases - supporting Lean declaration(s)",
-    "theorems": ["DiscreteArgmax.maximizers_of_tie","DiscreteArgmax.unique_maximizer_of_neighbors"]
+    "theorems": [
+      "DiscreteArgmax.maximizers_of_tie",
+      "DiscreteArgmax.unique_maximizer_of_neighbors"
+    ]
   },
   {
     "id": "1f8fa0c20b87",
@@ -149,7 +216,22 @@
     "subdir": "results/fibonacci-density",
     "commit": "52fec148ba2f0f92916650033db0d20b748d91ed",
     "title": "fibonacci density - reviewed Lean declarations",
-    "theorems": ["FibSums.Gap.sharp_density","FibSums.Gap.lower_limit","FibSums.Gap.maximum_count","FibSums.Gap.finite_upper","FibSums.Gap.mstd","FibSums.Gap.lacunary_gap","FibSums.exact_counts","FibSums.all_r","FibSums.half_limit","FibSums.symmetric_extension","FibSums.excess_one","FibSums.size_bounds","FibSums.star_deficit","FibSums.difference_gap"]
+    "theorems": [
+      "FibSums.Gap.sharp_density",
+      "FibSums.Gap.lower_limit",
+      "FibSums.Gap.maximum_count",
+      "FibSums.Gap.finite_upper",
+      "FibSums.Gap.mstd",
+      "FibSums.Gap.lacunary_gap",
+      "FibSums.exact_counts",
+      "FibSums.all_r",
+      "FibSums.half_limit",
+      "FibSums.symmetric_extension",
+      "FibSums.excess_one",
+      "FibSums.size_bounds",
+      "FibSums.star_deficit",
+      "FibSums.difference_gap"
+    ]
   },
   {
     "id": "3074a931ed27",
@@ -157,7 +239,9 @@
     "subdir": "results/rare-patterns",
     "commit": "79d1bbf77f0b8052091f4482c37aeba7611acc38",
     "title": "rare patterns - supporting Lean declaration(s)",
-    "theorems": ["RarePatterns.weighted_tail"]
+    "theorems": [
+      "RarePatterns.weighted_tail"
+    ]
   },
   {
     "id": "038e93ef7aaa",
@@ -165,7 +249,12 @@
     "subdir": "results/graph-alignment",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Finite supporting lemmas for graph alignment and canonical labeling",
-    "theorems": ["ForestMerges.loss_bound","Agreement.trimmed_score","OrbitLabels.bias_bound","OMA.S_mo_221066.main"]
+    "theorems": [
+      "ForestMerges.loss_bound",
+      "Agreement.trimmed_score",
+      "OrbitLabels.bias_bound",
+      "OMA.S_mo_221066.main"
+    ]
   },
   {
     "id": "5724971b0b34",
@@ -173,7 +262,13 @@
     "subdir": "results/hereditary-packing",
     "commit": "07298686472c99d86b2771d1d3536116e6d00500",
     "title": "Araújo, Azevedo, Barbosa and Bezerra, Question 11.4",
-    "theorems": ["FamilyPacking.coherence","FamilyPacking.packing_iff","FamilyPacking.attainment_iff","FamilyPacking.vanishing","FamilyPacking.no_spare"]
+    "theorems": [
+      "FamilyPacking.coherence",
+      "FamilyPacking.packing_iff",
+      "FamilyPacking.attainment_iff",
+      "FamilyPacking.vanishing",
+      "FamilyPacking.no_spare"
+    ]
   },
   {
     "id": "882c2f35dffd",
@@ -181,7 +276,13 @@
     "subdir": "results/hyperpfaffian-duality",
     "commit": "d6b7df4e8fa82f670ba648a2f51b3b81136c10eb",
     "title": "Aboud, Belbachir and Luque, Conjecture 4.4",
-    "theorems": ["Complementary.check_types","Complementary.sign_conversion","Complementary.coefficient_split","Complementary.gap_identity","Complementary.negative_term"]
+    "theorems": [
+      "Complementary.check_types",
+      "Complementary.sign_conversion",
+      "Complementary.coefficient_split",
+      "Complementary.gap_identity",
+      "Complementary.negative_term"
+    ]
   },
   {
     "id": "62c17aae437f",
@@ -189,7 +290,13 @@
     "subdir": "results/marcinkiewicz-weights",
     "commit": "36135e6b1ad374f6a2346a0c1afea5475f046f0f",
     "title": "Araújo, Azevedo, Barbosa and Bezerra, Question 11.1",
-    "theorems": ["BlockWeight.largest_prefix","BlockWeight.greedy","BlockWeight.all_weights","BlockWeight.witness","BlockWeight.distance_iff"]
+    "theorems": [
+      "BlockWeight.largest_prefix",
+      "BlockWeight.greedy",
+      "BlockWeight.all_weights",
+      "BlockWeight.witness",
+      "BlockWeight.distance_iff"
+    ]
   },
   {
     "id": "7ca132db817c",
@@ -197,7 +304,24 @@
     "subdir": "results/weighted-uniform-recurrence",
     "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
     "title": "Li, Ruan and Yang, Question 3.13",
-    "theorems": ["URec.hausdorff_criterion","URec.Ratio.classification","URec.hausdorff_detector","URec.Elim.endpoints","URec.Elim.level_signs","URec.Elim.removal_signs","URec.Annulus.group","URec.Annulus.remove","URec.Annulus.thick_removal","URec.Ratio.transfer","URec.Ratio.necessary","URec.Ratio.witness","URec.profile_iff","URec.shift_witness","URec.normed_removal","URec.shift_criterion"]
+    "theorems": [
+      "URec.hausdorff_criterion",
+      "URec.Ratio.classification",
+      "URec.hausdorff_detector",
+      "URec.Elim.endpoints",
+      "URec.Elim.level_signs",
+      "URec.Elim.removal_signs",
+      "URec.Annulus.group",
+      "URec.Annulus.remove",
+      "URec.Annulus.thick_removal",
+      "URec.Ratio.transfer",
+      "URec.Ratio.necessary",
+      "URec.Ratio.witness",
+      "URec.profile_iff",
+      "URec.shift_witness",
+      "URec.normed_removal",
+      "URec.shift_criterion"
+    ]
   },
   {
     "id": "cbcd7260fbea",
@@ -205,7 +329,12 @@
     "subdir": "results/strict-prime-mpf",
     "commit": "33cab2a3aeeb414624c410b84c366eaf0bb89cb3",
     "title": "Bose, Maheshwari, Miraftab and Mohammadi Mohammadi, Open Problem 1",
-    "theorems": ["StrictMPF.degree_rigidity","StrictMPF.odd_fibers","StrictMPF.even_fibers","StrictMPF.twist_product"]
+    "theorems": [
+      "StrictMPF.degree_rigidity",
+      "StrictMPF.odd_fibers",
+      "StrictMPF.even_fibers",
+      "StrictMPF.twist_product"
+    ]
   },
   {
     "id": "781ad8fa9f05",
@@ -213,7 +342,14 @@
     "subdir": "results/propelinear-codes",
     "commit": "15441ba6384710cc87dce39f8f80e38c80d79312",
     "title": "Bailera, Crnković and Švob, Conjecture 5.5 and Problem 8.3",
-    "theorems": ["BinaryCube.improve","BinaryCube.regular","Propelinear.support_formula","Propelinear.cross_bound","Propelinear.augment","Propelinear.descend"]
+    "theorems": [
+      "BinaryCube.improve",
+      "BinaryCube.regular",
+      "Propelinear.support_formula",
+      "Propelinear.cross_bound",
+      "Propelinear.augment",
+      "Propelinear.descend"
+    ]
   },
   {
     "id": "8cb5c5e1c523",
@@ -221,7 +357,10 @@
     "subdir": "results/subdiagonal-radius",
     "commit": "d530c2cce84dd47df34b4c71b99da02811826136",
     "title": "Pokhriyal Question 6.6",
-    "theorems": ["Subdiag.chain_shift","Subdiag.power_vanishes"]
+    "theorems": [
+      "Subdiag.chain_shift",
+      "Subdiag.power_vanishes"
+    ]
   },
   {
     "id": "1facef871749",
@@ -229,7 +368,11 @@
     "subdir": "results/prescribed-factor",
     "commit": "d2520fb417fda27b0046902f8e5c42765e95643c",
     "title": "Bose et al. Open Problem 8",
-    "theorems": ["Prescribed.complete_iff","Prescribed.factor_iff","Prescribed.principal"]
+    "theorems": [
+      "Prescribed.complete_iff",
+      "Prescribed.factor_iff",
+      "Prescribed.principal"
+    ]
   },
   {
     "id": "70f0236d49d1",
@@ -237,7 +380,10 @@
     "subdir": "results/operator-persistence",
     "commit": "8c45ecc897bbcc8876a930a07eb6787b3fd95049",
     "title": "Morales and Villavicencio Conjecture 1",
-    "theorems": ["Escape.avoid","Escape.conjugate"]
+    "theorems": [
+      "Escape.avoid",
+      "Escape.conjugate"
+    ]
   },
   {
     "id": "41cf9d1885a5",
@@ -245,7 +391,10 @@
     "subdir": "results/relu-plane",
     "commit": "9a644a0279d69772c793d9306fac102add9af4e4",
     "title": "Surjectivity and the missing interval in the planar ReLU reduction",
-    "theorems": ["Plane.reduction","Plane.gap"]
+    "theorems": [
+      "Plane.reduction",
+      "Plane.gap"
+    ]
   },
   {
     "id": "efa9a94fb041",
@@ -253,7 +402,10 @@
     "subdir": "results/triangular-wiener",
     "commit": "731ac47be82d73117cae3547ae9b4557e2884d3f",
     "title": "The shift is extremal for the Wiener coefficient",
-    "theorems": ["Wiener.optimal","Wiener.recurrence"]
+    "theorems": [
+      "Wiener.optimal",
+      "Wiener.recurrence"
+    ]
   },
   {
     "id": "36c678a0fdd6",
@@ -261,7 +413,14 @@
     "subdir": "results/independent-set-counts",
     "commit": "5b264623be308fb48c6c7ccfc5f021e5e3f5df2e",
     "title": "Density zero for caterpillar independent-set counts and a lower bound for trees",
-    "theorems": ["Spine.sparsity","Spine.density_zero","Spine.restricted_abundance","Spine.abundance","Spine.tree_abundance","Spine.tree_exponent"]
+    "theorems": [
+      "Spine.sparsity",
+      "Spine.density_zero",
+      "Spine.restricted_abundance",
+      "Spine.abundance",
+      "Spine.tree_abundance",
+      "Spine.tree_exponent"
+    ]
   },
   {
     "id": "c087cc2d94be",
@@ -269,7 +428,12 @@
     "subdir": "results/ternary-periods/lean",
     "commit": "5b264623be308fb48c6c7ccfc5f021e5e3f5df2e",
     "title": "Sharp cycle length for ternary Boolean transformations",
-    "theorems": ["Nussbaum.period_bound","Nussbaum.least_period_bound","Nussbaum.maximum_attained","Nussbaum.face_packing"]
+    "theorems": [
+      "Nussbaum.period_bound",
+      "Nussbaum.least_period_bound",
+      "Nussbaum.maximum_attained",
+      "Nussbaum.face_packing"
+    ]
   },
   {
     "id": "d78bc03e8198",
@@ -277,7 +441,11 @@
     "subdir": "results/eulerian-orientations",
     "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
     "title": "Auxiliary descent and analytic lemmas for Eulerian orientations",
-    "theorems": ["CircuitDescent.uniform_bound","CircuitBessel.ratio_antitone","CircuitDisk.contract"]
+    "theorems": [
+      "CircuitDescent.uniform_bound",
+      "CircuitBessel.ratio_antitone",
+      "CircuitDisk.contract"
+    ]
   },
   {
     "id": "92d3db42f567",
@@ -285,7 +453,9 @@
     "subdir": "results/graph-alignment",
     "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
     "title": "A finite overlap bound used in random graph alignment",
-    "theorems": ["AnchorTree.overlap_bound"]
+    "theorems": [
+      "AnchorTree.overlap_bound"
+    ]
   },
   {
     "id": "dcce6650b274",
@@ -293,7 +463,9 @@
     "subdir": "results/young-runs/1b",
     "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
     "title": "Kauers–Zeilberger conjecture 1b on restricted three-row tableaux",
-    "theorems": ["YoungRuns.conjecture1b"]
+    "theorems": [
+      "YoungRuns.conjecture1b"
+    ]
   },
   {
     "id": "8313fb965ae3",
@@ -301,7 +473,9 @@
     "subdir": "results/young-runs/1a",
     "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
     "title": "Kauers–Zeilberger conjecture 1a on restricted three-row tableaux",
-    "theorems": ["YoungRuns1a.kauers_zeilberger_conjecture_1a"]
+    "theorems": [
+      "YoungRuns1a.kauers_zeilberger_conjecture_1a"
+    ]
   },
   {
     "id": "5ab825a904c0",
@@ -309,6 +483,87 @@
     "subdir": "results/transducer-atoms/proof",
     "commit": "5d8dbdf17d49d71e7a2cd5e1e4fdfb9db8d824d2",
     "title": "Continuum many noncomputable atoms in the transducer degrees",
-    "theorems": ["Atoms.continuum_noncomputable_atoms"]
+    "theorems": [
+      "Atoms.continuum_noncomputable_atoms"
+    ]
+  },
+  {
+    "id": "5e3db43d005e",
+    "date": "2026-12-25",
+    "subdir": "results/sup-norm-periods/lean",
+    "commit": "487565ccb1e688ac45e57de28c6bf8a0f6283e21",
+    "title": "The sharp real sup-norm period bound in Lean",
+    "theorems": [
+      "SupPeriods.period_full",
+      "SupPeriods.sharp_full",
+      "SupPeriods.signs_full"
+    ]
+  },
+  {
+    "id": "0cea66c6cfee",
+    "date": "2026-12-24",
+    "subdir": "results/word-separation",
+    "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+    "title": "Exponential lower bound for reversing nondeterministic separation of equal-length binary words",
+    "theorems": [
+      "Gap.exponential"
+    ]
+  },
+  {
+    "id": "fef1d2d83b54",
+    "date": "2026-12-24",
+    "subdir": "results/soifer",
+    "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+    "title": "Four steps of the three-chord argument",
+    "theorems": [
+      "ThreeChords.choose",
+      "ThreeChords.project",
+      "ThreeChords.turn",
+      "ThreeChords.stretch"
+    ]
+  },
+  {
+    "id": "bf99c2f26bc9",
+    "date": "2026-12-24",
+    "subdir": "results/higher-fkg",
+    "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+    "title": "Shared switches, curvature and a cube covariance identity",
+    "theorems": [
+      "HigherFKG.shared_switch",
+      "KahnBound.curvature",
+      "CubeCertificate.covariance"
+    ]
+  },
+  {
+    "id": "0a9f9d78f989",
+    "date": "2026-12-24",
+    "subdir": "results/laplacian-entropy",
+    "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+    "title": "Two algebraic steps in Laplacian entropy bounds",
+    "theorems": [
+      "AstraLive.degree_slack",
+      "AstraLive.leaf_gain"
+    ]
+  },
+  {
+    "id": "aad873c83afc",
+    "date": "2026-12-24",
+    "subdir": "results/sliding-windows",
+    "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+    "title": "A stopped-chain potential bound and a discrete interval energy estimate",
+    "theorems": [
+      "StoppedChain.potential",
+      "WindowEnergy.interval"
+    ]
+  },
+  {
+    "id": "d94b10459491",
+    "date": "2026-12-24",
+    "subdir": "results/legendre-bounds/deficit",
+    "commit": "1c4944c4adedae6f6080b35f9be993b4d79777c6",
+    "title": "Gauss-Legendre deficit under a positive integral representation",
+    "theorems": [
+      "LegendreDeficit.all_node"
+    ]
   }
 ]
