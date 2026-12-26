@@ -12,6 +12,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Negative discrete Green values in three dimensions
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/green3d/README.md)
+
+[Miller, Section 7](https://arxiv.org/pdf/2303.15271v1#page=17) asks for theoretical persistence after numerical observations. [Leykekhman and Pruitt, Section 7](https://doi.org/10.1090/mcom/3117) ask about higher-dimensional negativity for an interior pole. [Alexa et al.](https://doi.org/10.1111/cgf.14068) analyze local tetrahedral Laplace weights. The paper gives a quantitative sign result for the actual Dirichlet inverse across the specified strictly Delaunay refinements. The ball construction uses varying inscribed polyhedra with vertices on the sphere. The finite geometric tools are prior methods.
+
 ### Private colors in triangle-free graph extensions
 
 **Believed novel** · 2026-12-26 · Moderate confidence · [Result](results/erdos-1013/README.md)

@@ -1,5 +1,9 @@
 # Checking the results
 
+## Negative discrete Green values in three dimensions
+
+The [written paper](results/green3d/paper.pdf) proves persistent sign failure on both mesh families. Run the [mesh checker](results/green3d/mesh.py) and [example checker](results/green3d/example.py) together to reproduce the finite rational evidence.
+
 ## Private colors in triangle-free graph extensions
 
 The [written paper](results/erdos-1013/paper.pdf) proves a finite list lemma and a necessary condition for the stated graph-extension construction. The Erdős ratio question remains open.

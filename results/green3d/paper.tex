@@ -1,0 +1,469 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Negative Green values in three dimensions]{Persistent negative values of the discrete Green function on three-dimensional Delaunay meshes}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified
+the question, developed and reviewed the argument, implemented the
+rational checks and prepared the manuscript.}
+\date{December 25, 2026}
+\begin{abstract}
+We construct quasi-uniform, shape-regular tetrahedral meshes on which
+the piecewise linear Dirichlet Green function of the Laplacian has a
+negative value at a vertex adjacent to a fixed interior pole. Its
+magnitude is bounded below by a positive constant times the reciprocal
+mesh size. Every tetrahedron has a strictly empty circumball. The examples
+include a fixed parallelepiped and polyhedral approximations of the unit
+ball with all boundary nodes on the sphere. The proof isolates two
+interior basis functions and bounds the response of the rest of the mesh
+by controlling the six surrounding nodal values.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+
+For a finite conforming tetrahedral mesh $\mathcal T$ let $D$ be its
+closed union. Its continuous piecewise affine functions vanishing on
+$\partial D$ form a space $V$. We identify functions by their values
+on $D$. We use the energy
+\[
+ a(u,v)=\sum_{T\in\mathcal T}|T|\,\nabla u|_T\cdot\nabla v|_T,
+ \qquad E(v)=a(v,v),
+\]
+where $|T|$ is volume. At a fixed interior vertex $X=0$, the discrete
+Green function $G\in V$ is determined by
+\begin{equation}\label{green}
+ a(G,v)=v(X)\qquad(v\in V).
+\end{equation}
+This is the Dirichlet problem of Miller \cite[Definition 2.5]{M},
+with zero extension from the computational domain. The energy is an
+inner product on $V$, so $G$ exists uniquely. At an interior vertex $Y$,
+$G(Y)$ is the $(Y,X)$ entry of the inverse Dirichlet stiffness matrix.
+
+In two dimensions Leykekhman and Pruitt \cite[Theorem 4.6]{LP}
+prove eventual nonnegativity for a pole away from the boundary under
+their hypotheses. They ask in Section 7 whether persistent negative
+values can occur in higher dimensions even with the pole well inside.
+Miller \cite[Sections 6--7]{M} reports numerical evidence in three
+dimensions and asks for a proof and a construction. The sign of a
+single stiffness weight, discussed for tetrahedral meshes in
+\cite[Section 7.3]{A}, leaves the sign of the inverse open.
+
+Write $e_i$ for the three coordinate vectors, $q=1/1000$ and
+$\eps=1/10000$. Let $A$ have diagonal entries $1$ and all off-diagonal
+entries $-q$. Its eigenvalues are $1-2q,1+q,1+q$. A mesh is called
+\emph{strictly Delaunay} here if the closed circumball of each
+tetrahedron contains exactly its four vertices among all sites.
+
+\begin{theorem}\label{main}
+There is a constant $K\ge1$ with the following property. In each of
+the two settings below there is a conforming strictly Delaunay mesh of
+a convex polyhedron $D$ with
+\[
+ \diam T\le 12H,\qquad |T|\ge H^3/K\quad(T\in\mathcal T).
+\]
+The points $X=0$ and $Y=2\eps H A e_1$ are interior vertices joined by
+an edge, and
+\begin{equation}\label{negative}
+ H G(Y)<-5 .
+\end{equation}
+\begin{enumerate}
+\item For each integer $n\ge1$, take $H=1/(2n+1)$ and
+$D=A[-1,1]^3$.
+\item For every $0<H<1/100$ there is such a $D$ with
+$\overline B_{1-H^2}(0)\subset D\subset\overline B_1(0)$ and every
+boundary vertex on the unit sphere.
+\end{enumerate}
+\end{theorem}
+
+These bounds give shape regularity and quasi-uniformity. Indeed the
+surface area of each tetrahedron is $O(H^2)$, so its inradius is
+bounded below by a positive multiple of $H$. In particular the maximum
+diameter $h$ is comparable to $H$. The constants allow a large fixed
+ratio of length scales. The negative vertex moves with the mesh,
+at distance between $H/10000$ and $H/1000$ from the pole. At the pole
+$G(X)=E(G)>0$, as is seen by testing also with the nodal hat at $X$.
+Our assertion concerns families with $h\to0$. It does not prescribe
+nested refinements or a particular subdivision algorithm.
+
+\section{A local mechanism}
+
+The length $\eps H$ sets the scale of a small patch. Its two central
+hats produce a negative response of order $1/(\eps H)$. We first
+bound the contribution of the remaining degrees of freedom at scale
+$1/H$.
+
+\begin{lemma}\label{point}
+Suppose $p$ is a vertex of an element $T$ of volume at least $H^3/2$
+and every vertex of $T$ is within $2H$ of $p$. Then
+$H |v(p)|^2\le25 E(v)$ for every $v\in V$.
+\end{lemma}
+\begin{proof}
+Extend $v$ by zero. The extension is continuous and compactly supported,
+and piecewise affine along almost every ray from $p$. Integrating its
+radial derivative from $r>0$ out to infinity and applying Cauchy--Schwarz
+gives
+\[
+ |v(p+r\omega)|^2\le {1\over r}
+ \int_r^\infty t^2|\nabla v(p+t\omega)|^2\,dt .
+\]
+After multiplication by $r^2$ and integration over directions and
+$0<r<2H$, the right side is bounded by $2H^2 E(v)$.
+Thus the mean of $v$ on $T\subset\overline B_{2H}(p)$ has absolute
+value at most $2\sqrt{E(v)/H}$. Its difference from $v(p)$ has
+absolute value at most $2H\norm{\nabla v|_T}\le2\sqrt{2E(v)/H}$.
+Now $2+2\sqrt2<5$.
+\end{proof}
+
+Use the following reference points, with $b=6/5$,
+\[
+ \widehat L=-e_1,\quad \widehat X=0,\quad
+ \widehat Y=2e_1,\quad \widehat R=3e_1,\qquad
+ \widehat S_{i,\sigma}=e_1+\sigma b e_i
+ \quad(i=2,3,\ \sigma=\pm1).
+\]
+Apply $\eps H A$ to obtain the corresponding physical points without
+hats. Call $L,R$ and the four $S_{i,\sigma}$ the six anchors. The
+inner tetrahedra join each of the three consecutive pairs in the list
+$L,X,Y,R$ to each of the four pairs $S_{2,\sigma}, S_{3,\tau}$ as shown in Figure~\ref{fig:patch}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.11cm,y=1.11cm,font=\small]
+\definecolor{chosen}{RGB}{16,93,111}
+\begin{scope}[shift={(-1.2,0)}]
+\fill[chosen!10] (0,0) -- (2,0) -- (1,1.2) -- cycle;
+\draw (-1,0)--(1,1.2)--(3,0)--(1,-1.2)--cycle;
+\draw (0,0)--(1,1.2)--(2,0)--(1,-1.2)--cycle;
+\draw (-1,0)--(3,0);
+\draw[chosen,line width=1.6pt] (0,0)--(2,0);
+\foreach \x/\t in {-1/L,0/X,2/Y,3/R}
+  \fill (\x,0) circle (1.5pt) node[below=3pt] {$\t$};
+\fill (1,1.2) circle (1.5pt) node[above] {$S_{2,+}$};
+\fill (1,-1.2) circle (1.5pt) node[below] {$S_{2,-}$};
+\end{scope}
+\begin{scope}[shift={(4.6,0)}]
+\fill[chosen!10] (0,0)--(1.2,0)--(0,1.2)--cycle;
+\draw (1.2,0)--(0,1.2)--(-1.2,0)--(0,-1.2)--cycle;
+\draw[chosen,line width=1.6pt] (1.2,0)--(0,1.2);
+\draw (1.2,0)--(-1.2,0) (0,1.2)--(0,-1.2);
+\fill (0,0) circle (1.5pt);
+\fill (0,1.2) circle (1.5pt) node[above] {$S_{3,+}$};
+\fill (0,-1.2) circle (1.5pt) node[below] {$S_{3,-}$};
+\fill (1.2,0) circle (1.5pt) node[right] {$S_{2,+}$};
+\fill (-1.2,0) circle (1.5pt) node[left] {$S_{2,-}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Before scaling and applying $A$, with hats omitted.
+Left, the axial section in the $e_1,e_2$ plane. Right, the view along
+the axis. Join one of the three axial segments to one of the four ring
+edges. The heavy segments select the tetrahedron $X,Y,S_{2,+},S_{3,+}$.}
+\label{fig:patch}
+\end{figure}
+
+
+\begin{lemma}\label{patch}
+Suppose $D$ is convex, $X,Y$ are interior, and the tetrahedra incident
+to at least one of them are exactly the twelve inner tetrahedra.
+Suppose each anchor belongs to some element satisfying the hypotheses
+of Lemma~\ref{point} at that anchor. Then \eqref{negative} holds.
+\end{lemma}
+\begin{proof}
+Let $u,v$ be the nodal hats at $X,Y$. For any $w\in V$, the two entries
+$a(u,w),a(v,w)$ are obtained by applying the following matrix to the
+values of $w$ at $X,Y,L,R$ and the four ring points, in that order,
+\begin{equation}\label{rows}
+ \eps H\,{998003\over998000}
+ \begin{pmatrix}
+ 186/25 & 14/75 & -272/75 & 0 & -1 & -1 & -1 & -1\\
+ 14/75 & 186/25 & 0 & -272/75 & -1 & -1 & -1 & -1
+ \end{pmatrix}.
+\end{equation}
+Here is a way to check the entries. For each inner tetrahedron use
+vertices transformed by $A$ alone. At vertex $z$ with the three other
+vertices $s,t,f$, set
+\begin{equation}\label{cross}
+ n_z=(t-s)\times(f-s),\qquad
+ d_z=n_z\cdot(z-s),\qquad B_z=n_z/d_z .
+\end{equation}
+The gradient is $B_z$ and the volume is $|d_z|/6$. Sum
+$|d_z| B_z\cdot B_{z'}/6$ for each pair in the tetrahedron with $z$
+one of the two central vertices. Scaling lengths by $\eps H$ supplies
+the remaining factor in \eqref{rows}.
+
+For example, before applying $A$ the gradients at $X,Y$ on a common
+tetrahedron are
+\[
+ (-1/2,-\sigma/(2b),-\tau/(2b)),\qquad
+ (1/2,-\sigma/(2b),-\tau/(2b)).
+\]
+Each volume is $b^2/3$. Summing over the four sign pairs gives
+$(2-b^2)/3=14/75$ for the cross entry. Under $A$ the dot product
+with volume factor uses the matrix $(\det A) A^{-2}$. The mixed terms
+cancel in the sign sum, and each diagonal entry is
+$\big((1+q)^2/(1-2q)+2(1-2q)\big)/3=998003/998000$.
+This explains the positive off-diagonal entry in \eqref{rows}.
+
+Decompose $G=G_0+w$, where $G_0$ is the energy projection onto
+$\operatorname{span}\{u,v\}$. The first two columns in \eqref{rows}
+give its Gram matrix. By \eqref{green} the coefficients of $G_0$ are
+the first column of its inverse. Hence
+\[
+ H G_0(Y)=-{32746875\over9704581172\,\eps}<-33.
+\]
+For the orthogonal complement the two rows give zero. Solving for
+$w(X),w(Y)$ gives the anchor coefficients
+\[
+ {1\over572}
+ \begin{pmatrix}279&-7&75&75&75&75\\-7&279&75&75&75&75\end{pmatrix}.
+\]
+Each absolute row sum is $m=293/286$. Lemma~\ref{point} yields
+\[
+ \max\{|w(X)|,|w(Y)|\}\le5m\sqrt{E(w)/H}.
+\]
+As $E(w)=a(G,w)=w(X)$, this implies
+$\sqrt{E(w)}\le5m/\sqrt H$, including the zero case. Consequently
+$H|w(Y)|\le25m^2<27$. Adding the two responses proves the claim.
+\end{proof}
+
+\section{Two finite templates}
+
+We now specify the surrounding tetrahedra. We first work at $H=1$.
+Use reference coordinates before applying $A$ and take the eight
+corners of $[-1,1]^3$. In the central template also take the eight
+hatted points above multiplied by $\eps$. Label the six small anchors
+by signed coordinates $(i,\sigma)$, using the two ends $L,R$ for
+$(1,-1),(1,1)$ and the ring labels otherwise.
+
+For $m$ distinct coordinates choose one sign per coordinate. On the
+face of the cube where these coordinates are fixed to their signs,
+start at the corner with the remaining coordinates $-1$. Flip these
+remaining coordinates one at a time to $+1$ in any order. Join the
+$4-m$ vertices of this path to the $m$ selected anchors. Use all
+choices of coordinates, signs and orders. The \emph{central} template
+uses $m=1,2,3$ together with the twelve inner tetrahedra, for a total
+of $12+12+8+12=44$. The \emph{exterior} template uses only $m=0$,
+giving six tetrahedra. In each case transform all vertices by $A$.
+
+\begin{lemma}\label{template}
+Each template triangulates $A[-1,1]^3$ and is strictly Delaunay for its
+own sites. For every central tetrahedron its circumcenter and radius
+have norm and size at most $8/5$, respectively. For the exterior
+template the corresponding bounds are $1/50$ and $9/5$. Each anchor
+has two incident $m=1$ tetrahedra satisfying Lemma~\ref{point} at $H=1$.
+\end{lemma}
+\begin{proof}
+Here are the rational checks and the argument that they suffice.
+Use \eqref{cross} for each listed tetrahedron. All $d_z$ are nonzero.
+Writing $c=\frac12\sum_{z\in T}\norm z^2 B_z$ gives its circumcenter
+by affine interpolation of the squared norm. Put $R=\norm{z-c}^2$
+for any $z\in T$. The last column gives the least value of
+$\norm{p-c}^2-R$ over the listed tetrahedra and all other template
+sites $p$.
+\[
+\begin{array}{lrrrr}
+ &\#T&\text{bound on }\norm c^2&\text{bound on }R&\text{least gap}\\
+ \hline
+ \text{central}&44&64/25&64/25&5500011/625000000000000\\
+ \text{exterior}&6&1/2500&81/25&1999/125000
+\end{array}
+\]
+For reproducibility the complete loop, run separately for each list,
+is as follows. All inequalities involve rationals.
+\begin{quote}\small
+Set the total to zero and the gap to $100$.
+For each distinct four-set $T$ in the list, form the four
+$n_z,d_z,B_z$ by \eqref{cross}, checking $|d_z|>0$.
+Add $|d_z|/6$ once to the total. Compute $c,R$ as above,
+checking the two upper bounds in the table.
+For each site $p$ outside the four-set replace the gap by the smaller
+of itself and $\norm{p-c}^2-R$. For $m=1$, with anchor $p$,
+check $|d_p|\ge3$ and $\norm{z-p}^2\le4$ for each $z\in T$.
+\end{quote}
+In both lists the total is $8(1-2q)(1+q)^2$, the volume of the
+transformed cube. The two orders of the free axes at $m=1$ provide
+the two elements at each anchor.
+
+For a sphere of center $c$ and squared radius $R$, write
+$\ell(x)=2c\cdot x+R-\norm c^2$. For a strictly empty circumball
+this affine function is bounded above by $\norm x^2$ at all sites,
+with equality exactly at the tetrahedron's vertices. Thus at a point
+in two tetrahedra each of the two affine functions is at most the other,
+by interpolation. Equality forces all vertices with positive
+barycentric coefficient to be common. This proves the face intersection
+property, hence disjoint interiors. All tetrahedra lie in the transformed
+cube. The volume identity proves coverage since any nonempty relatively
+open remainder would have positive volume.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{main} for the fixed domain}
+Divide each interval $[-1,1]$ into $2n+1$ intervals of length $2H$,
+then apply $A$ to the resulting grid. Insert the scaled central template
+in the middle cell. Use translated copies of the scaled exterior template
+in all other cells.
+
+The central circumballs lie within distance $16H/5$ of the origin.
+All grid vertices other than the eight central corners are at distance
+at least $(1-2q)\sqrt{11}\,H>16H/5$, since the reference coordinates
+in units of $H$ are odd integers and one has modulus at least three.
+The same grid estimate holds relative to any exterior cell center for
+its noncorner grid sites. Its circumballs extend at most
+$(1/50+9/5)H$ from that center. The eight small sites have norm less
+than $H/1000$, so their distance to any exterior center is at least
+$(2(1-2q)-1/1000)H$. This proves strict emptiness for the whole set.
+The face intersection argument above applies across all cells.
+
+All elements are scaled copies of finitely many nondegenerate types,
+each of diameter at most $2\sqrt3(1+q)$ before scaling. Only the
+inner tetrahedra meet $X$ or $Y$, and they include the edge $XY$.
+Lemmas~\ref{point}--\ref{template} give the sign.
+For example, at $n=1$ there are $200$ tetrahedra and $16$ interior
+vertices. A direct rational solve gives $-34<H G(Y)<-33$.
+
+\section{Completion inside the unit ball}
+
+We prove the second part of Theorem~\ref{main}. Keep the sixteen
+central sites of Lemma~\ref{template} scaled by $H$, denoting their
+set by $C$. They have norm less than $2H$. The union of their closed
+tetrahedral circumballs lies in $\overline B_{16H/5}(0)$.
+
+\subsection*{Choosing the other sites}
+Take a maximal $H$-separated set on the unit sphere. Move each point
+on the sphere a distance less than $H/8$ so that no four are coplanar.
+This is possible successively since a plane through three earlier
+points cuts a set of surface measure zero. The resulting boundary
+sites cover the sphere within distance $9H/8$. In each unit direction
+$u$ there is thus a site $p$ with
+\[
+ u\cdot p=1-\norm{u-p}^2/2\ge1-81H^2/128.
+\]
+Their convex hull $D$ contains $\overline B_{1-H^2}(0)$ by separation.
+
+Take also a maximal $H$-separated set in the closed annulus
+$4H\le\norm x\le1-3H$. Both maximal sets can be chosen by successive
+insertion, which terminates by packing. We call the annular sites free
+and perturb each by less than $H/8$ in space. Throughout, these sites
+have radii between $31H/8$ and $1-23H/8$. They and the sites of $C$
+are interior to $D$, and all new sites are outside the protected
+central circumballs. All sites are separated by $\alpha H$, where
+$\alpha>0$ is the smaller of $3/4$ and the least separation in the
+central template at unit scale.
+
+Choose the free sites in any order, with $C$ and the boundary sites
+already fixed. For a free site at initial position $s$, there are at
+most $N=(1+28/\alpha)^3$ earlier sites within $14H$ of $s$, by packing
+balls of radius $\alpha H/2$. Set $\tau=1/(24N^3)$. In $B_{H/8}(s)$
+exclude points within $\tau H$ of every plane through a noncollinear
+triple of these earlier sites. Each such slab occupies at most the
+fraction $12\tau$ of the ball, by multiplying its thickness by the
+largest cross-sectional area. Fewer than $N^3$ slabs suffice.
+Also exclude the finitely many spheres through four affinely
+independent earlier sites. A set of positive volume remains.
+
+\subsection*{Empty spheres}
+We call a sphere empty when no site lies in the open ball, and call
+sites on the sphere contacts. Consider any empty sphere with at least
+four contacts. Its center has norm $r<1$. Indeed, for $r\ge1$ the
+squared distance to a boundary site nearest in direction is at most
+$(r-1)^2+r(9H/8)^2$. The squared distance to any interior site is at
+least $(r-1+23H/8)^2$. The latter exceeds the former by
+\[
+ (23H/4-81H^2/64)(r-1)+7H^2>0 .
+\]
+Thus four contacts would have to be boundary sites. They determine
+the unit sphere, which contains the origin in its open ball.
+
+The sphere has radius at most $6H$. For $r<4H$ use the origin.
+For $4H\le r\le1-3H$ use the covering by the perturbed annular set.
+For larger $r<1$ a boundary site is within $3H+9H/8$ of the center.
+In particular central and boundary contacts cannot coexist, since
+$1-2H>12H$.
+
+For clarity, even in the presence of free contacts, all the central
+contacts belong to one central tetrahedron. If their set $Q$ is
+nonempty, its average $z$ lies in the central parallelepiped. Choose
+a central tetrahedron $T$ containing $z$. Let $L$ be the affine
+interpolant of the squared norm on $T$ and $\ell$ the supporting
+affine function of the given empty sphere, as in
+Lemma~\ref{template}. On the vertices of $T$ we have $L\ge\ell$,
+hence $L(z)\ge\ell(z)$. On $Q$ we have $L\le\ell$, strictly at any
+point outside the vertex set of $T$ by its strict emptiness. Averaging
+proves the assertion.
+
+Any four contacts are affinely independent. For a quadruple with a free
+site, the last such site avoided the plane of the other three, which
+are noncollinear on the sphere and are within $12H+H/8$ of its initial
+position. Quadruples of central sites are covered by the previous
+paragraph and boundary quadruples by construction. Five contacts
+would require a free site. The last free contact would then lie on a
+sphere through four earlier affinely independent contacts, contrary
+to its choice.
+
+\subsection*{Triangulation and bounds}
+Lift each site $x$ to $(x,\norm x^2)$. The resulting hull has
+dimension four. The lifted boundary sites span the hyperplane of
+height one and the lifted origin has height zero. Above each point
+of $D$, including its boundary, the lowest point of the vertical
+fiber lies on a facet whose outward normal has negative last component.
+Otherwise a short downward step would preserve all active inequalities,
+and the finitely many inactive inequalities would remain strict.
+These lower facets therefore project onto a subdivision of $D$, since
+the lowest point on each fiber is unique. Every site occurs by the
+tangent plane to the paraboloid there.
+
+Each lower facet lies in a hyperplane $t=\ell(x)$ with $\ell$ affine.
+Completing
+the square shows that its vertices project to contacts of an empty
+sphere. Thus all lower facets give strictly Delaunay tetrahedra.
+Conversely the protected tetrahedra are lower facets by their own
+strict emptiness. They fill the central parallelepiped, so the stars
+of $X,Y$ are unchanged.
+
+Every other tetrahedron contains a free vertex. Indeed four central
+contacts determine a protected tetrahedron and four boundary contacts
+are impossible. Its last free vertex has altitude at least $\tau H$.
+The opposite face has sides at least $\alpha H$ and circumradius at
+most $6H$, by section of the circumsphere. Its area is at least
+$\alpha^3 H^2/24$ by the triangle circumradius formula. Hence the
+volume is at least $\tau\alpha^3 H^3/72$ and the diameter is at most
+$12H$. Including the finite templates and enlarging $K$ if necessary
+gives the same bounds in both constructions. Lemma~\ref{patch}
+finishes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{A} M. Alexa, P. Herholz, M. Kohlbrenner and
+O. Sorkine-Hornung,
+\href{https://doi.org/10.1111/cgf.14068}{Properties of Laplace
+operators for tetrahedral meshes},
+\emph{Comput. Graph. Forum} \textbf{39} (2020), no. 5, 55--68.
+
+\bibitem{LP} D. Leykekhman and M. Pruitt,
+\href{https://doi.org/10.1090/mcom/3117}{On the positivity of discrete
+harmonic functions and the discrete Harnack inequality for piecewise
+linear finite elements},
+\emph{Math. Comp.} \textbf{86} (2017), 1127--1145.
+
+\bibitem{M} A. Miller,
+\href{https://doi.org/10.1007/s10092-023-00556-y}{On the positivity
+of the discrete Green's function for unstructured finite element
+discretizations in three dimensions},
+\emph{Calcolo} \textbf{61} (2024), article 5.
+Section and definition numbers refer to
+\href{https://arxiv.org/abs/2303.15271v1}{arXiv:2303.15271v1}.
+\end{thebibliography}
+\end{document}
