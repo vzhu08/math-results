@@ -10,8 +10,8 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Quantitative degree-one example](results/sldg-entropy/README.md#a-quantitative-degree-one-example) | [Lean](results/sldg-entropy/lean/AstraLive/Affine.lean) and [rational checks](results/sldg-entropy/check.py). | [Believed novel](PRIOR-WORK.md#entropy-loss-under-projected-translation) |
-| [Nodal Strang step](results/sldg-entropy/README.md#a-nodal-strang-step) | [Lean](results/sldg-entropy/lean/AstraLive/Strang.lean) for the specified positive periodic bilinear Gauss scheme. | [Believed novel](PRIOR-WORK.md#entropy-loss-under-projected-translation) |
+| [Quantitative degree-one example](results/sldg-entropy/README.md#a-quantitative-degree-one-example) | [Lean](results/sldg-entropy/lean/AstraLive/Affine.lean) and [rational checks](results/sldg-entropy/check.py). | [Believed novel](PRIOR-WORK.md#quantitative-affine-entropy-loss) |
+| [Nodal Strang step](results/sldg-entropy/README.md#a-nodal-strang-step) | [Lean](results/sldg-entropy/lean/AstraLive/Strang.lean) for the specified positive periodic bilinear Gauss scheme. | [Believed novel](PRIOR-WORK.md#entropy-loss-in-a-nodal-strang-cycle) |
 
 ## [Semibounded variation on evolution spaces](results/evolution-variation/README.md)
 

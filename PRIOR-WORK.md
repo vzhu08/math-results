@@ -24,6 +24,18 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Lemmens and Scheutzow, Theorem 2.1](https://doi.org/10.1017/S0143385704000665) give the general binomial bound. [Lemmens, Scheutzow and Sparrow](https://doi.org/10.1016/j.ejc.2006.02.003) formulate Conjecture D and obtain stretching with additional chain hypotheses. [Lins, Theorem 3.1](https://arxiv.org/abs/2407.16671v2) assumes real analyticity for the divisibility result. The proposed proof gives a uniform stretch for arbitrary finite transitive abelian sup-norm orbits, and hence the sharp real-coordinate period bound. We believe these general conclusions are new. The sharpness example and the passage from a periodic orbit to a cyclic isometry action are classical.
 
+### Quantitative affine entropy loss
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Degree-one example](results/sldg-entropy/README.md#a-quantitative-degree-one-example)
+
+[Einkemmer](https://arxiv.org/pdf/1601.02280v2#page=13) suggests entropy monotonicity for linear data and discusses the effect of handling negative values. The example is strictly positive before and after exact projection. It gives a concrete loss exceeding 0.03 without any clipping.
+
+### Entropy loss in a nodal Strang cycle
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Nodal Strang step](results/sldg-entropy/README.md#a-nodal-strang-step)
+
+[Einkemmer's split update](https://arxiv.org/pdf/1601.02280v2#page=6) motivates the specified nodal realization. [Rossmanith and Seal](https://arxiv.org/abs/1012.2494) use quadrature diagnostics, and [Hakim et al.](https://arxiv.org/abs/1908.01814) use a time-continuous scheme. This result uses the exact integral and the specified two-by-two degree-one transverse Gauss implementation with a fixed linear field solver.
+
 ### An evolution space criterion
 
 **Believed novel** · 2026-12-20 · Moderate confidence · [Theorem 1](results/evolution-variation/README.md)
