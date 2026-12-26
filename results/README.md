@@ -137,6 +137,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Derivative sampling at Gauss nodes](gauss-sampling/README.md) | A sharp bound for polynomials with derivative samples at Gauss nodes and an inequality for two evaluation points. | [Lean](gauss-sampling/VERIFICATION.md) · [Checks](gauss-sampling/check_moments.py) | [Screened](../PRIOR-WORK.md#derivative-sampling) |
 | [Gauss–Legendre nodes and weights](legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Lean moment transfer](legendre-bounds/moment/README.md) · [Checks](legendre-bounds/check.py) | [Screened](../PRIOR-WORK.md#gauss-legendre-inequalities) |
 | [Two logarithm sums of Piezas](piezas-sums/README.md) | Beta integrals and principal logarithms give a joint derivation of the two all-degree identities. | Written · [Paper](piezas-sums/paper.pdf) · [Checks](piezas-sums/check.py) | [Screened](../PRIOR-WORK.md#two-logarithm-sums-of-piezas) |
+| [Stable trigonometric quadrature on perturbed grids](perturbed-quadrature/README.md) | Uniform quadrature convergence for continuous periodic functions for all perturbations below half a grid spacing, with sharp leading weight growth. | Written · [Paper](perturbed-quadrature/paper.pdf) · [Checks](perturbed-quadrature/check.py) | [Believed novel](../PRIOR-WORK.md#stable-quadrature-on-perturbed-grids) |
 
 ## Optimization
 

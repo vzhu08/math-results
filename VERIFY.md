@@ -1,5 +1,9 @@
 # Checking the results
 
+## Stable trigonometric quadrature on perturbed grids
+
+The [written paper](results/perturbed-quadrature/paper.pdf) proves the weight bound, uniform convergence and sharp leading growth. The [checker](results/perturbed-quadrature/check.py) reproduces the rational identities and floating-point diagnostics.
+
 ## Two logarithm sums of Piezas
 
 The [written paper](results/piezas-sums/paper.pdf) proves the two all-degree identities. The [checker](results/piezas-sums/check.py) runs exact polynomial moment checks and separate numerical diagnostics.

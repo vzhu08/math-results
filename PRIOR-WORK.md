@@ -18,6 +18,12 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Miller, Section 7](https://arxiv.org/pdf/2303.15271v1#page=17) asks for theoretical persistence after numerical observations. [Leykekhman and Pruitt, Section 7](https://doi.org/10.1090/mcom/3117) ask about higher-dimensional negativity for an interior pole. [Alexa et al.](https://doi.org/10.1111/cgf.14068) analyze local tetrahedral Laplace weights. The paper gives a quantitative sign result for the actual Dirichlet inverse across the specified strictly Delaunay refinements. The ball construction uses varying inscribed polyhedra with vertices on the sphere. The finite geometric tools are prior methods.
 
+### Stable quadrature on perturbed grids
+
+**Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/perturbed-quadrature/README.md)
+
+[Austin and Trefethen](https://arxiv.org/abs/1612.04018v1) ask about continuous functions. [Yu and Townsend, Theorem 4.2](https://arxiv.org/pdf/2202.04722v1#page=12) cover perturbations below one quarter of a spacing. [Chen, Lin and Zhang](https://arxiv.org/pdf/2608.21960v4#page=7) give a separate regularity-dependent estimate. The spectral mass formula is credited to [Golinskii and Kudryavtsev](https://arxiv.org/pdf/0705.4353). We believe the full range for continuous-function quadrature, the stated mean weight bound, and its matching leading growth are new at this scope.
+
 ### Private colors in triangle-free graph extensions
 
 **Believed novel** · 2026-12-26 · Moderate confidence · [Result](results/erdos-1013/README.md)
