@@ -1,0 +1,186 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.1in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cut}{\operatorname{cut}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[A short bound for a dyadic sum]{A relative upper bound for a dyadic series\\with geometric weights}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+estimate, checked examples and wrote the paper. A separate AI review
+examined the mathematical argument and the precise inequalities.}
+\date{December 26, 2026}
+\begin{abstract}
+For $a,b>1$ we bound $\sum_{i\ge0}a^i b^{-2^i}$ from above within any
+prescribed relative error $\delta\in(0,1]$. The number of consecutive
+summands required is bounded uniformly in $a,b$ by a quantity that grows
+at most logarithmically in $1/\delta$. Three summands suffice when $a\ge(1+1/\delta)^2$.
+We also explain how a known theorem on Mahler equations rules out
+differentially algebraic formulas on open intervals in $b$ for fixed $a$.
+\end{abstract}
+\maketitle
+
+\section{The estimate}
+
+Let $a,b>1$. The question of leo~\cite{MO} asks for a closed form for
+\[
+ S(a,b)=\sum_{i\ge0} t_i,\qquad t_i=a^i b^{-2^i},
+\]
+and, failing that, for a tight upper bound. Even at $a=2$ the
+large terms can occur arbitrarily far out as $b$ decreases to $1$.
+We give a bound with a prescribed relative error using a short interval
+of terms whose \emph{location} can vary freely. In Section~2 we discuss
+the meaning of closed form.
+
+For $x,y>1$ write $\cut(x,y)$ for the first nonnegative integer $r$
+such that $x^{2^r}\ge y$. Equivalently,
+\[
+ \cut(x,y)=\max\left\{0,\left\lceil\log_2
+ \left(\frac{\log y}{\log x}\right)\right\rceil\right\}.
+\]
+
+\begin{theorem}\label{main}
+Choose $0<\delta\le1$. Put
+\[
+ D=1+\delta,\qquad R=1+1/\delta,\qquad H=\max\{D,a/R\},
+\]
+\[
+ k=\cut(b,aR),\qquad m=\cut(H,aR),\qquad j=\max\{0,k-m\}.
+\]
+Define the allowance for the omitted prefix by
+\[
+ P=\begin{cases}
+ 0 & j=0,\\
+ (a^j-1)/(a-1) & j>0,\ a\le DR,\\
+ \delta t_j & j>0,\ a>DR.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{bound}
+ S(a,b)\ \le\ U:=P+\sum_{i=j}^k t_i+\delta t_k
+ \ \le\ (1+\delta)S(a,b).
+\end{equation}
+The sum in $U$ has at most
+\begin{equation}\label{count}
+ 1+M,\qquad M=\left\lceil\log_2
+ \left(1+\frac{2\log R}{\log D}\right)\right\rceil
+\end{equation}
+terms. At most three suffice if $a\ge R^2$.
+\end{theorem}
+
+\begin{proof}
+First, $D\le R<aR$ and $a/R<aR$, so $m\ge1$.
+Since $M=\cut(D,DR^2)$, setting $p=2^M$ gives
+\[
+ H^p\ge H D^{p-1}\ge H R^2\ge aR.
+\]
+Thus $m\le M$. Also, if $a\ge R^2$, then $H\ge R$, so
+$H^4\ge H R^2\ge aR$, whence $m\le2$.
+The term counts follow from $k-j\le m$.
+
+Write $Y_i=b^{2^i}$. For $i\ge k$,
+$t_{i+1}/t_i=a/Y_i\le1/R$. This gives convergence and
+\[
+ \sum_{i>k}t_i\le \frac{t_k}{R-1}=\delta t_k .
+\]
+Let $W=\sum_{i=j}^k t_i$ and $L=\sum_{i<j}t_i$.
+If $j=0$, then $P=L=0$ and $t_k\le W$, proving~\eqref{bound}.
+
+Now $j>0$ implies $j=k-m<k$. For $i<j$ the minimality of $k$ gives
+\[
+ Y_i^{2^m}=Y_{i+m}<aR\le H^{2^m},\qquad\text{so }Y_i<H.
+\]
+If $a\le DR$, then $H=D$. Summing $a^i/D\le t_i\le a^i$ over
+$i<j$ gives $L\le P\le DL$. In particular
+$U\le DL+DW\le DS(a,b)$.
+If $a>DR$, then $H=a/R$, so $t_i/t_{i+1}=Y_i/a<1/R$ for
+$i<j$. Summing backwards gives $L\le t_j/(R-1)=P$.
+Here the two endpoint terms are distinct, so
+$U=W+\delta(t_j+t_k)\le DW\le DS(a,b)$.
+In both cases $L\le P$ and the tail estimate imply $S(a,b)\le U$.
+\end{proof}
+
+\section{Examples and closed forms}
+
+For one percent relative error,~\eqref{count} gives at most eleven terms
+for every $a,b>1$. The width is $O(\log(1/\delta))$ as
+$\delta\downarrow0$, since $\log D\sim\delta$. This counts explicit
+summands in exact arithmetic. It gives no bit-complexity estimate.
+
+For an example of the moving interval, take $a=2$,
+$b=\exp(2^{-r})$ for an integer $r\ge5$, and $\delta=1/10$.
+Here $aR=22$, so $k=r+2$ and $m=6$, using
+$(11/10)^{32}<22<(11/10)^{64}$. Thus the bound uses $P=2^{r-4}-1$
+and just the terms with indices $r-4,\ldots,r+2$.
+At the opposite extreme, fix $a$ and take $b\to\infty$.
+Eventually $k=0$ and $U=D t_0$. Since
+$1\le S/t_0\le(1-a/b)^{-1}$ for $b>a$, we have $U/S\to D$.
+The factor in~\eqref{bound} is therefore sharp for this particular $U$.
+
+The analytic obstruction below is a consequence of known theory.
+In the discussion of~\cite{MO}, fedja pointed to a natural boundary
+and Robert Israel identified the lacunary character of the series.
+For related dyadic sums, Flajolet, Gourdon and Dumas~\cite{FGD}
+give Mellin asymptotics with periodic fluctuations. Our estimate is
+uniform in the two parameters and needs no asymptotic regime.
+
+\begin{lemma}
+Fix $a>1$ and put $f(z)=\sum_{i\ge0}a^i z^{2^i}$.
+The Taylor coefficients $u_n$ at zero satisfy no relation
+$\sum_{i=0}^d c_i(n)u_{n+i}=0$ for all sufficiently large $n$
+with $c_d(n)\ne0$ there.
+\end{lemma}
+\begin{proof}
+Take $n=2^s-d$ with $2^{s-1}>d$. Only the last coefficient is
+nonzero, and it equals $a^s$. Such $n$ are arbitrarily large.
+\end{proof}
+
+In particular $f(w^q)$ cannot be rational for any positive integer
+$q$. Its exponents $q2^i$ have the same gap property, whereas
+multiplying a rational Taylor series by a denominator nonzero at
+the origin gives an eventual recurrence with constant coefficients.
+
+For a precise closed-form class consider germs differentially
+algebraic over $\mathbb C(b)$, including elementary functions.
+The function $f$ is analytic on $|z|<1$ by the ratio test and satisfies
+$f(z)-a f(z^2)=z$. Eliminating the right side gives
+\[
+ (1+az) f(z^2)-a f(z^4)-z f(z)=0 .
+\]
+Apply Adamczewski, Dreyfus and Hardouin~\cite[Theorem 1.2, Case M]{ADH}
+with substitution $z\mapsto z^2$ over
+$K=\bigcup_{q\ge1}\mathbb C(z^{1/q})$.
+The power series is a Puiseux series satisfying a homogeneous linear
+equation, and it lies outside $K$ by the preceding argument.
+Hence it is differentially transcendental for $z\,d/dz$.
+Ordinary differentiation gives the same result by an invertible
+triangular change of derivatives over $\mathbb C(z)$.
+
+Any such formula for $S(a,b)$ on an open interval in $b>1$ would
+pull back under $b=1/z$ to a nontrivial differential polynomial
+identity for $f$. Clearing denominators and applying the identity
+theorem on the disk gives a contradiction. This argument applies
+on either side of $a=b$. It makes no assertion about individual values.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ADH}
+B.~Adamczewski, T.~Dreyfus and C.~Hardouin,
+\emph{Hypertranscendence and linear difference equations},
+\href{https://arxiv.org/abs/1910.01874v2}{arXiv:1910.01874v2} (2020).
+\bibitem{FGD}
+P.~Flajolet, X.~Gourdon and P.~Dumas,
+\emph{Mellin transforms and asymptotics: Harmonic sums},
+Theoret. Comput. Sci. \textbf{144} (1995), 3--58.
+\href{https://algo.inria.fr/flajolet/Publications/mellin-harm.pdf}{Proposition 2 and Example 15}.
+\bibitem{MO}
+leo, \emph{closed form of a series}, MathOverflow, 20 September 2016.
+\url{https://mathoverflow.net/questions/250339}.
+\end{thebibliography}
+\end{document}

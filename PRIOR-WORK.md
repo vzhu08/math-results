@@ -1244,6 +1244,12 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### A relative upper bound for a dyadic series
+
+**Screened** · 2026-12-26 · [Result](results/dyadic-series/README.md)
+
+[The original MathOverflow thread](https://mathoverflow.net/questions/250339) discusses lacunarity and natural boundaries. [Flajolet, Gourdon and Dumas](https://algo.inria.fr/flajolet/Publications/mellin-harm.pdf) give dyadic asymptotic estimates and periodic terms. [Adamczewski, Dreyfus and Hardouin](https://arxiv.org/abs/1910.01874) supply the general hypertranscendence theorem. The written result gives an explicit nonasymptotic relative bound uniform in both parameters. The dated comparison located no earlier estimate of that form. No priority claim is made.
+
 ### Dissecting two copies of a polyomino
 
 **Screened** · 2026-12-26 · [Result](results/polyomino-doubling/README.md)

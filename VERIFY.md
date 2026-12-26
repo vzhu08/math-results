@@ -1,5 +1,9 @@
 # Checking the results
 
+## A relative upper bound for a dyadic series
+
+The [written paper](results/dyadic-series/paper.pdf) proves the relative bound and cutoff counts. The [checker](results/dyadic-series/check.py) compares the bounds with exact rational intervals.
+
 ## Dissecting two copies of a polyomino
 
 The [written paper](results/polyomino-doubling/paper.pdf) proves the transfer to arbitrary area. The [checker](results/polyomino-doubling/check.py) verifies all small-shape assemblies and the finite potential inequalities.
