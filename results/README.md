@@ -136,6 +136,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Alternating least squares with fixed ties](slice-als/README.md) | Proposed solution to [COLT 2026 Problem 2](https://proceedings.mlr.press/v336/arvanitakis26a.html) for scheduled ALS. A structured random start and fixed tie rules give exact tensor recovery at width 5r−1. | Written · [Lean step](slice-als/AstraLive/Transfer.lean) · [Lean interpolation](slice-als/AstraLive/Diagonal.lean) · [Checks](slice-als/check.py) | [Believed novel](../PRIOR-WORK.md#alternating-least-squares-with-fixed-ties) |
 | [Derivative sampling at Gauss nodes](gauss-sampling/README.md) | A sharp bound for polynomials with derivative samples at Gauss nodes and an inequality for two evaluation points. | [Lean](gauss-sampling/VERIFICATION.md) · [Checks](gauss-sampling/check_moments.py) | [Screened](../PRIOR-WORK.md#derivative-sampling) |
 | [Gauss–Legendre nodes and weights](legendre-bounds/README.md) | Proposed proofs of López Pouso–Segura Conjectures 1 and 6 and corrected sharp estimates. | Written · [Lean moment transfer](legendre-bounds/moment/README.md) · [Checks](legendre-bounds/check.py) | [Screened](../PRIOR-WORK.md#gauss-legendre-inequalities) |
+| [Two logarithm sums of Piezas](piezas-sums/README.md) | Beta integrals and principal logarithms give a joint derivation of the two all-degree identities. | Written · [Paper](piezas-sums/paper.pdf) · [Checks](piezas-sums/check.py) | [Screened](../PRIOR-WORK.md#two-logarithm-sums-of-piezas) |
 
 ## Optimization
 

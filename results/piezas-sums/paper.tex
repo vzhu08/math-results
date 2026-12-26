@@ -1,0 +1,179 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\RR}{\mathcal R}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Two hypergeometric logarithm sums]{Two hypergeometric logarithm sums\\
+for the roots of $x^k-x+1$}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+joint derivation, ran the checks and drafted the article. A separate AI
+session assessed the proof and independently checked the coefficients.}
+\date{December 25, 2026}
+\begin{abstract}
+We prove two identities proposed by Tito Piezas III for every integer
+$k\ge3$. The two hypergeometric series have adjacent blocks of upper
+parameters. After a reciprocal substitution, one geometric expansion
+yields both blocks. Interpolation at the reciprocal roots gives both
+logarithmic evaluations on the principal branch.
+\end{abstract}
+\maketitle
+
+\section{The identities}
+
+For integers $k\ge3$ and $r\in\{k-2,k-1\}$ put
+\[
+ H_r={}_kF_{k-1}\!\left(
+ \begin{matrix}
+ 1,\ \left(\dfrac{r+j}{k-1}\right)_{j=0}^{k-2}\\[5pt]
+ \left(\dfrac{k+1+j}{k}\right)_{j=0}^{k-2}
+ \end{matrix}\,\middle|\,\frac{(k-1)^{k-1}}{k^k}\right).
+\]
+The indexed lists each contain $k-1$ parameters, with repetitions retained.
+Write $A_k=H_{k-2}$ and $B_k=H_{k-1}$. Set $P(x)=x^k-x+1$,
+$d(x)=(k-1)x-k$, and let $\RR$ be the set of complex roots of $P$.
+We use the principal logarithm.
+
+\begin{theorem}\label{main}
+Both identities in Questions 1 and 2 of Piezas~\cite{question} hold.
+More precisely,
+\begin{align}
+ \frac{A_k}{(k-1)(k-2)}
+   &= \int_1^\infty \frac{d(x)}{P(x)}\,dx
+    =-\sum_{a\in\RR} a\Log(1-a),\label{eq:a}\\
+ \frac{B_k}{k}
+   &= \int_1^\infty \frac{dx}{xP(x)}
+    =-\sum_{a\in\RR}\frac{\Log(1-a)}{d(a)} .\label{eq:b}
+\end{align}
+\end{theorem}
+
+At $k=3$, Elkies~\cite{elkies} used a beta integral to give the
+rational integral for the first series and Piezas~\cite{cubica} gave
+its root sum. For the second identity Piezas~\cite{generalb} already
+stated the integral and root sum for the reciprocal-binomial series
+$\sum_{j\ge1}1/(j\binom{kj}{j})$. Przemo~\cite{przemo} derived
+that evaluation. We give a single argument for both hypergeometric
+identities, including the first series in arbitrary degree.
+
+\section{Proof of the identities}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $c_n(r)$ be the term of $H_r$ with index $n$, starting with
+$c_0(r)=1$. The upper parameter $1$ cancels the $n!$ in the
+hypergeometric definition. The remaining factors give
+\[
+ \frac{c_{n+1}(r)}{c_n(r)}
+ =\frac{1}{k}\prod_{j=0}^{k-2}
+   \frac{(k-1)n+r+j}{k(n+1)+1+j}.
+\]
+Thus
+\begin{equation}\label{term}
+ c_n(r)=\frac{(k-1)!}{(r-1)!}
+         \frac{n!\,((k-1)n+r-1)!}{(k(n+1)-1)!}.
+\end{equation}
+Indeed, the right-hand side begins at one and has the displayed ratio,
+since $n+1$ cancels against $k(n+1)$ up to the factor $1/k$.
+
+For $x\ge1$ we have $P(x)\ge1$. Both integrands in
+Theorem~\ref{main} are $O(x^{1-k})$ at infinity and hence absolutely
+integrable. Substitute $t=1/x$ first on $[1,R]$, then let $R$ tend to
+infinity. The transformed integrands extend continuously to zero. Set
+\[
+ D(t)=1-t^{k-1}(1-t),\qquad
+ N_A(t)=t^{k-3}(k-1-kt),\qquad N_B(t)=t^{k-1}.
+\]
+The two integrals become $\int_0^1 N_A(t)/D(t)\,dt$ and
+$\int_0^1 N_B(t)/D(t)\,dt$. On this interval,
+$0\le t^{k-1}(1-t)\le t(1-t)\le1/4$.
+Thus we may expand $1/D$ as a uniformly convergent geometric
+series and integrate term by term. For either numerator $N$, the
+absolute value of the $n$th integrated term is bounded by
+$\lVert N\rVert_\infty 4^{-n}$. This gives absolute convergence even
+for the signed numerator $N_A$.
+
+Put $m=(k-1)(n+1)$. Using the Euler beta integral, the terms of
+the two integrals are respectively
+\begin{align*}
+ (k-1)\mathrm B(m-1,n+1)-k\mathrm B(m,n+1)
+  &=\frac{n!\,(m-2)!}{(m+n)!},\\
+ \mathrm B(m+1,n+1)
+  &=\frac{n!\,m!}{(m+n+1)!}.
+\end{align*}
+In the first line the remaining multiplier is
+$(k-1)(m+n)-k(m-1)=1$. In the second,
+$m/(m+n+1)=(k-1)/k$. Since $m+n=k(n+1)-1$, formula~\eqref{term}
+identifies these terms as
+\[
+ \frac{c_n(k-2)}{(k-1)(k-2)}
+ \quad\text{and}\quad
+ \frac{c_n(k-1)}{k}=\frac{1}{(n+1)\binom{k(n+1)}{n+1}}.
+\]
+This proves the first equality in each line of the theorem.
+
+\medskip\noindent\textit{Interpolation and the logarithms.}
+
+Every $a\in\RR$ is nonzero and satisfies
+\[
+                  aP'(a)=ka^k-a=(k-1)a-k=d(a).
+\]
+This quantity is nonzero because $k/(k-1)>1$ cannot be a root.
+Consequently there are $k$ distinct roots and
+$D(t)=t^kP(1/t)=\prod_{a\in\RR}(1-at)$ as a polynomial.
+For any polynomial $N$ of degree at most $k-1$ we have
+\begin{equation}\label{interpolation}
+ \frac{N(t)}{D(t)}
+ =\sum_{a\in\RR}\frac{a^{k-1}N(1/a)}{P'(a)}\frac{1}{1-at}.
+\end{equation}
+After clearing the denominators both sides have degree at most $k-1$.
+They agree at every $1/a$ since
+$\prod_{b\in\RR\setminus\{a\}}(1-b/a)=P'(a)/a^{k-1}$.
+
+For $N_A$ and $N_B$ the coefficients of $1/(1-at)$ in
+\eqref{interpolation} are respectively
+\[
+ \frac{(k-1)a^2-ka}{P'(a)}=a^2,\qquad
+ \frac{1}{P'(a)}=\frac{a}{d(a)}.
+\]
+For each root $a$, the segment $1-at$, $0\le t\le1$, avoids the
+nonpositive real axis. A real root is less than one, while a nonreal
+root gives a nonzero imaginary part for every $t>0$. Hence
+\[
+       \int_0^1 \frac{dt}{1-at}=-\frac{\Log(1-a)}{a}
+\]
+with no change of logarithm branch. Multiplying by the two coefficients
+above and summing gives the remaining equalities in
+\eqref{eq:a} and~\eqref{eq:b}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{elkies}
+N.~D.~Elkies, Answer on the cubic factorial sum,
+Mathematics Stack Exchange, 6 October 2013.
+\url{https://math.stackexchange.com/a/517115}.
+\bibitem{generalb}
+T.~Piezas III, Answer on reciprocal-binomial sums and the roots of
+$x^k-x+1$, Mathematics Stack Exchange, 4 January 2017.
+\url{https://math.stackexchange.com/a/2083483}.
+\bibitem{question}
+T.~Piezas III, \emph{Connecting
+$\sum_{n=0}^\infty n!(2n)!/(3n+2)!$ and
+$\sum_{n=1}^\infty 1/(n\binom{3n}{n})$},
+Mathematics Stack Exchange, 5 January 2017, edited 13 April 2017.
+\url{https://math.stackexchange.com/questions/2084716}.
+\bibitem{cubica}
+T.~Piezas III, Answer on the cubic factorial sum,
+Mathematics Stack Exchange, 5 January 2017.
+\url{https://math.stackexchange.com/a/2084733}.
+\bibitem{przemo}
+Przemo, Answer on reciprocal-binomial sums,
+Mathematics Stack Exchange, 11 September 2017.
+\url{https://math.stackexchange.com/a/2425185}.
+\end{thebibliography}
+\end{document}

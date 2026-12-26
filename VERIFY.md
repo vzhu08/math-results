@@ -1,5 +1,9 @@
 # Checking the results
 
+## Two logarithm sums of Piezas
+
+The [written paper](results/piezas-sums/paper.pdf) proves the two all-degree identities. The [checker](results/piezas-sums/check.py) runs exact polynomial moment checks and separate numerical diagnostics.
+
 ## Negative discrete Green values in three dimensions
 
 The [written paper](results/green3d/paper.pdf) proves persistent sign failure on both mesh families. Run the [mesh checker](results/green3d/mesh.py) and [example checker](results/green3d/example.py) together to reproduce the finite rational evidence.

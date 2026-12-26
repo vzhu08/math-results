@@ -1217,6 +1217,13 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Two logarithm sums of Piezas
+
+**Screened** · 2026-12-25 · [Result](results/piezas-sums/README.md)
+
+[Piezas](https://math.stackexchange.com/questions/2084716) posed the two identities. [Elkies](https://math.stackexchange.com/a/517115) gave the cubic beta integral and [Piezas](https://math.stackexchange.com/a/2084733) gave the cubic logarithms for the first identity. [Piezas](https://math.stackexchange.com/a/2083483) stated, and [Przemo](https://math.stackexchange.com/a/2425185) derived, the general reciprocal-binomial form of the second. The comparison found no earlier proof of the general first identity. The formulas and beta method carry no priority claim.
+
+
 ### Marked interval walks
 
 **Screened** · 2026-12-25 · [Result](results/cigler-intervals/README.md)
