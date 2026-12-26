@@ -1,0 +1,299 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs,upquote}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Distinct squares in a strip]{How many rows can distinct squares fill?}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+argument, implemented the searches and witness checker, and drafted the
+manuscript. A separate AI session examined the proof and its scope.}
+\date{December 25, 2026}
+\begin{abstract}
+We determine the largest number of full rows attainable by stacking
+distinct integral squares in a strip of each width up to 61. All 61
+values agree with those in OEIS A350417. The proof uses a local
+restriction on the possible growth of a valley in the skyline. An
+optimal height already established for a narrower strip bounds how
+far the valley can rise before it merges with a neighbor.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+In a strip of width $n$ with a horizontal floor, place axis-parallel
+squares of integer sides from 1 to $n$, at most one of each size.
+A square must rest on a level base across its entire width. Count the
+rows filled from wall to wall, without removing any rows. The top
+surface may be uneven. Its minimum height is the score. Write $a(n)$
+for the largest score.
+
+Beaulieu posed this problem in 2021 and gave conjectural values from
+drawings~\cite{oeis}. In 2022 von Br\"omssen corrected the entry for
+$n=19$ and extended the list through $n=61$, with a construction of
+height 226 at the last width. The question is whether one can do better
+at any of the listed widths~\cite{lts}.
+
+\begin{theorem}\label{main}
+For $1\le n\le61$ the exact maxima $a(n)$ are the entries of
+Table~\ref{values}.
+\end{theorem}
+
+\begin{table}[h]
+\caption{Maximum numbers of full rows, in order within each range.}\label{values}
+\centering
+\begin{tabular}{r*{10}{r}}
+\toprule
+$n$ & \multicolumn{10}{c}{$a(n)$}\\
+\midrule
+1--10  &1&2&4&5&7&8&12&12&16&15\\
+11--20 &20&24&26&25&30&29&35&33&40&40\\
+21--30 &47&46&61&51&73&56&63&61&71&71\\
+31--40 &82&82&90&83&96&95&108&99&108&111\\
+41--50 &127&102&146&144&130&150&150&161&144&160\\
+51--60 &175&173&186&162&183&179&200&182&202&197\\
+61 &226&&&&&&&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The strip model allows a square to rest on several others. For example,
+in width 7 a full-width square supports a 4 and a 3. Put a 1 and a 2,
+in that order from left to right, on the 3. The 4 and the 1 now have
+a common top at height 11. Put a 5 on them to obtain column heights
+$16,16,16,16,16,12,12$. The issue in proving $a(7)=12$ is to rule out
+every stack of score at least 13.
+
+\section{Reduction to a valley}
+All heights are integers. Even if horizontal shifts are allowed to be
+real, a score of at least $m$ can be obtained with integral coordinates
+whenever it is attainable. Indeed, discard the squares whose bases
+lie at height $m$ or higher. They cannot support a retained square.
+Every remaining square meets a full horizontal row through its interior.
+A line halfway up that row partitions the strip into intervals of integral
+length starting at zero. This puts both sides of the square at integral
+horizontal positions.
+
+We may also start with the square of side $n$. If absent, we can insert
+it at the bottom. If it appeared later, the skyline immediately before
+it was level throughout. Start with that square and replay the preceding
+moves $n$ units higher. The skyline and set of used sides agree with
+those immediately after the original full-width move, so all subsequent
+moves remain legal.
+
+Fix a target $H$. A run is a maximal consecutive set of columns of
+one height. Let $y$ be the height of a run of width $w$, and let $L,R$
+be the heights immediately to the left and right. Use $+\infty$ at a
+strip boundary. Set
+\[
+   u=\min\{H,L,R\}.
+\]
+Call the run a valley if $y<u$. Whenever the score is below $H$, a run
+of globally least height is a valley.
+
+\begin{lemma}\label{isolate}
+Suppose the current stack can be completed to score at least $H$.
+For every valley, with $\epsilon=1$ if side $w$ has already been used
+and $\epsilon=0$ otherwise, we have
+\begin{equation}\label{cut}
+       u-y+\epsilon w \le a(w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep only the future moves that touch the valley and have base below
+$u$. Each lies within the valley, since an adjacent column outside it
+already reaches height $u$ or higher. Earlier moves meeting the base
+of a retained square must themselves start below $u$ and touch the
+valley. Thus the retained moves are legal in an empty strip of width
+$w$ after translation down by $y$. They cover every row through height
+$u-y$. If $\epsilon=1$, none of them uses side $w$, so we can put an
+additional square of that side underneath the translated stack.
+\end{proof}
+
+For instance, the table for smaller widths gives $a(4)=5$. A valley
+of width 4 whose side length has been used can rise by at most one
+complete row in isolation. If both walls stand two units higher,
+a target two units above the valley floor is already impossible.
+
+\begin{lemma}\label{edge}
+Choose any valley. If a completion to $H$ exists, one exists whose next
+square starts at the valley's left edge and has side at most $w$.
+\end{lemma}
+\begin{proof}
+Look at the first future square to raise the leftmost column of the
+valley. Its base is at height $y$, so it cannot cross either wall.
+It must start at the left edge. All columns in its footprint were
+already at height $y$. Hence every intervening move misses the
+footprint. Moving this square ahead of them leaves all supports intact.
+\end{proof}
+
+\section{Computing the maxima}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Process the widths in increasing order. For a fixed width start with the
+full-width square and record the best score $B$ seen so far. Every time
+we enter a state, first update $B$ using that state's score. We then
+seek a completion to $H=B+1$. Test~\eqref{cut} for all valleys of
+width $w<n$, using the maxima already computed. If any test fails,
+return. Otherwise choose a narrowest valley, breaking ties to the left.
+By Lemma~\ref{edge} we need only place one unused square at its left
+edge. Try each such square and recurse.
+
+The record always comes from a legal placement. For the converse,
+suppose some attainable score $M$ is higher than the final record.
+The initial state admits a completion to $M$ by full-width
+normalization. At any visited state admitting such a completion, none
+of the tests can fail since $B+1\le M$. The chosen valley also remains
+a valley for target $M$, so Lemma~\ref{edge} gives a child admitting
+a completion to $M$. This cannot continue indefinitely since every move
+consumes a new side length. We conclude that the final record is exact.
+This reasoning starts at width one, where no smaller width is consulted.
+
+The program below implements the recursion. The arrays are initially
+zero. The actual columns are numbered from 1 to $n$, and no height can
+exceed $1+\cdots+61=1891$, so 2000 serves for both boundary walls.
+After updating the record there is always a valley, since a lowest run
+has height at most the record. Thus the chosen index \texttt{x} and
+width \texttt{w} are set before branching. The recursive call restores
+all modified columns and flags before the next child is considered.
+The record and the cumulative count of visits persist.
+
+The three output columns give the width, the maximum and the cumulative
+number of visited states. The middle column yields Table~\ref{values}.
+The cumulative counts after widths 10, 30, 50 and 61 are respectively
+277, 127\,982, 14\,059\,406 and 141\,099\,887.
+\end{proof}
+
+\begingroup
+\fontsize{8.5}{9.45}\selectfont
+\begin{verbatim}
+#include <algorithm>
+#include <iostream>
+using namespace std;
+
+int n, a[62], h[63];
+bool used[62];
+long long nodes;
+
+void visit() {
+    ++nodes;
+    a[n] = max(a[n], *min_element(h+1, h+n+1));
+    int x = 0, w = n+1;
+    for (int i=1, j; i<=n; i=j) {
+        int y = h[i];
+        for (j=i+1; h[j]==y; ++j) {}
+        int t = min({h[i-1], h[j], a[n]+1});
+        if (y >= t) continue;
+        int v = j-i;
+        if (v<n && t-y+(used[v] ? v : 0)>a[v]) return;
+        if (v<w) { x=i; w=v; }
+    }
+    int y = h[x];
+    for (int s=w; s>=1; --s) if (!used[s]) {
+        used[s] = true;
+        fill(h+x, h+x+s, y+s);
+        visit();
+        fill(h+x, h+x+s, y);
+        used[s] = false;
+    }
+}
+
+int main() {
+    for (n=1; n<=61; ++n) {
+        h[0] = h[n+1] = 2000;
+        fill(h+1, h+n+1, n);
+        used[n] = true;
+        visit();
+        used[n] = false;
+        cout << n << ' ' << a[n] << ' ' << nodes << '\n';
+    }
+}
+\end{verbatim}
+\endgroup
+
+
+\section*{A maximizing stack at width 61}
+Figure~\ref{stack} gives an explicit lower bound for the largest width
+considered. Write $(x,s)$ for placing side $s$ with its left edge $x$
+units from the wall. Read the following moves from left to right, one
+line at a time.
+\[
+\begin{array}{rrrrrr}
+(0,61)&(0,34)&(34,27)&(34,7)&(41,20)&(0,28)\\
+(28,13)&(28,12)&(40,21)&(28,3)&(31,9)&(0,31)\\
+(31,30)&(0,26)&(26,5)&(26,35)&(0,16)&(16,10)\\
+(16,6)&(22,4)&(22,39)&(0,22)&(0,14)&(14,8)
+\end{array}
+\]
+The final heights are 232, 226 and 233 on successive intervals of
+lengths 14, 8 and 39. The middle interval determines the score.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1.63pt}
+\begin{picture}(256,61)
+\linethickness{0.4pt}
+\put(0,0){\framebox(61,61){\scriptsize 61}}
+\put(61,0){\framebox(34,34){\scriptsize 34}}
+\put(61,34){\framebox(27,27){\scriptsize 27}}
+\put(88,34){\framebox(7,7){\tiny 7}}
+\put(88,41){\framebox(20,20){\scriptsize 20}}
+\put(95,0){\framebox(28,28){\scriptsize 28}}
+\put(95,28){\framebox(13,13){\scriptsize 13}}
+\put(108,28){\framebox(12,12){\scriptsize 12}}
+\put(108,40){\framebox(21,21){\scriptsize 21}}
+\put(120,28){\framebox(3,3){\fontsize{5}{5}\selectfont 3}}
+\put(120,31){\framebox(9,9){\scriptsize 9}}
+\put(123,0){\framebox(31,31){\scriptsize 31}}
+\put(129,31){\framebox(30,30){\scriptsize 30}}
+\put(154,0){\framebox(26,26){\scriptsize 26}}
+\put(154,26){\framebox(5,5){\tiny 5}}
+\put(159,26){\framebox(35,35){\scriptsize 35}}
+\put(180,0){\framebox(16,16){\scriptsize 16}}
+\put(180,16){\framebox(10,10){\scriptsize 10}}
+\put(190,16){\framebox(6,6){\tiny 6}}
+\put(190,22){\framebox(4,4){\fontsize{5}{5}\selectfont 4}}
+\put(194,22){\framebox(39,39){\scriptsize 39}}
+\put(196,0){\framebox(22,22){\scriptsize 22}}
+\put(218,0){\framebox(14,14){\scriptsize 14}}
+\put(218,14){\framebox(8,8){\scriptsize 8}}
+\put(243,18){\vector(-1,0){16}}
+\put(245,18){\makebox(0,0)[l]{\scriptsize 226}}
+\end{picture}
+\caption{The stack shown with the floor on the left. The numbers in
+the squares give their side lengths. The arrow marks the end of the
+last complete row.}\label{stack}
+\end{figure}
+
+\section*{Independent checks}
+For each width we also recorded one maximizing sequence of moves.
+Replaying the 872 moves of these 61 sequences with a bit mask per row
+checks each base against the highest occupied row under its footprint.
+The whole footprint must be present in that row. This checks the lower
+bounds without searching.
+
+For the upper bounds a second implementation uses runs instead of
+individual columns and seeks one more than the tabulated value. It
+branches at the right edge of a rightmost narrowest valley, in increasing
+order of side. Reflection gives the right-edge version of Lemma~\ref{edge}.
+This search exhausted 140\,937\,071 states without finding a higher stack.
+The different count is expected because the target is fixed throughout
+each search. The answer concerns only the widths in Table~\ref{values}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+A.~Beaulieu, \emph{OEIS A350417}, 2021, revision 24,
+November 17, 2022, with a correction, further terms and a construction
+by P.~von Br\"omssen. \url{https://oeis.org/A350417}.
+\bibitem{lts}
+Left to Solve, \emph{A350417}, problem statement,
+accessed December 25, 2026. \url{https://lefttosolve.com/p/oeis-a350417}.
+\end{thebibliography}
+\end{document}

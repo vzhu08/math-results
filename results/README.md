@@ -36,6 +36,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Distinct squares in a strip](square-stacks/README.md) | Certifies all 61 geometric maxima in OEIS A350417. | [Paper](square-stacks/paper.pdf) · [Exact checks](square-stacks/README.md#verification) | [Known in part](../PRIOR-WORK.md#distinct-square-stacking-maxima) |
 | [Large openings in Catch-Up](catch-up/README.md) | Taking one prevents a loss against the largest ⌊(N − 2)/√5⌋ opening choices. The third-largest case holds for all N ≥ 6. The full draw conjecture stays open. | [Written proof](catch-up/large-openings.pdf) · [Partial Lean](catch-up/AstraLive/Solution.lean) · [Checks](catch-up/endpoints.py) | [Believed novel](../PRIOR-WORK.md#large-openings-in-catch-up) |
 
 ## Coding theory

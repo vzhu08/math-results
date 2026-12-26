@@ -1,5 +1,9 @@
 # Checking the results
 
+## Distinct squares in a strip
+
+The [reproduction commands](results/square-stacks/README.md#verification) run the lower witness checker and the C++ exhaustive upper checker. The [paper](results/square-stacks/paper.pdf) explains the geometric reduction, valley isolation and move ordering.
+
 ## Entropy loss under projected translation
 
 The [Lean package](results/sldg-entropy/lean/README.md) checks the affine loss, the obstruction at every positive degree, and loss under the stated nodal Strang cycle. The separate [rational check](results/sldg-entropy/check.py) gives a tighter interval for the degree-one example.

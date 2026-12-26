@@ -1135,6 +1135,12 @@ We believe the extension to independently chosen folding signs is new. The seven
 
 ## Prior results and corrections
 
+### Distinct-square stacking maxima
+
+**Known in part** · 2026-12-25 · [Finite geometric certification](results/square-stacks/README.md)
+
+[OEIS A350417](https://oeis.org/A350417) records Beaulieu's question and the table corrected and extended by von Brömssen, who also supplied a [width 61 drawing](https://oeis.org/A350417/a350417.svg). The [upstream review](https://github.com/lefttosolve2/open-math-agents/issues/170089) explains that the existing formal exercise indexes a list rather than defining the geometric maximum. The contribution here is a reproducible proof of all 61 rows, with upper pruning and legal lower witnesses. We claim no priority for the values, the first constructions, or any earlier unpublished exhaustive computations.
+
 ### Joint diagonalization by similarity
 
 **Screened** · 2026-12-25 · [Finite-grid approximation and irreducible attainment](results/joint_similarity/README.md)
