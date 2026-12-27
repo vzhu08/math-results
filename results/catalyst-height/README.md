@@ -34,4 +34,4 @@ Set $A=8^m$, $x=2^{1/3}(3/2)^m$, $f=3x-\lfloor3x\rfloor$ and $d=\lceil3x\rceil-3
 
 ## Verification
 
-The [exact evaluator](check_height.py) and [five regression tests](test_height.py) reproduce the finite checks. The integral classification, integer minima, leading constant, second term and algorithm are written results. Independent AI reviewers assessed the written arguments. Vincent Zhu directed the research. OpenAI Codex developed and checked the mathematics, wrote the programs and manuscript, and formalized the stated real lemma.
+The [exact evaluator](check_height.py) and [five regression tests](test_height.py) reproduce the finite checks. [Lean verifies the arithmetic minimum 16](sixteen/README.md) for the first parameter in the integer-frame model. The orbit reduction, remaining integer minima, leading constant, second term and algorithm are written results. Independent AI reviewers assessed the written arguments. Vincent Zhu directed the research. OpenAI Codex developed and checked the mathematics, wrote the programs and manuscript, and formalized the linked statements.
