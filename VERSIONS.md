@@ -1,5 +1,11 @@
 # Versions and citation
 
+- 27 December 2026 · [Placing competing wire networks in arithmetic tensor geometry, version 1](https://github.com/vzhu08/math-results/blob/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/wire-placement/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/wire-placement/paper.tex) · [Current note](results/wire-placement/README.md).
+
+- 27 December 2026 · [Suzuki explicit-action Lean supplement](https://github.com/vzhu08/math-results/tree/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/suzuki-transversals/lean).
+
+- 27 December 2026 · [Conditional weighted roundoff Lean supplement](https://github.com/vzhu08/math-results/tree/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/dyadic-roundoff/weighted).
+
 - 27 December 2026 · [Three-universal transversals for Suzuki groups, version 1](https://github.com/vzhu08/math-results/blob/ffc320383f4c9ce39e48c3c283e721a9d325cd86/results/suzuki-transversals/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/ffc320383f4c9ce39e48c3c283e721a9d325cd86/results/suzuki-transversals/paper.tex) · [Current note](results/suzuki-transversals/README.md).
 
 - 27 December 2026 · [Minimum spanning tree costs under connectivity conditioning, version 1](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/rwg-mst/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/rwg-mst/paper.tex) · [Current note](results/rwg-mst/README.md).
