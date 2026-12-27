@@ -1,0 +1,489 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.2in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Z}{\mathcal Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[A direct constant-term evaluation]{A direct constant-term evaluation of the\\
+Andrews--Mills--Robbins--Rumsey numbers}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the
+argument, wrote the checks and drafted the paper. Separate Codex reviewers
+checked the proofs and performed independent computations.}
+\date{December 27, 2026}
+\begin{abstract}
+We give a direct proof of the first of Zeilberger's two constant-term
+problems in the formulation of Xin. We first prove an identity for
+coefficients of alternating polynomials multiplied by triangular products.
+It applies with arbitrary polynomial weights. We then evaluate a
+deformation of Fonseca and Zinn-Justin by polynomial remainders and
+interpolation. Pair specializations imply the cubic relation of Stroganov,
+and a binomial convolution supplies the normalization. The proof uses
+neither a determinant evaluation nor an enumeration theorem. We also
+evaluate the expression with the exponent as printed in the author's
+original text.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Let $\CT$ extract the coefficient of degree zero in each variable.
+Write
+\[
+ F(x)=\prod_{i=1}^n\frac{1}{1-x_i}
+       \prod_{1\le i<j\le n}\frac{1}{1-x_ix_j},
+ \qquad \Delta(x)=\prod_{i<j}(x_j-x_i).
+\]
+All factors of $F$ are expanded at the origin. For nonnegative integers
+$a_1,\ldots,a_n$ put
+\[
+ C_n(a)=\CT\; F(x)\prod_{i<j}(1-x_i/x_j)
+                          \prod_{i=1}^n(1+x_i^{-1})^{a_i}.
+\]
+
+\begin{theorem}\label{main}
+For every $n\ge0$,
+\begin{equation}\label{product}
+ C_n\big((i-1)_{i=1}^n\big)=B_n,\qquad
+ B_n=\prod_{i=0}^{n-1}\frac{(3i+1)!}{(n+i)!}.
+\end{equation}
+The opposite choice gives $C_n\big((n-i)_{i=1}^n\big)=1$.
+\end{theorem}
+
+Zeilberger~\cite{Ze} requested a direct constant-term proof independent
+of Andrews's enumeration of totally symmetric self-complementary plane
+partitions. His accompanying note distinguishes the requested method
+from Krattenthaler's determinant evaluations~\cite{Kr}. The opening
+display for $C$ in the author's online text uses $n-i$. The final
+display of its Section~3 has the power $m+r-1$, which at $m=0$
+gives $r-1$. Formula~\eqref{product} follows Xin's Identity~1
+\cite{Xin}, where the direct proof given in that paper concerns
+Identity~2. The distinction already matters for $B_2=2$.
+
+For the printed power, the expression is
+\[
+ \CT\; \Delta(x) F(x) \prod_i x_i^{1-n}(1+x_i)^{n-i}.
+\]
+Choose terms $x_i^{e_i}$ from the binomials. If $e_i=e_j$ for $i\ne j$,
+interchanging the two variables negates that term's constant term.
+The bounds $0\le e_i\le n-i$ therefore force $e_i=n-i$, starting from
+$i=n$ and moving to the left. Total degree now forces the constant
+term of $F$. What remains is $\CT\prod_{i<j}(1-x_i/x_j)=1$, by
+taking the variables in increasing order. This proves the second assertion.
+
+We write $C_n$ for the left side of~\eqref{product}. The rest of the
+proof is self-contained. The coefficient conversion in Section~2
+includes an identity of Di Francesco and Zinn-Justin proved by
+Zeilberger~\cite{ZDF}, in the form recorded by Fischer~\cite[Theorem~15]{Fi}.
+We use the deformation and adjacent specialization of Fonseca and
+Zinn-Justin~\cite[(4.6)--(4.8)]{FZJ}. We derive the symmetry and the
+missing powers directly from this coefficient expression. In particular
+we do not identify the deformation with a partition function or use
+a formula for a Schur polynomial. The missing powers and the
+interpolation at a multiple zero correspond to the Fourier argument
+of Stroganov~\cite[(10)--(14), (21)--(23)]{St}. Our final step compares
+a single value with a leading Taylor coefficient.
+
+\section{An alternating coefficient identity}
+
+The following theorem uses indices starting at zero.
+
+\begin{theorem}\label{tri}
+Let $r,d,s$ be integers with $r\ge0$ and $0\le s<d$. Let $A$ be an
+alternating polynomial in $y_0,\ldots,y_{r-1}$ over $\mathbb Q$. For polynomials
+$p,w\in\mathbb Q[t]$ and scalars $c_j\in\mathbb Q$ put
+\[
+ a_j=p(y_j),\qquad b_j=y_j^d,\qquad u_j=w(y_j),\qquad
+ V_j=u_j a_j,\qquad e_j=s+dj.
+\]
+Writing $[y^e]$ for the coefficient of $\prod_j y_j^{e_j}$, we have
+\begin{equation}\label{tri-eq}
+ [y^e]\, A\prod_{j=0}^{r-1}
+ \left((1-b_j u_j)\prod_{i<j}(a_j-b_j V_i)\right)
+ =
+ [y^e]\, A\prod_{j=0}^{r-1}(a_j-c_j b_j)^j.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On either side we will replace the factor indexed by $j$ by $a_j^j$
+in increasing order. At this step the previous factors are
+$\prod_{i<j}a_i^i$. Each later factor is symmetric in the variables
+with indices $0,\ldots,j$.
+
+Let $E_k$ be the $k$th elementary symmetric polynomial of
+$V_0,\ldots,V_j$. On the left the factor in question is
+\begin{equation}\label{expand}
+ \sum_{k=0}^j(-1)^k E_k b_j^k a_j^{j-k}
+       +(-1)^{j+1} b_j^{j+1}u_j\prod_{i<j} V_i .
+\end{equation}
+Indeed, choose the negative term from a subset of the $j+1$ factors.
+When this subset has size $k\le j$ and includes $j$, one remaining
+$a_j$ combines with $u_j$ to give $V_j$. Choosing the full subset
+gives the last term in~\eqref{expand}. That term has $y_j$-degree
+at least $d(j+1)>e_j$ in every monomial.
+
+For $1\le k\le j$, removing $b_j^k$ lowers the requested exponent of
+$y_j$ to $s+d(j-k)$, the exponent requested of $y_{j-k}$. Interchanging
+these two variables preserves $E_k$ and interchanges two factors with
+equal powers $j-k$. Only $A$ changes sign. This coefficient is therefore
+zero. The term $k=0$ gives the required replacement. On the right,
+the binomial expansion works in exactly the same way, with
+$\binom jk c_j^k$ in place of $E_k$ and no last term. Both sides
+reduce to $[y^e]A\prod_j a_j^j$.
+\end{proof}
+
+The identity holds for alternating formal power series by truncating
+$A$ by total degree at $\sum e_i$. The strict inequality $s<d$ is
+necessary in general. For $r=1$, $s=d>0$ and $A=w=1$, the two
+coefficients are $-1$ and $0$.
+
+\begin{lemma}\label{bridge}
+In the original indexing,
+\begin{equation}\label{G}
+ C_n=G_n:=
+ \Big[\prod_{i=1}^n u_i^{2i-2}\Big]
+ \prod_i(1+u_i)\prod_{i<j}(u_j-u_i)(1+u_j+u_i u_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $n\ge1$. Clearing monomial denominators gives
+\[
+ C_n=\CT\;
+ \frac{\Delta(x)\prod_i (1+x_i)^i x_i^{2-2i}}
+      {\prod_{i\le j}(1-x_i x_j)}.
+\]
+The first variable occurs with nonnegative powers only. Set it to
+zero and rename the remaining variables $y_1,\ldots,y_{n-1}$. With
+$A=\Delta(y)\prod_i(1+y_i)^2/\prod_{i\le j}(1-y_i y_j)$, this gives
+\[
+ C_n=\Big[\prod_{j=1}^{n-1}y_j^{2j-1}\Big] A\prod_{j=1}^{n-1}(1+y_j)^{j-1}.
+\]
+Apply Theorem~\ref{tri} with $r=n-1$, $d=2$, $s=1$,
+$p(t)=1+t+t^2$, $w=1$ and $c_j=1$, shifting the indices by one.
+We have
+\[
+ p(y_j)-y_j^2 p(y_i)=(1-y_i y_j)(1+y_j+y_i y_j).
+\]
+The factors $1-y_j^2$ and $1-y_i y_j$ cancel the denominator of $A$.
+The resulting coefficient is precisely the right side of~\eqref{G}
+after setting $u_1=0$ and removing $\prod_{j=2}^n u_j$. The case $n=0$
+has only empty products.
+\end{proof}
+
+More generally, taking $p(t)=1+\tau t+t^2$ and replacing
+$\prod_i(1+y_i)^2$ in $A$ by any symmetric series gives the weighted
+identity of~\cite[Theorem~15]{Fi}. A formal parameter $\tau$ is allowed
+by polynomial interpolation after truncation.
+
+\section{The deformation as a coefficient}
+
+Fix $q^2+q+1=0$ over $\mathbb Q$, put $h(a,b)=qa-q^2 b$, and let
+$N=\binom n2$. For indeterminates $z_1,\ldots,z_{2n}$ and $1\le\ell\le n$ define
+\[
+ s_\ell=2\ell-1,\qquad D_\ell(w)=\prod_{i\le s_\ell}(w-z_i).
+\]
+Let $R_\ell f$ be the coefficient of $w_\ell^{s_\ell-1}$ in the remainder
+of $f$ modulo $D_\ell(w_\ell)$, computed over the rational function
+field in the other variables. We only use denominators invertible
+in this quotient. In particular the inverse of $w-a$ modulo $D(w)$ is
+\[
+ \frac{D(a)-D(w)}{(w-a)D(a)}.
+\]
+At distinct nodes the interpolation formula reads
+\begin{equation}\label{lagrange}
+ R_\ell f=\sum_{k\le s_\ell}
+ \frac{f|_{w_\ell=z_k}}
+      {\prod_{i\le s_\ell,\ i\ne k}(z_k-z_i)} .
+\end{equation}
+Indeed the polynomial interpolant is the remainder, and the reciprocals
+in~\eqref{lagrange} are the leading coefficients of its cardinal
+polynomials. At $z_i=1$ for all $i$, the remainder prescription instead
+gives $R_\ell f=[v^{s_\ell-1}] f|_{w_\ell=1+v}$ whenever the denominators
+are regular there.
+
+Use the following algebraic form of~\cite[(4.6)]{FZJ},
+\begin{align}
+ \Z_n(z)={}&(-1)^N\prod_{i<j} h(z_i,z_j)
+ \left(\prod_{\ell=1}^n R_\ell\right)
+ \left[
+  \prod_{\ell=1}^n\frac{h(z_{s_\ell},w_\ell)}
+                       {\prod_{i\ge s_\ell}h(w_\ell,z_i)}
+  \right.\notag\\[-2pt]
+ &\hspace{41mm}\left.
+  {}\cdot\prod_{\ell<m}(w_m-w_\ell)h(w_\ell,w_m)
+ \right].\label{deform}
+\end{align}
+The different $R_\ell$ commute here since the denominators separate.
+In particular $\Z_0=\Z_1=1$.
+
+\begin{lemma}\label{poly}
+The function $\Z_n$ for $n\ge1$ is polynomial of degree at most $n-1$
+in each variable. For $i<j<k$ it vanishes at
+\begin{equation}\label{wheel}
+ z_i=x,\qquad z_j=q^2x,\qquad z_k=qx.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The remainder description allows poles only along $h(z_a,z_b)=0$,
+including $h(z_a,z_a)=(q-q^2)z_a$. Indeed
+$h(w,z_b)=q(w-qz_b)$, so the inverse uses only factors of $D_\ell(qz_b)$.
+
+In~\eqref{lagrange} the selected indices $k_\ell\le s_\ell$ are
+distinct in every nonzero term, by the differences $w_m-w_\ell$.
+After substitution, $h(z_{k_\ell},z_i)$ in a denominator cancels
+its copy in the outer product if $k_\ell<i$. In the remaining case
+$k_\ell=i=s_\ell$ it cancels the numerator $h(z_{s_\ell},w_\ell)$.
+Distinctness prevents double use of an outer factor. This description
+allows poles only along differences $z_a-z_b$ with $a\ne b$.
+The two lists have no common irreducible polynomial. This proves
+polynomiality without taking limits at colliding nodes.
+
+To bound the degree in $z_t$, count numerator degree minus denominator
+degree in each nonzero term before cancellation. If $t$ is unselected,
+the outer product contributes $2n-1$, the one-variable numerators
+contribute $\mathbf1_{t\ {\rm odd}}$, and the two denominator products
+contribute a total of $n+\mathbf1_{t\ {\rm odd}}$ with negative sign.
+If $t=k_\ell$, omitting its own difference restores one degree.
+The substitution of $z_t$ for $w_\ell$ adds one numerator degree and
+$2(n-1)$ pair degrees. It adds
+$(s_\ell-1)+(2n-s_\ell+1)=2n$ denominator degrees.
+When $t=k_\ell=s_\ell$ this counts $h(z_t,z_t)$ twice both above
+and below, with no effect on the difference. The bound at infinity
+is thus $n-1$ in either case.
+
+At~\eqref{wheel} the outer factors indexed by $(i,j)$ and $(j,k)$
+vanish. To cancel both requires $k_a=i$ and $k_b=j$ with
+$i\le s_a\le j\le s_b\le k$. Then $a<b$ and the pair factor
+$h(w_a,w_b)=h(x,q^2x)$ vanishes. The remaining difference denominators
+are regular for generic $x$ and remaining nodes. Polynomiality extends
+the vanishing to all values.
+\end{proof}
+
+\begin{lemma}\label{hom}
+Put $T_n=\Z_n(1,\ldots,1)$. Then $T_n=3^N G_n$.
+\end{lemma}
+\begin{proof}
+At the unit nodes $D_\ell(q)=(q-1)^{s_\ell}\ne0$. Set $D=q-q^2$ and use
+\[
+ w=1+\frac{D u}{1-qu}=\frac{1-q^2u}{1-qu}.
+\]
+For every series $g$ regular at $1$ and every $s\ge1$,
+\begin{equation}\label{subst}
+ [v^{s-1}]g(1+v)
+   =D^{1-s}[u^{s-1}](1-qu)^{s-2}g(w).
+\end{equation}
+It suffices to check $g(1+v)=v^k$. For $k<s-1$ the right-hand
+polynomial inside the coefficient has degree at most $s-2$. For
+$k>s-1$ its order is too high. Equality at $k=s-1$ follows from
+the constant coefficient of $(1-qu)^{-1}$.
+
+Here $h(w,1)=D/(1-qu)$ and $h(1,w)=D(1+u)/(1-qu)$, so the factor
+for one index in~\eqref{deform}, including the multiplier
+of~\eqref{subst}, becomes
+\[
+ D^{1-2n}(1+u)(1-qu)^{2n-2}.
+\]
+The pair factor is
+\[
+ (w_m-w_\ell)h(w_\ell,w_m)
+ =\frac{D^2(u_m-u_\ell)(1+u_m+u_\ell u_m)}
+             {(1-qu_\ell)^2(1-qu_m)^2}.
+\]
+The powers of $1-qu_\ell$ cancel. The outside product of $h$ supplies
+$D^{n(2n-1)}$, leaving $(-1)^N D^{2N}=3^N$. The coefficient requested
+by~\eqref{subst} in each variable is $s_\ell-1=2\ell-2$, as in~\eqref{G}.
+\end{proof}
+
+\section{Pair specializations and the cubic relation}
+
+\begin{proposition}\label{fusion}
+The polynomial $\Z_n$ is symmetric. For any $i<j$, writing $\widehat z$
+for the list with these two entries removed, we have
+\begin{equation}\label{pair}
+ \Z_n(z)\big|_{z_i=x,\ z_j=q^2x}
+   =\prod_{k\ne i,j}(qx-z_k)\,\Z_{n-1}(\widehat z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+First take $j=i+1$ and write $u=q^2x$. In the expansion
+\eqref{lagrange} the zero $h(x,u)$ must have been canceled. Hence
+$k_\ell=i$ for the unique $\ell$ with $i\le s_\ell\le j$. The index
+$j$ cannot be selected, since it could only occur later and the
+corresponding pair factor would be $h(x,u)=0$.
+
+Set $w_\ell=x$. If $s_\ell=i$, the numerator $h(z_{s_\ell},x)$
+cancels $h(x,x)$. If $s_\ell=j$, it cancels the difference $x-u$,
+since $h(u,x)=x-u$. Thus, after the cancellation of $h(x,u)$, the
+denominator left by this index is
+\[
+ \prod_{k<i}(x-z_k)\prod_{k>j} h(x,z_k).
+\]
+For an earlier variable $w$ the pair factor and the two extra
+denominators give
+\[
+ \frac{(x-w)h(w,x)}{h(w,x)h(w,u)}=-q^2.
+\]
+For a later one the corresponding quotient is
+$\frac{(w-x)h(x,w)}{(w-x)(w-u)}=-q^2$.
+The outside factors involving $z_k$ for $k<i$ give
+\[
+ \frac{h(z_k,x)h(z_k,u)}{x-z_k}=q^2(qx-z_k).
+\]
+For $k>j$ the remaining factor is $h(u,z_k)=q^2(qx-z_k)$.
+After deletion, the earlier cutoffs are unchanged and the later
+cutoffs decrease by two. Thus the remaining choices are exactly
+those in~\eqref{lagrange} for size $n-1$. The total scalar is
+$(-1)^{n-1}(-q^2)^{n-1}(q^2)^{2n-2}=1$, proving~\eqref{pair}
+for adjacent indices.
+
+Now induct on $n$, starting with $\Z_1=1$. Assuming symmetry at size
+$n-1$, induct on $d=j-i$. For $d>1$ subtract the two sides of
+\eqref{pair}, as polynomials of degree at most $2n-2$ in $x$.
+For each $k$ outside $[i,j]$ there is a root at $x=q^2z_k$ by
+\eqref{wheel}, in either order of the three indices. For $i<k<j$
+there are two roots. When $z_k=x$ use~\eqref{pair} for $(k,j)$.
+When $z_k=q^2x$ use it for $(i,k)$. In each case the shorter
+specialization leaves the same multiset of variables, so the smaller
+polynomial has the required value. Over the field of the remaining
+indeterminates these roots are distinct. Their number is
+\[
+ (2n-d-1)+2(d-1)=2n+d-3>2n-2.
+\]
+This proves~\eqref{pair} for every pair.
+
+Finally, compare $\Z_n$ before and after swapping two adjacent
+entries. Choose an index $t$ outside them and regard both expressions
+as polynomials in $z_t$. For each other entry $z_k$, set
+$z_t=qz_k$ if $t<k$, or $z_t=q^2z_k$ if $k<t$. Its position relative
+to $t$ is the same after the swap. Formula~\eqref{pair} and symmetry
+at size $n-1$ give equality at all $2n-1$ such points. The degree bound
+$n-1$ proves symmetry.
+\end{proof}
+
+Symmetry by interpolation also occurs in Aval's argument for square
+ice~\cite{Av}. Here the order of the nodes in the remainder operators
+initially gives only the adjacent specializations.
+
+\begin{lemma}\label{modes}
+For $n\ge1$ let $X$ be a list of $2n-1$ indeterminates. In the polynomial
+\[
+ H(t)=\Z_n(t,X)\prod_{x\in X}(t-x)
+\]
+all powers congruent to $2$ modulo $3$ have zero coefficient.
+\end{lemma}
+\begin{proof}
+For $x\in X$, we have $H(x)=0$. By Proposition~\ref{fusion},
+\[
+ H(qx)=(q-1)x\prod_{z\in X\setminus\{x\}}(qx-z)(q^2x-z)
+                 \,\Z_{n-1}(X\setminus\{x\}).
+\]
+For $H(q^2x)$ only $q-1$ changes, to $q^2-1$. As
+$q(q-1)+q^2(q^2-1)=0$, the polynomial
+\[
+ H(t)+qH(qt)+q^2 H(q^2t)
+\]
+vanishes at $x$ and hence at $qx$ and $q^2x$. These $3(2n-1)$
+roots outnumber its degree bound $3n-2$. The coefficient of $t^k$
+in this zero polynomial is three times that in $H$ when
+$k\equiv2\pmod3$.
+\end{proof}
+
+\section{The homogeneous value}
+
+\begin{proof}[Proof of~\eqref{product}]
+Set $m=n-1\ge0$ and specialize $X$ to all ones in Lemma~\ref{modes}.
+Now $H(t)=(t-1)^{2m+1}\Z_n(t,1,\ldots,1)$ has support contained in
+\[
+ E=\{3i,3i+1:0\le i\le m\}.
+\]
+Write $W_r=\big(\prod_{s\in E\setminus\{r\}}(r-s)\big)^{-1}$. We claim
+\begin{equation}\label{mom}
+ [t^r]H(t)=(2m+1)!\,T_n W_r\qquad(r\in E).
+\end{equation}
+Indeed the linear functional $f\mapsto\sum_{r\in E}([t^r]H) f(r)$,
+applied to the falling factorial of degree $k$, is $H^{(k)}(1)$.
+This is zero through degree $2m$ and equals $(2m+1)!\,T_n$ at degree
+$2m+1$. Hence on polynomials of degree at most $2m+1$ the functional
+is that scalar times the top coefficient. Apply it to
+$W_r\prod_{s\in E\setminus\{r\}}(t-s)$ to obtain~\eqref{mom}.
+
+Put $S=\sum_{i=0}^m W_{3i}$. With $(a)_j=a(a+1)\cdots(a+j-1)$,
+direct multiplication gives
+\[
+ W_{3i}=\frac{-1}{3^{2m} i!(m-i)!(2/3)_i(4/3)_{m-i}}.
+\]
+Therefore
+\[
+ -3^{2m}(2/3)_m(4/3)_m S
+  =\sum_{i=0}^m\binom{m-1/3}{m-i}\binom{m+1/3}{i}
+  =\binom{2m}{m}.
+\]
+The convolution holds for arbitrary upper arguments by polynomial
+continuation from nonnegative integers. As
+$(3m+1)!=3^{3m}m!(2/3)_m(4/3)_m$, we get
+\[
+ S=-\frac{3^m(2m)!}{(3m+1)!\,m!}.
+\]
+
+Since $H(1)=0$, the two classes in $E$ contribute opposite sums there. Thus
+\eqref{mom} gives $H(q^2)=(2m+1)!\,T_n(1-q^2)S$. On the other hand,
+pairing $q^2$ with one of the unit entries in~\eqref{pair} gives
+\[
+ H(q^2)=(q^2-1)^{2m+1}(q-1)^{2m}T_{n-1}
+        =(q^2-1)3^{2m}T_{n-1}.
+\]
+Consequently
+\[
+ T_n=3^m\frac{(3m+1)!\,m!}{(2m+1)!\,(2m)!}\,T_{n-1}.
+\]
+By Lemmas~\ref{bridge} and~\ref{hom}, $T_n=3^{\binom n2}C_n$.
+Removing the factor $3^m$ leaves precisely $B_n/B_{n-1}$.
+Since $C_0=B_0=1$, the result follows.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Av} J.-C.~Aval,
+\href{https://arxiv.org/abs/0903.0777}{\emph{On the symmetry of the
+partition function of some square ice models}}, arXiv:0903.0777.
+\bibitem{Fi} I.~Fischer,
+\href{https://arxiv.org/abs/1804.07054}{\emph{Constant term formulas for
+refined enumerations of Gog and Magog trapezoids}}, arXiv:1804.07054.
+\bibitem{FZJ} T.~Fonseca and P.~Zinn-Justin,
+\href{https://arxiv.org/abs/0803.1595}{\emph{On the doubly refined
+enumeration of alternating sign matrices and totally symmetric
+self-complementary plane partitions}}, arXiv:0803.1595.
+\bibitem{Kr} C.~Krattenthaler,
+\href{https://doi.org/10.37236/1312}{\emph{Determinant identities and
+a generalization of the number of totally symmetric self-complementary
+plane partitions}}, Electron. J. Combin. \textbf{4} (1997), R27.
+\bibitem{St} Yu.~G.~Stroganov,
+\href{https://arxiv.org/abs/math-ph/0204042}{\emph{A new way to deal
+with Izergin--Korepin determinant at root of unity}},
+arXiv:math-ph/0204042.
+\bibitem{Xin} G.~Xin,
+\href{https://arxiv.org/abs/1106.4870}{\emph{On Zeilberger's constant
+term for Andrews' TSSCPP theorem}}, arXiv:1106.4870.
+\bibitem{Ze} D.~Zeilberger,
+\href{https://doi.org/10.1016/0097-3165(94)90047-7}{\emph{A constant
+term identity featuring the ubiquitous (and mysterious)
+Andrews--Mills--Robbins--Rumsey numbers $1,2,7,42,429,\ldots$}},
+J. Combin. Theory Ser. A \textbf{66} (1994), 17--27.
+See the \href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/amrr.html}{author's note}
+and \href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimTeX/amrr.tex}{online text},
+accessed December 27, 2026.
+\bibitem{ZDF} D.~Zeilberger,
+\href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/diFrancesco.pdf}{\emph{Proof
+of a conjecture of Philippe Di Francesco and Paul Zinn-Justin related to the
+qKZ equation and to Dave Robbins' two favorite combinatorial objects}},
+March 27, 2007.
+\end{thebibliography}
+\end{document}

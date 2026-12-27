@@ -426,3 +426,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Least locally admissible multiplier](results/erdos-695/README.md#least-locally-admissible-multiplier) | [Written proof](results/erdos-695/localseed.pdf) and [examples](results/erdos-695/local.py). | [Believed novel](PRIOR-WORK.md#695-least-admissible-jump) |
 | [Many admissible jumps in one word](results/erdos-695/README.md#many-admissible-jumps-in-one-word) | [Written proof](results/erdos-695/localseed.pdf). | [Believed novel](PRIOR-WORK.md#695-multiple-admissible-jumps) |
 | [Rough integer chains with recurrent prime blocks](results/erdos-695/README.md#rough-integer-chains-with-recurrent-prime-blocks) | [Written proof](results/erdos-695/localseed.pdf). | [Believed novel](PRIOR-WORK.md#695-rough-chain-example) |
+
+## [A direct evaluation of the AMRR constant term](results/amrr-constant-term/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Literal reversed exponents](results/amrr-constant-term/README.md#literal-reversed-exponents) | [Lean](results/amrr-constant-term/lean/README.md) verifies the literal online display has constant term 1. | [Screened](PRIOR-WORK.md#the-literal-amrr-exponents) |
+| [Triangular coefficient identity](results/amrr-constant-term/README.md#triangular-coefficient-identity) | [Lean](results/amrr-constant-term/straightening/README.md) verifies the rational polynomial lemma. [Paper](results/amrr-constant-term/paper.pdf). | [Believed novel](PRIOR-WORK.md#triangular-coefficient-extraction-for-alternating-polynomials) |

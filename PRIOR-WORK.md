@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### A direct AMRR constant-term evaluation
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/amrr-constant-term/README.md)
+
+[Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/amrr.html) asks for a direct constant-term proof. [Xin, Identity 1](https://arxiv.org/abs/1106.4870) identifies the intended exponent. [Fonseca and Zinn-Justin, equations 4.6–4.8](https://arxiv.org/abs/0803.1595) use the deformation, and [Stroganov](https://arxiv.org/abs/math-ph/0204042) uses Fourier support and interpolation. The product is known. The claimed addition is the direct chain of coefficient arguments without determinant evaluation or using the enumerative theorem.
+
+### Triangular coefficient extraction for alternating polynomials
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/amrr-constant-term/README.md#triangular-coefficient-identity)
+
+[Fischer, Theorem 15](https://arxiv.org/abs/1804.07054) and [Zeilberger's weighted conversion](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/diFrancesco.pdf) give special weight choices. Theorem 2 treats arbitrary rational polynomial weights, spacing and offsets below the spacing, and a separate scalar per column.
+
 ### 695 interior multiplier restriction
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md)
 
@@ -1370,6 +1380,11 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### The literal AMRR exponents
+**Screened** · 2026-12-27 · [Result](results/amrr-constant-term/README.md#literal-reversed-exponents)
+
+[The online AMRR display](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/amrr.html) prints the reversed exponent in its initial formula. [Xin, Identity 1](https://arxiv.org/abs/1106.4870) gives the increasing exponent of the intended product. Lean checks that the literal reversed-exponent value is 1.
 
 ### A local four-cubes identity
 **Screened** · 2026-12-27 · [Result](results/p-adic-four-cubes/README.md)
