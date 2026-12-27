@@ -1371,6 +1371,11 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### A local four-cubes identity
+**Screened** · 2026-12-27 · [Result](results/p-adic-four-cubes/README.md)
+
+[Chris](https://mathoverflow.net/questions/446494) asks about rational-coefficient integer-valued polynomials and gives a low-degree argument. [The earlier notes](https://lefttosolve.com/p/mo-446494/agent.txt) credit Harry-Jing for iterated coordinates and osvo for sign patterns. [Osvo's accompanying calculation](https://github.com/osvo/open-math-agents/tree/a39de5784e059d69b8025f1079d4db073a30990d/research/mo-446494) gives a bounded-degree exclusion in that investigation. Here weighted coordinates and a finite certificate give a degree-117 lift over the 3-adic field. The rational question and priority remain open here.
+
 ### Pooled crossing ceiling for Walsh layouts
 **Screened** · 2026-12-27 · [Result](results/walsh-width/README.md#pooled-crossing-ceiling)
 
