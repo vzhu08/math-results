@@ -1244,6 +1244,12 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Three-universal transversals for Suzuki groups
+
+**Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/suzuki-transversals/README.md)
+
+[Araújo and Cameron, Problem 2](https://arxiv.org/abs/1204.2195v2) ask for the Suzuki family. [Araújo et al., Proposition 6.1](https://boa.unimib.it/retrieve/3ab465da-f47c-4802-ac06-20081e2b894c/Spiga-2021-J%20Algebra-preprint.pdf) record Sz(8) and list further Suzuki groups as candidates. [Cameron's December 2025 lecture](https://cameroncounts.github.io/web/talks/25/uwgtc.pdf) credits Spiga for the small-case proof and Soicher for computations at q = 8 and 32. The coordinate action is from [Van Maldeghem, Section 2](https://cage.ugent.be/~hvm/artikels/163.pdf). [Breuillard, Green and Tao](https://arxiv.org/abs/1005.0782) build expanders on the full finite simple groups, while the proof here bounds an orbital graph in each triple link on q squared vertices. The 27 December comparison found no earlier uniform proof. We believe the full family result is new, subject to further evidence.
+
 ### Minimum spanning tree costs under connectivity conditioning
 
 **Screened** · 2026-12-27 · [Result](results/rwg-mst/README.md)

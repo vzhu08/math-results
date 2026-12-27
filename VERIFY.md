@@ -1,5 +1,9 @@
 # Checking the results
 
+## Three-universal transversals for Suzuki groups
+
+The [written proof](results/suzuki-transversals/paper.pdf) gives the uniform result. The [finite checks](results/suzuki-transversals/check.py) test the coordinate model and graph identities at q = 8 and 32. See the [result page](results/suzuki-transversals/README.md) for scope.
+
 ## Minimum spanning tree costs under connectivity conditioning
 
 The [Lean check](results/rwg-mst/lean/README.md) records the exact scope of RwgMst.conditional_mean. See the [paper](results/rwg-mst/paper.pdf) and [result page](results/rwg-mst/README.md) for the whole written argument.
