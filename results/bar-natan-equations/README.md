@@ -12,8 +12,8 @@ In the real analytic setting the paper classifies the solutions by arbitrary sym
 
 ## Formal series and the two-arrow conditions
 
-Over rational formal series the written proof gives the corresponding parameterization. In the restricted two-arrow logarithm the full R4 and twist conditions recover the distinguished branch and give a finite-order cutoff for the determined coefficients. [Bar-Natan's 2012 exact matrix calculation](https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/index.html) uses different coordinates and additional equations. [Prior work](../../PRIOR-WORK.md#formal-series-and-the-restricted-two-arrow-condition)
+[Lean verifies](formal/README.md) the rational formal-series parameterization, the equivalent coordinate conditions and uniqueness under balance. In the restricted two-arrow logarithm the full R4 and twist conditions recover the distinguished branch and give a finite-order cutoff for the determined coefficients. [Bar-Natan's 2012 exact matrix calculation](https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/index.html) uses different coordinates and additional equations. [Prior work](../../PRIOR-WORK.md#formal-series-and-the-restricted-two-arrow-condition)
 
 ## Verification
 
-The [series checks](check.py) reproduce all 132 printed coefficients and check the scalar identities. The [two-arrow checks](arrows.py) test the stated finite-order algebra. Independent AI reviewers examined the written arguments. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the results and formalized the scalar verification in Lean.
+The [series checks](check.py) reproduce all 132 printed coefficients and check the scalar identities. The [two-arrow checks](arrows.py) test the stated finite-order algebra. Independent AI reviewers examined the written arguments. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the results and formalized the scalar verification and rational formal-series classification in Lean.
