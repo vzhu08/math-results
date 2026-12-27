@@ -1,0 +1,298 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.2in,centering]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathsf E}
+\newcommand{\N}{\mathsf N}
+\newcommand{\w}[1]{\mathsf{#1}}
+\newcommand{\ee}{\#_{\E}}
+\newcommand{\nn}{\#_{\N}}
+\newcommand{\rev}{\operatorname{dual}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\mat}{\operatorname{mat}}
+\newcommand{\eps}{\varepsilon}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Wicketed Ferrers diagrams]{Four words and a Dyck path for\\ wicketed Ferrers diagrams}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex identified the
+question, developed the bijection and refinements, wrote the checks and
+drafted the paper. Independent Codex reviewers checked the arguments.}
+\date{December 27, 2026}
+\begin{abstract}
+Ayyer asked for a bijective explanation of a factorization for Ferrers
+diagrams with an interior Ferrers hole. We construct a reversible map
+to four ordinary Ferrers diagrams and a Dyck path. It also records
+the half-perimeter of the hole and the number of unit southeast shifts
+the hole can make. These statistics give a joint generating function.
+The key is to synchronize the boundaries at equal diagonal times,
+then separate the two sides of the minimum gap.
+\end{abstract}
+\maketitle
+
+\section{The product and the two refinements}
+A Ferrers diagram has nonempty left-aligned rows of weakly increasing
+width from bottom to top. Trace its southeast boundary from the bottom
+left to the top right in east and north steps. The resulting word
+begins with $\E$ and ends with $\N$. Conversely the number of east
+steps before each north step gives the widths. The word length equals
+the half-perimeter.
+
+A \emph{wicket} is a hole of the same orientation strictly inside the
+outer diagram. Let $P$ be the outer boundary word and $H$ the hole
+boundary word.
+Ayyer \cite[Theorem 2 and (20)]{ayyer} computed the series by total
+half-perimeter and obtained
+\[
+ \sum t^{|P|+|H|} =
+ \left(\frac{t^2}{1-2t}\right)^4 C(t^2),
+ \qquad C(u)=\sum_{k\ge0}\frac{1}{k+1}\binom{2k}{k}u^k.
+\]
+The sum includes every allowed placement. Section 5 of \cite{ayyer}
+asks for a natural bijection explaining the product, allowing any
+Catalan family. We take the four factors in order. Appendix A there
+suggests a path decomposition and points to the problem of separating
+the inner path from the outer one when the endpoints are free.
+
+Regard $\E$ as an opening parenthesis and $\N$ as a closing one.
+Let $\mat(W)$ count the matched pairs in the usual stack matching and
+let $\val(Z)$ count adjacent occurrences of $\N\E$. The empty word is
+allowed. Write $r$ for the largest integer $d\ge0$ by which one may
+translate the hole by $(d,-d)$ while keeping it strictly inside.
+
+\begin{theorem}\label{thm}
+Wicketed Ferrers diagrams correspond bijectively to four arbitrary
+binary words $X,Y,Z,W$ and a Dyck word $D$. Under this correspondence
+\begin{align*}
+ |P|+|H|&=8+|X|+|Y|+|Z|+|W|+|D|,\\
+ |H|&=2+\mat(W)+|D|/2,\qquad r=\val(Z).
+\end{align*}
+The four ordinary diagrams are obtained by framing each binary word
+with an initial $\E$ and a final $\N$.
+\end{theorem}
+
+\section{Comparing the boundaries on each diagonal}
+
+Write the outer widths as $O_1,\dots,O_m$, the inner widths as
+$I_1,\dots,I_h$, and put $w=I_h$. The lower left of the hole is $(a,b)$.
+In the convention of \cite[Definition 3, (7) and (9)]{ayyer}, one has
+\begin{equation}\label{legal}
+ a,b\ge1,\qquad b+h<m,\qquad
+ a+I_\ell<O_{b+\ell-1}\quad(1\le\ell\le h).
+\end{equation}
+The last comparison uses the preceding row. The lower right corner
+of row $\ell$ of the hole must be strictly inside the diagram, which
+excludes contact at a single vertex. Since widths increase weakly, these
+comparisons and the margins suffice.
+
+Write $H=\E R\N$. For the comparison only, shift its path by $(1,-1)$.
+The middle word $R$ now starts at $(a+2,b-1)$ and ends at
+$(a+w+1,b+h-2)$. Its starting diagonal $x+y$ is $p=a+b+1$.
+Factor $P=LMT$ with $|L|=p$ and $|M|=|R|$. Both cuts exist by
+\eqref{legal}. Define the gap $g_s$ at diagonal $p+s$ to be the outer
+$x$ coordinate minus that on the shifted path, for $0\le s\le |R|$.
+The gaps at the two ends are
+\[
+ i=\ee(L)-a-2=b-1-\nn(L),\qquad
+ j= \ee(LM)-a-w-1.
+\]
+Here $\ee$ and $\nn$ count letters. Each pair in $(M,R)$ contributes
+$[\text{first}=\E]-[\text{second}=\E]$ to the gap.
+
+\begin{lemma}\label{sync}
+The data are equivalent to a nonnegative gap walk of paired letters
+from $i$ to $j$ and two words $L,U$ starting with $\E$ and containing
+at least $i+3,j+3$ east steps respectively. Here $U=\rev(T)$ reverses
+the suffix and interchanges the letters. The minimum gap is $r$.
+\end{lemma}
+\begin{proof}
+Just before the $\ell$th north step of the shifted path, put
+$q=b+\ell-1$. Its position is $(a+I_\ell+1,q-1)$. At this diagonal
+the gap is nonnegative precisely when the $q$th outer north step has
+yet to be taken. This is equivalent to
+\[
+   a+I_\ell+1+q-1\le O_q+q-1.
+\]
+The comparison also covers the last north step, whose initial vertex
+is the endpoint of $R$. The gap is weakly decreasing along any run of
+inner east steps and weakly increasing at an inner north step. Thus the
+vertices just tested capture its minimum, even when $R$ is empty.
+
+The two word conditions follow from $\ee(L)=a+2+i$ and
+$\nn(T)=m-b-h+2+j$. Conversely a paired walk and these words recover
+$P=L M\rev(U)$, $H=\E R\N$ and
+\[
+ a=\ee(L)-i-2,\qquad b=\nn(L)+i+1.
+\]
+Thus $a,b\ge1$, the starting diagonal is $|L|$, and
+$m=b+h-2-j+\nn(T)\ge b+h+1$. The nonnegative walk gives
+\eqref{legal} by the preceding comparison.
+
+An additional shift $(d,-d)$ keeps each diagonal unchanged and subtracts
+$d$ from each gap. For $d\le\min g_s$ the lower margin holds since
+$\min g_s\le i\le b-1$, and the upper margin only improves. A larger
+$d$ violates the lower margin or a row comparison.
+\end{proof}
+
+\section{Encoding and decoding the walk}
+
+\subsection*{Two free tails and the runs}
+Stop $L$ at its $(i+3)$rd east step, and similarly for $U$. Thus
+\[
+ L=\E\N^{u_0}\E\cdots\N^{u_{i+1}}\E X,\qquad
+ U=\E\N^{v_0}\E\cdots\N^{v_{j+1}}\E Y .
+\]
+All runs may be empty. Use the first $r+1$ runs from each side to form
+\[
+ Z=\E^{u_0}\N^{v_0}
+       \prod_{s=1}^{r}\bigl(\N\E\,\E^{u_s}\N^{v_s}\bigr),
+\]
+where products concatenate words. Every occurrence of $\N\E$ is a
+separator. Conversely split any $Z$ at all such occurrences, retaining
+empty blocks. The pieces have the unique forms $\E^u\N^v$.
+This recovers $r$ and the used runs.
+
+\subsection*{Record steps}
+Each pair is a rise, a fall or one of two level steps.
+Mark the first fall to each new low down to $r$, and the last rise
+from each level $r,\dots,j-1$. The former precede the latter.
+A segment returning to its base level without going below it is called
+an excursion. Reading in order we get
+\[
+  A_1\,{\downarrow}\ \cdots\ A_{i-r}\,{\downarrow}
+  \quad K\quad
+  {\uparrow}\,B_1\ \cdots\ {\uparrow}\,B_{j-r},
+\]
+with all $A_s,K,B_s$ excursions, possibly empty. Indeed the part
+before each record fall since the previous cut cannot cross the current
+floor. Reading backwards proves the corresponding assertion after
+each marked rise. The central part lies above or on the minimum.
+Conversely arbitrary excursions in these positions give exactly the
+marked steps shown. The pair for a fall is $(\N,\E)$ and for a rise
+is $(\E,\N)$.
+
+For an excursion $F$, write $\beta(F)$ by starting with $\E$, writing
+the first letter and the complement of the second for each pair, then
+ending with $\N$. After each encoded pair the height is one plus twice
+the relative gap. The intermediate height is nonnegative. This maps
+onto the nonempty Dyck words, since their odd-time heights are at
+least one. Remove the two framing letters, group into pairs and
+complement each second letter to invert. Split the central image at
+its first return,
+\[
+                 \beta(K)=\E D\N C.
+\]
+The two Dyck words $D,C$ are arbitrary and may both be empty.
+
+\subsection*{Unmatched parentheses}
+Form the left list by writing $u_{r+1}$ empty Dyck words, then
+$\beta(A_1)$, then $u_{r+2}$ empty words, and so on to the last
+$u_{i+1}$ empty words. Use the $B_s$ in path order and the remaining
+$v$ runs on the right. With no records on a side, just use its single
+remaining run. Denote the lists by $(F_1,\ldots,F_f)$ and
+$(G_1,\ldots,G_g)$. Set
+\[
+       W=F_1\N\cdots F_f\N\, C\,\E G_1\cdots\E G_g .
+\]
+The displayed individual letters are exactly the unmatched ones.
+In any binary word all unmatched closings come before all unmatched
+openings. No matched pair can straddle an unmatched letter, so every
+intervening block, including the two end blocks, is Dyck. This gives
+the unique displayed decomposition of any $W$.
+
+The nonempty entries of the lists identify all record steps and
+recover their excursions by $\beta^{-1}$. Their counts give $i-r$
+and $j-r$. Counting empty entries in the gaps before, between and
+after them gives every residual run, including runs of length zero.
+Together with $Z$ this determines $i,j,L,U$ once $X,Y$ are supplied.
+The words $C,D$ recover $K$, completing the inverse by
+Lemma~\ref{sync}.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+It remains to check lengths. Each noncentral excursion contributes
+its length plus one to $\mat(W)$, accounting for its record step.
+The semilengths of $D$ and $C$ add to the length of $K$. Therefore
+$\mat(W)+|D|/2=|R|$. Also
+\[
+ |Z|+f+g=\sum u_s+\sum v_s+2r+(i-r)+(j-r).
+\]
+The left side counts the letters in $Z$ and the unmatched letters
+in $W$. Since $|P|+|H|=|L|+|U|+2|R|+2$, substitution proves the total
+size formula. The separators in $Z$ give the shift statistic.
+\end{proof}
+
+\section{An example and a joint enumeration}
+
+Take outer widths $(1,6,8,8,8,8,8)$, inner widths $(3,3)$ and
+$(a,b)=(2,4)$. The cuts give
+\[
+  P=\w{ENEEEEE}\mid\w{NEE}\mid\w{NNNNN},
+  \qquad H=\E\mid\w{EEN}\mid\N .
+\]
+The gaps are $2,1,1,2$. The two record steps each have an empty
+excursion, and the central level step $(\E,\E)$ gives
+$\beta(K)=\w{EENN}$. Hence $D=\w{EN}$ and $C=\eps$.
+Both sides use five compulsory east steps. The only positive run is
+$u_0=1$. We obtain
+\[
+ (X,Y,Z,W,D)=(\E,\eps,\w{ENE},\w{ENNEEN},\w{EN}).
+\]
+Here $W$ has two matched pairs and $Z$ has one valley. This recovers
+hole size five and exactly one possible additional unit shift.
+For the smallest wicket all five words are empty.
+
+\begin{corollary}
+With $A=C(xy)$, the joint series is
+\[
+ \sum x^{|P|}y^{|H|}z^r =
+ \frac{x^6y^2 A^2}{(1-2x)^2\big((1-x)^2-zx^2\big)(1-xA)^2}.
+\]
+\end{corollary}
+\begin{proof}
+The initial weight is $x^6y^2$. Each of $X,Y$ contributes
+$(1-2x)^{-1}$. For $Z$ the contribution at fixed $r$ is
+$x^{2r}z^r/(1-x)^{2r+2}$ by the run decomposition. Each matched
+pair in $W$ or $D$ weighs $xy$, and each unmatched letter weighs $x$.
+Thus $D$ gives $A$. With $s$ unmatched letters in $W$ there are
+$s+1$ choices for the cut between closings and openings and $s+1$
+arbitrary Dyck blocks. Summing $(s+1)x^s A^{s+1}$ gives
+$A/(1-xA)^2$ for $W$.
+\end{proof}
+
+For $x=y=t$ the identity $(1-tA)^2=(1-2t)A$ follows from
+$A=1+t^2 A^2$. In particular the series for diagrams permitting at
+least $d$ additional southeast shifts is
+\[
+ \left(\frac{t}{1-t}\right)^{2d}
+ \left(\frac{t^2}{1-2t}\right)^4 C(t^2).
+\]
+Indeed one can remove the first $d$ ordered blocks and their trailing
+separators from $Z$. The case $d=0$ also follows directly from the
+four words and the Dyck path in Theorem~\ref{thm}.
+
+The companion programs \texttt{bijection.py} and \texttt{check.py}
+implement both directions and independently generate both families.
+For sizes 8 through 16 they check all $75\,271$ objects on each side,
+including every shift and both round trips. The counts start
+$1,8,41,168$, as in \cite{oeis}. The sequence identifiers printed in
+\cite{ayyer} for gates and wickets appear interchanged.
+
+\begin{thebibliography}{2}
+\bibitem{ayyer} A.~Ayyer,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL10/Ayyer2/ferrers-jis.pdf}
+{The half-perimeter generating function of gated and wicketed Ferrers
+diagrams}, \emph{J. Integer Seq.} \textbf{10} (2007), Article 07.10.3.
+\bibitem{oeis} OEIS Foundation Inc.,
+\href{https://oeis.org/A133106}{A133106} and
+\href{https://oeis.org/A133107}{A133107},
+\emph{The On-Line Encyclopedia of Integer Sequences}, accessed
+December 27, 2026.
+\end{thebibliography}
+\end{document}

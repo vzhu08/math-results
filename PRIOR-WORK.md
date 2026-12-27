@@ -12,6 +12,41 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Orbit width exact elementary width
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md)
+
+Liu and Liu give the general upper bound and a harmonic lower bound under concentration with positive deficit, with exact cyclic and Klein four cases. The new theorem gives an exact value for all regular elementary abelian groups at any concentrated positive deficit under the paper's denominator and splitting hypotheses. See [Liu and Liu](https://hexagonmath.org/pdf/2612.07845v1) and [Theorem 1.2](results/orbit-width/paper.pdf#page=2).
+
+### Orbit width tight width
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md#exact-width-at-a-tight-prime)
+
+Liu and Liu treat cyclic and identified special cases. The width formula covers all regular abelian p-groups at a concentrated tight prime. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width one cycle
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md#one-heavy-orbit-cycle)
+
+Liu and Liu use orbit cycles for a necessary bound. The manuscript proves a converse for an arbitrary admissible cycle. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width uniform order
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md#uniform-elementary-abelian-bounds)
+
+The prior harmonic lower estimate is d times the harmonic sum at d/p. The paper proves bounds of order d²/p with absolute constants. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width flag upper
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md#the-subgroup-flag-construction)
+
+The embedding order extends previous cyclic and special constructions. The arithmetic lifting uses Liu and Liu's transfer. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width moving threshold
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md#crossing-level-cost-bound)
+
+The prior orbit analysis gives necessary inequalities. Following the first crossings yields the explicit bound, with the finite reciprocal counting implication checked separately. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width deficit interpolation
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md#bounds-with-small-denominator-slack)
+
+Liu and Liu's positive-deficit bound is harmonic in the regular elementary abelian case. The manuscript establishes an explicit tight-formula window. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
 ### 889 maximum 330
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-889/README.md)
 
@@ -1445,6 +1480,36 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Wicketed Ferrers bijection
+**Screened** · 2026-12-27 · [Result](results/wicketed-ferrers/README.md)
+
+[Ayyer (2007)](https://cs.uwaterloo.ca/journals/JIS/VOL10/Ayyer2/ferrers-jis.pdf#page=9) derives the unrefined product and sketches a boundary path approach. The paper gives a reversible construction for ordered factors and tracks the additional half-perimeter and shift statistics. [A133106](https://oeis.org/A133106) is the interior-hole sequence. See [the written proof](results/wicketed-ferrers/paper.pdf).
+
+### Orbit width integer clock
+**Screened** · 2026-12-27 · [Result](results/orbit-width/README.md#an-integer-divisibility-constraint)
+
+The finite divisibility argument applies to the tight drift constraints from the motivating model. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width turn balance
+**Screened** · 2026-12-27 · [Result](results/orbit-width/README.md#balanced-turns-and-slack)
+
+The paper derives explicit necessary inequalities for these cycles using the valuation constraints. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width blocked translations
+**Screened** · 2026-12-27 · [Result](results/orbit-width/README.md#a-finite-bound-for-blocked-translations)
+
+The graph Hunters and Rabbit game gives an evasion analogy. This finite bound uses prescribed consecutive subspaces and fixed displacement. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width rank induction
+**Screened** · 2026-12-27 · [Result](results/orbit-width/README.md#a-rank-bound-for-blocked-translations)
+
+The paper's rank induction derives a uniform bound using short-chain mass estimates and two-sided translations. See [the motivating arithmetic catalysis paper](https://hexagonmath.org/pdf/2612.07845v1) and [our manuscript](results/orbit-width/paper.pdf).
+
+### Orbit width polynomial carries
+**Screened** · 2026-12-27 · [Result](results/orbit-width/README.md#a-lower-bound-for-annihilator-degree)
+
+The manuscript uses standard interpolation and linearized polynomials, and proves a truncated-algebra bound for this system of carry relations. See [the motivating arithmetic problem](https://hexagonmath.org/pdf/2612.07845v1) and [Section 7 of the manuscript](results/orbit-width/paper.pdf).
 
 ### 889 prime support certificate
 **Screened** · 2026-12-27 · [Result](results/erdos-889/README.md#finite-prime-support-certificate)

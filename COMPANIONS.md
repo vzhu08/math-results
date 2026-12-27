@@ -476,3 +476,19 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Largest start for exact prime-power components](results/erdos-889/README.md#exact-prime-power-components) | Written · [Paper](results/erdos-889/paper.pdf) | [Believed novel](PRIOR-WORK.md#889-maximum-80) |
 | [Finite prime-support certificate](results/erdos-889/README.md#finite-prime-support-certificate) | Written · [Checker](results/erdos-889/check.py) | [Screened](PRIOR-WORK.md#889-prime-support-certificate) |
 | [Conditional Lean reduction for 330](results/erdos-889/README.md#lean-reduction-for-the-bound-at-330) | Conditional Lean · [Proof](results/erdos-889/lean/README.md) | [Screened](PRIOR-WORK.md#889-conditional-reduction) |
+
+## [Orbit cycles and the width of exact catalysts for abelian p-extensions](results/orbit-width/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Exact width at a tight prime](results/orbit-width/README.md#exact-width-at-a-tight-prime) | Written · [Paper](results/orbit-width/paper.pdf) | [Believed novel](PRIOR-WORK.md#orbit-width-tight-width) |
+| [One heavy orbit cycle](results/orbit-width/README.md#one-heavy-orbit-cycle) | Written · [Paper](results/orbit-width/paper.pdf) | [Believed novel](PRIOR-WORK.md#orbit-width-one-cycle) |
+| [Uniform elementary abelian bounds](results/orbit-width/README.md#uniform-elementary-abelian-bounds) | Written · [Paper](results/orbit-width/paper.pdf) | [Believed novel](PRIOR-WORK.md#orbit-width-uniform-order) |
+| [The subgroup flag construction](results/orbit-width/README.md#the-subgroup-flag-construction) | Written · [Paper](results/orbit-width/paper.pdf) | [Believed novel](PRIOR-WORK.md#orbit-width-flag-upper) |
+| [An integer divisibility constraint](results/orbit-width/README.md#an-integer-divisibility-constraint) | Lean · [Proof](results/orbit-width/lean/clock/README.md) | [Screened](PRIOR-WORK.md#orbit-width-integer-clock) |
+| [Crossing-level cost bound](results/orbit-width/README.md#crossing-level-cost-bound) | Written · [Paper](results/orbit-width/paper.pdf) | [Believed novel](PRIOR-WORK.md#orbit-width-moving-threshold) |
+| [Balanced turns and slack](results/orbit-width/README.md#balanced-turns-and-slack) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-turn-balance) |
+| [Bounds with small denominator slack](results/orbit-width/README.md#bounds-with-small-denominator-slack) | Written · [Paper](results/orbit-width/paper.pdf) | [Believed novel](PRIOR-WORK.md#orbit-width-deficit-interpolation) |
+| [A finite bound for blocked translations](results/orbit-width/README.md#a-finite-bound-for-blocked-translations) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-blocked-translations) |
+| [A rank bound for blocked translations](results/orbit-width/README.md#a-rank-bound-for-blocked-translations) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-rank-induction) |
+| [A lower bound for annihilator degree](results/orbit-width/README.md#a-lower-bound-for-annihilator-degree) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-polynomial-carries) |
