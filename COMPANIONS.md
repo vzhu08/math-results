@@ -440,3 +440,14 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Analytic classification and the symmetry condition](results/bar-natan-equations/README.md#analytic-classification-and-the-symmetry-condition) | [Written proof](results/bar-natan-equations/paper.pdf). | [Believed novel](PRIOR-WORK.md#analytic-classification-and-the-bar-natan-symmetry) |
 | [Formal series and the two-arrow conditions](results/bar-natan-equations/README.md#formal-series-and-the-two-arrow-conditions) | [Written proof](results/bar-natan-equations/paper.pdf) and [finite checks](results/bar-natan-equations/arrows.py). | [Believed novel](PRIOR-WORK.md#formal-series-and-the-restricted-two-arrow-condition) |
+
+## [Upper bounds and odd barriers for prime factor counts](results/erdos-413/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [The eight odd barriers](results/erdos-413/README.md#the-eight-odd-barriers) | [Lean](results/erdos-413/lean/README.md) verifies the exact odd classification. | [Believed novel](PRIOR-WORK.md#413-exact-odd-list) |
+| [A proper power at the first predecessor](results/erdos-413/README.md#a-proper-power-at-the-first-predecessor) | [Written proof](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-first-predecessor-restriction) |
+| [A square at the second predecessor](results/erdos-413/README.md#a-square-at-the-second-predecessor) | [Written proof](results/erdos-413/paper.pdf). | [Screened](PRIOR-WORK.md#413-square-predecessor-lemma) |
+| [An upper bound for nonordinary barriers](results/erdos-413/README.md#an-upper-bound-for-nonordinary-barriers) | [Written proof](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-nonordinary-barrier-bound) |
+| [Counting late failures](results/erdos-413/README.md#counting-late-failures) | [Written proof](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-late-failure-rate) |
+| [A conditional route to infinitude](results/erdos-413/README.md#a-conditional-route-to-infinitude) | [Written implication](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-growing-prime-tuple-criterion) |

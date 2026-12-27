@@ -12,6 +12,36 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### 413 interval count with a secondary term
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md)
+
+[Hong, Corollary 13](https://hexagonmath.org/pdf/2612.05319v1) gives the same leading exponent with a larger remainder on long intervals of specified dyadic blocks. Theorem 1 adds the negative secondary term uniformly in the starting point.
+
+### 413 exact odd list
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md#the-eight-odd-barriers)
+
+[Lean4human issue 2](https://github.com/lean4human/L4H-20261213-230914-40BD-DistinctPrimeFactorCountHasInfinitelyManyBarriers/issues/2) obtains the power-of-two form and partial exponent exclusions. The paired shifts in this proof exclude every exponent above seven.
+
+### 413 first predecessor restriction
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md#a-proper-power-at-the-first-predecessor)
+
+[Erdős](https://www.renyi.hu/~p_erdos/1979-23.pdf) records restrictions at the first shifts. Theorem 2 identifies necessary structure when the first predecessor of a distinct-count barrier is a proper prime power.
+
+### 413 nonordinary barrier bound
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md#an-upper-bound-for-nonordinary-barriers)
+
+[Hong, Corollary 13](https://hexagonmath.org/pdf/2612.05319v1) estimates total barrier counts. Theorem 3 bounds the absolute size of a separate exceptional family using the first-shift structure and a cubic sieve.
+
+### 413 late failure rate
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md#counting-late-failures)
+
+[Hong, §7.3](https://hexagonmath.org/pdf/2612.05319v1) studies a lower-bound strategy with fixed tuple systems. Theorem 6 obtains an unconditional late-failure count before early primality is imposed.
+
+### 413 growing prime tuple criterion
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md#a-conditional-route-to-infinitude)
+
+[Lau, Corollary 1.5](https://arxiv.org/pdf/2604.15042v3) handles a variant omitting fixed initial shifts. [Hong, §7.3](https://hexagonmath.org/pdf/2612.05319v1) uses hypotheses on fixed tuple systems. This criterion uses a growing tuple and the separate late-failure exponent.
+
 ### Analytic classification and the Bar-Natan symmetry
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/bar-natan-equations/README.md#analytic-classification-and-the-symmetry-condition)
 
@@ -1390,6 +1420,11 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### 413 square predecessor lemma
+**Screened** · 2026-12-27 · [Result](results/erdos-413/README.md#a-square-at-the-second-predecessor)
+
+[Erdős's distinct-count problem](https://www.renyi.hu/~p_erdos/1979-23.pdf) motivates these shift restrictions. Lemma 4 uses the coprime factors of the square minus one to isolate a neighbor supported on 3 and 5.
 
 ### Explicit solutions of Bar-Natan's scalar equations
 **Screened** · 2026-12-27 · [Result](results/bar-natan-equations/README.md)

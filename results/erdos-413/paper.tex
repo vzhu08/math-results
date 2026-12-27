@@ -1,0 +1,613 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\llog}{\log\log}
+\newcommand{\bN}{\mathbb N}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\bQ}{\mathbb Q}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Prime factor barriers]{An upper bound for prime factor barriers\\
+and the last odd barrier}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the
+arguments, tested finite cases, compared earlier results and wrote this paper.
+Two further Codex agents separately reviewed the mathematical arguments.}
+\date{27 December 2026}
+\begin{abstract}
+A positive integer \(n\) is a barrier for \(\omega\) if \(m+\omega(m)\le n\)
+for every positive \(m<n\), where \(\omega\) counts distinct prime factors.
+In any interval of \(Y\) consecutive positive integers the proportion of
+barriers is at most
+\(\exp(-L^2/4-(L/2)\log\log L+O(L))\), where \(L=\log\log Y\).
+We keep the exact small-prime residue classes and apply an upper sieve
+at a cutoff depending on the product of the observed primes.
+The largest odd barrier is \(129\).
+We also bound the number of exceptions to the form \(n=p+1=2^a q+2\)
+with \(p,q\) prime by combining three short-gap restrictions with a
+sieve on cubic sequences. For both prime factor counts we give a
+conditional infinitude criterion based on simultaneous primality at
+a growing number of shifts.
+\end{abstract}
+\maketitle
+
+\section{The bounds}
+
+Write \(\omega(m)\) for the number of distinct primes dividing \(m\)
+and \(\Omega(m)\) for the number counted with multiplicity.
+Let \(\cB\) consist of the positive integers \(n\) satisfying
+\begin{equation}\label{barrier}
+ \omega(n-j)\le j \qquad(1\le j<n).
+\end{equation}
+Erd\H{o}s \cite[pp.~71--72]{E} asked whether \(\cB\) is infinite and
+suggested the same for \(\Omega\). These questions, listed under
+Problem~413 \cite{EP}, remain open here. Every upper bound for \(\cB\)
+also applies with multiplicities. All logarithms are natural unless a
+base is given.
+
+\begin{theorem}\label{main}
+For \(Y\to\infty\), uniformly over intervals \(I\) of \(Y\) consecutive
+positive integers, writing \(L=\llog Y\), we have
+\begin{equation}\label{mainbound}
+ \frac{|\cB\cap I|}{Y}
+ \ \le\ \exp\!\left(-\frac{L^2}{4}-\frac L2\llog L+O(L)\right).
+\end{equation}
+\end{theorem}
+
+Lau \cite[Corollary~1.5]{Lau} proves infinitude if one omits a fixed
+initial segment of shifts. For the full set of shifts, Hong
+\cite[Corollary~13]{Hong} obtains an upper bound with exponent
+\(-(\llog X)^2/4+O((\llog X)\log\log\log X)\) for intervals in
+\([X,2X)\) of length at least \(X^\eta\), for fixed \(\eta>0\).
+In that range \(L=\llog X+O_\eta(1)\).
+Hong also gives matching leading costs under relaxations, and a
+conditional treatment of the initial shifts \cite[p.~19]{Hong}.
+
+The saving in \eqref{mainbound} comes from retaining three terms.
+With \(h=\lfloor L\rfloor\), sieving up to \(Y^{c/h}\) costs about \((h/2)\log h\) in the exponent.
+The largest point probabilities in the \(h\) separate prime counts
+recover this loss. Small primes then give an additional saving because
+each of them hits an entire progression of shifts.
+
+\begin{theorem}\label{structure}
+The odd members of \(\cB\) are exactly
+\(1,3,5,9,17,33,65,129\). If \(n\in\cB\), \(n>290\), and
+\(n-1=p^e\) with \(p\) prime and \(e>1\), then \(e\) is an odd prime
+and \(p\) is a Fermat prime.
+\end{theorem}
+
+Call \(n\) ordinary if
+\begin{equation}\label{ordinary}
+ n-1=p,\qquad n-2=2^a q,\qquad p,q\text{ prime},\quad q>2,\quad a\ge1 .
+\end{equation}
+For \(\Omega\), Erd\H{o}s already noted the prime pair forced by
+the first two shifts, with \(a=1\) for large \(n\).
+Distinct prime factors allow powers at both shifts.
+
+\begin{theorem}\label{exception}
+Put \(L=\llog X\). The number of \(n\in\cB\) up to \(X\) which
+are not ordinary is at most
+\begin{equation}\label{exceptbound}
+ X^{1/3}\exp\!\left(-L^2/4+O(L\log L)\right).
+\end{equation}
+\end{theorem}
+
+This absolute bound gives no relative frequency among barriers.
+We first identify the exceptional families. Only one of them requires
+a further sieve to prove \eqref{exceptbound}. Section~\ref{criterion}
+then gives a sufficient condition for infinitude. It uses a lower bound
+for a growing family of prime tuples, with a threshold set by an
+unconditional count of failures at later shifts.
+
+\section{The first three shifts}
+
+The power of two in the next proof and some restrictions on its
+exponent occur in the short-gap argument of \cite{L4H}. We use both
+parities of the exponent to obtain the full list.
+
+\begin{proof}[Proof of Theorem~\ref{structure}]
+For odd \(n>1\), the first shift forces \(n=2^a+1\), \(a\ge1\).
+Put \(m=\lfloor a/2\rfloor\). If \(a\ge2\) is even then the second
+shift gives \(\omega(2^{2m}-1)\le2\). For odd \(a\ge3\) the third
+shift gives the same condition since \(n-3=2(2^{2m}-1)\).
+
+Suppose \(m\ge4\). The coprime odd numbers \(2^m-1,2^m+1\) both
+exceed one. One is divisible by three, so it would have to be a
+power of three. The minus sign gives 7 modulo 8. With the plus
+sign the exponent of three is even, say \(2v\). Then
+\((3^v-1)(3^v+1)=2^m\) forces the factors to be 2 and 4, giving
+\(m=3\). Conversely for \(1\le a\le7\) the second shift gives
+\(1,3,7,15,31,63,127\). Later shifts work since
+\(2\cdot3\cdot5\cdot7>129\). The case \(n=1\) is immediate.
+
+Now let \(n>290\) and \(n-1=p^e\), \(e>1\). We have proved that \(p\)
+is odd. By shift two, \(p^e-1\) has at most one odd prime divisor.
+If \(e=2d\), the odd parts of \(p^d-1\) and \(p^d+1\) are coprime,
+so one neighbor is a power of two. For even \(d\), \(p^d\equiv1\bmod8\),
+so \(p^d-1\) is that power. Factoring the difference of squares forces
+\(p^d=9\). For odd \(d>1\), both neighbors have nontrivial odd
+quotients on division by the corresponding \(p\pm1\).
+
+This leaves \(d=1\). For \(p=2^j-1\) prime, \(j\) is prime. If
+\(j\ge5\), then \((p-1)/2=2^{j-1}-1\) has two nontrivial coprime
+odd factors. For \(p=2^j+1\) prime, \(j\) is a power of two.
+If \(j\ge8\), then \((p+1)/2=2^{j-1}+1\) is divisible by three
+and the argument modulo 8 shows it is no power of three. All remaining
+possibilities have \(p\le17\). The cutoff is attained at \(290\),
+since the three predecessors are \(17^2,2^5\cdot3^2,7\cdot41\)
+and \(2\cdot3\cdot5\cdot7\cdot11>290\).
+
+Finally suppose \(e\) is odd. Take a prime \(r\mid e\) and write
+\(x=p^{e/r}\). The quotient \(S=(x^r-1)/(x-1)\) is odd and exceeds
+\(r\). Any odd prime \(q\mid x-1\) must be the only prime divisor
+of \(S\). Thus \(q\mid r\) since \(S\equiv r\bmod q\).
+But \(r\mid x-1\) implies \(S\equiv r\bmod r^2\) by binomial expansion
+and oddness of \(r\). This contradicts \(S>r\) being a power of \(r\).
+Hence \(x-1\) is a power of two. The odd exponent \(e/r\) must be one,
+and \(p-1\) a power of two, as claimed.
+\end{proof}
+
+\begin{lemma}\label{square}
+Let \(x>5\) be even and coprime to 15. If \(x^2+1\) is prime
+and \(\omega(x^2-1)\le3\), then one of \(x\pm1\) is \(3^u5^v\)
+for nonnegative integers \(u,v\).
+\end{lemma}
+\begin{proof}
+Modulo 3 the square is 1. Modulo 5 the alternative \(-1\) would
+force \(5\mid x^2+1\). Both 3 and 5 therefore divide \(x^2-1\).
+Only one further prime is allowed, and it cannot divide both of the
+coprime factors \(x\pm1\).
+\end{proof}
+
+For \(n>290\) satisfying the first three shifts alone, the proof of
+Theorem~\ref{structure} still applies. The proper powers \(n-1\) thus
+give \(O(\log X)\) values up to \(X\), by summing the exponent bound
+\(2^{-k}\log_2 X\) for \(p=2^{2^k}+1\). We may take \(n-1\) prime.
+Apart from powers of two, \(n-2=2^a q^b\) with \(q\) an odd prime,
+\(a,b\ge1\). For \(q=3,5\) there are \(O(\log^2 X)\) possibilities.
+For \(q>5\) and even \(b\), an odd \(a\) would make \(3\mid n-1\).
+Thus \(n-2=x^2\) with \(x\) even and coprime to 15. Lemma~\ref{square}
+gives \(O(\log^2 X)\) possibilities for \(x\).
+The exponents \(b\ge5\) contribute at most
+\[
+ \sum_{5\le b\le\log_2 X}\sum_{a\ge1}(X2^{-a})^{1/b}\ll X^{1/5},
+\]
+since the inner sum is at most \(bX^{1/b}/\log2\). In particular the
+terms with \(b\ge6\) cost \(O(X^{1/6}\log^2 X)\).
+
+For \(b=3\), apply Chebyshev's bound to the primes up to
+\((X2^{-a})^{1/3}\) when \(2^a\le\sqrt X\). Summing gives
+\(O(X^{1/3}/\log X)\), with a further \(O(X^{1/6})\) from the tail.
+We improve this estimate using more shifts.
+
+\section{Counting assignments of prime divisors}
+
+We give a uniform estimate for the initial shifts of two polynomials.
+In this section \(I\) is any interval of \(Y\) consecutive positive
+integers and \(h=\lfloor\llog Y\rfloor\). For \(F\) equal to \(t\) or
+\(2^a t^3+2\), \(a\ge1\), let \(N_F\) count those \(t\in I\)
+with \(F(t)>h\) such that
+\[
+ \omega(F(t)-j)\le j \qquad(1\le j\le h).
+\]
+For primes \(p>6h\), let \(\rho_j(p)\) count the roots of
+\(F(t)\equiv j\bmod p\), and let \(\nu(p)=\sum_{j\le h}\rho_j(p)\).
+All sums over shifts start at one. These sets of roots are disjoint,
+and \(\nu(p)\le3h<p/2\). Put
+\[
+ \lambda_j(z)=\sum_{6h<p\le z}\frac{\rho_j(p)}p,\qquad
+ u_j=\frac{j}{h+1}.
+\]
+At the small primes prescribe \(t\equiv b\bmod M\), where
+\(M=\prod_{p\le6h}p\), and put
+\[
+ s_j(b)=\#\{p\le6h:p\mid F(b)-j\},\qquad
+ S_F=\max_{b\bmod M}\sum_{j\le h}s_j(b)\log u_j .
+\]
+In particular \(S_F\le0\).
+
+\begin{proposition}\label{transfer}
+There is an absolute \(c>0\) such that, with \(z=Y^{c/h}\), if
+\(\lambda_j(z)\ge 3h/4\) for every \(j\), then
+\begin{equation}\label{transferbound}
+ \frac{N_F}{Y}\le Y^{-1/2}
+ +\exp\!\left(
+ -\sum_{j\le h}(1-u_j)\lambda_j(z)
+ -\sum_{j\le h}j\log u_j-\tfrac h2\log h+S_F+O(h)\right)
+\end{equation}
+for all sufficiently large \(Y\), uniformly in \(I,F\).
+\end{proposition}
+
+Before proving the proposition, we deduce the two counting results.
+For \(F(t)=t\), Mertens' estimate gives
+\[
+ \lambda_j(z)=h-\log h-\llog h+O(1).
+\]
+For any \(p\le h\) and any \(b\), the \(\ell\)-th member of
+\(j\equiv b\bmod p\), \(1\le j\le h\), is at most \(\ell p\), up to
+\(\ell=\lfloor h/p\rfloor\). With \(m=\lfloor h/p\rfloor\),
+\[
+ \sum_{\substack{j\le h\\ j\equiv b\bmod p}}\log u_j
+ \le \log(m!)+m\log\frac{p}{h+1}
+ \le -h/p+O(\log(2h)).
+\]
+Summing and using \(\pi(h)\ll h/\log h\) gives
+\(S_F\le-h\llog h+O(h)\).
+Also \(\sum(1-u_j)=h/2\) and
+\[
+ -\sum_{j\le h}j\log u_j=h^2\int_0^1 -v\log v\,dv+O(h)
+ =h^2/4+O(h)
+\]
+by bounded variation. The exponent in \eqref{transferbound} is thus at
+most \(-h^2/4-(h/2)\llog h+O(h)\). Including at most \(h\) smaller
+integers and replacing \(h\) by \(L\) proves Theorem~\ref{main}.
+
+For \(F(t)=2^a t^3+2\) we shall show
+\begin{equation}\label{rootmean}
+ \lambda_j(z)\ge h-O(\log h)
+\end{equation}
+uniformly in \(a,j\). Proposition~\ref{transfer} then gives
+\(N_F\le Y\exp(-h^2/4+O(h\log h))\).
+For each \(2^a\le\sqrt X\) take \(Y=\lfloor(X2^{-a})^{1/3}\rfloor\)
+and \(I=[1,Y]\cap\bZ\), counting all positive inputs, including
+composites. Here \(h=\llog X+O(1)\). The at most \(h\) smaller
+outputs per exponent are harmless. Summing the geometric weights
+\(2^{-a/3}\) and using the elementary estimates of the preceding
+section proves Theorem~\ref{exception}.
+
+\subsection*{An upper sieve}
+Write \(\delta=1/40\), \(D=Y^\delta\).
+We first record a form of Selberg's upper bound. Let \(\cP\)
+be any subset of the primes in \((6h,z]\). In a fixed class modulo
+\(Q\), with \(Q\) coprime to all \(p\in\cP\), the number of \(t\in I\)
+avoiding the \(\nu(p)\) roots for all these primes is at most
+\begin{equation}\label{sieve}
+ \frac{2Y}{Q}\prod_{p\in\cP}(1-\nu(p)/p)+O(D^6).
+\end{equation}
+To see this, omit primes having no roots. Use squarefree products
+of the remaining primes, extending \(g(p)=\nu(p)/p\) and
+\(w(p)=g(p)/(1-g(p))\) multiplicatively. Put \(H=\sum_{d\le D}w(d)\).
+Under the distribution proportional to \(w(d)\) without the cutoff,
+each prime occurs with probability \(g(p)\). Thus
+\[
+ \mathbb E\log d\le3h\sum_{p\le z}\frac{\log p}{p}
+ \ll h\log z=c\log Y\cdot O(1).
+\]
+Fix \(c<\delta\) small enough to make this at most
+\((\log D)/2\). Markov's inequality gives
+\(H\ge\frac12\prod_{p\in\cP}(1-g(p))^{-1}\).
+
+Choose real weights \(\xi_d\) supported on these \(d\le D\) by
+\[
+ \sum_{\substack{d\le D\\r\mid d}}\xi_d g(d)
+ =\frac{\mu(r)w(r)}H\qquad(r\le D).
+\]
+M\"obius inversion gives \(\xi_1=1\) and
+\(|\xi_d|\le w(d)/g(d)\le d\). Majorize the avoidance indicator
+by the square of the sum of \(\xi_d\) over \(d\) all of whose primes
+hit one of the shifts. By the Chinese remainder theorem its sum over
+our progression has main term
+\[
+ \frac YQ\sum_{d,e\le D}\xi_d\xi_e g([d,e])
+ =\frac YQ\sum_{r\le D}\frac1{w(r)}
+   \left(\sum_{\substack{d\le D\\r\mid d}}\xi_d g(d)\right)^2
+ =\frac{Y}{QH}.
+\]
+The identity uses \(1/g(k)=\sum_{r\mid k}1/w(r)\).
+The error is \(O(\sum_{d,e\le D}de[d,e])=O(D^6)\), proving
+\eqref{sieve}.
+
+\subsection*{A cutoff chosen from the hits}
+Set \(z_i=z^{2^{-i}}\) for \(0\le i\le J=\lceil\log_2 h\rceil\).
+For each input counted by \(N_F\), let \(d_i\) be the product of all
+primes \(6h<p\le z_i\) hitting any shift. There are at most
+\(h(h+1)/2\) hits. Here \(z_J\ge Y^{c/(2h^2)}>6h\) for large \(Y\), and
+\(d_J\le Y^{c(h+1)/(2h)}\le D\).
+Take the least \(i\) with \(d=d_i\le D\). If \(i=0\), put \(e=1\).
+Otherwise select a product \(e\) of hits in \((z_i,z_{i-1}]\), stopping
+as soon as \(de>D\). Then
+\[
+ D<de\le Dz_{i-1}\le Y^{2\delta}.
+\]
+For each such \(i>0\), put \(\alpha=1/\log z_{i-1}\). We can
+majorize this case by summing over possible choices with weight
+\[
+ (de/D)^\alpha=(de)^\alpha\exp(-\delta h2^{i-1}/c).
+\]
+Take \(\alpha=0\) for \(i=0\).
+
+For fixed \(b,d,e\) and fixed roots at their prime divisors, the
+input lies in one residue class modulo \(Mde\). It must avoid every
+remaining prime in \((6h,z_i]\). Use \eqref{sieve}. The total additive
+error is \(O(Y^{1/2})\), even after weighting. Indeed the product \(de\)
+determines \(d,e\) at fixed \(i\), the number of root assignments
+is at most \(de\), and the weight is at most \(\e\). Also
+\(M=\exp(O(h))\le Y^\delta\) for large \(Y\). Thus the errors sum to
+\[
+ \ll(J+1)M D^6\sum_{v\le Y^{2\delta}}v
+ \ll (J+1)Y^{11\delta}.
+\]
+
+In the main term we can drop the product restrictions on \(d,e\).
+For \(i>0\) the sum over \(e\) contributes at most
+\[
+ \prod_{z_i<p\le z_{i-1}}(1+\nu(p)p^{\alpha-1})\le\exp(O(h))
+\]
+by Mertens' estimate and \(p^\alpha\le\e\). The number of primes
+of \(d\) hitting shift \(j\) is at most \(j-s_j(b)\). A negative
+cap means this class contributes nothing. Factoring out
+\(\prod_{6h<p\le z_i}(1-\nu(p)/p)\), each assigned prime for shift \(j\)
+contributes \(\rho_j(p)p^\alpha/(p-\nu(p))\).
+Consequently the factor from the entire inner range is at most
+\begin{equation}\label{pois}
+ \exp\!\left(-\sum_j\lambda_j(z_i)\right)
+ \prod_{j\le h}\sum_{v=0}^{j-s_j(b)}\frac{A_j^v}{v!},
+ \qquad A_j=\sum_{6h<p\le z_i}
+       \frac{\rho_j(p)p^\alpha}{p-\nu(p)} .
+\end{equation}
+Indeed the factorial divides out the order of the assigned primes,
+and allowing repetitions only increases the sum.
+
+We have \(A_j=\lambda_j(z_i)+O(1)\). The error from the denominator
+is \(O(h\sum_{n>6h}n^{-2})\), and \(p^\alpha-1\ll\alpha\log p\)
+costs \(O(\alpha\log z_i)\). Also
+\(\lambda_j(z_i)\ge\lambda_j(z)-O(i+1)\) by Mertens' estimate,
+so \(A_j\ge h/2\) for large \(Y\).
+For \(0<u<1\), \(m\ge0\), and \(A>0\),
+\[
+ \sum_{v=0}^m\frac{A^v}{v!}
+ \ll \frac{\exp(uA)u^{-m}}{(1-u)\sqrt{uA}} .
+\]
+This follows by bounding the largest point mass of a Poisson variable
+of mean \(uA\) by \(O((uA)^{-1/2})\) using Stirling's formula, then
+summing the geometric weights \(u^{m-v}\).
+Use \(u=u_j\) in \eqref{pois}. Since
+\(\prod_j(1-u_j)^{-1}=\exp(O(h))\) and \(u_j A_j\gg j\),
+the logarithm of \eqref{pois} is at most
+\[
+ -\sum_j(1-u_j)\lambda_j(z)
+ -\sum_j j\log u_j-\tfrac h2\log h+S_F+O((i+1)h).
+\]
+The average over \(b\bmod M\) preserves this bound. For \(i>0\)
+the extra exponent \(-\delta h2^{i-1}/c\) absorbs the growth in \(i\)
+with total loss \(O(h)\) in the exponent. This proves
+Proposition~\ref{transfer}.
+
+\section{Cubic preimages}
+
+We prove \eqref{rootmean}. For odd primes, multiplying the variable
+by \(2^{\lceil a/3\rceil}\) reduces each congruence to
+\[
+ v^3\equiv k\bmod p,\qquad
+ k=2^{3\lceil a/3\rceil-a}(j-2),\qquad |k|\le4h .
+\]
+If \(k\) is a cube, including zero, each prime gives a root and
+Mertens' estimate suffices. Otherwise set \(K=\bQ(\theta)\), where
+\(\theta^3=k\). We give the uniformity argument since the fields
+vary with the interval length.
+
+Write \(\sigma=1+1/\log z\). We first claim
+\begin{equation}\label{zeta}
+ \zeta_K(\sigma)\gg\frac{\log z}{|k|}.
+\end{equation}
+For \(T\) a power of ten in \([100h,z^{1/3}]\), take algebraic integers
+\(\beta=b_0+b_1\theta+b_2\theta^2\) with integer coefficients
+\[
+ T\le b_0\le2T,\qquad
+ 0\le b_i\le T/(10|k|^{i/3})\quad (i=1,2).
+\]
+There are \(\gg T^3/|k|\) distinct elements, and every conjugate has
+modulus between \(0.8T\) and \(2.2T\). If two generate the same ideal,
+their ratio is a unit with all conjugates of modulus at most 3.
+Their monic minimal polynomials have degree at most three and
+absolutely bounded coefficients, so only a bounded number of ratios occur. Thus the number of distinct principal ideals is
+\(\gg T^3/|k|\). The norm ranges for different \(T\) are disjoint.
+Each ideal contributes \(\gg T^{-3}\) since \(T^{3(\sigma-1)}\le\e\).
+Summing over the \(\gg\log z\) choices of \(T\) proves \eqref{zeta}.
+
+For \(p>6h\), the discriminant \(-27k^2\) is prime to \(p\).
+Reduction of \(\bZ[\theta]\) and of the full ring of integers modulo
+\(p\) therefore gives the same ring. Its linear factors count the
+degree-one primes over \(p\), giving exactly \(\rho_j(p)\) of them
+\cite[Chapter~3, Theorems~3.34 and~3.41]{Milne}.
+In the logarithm of the Euler product, prime powers of norm at least
+\(p^2\) contribute \(O(1)\) in total. The rational primes up to \(6h\)
+contribute \(O(\llog h)\), since there are at most three primes above
+each. The tail over \(p>z\) is \(O(1)\) by partial summation from
+\(\pi(u)\ll u/\log u\), since
+\[
+ \int_z^\infty\frac{du}{u^\sigma\log u}
+ =\int_1^\infty\e^{-v}\frac{dv}{v}.
+\]
+It follows that
+\[
+ \lambda_j(z)\ \ge\ \log\zeta_K(\sigma)-O(1+\llog h)
+ \ \ge\ \llog z-\log |k|-O(1+\llog h)
+ \ \ge\ h-O(\log h).
+\]
+This finishes the proof of Theorem~\ref{exception}.
+
+The remaining question is whether every initial inequality can hold
+simultaneously for arbitrarily large \(n\). Even the small set of
+possible exceptions in Theorem~\ref{exception} could be infinite.
+For ordinary candidates, controlling the first two primes in
+\eqref{ordinary} still leaves all subsequent shifts to check.
+
+\section{A growing prime tuple criterion}
+\label{criterion}
+
+One can separate the two parts of the barrier problem in a different
+way. Hong \cite[p.~19]{Hong} imposes a lower bound and distribution
+in progressions for prime values of a fixed tuple. We use only a lower
+bound, but the tuple grows. We do not assert either hypothesis follows
+from the other.
+
+For an integer \(k\) tending to infinity put
+\[
+ X=(100k)^k,\qquad H=1+\lfloor\log_2(2X)\rfloor,\qquad
+ R=\lceil10\log k\rceil .
+\]
+Let \(\Omega_{\le k}\) count factors at most \(k\), with multiplicity,
+and let \(\Omega_{>k}=\Omega-\Omega_{\le k}\).
+Consider the following set \(\mathcal C_k\) of integers \(n\in[X,2X]\).
+For every \(1\le j\le H\) require
+\begin{equation}\label{classes}
+ \Omega_{\le k}(n-j)\le\min(R,j-1),\qquad
+ v_p(n-j)\le\lfloor\log_p H\rfloor\quad(p\le k\text{ prime}).
+\end{equation}
+Let \(D_k\) count the members of \(\mathcal C_k\) with
+\(\Omega(n-j)>j\) for at least one \(k<j\le H\).
+We impose no conditions on primes above \(k\) at the first \(k\)
+shifts in defining \(D_k\).
+Let \(T_k\) count the members of \(\mathcal C_k\) satisfying
+\[
+ \Omega_{>k}(n-j)=1\qquad(1\le j\le k).
+\]
+
+\begin{theorem}\label{late}
+We have \(\lim_{k\to\infty}D_k^{1/k}=100\).
+If \(\limsup_{k\to\infty}T_k^{1/k}>100\), both \(\omega\) and
+\(\Omega\) have infinitely many barriers.
+\end{theorem}
+
+Indeed \(T_k\) ensures all the first \(k\) inequalities with
+multiplicity. Shifts beyond \(H\) are automatic since
+\(\Omega(m)\le\log_2 m\). Thus at least \(T_k-D_k\) integers in the
+interval are barriers with multiplicity, giving the implication.
+We explain below why a prime tuple prediction for \(T_k^{1/k}\)
+is \(100\e^\gamma\), where \(\gamma\) is Euler's constant. We do
+not know how to prove the lower bound in the hypothesis.
+
+\subsection*{Counting late failures}
+A failure at \(j>k\) requires \(\Omega_{>k}(n-j)\ge k-R\).
+Take \(s=1+1/\sqrt{\log k}\) and \(u=(1-1/\sqrt{\log k})k^s\).
+For each \(j\) the number of failures is bounded above by
+\[
+ (2X)^s u^{R-k}
+ \prod_{p\le k}(1-p^{-s})^{-1}
+ \prod_{p>k}(1-up^{-s})^{-1}.
+\]
+This follows by summing \((2X/m)^s u^{\Omega_{>k}(m)+R-k}\)
+over positive \(m\), since it is at least one for a failure at \(m=n-j\).
+The logarithm of the first product is \(O(1+\llog k)\).
+In the second, primes up to \(2k\) cost \(O(\pi(2k)\llog k)=o(k)\)
+in the logarithm. Larger primes cost
+\[
+ \ll k^s\sum_{p>2k}p^{-s}
+ \ll k/((s-1)\log k)=o(k)
+\]
+by partial summation. Since \(s\log(2X)+(R-k)\log u
+=k\log100+o(k)\) and \(H\ll k\log k\), this gives the upper bound.
+
+To count the classes in \eqref{classes} put
+\(M=\prod_{p\le k}p^{1+\lfloor\log_p H\rfloor}\).
+By the prime number theorem, \(\log M=(2+o(1))k\), since powers
+beyond the second involve only \(p\le\sqrt H\) and cost
+\(O(\sqrt H\log H)\). We claim that at least \(M\exp(-o(k))\)
+residues \(b\bmod M\) satisfy \eqref{classes}.
+Take \(b=0\) at the full prime powers for \(p\le k^{3/4}\).
+The logarithmic cost is \(O(k^{3/4}\log H)=o(k)\).
+For each remaining \(p\), choose independently and uniformly modulo \(p^2\),
+avoiding \(b\equiv j\bmod p^2\) for \(1\le j\le H\) and
+\(b\equiv j\bmod p\) for \(1\le j\le R\). At least half the residues
+are available since \(H/p^2+R/p=o(1)\), so this costs at most
+\(\pi(k)\log2=o(k)\) in the logarithm.
+
+At a fixed shift the larger primes in these choices contribute a
+sum of independent indicators of mean at most
+\(2\sum_{k^{3/4}<p\le k}1/p=O(1)\).
+The chance that the sum reaches \(r=\lceil R/2\rceil\) is
+\(O(1)^r/r!\), by summing over subsets of size \(r\).
+With probability \(1-o(1)\) no shift reaches this threshold.
+The smaller primes contribute at most \(\log_2 H<R/2\), since they
+contribute exactly as in \(j\). For \(j\le R\) only those smaller
+primes contribute, and \(\Omega(j)\le j-1\). This proves the claim.
+
+Take \(p\) to be the first prime exceeding \(k\), so \(p/k\to1\).
+Numbers \(n=k+1+p^{k+2}m\) in \([X,2X]\) fail at shift \(k+1\).
+The interval for \(m\) has length \(X/p^{k+2}=\exp(k\log100+o(k))\),
+which exceeds \(M\) by an exponential factor. Each complete period
+hits every residue modulo \(M\) once. The good residues therefore
+supply \(\exp(k\log100+o(k))\) failures, proving Theorem~\ref{late}.
+
+\subsection*{Size of the prime tuple prediction}
+For a good residue \(b\) take \(g_j=\gcd(M,b-j)\). For \(1\le j\le k\)
+the required prime values are exactly those of the linear forms
+\[
+ (M/g_j)t+(b-j)/g_j,\qquad X\le Mt+b\le2X .
+\]
+All primes up to \(k\) divide every leading coefficient and none
+of the constant terms. Larger primes exclude exactly \(k\) distinct
+classes. Thus the system is admissible, with common singular series
+\[
+ \mathfrak S_k=
+ \prod_{p\le k}(1-1/p)^{-k}
+ \prod_{p>k}(1-k/p)(1-1/p)^{-k}
+ =\exp(k(\llog k+\gamma)+o(k)).
+\]
+For the last equality use Mertens' product theorem. Primes \(p>2k\)
+cost \(O(k^2\sum_{p>2k}p^{-2})=o(k)\) in the logarithm.
+For \(k<p\le2k\), the positive differences \(p-k\) are distinct.
+Writing \(r=\pi(2k)-\pi(k)\), the loss from \(1-k/p\) is at most
+\(r\log(2k)-\log(r!)=o(k)\), and the other factors cost \(O(r)\).
+
+Since \(g_j\le k^R\), all logarithms of these form values are
+\((1+o(1))k\log k\) uniformly. Apply the singular-series heuristic of Bateman and Horn \cite{BH}
+to each system. The integral of the product of inverse logarithms
+of the form values, times the singular series, is uniformly
+\[
+ \frac X M\left(\frac{\e^{\gamma+o(1)}}{k}\right)^k.
+\]
+Summing over the good residues gives the stated prediction.
+This calculation concerns the size of a conjectural main term.
+Applying a conjecture for each fixed tuple would give no uniform
+control when the tuple and the observation interval grow together.
+
+\begin{thebibliography}{9}
+\bibitem{BH}
+P.~T. Bateman and R.~A. Horn,
+\emph{A heuristic asymptotic formula concerning the distribution
+of prime numbers}, Math. Comp. \textbf{16} (1962), 363--367.
+\href{https://doi.org/10.1090/S0025-5718-1962-0148632-7}{doi:10.1090/S0025-5718-1962-0148632-7}.
+
+\bibitem{E}
+P. Erd\H{o}s, \emph{Some unconventional problems in number theory},
+Acta Math. Acad. Sci. Hungar. \textbf{33} (1979), 71--80.
+\href{https://doi.org/10.1007/BF01903382}{doi:10.1007/BF01903382}.
+
+\bibitem{EP}
+T. Bloom (ed.), \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/413}{Problem 413}.
+See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/413.lean}{Formal Conjectures statements}.
+
+\bibitem{Hong}
+C.~M. Hong, \emph{Sharp block maxima of shifted arithmetic functions.
+Applications to eight Erd\H{o}s problems}, preprint (2026).
+\href{https://hexagonmath.org/pdf/2612.05319v1}{Hexagon 2612.05319v1}.
+
+\bibitem{Lau}
+C.~F. Lau, \emph{On the number of prime factors of consecutive integers},
+preprint (2026). \href{https://arxiv.org/abs/2604.15042v3}{arXiv:2604.15042v3}.
+
+\bibitem{L4H}
+Lean4human, \emph{Short-gap restrictions for Erd\H{o}s 413 barriers},
+\href{https://github.com/lean4human/L4H-20261213-230914-40BD-DistinctPrimeFactorCountHasInfinitelyManyBarriers/issues/2}{issue 2},
+accessed 27 December 2026.
+
+\bibitem{Milne}
+J.~S. Milne, \emph{Algebraic Number Theory}, version 3.08 (2020).
+\href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{Course notes}.
+\end{thebibliography}
+\end{document}
