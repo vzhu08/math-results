@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 27 December 2026 · [Three-universal transversals for Suzuki groups, version 1](https://github.com/vzhu08/math-results/blob/ffc320383f4c9ce39e48c3c283e721a9d325cd86/results/suzuki-transversals/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/ffc320383f4c9ce39e48c3c283e721a9d325cd86/results/suzuki-transversals/paper.tex) · [Current note](results/suzuki-transversals/README.md).
+
 - 27 December 2026 · [Minimum spanning tree costs under connectivity conditioning, version 1](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/rwg-mst/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/rwg-mst/paper.tex) · [Current note](results/rwg-mst/README.md).
 
 - 27 December 2026 · [Sharp first-order error growth for recursive matrix multiplication, version 1](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/dyadic-roundoff/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/dyadic-roundoff/paper.tex) · [Current note](results/dyadic-roundoff/README.md).
