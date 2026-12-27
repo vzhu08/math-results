@@ -12,6 +12,51 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### 695 interior multiplier restriction
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md)
+
+[Erdos's original question](https://numdam.org/item/AST_1979__61__73_0.pdf#page=10) asks for divergence of the geometric mean in prime chains. [Ford, Konyagin and Luca, Theorem 4](https://arxiv.org/abs/0904.0473) bound exceptional endpoints. The present Proposition 3 is a finite restriction under a ceiling of eight.
+
+### 695 exit multiplier restriction
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#departure-after-209-twos)
+
+[Stones, Theorem 2](https://arxiv.org/abs/0908.2166v2) gives the primitive-root restriction for a run of twos. Proposition 4 applies finite residue checks to its six-step departure after 209 twos.
+
+### 695 iterated logarithm estimate
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#iterated-logarithm-bound)
+
+[Stones](https://arxiv.org/abs/0908.2166v2) bounds a single run. Theorem 1 combines finite departure and spacing estimates to bound a truncated product across runs.
+
+### 695 arbitrary conditional base
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#conditional-arbitrary-base-bound)
+
+[Ford, p. 687](https://ems.press/content/serial-article-files/46159#page=19) gives context for the conditional single-run bound. Theorem 1 propagates primitive-root infinitude into a product estimate with arbitrary fixed base.
+
+### 695 conditional weighted gain
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#conditional-power-gain)
+
+[Moree, item 49](https://arxiv.org/abs/math/0412262) reviews the relevant primitive-root distribution. Theorem 2 derives its power bound conditional on the specified weighted lower density.
+
+### 695 fixed multiplier classification
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#fixed-admissible-multipliers)
+
+[Stones, Theorem 2](https://arxiv.org/abs/0908.2166v2) treats the residue obstruction for one run. The second paper characterizes a single multiplier connecting two runs at all lengths.
+
+### 695 least admissible jump
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#least-locally-admissible-multiplier)
+
+[Kotbi, Theorems 1, 2 and 4](https://doi.org/10.5281/zenodo.25535572) use the same single-run residue sets and related Jacobi sums for sums of starts. This theorem instead estimates the first locally admissible multiplier between two runs.
+
+### 695 multiple admissible jumps
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#many-admissible-jumps-in-one-word)
+
+[Kotbi](https://doi.org/10.5281/zenodo.25535572) studies additive coverage for two starts. The present result propagates surviving residues through a word of many near-minimal jumps.
+
+### 695 rough chain example
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-695/README.md#rough-integer-chains-with-recurrent-prime-blocks)
+
+[Ford, Konyagin and Luca](https://arxiv.org/abs/0904.0473) study prime chains and prime endpoints. This construction permits composite terms to isolate what fixed-length prime blocks and roughness can imply.
+
 ### The ordered split for width-63 Walsh recovery
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/walsh-width/README.md)
 

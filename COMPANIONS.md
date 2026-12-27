@@ -413,3 +413,16 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Opposite roots in a progression](results/cube-diagonals/CENTER.md) | Written reduction · exact search | [Screened](PRIOR-WORK.md#two-cube-square-exclusions) |
 | [Positive integer roots through 48](results/cube-diagonals/DIAGONALS.md) | Exhaustive search | [Screened](PRIOR-WORK.md#two-cube-square-exclusions) |
+
+## [Multipliers in prime chains](results/erdos-695/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Departure after 209 twos](results/erdos-695/README.md#departure-after-209-twos) | [Lean](results/erdos-695/lean/README.md) verifies Proposition 4. | [Believed novel](PRIOR-WORK.md#695-exit-multiplier-restriction) |
+| [Iterated-logarithm bound](results/erdos-695/README.md#iterated-logarithm-bound) | [Written proof](results/erdos-695/paper.pdf) and [finite checks](results/erdos-695/check.py). | [Believed novel](PRIOR-WORK.md#695-iterated-logarithm-estimate) |
+| [Conditional arbitrary-base bound](results/erdos-695/README.md#conditional-arbitrary-base-bound) | [Written proof](results/erdos-695/paper.pdf). | [Believed novel](PRIOR-WORK.md#695-arbitrary-conditional-base) |
+| [Conditional power gain](results/erdos-695/README.md#conditional-power-gain) | [Written proof](results/erdos-695/paper.pdf). | [Believed novel](PRIOR-WORK.md#695-conditional-weighted-gain) |
+| [Fixed admissible multipliers](results/erdos-695/README.md#fixed-admissible-multipliers) | [Written proof](results/erdos-695/localseed.pdf). | [Believed novel](PRIOR-WORK.md#695-fixed-multiplier-classification) |
+| [Least locally admissible multiplier](results/erdos-695/README.md#least-locally-admissible-multiplier) | [Written proof](results/erdos-695/localseed.pdf) and [examples](results/erdos-695/local.py). | [Believed novel](PRIOR-WORK.md#695-least-admissible-jump) |
+| [Many admissible jumps in one word](results/erdos-695/README.md#many-admissible-jumps-in-one-word) | [Written proof](results/erdos-695/localseed.pdf). | [Believed novel](PRIOR-WORK.md#695-multiple-admissible-jumps) |
+| [Rough integer chains with recurrent prime blocks](results/erdos-695/README.md#rough-integer-chains-with-recurrent-prime-blocks) | [Written proof](results/erdos-695/localseed.pdf). | [Believed novel](PRIOR-WORK.md#695-rough-chain-example) |

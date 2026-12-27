@@ -1,0 +1,495 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.02in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Admissibility between Cunningham runs]{The least admissible
+multiplier between two Cunningham runs}
+\author{Vincent Zhu}
+\date{27 December 2026}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the arguments, checked examples, compared prior work and prepared the
+manuscript. Two further Codex agents independently reviewed the proofs.}
+
+\begin{abstract}
+Consider two runs of \(r\) steps \(q\mapsto2q+1\) separated by a single
+step \(q\mapsto mq+1\), with \(m>2\) even. Require that for every prime
+there be a starting residue for which none of the terms vanishes. We
+prove that the logarithm of the least admissible \(m\) differs from
+the sum of \(\log p\) over odd primes \(p\le r+2\) with primitive root
+two by \(O(r^{2/3}\log^2(r+2))\). Thus its linear asymptotic with
+Artin's constant is equivalent to the predicted primitive-root
+density. We construct words with a logarithmic number of simultaneous
+near-minimal multipliers. The proof uses character sums and a finite
+sieve on \(m\). We also construct exponentially bounded integer
+chains with linearly increasing lower bounds on prime factors and
+recurrent blocks of primes of any prescribed fixed length.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+
+Erd\H{o}s \cite[p.~81]{E} asked whether an increasing sequence of primes
+with \(q_i\mid q_{i+1}-1\) must satisfy \(q_n^{1/n}\to\infty\).
+After the possible first term 2, each step has the form
+\[
+ q_{i+1}=m_iq_i+1,\qquad m_i\in\{2,4,6,\ldots\}.
+\]
+A run of \(r\) twos gives \(r+1\) terms of a Cunningham chain of the
+first kind. We ask how small the multiplier between two long runs can
+be if no prime rules out the pattern by itself.
+
+For a finite word of positive even multipliers, regard all terms of
+the recurrence as affine forms in the initial term \(x\), including
+\(x\) itself. The word is \emph{admissible} if for each prime \(p\)
+there exists \(x\) modulo \(p\) making every form nonzero. The choice
+of \(x\) may depend on \(p\). Write \(W_r(m)\) for \(r\) twos followed
+by \(m>2\) even and then another \(r\) twos. Set
+\[
+ L(r)=\min\{m:W_r(m)\text{ is admissible}\}.
+\]
+Let \(\PP\) be the set of odd primes \(p\) for which
+\(\ord_p(2)=p-1\). Put \(\theta_2(z)=\sum_{p\le z,\,p\in\PP}\log p\).
+All logarithms are natural.
+
+\begin{theorem}\label{least}
+The minimum exists for every \(r\ge1\), and
+\[
+ 0<\log L(r)-\theta_2(r+2)\ll r^{2/3}\log^2(r+2).
+\]
+A fixed \(m>2\) even works for every \(r\) if and only if it is a
+power of two and every \(p\in\PP\) divides \(m-2\).
+\end{theorem}
+
+In particular \(L(r)\to\infty\) if and only if \(\PP\) is infinite.
+Moreover, for any \(A>0\),
+\[
+ \log L(r)\sim Ar
+ \quad\Longleftrightarrow\quad
+ \#\{p\le x:p\in\PP\}\sim A\frac{x}{\log x}.
+\]
+Indeed the error is \(o(r)\), and partial summation relates
+\(\theta_2\) to the counting function in both directions. The value
+\(A=0.373955\ldots\) corresponds to Artin's prediction \cite{Moree}.
+
+\begin{theorem}\label{many}
+For every \(\eps>0\) there is \(c>0\) such that, for all sufficiently
+large \(r\), there is an admissible word with \(k+1\) runs of \(r\)
+twos separated by \(k\ge c\log r\) single multipliers \(m_i>2\).
+Each of them satisfies
+\[
+ \theta_2(r+2)<\log m_i\le\theta_2(r+2)+\eps r.
+\]
+\end{theorem}
+
+Here one starting residue at each prime works for the entire word.
+Stones \cite[Theorem~2]{Stones} gives the primitive-root obstruction
+for a single run. Ford \cite[p.~687]{Ford} and Moree \cite[item~49]{Moree}
+discuss the resulting conditional length bound. Our upper bounds
+require a choice of the intervening multipliers satisfying all the
+local conditions simultaneously.
+
+Kotbi \cite[Theorems~1, 2 and~4]{Kotbi} studies sums of starting
+values of two Cunningham chains. He describes the allowed residues
+of one run and uses Jacobi sums to study coverage by their sumset.
+Here the end of one run determines the next starting value by an
+affine map. We bound the fraction of multipliers that leave too few
+choices and sieve over the multiplier to obtain a small one.
+
+Under Dickson's conjecture \cite{Dickson}, each admissible finite word
+has arbitrarily large starting values giving actual primes throughout.
+Indeed the forms have positive slopes and are pairwise nonproportional,
+since every later form is a positive multiple of the earlier form plus
+a positive constant. This gives no uniform bound on the first prime
+as the word grows. Section~\ref{rough} treats a different relaxation
+in which only some terms must be prime. We do not resolve the original question.
+
+\section{The local test}
+
+Work at an odd prime \(p\). In the coordinate \(y=q+1\), a step with
+multiplier \(m\) sends \(y\) to \(m(y-1)+2\). In particular a two
+doubles \(y\). For \(W_r(m)\) let \(y\) denote this coordinate at the
+end of the first run, and \(v\) its value at the start of the second.
+The necessary and sufficient conditions are
+\begin{equation}\label{sets}
+ y\notin\{2^j:0\le j\le r\},\qquad
+ v=m(y-1)+2\notin\{2^{-j}:0\le j\le r\}.
+\end{equation}
+Indeed \(y=2^r(x+1)\) ranges over \(\F_p\), and the excluded value
+of the coordinate at any term is 1. At \(p=2\) one simply starts odd.
+
+If \(p\in\PP\) and \(p\le r+2\), then \(y=v=0\) is forced. Hence
+\(p\mid m-2\), which proves the lower bound in Theorem~\ref{least}.
+It also proves the lower bound in Theorem~\ref{many} by restriction
+to any two successive runs.
+
+The same argument allows an arbitrary intervening word containing at
+least one non-two. Its map is \(y\mapsto My-D\), where \(M\) is the
+product of its multipliers and \(0<D<M\). Starting at \((1,0)\),
+appending \(m\) sends \((M,D)\) to \((mM,mD+m-2)\), preserving
+\(0\le D<M\) and making \(D\) positive at the first non-two.
+Thus every \(p\in\PP\) up to \(r+2\) divides \(D\). Over all admissible patterns with these bounding runs, the least
+possible \(\log M\) satisfies the same two bounds as \(\log L(r)\), since a single jump is allowed. The lower
+bound also holds for actual prime chains starting above \(r+2\), since each term then avoids the relevant primes.
+
+Two other consequences of \eqref{sets} will be useful.
+\begin{itemize}
+\item If \(p\notin\PP\) and \(p\nmid m\), both allowed sets have
+size at least \((p+1)/2\). The affine map is invertible, so the two
+conditions hold together for some \(y\).
+\item If \(p\mid m\), the new coordinate is \(v=2\), which is
+allowed exactly when \(\ord_p(2)>r+1\). One may then take \(y=0\).
+\end{itemize}
+
+Consequently a fixed \(m\) valid for every \(r\) has no odd prime
+divisor, and must be 2 modulo every \(p\in\PP\). Conversely these
+conditions suffice by the first observation and the choice \(y=0\)
+on \(\PP\).
+
+For any fixed \(r\), take \(m=2^{1+h}\) with \(h>0\) divisible by
+\(p-1\) for every \(p\in\PP\) up to \(2r+2\). This works, since for
+\(p>2r+2\) the two forbidden sets together exclude at most \(2r+2\)
+values of \(y\). This proves existence. If \(\PP\) is finite, the
+same construction using every \(p\in\PP\) works for all \(r\).
+Infinitude forces divergence of \(L(r)\) by the lower bound.
+
+\section{Two estimates}
+
+We first bound the number of multipliers for which too few starting
+residues survive. Write \(G=\F_p^\times\), and extend every
+multiplicative character by zero at zero.
+
+\begin{lemma}\label{character}
+Let \(V=\{v-2:v\in\F_p,\ v\notin\{2^{-j}:0\le j\le r\},\
+v\ne2\}\). We may additionally exclude \(v=0\). Then, for each
+nonprincipal character \(\chi\) of \(G\),
+\[
+ \left|\sum_{b\in V}\chi(b)\right|\ll\sqrt p\log p.
+\]
+\end{lemma}
+
+\begin{proof}
+The complete sum of \(\chi(v-2)\) over \(\F_p\) is zero. Deleting
+\(v=2\) contributes nothing, and deleting \(v=0\) changes the sum by
+at most one. It remains to sum over the distinct excluded powers.
+These form a consecutive interval of exponents in \(H=\langle2\rangle\),
+possibly all of \(H\).
+
+Put \(d=|H|\). The indicator of the interval in \(H\) has a Fourier
+expansion with sum of absolute coefficients \(O(\log p)\). Indeed,
+at a nonzero frequency \(j\bmod d\) the geometric series, normalized
+by \(d\), is \(O(1/\min(j,d-j))\) for \(1\le j<d\). The constant
+coefficient has size at most one. Each character on \(H\), extended
+by zero off \(H\), is the average of all its extensions to \(G\) by
+orthogonality on \(G/H\). This gives an expansion on \(G\) with the
+same bound on the sum of absolute coefficients.
+
+For each character \(\psi\) in this expansion, substituting \(v=2z\)
+shows that the absolute value of
+\(\sum_{v\in G}\psi(v)\chi(v-2)\) equals that of the Jacobi sum
+\(J(\psi,\chi)\). It is \(\sqrt p\) when \(\psi\) and \(\psi\chi\)
+are nonprincipal, and one otherwise
+\cite[Corollary~2.5 and Theorem~2.6]{Conrad}.
+\end{proof}
+
+\begin{lemma}\label{variance}
+Take a nonempty \(U\subset G\) and a nonempty \(V\) as in
+Lemma~\ref{character}. For \(u\in G\) put
+\[
+ N(u)=\#\{(a,b)\in U\times V:b=ua\},\qquad
+ \mu=\frac{|U|\,|V|}{p-1}.
+\]
+The fraction of \(u\in G\) with \(N(u)<\mu/2\) is
+\[
+ \ll \frac{p^2\log^2 p}{|U|\,|V|^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The mean is \(\mu\), since each pair determines one quotient.
+Multiplicative character orthogonality gives
+\[
+ \sum_{u\in G}|N(u)-\mu|^2
+ =\frac1{p-1}\sum_{\chi\ne1}
+ \left|\sum_{a\in U}\chi(a)\right|^2
+ \left|\sum_{b\in V}\chi(b)\right|^2
+ \ll p\log^2 p\,|U|,
+\]
+by Lemma~\ref{character} and Parseval for \(U\). Divide by
+\((p-1)(\mu/2)^2\).
+\end{proof}
+
+\begin{lemma}\label{sieve}
+Fix \(A>0\) and \(r\ge2\). At each of at most \(r^A\) distinct primes
+exclude at most \(r^A\) residue classes. Suppose their fractions
+\(\delta_p\) satisfy \(\delta_p\le1/2\), and put
+\(\lambda=\sum_p\delta_p\). Some positive integer \(t\) avoiding
+every exclusion satisfies
+\[
+ \log t\ll_A (1+\lambda)\log r.
+\]
+\end{lemma}
+
+\begin{proof}
+The product of \(1-\delta_p\) is at least \(e^{-2\lambda}\).
+Count \(1\le t\le X\) by inclusion-exclusion through an odd order
+\(J\) between \(20(1+\lambda)\) and \(20(1+\lambda)+2\), giving a
+lower bound. For \(j\) selected primes the intersection count is
+\(X\) times the product of their fractions with error at most
+\(r^{Aj}\), by the Chinese remainder theorem applied to each choice
+of excluded classes. The total error is at most
+\((2r^{2A})^{J+1}\). The omitted part of the density expansion has
+absolute value at most
+\[
+ \sum_{j>J}\lambda^j/j!
+ \le \frac{20}{19}(e/20)^{J+1}<\tfrac12 e^{-2\lambda}.
+\]
+Taking \(X=\lceil4 e^{2\lambda}(2r^{2A})^{J+1}\rceil\) gives a positive
+count. This estimate uses no upper bound on the primes themselves.
+\end{proof}
+
+\section{One intervening multiplier}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{least}]
+It suffices to treat large \(r\). Set
+\[
+ h=\lceil r^{2/3}\log(r+2)\rceil,\qquad
+ Q=\prod_{\substack{p\in\PP\\p\le r+2+h}}p.
+\]
+We shall take \(m=2+2Qt\) for a positive integer \(t\). At primes
+dividing \(Q\), choose \(y=v=0\). At every other odd prime, varying
+\(t\) varies \(m\) bijectively modulo that prime.
+
+For \(p\notin\PP\) odd with \(\ord_p(2)\le r+1\), exclude the single
+residue giving \(m=0\bmod p\). This suffices for all odd primes
+outside \(\PP\) by Section~2. The number of such exclusions is
+\(O(r^2)\), since all the primes in question divide
+\[
+ \prod_{j=1}^{r+1}(2^j-1).
+\]
+The sum of their excluded fractions is \(O(\log r)\), by comparison
+with a harmonic sum of \(O(r^2)\) terms.
+
+For \(p\in\PP\) larger than \(r+2+h\), the case \(p\mid m\) is
+harmless, since \(\ord_p(2)>r+1\). When \(p>2r+2\) and \(p\nmid m\),
+the union bound used in Section~2 applies. It remains to treat
+\(r+2+h<p\le 2r+2\) in \(\PP\) and \(m\ne0\bmod p\).
+
+Write \(s=p-r-2\). Take \(U\) to consist of \(y-1\) for the nonzero
+allowed \(y\) in \eqref{sets}. Take \(V\) from Lemma~\ref{character}
+with \(v=0\) excluded. Then \(|U|=s\) and \(|V|=s-1\), since 2 is
+an allowed \(v\) before its deletion. A pair with \(b=ma\) supplies
+\eqref{sets}. Discard the nonzero residues giving \(N(m)<\mu/2\).
+This can discard some valid choices, which is harmless for an upper
+bound. By Lemma~\ref{variance} the excluded fraction satisfies
+\[
+ \delta_p\ll p^2\log^2 p/s^3.
+\]
+Since \(s>h\), this is \(O(1/\log r)\) uniformly. The sum over this
+range of primes is at most
+\[
+ O\left(r^2\log^2 r\sum_{s>h}s^{-3}\right)=O(r^{2/3}).
+\]
+
+All exclusions now satisfy Lemma~\ref{sieve} for large \(r\), giving
+\(\log t\ll r^{2/3}\log r\). The bound follows from
+\(m\le4Qt\) and
+\(\log Q\le\theta_2(r+2)+O(h\log r)\).
+\end{proof}
+
+\section{Simultaneous multipliers}
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+Put \(\eta=\min(1/4,\eps/8)\). Let \(Q\) be the product, without
+multiplicities, of the odd primes up to \(\sqrt r\) and all primes
+in \(\PP\) up to \(r+2+\eta r\). By the prime number theorem
+\[
+ \log Q\le \theta_2(r+2)+\eps r/2
+\]
+for all sufficiently large \(r\). Set \(\delta=\eta/4\), choose
+\(0<\beta\le1/(8\log(2/\delta))\), and take
+\[
+ k=\lfloor\beta\log r\rfloor,\qquad T=(k+1)(r+1).
+\]
+Here \(T\) counts the terms of the whole pattern. We will choose the
+\(k\) jumps in order, each of the form
+\[
+ m_i=2+2Qt_i,\qquad 1\le t_i\le\exp(\sqrt r).
+\]
+At \(p\mid Q\) the initial residue \(-1\) works throughout. At all
+other odd primes we may specify exclusions on \(m_i\) as exclusions
+on \(t_i\).
+
+\smallskip
+\noindent\emph{Primes \(p\le T\) outside \(2Q\).}
+Such a \(p\) exceeds \(\sqrt r\). The allowed sets of \(y\) at
+the beginning and end of a single run both have size at least
+\(\delta p+1\) for large \(r\). This follows from the proper subgroup
+bound if \(p\notin\PP\). Otherwise \(p>r+2+\eta r\) and each forbidden
+set has size at most \(r+1\).
+
+Let \(U\) consist of all possible \(y-1\) at the end of the current
+run arising from starting values which have survived the entire
+prefix modulo \(p\). Initially \(|U|\ge\delta p\). Use \(V\) from
+Lemma~\ref{character}, retaining \(v=0\), so \(|V|\ge\delta p\).
+Exclude the residue \(m_i=0\bmod p\) and the nonzero residues with
+\(N(m_i)<\mu/2\). Every surviving pair gives the next endpoint
+\[
+ 2^r(m_i a+2)-1,\qquad a\in U.
+\]
+These endpoints are distinct for distinct \(a\), so the next set
+has size at least \((\delta/2)|U|\). Hence the sets throughout have
+size at least \(\delta p\,r^{-1/8}\), by the choice of \(\beta\).
+
+By Lemma~\ref{variance}, at any stage the excluded fraction is
+\[
+ \le \frac1p+O_\eps\left(\frac{\log^2p}{|U|}\right)
+ \ll_\eps \frac{r^{1/8}\log^2 r}{p}.
+\]
+It is uniformly less than \(1/2\) for large \(r\). The sum of these
+fractions is \(O_\eps(r^{1/8}\log^3 r)\).
+
+\smallskip
+\noindent\emph{Primes \(p>T\).}
+If \(p\) divides no jump, all \(T\) forms have slopes invertible
+modulo \(p\), so together they exclude at most \(T<p\) seeds.
+At each stage exclude \(m_i=0\bmod p\) for \(T<p\le r^4\), and
+also for \(p>r^4\) with \(\ord_p(2)\le r+1\). These restrictions have
+total excluded fraction \(O(\log r)\), by the product argument
+of Section~4 and the harmonic sum up to \(r^4\).
+
+It remains to account for primes \(p>r^4\) with \(\ord_p(2)>r+1\)
+that divide some jump. Prior to their first such jump, a seed exists
+by the preceding union bound. At this jump the new coordinate is
+\(v=2\) regardless of that seed, and the following run is allowed by
+the order condition. The trajectory from then on is fixed modulo \(p\).
+At a later stage it suffices to exclude those at most \(r+1\) residues
+of \(m_i\) for which \(m_i(y-1)+2\) is forbidden at the start of the
+next run. Here \(y-1\ne0\) by survival so far. This rule also handles
+repeated divisibility by \(p\).
+
+At any stage the number of such primes dividing earlier jumps is
+\(O_\eps(kr)\), since each earlier jump has logarithm \(O_\eps(r)\).
+Their total excluded fraction is \(O_\eps(kr(r+1)/r^4)\).
+These exclusions depend only on already chosen jumps.
+
+\smallskip
+At each stage we have a polynomial number of primes and a polynomial
+bound on the number of excluded residues at each. Lemma~\ref{sieve}
+gives
+\[
+ \log t_i\ll_\eps r^{1/8}\log^4 r<\sqrt r
+\]
+for all sufficiently large \(r\), uniformly in the preceding choices.
+This completes the induction. Taking \(c=\beta/2\) absorbs the floor,
+and the claimed upper bound follows from \(m_i\le4Qt_i\).
+\end{proof}
+
+\newpage
+\section{Integer chains with recurrent prime blocks}\label{rough}
+
+The preceding results concern obstructions modulo one prime at a
+time. We finish with actual integer values satisfying simultaneous
+divisibility restrictions at all scales.
+
+\begin{theorem}
+For any positive integers \(a,b\) there are odd integers \(q_n>1\)
+with \(q_{n+1}=m_nq_n+1\), \(m_n\) positive and even, and a constant
+\(K\) with the following properties.
+\begin{enumerate}
+\item \(q_n\le K^{n+1}\) for all \(n\).
+\item Every prime factor of \(q_n\) exceeds \(an\) for all sufficiently
+large \(n\).
+\item There are infinitely many blocks of \(b\) consecutive prime
+terms and arbitrarily late, arbitrarily long runs of twos.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Linnik's theorem \cite[p.~4]{Linnik} each reduced residue class
+modulo \(M\ge2\) contains a prime at most \(CM^\ell\) with absolute
+constants \(C\) and \(\ell\ge1\). Put \(h=\max(2,b)\). Take an integer
+\(B>\ell^h+1\) and let \(N_j=B^j\), starting with \(j\) large enough
+that \(N_{j+1}-N_j>h\). Begin with \(q_0=3\) and use twos up to the
+first stage.
+
+Given \(q=q_{N_j}\), let \(P\) be twice the product of the odd primes
+up to \(aN_{j+1}\). Choose \(q_{N_j+1}\) by Linnik's theorem in the
+class \(1\bmod qP\). For each of the next \(h-1\) terms, with preceding
+term \(s\), use the same theorem for the class
+\[
+ 1\bmod s,\qquad -1\bmod P.
+\]
+The moduli are coprime since \(s\) is 1 or \(-1\) modulo \(P\).
+The class is reduced. Each new prime is odd and larger than its
+predecessor, since the only smaller positive candidate is 1. The
+multiplier is even by parity. The last chosen prime is \(-1\bmod P\),
+which is preserved by twos until \(N_{j+1}\). Thus every term from
+\(N_j+1\) through \(N_{j+1}\) is coprime to \(P\), as required.
+
+By Chebyshev's estimate \(\log P=O_a(N_{j+1})\). For
+\(x_j=\log q_{N_j}\), the \(h\) prime choices and remaining twos give
+\[
+ x_{j+1}\le\ell^h x_j+O_{a,b,B}(N_{j+1}).
+\]
+After division by \(N_{j+1}\) the coefficient of \(x_j/N_j\) is
+\(\ell^h/B<1\). Thus \(x_j=O(N_j)\). Monotonicity and the fixed
+stage ratio imply \(\log q_n=O(n)\), giving a single \(K\) after
+increasing it for the finite prefix.
+\end{proof}
+
+The block length \(b\) is fixed before choosing the chain. The
+construction allows composite terms, so neither the roughness
+condition nor its conjunction with these prime blocks suffices
+for the conclusion of Erd\H{o}s.
+
+\begin{thebibliography}{9}
+\bibitem{Conrad}
+K. Conrad, \emph{Gauss and Jacobi sums on finite fields and
+\(\mathbb Z/m\mathbb Z\)}, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{expository notes}, Section~2.
+
+\bibitem{E}
+P. Erd\H{o}s, \emph{Some unconventional problems in number theory},
+Ast\'erisque \textbf{61} (1979), 73--82.
+\href{https://numdam.org/item/AST_1979__61__73_0.pdf}{Numdam}.
+
+\bibitem{Ford}
+K. Ford, \emph{Prime chains and Pratt trees}, report on joint work with
+S.~V. Konyagin and F. Luca, in \emph{Analytic Number Theory},
+Oberwolfach Report 14/2008, p.~687.
+\href{https://ems.press/content/serial-article-files/46159\#page=19}{EMS Press}.
+
+\bibitem{Kotbi}
+L. Kotbi, \emph{A tower of Goldbach problems for Cunningham chains},
+preprint (22 December 2026).
+\href{https://doi.org/10.5281/zenodo.25535572}{Zenodo}.
+
+\bibitem{Moree}
+P. Moree, \emph{Artin's primitive root conjecture---a survey},
+Integers \textbf{12} (2012), 1305--1416.
+\href{https://arxiv.org/abs/math/0412262}{Expanded version}.
+
+\bibitem{Stones}
+D.~S. Stones, \emph{On prime chains}, preprint (2009).
+\href{https://arxiv.org/abs/0908.2166v2}{arXiv:0908.2166v2}.
+
+\bibitem{Dickson}
+E.~W. Weisstein, \href{https://mathworld.wolfram.com/DicksonsConjecture.html}{\emph{Dickson's conjecture}}, MathWorld, accessed 27 December 2026.
+
+\bibitem{Linnik}
+T. Xylouris, \emph{\"Uber die Linniksche Konstante}, diploma thesis,
+University of Bonn (2009).
+\href{https://arxiv.org/abs/0906.2749}{arXiv:0906.2749}.
+\end{thebibliography}
+\end{document}
