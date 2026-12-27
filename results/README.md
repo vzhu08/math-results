@@ -108,6 +108,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [The two largest exceptions in Erdős Problem 889](erdos-889/README.md) | Largest start with at most one distinct prime divisor greater than the shift is 330. | Written · [Paper](erdos-889/paper.pdf) | [Believed novel](../PRIOR-WORK.md#889-maximum-330) |
 | [Upper bounds and odd barriers for prime factor counts](erdos-413/README.md) | For either prime factor count, on any interval of $Y$ consecutive positive integers the fraction of barriers is at most $\exp(-L^2/4-(L/2)\log\log L+O(L))$ as $Y$ grows, with $L=\log\log Y$ and a uniform error. | Written · [Paper](erdos-413/paper.pdf) | [Believed novel](../PRIOR-WORK.md#413-interval-count-with-a-secondary-term) |
 | [A 3-adic identity for four cubes](p-adic-four-cubes/README.md) | Four degree-117 polynomials over the 3-adics take integral values on the closed unit ball and have cube sum $X$. | Written · [Paper](p-adic-four-cubes/paper.pdf) · [Certificate](p-adic-four-cubes/verify.py) | [Screened](../PRIOR-WORK.md#a-local-four-cubes-identity) |
 | [Multipliers in prime chains](erdos-695/README.md) | A prime-chain segment entirely above 41 with every multiplier at most eight has only twos at positions at least 1054 steps from both ends, with the strict end convention of Proposition 3. | Written · [Paper](erdos-695/paper.pdf) | [Believed novel](../PRIOR-WORK.md#695-interior-multiplier-restriction) |

@@ -12,6 +12,14 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+<a id="889-maximum-330"></a>
+
+- [Distinct prime divisors](results/erdos-889/README.md#distinct-prime-divisors) (27 December 2026). The 1967 Erdős–Selfridge paper conjectured 330 and gave the finite list. Chen, FGK666 and the Left to Solve R1 and R2 work supply finiteness or auxiliary results. The new endpoint argument combines the separate R2 H1–H3 inputs with a finite support certificate. See the [original article](https://www.renyi.hu/~p_erdos/1967-21.pdf) and the [paper](results/erdos-889/paper.pdf).
+
+<a id="889-maximum-80"></a>
+
+- [Largest start for exact prime-power components](results/erdos-889/README.md#exact-prime-power-components) (27 December 2026). The 1967 paper conjectured 80. Kitamura proves finiteness and checks the list through 80. The lowercase classification and five explicit exclusions give the global upper endpoint. See the [original article](https://www.renyi.hu/~p_erdos/1967-21.pdf) and the [paper](results/erdos-889/paper.pdf).
+
 ### Precision and the folded wire cost rate
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/folded-wire/README.md)
 
@@ -1435,6 +1443,14 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+<a id="889-prime-support-certificate"></a>
+
+- [Finite prime-support certificate](results/erdos-889/README.md#finite-prime-support-certificate) (27 December 2026). Prior small-shift congruences and first-missing-prime arguments appear in the effective finiteness literature and the separate Left to Solve R2 proof. The paper checks a certificate with the stated prime support, cutoff and witness offsets. See the [original article](https://www.renyi.hu/~p_erdos/1967-21.pdf) and the [paper](results/erdos-889/paper.pdf).
+
+<a id="889-conditional-reduction"></a>
+
+- [Conditional Lean reduction for 330](results/erdos-889/README.md#lean-reduction-for-the-bound-at-330) (27 December 2026). The Lean proof checks the reduction with the prior height and divisibility bound, primorial comparison and finite certificate as hypotheses. See the [original article](https://www.renyi.hu/~p_erdos/1967-21.pdf) and the [paper](results/erdos-889/paper.pdf).
 
 ### Seven-clique separation in two-planar graphs
 **Screened** · 2026-12-27 · [Result](results/two-planar-cliques/README.md)

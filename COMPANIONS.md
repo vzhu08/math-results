@@ -468,3 +468,11 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Crossing-corner triangles and one prism drawing](results/two-planar-cliques/README.md#crossing-corner-triangles-and-one-prism-drawing) | [Written proof](results/two-planar-cliques/paper.pdf) and [finite cases](results/two-planar-cliques/cut_check.py). | [Screened](PRIOR-WORK.md#crossing-corner-triangles-in-two-planar-graphs) |
+
+## [The two largest exceptions in Erdős Problem 889](results/erdos-889/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Largest start for exact prime-power components](results/erdos-889/README.md#exact-prime-power-components) | Written · [Paper](results/erdos-889/paper.pdf) | [Believed novel](PRIOR-WORK.md#889-maximum-80) |
+| [Finite prime-support certificate](results/erdos-889/README.md#finite-prime-support-certificate) | Written · [Checker](results/erdos-889/check.py) | [Screened](PRIOR-WORK.md#889-prime-support-certificate) |
+| [Conditional Lean reduction for 330](results/erdos-889/README.md#lean-reduction-for-the-bound-at-330) | Conditional Lean · [Proof](results/erdos-889/lean/README.md) | [Screened](PRIOR-WORK.md#889-conditional-reduction) |
