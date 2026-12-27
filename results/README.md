@@ -2,7 +2,7 @@
 
 [Featured results](../README.md) · [Companion results](../COMPANIONS.md) · [Conjectures](../conjectures/README.md) · [Observations](../observations/README.md) · [Versions](../VERSIONS.md) · [Novelty and prior work](../PRIOR-WORK.md)
 
-[Algebraic combinatorics](#algebraic-combinatorics) · [Graph theory](#graph-theory) · [Combinatorial games](#combinatorial-games) · [Coding theory](#coding-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Optimization](#optimization) · [Convex geometry](#convex-geometry) · [Computational complexity](#computational-complexity)
+[Algebraic combinatorics](#algebraic-combinatorics) · [Graph theory](#graph-theory) · [Combinatorial games](#combinatorial-games) · [Coding theory](#coding-theory) · [Probability](#probability) · [Automata and sequences](#automata-and-sequences) · [Additive number theory](#additive-number-theory) · [Arithmetic and Diophantine approximation](#arithmetic-and-diophantine-approximation) · [Analysis and quadrature](#analysis-and-quadrature) · [Optimization](#optimization) · [Convex geometry](#convex-geometry) · [Geometry and topology](#geometry-and-topology) · [Computational complexity](#computational-complexity)
 
 **Lean** links to formal statements checked by the Lean kernel. **Partial Lean** covers specific lemmas of a longer argument. **Written** marks a proposed proof without formal verification. **Checks** links to reproducible calculations. Supplements may have different evidence from the main theorem. See the [verification guide](../VERIFY.md) for instructions.
 
@@ -18,6 +18,8 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Three cycle counts under opposite shifts](shifted-cycles/README.md) | A color-histogram formula, orbit interpretation and trace–determinant contraction for the joint cycle polynomial. | Written · [Paper](shifted-cycles/paper.pdf) · [Checks](shifted-cycles/check.py) | [Screened](../PRIOR-WORK.md#three-cycle-counts-under-opposite-shifts) |
 | [Paths minimizing the number of paths below them](young-path-minimizers/README.md) | A rule returns every minimizer, including ties, in time polynomial in the explicit path length. | Written · [Paper](young-path-minimizers/paper.pdf) · [Checks](young-path-minimizers/check.py) | [Screened](../PRIOR-WORK.md#paths-minimizing-the-number-of-paths-below-them) |
 | [Dissecting two copies of a polyomino](polyomino-doubling/README.md) | A finite dissection bound through area ten and a general upper bound for all finite edge-connected polyominoes. | Written · [Paper](polyomino-doubling/paper.pdf) · [Checks](polyomino-doubling/check.py) | [Screened](../PRIOR-WORK.md#dissecting-two-copies-of-a-polyomino) |
+| [Strict bounds for the Stanley partition difference](stanley-partition-bounds/README.md) | The paper proves both strict inequalities posed by Berkovich and Garvan, for the absolute Stanley partition difference over the required even and odd ranges. | Written · [Paper](stanley-partition-bounds/paper.pdf) | [Screened](../PRIOR-WORK.md#stanley-partition-bounds) |
+| [A Brownian limit for the size of strict odd core partitions](odd-core-size-limit/README.md) | For uniformly chosen distinct-part partitions with no hooks divisible by 2n+1 or 2n+3, the paper identifies the limiting law of the centered and scaled size by a functional of standard Brownian motion. | Written · [Paper](odd-core-size-limit/paper.pdf) | [Screened](../PRIOR-WORK.md#odd-core-size-limit) |
 
 ## Graph theory
 
@@ -44,6 +46,8 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 |---|---|---|---|
 | [Distinct squares in a strip](square-stacks/README.md) | Certifies all 61 geometric maxima in OEIS A350417. | [Paper](square-stacks/paper.pdf) · [Exact checks](square-stacks/README.md#verification) | [Known in part](../PRIOR-WORK.md#distinct-square-stacking-maxima) |
 | [Large openings in Catch-Up](catch-up/README.md) | Taking one prevents a loss against the largest ⌊(N − 2)/√5⌋ opening choices. The third-largest case holds for all N ≥ 6. The full draw conjecture stays open. | [Written proof](catch-up/large-openings.pdf) · [Partial Lean](catch-up/AstraLive/Solution.lean) · [Checks](catch-up/endpoints.py) | [Believed novel](../PRIOR-WORK.md#large-openings-in-catch-up) |
+| [A finite-state rule for Wythoff value one](wythoff-value-one/README.md) | A 165-state rule classifies every pair of pile sizes with Grundy value one in ordinary Wythoff Nim, including equal and empty piles.. | Written · [Paper](wythoff-value-one/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-one) |
+| [Fibonacci digits and Wythoff value two](wythoff-value-two/README.md) | A 6,711-state Fibonacci-digit construction recognizes the positions of Grundy value two in ordinary Wythoff Nim. | Written · [Paper](wythoff-value-two/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-two) |
 
 ## Coding theory
 
@@ -69,6 +73,8 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Exactly one rare label](rare-events/README.md) | Kahn’s sharp asymptotic for monotone CNFs of sublogarithmic clause width, with a bound in terms of the probability of avoiding all labels. | [Argument](rare-events/ONE.md) and [Lean thinning and checks](rare-events/README.md#verification) | [Believed novel](../PRIOR-WORK.md#one-rare-increasing-event) |
 | [Rare counts with limited input reuse](rare-counts/README.md) | Every limit at bounded mean is compound Poisson with jumps at most the fixed number of uses of an input. Includes a growing-reuse case of Kahn’s conjecture. | [Proof](rare-counts/READ-K.md) · [Lean finite estimates (2)–(4)](rare-counts/finite-blocks/README.md) · [Checks](rare-counts/README.md#verification) | [Believed novel](../PRIOR-WORK.md#limits-under-bounded-reuse) |
 | [Normal approximation for group counts](occupancy/README.md) | Optimal variance order for distinct labels with arbitrary dependence inside bounded groups. Includes joint frequency counts. | [Proof](occupancy/RATE.md) and [partial Lean and checks](occupancy/README.md#verification) | [Believed novel](../PRIOR-WORK.md#group-occupancy-rates) |
+| [An improved one-sided error bound for the randomized cross-validation classifier](kfold-risk/README.md) | A fold-count confidence bound improves the one-sided Hoeffding bound for uniform randomized prediction. | Written · [Paper](kfold-risk/paper.pdf) | [Screened](../PRIOR-WORK.md#randomized-cross-validation-risk) |
+| [An exact distribution for pure equilibria in three-player games by counting column types](three-player-nash/README.md) | Column types give the exact law of the number of pure equilibria in random three-player games. | Written · [Paper](three-player-nash/paper.pdf) | [Screened](../PRIOR-WORK.md#three-player-pure-equilibrium-distribution) |
 
 ## Automata and sequences
 
@@ -79,6 +85,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [Degrees of infinite streams](stream-extensions/README.md) | A transducer atom in every Turing degree, restricted minimal covers and a prime-set obstruction. | Written | [Screened](../PRIOR-WORK.md#other-stream-degrees) |
 | [Polynomial transducer degrees](polynomial-streams/README.md) | Decision procedures for polynomial equivalence in every order and for comparison below a pure power. | Written · [Checks](polynomial-streams/compare.py) | [Screened](../PRIOR-WORK.md#other-stream-degrees) |
 | [Shifted Hankel determinants](hankel-folding/README.md) | An extension of the regular seven-letter result to arbitrary folding instructions and a minimum in a restricted class. | Written · [Checks](hankel-folding/check.py) | [Believed novel](../PRIOR-WORK.md#hankel-determinants) |
+| [Unbounded growth in Life with three-step majority memory](life-with-three-step-memory/README.md) | Two finite configurations give unbounded growth in Life with three-step majority memory. | Written · [Paper](life-with-three-step-memory/paper.pdf) | [Screened](../PRIOR-WORK.md#life-with-three-step-memory) |
 
 ## Additive number theory
 
@@ -168,27 +175,20 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 |---|---|---|---|
 | [Stretching finite abelian orbits](sup-norm-periods/README.md) | A uniform stretch gives the sharp $2^n$ period bound for real sup-norm nonexpansive maps. | Written · [Paper](sup-norm-periods/paper.pdf) | [Believed novel](../PRIOR-WORK.md#stretching-finite-abelian-orbits) |
 | [Soifer's six class](soifer/README.md) | A three-chord criterion for a given convex figure to admit five points with all ten triangle areas greater than one quarter of the figure's area. | Written · [Partial Lean](soifer/AstraLive/Solution.lean) · [Checks](soifer/CHECKS.md) | [Screened](../PRIOR-WORK.md#soifers-six-class) |
+| [Counting convex pentagons with a mutually avoiding core](convex-pentagons-avoiding-core/README.md) | For 2m+t planar points in general position, with m at least four and t in {0,1,2}, suppose two m-point subsets are mutually avoiding. | Written · [Paper](convex-pentagons-avoiding-core/paper.pdf) | [Screened](../PRIOR-WORK.md#convex-pentagons-avoiding-core) |
+
+## Geometry and topology
+
+| Note | Contribution | Evidence | Novelty |
+|---|---|---|---|
+| [An octic tube around a trefoil](octic-trefoil-tube/README.md) | The paper constructs a degree-eight polynomial whose entire real zero set at the specified level is the smooth boundary of a tube around a trefoil, and obtains the matching degree minimum for that scope using Kuperberg’s geometric lower bound.. | Written · [Paper](octic-trefoil-tube/paper.pdf) | [Screened](../PRIOR-WORK.md#octic-trefoil-tube) |
+| [A geometric construction of planar extensions with dilation three](planar-extension-dilation/README.md) | A written construction enlarges a connected planar set of finite length by a controlled amount so that any pair of points of the enlarged set can be joined within three times its Euclidean distance. | Written · [Paper](planar-extension-dilation/paper.pdf) | [Screened](../PRIOR-WORK.md#planar-extension-dilation) |
 
 ## Computational complexity
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
 | [Surjectivity onto the plane](relu-plane/README.md) | **Myrisiotis's Open Problem 1.** Deciding surjectivity with one hidden ReLU layer and two outputs is Π₂ᴾ-complete even with hidden fan-in three and integer parameters bounded by four. Input dimension varies. | Written complexity proof · [Lean reduction](relu-plane/AstraLive/Solution.lean) · [Preprint](relu-plane/paper.pdf) · [Code](relu-plane/network.py) | [Believed novel](../PRIOR-WORK.md#surjectivity-onto-the-plane) |
-
-## December 26 results
-
-| Note | Contribution | Evidence | Novelty |
-|---|---|---|---|
-| [Strict bounds for the Stanley partition difference](stanley-partition-bounds/README.md) | The paper proves both strict inequalities posed by Berkovich and Garvan, for the absolute Stanley partition difference over the required even and odd ranges. | Written · [Paper](stanley-partition-bounds/paper.pdf) | [Screened](../PRIOR-WORK.md#stanley-partition-bounds) |
-| [A finite-state rule for Wythoff value one](wythoff-value-one/README.md) | A 165-state rule classifies every pair of pile sizes with Grundy value one in ordinary Wythoff Nim, including equal and empty piles.. | Written · [Paper](wythoff-value-one/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-one) |
-| [Fibonacci digits and Wythoff value two](wythoff-value-two/README.md) | A 6,711-state Fibonacci-digit construction recognizes the positions of Grundy value two in ordinary Wythoff Nim. | Written · [Paper](wythoff-value-two/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-two) |
-| [Unbounded growth in Life with three-step majority memory](life-with-three-step-memory/README.md) | Two finite configurations give unbounded growth in Life with three-step majority memory. | Written · [Paper](life-with-three-step-memory/paper.pdf) | [Screened](../PRIOR-WORK.md#life-with-three-step-memory) |
-| [An octic tube around a trefoil](octic-trefoil-tube/README.md) | The paper constructs a degree-eight polynomial whose entire real zero set at the specified level is the smooth boundary of a tube around a trefoil, and obtains the matching degree minimum for that scope using Kuperberg’s geometric lower bound.. | Written · [Paper](octic-trefoil-tube/paper.pdf) | [Screened](../PRIOR-WORK.md#octic-trefoil-tube) |
-| [A geometric construction of planar extensions with dilation three](planar-extension-dilation/README.md) | A written construction enlarges a connected planar set of finite length by a controlled amount so that any pair of points of the enlarged set can be joined within three times its Euclidean distance. | Written · [Paper](planar-extension-dilation/paper.pdf) | [Screened](../PRIOR-WORK.md#planar-extension-dilation) |
-| [A Brownian limit for the size of strict odd core partitions](odd-core-size-limit/README.md) | For uniformly chosen distinct-part partitions with no hooks divisible by 2n+1 or 2n+3, the paper identifies the limiting law of the centered and scaled size by a functional of standard Brownian motion. | Written · [Paper](odd-core-size-limit/paper.pdf) | [Screened](../PRIOR-WORK.md#odd-core-size-limit) |
-| [An improved one-sided error bound for the randomized cross-validation classifier](kfold-risk/README.md) | A fold-count confidence bound improves the one-sided Hoeffding bound for uniform randomized prediction. | Written · [Paper](kfold-risk/paper.pdf) | [Screened](../PRIOR-WORK.md#randomized-cross-validation-risk) |
-| [An exact distribution for pure equilibria in three-player games by counting column types](three-player-nash/README.md) | Column types give the exact law of the number of pure equilibria in random three-player games. | Written · [Paper](three-player-nash/paper.pdf) | [Screened](../PRIOR-WORK.md#three-player-pure-equilibrium-distribution) |
-| [Counting convex pentagons with a mutually avoiding core](convex-pentagons-avoiding-core/README.md) | For 2m+t planar points in general position, with m at least four and t in {0,1,2}, suppose two m-point subsets are mutually avoiding. | Written · [Paper](convex-pentagons-avoiding-core/paper.pdf) | [Screened](../PRIOR-WORK.md#convex-pentagons-avoiding-core) |
 
 ## December 15 studies
 
