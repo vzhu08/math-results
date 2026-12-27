@@ -12,6 +12,36 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### The ordered split for width-63 Walsh recovery
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/walsh-width/README.md)
+
+[Gao, version 2, Theorem 4.2](https://hexagonmath.org/pdf/2612.08701v2) establishes the 63–64 range and gives the unprojected pivot-counting argument. The present result isolates the ordered split for arbitrary output signs in the specified dimension-64 instance. Width 63 remains open.
+
+### Paired blocks and marked labels in Walsh layouts
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/walsh-width/README.md#paired-blocks-and-marked-labels)
+
+[Gao, version 2, Proposition 17.1](https://hexagonmath.org/pdf/2612.08701v2) studies a further bit for selected layouts. The present conditions apply to arbitrary layouts at the remaining split and include the marking constraints on parallel affine four-flats.
+
+### Solid block label count for Walsh layouts
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/walsh-width/README.md#solid-block-label-count)
+
+The Walsh application in [Gao, version 2](https://hexagonmath.org/pdf/2612.08701v2) supplies the model. Here the count fixes the solid-block data and the designated label sets and bounds the fraction surviving the marking conditions.
+
+### The sharp support threshold for endpoint balance
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/joint-log-quadrature/README.md)
+
+[Liao and Berg, Theorem 1](https://doi.org/10.1080/00031305.2017.1419145) control a single expectation gap by variance. [Is It Solved 2612.01772](https://isitsolved.com/journal/15b438fe06de) allows several atoms to fit a finite log-convex table. The present theorem gives the sharp threshold for reducing a continuum of powers to endpoint moments using a single scale.
+
+### Two regimes for small-spread minimax error
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/joint-log-quadrature/README.md#two-small-spread-regimes)
+
+[Liao and Berg](https://doi.org/10.1080/00031305.2017.1419145) give variance bounds for a single function. The present first-order result optimizes one scale jointly over a fixed interval of exponents and identifies when the worst lower error moves to an interior exponent.
+
+### Stratified smooth integral score comparisons
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/joint-log-quadrature/README.md#stratified-smooth-integral-scores)
+
+[PrimeGrid thread 11067](https://www.primegrid.com/forum_thread.php?id=11067) supplies the benchmark comparisons and earlier shifted denominators. [DLMF §6.12](https://dlmf.nist.gov/6.12) supplies classical log-integral expansions. This paper proves uniform inequalities for both smooth scores over every choice of points in the specified sample ranges. Priority for simple shifts and actual prime-count predictions is outside the comparison.
+
 ### Prime-tail natural density for delayed congruences
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-25/README.md)
 
@@ -1295,6 +1325,26 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Pooled crossing ceiling for Walsh layouts
+**Screened** · 2026-12-27 · [Result](results/walsh-width/README.md#pooled-crossing-ceiling)
+
+The two-cut setting comes from [Gao, version 2](https://hexagonmath.org/pdf/2612.08701v2). This bound concerns one pooled crossing after both pair-sum quotients. It identifies a limit of that test for deciding width.
+
+### Projected support for triangular witnesses
+**Screened** · 2026-12-27 · [Result](results/walsh-width/README.md#projected-support-lemma)
+
+[Gao, Lemma 18.1](https://hexagonmath.org/pdf/2612.08701v2) counts ranks by pivoting on permutation supports. The Lean lemma projects the witnesses onto detecting coordinates under the stated subspace hypothesis. Its separate priority remains unassessed.
+
+### Polynomial column specialization
+**Screened** · 2026-12-27 · [Result](results/walsh-width/README.md#polynomial-specialization-lemma)
+
+[Gao's Walsh application](https://hexagonmath.org/pdf/2612.08701v2) motivates the specialization step. The standalone lemma uses the product rule and cancellation of a common polynomial factor. Its separate priority remains unassessed.
+
+### Two reciprocal moments with one denominator
+**Screened** · 2026-12-27 · [Result](results/joint-log-quadrature/README.md#two-reciprocal-moments)
+
+The [PrimeGrid comparison](https://www.primegrid.com/forum_thread.php?id=11067) motivates the paired powers. The Lean lemma applies standard Taylor bounds with an explicit support cap to obtain signed errors and a minimax inequality for the two reciprocal moments. Its separate priority remains unassessed.
 
 ### Terminal-flow duality for competing wire networks
 

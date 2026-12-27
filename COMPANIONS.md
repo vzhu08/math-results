@@ -6,6 +6,24 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Necessary conditions for width-63 Walsh recovery](results/walsh-width/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Paired blocks and marked labels](results/walsh-width/README.md#paired-blocks-and-marked-labels) | [Written proof](results/walsh-width/paper.pdf) and [checker](results/walsh-width/check_layout.py). | [Believed novel](PRIOR-WORK.md#paired-blocks-and-marked-labels-in-walsh-layouts) |
+| [Solid block label count](results/walsh-width/README.md#solid-block-label-count) | [Written proof](results/walsh-width/paper.pdf). | [Believed novel](PRIOR-WORK.md#solid-block-label-count-for-walsh-layouts) |
+| [Pooled crossing ceiling](results/walsh-width/README.md#pooled-crossing-ceiling) | [Written proof](results/walsh-width/paper.pdf) and [examples](results/walsh-width/crossings.py). | [Screened](PRIOR-WORK.md#pooled-crossing-ceiling-for-walsh-layouts) |
+| [Projected support lemma](results/walsh-width/README.md#projected-support-lemma) | [Lean](results/walsh-width/lean/README.md) checks the abstract support bound. | [Screened](PRIOR-WORK.md#projected-support-for-triangular-witnesses) |
+| [Polynomial specialization lemma](results/walsh-width/README.md#polynomial-specialization-lemma) | [Lean](results/walsh-width/derivative/README.md) checks the derivative span inclusion. | [Screened](PRIOR-WORK.md#polynomial-column-specialization) |
+
+## [One scale for a continuum of power moments](results/joint-log-quadrature/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Two small-spread regimes](results/joint-log-quadrature/README.md#two-small-spread-regimes) | [Written proof](results/joint-log-quadrature/paper.pdf). | [Believed novel](PRIOR-WORK.md#two-regimes-for-small-spread-minimax-error) |
+| [Two reciprocal moments](results/joint-log-quadrature/README.md#two-reciprocal-moments) | [Lean](results/joint-log-quadrature/lean/README.md) verifies the signed and minimax bounds. | [Screened](PRIOR-WORK.md#two-reciprocal-moments-with-one-denominator) |
+| [Stratified smooth integral scores](results/joint-log-quadrature/README.md#stratified-smooth-integral-scores) | [Written proof](results/joint-log-quadrature/paper.pdf) and [rational certificate](results/joint-log-quadrature/certificate.py). | [Believed novel](PRIOR-WORK.md#stratified-smooth-integral-score-comparisons) |
+
 ## [Natural density and first exclusions for delayed congruences](results/erdos-25/README.md)
 
 | Result | Evidence | Novelty |

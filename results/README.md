@@ -124,6 +124,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [One scale for a continuum of power moments](joint-log-quadrature/README.md) | Gives the sharp support threshold for endpoint balance across a positive exponent interval. | Written · [Paper](joint-log-quadrature/paper.pdf) | [Believed novel](../PRIOR-WORK.md#the-sharp-support-threshold-for-endpoint-balance) |
 | [Mesh grading in recovered finite elements](rfem/README.md) | Gives second-order energy and third-order $L^2$ convergence on quasiuniform meshes and the sharp worst-case energy order $3/2$ under grading. | Written · [Paper](rfem/paper.pdf) · [Mesh checks](rfem/check.py) | [Believed novel](../PRIOR-WORK.md#mesh-grading-in-recovered-finite-elements) |
 | [Entropy loss under projected translation](sldg-entropy/README.md) | Exact integrated entropy can decrease for strictly positive data under cellwise projection after translation at every positive degree. | [Lean](sldg-entropy/lean/README.md) · [Paper](sldg-entropy/paper.pdf) | [Believed novel](../PRIOR-WORK.md#entropy-loss-under-projected-translation) |
 | [A sharp inequality for a weighted primitive](weighted-primitive/README.md) | Finds the least constant, equality cases, and optimal squared-distance stability coefficient. | Written · [Paper](weighted-primitive/paper.pdf) · [Checks](weighted-primitive/check.py) | [Known in part](../PRIOR-WORK.md#weighted-primitive-inequality) |
@@ -196,6 +197,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Necessary conditions for width-63 Walsh recovery](walsh-width/README.md) | An exact dimension-64 fit within 63 channels requires the ordered split (31,32). | Written · [Paper](walsh-width/paper.pdf) | [Believed novel](../PRIOR-WORK.md#the-ordered-split-for-width-63-walsh-recovery) |
 | [Surjectivity onto the plane](relu-plane/README.md) | **Myrisiotis's Open Problem 1.** Deciding surjectivity with one hidden ReLU layer and two outputs is Π₂ᴾ-complete even with hidden fan-in three and integer parameters bounded by four. Input dimension varies. | Written complexity proof · [Lean reduction](relu-plane/AstraLive/Solution.lean) · [Preprint](relu-plane/paper.pdf) · [Code](relu-plane/network.py) | [Believed novel](../PRIOR-WORK.md#surjectivity-onto-the-plane) |
 
 ## December 15 studies

@@ -1,0 +1,1079 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype,tikz}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The last split for Walsh width 63]{The last channel split and a block structure\\
+for exact Walsh recovery at width 63}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI Codex agents developed
+the mathematical argument, implemented and tested the finite checks, and
+drafted the paper. Separate Codex sessions reviewed the arguments and
+recomputed the finite comparisons.}
+\date{December 27, 2026}
+\begin{abstract}
+Gao left open whether 63 channels suffice for a Walsh target of dimension
+64 under modular lifting. We prove that any such realization must use
+exactly 31 channels on one cut and 32 on the other. We also restrict the
+output permutation. All shifts pair under one binary translation.
+Each pair occurs most often on four parallel lines, which partition
+the output square into four-by-four blocks with prescribed counts.
+The proof combines an estimate on supports after quotienting by
+coordinate axes, simultaneous projection at a crossing, and a
+first-order perturbation of two parallel lines.
+On solid blocks a further label constraint leaves at most a
+fraction $342225^{-128}$ of assignments within fixed four-flats.
+The existence of a width-63 realization remains open.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+In the two-bank model of Gao~\cite{Gao}, a fixed output cell is a
+matrix on two input indices. The same first bank serves all output
+cells. The second bank uses a different cut of the four-index tensor.
+A modular correction is free, so ordinary real-rank lower bounds on
+the target itself need not apply. For the full-input Walsh task at
+$d=64$, $b\ge3$ fractional bits and $q=1$ integer bit, Gao's
+Theorem~4.2 gives $63\le W_{\rm ex}\le64$, even allowing an arbitrary
+output permutation. His question on p.~49 concerns the remaining unit.
+
+Write $G=\F^6$. After scaling by eight the necessary condition from
+\cite[Sections~4 and 18]{Gao} has a simple form. Index the rows of the
+output square by $\ell$ and columns by $k$. Assign its cells bijectively
+to $(\tau,\alpha)\in G\times G$. We call $\tau$ the shift and $\alpha$
+the character label. For real matrices $A_u$ of size $64$ by $64$,
+scalars $b_{u,k\ell}$ and real $64$ by $v$ matrices $C_\ell,D_k$, require
+\begin{equation}\label{eq:model}
+ T_{k\ell}=\sum_{u=1}^m b_{u,k\ell} A_u+C_\ell D_k^{\mathsf T},
+ \qquad
+ (T_{k\ell})_{ij}\equiv
+ \epsilon_{k\ell}(-1)^{\alpha\cdot i}{\bf1}_{j=i+\tau}\pmod {16}.
+\end{equation}
+The congruence means that the difference is in $16\mathbb Z$.
+We allow either sign $\epsilon_{k\ell}$ in each cell. The Walsh problem
+has specified signs, so this relaxation is valid for necessity.
+
+\begin{theorem}\label{thm:main}
+Suppose \eqref{eq:model} holds with $m+v\le63$. Then $(m,v)=(31,32)$.
+There is a common $\sigma\ne0$ in $G$ with the following properties.
+Call $\{\tau,\tau+\sigma\}$ a color.
+\begin{enumerate}
+\item Each line (row or column) has one distinguished color.
+Its shifts occur 16 times each. Their character labels are parallel
+affine four-flats. The other shifts occur in equal pairs of counts
+under addition of $\sigma$, each count at most two.
+\item Sixteen colors distinguish four rows each, and the other
+sixteen distinguish four columns each. Every cell has the
+distinguished color of its row or of its column.
+\item A row color has either two entries in every column, or four
+entries in each of 32 columns and none in the rest. The transposed
+statement holds for column colors. The resulting four-by-four
+blocks have the forms in Figure~\ref{fig:blocks}, up to
+permutations within a block.
+\end{enumerate}
+\end{theorem}
+
+The conclusion for the split uses an integer enumeration of line
+profiles together with a crossing test. Once the split is known, a
+separate argument forces the global structure. In particular, one can
+test the shift condition before inspecting any real realization.
+We do not know whether a permitted arrangement admits such a realization.
+
+\section{Reduced shift spaces}
+Here are the arithmetic inputs. We include the conventions because
+later we will specialize a parameter after reducing modulo two.
+For a group of $x$ cells of a single shift on one line let $B$ be
+their set of character labels, and let $H_B$ have columns
+$((-1)^{\alpha\cdot i})_{i\in G}$ for $\alpha\in B$. Take the integral
+Smith column operations, discarding columns whose invariant factors are
+divisible by 16. Divide the remaining columns by the powers of two in
+their respective factors. Their binary reductions span a space $U_B$
+of dimension $r'_B$. Equivalently one may divide any integral column
+combination by eight provided the result is integral, and reduce.
+This follows directly in Smith coordinates. Translation of $i$ changes
+only column signs, so $U_B$ is translation invariant.
+
+We use the following facts from \cite[pp.~16, 35, 47--48]{Gao}, including
+the binary generalized weights of Heijnen and Pellikaan~\cite{HP}. Put
+\[
+ g_t(x)=\#\{0\le j<x:\wt_2(j)\ge t\},\qquad r(x)=x-g_4(x).
+\]
+Let $h$ be the binary nullity of evaluation columns on $B$ for
+squarefree monomials of degree at most three. Then
+\begin{equation}\label{eq:rank}
+  r'_B\ge x-h\ge r(x).
+\end{equation}
+Every function in $U_B$ has Boolean degree at most three. A subspace
+of functions of degree at most three on six bits supported on $s$
+points has dimension at most $g_3(s)$. On five bits the bound is
+$g_2(s)$. The same bounds hold upon scalar extension by restriction
+matrix ranks. Dependences on $B$, extended by zeros, form a subspace
+of the quadratic words on six bits. Nonzero weights are 16 or at least
+24, and weight 16 means the indicator of an affine four-flat.
+
+An affine $p$-flat of labels, of direction $L$, gives all monomials
+of degree at most three on the $p$ corresponding linear forms of $i$.
+Indeed, a label translation multiplies rows by signs, and signed
+differences along $j$ independent directions divided by $2^j$ give
+the products of their bits for $j\le3$. For $p=4$ this is the full
+15-dimensional space of functions of even parity on four bits.
+Even parity over an extension field means zero sum.
+
+\subsection*{One line and a crossing}
+Use a valuation on the field generated by the real factors extending
+the dyadic valuation, as in \cite[Lemma~18.1]{Gao}, and write $\kappa$
+for its residue field. Existence follows from a dominating valuation
+ring~\cite{Stacks}. A finite-dimensional subspace has a basis integral
+for this valuation and reducing to a basis of its reduction. Choose
+a nonzero maximal minor of least valuation and make it the identity.
+All other entries are integral by Cramer's rule. The same coordinates
+test membership coefficients of every integral vector in the space.
+
+For a row take $V$ to be the reduction of the image of $C_\ell$.
+For a column transpose the cells first and use the image of $D_k$.
+Transposition changes a character only by a translation of its input.
+In either orientation let
+\[
+ E=\bigoplus_{\tau}\{(f(i){\bf1}_{j=i+\tau})_{ij}:f\in U_{B_\tau}\},
+ \qquad J=\{F\in E:\operatorname{im} F\subset V\}.
+\]
+All binary spaces hereafter are extended to $\kappa$. Use an integral
+quotient matrix $P$ annihilating the image before reduction, with
+full row rank on reduction. Such a matrix is obtained by the same
+minor argument on the annihilator. Denote its reduction by $\bar P$.
+Normalizing the actual cells by the Smith operations preserves the
+indicated reduced spaces, since divisions cost at most three powers
+of two. Consequently $\dim\bar P E\le m$, or $\dim J\ge \dim E-m$.
+For several parallel lines one may take the pre-reduction sum of their
+images, giving $\dim V\le sv$ for $s$ lines. The reduction of that
+sum could be larger than the sum of the reductions.
+
+At a crossing use both quotient matrices, $P$ on the row and $P'$
+on the column. Write $E'$ in the transposed convention. Then
+\begin{equation}\label{eq:cross}
+ \dim\bar P\big(E+(E')^{\mathsf T}\big)(\bar P')^{\mathsf T}\le m .
+\end{equation}
+Indeed every normalized column from either line, viewed as a matrix,
+lies after both maps in the span of the same $P A_u(P')^{\mathsf T}$
+before reduction. This argument permits real factors without any
+integrality assumption on individual channels.
+
+\section{Counting after projection}
+The next lemma applies to any disjoint shifts. Order the groups in
+any way, and pivot $J$ by taking elements supported on the first
+$i$ groups and projecting to group $i$. Let $k_i'$ and $s_i$ be the
+dimension and support size of that projected function space. Thus
+$\sum_i k_i'=\dim J$. Write $a$ for the number of coordinate axes
+contained in $V$.
+
+\begin{lemma}\label{lem:project}
+If $\dim V\le v$, then $s_1\le a$ and every prefix satisfies
+\begin{equation}\label{eq:prefix}
+ \sum_{i\le t}\max(a,s_i)\le tv .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On one shift each active row gives an axis by taking a suitable column.
+Delete the $a$ axes. The image of $V$ now has a set of at most $v-a$
+coordinates determining it injectively. At each input column $j$,
+choose a witness for every pivot $i\le t$ active at $j+\tau_i$ outside
+the deleted positions. Their latest nonzero positions in shift order
+are distinct, so they are independent. Only determining coordinates of
+the form $j+\tau_i$ with $i\le t$ can contribute to this rank. Each
+determining coordinate occurs $t$ times as $j$ varies. Thus
+$\sum_{i\le t}(s_i-a)_+\le t(v-a)$.
+\end{proof}
+
+This replaces a charge by average evaluation rank in
+\cite[Lemma~18.1]{Gao} with a support charge after deleting the
+axes. To see the distinction, take the half-cube example with 32
+singletons on p.~42 there, and $(m,v)=(31,32)$. If $a$ is close to
+32, almost none of those singleton directions can fit. Each nonzero
+one would spend $64-a$ of the remaining projected support.
+
+Translating a fixed evaluation basis of $U_B$ and averaging gives
+$s_i\ge64k_i'/r_i'$. For ranks in decreasing order, summation by
+parts in \eqref{eq:prefix} yields the earlier basic bound
+\begin{equation}\label{eq:basic}
+ m\ge(1-v/64)\sum_i r_i'.
+\end{equation}
+More generally, if the preceding prefix has spare budget $b$,
+the remaining sum of pivots is at most
+$(v\sum r_i'+b\max r_i')/64$, with ranks in the remaining tail
+in decreasing order. The argument simply multiplies successive
+prefix inequalities by drops of the ranks, with a final drop to zero.
+
+\begin{lemma}\label{lem:strict}
+If $B$ contains an affine four-flat, every nonzero proper subspace
+of $U_B$ has support size strictly greater than $64$ times its relative
+dimension.
+\end{lemma}
+\begin{proof}
+In case of equality, every evaluation basis meets the support in
+exactly the subspace dimension, by applying the averaging argument
+to each basis. Extending independent sets to bases shows that the
+evaluations on the two parts span complementary dual spaces. Thus
+multiplication by the support indicator preserves $U_B$. Applying it
+to the constant function puts the indicator itself in $U_B$. Make
+the four directions into the first four bits. Choose a monomial of
+highest degree $s\in\{1,2,3\}$ in that indicator, and multiply by
+a product of $4-s$ of the first four bits disjoint from it. The
+resulting quartic term cannot cancel. This contradicts the degree bound.
+\end{proof}
+
+\begin{lemma}\label{lem:five}
+Suppose $h=2$ and $x\le27$, or $h=3$ and $x\le31$, or
+$4\le h\le6$ and $x\le34$. At least $24,28,30,31,32$ labels,
+respectively for $h=2,\ldots,6$, lie in one affine hyperplane.
+Thus $U_B$ contains a subspace of dimension at least
+$z=22,25,26,26,26$, respectively, depending on five bits.
+Its restriction to the complement of $a$ points has rank at least
+\begin{equation}\label{eq:five}
+ z-g_2(\floor{a/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum of weights of the dependence words is at most $x2^{h-1}$.
+For $h=2$ all three nonzero words have weight 16, and for $h=3$
+at least six have weight 16. For $h\ge4$ at most $2^{h-3}+2$
+nonzero words have higher weight. In every case the minimum words
+number more than half the whole space, so they span it and two of
+them sum to a third. The corresponding two four-flats meet in eight
+points and their union takes 24 points of a five-flat $P$.
+
+For $x\le31$ no further minimum support can leave $P$. For
+$x\le34$, if one does, eight of its points lie outside $P$. Every
+such outside portion is the same since two distinct affine three-flats
+share at most four points, whereas at most ten outside points are
+available. The space of words supported inside $P$ would have dimension
+$h-1\ge3$ on at most 26 points, impossible since $g_4(26)=2$.
+Thus $P$ carries all the dependences. The sizes follow from
+$g_4(x)\ge h$ applied inside $P$. Padding combinations by zeros
+and using \eqref{eq:rank} proves the dimension assertion. Values on
+five bits occur in pairs, which proves \eqref{eq:five}.
+\end{proof}
+
+\section{Two lines force $v\ge21$}
+Pad to $m+v=63$. If $v=0$, all 64 groups on the entire square
+would require at least $64r(64)$ first-bank directions. Thus $v>0$.
+By \eqref{eq:basic} each line has
+$(64-v)\sum g_4(x)\ge64$, so $\sum g_4(x)\ge2$.
+
+For a fixed shift let $p,q$ be the lists of sizes at least 16 in
+the rows and columns. Define
+\[
+ w=\sum_{x\in p,q}\min(2,g_4(x)),\qquad
+ F=\sum_{\{L,L'\}} g_4(x_L+x_{L'}),
+\]
+where the second sum runs over the $2\binom{64}{2}$ pairs of
+parallel lines, including sizes zero. The total $w$ over the shifts
+is at least $2\cdot128$. We use the bound
+\begin{equation}\label{eq:pair}
+ F\le766+310(4-w).
+\end{equation}
+Here are full details of the finite comparison. Enumerate the two
+nondecreasing lists, each of sum at most 64, with
+$u=64-\sum p-\sum q+|p||q|\ge0$. The condition is necessary by
+counting intersections. In the row orientation put
+$s=64-\sum p$, $M=\min(15,u+|q|)$. Each remaining row size is
+at most $M$, since only $u$ cells can lie outside the listed lines.
+With $g=g_4$ the contribution is at most
+\begin{align*}
+ &\sum_{i<j} g(p_i+p_j)+(64-|p|)\sum_i g(p_i)\\
+ &\quad+\floor{s\max_{1\le t\le\min(s,M)}
+                 \frac{\sum_i (g(p_i+t)-g(p_i))}{t}}
+       +{\bf1}_{M\ge8}\floor{s^2/30}.
+\end{align*}
+Omit the maximum when $s=0$. The first line initially sets small
+sizes to zero. The third term bounds their total increment against
+the large sizes. For the last term check $15g(x+y)\le xy$ for
+$0\le x,y<16$, and sum over pairs. Add the same bound in the other
+orientation. The 3,170 list pairs give the following maxima:
+\[
+\begin{array}{c|rrrrrr}
+ w&0&1&2&3&4&5\\ \hline
+ \text{upper bound}&272&296&1386&766&766&338
+\end{array}
+\]
+This proves \eqref{eq:pair}. Averaging now gives a pair of lines with
+total loss at most $\floor{766/63}=12$. Use \eqref{eq:basic} on their
+union with budget $2v$ to get $63-v\ge116(1-2v/64)$, as claimed.
+
+\section{Screening the remaining splits}
+For each line put $E_0=\sum x\log_2 x$, omitting zeros. For a uniformly
+chosen occurrence of a fixed shift the joint entropy of its row and
+column is six. The sum of marginal entropies is at least six, or
+equivalently the contribution to $\sum E_0$ is at most 384.
+The average $E_0$ on the 128 lines is at most 192. If every line has
+$E_0\ge192$, equality holds for each shift, so the two marginals are
+independent. Each shift then occupies an entire Cartesian rectangle.
+
+We describe the integer certificate for lines of $E_0\le192$. This
+finite check is used only to determine the split. Sort sizes decreasingly
+and put $r_i=r(x_i)$. Replace each pivot by
+\[
+ k_i=\max(0,r_i-(r_i'-k_i')),\qquad
+ \sum k_i\ge\sum r_i-63+v.
+\]
+For a positive new pivot $k$, $d=r(x)-k$ is the actual codimension.
+At possible nullity $h$ put $u=x-h$. The support is at least
+\begin{equation}\label{eq:bounds}
+ \max\{\ceil{64(u-d)/u},\ \min\{s:g_3(s)\ge u-d\}\}.
+\end{equation}
+This follows by translation and the degree bound. Apply two improvements.
+\begin{enumerate}
+\item If $h=1$, $x\le23$, $d<15$, a four-flat is present.
+The complement of the support misses at least one value of the four
+associated bits, since its restriction rank is at most $d$. Adjoin
+the missing top-degree monomial on these bits to $U_B$. The enlarged
+space is translation invariant, and the rank on the complement is
+unchanged because every function there on these bits admits an even
+extension. The support lower bound improves to $\ceil{64(x-d)/x}$
+if this is larger.
+\item In the ranges of Lemma~\ref{lem:five} use also
+$2\min\{s:g_2(s)\ge z-d\}$. The program needs this improvement
+only for $x\le27,29,32$ at $h=2,3,\ge4$, respectively.
+\end{enumerate}
+Let $S(x,k)$ be the minimum of the resulting bounds over
+$0\le h\le g_4(x)$, and $S(x,0)=0$. In particular
+$S(x,k)\ge64k/r(x)$.
+
+\subsection*{Reproducing the computation}
+The accompanying \texttt{check\_profiles.py} runs with ordinary Python
+integer arithmetic. Enumerate the partitions of 64 with
+$\prod x^x\le2^{192}$ and $\sum g_4(x)\ge2$. The largest part
+is at most 36. There are 49,999 such partitions. For $21\le v\le63$
+try $0\le a\le v$ and maximize $k_1$ subject to $S(x_1,k_1)\le a$.
+This costs $a$ regardless of $k_1$. Start with spare budget $v-a$.
+For each subsequent group try each $0\le k_i\le r_i$, adding
+$v-\max(a,S(x_i,k_i))$ to the spare budget and rejecting a negative
+balance. Keep only choices reaching the required sum of pivots.
+For speed the program uses the tail bound after Lemma~\ref{lem:project}
+with the trimmed ranks. For trailing ones put all positive pivots
+last, so just the final budget needs to be checked.
+
+The following counts are for choices of partition, $a$ and second
+pivot allowing some completion, with the first pivot maximized.
+The $v=32$ row is omitted, since it will be treated separately.
+\[
+\begin{array}{c|rrrrrrrrr}
+v&21&22&24&26&28&30&36&40&\text{all others}\\ \hline
+(16,16,16,1^{16})&2&2&11&0&10&0&6&3&0\\
+(16,16,\ldots)&0&3&33&3&8&3&0&0&0\\
+(20,20,\ldots)&0&0&4&0&0&0&0&0&0
+\end{array}
+\]
+Here the dots denote sizes below 16. In the last two rows,
+writing $x$ for the repeated size and $j$ for the second pivot,
+all survivors have
+\begin{equation}\label{eq:paired}
+ a=k_1=0,\qquad S(x,j)=2v,\qquad 32(j+1)=vx .
+\end{equation}
+
+\subsection*{When two groups use all pairs}
+We detail the rigidity in \eqref{eq:paired}. The columns from the first
+two groups of the filtration of $J$ use only two positions each,
+separated by the same difference $\sigma$. Their union of supports
+has size at least $2v$ by the second pivot. A basis chosen among
+these columns has at most $v$ elements, none a coordinate axis.
+It follows that exactly $v$ disjoint pairs occur, and $V$ is the
+direct sum of one nonaxis line on each. Write $D$ for the uncovered
+coordinates. For any element of $J$, the function on shift $\tau$
+is supported off $D$ and determines the function on $\tau+\sigma$
+by translation and pointwise scaling. An absent partner forces zero.
+Consequently two small groups of sizes $y,z$ can contribute at most
+$2v\min(y,z)/64$ hidden dimensions, by translation.
+
+The large groups alone cost at least $x-1+x-2vx/64$ in the quotient.
+Indeed put either first, paying its full actual rank, then use the
+second pivot codimension $x-1-j$. Both orders satisfy the same
+numerical screen. Adding the small groups the total cost is at least
+\[
+ x-1+x-2vx/64+(64-2x)(1-v/64)=63-v .
+\]
+Equality forces actual rank $x-1$ on both large groups and leaves no
+unpaired small group. Small partners must have equal sizes $y$,
+with $vy/32$ an integer and exactly that many hidden directions.
+The list of $v$ in the table requires $4\mid y$, so $E_0\ge192$,
+with equality only for $v=24$ and $(16,16,4^8)$. The triple in the
+first row has $E_0=192$ as well. Thus all shifts form rectangles.
+The triple is impossible since a singleton would require an opposite
+group of size 64. We must only exclude $v=24$ with all lines
+of type $(16,16,4^8)$.
+
+\subsection*{A crossing excludes the last rectangle}
+Here $|D|=16$. In a small group the restriction to $D$ has rank one,
+since three dimensions are supported off $D$. The differences of
+the four labels give linear functions in the code. They therefore
+span a two-dimensional space $L$, and $D$ is a coset of $L^\perp$.
+The labels fill a coset of $L$, and the code is all functions of
+these two bits. This is the same $L$ for all small groups.
+For each large group the labels form a four-flat. Restriction to $D$
+has rank at most $15-11=4$, so $D$ meets at most four of the 16
+fibers of its bits. Thus it is a union of four fibers, and the
+four-flat direction contains $L$.
+
+At each crossing the label flats for its shift are a plane and
+a four-flat, since the shift forms a rectangle. They meet only in
+the cell's label, so the two lines' bit spaces $L,L'$ intersect
+trivially. Each uncovered coset therefore takes all four values
+of the other two bits, even after any translation.
+In \eqref{eq:cross}, restrict first to the uncovered rows $D$.
+Each of the five opposite shift pairs contributes at least five
+directions. Take all four functions of the opposite bits on one
+shift and the indicator of the opposite uncovered coset on the other.
+The first four survive since the right quotient kills no axis.
+The last has a new uncovered coordinate. Distinct pairs do not mix.
+In addition, from the first line take for one shift per pair the
+three independent functions of its two bits vanishing on $D$.
+They vanish on these rows and survive independently on the opposite
+uncovered columns. This gives $25+15=40>39=m$, a contradiction.
+
+This proves the split. Padding a narrower fit in either bank would
+give two distinct splits at width 63, so the split is forced also
+when starting with the inequality $m+v\le63$.
+
+\section{A count on every line at the surviving split}
+From now on $m=31,v=32$. Give a shift group one unit if its size
+is 16 to 31 (medium), two units if at least 32 (large), and zero
+otherwise (small). We show that the total on every line is at least
+two. The only case needing proof has a unique medium group of size
+$24\le x\le31$, with $h\ge2$.
+
+Put the exceptional group first. Let $H$ be the complement of the
+$a$ axes of $V$, and $d$ the restriction rank of its function space
+on $H$. The first pivot has dimension $r'-d$. If the other sizes
+are bounded by $L<16$, summing their pivots with spare budget
+$32-a$ gives
+\begin{equation}\label{eq:cost}
+ d\le x/2-1+L(32-a)/64 .
+\end{equation}
+This estimate applies to a unique large group as well. If $h=2$
+and $x\le34$, one of the three nonzero dependence words has weight
+16 by the sum of weights. The total rank is at least 62. Hence
+\eqref{eq:basic} is tight and, at the strict first rank drop, the
+isolated pivot attains half its rank with support 32. This violates
+Lemma~\ref{lem:strict}.
+
+For $h\ge3$ and $x\le31$ combine \eqref{eq:five} and
+\eqref{eq:cost} with $L=15$. The short comparison, including
+the cases used below, is
+\[
+\begin{array}{c|c|c|l}
+ x& z&L&\text{allowed }a\\ \hline
+28,29&25&15&\varnothing\\
+30,31&25&15&32\\
+30,31&26&15&\varnothing\\
+32,33&26&5&32\\
+34&26&5&30,31,32
+\end{array}
+\]
+Each entry tries just $a=0,\ldots,32$. For $30,31$ with $z=25$
+we have $h=3$ and $d\le14$. If at least 29 labels lie in the
+five-flat we can use 26 dimensions there. Otherwise 28 lie in it.
+Equality in \eqref{eq:five} at rank 14 forces the deleted axes
+to contain 16 complete fibers of its five bits, since $g_2(15)=10$.
+Then $H$ contains full fibers too, so a linear form given by an
+outside label difference adds a further dimension. This proves the
+two-unit assertion.
+
+For a fixed shift at most four groups can have positive units as in
+\cite[p.~46]{Gao}: $s$ such groups use at least $16s-\floor{s^2/4}$
+cells and $s\le8$. Their sizes sum to at most 68 including overlaps,
+so they carry at most four units. Summing over all shifts forces
+equality on every line and shift. Thus each line has two medium
+groups or one large group. A shift has four medium groups, one
+large and two medium groups, or two large groups. Counting possible
+intersections gives upper bounds 20 on medium sizes and 34 on large
+sizes.
+
+Each medium group contains a four-flat of labels. Indeed, on a
+two-medium line both groups must lose one dimension by \eqref{eq:basic}.
+For a shift with four such groups, the four-flats are disjoint since
+an intersection would have size at least four, whereas the groups
+share at most one label. Their union therefore covers every label of
+that shift. Its small groups have size at most four. Any other shift
+has at most three groups with units, whose sizes sum to at least
+64, leaving at most two cells outside them. Its small groups have
+size at most five. Henceforth we can use $L=5$.
+
+\subsection*{Lines with two medium groups}
+The weighted count is tight because the total rank is 62. If the
+two sizes differed, the first rank drop would again contradict
+Lemma~\ref{lem:strict}. Let the common size be $x$. At the drop
+after the first two pivots they sum to $x-1$, with both support
+bounds attained. Hence the first pivot vanishes and the second
+has full dimension $x-1$. The argument after \eqref{eq:paired}
+shows that $V$ is a direct sum of nonaxis lines on 32 disjoint pairs
+of a common difference. All shifts on this line pair, with equal
+sizes. On every pair of shifts the two function spaces correspond
+by translation and fixed nonzero coordinatewise scaling. Indeed
+the hidden dimension on the pair is the whole rank of either one,
+so projection onto either member is onto.
+
+\section{Eliminating large groups}
+Consider a line with just one large group, of size $32\le x\le34$.
+The case $h=2$ was excluded above.
+If $h=3$, writing $b_0=32-a$, translation gives
+\[
+ d\ge (x-3)(32+b_0)/64.
+\]
+Together with \eqref{eq:cost} this implies $b_0\le1$. If $h\ge4$
+use the last two rows of the short comparison. For $x=34$ and
+$a=30,31$ it gives $d\le16$. Restriction of the 26-dimensional
+five-bit subspace already costs at least 16, and $H$ contains a full
+fiber. An outside label forces another dimension. Thus these cases
+are impossible.
+
+For $h=3,a=31$, the bounds exclude $x=33$ and give $d=x/2-1$
+for even $x$. Modulo its axes $V$ has dimension at most one. Order
+the large shift first, then a small group of size $y$ whose shift
+difference from the first avoids the difference of the two support
+positions if this one-dimensional space has support size two.
+Only one choice could be forbidden. On these two shifts hidden
+matrices must use axes alone: a nonaxis column would require just
+the support pair we avoided. The second pivot therefore has
+dimension at most $31y/64$, hence at most $y/2-1/2$ by integrality.
+The rest in decreasing order use at most
+$(64-x-y)/2+10/64$ by the tail bound with spare two. This is
+insufficient since the small groups need $(64-x)/2$ in total.
+
+Now $a=32$. For $x=33,h=3$, equality at half rank violates
+Lemma~\ref{lem:strict}. For $x=33,h\ge4$, restriction of the
+five-bit part already costs at least 15, the maximum possible.
+Equality requires 16 full deleted fibers, and the outside label
+again gives a contradiction. For even $x$, $d=x/2-1$. This follows
+for $h=3$ by translation and integrality. For $h\ge4$ use the
+five-bit bound and the outside-label argument when $x=34$.
+
+All small groups must now have even sizes, two or four, with
+restriction to $H$ of exactly half their rank. Indeed, the quotient
+by coordinate axes simply restricts every group to $H$, with
+independent shifts. The ranks are at least half by translation,
+and their sum has no slack.
+We claim $H$ is an affine hyperplane. On any small group $U$ the
+basis-extension argument of Lemma~\ref{lem:strict} shows multiplication
+by $\mathbf1_H$ preserves $U$, as does multiplication by any translated
+indicator. The family of all sets whose indicators preserve $U$
+is a translation-invariant Boolean algebra. Its atoms are cosets
+of a subgroup: a translate of the atom containing zero by any of
+its points meets it and hence fixes it. Their indicators belong to
+$U$ and are independent. There are thus two or four atoms. A union
+of half of them is an affine hyperplane. Denote its normal by $e$.
+
+To exclude $h=3$, observe that the restriction $U_B|_H$ contains
+at least $r'-d$ dimensions of functions of degree at most two.
+Indeed a function vanishing on $H$ is the complementary indicator
+times a function of degree at most two in the five other variables.
+Translate these functions onto $H$. The space of cubic parts on
+$H$ has dimension at most $2d-r'\le1$. At least four of the seven
+nonzero words are minimum words by the weight sum. Two of their
+four-flats have different directions, since at most two parallel
+ones fit. Unless $e$ lies in both directions one retains four
+independent cubic parts. If $e$ lies in both, they give distinct
+three-dimensional directions after restriction and hence independent
+cubic parts. Indeed the squarefree degree-three part of a product
+of three linear forms is their exterior product in characteristic
+two, and wedging with a further form recovers its span.
+
+Thus $h\ge4$ and at least 30 labels lie in a five-flat $P$.
+Its direction contains $e$, since otherwise all 26 functions would
+survive. For $x=32$ all labels must lie in $P$, by the outside-label
+argument. For $x=34$ there are necessarily two opposite medium groups
+of size 16. Their four-flats cannot meet $P$ since at least eight
+points would be shared with $P$ and at most two of these are
+missing in the large group. The two disjoint four-flats cover the
+complement of $P$, so $P$ itself is contained in the large group.
+For every shift we have proved that its designated four- and five-flats
+partition the 64 labels. Assign each cell to the unique line whose
+designated flat contains its label. A small group now has size at
+most four, since its cells are assigned to distinct opposite lines.
+
+\subsection*{Crossing an axis line}
+On a line of the last type write $w$ for its large shift.
+Every small group consists of complete label pairs of difference $e$.
+For size two this follows from restriction rank one. For size four,
+the rank two on $H$ implies that the projected differences span
+at most one bit, so the four labels fill a plane containing $e$
+in its direction.
+
+Take a small cell on shift $\tau$ and consider the opposite line.
+Its designated flat on $\tau$ has direction $F$ with $e\notin F$,
+since otherwise two labels would be shared. If the opposite line
+has medium groups, projection in \eqref{eq:cross} retains at least
+15 directions from $\tau$ alone: all four bits vary on the axis
+line's half and the paired quotient kills no coordinate.
+The group $w$ likewise retains 15 by restriction to its own half.
+If $w$ is not the partner of $\tau$, these use distinct shift pairs.
+Besides them the opposite line has representative mass at least
+$32-20-4=8$, counting one shift per pair. Each such representative
+retains at least half its size by translation, with disjoint images
+across pairs. This gives at least $15+15+4>31$ dimensions. Hence
+$w$ must be the partner. There are at most two such opposite lines
+because $w$ already has one large group.
+
+A small group of size four would need four opposite lines, all
+medium, impossible. Thus there are at least 15 small groups of
+size two. All but at most two of their cells meet opposite axis
+lines. At such a crossing the two normals are independent since
+one lies in $F$ and $e$ does not. On the joint restriction the
+opposite large group retains 15 dimensions, and the first large
+group retains at least eight: at least three of its five bits still
+vary. At least 14 further distinct shifts from the first line each
+retain one direction since the two halves meet after any translation.
+The total exceeds 31. This excludes all axis lines.
+
+\section{One translation governs the square}
+
+Consider an opposite pair of lines whose medium shift pairs are
+disjoint. Suppose their pairing differences $\sigma,\rho$ are
+distinct. Group the shifts into cosets of the two-dimensional span
+of $\sigma,\rho$. Distinct cosets do not mix in \eqref{eq:cross}.
+A single shift retains its full rank since two different entries
+on it could coincide after both pair identifications only if
+$\sigma=\rho$. The two medium pairs lie in different cosets,
+since in one coset they would intersect. Their combined cost is
+at least $(x-1)+(y-1)$, with $x,y$ their group sizes.
+Thus $x,y\le17$. If either is 17 no further coset is allowed, but
+the first line has representative mass at least $32-17-3\cdot4>0$
+outside them. If both are 16 the remaining allowance is one, so
+at most two representatives of size one fit in a single new coset.
+The remaining mass is at least $32-16-3\cdot4=4$, again impossible.
+
+For any two parallel lines an opposite line avoids their medium
+shifts since each shift is medium on only four lines. It follows
+that all lines have a common difference $\sigma$. Each of the 32
+colors consists of one pair under this translation. It is distinguished
+on the same four lines for both its shifts. Each cell belongs to
+the distinguished color of its assigned line. A color distinguished
+in just one column is impossible. Every row not distinguished by
+that color sees at most one of its cells and must see equal counts
+of both shifts, whereas that column alone has at least 32 such
+cells. The same holds for one row. Thus a color is distinguished
+on four parallel lines or two of each orientation.
+
+\begin{lemma}\label{lem:ratio}
+The reduction $V$ of every residual image is the standard space of
+vectors constant on $\sigma$-pairs. The two designated four-flats
+on each line have the same direction.
+\end{lemma}
+\begin{proof}
+The two medium codes match under translation and fixed coordinatewise
+scaling. Use common pivot coordinates for their binary generator
+matrices after translation, writing both in systematic form. Every
+nonzero entry of the remaining columns is one, so each such entry
+equates its coordinate's scaling factor to the corresponding pivot
+factor. If these equations disconnected the coordinates, projection
+onto a component would preserve the code, excluded by the indicator
+argument of Lemma~\ref{lem:strict}. Thus scaling is constant. This
+scaling comes from ratios of paired coordinates of $V$. Reversing
+a pair takes the reciprocal. Its square is one, giving the assertion
+in characteristic two.
+
+The two four-flat subcodes now lie in a common space of dimension
+at most 19 after translation. Their intersection has dimension at
+least $15+15-19=11$. If the directions differed, a function in
+the intersection would be constant on cosets of the sum of their
+annihilators, giving at most $2^3=8$ independent values.
+\end{proof}
+
+\section{Perturbing one line by another}
+
+The restriction to four parallel lines needs information beyond
+the individual counts. We prove the following exclusion.
+\begin{lemma}\label{lem:mix}
+If a color is absent from one row $\ell$, no other row $t$
+contains exactly two occurrences of that color. The transposed
+statement also holds.
+\end{lemma}
+
+\begin{proof}
+Use the mixed row $\ell+8zt$ with an indeterminate $z$.
+The first bank is unchanged and the residual image is that of
+$C_\ell+8zC_t$. Extend the valuation by taking the least coefficient
+valuation of a polynomial and then taking differences on quotients.
+This is multiplicative by reduction of polynomials after normalization.
+The residue field becomes $\kappa(z)$. The normalized Smith columns
+of $\ell$ remain integral after perturbation. Their reductions are
+regular at zero and specialize to the old columns.
+
+Reduce the mixed residual image to a subspace over $\kappa(z)$
+and choose a quotient matrix $P(z)$ for it, regular at zero with
+full row rank there. This uses the same minor argument on the
+annihilator, now at the $z$-adic valuation. The rank of all projected
+normalized matrices, viewed as vectors, is at most 31, including
+any additional integral combinations normalized before reduction.
+At $z=0$ the kernel of $P(0)$ has dimension at most 32 and projects
+the old space to dimension at most 31. Thus the equality argument
+for the medium line applies to this kernel as well, including
+Lemma~\ref{lem:ratio}. We may take $P(0)$ to sum the two rows of
+each $\sigma$-pair. Write $Q=P(0)E_\ell$, of dimension exactly 31.
+It has zero projection on every absent color. Here a color labels
+the entry in a given column $j$ by the coset of the row index
+plus $j$ modulo $\langle\sigma\rangle$.
+
+Suppose the absent color $c$ occurs twice on $t$. Its two positions
+on $\ell$ are assigned to $\ell$ provided their columns distinguish
+$c$. This holds whenever $\ell$ does not distinguish $c$ and
+$t$ does not distinguish $c$, as here: the latter assertion follows
+from the count two. Thus on $\ell$ each position belongs to one
+of the two designated four-flats of its own distinguished color.
+
+\smallskip\noindent
+\emph{The four-flat sum.}
+Sum the 16 columns of $\ell$ on one such flat, choosing signs to
+undo the cell signs. The sum is divisible by 16 by character
+orthogonality. For the mixed row divide this sum by eight and
+reduce. We obtain $z$ times the sum of the shift matrices on $t$
+in those positions. Divide by $z$ \emph{before} specialization.
+The resulting constant sum after projection at zero lies in $Q$,
+by the rank bound and $\dim Q=31$. A single occurrence of $c$
+would have nonzero image in that color. Thus both positions belong
+to one and the same four-flat on $\ell$.
+
+\smallskip\noindent
+\emph{Separating the two positions.}
+Choose an affine three-flat in that four-flat containing just one
+of the two distinct labels. In its partner four-flat choose a
+parallel three-flat, possible by Lemma~\ref{lem:ratio}. A signed
+sum of the eight columns divided by eight yields after reduction
+the indicator of any prescribed triple of values of the three dual
+bits. This follows by weighting the character sum by a character
+of the label direction. Choose the two triples so that the indicators
+match after translation by $\sigma$. The two sums together give a
+matrix $F$ killed by $P(0)$. On the mixed row the same calculation
+gives $F+zN$, where $N$ is the sum of the shift matrices from row
+$t$ on those 16 positions. In particular $N$ contains exactly one
+occurrence of $c$.
+
+Let $F_0$ be the sum of one ordinary reduced column from each of
+the two shifts on $\ell$. The perturbation leaves it unchanged
+after reduction, and it too is killed by $P(0)$. Every column of
+$F$ is a scalar multiple of the corresponding column of $F_0$.
+
+\smallskip\noindent
+\emph{First-order constraint.}
+For a regular projected family $g(z)$ in the span under consideration
+with $g(0)=0$, we have $g'(0)\in Q$. Indeed choose 31 columns
+independent at zero. On their unit minor the expansion coefficients
+of $g$ are regular and vanish at zero. Differentiating gives the
+claim over any characteristic. Equivalently, after clearing denominators
+one may divide a polynomial relation by successive factors of $z$
+using independence at zero, then differentiate it.
+
+Apply this to $P(z)F_0$ and $P(z)(F+zN)$. It gives
+\[
+ P'(0)F_0\in Q,\qquad P'(0)F+P(0)N\in Q.
+\]
+The first term of the latter expression vanishes on the absent
+color $c$ by columnwise scaling of $P'(0)F_0$. The other term
+has a nonzero entry there, a contradiction.
+\end{proof}
+
+\subsection*{Finishing the structure theorem}
+If a color distinguishes two rows and two columns, every other
+row sees either zero or two of its cells, by equality of shift
+counts. Some row sees two since the two distinguished rows contain
+at most $2\cdot40$ of the 128 cells. Some row sees zero since the
+two distinguished rows contain at least 64, leaving too few for
+two in each remaining row. This contradicts Lemma~\ref{lem:mix}.
+Thus each color distinguishes four parallel lines and there are
+16 colors in each orientation. Each distinguished shift occupies
+exactly 16 cells on each such line, all on its designated flat.
+Each small group has size at most two by pairing.
+
+A column color now has zero, two or four cells in each row. The
+lemma forbids zero and two together. The total of 128 gives the
+alternatives in Theorem~\ref{thm:main}, and similarly after transposition.
+In a block where both colors have two cells on every transverse line,
+one color forms a simple 2-regular bipartite graph on four vertices
+per side. Its cycles have lengths $8$ or $4+4$. In the other blocks
+the constant rows or columns give the stated patterns. This proves
+Theorem~\ref{thm:main}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.252cm,y=0.252cm,font=\footnotesize]
+\definecolor{rowcol}{RGB}{29,86,113}
+\definecolor{colcol}{RGB}{229,186,117}
+\fill[colcol] (0,0) rectangle ++(4,-4);
+\fill[rowcol] (0,-0) rectangle ++(1,-1);
+\fill[rowcol] (1,-0) rectangle ++(1,-1);
+\fill[rowcol] (2,-0) rectangle ++(1,-1);
+\fill[rowcol] (3,-0) rectangle ++(1,-1);
+\fill[rowcol] (0,-1) rectangle ++(1,-1);
+\fill[rowcol] (1,-1) rectangle ++(1,-1);
+\fill[rowcol] (2,-1) rectangle ++(1,-1);
+\fill[rowcol] (3,-1) rectangle ++(1,-1);
+\fill[rowcol] (0,-2) rectangle ++(1,-1);
+\fill[rowcol] (1,-2) rectangle ++(1,-1);
+\fill[rowcol] (2,-2) rectangle ++(1,-1);
+\fill[rowcol] (3,-2) rectangle ++(1,-1);
+\fill[rowcol] (0,-3) rectangle ++(1,-1);
+\fill[rowcol] (1,-3) rectangle ++(1,-1);
+\fill[rowcol] (2,-3) rectangle ++(1,-1);
+\fill[rowcol] (3,-3) rectangle ++(1,-1);
+\draw[step=1,white,thin] (0,-4) grid (4,0);
+\node at (2,-5.15) {solid};
+\fill[colcol] (6,0) rectangle ++(4,-4);
+\fill[rowcol] (6,-0) rectangle ++(1,-1);
+\fill[rowcol] (7,-0) rectangle ++(1,-1);
+\fill[rowcol] (8,-0) rectangle ++(1,-1);
+\fill[rowcol] (9,-0) rectangle ++(1,-1);
+\fill[rowcol] (6,-1) rectangle ++(1,-1);
+\fill[rowcol] (7,-1) rectangle ++(1,-1);
+\fill[rowcol] (8,-1) rectangle ++(1,-1);
+\fill[rowcol] (9,-1) rectangle ++(1,-1);
+\draw[step=1,white,thin] (6,-4) grid (10,0);
+\node at (8,-5.15) {rows};
+\fill[colcol] (12,0) rectangle ++(4,-4);
+\fill[rowcol] (12,-0) rectangle ++(1,-1);
+\fill[rowcol] (13,-0) rectangle ++(1,-1);
+\fill[rowcol] (12,-1) rectangle ++(1,-1);
+\fill[rowcol] (13,-1) rectangle ++(1,-1);
+\fill[rowcol] (12,-2) rectangle ++(1,-1);
+\fill[rowcol] (13,-2) rectangle ++(1,-1);
+\fill[rowcol] (12,-3) rectangle ++(1,-1);
+\fill[rowcol] (13,-3) rectangle ++(1,-1);
+\draw[step=1,white,thin] (12,-4) grid (16,0);
+\node at (14,-5.15) {columns};
+\fill[colcol] (18,0) rectangle ++(4,-4);
+\fill[rowcol] (18,-0) rectangle ++(1,-1);
+\fill[rowcol] (19,-0) rectangle ++(1,-1);
+\fill[rowcol] (18,-1) rectangle ++(1,-1);
+\fill[rowcol] (19,-1) rectangle ++(1,-1);
+\fill[rowcol] (20,-2) rectangle ++(1,-1);
+\fill[rowcol] (21,-2) rectangle ++(1,-1);
+\fill[rowcol] (20,-3) rectangle ++(1,-1);
+\fill[rowcol] (21,-3) rectangle ++(1,-1);
+\draw[step=1,white,thin] (18,-4) grid (22,0);
+\node at (20,-5.15) {two cycles};
+\fill[colcol] (24,0) rectangle ++(4,-4);
+\fill[rowcol] (24,-0) rectangle ++(1,-1);
+\fill[rowcol] (25,-0) rectangle ++(1,-1);
+\fill[rowcol] (25,-1) rectangle ++(1,-1);
+\fill[rowcol] (26,-1) rectangle ++(1,-1);
+\fill[rowcol] (26,-2) rectangle ++(1,-1);
+\fill[rowcol] (27,-2) rectangle ++(1,-1);
+\fill[rowcol] (24,-3) rectangle ++(1,-1);
+\fill[rowcol] (27,-3) rectangle ++(1,-1);
+\draw[step=1,white,thin] (24,-4) grid (28,0);
+\node at (26,-5.15) {one cycle};
+\end{tikzpicture}
+\caption{Two colors in a four-by-four block. Colors may be interchanged.
+When both have two cells in every row and column the cycle type
+distinguishes two patterns.}\label{fig:blocks}
+\end{figure}
+
+\section{A test for the character labels}
+There is more information in the perturbation than the exclusion of a
+two-cell intersection. In this section sums of labels are in $G$, that
+is, bitwise exclusive-or.
+
+\begin{proposition}\label{prop:marks}
+Fix a row $\ell$, another row $t$, and a color $c$ absent from $\ell$.
+Among the 32 positions of the distinguished color on $\ell$, mark
+those where $t$ has color $c$. Each of the two designated groups
+on $\ell$ contains an even number of marks. The sum of the character
+labels of \emph{all} marked positions on $\ell$ is zero.
+The same test holds after transposition. Also, whenever two partner
+shifts occur twice each on a line, their two label differences agree.
+\end{proposition}
+\begin{proof}
+The four-flat sum in Lemma~\ref{lem:mix} shows that each marked count
+is even, since an odd number of occurrences of a color has nonzero
+projection on its pair. For a linear functional nonconstant on the
+common four-dimensional direction, intersect each flat with its
+level one. These are parallel three-flats. The derivative argument in
+that lemma gives even total marked count on their union, since
+$P(0)N$ vanishes on the absent color. A functional constant on
+each flat gives the same parity by the individual counts. Testing
+all functionals proves the sum assertion. For size two the code
+is the span of the constant and the linear form of the difference.
+Lemma~\ref{lem:ratio} and the equality on partner codes therefore
+identify the two nonzero binary differences.
+\end{proof}
+
+\begin{corollary}\label{cor:fraction}
+Suppose all four-by-four blocks are solid. Fix the shifts in all
+cells and the character sets on every designated group, consistently
+with the distinguished four-flats and bijectivity. Of the
+$(16!)^{256}$ arrangements within these groups, at most a fraction
+$342225^{-128}$ can admit \eqref{eq:model} at width 63.
+\end{corollary}
+\begin{proof}
+On a fixed row consider its eight blocks of the row's own color.
+Each corresponding column color is absent there, and some other
+row displays it across that block's four columns.
+Proposition~\ref{prop:marks} forces even shift counts and zero label
+sum in each such quartet. The column version uses the column-colored
+blocks. Thus all 128 tests involve disjoint sets of designated groups.
+
+Assign the labels uniformly and independently within the groups.
+On one line let $p$ quartets have two entries of each shift. Since
+the totals are 16, each shift has $u=(8-p)/2$ quartets to itself.
+For each shift expose its single-shift quartets first. In each,
+after three labels the last is forced. Next expose all entries
+of the first shift in the $p$ mixed quartets. In each such quartet
+the first label of the second shift forces its mate. Conditional on
+the exposed labels, the next label in its group is uniform among
+the unused ones. Thus the probability of passing is at most
+\[
+ \left(\prod_{j=0}^{u-1}(13-4j)^2
+       \prod_{j=1}^{p}(2j-1)\right)^{-1}.
+\]
+The smallest denominator for $u=0,\ldots,4$ is
+$(13\cdot9\cdot5)^2=342225$. Multiply over lines.
+\end{proof}
+
+\section{What the conditions leave open}
+The combinatorial restrictions can hold for actual bijections of
+shift--character labels. The following examples exhibit all four
+choices of transverse counts. They supply no real factors.
+
+Use binary coordinates $(a,x,y)$ for a row and $(b,z,w)$ for a column,
+where $a,b$ are four-bit integers and $x,y,z,w$ are bits.
+Choose independently for the two orientations whether their
+distinguished colors are uniform (two occurrences on each transverse
+line). Define
+\[
+ u=\begin{cases}x&\text{row colors uniform},\\
+ a\bmod2&\text{otherwise},\end{cases}
+\quad
+ v_0=\begin{cases}z&\text{column colors uniform},\\
+ b\bmod2&\text{otherwise}.\end{cases}
+\]
+Use the row color if $u=v_0$ and the column color otherwise.
+The shift is $(0,a,y+w)$ or $(1,b,y+w)$ respectively, with addition
+of bits modulo two. In the row case use character label $(x,y,c)$,
+where $c=b$ for uniform column colors and
+$c=2\floor{b/2}+z$ otherwise. In the column case use $(z,w,c')$,
+where $c'=a$ for uniform row colors and
+$c'=2\floor{a/2}+x$ otherwise. On a fixed shift these formulas
+recover all the indices from the character label: the missing bit
+comes from the color condition. Thus the 4,096 labels are distinct.
+The four-flat assertions on the distinguished lines follow immediately.
+The accompanying \texttt{test\_profiles.py} checks these layouts,
+the small-group directions, and sample comparisons with an unpruned
+recursion. It also shows why the crossing test matters: the
+single-line profile $(16,16,4^8)$ passes the support inequalities
+at $v=24$.
+
+The program \texttt{check\_layout.py} implements the shift, direction
+and marked-position tests on an input array of 64 rows of
+$[\tau,\alpha]$ pairs, each vector encoded by an integer from 0 to 63.
+It uses at most $2\cdot64^2\cdot32$ position visits for the marked
+sums. The four examples above are all undecided by these tests.
+To see that the last test adds information, start with the solid
+example. In each of rows 0 and 2 interchange the entries of columns
+0 and 8, numbering both axes from zero. These swaps preserve the
+shifts and all designated four-flats. In each affected column they
+translate both labels of the same small group by the same difference,
+preserving the small-group test. In row 0 against row 4, however,
+the absent color of shift 32 marks columns 0 through 3, where the
+label sum on row 0 is now 2. The modified arrangement is excluded.
+The file \texttt{test\_layout.py} reproduces this example.
+
+\subsection*{A limit of the crossing argument}
+Even joint Smith normalization on the two lines gives no obstruction
+from \eqref{eq:cross} at this stage.
+
+\begin{proposition}\label{prop:joint}
+Assume only the layout conclusions of Theorem~\ref{thm:main}.
+Take the union of one row and one column. For each shift pool all its
+labels in this union before forming $U_B$, and use the pair-sum
+quotient on each input axis. The projected space has dimension at
+most 30. Under the equal-difference condition of
+Proposition~\ref{prop:marks} the bound is 29.
+\end{proposition}
+\begin{proof}
+For a putative realization the annihilators for the two lines
+can be lifted separately as in Section~2. Their reductions are the
+pair-sum quotients up to basis change. Every joint normalized
+combination still projects into the same span of $m$ matrices before
+reduction, because the left annihilator kills the row's second bank
+and the right one kills the column's. Hence dimension exceeding 31
+would exclude a realization.
+
+In the quotient the function on shift $\tau$ becomes
+$f(i)+f(i+\sigma)$ on the permutation of pairs induced by $\tau$.
+Call this sum its difference. Different colors have disjoint supports.
+A distinguished color by itself contributes at most seven. The two
+parallel four-flats give the same function space on four bits, and
+taking differences either kills it or gives all functions of degree
+at most two on three bits, including constants. A small color with
+one label per shift contributes zero, and one with two per shift
+contributes at most one since differences of linear forms are constant.
+
+Only the two distinguished colors can be common to both lines.
+For either one let $y\in\{0,1,2\}$ be the transverse count per shift.
+When $y=2$ all four cells on this transverse line in the block have
+this color, including the crossing. Hence at most one new label joins
+one flat and at most two join the other.
+
+Adding $t$ outside labels to a flat $a+L$ increases its reduced
+dimension by at most $t$. Indeed the sum of the 16 original character
+columns is divisible by 16, and its coefficient vector padded by zeros
+is primitive modulo two. In Smith coordinates at least one invariant
+factor must therefore be divisible by 16. Also, outside labels independent
+modulo $L$ after subtraction of $a$ give independent additional linear
+forms by divided character differences. Their differences are constant.
+Thus when the original image has dimension seven, adding one label
+costs nothing and adding two costs at most one. When the original
+image vanishes, even four new labels cost at most four.
+
+The case $y=2$ can happen for only one distinguished color, so together
+the two contribute at most 15. With equal label differences they
+contribute at most 14. Indeed the pair containing the crossing has
+difference outside $L$. The other pair has that same difference,
+so its two outside labels give distinct nonzero classes modulo $L$
+after subtracting its own flat origin. They are independent, exhausting
+the possible increase before taking differences.
+
+Each line has 32 small cells. The crossing uses a small color on one
+line, accounting for at least two of its cells already. At most
+$7+8$ other small colors can have two entries per shift.
+Adding their contributions proves both bounds.
+\end{proof}
+
+The joint dimension is 14 throughout the four examples.
+In \texttt{crossings.py} we check all 16,384 crossings using unit pivots
+modulo 16, 8, 4 and 2, then eliminate over the binary field.
+
+The unresolved step is compatibility of the common real factors
+with the lifted signs across all blocks. In particular a quotient
+over the residue field can lose information about the relative
+valuations of two different lines. The block conditions alone
+should not be read as a construction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gao}
+Zhongpai Gao, \emph{Arithmetic tensor geometry of neural representations:
+precision, stability, and information loss}, 2026,
+\href{https://hexagonmath.org/pdf/2612.08701v2}{Hexagon 2612.08701v2}.
+\bibitem{HP}
+P. Heijnen and R. Pellikaan, \emph{Generalized Hamming weights of
+$q$-ary Reed--Muller codes}, IEEE Transactions on Information Theory
+\textbf{44} (1998), Theorem~5.10.
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00IA}{Tag 00IA}.
+\end{thebibliography}
+\end{document}
