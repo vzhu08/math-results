@@ -20,9 +20,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Two small-spread regimes](results/joint-log-quadrature/README.md#two-small-spread-regimes) | [Written proof](results/joint-log-quadrature/paper.pdf). | [Believed novel](PRIOR-WORK.md#two-regimes-for-small-spread-minimax-error) |
+| [Two small-spread regimes](results/joint-log-quadrature/README.md#two-small-spread-regimes) | [Lean](results/joint-log-quadrature/asymptotic/README.md) verifies the two-regime minimax bounds. [Paper](results/joint-log-quadrature/paper.pdf). | [Believed novel](PRIOR-WORK.md#two-regimes-for-small-spread-minimax-error) |
 | [Two reciprocal moments](results/joint-log-quadrature/README.md#two-reciprocal-moments) | [Lean](results/joint-log-quadrature/lean/README.md) verifies the signed and minimax bounds. | [Screened](PRIOR-WORK.md#two-reciprocal-moments-with-one-denominator) |
-| [Stratified smooth integral scores](results/joint-log-quadrature/README.md#stratified-smooth-integral-scores) | [Written proof](results/joint-log-quadrature/paper.pdf) and [rational certificate](results/joint-log-quadrature/certificate.py). | [Believed novel](PRIOR-WORK.md#stratified-smooth-integral-score-comparisons) |
+| [Stratified smooth integral scores](results/joint-log-quadrature/README.md#stratified-smooth-integral-scores) | [Lean](results/joint-log-quadrature/deviation/README.md) verifies the five strict comparisons. [Paper](results/joint-log-quadrature/paper.pdf) and [certificate](results/joint-log-quadrature/certificate.py). | [Believed novel](PRIOR-WORK.md#stratified-smooth-integral-score-comparisons) |
 
 ## [Natural density and first exclusions for delayed congruences](results/erdos-25/README.md)
 
