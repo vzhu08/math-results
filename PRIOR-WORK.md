@@ -1723,3 +1723,15 @@ We rechecked [Boyer 4b](https://plus.maths.org/comment/8496), the [ledger](https
 **Screened** · 2026-12-16 · [Seven-symbol cycle splicing](observations/superperm7/README.md)
 
 The [August construction](https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc) and [Egan's program](https://github.com/superpermutators/superperm/blob/master/PermutationChains/PermutationChains.c) give the method and control. The [corrected search](https://github.com/terramind-org/frontier/pull/22) also uses the score. The [December obstruction](https://isitsolved.com/journal/2612.00739/local-obstructions-to-shortening-seven-symbol) treats local changes and a specific block model. Here we exhaust all single kernels within a specified budget, including nonstandard bridge orders, and test completion by ordinary splices. Earlier searches may overlap. We reserve judgment on novelty. The [shorter word question](https://brick.blue/problems/superpermutation-7) remains open in this work.
+
+### Greedy central play with a linear score
+
+**Screened** · 2026-12-27 · [Result](results/peg-solitaire-scores/README.md)
+
+[Homework 22, question 7](https://sites.math.rutgers.edu/~zeilberg/math640_19.html) asks for a score for SmartGame in the central game. The [course source](https://sites.math.rutgers.edu/~zeilberg/EM19/C22.txt) uses both its score argument and the global name EF. [Li](https://sites.math.rutgers.edu/~zeilberg/EM19/hw22/hw22JingzeLi.txt) proposes a score using move counts. [Coelho](https://sites.math.rutgers.edu/~zeilberg/EM19/hw22/hw22TerenceCoelho.txt) reports experiments. [Jefferson et al.](https://doi.org/10.1016/j.cor.2005.01.018) use constraint and integer programming, [Bell](https://arxiv.org/abs/0903.3696) studies winning positions, and [Kirchhof](https://doi.org/10.3233/ICG-2013-36207) discusses rules and solutions for human play. Our checked comparison covers a fixed linear score with a unique best move at all 31 steps. Central solutions and scores defined by membership in a fixed path are classical. We reserve judgment on priority.
+
+### Symmetric degree-two bound for peg solitaire
+
+**Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound)
+
+We reviewed the sources above and searched the common registries for symmetric evaluations, greedy central play and tie-independent rules. We found no earlier proof of the combination of a square-invariant quadratic score that works under every tie rule and an affine obstruction under the same guarantee. The argument permits each fixed priority order of the twelve jump types in the obstruction. The bound concerns the central game alone.
