@@ -451,3 +451,14 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [An upper bound for nonordinary barriers](results/erdos-413/README.md#an-upper-bound-for-nonordinary-barriers) | [Written proof](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-nonordinary-barrier-bound) |
 | [Counting late failures](results/erdos-413/README.md#counting-late-failures) | [Written proof](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-late-failure-rate) |
 | [A conditional route to infinitude](results/erdos-413/README.md#a-conditional-route-to-infinitude) | [Written implication](results/erdos-413/paper.pdf). | [Believed novel](PRIOR-WORK.md#413-growing-prime-tuple-criterion) |
+
+## [How precision replaces parallel runs in arithmetic wire cost](results/folded-wire/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Retained squared mass and inverse cost](results/folded-wire/README.md#retained-squared-mass-and-inverse-cost) | [Written proof](results/folded-wire/paper.pdf). | [Believed novel](PRIOR-WORK.md#folded-wire-retained-mass-and-inverse-cost) |
+| [Joint Gaussian transition](results/folded-wire/README.md#joint-gaussian-transition) | [Written proof](results/folded-wire/paper.pdf) and [finite example](results/folded-wire/wire_examples.py). | [Believed novel](PRIOR-WORK.md#folded-wire-joint-gaussian-transition) |
+| [Finite cut transport](results/folded-wire/README.md#finite-cut-transport) | [Lean](results/folded-wire/transport/README.md) verifies the finite implication. | [Screened](PRIOR-WORK.md#folded-wire-finite-cut-transport) |
+| [Capped fractional cost](results/folded-wire/README.md#capped-fractional-cost) | [Lean](results/folded-wire/greedy/README.md) verifies the dual optimum and selected threshold. | [Screened](PRIOR-WORK.md#folded-wire-capped-fractional-duality) |
+| [Exact threshold attainment](results/folded-wire/README.md#exact-threshold-attainment) | [Lean](results/folded-wire/saturation/README.md) verifies both directions for the finite abstract profiles. | [Screened](PRIOR-WORK.md#folded-wire-exact-threshold-attainment) |
+| [Simultaneous integer powers for bounded digits](results/folded-wire/README.md#simultaneous-integer-powers-for-bounded-digits) | [Lean](results/folded-wire/simultaneous/README.md) verifies the finite existence and correction bound. | [Screened](PRIOR-WORK.md#folded-wire-simultaneous-integer-powers) |

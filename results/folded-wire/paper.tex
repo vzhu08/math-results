@@ -1,0 +1,980 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype,tikz}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\KL}[1]{D(#1\Vert p)}
+\newcommand{\plus}[1]{\left[#1\right]_+}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Precision and runs in arithmetic wire cost]{How precision replaces parallel runs\\
+in arithmetic wire cost}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the
+arguments, wrote and tested the finite examples, and drafted the paper.
+Separate Codex agents reviewed the proofs and the scope of the statements.}
+\date{December 27, 2026}
+\begin{abstract}
+A sum of layered weighted automata pays for the most expensive summand.
+How many summands can an arithmetic approximation save? For tagged
+products of equality tensors on a line, we give a geometric condition
+under which the answer has a closed form. At block length $n$, a grid
+of denominator $h$, unrestricted corrections divisible by $m$, and
+relative error $e$ contribute the same first-order saving as multiplying
+the run count by $1+\log h/(\log m+\log(1/e))$. The saving vanishes
+at zero error. The construction works even when $h$ and $m$ are coprime.
+We also determine the exponent of the retained squared mass and a
+joint Gaussian transition at smaller precision. The geometry permits
+arbitrarily many distinct wire lengths and labels that skip sites.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}
+
+A binary label required at two distant sites can be remembered between
+them or fixed separately in two runs. With arithmetic errors there is a
+third possibility. Large powers can make unequal labels give a multiple
+of the modulus in one order and a tiny fraction in the other.
+Combining many such tests is delicate. A tiny error in one factor can
+multiply a large divisible entry in another.
+
+We study the sum model of Alderliefste and collaborators \cite{ald},
+arising from the shared-index problem of arithmetic tensor
+geometry \cite{atg}. We combine all the tests into one integer exponent.
+A second minor estimate, applied to the error itself, explains how much
+precision remains useful as the error shrinks. On the geometric side
+we reorder the sites in several ways. Each order tests an entire
+family of cuts on one summand.
+
+\subsection{Runs and errors}
+Throughout, $\log$ is binary and $\ln$ is natural. Fix $s\ge2$ sites
+$x_1<\cdots<x_s$, write $\omega_i=x_{i+1}-x_i$ and $L=x_s-x_1$.
+All alphabets and label families are finite. A \emph{run} is a real array
+\[
+ Z_\ell(i_1,\ldots,i_s)=M_{\ell,1}(i_1)\cdots M_{\ell,s}(i_s)
+\]
+with unit end dimensions and positive internal widths $w_{\ell,i}\in\Z$.
+We charge $\sum_{i<s}\omega_i\log w_{\ell,i}$.
+A family of at most $K\ge1$ runs, $K$ integral, pays the maximum
+of these costs. For integers $h\ge1$ and $m\ge2$ the two errors are
+\begin{equation}\label{eq:model}
+ Y=Z+G+E,\qquad Z=\sum_\ell Z_\ell\in h^{-1}\Z^{\mathcal X},
+ \qquad G\in m\Z^{\mathcal X},\qquad E\in\R^{\mathcal X}.
+\end{equation}
+Here $\mathcal X$ is the full product of the site alphabets.
+Only the sum is constrained to the grid. Entries can be arbitrarily
+large, including those of the correction $G$. We charge neither
+entry size nor arithmetic operations. All norms are Frobenius norms.
+We call $\plus{1-\|E\|^2/\|Y\|^2}$ the \emph{score}, with $[v]_+=\max(0,v)$.
+
+A label $a$ of size $D_a\ge1$ has one coordinate in $[D_a]$ at each site
+of its nonempty support $I_a$. Its factor is the indicator that all
+these coordinates agree. A product $Y_j$ imposes these tests on
+independent coordinates. A one-site factor is identically one.
+Write $d_a=\osc_{i\in I_a}x_i$ for its span and $b_a=\log D_a$
+for its weight. Thus $\|Y_j\|^2=\prod_{a\in j}D_a$. In a direct sum
+$T=\bigoplus_{j=1}^J Y_j$ each site sees a branch tag, even when
+its remaining alphabet is trivial. Mismatched tags give zero.
+Group $n$ copies of $T$ by site. We study two quantities for $T^{\otimes n}$.
+\begin{itemize}
+\item $L_n(e,K)$ is the infimum cost under $\|E\|\le e\|T^{\otimes n}\|$.
+\item $S_n(C,K)$ is the supremum score at cost at most $C\ge0$.
+\end{itemize}
+Parameters $m=m_n$ and $h=h_n$ are implicit.
+
+\subsection{The geometric condition}
+A fold is a real scalar $y_i$ at each site satisfying
+$|y_{i+1}-y_i|\le\omega_i$. Its range is $\osc_i y_i$.
+
+\begin{definition}\label{def:fold}
+Use every positive-weight, positive-span support in every branch and
+adjoin the full set of sites for the tag. Let $\cT$ consist of their
+distinct spans, including $L$. The family is \emph{compatible} if,
+for each $t\in\cT$, there exists a fold of range $t$ such that
+\[
+                 \osc_{i\in I_a}y_i=\min(t,d_a)
+\]
+for every support in the family. For a single untagged product one may
+omit the extra support and use only the active positive spans.
+\end{definition}
+
+On the sites $0,\ldots,9$ take all nine adjacent pairs, the three
+pairs joining successive multiples of three, and the outside pair.
+The folds at $1,3,9$ are the triangular waves in Figure~\ref{fig:fold}.
+The same construction works through any number of ternary scales.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.48cm,y=.24cm,baseline=(current bounding box.center)]
+\foreach \k in {0,1,...,9}{
+ \draw[black!16] (\k,-.5)--(\k,10);
+ \node[below,font=\scriptsize] at (\k,-.65) {\k};
+}
+\draw[black!30] (0,0)--(9,0);
+\draw[thick,blue!60!black] (0,0)--(9,9);
+\draw[very thick,orange!90!black,dashed] (0,0)--(3,3)--(6,0)--(9,3);
+\draw[thick,teal!70!black] (0,0)--(1,1)--(2,0)--(3,1)--(4,0)--(5,1)
+ --(6,0)--(7,1)--(8,0)--(9,1);
+\foreach \v in {9,3,1}{\node[right,font=\scriptsize] at (9,\v) {$t=\v$};}
+\end{tikzpicture}
+\hspace{1.2em}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$t$ & $\sum_a\min(t,d_a)$ & minus $2t$\\
+\midrule
+1 & 13 & 11\\
+3 & 21 & 15\\
+9 & 27 & 9\\
+\bottomrule
+\end{tabular}
+\caption{Thirteen binary labels. At run rate two the middle fold
+gives the sharp cost $15$ at ordinary precision. Both the original
+order and the alternating order miss it.}\label{fig:fold}
+\end{figure}
+
+\subsection{Rates}
+Let $p_j=\|Y_j\|^2/\sum_k\|Y_k\|^2>0$. For a probability vector
+$u$ on the $J$ branches use binary entropy $H(u)$ and relative
+entropy $\KL{u}$ with zero terms omitted. Define
+\[
+ A_{tj}=\sum_{a\in j}\min(1,d_a/t)b_a,\quad
+ V_{tj}=A_{tj}-\log p_j,\quad
+ g(u,r)=\max_{t\in\cT}t\plus{H(u)+u\cdot A_t-r}.
+\]
+For $0<e<1$ put
+\begin{equation}\label{eq:gain}
+ B(h,m,e)=\log\left(1+\frac{\log h}{\log m+\log(1/e)}\right),
+ \qquad B_*(h,m)=\log\left(1+\frac{\log h}{\log m}\right).
+\end{equation}
+Set $B(h,m,0)=0$. Assume compatibility and
+$\log K_n/n\to\kappa\in[0,\infty)$ throughout the following results.
+
+\begin{theorem}[Cost at prescribed error]\label{th:cost}
+Suppose $\sup_n e_n<1$, $e_n\ge0$,
+\[
+ -n^{-1}\log e_n^2\longrightarrow\rho\in[0,\infty],
+ \qquad n^{-1} B(h_n,m_n,e_n)\longrightarrow\eta\in[0,\infty].
+\]
+Use $-\log0=\infty$. If $K_n\to\infty$, then
+\begin{equation}\label{eq:cost}
+ \lim_{n\to\infty}\frac{L_n(e_n,K_n)}n
+       = \max_{\KL{u}\le\rho}g(u,\kappa+\eta).
+\end{equation}
+For one branch the same conclusion holds for every $K_n$ as above.
+The divergence ball at infinity is the whole simplex and $g(u,\infty)=0$.
+\end{theorem}
+
+For example, take a binary label present at every site, $m_n=2$,
+$h_n=2^{\ce{2^{\lambda n}}}$ and
+$e_n=2^{-\ce{2^{\gamma n}}}$, where $\lambda,\gamma>0$.
+The cost rate is $L\plus{1-\kappa-\plus{\lambda-\gamma}}$.
+At zero error it is $L\plus{1-\kappa}$ regardless of $h_n$.
+Indeed exactness in \eqref{eq:model} makes $Z$ integral.
+
+\begin{theorem}[Retained squared mass]\label{th:mass}
+Suppose $B_*(h_n,m_n)/n\to\lambda\in[0,\infty]$ and put
+$r=\kappa+\lambda$. For $c\ge0$, even if $K_n$ stays bounded,
+\begin{equation}\label{eq:mass}
+ \lim_{n\to\infty}-\frac1n\log S_n(nc,K_n)
+ =\min_u\max\left\{\KL{u},\ \max_{t\in\cT}
+             (u\cdot V_t-c/t-r)\right\}=:\mathcal E(c,r).
+\end{equation}
+For $0<s_n\le1$ with $-n^{-1}\log s_n\to\sigma\in(0,\infty)$,
+the infimum cost for score at least $s_n$, divided by $n$, tends to
+\begin{equation}\label{eq:inverse}
+ \min_{\KL{u}\le\sigma}\ \max_{t\in\cT}
+        t\plus{u\cdot V_t-r-\sigma}.
+\end{equation}
+Both expressions are zero for $r=\infty$.
+\end{theorem}
+
+The function $\mathcal E$ is convex in $(c,r)$ for finite $r$ by
+joint convexity before minimization over $u$. It is positive for
+$c<g(p,r)$ since only $u=p$ can have zero divergence.
+Section~\ref{sec:normal} resolves the transition on the $\sqrt n$
+scale when $B_*=o(\sqrt n)$.
+
+\subsection{Comparison with earlier work}
+Alderliefste et al.\ \cite[Theorems 2, 6 and 8]{ald} prove the
+simultaneous contraction used below, solve the fixed and growing
+subexponential run problems at $B_*=o(n)$, and allow exponential
+run counts on unit gaps when ordinary nonsingleton labels are adjacent
+pairs. The last case uses the original order and the odd--even cut.
+At $\eta=0$ and $\cT=\{1,L\}$ with adjacent ordinary labels,
+\eqref{eq:cost} gives exactly their two prices. Their fixed-$K$
+covering problem for several branches is distinct from
+Theorem~\ref{th:cost}. We use their tagged type decomposition.
+The exact automaton construction on each restricted alphabet is
+also standard.
+
+The determinant estimate and the geometric-power example for a single
+matrix go back to OpenAI \cite[Theorem 2.1 and \S6]{atg}.
+For the linear score estimate we use the coefficient of Nilsson
+\cite[(1)]{cuts}. Related matrix bounds and constructions are given
+by Nilsson \cite{rank}, Feng \cite[\S15.3]{feng}, Pullagurla
+\cite{pull} and Gao \cite{gao}. Zhan \cite[Theorems 1.1 and 5.1]{zhan}
+determines the limiting error for a single diagonal tensor of fixed
+order and CP rank $r=o(N)$ when the modulus $2^q$ satisfies
+$q/\log(N/r)\to\infty$. That work gives a symmetric power via a
+number-field trace. Our construction is asymmetric and seeks the
+first-order logarithmic saving for simultaneous labels, even at a
+fixed modulus, with an arbitrary prescribed denominator.
+Nilsson \cite{cuts} obtains joint Gaussian and logarithmic corrections
+for simultaneous cuts of a single tensor. Our normal law concerns
+the competing fold thresholds for a sum with exponentially many runs.
+
+\section{Two minors and a common summand}
+
+Put
+\[
+ A(h,m)=
+ \begin{cases}
+  1& h=1,\\
+  \ln(mh)/(\ln(m/2)+1/4)&h>1 .
+ \end{cases}
+\]
+Thus $A\ge1$ and $\log A=B_*+O(1)$ uniformly.
+
+\begin{lemma}\label{lem:minor}
+Let $P$ be a signed permutation matrix of size $N$ and
+$P=U+G+F$, with $hU$ and $G/m$ integral. Write $r=\rk U$,
+$\epsilon=\|F\|/\sqrt N$. Then
+\begin{align}
+ N\plus{1-\epsilon^2}&\le A(h,m)r,\label{eq:linear}\\
+ h^{-r}&\le
+ \left(\epsilon\sqrt{\frac{N}{N-r}}\right)^{N-r}
+ \quad(r<N).\label{eq:small}
+\end{align}
+For each $\epsilon_0<1$ there is a constant $c_0>0$ depending
+only on $\epsilon_0$ such that
+\begin{equation}\label{eq:minorjoint}
+ \epsilon\le\epsilon_0\quad\Longrightarrow\quad
+ r\ge c_0 N 2^{-B(h,m,\epsilon)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We include a minor proof of \eqref{eq:linear} for comparison with
+\eqref{eq:small}. Assume $S=1-\epsilon^2>0$. For $h=1$ delete
+every row containing a nonzero error. At most $\|F\|^2$ rows are
+lost by integrality. On the remaining rows and matched columns
+the determinant of $U$ is $\pm1$ modulo $m$.
+
+For $h>1$ let $W=P-F$ and $b=\rk W$. The squared error on
+$\ker W$ is $N-b$, hence $b\ge NS$. Restricting to the orthogonal
+complement and using the triangle inequality gives
+$\|W\|\le\sqrt b+\sqrt{b-NS}$. Take a nonzero $b$-minor.
+Its modulus is at most $(1+\sqrt{1-NS/b})^b$ by the arithmetic
+mean bound on the squared singular values of the submatrix.
+In the row expansion of $W=U+G$, a nonzero term uses at most $r$
+rows of $U$. Each such term belongs to $m^{b-r}h^{-r}\Z$.
+Since
+$\ln(2/(1+\sqrt{1-v}))\ge v/4$ for $0\le v\le1$, it follows that
+\[
+ r\ln(mh)\ge b\ln(m/2)+NS/4\ge NS(\ln(m/2)+1/4).
+\]
+
+For the other estimate, use $\det(P-G)\equiv\pm1\pmod m$.
+In particular $P-G$ has full real rank, even for composite $m$.
+The matrix $F=(P-G)-U$ has rank at least $N-r$.
+A nonzero minor of that order belongs to $h^{-r}\Z$ by the same
+row expansion, this time with $P-G$ integral. The squared norm of
+the submatrix is at most $N\epsilon^2$. This gives \eqref{eq:small}.
+
+At $\epsilon=0$ necessarily $r=N$. When
+$0<\log(1/\epsilon)\le\log m$, use \eqref{eq:linear} and
+$B_*\le B+1$. Otherwise we may assume $r\le N/2$, in which case
+\eqref{eq:small} gives $r\log h\ge (N/4)\log(1/\epsilon)$.
+Both estimates imply \eqref{eq:minorjoint}.
+\end{proof}
+
+\subsection{One order at a time}
+For now $Y$ is a single product of labels. In any chosen order of
+the sites, $R_i$ denotes the product of the sizes of labels meeting
+both sides of the $i$th prefix cut. A superscript $[i]$ denotes a
+matrix flattening in that order.
+
+\begin{proposition}\label{prop:common}
+For \eqref{eq:model}, let $\epsilon=\|E\|/\|Y\|$ and put
+\[
+ D_0=\sum_\ell\min_{i<s}\frac{\rk Z_\ell^{[i]}}{R_i}.
+\]
+Then $\plus{1-\epsilon^2}\le A D_0$. For $\epsilon\le\epsilon_0<1$
+we also have $D_0\ge c_0 2^{-B(h,m,\epsilon)}$.
+\end{proposition}
+
+\begin{proof}
+We recall the contraction of \cite[Theorem 2]{ald} to make clear that
+both estimates apply to the same summands. Choose a common multiple
+$N$ of the $R_i$. Tensor the whole equation with auxiliary equalities
+of sizes $N/R_i$ across successive pairs. This preserves relative
+error and multiplies the $i$th rank of each summand by $N/R_i$.
+These auxiliary labels are used only for the lower bound.
+
+Select a uniform value independently for each singleton label,
+including at the endpoints. Exclude these labels from the routing.
+At each interior site $j$ the tuple of arriving labels that end there
+has the same cardinality $b_j'$ as the tuple of labels that begin there.
+Indeed both adjacent cuts have size $N$, and a continuing label
+contributes to both even when it has no coordinate at $j$.
+Choose independently a uniform bijection from ending to starting
+tuples. Retain its graph and, on each retained full local coordinate,
+contract with an independent random sign. Use zero elsewhere.
+Leave the nonsingleton coordinates at the endpoints free.
+
+The target becomes a signed permutation of size $N$ because each
+starting assignment propagates uniquely and reversibly. Write $V$
+for the product of the singleton sizes. Each coordinate survives
+with probability $1/(V\prod_j b_j')$. For fixed endpoint coordinates,
+distinct interior strings have zero cross term in expectation by the
+signs. The augmented target has squared norm $NV\prod_j b_j'$ by
+counting labels at their last sites. Consequently the expected squared
+error after contraction is $N\epsilon^2$. Choose a realization no worse
+than the mean. These operations preserve both lattices and act
+separately across every prefix cut. Rank subadditivity bounds the
+rank of the contracted sum by $ND_0$. Apply Lemma~\ref{lem:minor},
+using monotonicity of $B$ in the error tolerance.
+\end{proof}
+
+\section{Folding the cuts}\label{sec:fold}
+
+\begin{lemma}[Transport]\label{lem:transport}
+Let $z_0\le\cdots\le z_d$. Two finite families of intervals
+$[a_e,b_e)$ and $[p_j,q_j)$ in $\{0,\ldots,d\}$ carry real
+weights $\alpha_e,\beta_j$. If at every $0\le i<d$
+\[
+ \sum_{a_e\le i<b_e}\alpha_e\le l+\sum_{p_j\le i<q_j}\beta_j,
+\]
+then
+\[
+ \sum_e(z_{b_e}-z_{a_e})\alpha_e\le (z_d-z_0)l+
+                 \sum_j (z_{q_j}-z_{p_j})\beta_j .
+\]
+\end{lemma}
+\begin{proof}
+Multiply the $i$th inequality by $z_{i+1}-z_i\ge0$, interchange
+the finite sums, and telescope on every interval.
+\end{proof}
+
+Fix a fold $y$ and sort the sites by its values, breaking ties arbitrarily.
+If $D_0\ge\delta>0$ in this order, some one run has rank at least
+$\delta R_i/K$ at \emph{every} sorted prefix. At any such cut its rank
+is at most the product of the original widths on path edges crossing
+the cut. Indeed, after fixing the states on those edges, the two sides
+separate. Taking logs gives the hypotheses of Lemma~\ref{lem:transport}
+with $l=\log(K/\delta)$, the sorted coordinates for $z$, label weights
+$b_a$ on intervals from their first to last sorted occurrence, and
+log widths on the sorted endpoint intervals of original edges.
+For a family of cost at most $C$ we obtain
+\begin{equation}\label{eq:fold}
+ \sum_a b_a\osc_{i\in I_a} y_i
+ \le (\osc y)\log(K/\delta)+
+       \sum_{i<s}|y_{i+1}-y_i|\log w_{\ell,i}
+ \le (\osc y)\log(K/\delta)+C .
+\end{equation}
+A different order may use a different run. This is why the loss is
+charged only once per unit range.
+
+\subsection{The dual problem}
+For an untagged product put $F(t)=\sum_a b_a\min(t,d_a)$.
+All the following finite sums also make sense for an empty family.
+
+\begin{lemma}[Fractional removal]\label{lem:greedy}
+For nonnegative weights and lengths and $B\ge0$,
+\begin{equation}\label{eq:dual}
+ \min_{\substack{0\le v_a\le b_a\\\sum v_a\le B}}
+     \sum_a d_a(b_a-v_a)
+       = \max_{t\ge0}\{F(t)-tB\}.
+\end{equation}
+The maximum occurs at zero or at an active span. A minimizing
+allocation may use at most one partially removed label.
+\end{lemma}
+\begin{proof}
+Subtract the expression on the right from the one on the left
+for any feasible $v$ and $t$. The difference equals
+\[
+ \sum_a\plus{d_a-t}(b_a-v_a)+\sum_a\plus{t-d_a}v_a
+                         +t\Big(B-\sum_a v_a\Big).
+\]
+Every term is nonnegative. Discard zero weights and zero spans.
+Spend the budget in order of decreasing length. If all labels are
+exhausted take $t=0$, otherwise take the length of the first one
+not fully removed. The difference then vanishes.
+\end{proof}
+
+This calculation also characterizes exactly when scalar tests
+attain the dual value at every rate.
+\begin{proposition}[Saturation]\label{prop:sat}
+Let $b_a>0$ and $d_a\ge0$. Suppose a collection of profiles
+$(v,(g_a)_a)$ contains the zero profile and satisfies
+$v\ge0$, $g_a\le\min(v,d_a)$. The following are equivalent.
+\begin{enumerate}
+\item For each $B\ge0$ some profile has
+$\sum_a b_ag_a-vB\ge F(u)-uB$ for every $u\ge0$.
+\item For every $t=d_j$ there is a profile satisfying
+$v=t$ and $g_a=\min(t,d_a)$ for all $a$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The second implies the first by Lemma~\ref{lem:greedy}. Conversely,
+for $t>0$ take $B=\sum_{d_a>t}b_a+\frac12\sum_{d_a=t}b_a$.
+The slopes on either side force $t$ to be the unique maximizer.
+Indeed the drop at $u$ is at least
+$\frac12|u-t|\sum_{d_a=t}b_a$. Hence $v=t$, and all upper bounds
+on $g_a$ must be equalities by positivity. At $t=0$ take the zero profile.
+\end{proof}
+
+For folds these profiles consist of the total range and the
+label diameters. Thus compatibility characterizes sharpness of the
+scalar relaxation against fractional removal. It need not characterize
+all optimal representations by automata.
+
+\subsection{Which supports work?}
+Suppose the ordinary lengths form a divisibility chain, with endpoints
+at multiples of their respective lengths relative to a common origin.
+For $t$ in the chain set
+$y(x)=t-| (x\bmod 2t)-t|$ in the translated coordinates.
+A shorter or equal interval has no kink strictly inside. A longer
+one with odd length ratio has opposite extrema at its endpoints.
+For an even ratio require a supported site at an odd multiple of $t$
+in its interior. Both endpoints are then even multiples of $t$.
+This covers dyadic scales with the requisite intermediate occurrences,
+and odd-ratio scales with endpoints alone. The tag sees both extrema
+because a length-$t$ label does. At $t=L$ the original order works.
+Conversely, two active intervals with a positive overlap and neither
+containing the other rule out compatibility. At the larger length both
+intervals must be isometric. The Lipschitz inequalities force slope
+$+1$ or $-1$ on each and agreement on the overlap. The union is too long.
+
+\subsection{The finite price of a product}
+For a compatible product without the extra tag set
+\begin{equation}\label{eq:demand}
+ R(C)=\max\left(\{0\}\cup
+   \{(F(t)-C)/t:t\text{ an active positive span}\}\right).
+\end{equation}
+This is the smallest budget in Lemma~\ref{lem:greedy} that gives
+cost at most $C$. Extra positive thresholds never change the maximum.
+
+\begin{proposition}\label{prop:finite}
+The supremum score $S^*$ for this product satisfies
+\[
+ \min(1,K2^{-R(C)}/2)\le S^*\le\min(1,A K2^{-R(C)}).
+\]
+If the greedy split below is exact, meaning either no partial label
+or removal of $b$ bits with $2^b$ an integer dividing the partially
+split alphabet size $D$, then
+$S^*=\min(1,K2^{-R(C)})$ for $h=1$. For any fixed $\epsilon_0<1$,
+an approximation at relative error $\epsilon\le\epsilon_0$ requires
+\begin{equation}\label{eq:price}
+ R(C)\le\log K+B(h,m,\epsilon)+O_{\epsilon_0}(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For positive score $S$, Proposition~\ref{prop:common} gives
+$\delta=S/A$ in \eqref{eq:fold}. Apply it at each threshold.
+Use $\delta=c_0 2^{-B}$ for \eqref{eq:price}.
+
+For the reverse direction spend $R(C)$ in the greedy construction.
+There is enough weight to spend the whole amount. Split each fully
+removed alphabet into singletons. If a size-$D$ label loses $b$ bits
+partially, split it into groups of size at most $q=\fl{D/2^b}$,
+using $\ce{D/q}\le2\cdot 2^b$ groups. To see the last inequality
+write $D=kq+r$ with $0\le r<q$. For $r>0$,
+$k(q-1)+2r\ge q+1$, so $\ce{D/q}\le 2D/(q+1)$.
+The case $r=0$ is immediate.
+
+At most $2\cdot2^{R(C)}$ boxes now partition the assignments.
+One integral run realizes a box by storing the restricted value of
+each label across every gap from first to last occurrence, checking
+the later occurrences, and rejecting letters outside the box.
+Its cost is at most $C$ since the width is the product of the
+active alphabet sizes. Keep the $K$ boxes of largest target mass,
+or all if fewer. Their supports are disjoint and omitted entries give
+the squared error. If $2^b$ is an integer dividing $D$, or no partial
+label was used, there are $2^{R(C)}$ equal boxes, giving equality
+against the integral converse.
+\end{proof}
+
+\subsection{Failure without the geometric assumption}
+Take three sites with unit gaps and a binary label on each pair.
+Three points of a unit interval cannot all have pairwise distance one.
+At run rate $\log 7$ the fractional expression is at least
+$3-\log 7>0$ by $t=1$. Yet the product is the $2$ by $2$ matrix
+multiplication tensor with coefficients
+$\ind_{i=i'}\ind_{j=j'}\ind_{k=k'}$ on
+$((i,j),(j',k),(i',k'))$. Strassen's seven integral products
+\cite{strassen} are seven one-state runs. Taking powers gives exact
+cost zero with $7^n$ runs. Thus fractional removal can overestimate
+the true cost.
+
+\section{From precision to simultaneous tests}\label{sec:power}
+
+Here we construct the upper bound at arbitrary precision. We first
+give an integer inequality which avoids a divisibility requirement
+on the prescribed denominator.
+
+\begin{lemma}[Simultaneous powers]\label{lem:power}
+Let $(C_i)_{i\in I}$ be a finite list of nonnegative integer capacities
+and $P=\prod_i(1+C_i)$. Let $Q\ge2$ be a multiple of $m$ and
+$h\ge Q^{2P+1}$. There are nonnegative integers $w_i,p_0$ such that
+$\sum_i w_i C_i+1=P$ and the following holds for every pair of
+integer digit lists $0\le a_i,b_i\le C_i$. For
+$f=\sum_i w_i(a_i+C_i-b_i)$ there exists $z\in\Z$ with
+\begin{equation}\label{eq:grid}
+ Q\left|p_0Q^f+mhz-h\ind_{a=b}\right|\le h .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Order $I$ arbitrarily, let $w_i$ be the product of $1+C_j$ over all
+earlier positions, and put $U=P-1=\sum_i w_i C_i$. Then
+$0\le f\le2U$. Uniqueness of mixed radix gives $f=U$ precisely
+when $a=b$. Indeed the largest differing place dominates all earlier
+places, whose combined range is one less than its weight.
+
+Take $p_0=\fl{h/Q^U}$. If $f<U$, use $z=0$ and
+$p_0Q^f\le h/Q$. If $f=U$, the gap to $h$ is less than $Q^U$.
+If $f>U$, put $z=-Q^{f-U}/m$, an integer. The absolute residual is
+$(h-p_0 Q^U)Q^{f-U}<Q^f$. These bounds imply \eqref{eq:grid}.
+In fact $h\ge Q^{2U+1}$ suffices.
+\end{proof}
+
+\begin{lemma}[A code for several occurrences]\label{lem:sphere}
+For fixed $r\ge2$ and any $\ell\ge1$ there is a map
+$c:[\ell]\to\{0,\ldots,M\}$ with
+\[
+ \sum_{j=1}^{r-1}c(i_j)=(r-1)c(i_r)
+   \quad\Longleftrightarrow\quad i_1=\cdots=i_r,\quad
+ \log(1+(r-1)M)\le\log\ell+O_r(\sqrt{\log(\ell+1)}).
+\]
+\end{lemma}
+\begin{proof}
+This is the sphere construction of Behrend \cite{behrend} for a
+convex equation, as in the family discussed by Shapira \cite{shapira}.
+For $\ell=1$ use zero. Otherwise let $d=\ce{\sqrt{\log\ell}}$,
+$b=2^d$ and $D=d+5$. The $b^D$ digit vectors in
+$\{0,\ldots,b-1\}^D$ have at most $Db^2$ squared norms.
+A common sphere contains at least $b^{D-2}/D\ge\ell$ vectors,
+since $b^3\ge D$. Encode any $\ell$ distinct ones in base $(r-1)b$.
+No carries occur in the equation, so the last vector is the average of
+the others. Equality of squared norms forces them all to coincide.
+Finally $M<((r-1)b)^D$ gives the asserted estimate.
+\end{proof}
+
+To apply the lemmas, let each of a bounded number of labels have a
+group index at each of its occurrences. For a label with $r$ occurrences,
+use the left and right sides of Lemma~\ref{lem:sphere} as the two
+digits at its place, with capacity $(r-1)M$. The exponent $f$ is
+a sum of nonnegative local contributions. The first $r-1$ sites each
+supply their code and the last supplies $(r-1)(M-c(i_r))$, with all
+contributions multiplied by the place weight.
+Consequently $p_0Q^f/h$ is a product of local scalars.
+It tests all group equalities to absolute accuracy $1/Q$ after an
+entrywise correction divisible by $m$. The same $h$ works at every
+entry. The correction may depend on the whole input.
+
+\subsection{Grouping boxes into runs}
+Consider a sequence of compatible products, with a bounded number of
+labels and $\log D_a=O(n)$ uniformly. Let $N_n$ bound the number
+of entries of the ambient array and suppose $\log N_n=O(n)$.
+The ambient array can contain many disjoint products, as in the next
+section. All constants below are uniform over these products.
+
+\begin{proposition}\label{prop:pack}
+Fix a tolerance $0\le\tau\le1/2$. With a sufficiently large fixed $D_0'$
+put
+\begin{equation}\label{eq:usable}
+ b=\plus{B(h,m,\tau)-D_0'(\sqrt n+\log(n+1))}.
+\end{equation}
+At cost $C$, the entire product is covered by at most
+$2^{[R(C)-b]_++O(1)}$ runs on disjoint domains. Each run lies on
+the grid and has absolute error at most $\tau/\sqrt{N_n}$ on its
+domain, after correction. If $b\ge R(C)+1$ one run suffices.
+\end{proposition}
+
+\begin{proof}
+Use the greedy boxes of Proposition~\ref{prop:finite}, writing $G_i$
+for the number of groups of label $i$, and $q_i$ for their maximum
+size. Ignore singletons. With $G=\prod_i G_i$ we have
+\[
+ R(C)\le\log G\le R(C)+1,\qquad
+                  \sum_i d_i\log q_i\le C .
+\]
+Within each group assign distinct names from $[q_i]$ to its members.
+For $b=0$ keep the original integral boxes. Otherwise choose integers
+$1\le\ell_i\le G_i$ such that
+\[
+ \min(b,\log G)-1\le\log\prod_i\ell_i\le b .
+\]
+Take whole factors until the next would exceed $2^b$, then round
+the remaining ratio down and set all subsequent factors to one.
+If $G\le2^b$ take all factors.
+
+Partition the $G_i$ groups for label $i$ into batches of at most
+$\ell_i$ groups. One run uses a fixed batch per label. It rejects
+coordinates outside those batches and checks equality of the stored
+names at ordinary cost $\sum_i d_i\log q_i$. Multiply its local
+matrices by the local scalars just constructed for the group indices.
+If names disagree both the target and the output are zero. If names
+agree, equality of the group indices is exactly the remaining test,
+even when the last group is short. The scalar factors do not change
+the widths. Distinct choices of batches give disjoint domains,
+since at some label the allowed letters are disjoint. The count is at
+most $\prod_i\ce{G_i/\ell_i}\le 2^{[R(C)-b]_++O(1)}$.
+When $G\le2^b$ there is just one choice.
+
+It remains to justify the required denominator. Take $Q$ the least
+positive multiple of $m$ at least $\sqrt{N_n}/\tau$. Here $\tau>0$
+since $b>0$. Uniformly,
+\[
+ \log Q\le C_1(n+1)(\log m+\log(1/\tau)).
+\]
+By Lemma~\ref{lem:sphere}, $\log(2P+1)\le b+O(\sqrt n+1)$, where
+$P$ is the product of the radix sizes in Lemma~\ref{lem:power}.
+For $b>0$ the definition of $B$ gives
+\[
+ \log\left(\frac{\log h}{\log Q}\right)
+ \ge B(h,m,\tau)-O(\log(n+1)).
+\]
+Increasing $D_0'$ once ensures $h\ge Q^{2P+1}$. This proves
+the approximation with no restriction on $\gcd(m,h)$.
+\end{proof}
+
+For any selection of disjoint domains in the ambient array, the
+squared error on the selected domains is at most $\tau^2$.
+The true squared target mass on any nonempty selection is an integer
+at least one. Keeping the largest domains by this mass therefore gives
+score at least $1-\tau^2$ times the selected fraction. This last
+observation matters when the fraction tends exponentially to zero.
+
+\section{Tagged blocks and the two rates}
+
+\subsection{The type decomposition}
+We spell out the reduction of \cite[(4)]{ald}. For an $n$-type
+$u=k/n$, where $k$ is a vector of nonnegative integers summing to $n$,
+put
+\[
+ M_u=\frac{n!}{\prod_j k_j!},\qquad P_u=M_u\prod_j p_j^{k_j}.
+\]
+Restrict each site to words of tags with counts $k$, number the tag
+words in a common order, and stably sort copies by tag locally.
+The target on the resulting block is
+\[
+        D_{[s]}(M_u)\otimes\bigotimes_j Y_j^{\otimes k_j},
+\]
+where $D_{[s]}$ tests equality of one label on all sites.
+Indeed different words of the same type still give a mismatch that
+must be rejected. Relative squared mass is $P_u$.
+These blocks are disjoint and together contain the target support.
+Restriction and permutation preserve both lattices and do not increase
+run widths. Conversely one may extend a block run by zero locally.
+
+Combine the $k_j$ copies of any label in $Y_j$ into one label with
+alphabet size $D_a^{k_j}$. Thus the label count stays bounded.
+Use every threshold from Definition~\ref{def:fold}, even when the
+type assigns zero weight to a branch or $M_u=1$. These additional
+tests are valid by the supplied folds and do not change the demand.
+Since $t\le L$ the tag contributes $\log M_u$ after division by $t$.
+The demand \eqref{eq:demand} becomes
+\begin{equation}\label{eq:type}
+ R_n(C,u)=\max_{t\in\cT}\plus{\log M_u+n\,u\cdot A_t-C/t}.
+\end{equation}
+At most $(n+1)^J$ types occur. The multinomial bounds
+\cite[Lemma II.2]{types} give
+\begin{equation}\label{eq:typeapprox}
+ 0\le nH(u)-\log M_u=-\log P_u-n\KL{u}\le J\log(n+1).
+\end{equation}
+For instance the counts $k$ are a mode under distribution $u$,
+as follows by moving an excess count to a deficit and comparing the
+two multinomial probabilities. The mode has probability at least the
+reciprocal of the number of types.
+
+Two finite estimates will be useful. Write $R_u=R_n(C,u)$.
+Proposition~\ref{prop:finite} gives
+\begin{equation}\label{eq:sandwich}
+ \max_u P_u\min(1,K2^{-R_u}/2)\ \le S_n(C,K)
+       \le\sum_u P_u\min(1,A K2^{-R_u}).
+\end{equation}
+For the upper bound discard off-block errors and replace negative
+block scores by zero. For the lower bound retain a single block.
+Moreover all blocks in any collection satisfying
+$\sum_u 2^{R_u+1}\le K$ can be represented exactly together,
+with zero extension elsewhere. At large precision
+Proposition~\ref{prop:pack} gives the further lower bound
+\begin{equation}\label{eq:packing}
+ S_n(C,K)\ge\frac34 \max_u P_u
+       \min\{1,K2^{-[R_u-b]_+-O(1)}\},
+\end{equation}
+with $\tau=1/2$ in \eqref{eq:usable}, by retaining the largest
+batches in one type.
+
+\subsection{Proof of Theorem~\ref{th:cost}}
+Suppose first $0<\rho\le\infty$. For any $u$ with $\KL{u}<\rho$
+choose rounded types $u_n\to u$. By \eqref{eq:typeapprox},
+$\delta_n=e_n/\sqrt{P_{u_n}}\to0$. Its definition bounds the relative
+error of this block. If $\rho<\infty$, then $\log(1/e_n)=O(n)$
+eventually, so $0\le B_*-B(h_n,m_n,e_n)=O(\log(n+1))$.
+If $\rho=\infty$, use $P_{u_n}\ge(\min_j p_j)^n$ to obtain
+\[
+ \log(1/\delta_n)=\log(1/e_n)-O(n)
+                       \sim\log(1/e_n)
+\]
+on positive-error indices. Hence in either case
+$B(h_n,m_n,\delta_n)\le B(h_n,m_n,e_n)+o(n)$, including the exact
+indices by convention.
+
+If $\rho=0$, use types within $n^{-1/3}$ of $p$ in maximum norm.
+Under the multinomial law their total mass tends to one by the
+variance bound. Some such type has squared relative error at most
+$e_n^2/(1-o(1))$, bounded away from one. Use $B_*$ there, losing
+at most $O(\log(n+1))$ as above.
+
+Apply \eqref{eq:price} at each of the selected blocks. Equations
+\eqref{eq:type} and \eqref{eq:typeapprox} force the lower limit
+of feasible cost rates to be at least $g(u,\kappa+\eta)$.
+For $\rho=0$ we used $u=p$. For $0<\rho<\infty$, approach a
+boundary point from within by mixing it with $p$, using convexity
+of relative entropy. For $\rho=\infty$ every divergence is finite.
+This proves the lower bound.
+
+For the upper bound let $c$ be strictly larger than the right side of
+\eqref{eq:cost}. Retain all types with
+\[
+        n\KL{u}\le-\log(e_n^2/2)+J\log(n+1).
+\]
+Keep all if $e_n=0$. Omitted mass is at most $e_n^2/2$.
+Use $\tau=e_n/2$ in Proposition~\ref{prop:pack} and take $N_n$
+to be the size of the whole ambient array. The squared error on all
+retained domains together is at most $e_n^2/4$, and the target has
+squared norm at least one. The usable $b$ has $b/n\to\eta$ because
+halving a positive tolerance changes $B$ by at most one.
+
+Every subsequential limit of retained types is in the divergence ball.
+At any intermediate rate $c'$ strictly between the formula and $c$,
+if $0<\kappa+\eta<\infty$, compactness and \eqref{eq:type} give
+\[
+        R_n(nc',u)/n\le \kappa+\eta-\delta
+\]
+uniformly for some $\delta>0$ and all large $n$. Indeed each
+untruncated term has strict slack at every limit point and there are
+only finitely many thresholds. If $\kappa>0$, the number of runs per
+retained type is therefore at most $2^{n(\kappa-\delta')}$ for some
+$0<\delta'<\kappa$. Their union fits in $K_n$ runs. When $\eta=\infty$
+the demand is uniformly $O(n)$ and one run per type suffices.
+
+If $\kappa=0$ and $\eta>0$, we have $R_n(nc',u)+1\le b$ eventually,
+again giving a single run for each retained type. When both rates
+vanish, $g(u,0)$ is attained at $t=L$ and is exactly the limiting
+cost of storing all labels. The ordinary integral runs for retained
+types therefore cost at most $nc'$ for all large $n$.
+In the one-branch case we are done.
+
+For several branches and $\kappa=0$, group these runs by their
+normalized log-width vectors. All vectors lie in a fixed bounded box.
+Partition it into finitely many cells of coordinate diameter at most
+$\xi>0$. Sum each cell's runs by block diagonal concatenation,
+using horizontal and vertical concatenation at the ends. Their
+widths add, so relative to any representative this costs at most
+$L(n\xi+J\log(n+1))$ extra. The output sum is unchanged.
+Choose $\xi$ with $L\xi<c-c'$. Eventually $K_n$ exceeds the cell count,
+so $nc$ is feasible. Letting $c$ decrease proves the theorem.
+\hfill$\square$
+
+\subsection{Proof of Theorem~\ref{th:mass}}
+Take $\lambda<\infty$. Equations \eqref{eq:sandwich} and
+\eqref{eq:packing} bound the negative normalized log score, up to
+$o(1)$, by the same minimum over $n$-types. Indeed
+$\log A/n\to\lambda$, $b/n\to\lambda$ at $\tau=1/2$, and the
+type count is polynomial. Using \eqref{eq:typeapprox}, the minimized
+expression is
+\[
+ \KL{u}+\plus{\max_{t\in\cT}\{H(u)+u\cdot A_t-c/t\}-\kappa-\lambda}.
+\]
+The errors are uniform since the positive part is Lipschitz.
+Now $\KL{u}+H(u)=-u\cdot\log p$, so this is exactly the objective
+in \eqref{eq:mass}. The type meshes approximate the whole simplex
+and the objective is continuous. For $\lambda=\infty$, choose a
+rounded type near $p$ at cost zero in \eqref{eq:packing}.
+
+For the inverse let $c_*$ be \eqref{eq:inverse}. At $c<c_*$,
+compactness gives $\mathcal E(c,r)>\sigma$. At $c>c_*$ all affine
+constraints are strict at a minimizing $u$ for \eqref{eq:inverse}.
+A small displacement toward $p$ maintains strictness and makes the
+divergence strictly less than $\sigma$. Hence $\mathcal E(c,r)<\sigma$.
+These strict comparisons suffice even for a supremum of scores and
+when $c_*=0$. The case $r=\infty$ is immediate.
+\hfill$\square$
+
+\section{A joint normal transition}\label{sec:normal}
+
+\begin{theorem}\label{th:normal}
+Let $c\ge0$ satisfy
+\[
+ \kappa=\max_{t\in\cT}\{H(p)+p\cdot A_t-c/t\}>0,
+\]
+and let $I$ be the set of maximizing thresholds. Suppose
+$B_*(h_n,m_n)=o(\sqrt n)$ and
+\[
+ \log K_n=n\kappa+\sqrt n\,\beta+o(\sqrt n),\qquad
+ C_n=nc+\sqrt n\,z+o(\sqrt n)\ge0.
+\]
+Let $(Z_t)_{t\in I}$ be a centered Gaussian vector whose covariance
+is that of $(V_{tj})_{t\in I}$ when $j$ has law $p$.
+If $\max_{t\in I}(Z_t-z/t)$ has no atom at $\beta$, then
+\[
+ \lim_{n\to\infty} S_n(C_n,K_n)
+          =\Prob\{Z_t\le\beta+z/t\text{ for every }t\in I\}.
+\]
+\end{theorem}
+\begin{proof}
+Draw $u$ under the multinomial law with weights $P_u$. Choose
+$v_n=o(\sqrt n)$ with $v_n-\log A-J\log(n+1)\to\infty$.
+By covering all types with demand at most $\log K_n-v_n$
+using integral boxes, and by the upper bound of \eqref{eq:sandwich},
+\begin{align*}
+ \Prob\{R_n(C_n,u)\le\log K_n-v_n\}
+ &\le S_n(C_n,K_n)\\
+ &\le\Prob\{R_n(C_n,u)\le\log K_n+v_n\}+A2^{-v_n}.
+\end{align*}
+The last term vanishes. Since $p$ has full support,
+$n\KL{u}=O_{\Prob}(1)$ by the quadratic bound on divergence near $p$
+and the variance bound on the counts. Thus uniformly in the finite
+threshold set,
+\[
+ \log M_u+n\,u\cdot A_t-C_n/t
+       = n\,u\cdot V_t-C_n/t+o_{\Prob}(\sqrt n).
+\]
+The multivariate central limit theorem applies to the empirical
+averages $u\cdot V_t$. The zero option and every inactive threshold
+are separated from the maximum by order $n$ with probability tending
+to one. The two outer probabilities consequently have the same
+limit at the stated continuity point.
+\end{proof}
+
+\subsection{A genuine tie}
+Take sites $0,1,2,3$ and three branches, each with one binary label.
+Its support is respectively $\{0\}$, $\{0,1\}$ or $\{0,3\}$.
+The tag sees all four sites. Here $p$ is uniform and
+\[
+ A_1=(0,1,1),\qquad A_3=(0,1/3,1).
+\]
+At $c=1/3$ both thresholds are active, with
+$\kappa=\log 3+1/3$. The covariance matrix and determinant are
+\[
+ \begin{pmatrix}2/9&4/27\\4/27&14/81\end{pmatrix},
+                    \qquad \det=4/243 .
+\]
+Thus neither fluctuation is determined by the other.
+At cost zero and $h=1$, the same example with $n=6$, $K=1000$
+has upper bound $5117/5832$ by \eqref{eq:sandwich}. The type with
+counts $(2,2,2)$ gives $90\cdot16=1440$ equal boxes of mass four.
+Keeping a thousand gives $125/1458$ by the exact split in
+Proposition~\ref{prop:finite}. Across types a direct choice of boxes
+achieves $1319/5832$.
+Indeed, a word with $a$ singleton copies gives $2^{6-a}$ boxes,
+each of mass $2^a$ before division by $6^6$. Sort all such boxes
+by mass and keep the largest thousand.
+
+The continuity hypothesis is necessary for this conclusion based
+on the displayed first and second order data alone.
+For one binary equality on a unit gap, take $C_n=0$ and $h_n=1$.
+At $\kappa=1$ and $\beta=z=0$ the two choices $K_n=2^{n-1}$
+and $K_n=2^n$ give scores $1/2$ and $1$, respectively,
+by Proposition~\ref{prop:finite}.
+
+\section{What the estimates leave open}
+
+The price in Theorem~\ref{th:cost} can have as many distinct
+positive slopes in absolute value as there are active lengths, even
+for a single branch. This follows by successively exhausting the
+longest labels in Lemma~\ref{lem:greedy}. The sharp first-order
+saving for that branch persists with arbitrarily small positive
+error provided the denominator grows sufficiently quickly.
+It says nothing about the size of the intermediate integers.
+
+Three questions remain. Can other lower bounds detect the gain
+from cancellations when compatibility fails? Can one compute the
+fixed finite run cost for general tagged sums at exponential precision?
+Finally the sphere construction loses $O(\sqrt n)$ bits.
+At exponential precision that is the scale of the fluctuations
+themselves. Theorem~\ref{th:normal} leaves that regime open.
+
+\subsection*{Finite checks}
+The accompanying scripts use exact rational arithmetic. The first
+checks the folded cuts through $81$ gaps,
+the seven-product identity, rounding, the type counts and covariance.
+The second script checks the simultaneous integer test. One three-site example has a label of
+size four on all sites and a size-five label on the endpoints,
+modulus six and a coprime denominator. All $1600$ entries are checked
+with the same denominator and base $600$. These finite examples
+illustrate the constructions. The proofs above apply at all lengths.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ald}
+F.~Alderliefste (coordinator), GPT-6.3 Astra (mathematics and exposition)
+and Gemini Carbon (branch-label distinction),
+\emph{Layered weighted automata attain the minimum wire cost in arithmetic
+tensor geometry on a line},
+\href{https://hexagonmath.org/pdf/2612.04945v1}{Hexagon 2612.04945v1},
+20 December 2026.
+\bibitem{behrend}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms
+in arithmetical progression}, Proc.\ Natl.\ Acad.\ Sci.\ USA
+\textbf{32} (1946), 331--332.
+\bibitem{types}
+I.~Csisz\'ar, \emph{The method of types}, IEEE Trans.\ Inform.\ Theory
+\textbf{44} (1998), 2505--2523.
+\bibitem{feng}
+P.~Feng, \emph{Arithmetic tensor geometry and the cost of sharing
+information}, \href{https://arxiv.org/abs/2612.21913}{arXiv:2612.21913},
+2026.
+\bibitem{gao}
+S.~Gao, \emph{Arithmetic matrix approximation and rank-constrained lifts},
+\href{https://arxiv.org/abs/2612.36054}{arXiv:2612.36054}, 2026.
+\bibitem{cuts}
+W.~Nilsson, \emph{Simultaneous tensor cuts through logarithmic order},
+\href{https://certxiv.org/abs/certxiv:2612.00078/simultaneous-tensor-cuts-through-logarithmic-order}{certXiv 2612.00078v1}, 2026.
+\bibitem{rank}
+W.~Nilsson, \emph{Rank with unrestricted divisible errors},
+\href{https://certxiv.org/abs/certxiv:2612.00081v2}{certXiv 2612.00081v2}, 2026.
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint,
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{11 December 2026 release}.
+\bibitem{pull}
+A.~R. Pullagurla, \emph{The minimum flattening rank under a small
+error and a 2-adically divisible error}, 2026,
+\href{https://doi.org/10.5281/zenodo.25135691}{doi:10.5281/zenodo.25135691}.
+See also the comparison in \cite[\S1.2]{zhan}.
+\bibitem{shapira}
+A.~Shapira, \emph{Behrend-type constructions for sets of linear
+equations}, Acta Arith.\ \textbf{122} (2006), 17--33.
+\bibitem{strassen}
+V.~Strassen, \emph{Gaussian elimination is not optimal},
+Numer.\ Math.\ \textbf{13} (1969), 354--356.
+\bibitem{zhan}
+Z.~Zhan (research direction), with GPT (mathematics and writing)
+and Claude (independent review),
+\emph{Low-rank approximation of diagonal tensors modulo powers of two},
+\href{https://hexagonmath.org/pdf/2612.02380v1}{Hexagon 2612.02380v1},
+15 December 2026.
+\end{thebibliography}
+\end{document}

@@ -12,6 +12,21 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Precision and the folded wire cost rate
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/folded-wire/README.md)
+
+[Alderliefste et al., Theorems 2, 6 and 8](https://hexagonmath.org/pdf/2612.04945v1) give routing, type decomposition and a unit-gap nearest-neighbor rate. The present theorem covers compatible folds with multiple thresholds and nonlocal labels in the stated precision regimes. [Zhan](https://hexagonmath.org/pdf/2612.02380v1) gives a different sharp dyadic single-tensor rank asymptotic.
+
+### Folded wire retained mass and inverse cost
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/folded-wire/README.md#retained-squared-mass-and-inverse-cost)
+
+[Alderliefste et al.](https://hexagonmath.org/pdf/2612.04945v1) use tensor-type decomposition in a unit-gap model. [Gao, §§7–9](https://arxiv.org/pdf/2612.36054) studies related rank and arithmetic approximation questions. The retained-mass exponent and inverse here use the compatible folded cost model.
+
+### Folded wire joint Gaussian transition
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/folded-wire/README.md#joint-gaussian-transition)
+
+[Nilsson](https://certxiv.org/abs/certxiv:2612.00078/simultaneous-tensor-cuts-through-logarithmic-order) studies Gaussian fluctuations of simultaneous tree cuts for one tensor. The active coordinates here arise from competing compatible folded orders with exponentially many summands.
+
 ### 413 interval count with a secondary term
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-413/README.md)
 
@@ -1420,6 +1435,26 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Folded wire finite cut transport
+**Screened** · 2026-12-27 · [Result](results/folded-wire/README.md#finite-cut-transport)
+
+[Alderliefste et al., Theorem 2](https://hexagonmath.org/pdf/2612.04945v1) prove a signed routing contraction. This auxiliary weighted telescoping lemma assumes the cut inequalities explicitly.
+
+### Folded wire capped fractional duality
+**Screened** · 2026-12-27 · [Result](results/folded-wire/README.md#capped-fractional-cost)
+
+[The layered automata model](https://hexagonmath.org/pdf/2612.04945v1) uses a wire-cost decomposition. Equation (10) here is a finite fractional allocation calculation. No priority is claimed for fractional knapsack.
+
+### Folded wire exact threshold attainment
+**Screened** · 2026-12-27 · [Result](results/folded-wire/README.md#exact-threshold-attainment)
+
+[Alderliefste et al.](https://hexagonmath.org/pdf/2612.04945v1) study layered automata and their geometry. This finite criterion assumes the abstract profile conditions in the declaration.
+
+### Folded wire simultaneous integer powers
+**Screened** · 2026-12-27 · [Result](results/folded-wire/README.md#simultaneous-integer-powers-for-bounded-digits)
+
+[Zhan, Theorems 1.1 and 5.1](https://hexagonmath.org/pdf/2612.02380v1) use a symmetric power construction in a different diagonal approximation model. This lemma gives one asymmetric mixed-radix construction under explicit finite bounds.
 
 ### 413 square predecessor lemma
 **Screened** · 2026-12-27 · [Result](results/erdos-413/README.md#a-square-at-the-second-predecessor)
