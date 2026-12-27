@@ -438,7 +438,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Analytic classification and the symmetry condition](results/bar-natan-equations/README.md#analytic-classification-and-the-symmetry-condition) | [Written proof](results/bar-natan-equations/paper.pdf). | [Believed novel](PRIOR-WORK.md#analytic-classification-and-the-bar-natan-symmetry) |
+| [Analytic classification and the symmetry condition](results/bar-natan-equations/README.md#analytic-classification-and-the-symmetry-condition) | [Lean](results/bar-natan-equations/classification/README.md) verifies the global analytic classification, parity criterion and unique balanced pair for the rescaled equations. [Paper](results/bar-natan-equations/paper.pdf). | [Believed novel](PRIOR-WORK.md#analytic-classification-and-the-bar-natan-symmetry) |
 | [Formal series and the two-arrow conditions](results/bar-natan-equations/README.md#formal-series-and-the-two-arrow-conditions) | [Lean](results/bar-natan-equations/formal/README.md) verifies the formal classification and coordinate conditions. The [paper](results/bar-natan-equations/paper.pdf) proves the two-arrow passage and cutoff. | [Believed novel](PRIOR-WORK.md#formal-series-and-the-restricted-two-arrow-condition) |
 
 ## [Upper bounds and odd barriers for prime factor counts](results/erdos-413/README.md)

@@ -8,7 +8,7 @@ For the [two scalar equations in Bar-Natan's 2011 note](https://katlas.math.toro
 
 ## Analytic classification and the symmetry condition
 
-In the real analytic setting the paper classifies the solutions by arbitrary symmetric analytic $K$. The two scalar equations permit distinct solutions. Adding the proposed shifted symmetry, or requiring oddness beyond the constants, selects the same unique branch. The paper gives a Lambert $W$ formula on the diagonal. A general elementary representation of that branch remains open here. [Prior work](../../PRIOR-WORK.md#analytic-classification-and-the-bar-natan-symmetry)
+[Lean verifies](classification/README.md) the classification of globally real analytic solutions of the rescaled equations by arbitrary symmetric globally real analytic $K$. The two scalar equations permit distinct solutions. Adding the proposed shifted symmetry, or requiring oddness beyond the constants, selects the same unique branch. The paper gives a Lambert $W$ formula on the diagonal. A general elementary representation of that branch remains open here. [Prior work](../../PRIOR-WORK.md#analytic-classification-and-the-bar-natan-symmetry)
 
 ## Formal series and the two-arrow conditions
 
@@ -16,4 +16,4 @@ In the real analytic setting the paper classifies the solutions by arbitrary sym
 
 ## Verification
 
-The [series checks](check.py) reproduce all 132 printed coefficients and check the scalar identities. The [two-arrow checks](arrows.py) test the stated finite-order algebra. Independent AI reviewers examined the written arguments. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the results and formalized the scalar verification and rational formal-series classification in Lean.
+The [series checks](check.py) reproduce all 132 printed coefficients and check the scalar identities. The [two-arrow checks](arrows.py) test the stated finite-order algebra. Independent AI reviewers examined the written arguments. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the results and formalized the scalar verification and the rational formal-series and global analytic classifications in Lean.
