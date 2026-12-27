@@ -456,7 +456,7 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Retained squared mass and inverse cost](results/folded-wire/README.md#retained-squared-mass-and-inverse-cost) | [Written proof](results/folded-wire/paper.pdf). | [Believed novel](PRIOR-WORK.md#folded-wire-retained-mass-and-inverse-cost) |
+| [Retained squared mass and inverse cost](results/folded-wire/README.md#retained-squared-mass-and-inverse-cost) | [Paper](results/folded-wire/paper.pdf) and [conditional Lean step](results/folded-wire/mass-limit/README.md). | [Believed novel](PRIOR-WORK.md#folded-wire-retained-mass-and-inverse-cost) |
 | [Joint Gaussian transition](results/folded-wire/README.md#joint-gaussian-transition) | [Written proof](results/folded-wire/paper.pdf) and [finite example](results/folded-wire/wire_examples.py). | [Believed novel](PRIOR-WORK.md#folded-wire-joint-gaussian-transition) |
 | [Finite cut transport](results/folded-wire/README.md#finite-cut-transport) | [Lean](results/folded-wire/transport/README.md) verifies the finite implication. | [Screened](PRIOR-WORK.md#folded-wire-finite-cut-transport) |
 | [Capped fractional cost](results/folded-wire/README.md#capped-fractional-cost) | [Lean](results/folded-wire/greedy/README.md) verifies the dual optimum and selected threshold. | [Screened](PRIOR-WORK.md#folded-wire-capped-fractional-duality) |

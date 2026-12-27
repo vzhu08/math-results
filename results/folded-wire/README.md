@@ -12,11 +12,15 @@ The paper studies the maximum wire cost of a summand in sums of layered weighted
 
 For compatible folded tagged equality products, the cost-rate law uses a divergence-ball maximum of the capped-span price. With grid denominator $h$, divisible corrections of modulus $m$ and positive relative error $e$, the finite precision contribution is $B=\log_2(1+\log h/(\log m+\log(1/e)))$. The rate uses its limit after normalization by block length. Exact error zero has $B=0$. The construction covers coprime $h,m$ and permits unbounded magnitudes. The result assumes the run count tends to infinity or there is a single branch.
 
+[Lean verifies](cost-limit/README.md) the compact-space convergence step from the stated necessary and sufficient estimates.
+
 ## Retained squared mass and inverse cost
 
 [Prior work](../../PRIOR-WORK.md#folded-wire-retained-mass-and-inverse-cost)
 
 The written theorem gives a variational exponent for retained squared mass at fixed cost rate, including bounded run counts. For a prescribed positive finite exponent it gives the inverse cost subject to the stated assumptions.
+
+[Lean verifies](mass-limit/README.md) convergence of the normalized negative logarithm under the dense-mesh and exponential estimate hypotheses.
 
 ## Joint Gaussian transition
 
@@ -50,6 +54,6 @@ Under the stated finite digit, base, divisibility and size hypotheses, one set o
 
 ## Verification
 
-Independent AI reviewers checked the written cost, retained-mass and Gaussian arguments. The [finite wire tests](wire_examples.py) and [arithmetic tests](precision_examples.py) reproduce the examples, including the six-copy comparison. Lean verification covers the four finite auxiliary statements linked above. The construction allows unbounded numerical magnitudes. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the arguments and formalized the stated finite results.
+Independent AI reviewers checked the written cost, retained-mass and Gaussian arguments. The [finite wire tests](wire_examples.py) and [arithmetic tests](precision_examples.py) reproduce the examples, including the six-copy comparison. Lean verifies the [fractional duality](greedy/README.md), [cut transport](transport/README.md), [simultaneous powers](simultaneous/README.md), [threshold attainment](saturation/README.md) and the two conditional steps described above. The model estimates and Gaussian transition appear as written proofs. The construction allows unbounded numerical magnitudes. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the arguments and formalized the stated finite and conditional results.
 
 The comparison with [Pullagurla's manuscript](https://doi.org/10.5281/zenodo.25135691) uses the accounts in [Gao](https://arxiv.org/pdf/2612.36054) and [Zhan](https://hexagonmath.org/pdf/2612.02380v1) because the primary text was unavailable.
