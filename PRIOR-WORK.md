@@ -12,6 +12,13 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Symmetric degree-two bound for peg solitaire
+
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound)
+
+We compared [Bell on central games](https://arxiv.org/abs/0903.3696) and [Kirchhof on rules and solutions](https://doi.org/10.3233/ICG-2013-36207) and searched the common registries for symmetric evaluations, greedy central play and tie-independent rules. We found no earlier proof of the combination of a square-invariant quadratic score that works under every tie rule and an affine obstruction under the same guarantee. The argument permits each fixed priority order of the twelve jump types in the obstruction. The bound concerns the central game alone.
+
+
 ### Negative discrete Green values in three dimensions
 
 **Believed novel** · 2026-12-25 · Moderate confidence · [Result](results/green3d/README.md)
@@ -1729,9 +1736,3 @@ The [August construction](https://groups.google.com/g/superpermutators/c/D5sKkV2
 **Screened** · 2026-12-27 · [Result](results/peg-solitaire-scores/README.md)
 
 [Homework 22, question 7](https://sites.math.rutgers.edu/~zeilberg/math640_19.html) asks for a score for SmartGame in the central game. The [course source](https://sites.math.rutgers.edu/~zeilberg/EM19/C22.txt) uses both its score argument and the global name EF. [Li](https://sites.math.rutgers.edu/~zeilberg/EM19/hw22/hw22JingzeLi.txt) proposes a score using move counts. [Coelho](https://sites.math.rutgers.edu/~zeilberg/EM19/hw22/hw22TerenceCoelho.txt) reports experiments. [Jefferson et al.](https://doi.org/10.1016/j.cor.2005.01.018) use constraint and integer programming, [Bell](https://arxiv.org/abs/0903.3696) studies winning positions, and [Kirchhof](https://doi.org/10.3233/ICG-2013-36207) discusses rules and solutions for human play. Our checked comparison covers a fixed linear score with a unique best move at all 31 steps. Central solutions and scores defined by membership in a fixed path are classical. We reserve judgment on priority.
-
-### Symmetric degree-two bound for peg solitaire
-
-**Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound)
-
-We reviewed the sources above and searched the common registries for symmetric evaluations, greedy central play and tie-independent rules. We found no earlier proof of the combination of a square-invariant quadratic score that works under every tie rule and an affine obstruction under the same guarantee. The argument permits each fixed priority order of the twelve jump types in the obstruction. The bound concerns the central game alone.
