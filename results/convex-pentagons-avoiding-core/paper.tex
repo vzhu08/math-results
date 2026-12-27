@@ -1,0 +1,387 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\conv}{\operatorname{conv}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Convex pentagons and mutually avoiding sets]{Counting convex pentagons\\with a mutually avoiding core}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+argument, wrote the finite checks and drafted this paper.
+A separate Codex session reviewed the mathematical argument.}
+\date{26 December 2026}
+\begin{abstract}
+Suppose that deleting at most two points from a planar set in general
+position leaves two mutually avoiding sets of equal size. We prove
+Mackey's proposed sharp lower bound for the number of convex
+five-point subsets in this class. The two sets need not be in convex
+position. Reversing one of their orders gives a matching. For four
+matched pairs in double-chain position, every additional point forms
+a convex pentagon with one point from each pair. We prove this local
+assertion by counting visible edges of quadrilaterals. We bound the number of
+four-pair choices that fail the double-chain condition by counting
+pentagons that meet both parts.
+\end{abstract}
+\maketitle
+
+\section{The restricted minimum}
+
+For a finite set $P$ in the real plane with no three points collinear,
+write $f(P)$ for the number of five-element subsets in convex position.
+Other points may lie inside their hulls. Put
+\[
+  T(n)=\binom{\lfloor n/2\rfloor}{5}+\binom{\lceil n/2\rceil}{5}.
+\]
+Subercaseaux, Mackey, Heule and Martins \cite[Theorem~1 and
+Conjecture~1]{s} exhibit configurations attaining $T(n)$ and propose
+that $f(P)\ge T(n)$ for every $n$-point set. A proof for every odd
+order would suffice by averaging over one-point deletions
+\cite[Proposition~3]{s}. The limiting density predicted by the
+conjecture is $1/16$. Mackey and Subercaseaux \cite{ms} derive
+bounds from triangle statistics. Choi, Lidick\'y, Kim and Joo
+\cite[Theorem~1.3]{c} give the asymptotic lower bound $0.062249116$.
+
+Call $A,B$ \emph{mutually avoiding} if every line through two points
+of either set misses the convex hull of the other. This condition is
+classical in the study of crossing families \cite{cross}.
+Our result keeps the entire internal geometry of each set free apart
+from this condition.
+
+\begin{theorem}\label{thm}
+Let $P=A\sqcup B\sqcup E$ be in general position in the plane, with
+$A,B$ mutually avoiding, $|A|=|B|=m\ge4$ and $|E|=t\le2$. Then
+\[
+  f(P)\ge T(2m+t)=2\binom m5+t\binom m4 .
+\]
+The bound is sharp for every such $m,t$.
+\end{theorem}
+
+There is no restriction on the locations of the extra points beyond
+general position. To see sharpness, take the balanced double chain
+on $2m+t$ points \cite[Proposition~2]{s}. Deleting the excess over
+$m$ on each chain leaves the required sets. The unrestricted
+conjecture remains open.
+
+\section{Signs and a local transversal}
+
+For three points let $\chi(i,j,k)$ be the sign of
+$\det(j-i,k-i)$. For any four distinct points put
+\[
+ q(i,j,k,l)=\chi(i,j,k)\chi(i,j,l)\chi(i,k,l)\chi(j,k,l).
+\]
+This is independent of the order. The four points are in convex
+position exactly when $q=1$. Indeed, the signed $3$-row minors of the
+matrix with columns $(1,x_i,y_i)^{\mathsf T}$ give the coefficients
+of its unique affine dependence up to scale. Their product has sign
+$q$. Two coefficients of each sign correspond to intersecting
+opposite segments, whereas a three-to-one split places one point
+inside the opposite triangle. A five-set is convex exactly when
+each of its four-subsets is convex, since a nonvertex belongs to a
+triangle of other points by planar Carath\'eodory and general position.
+
+The convex hulls of $A$ and $B$ are disjoint. Otherwise their
+boundaries would intersect, or one hull would contain a vertex of
+the other. In the first case an edge line meets the other hull.
+In the second case any line through the contained vertex and another
+point of its set meets that hull. Both cases violate avoidance.
+Thus from a fixed point of $B$ the points of $A$ lie in an open
+angular interval of length $\pi$. Order them by angle, choosing the
+sense so that $\chi(a_i,a_j,b)=-1$ for $i<j$ at this fixed $b$.
+The sign is unchanged for every $b\in B$ by avoidance. Order $B$ in
+the opposite sense. We obtain
+\begin{equation}\label{eq:mixed}
+  \chi(a_i,a_j,b)=-1,\qquad \chi(a,b_i,b_j)=+1
+  \quad (i<j,\ a\in A,\ b\in B).
+\end{equation}
+Pair $a_i$ with $b_{m+1-i}$. Restriction to a subset of pair labels
+still gives the reverse matching in the two induced orders.
+
+\begin{lemma}\label{lem:local}
+Let $a_1,\ldots,a_4,b_1,\ldots,b_4$ satisfy \eqref{eq:mixed}.
+Suppose that the increasing triples of the $a$'s have sign $+1$
+and those of the $b$'s have sign $-1$.
+For every ninth point $x$ preserving general position there is a
+convex pentagon consisting of $x$ and one point of each pair
+$\{a_i,b_{5-i}\}$.
+\end{lemma}
+
+\begin{proof}
+Call an edge of a convex quadrilateral visible from $x$ if $x$ is
+across its line from the interior. The point $x$ completes the
+quadrilateral to a convex pentagon exactly when one edge is visible.
+An interior point sees no edge. For an exterior point, the visible
+chain is replaced on the new hull by the two segments from $x$ to
+its endpoints, so all old vertices survive precisely for a chain of
+length one.
+
+For $i<j$ and $k<l$ use the bits
+\[
+ \alpha_{ij}=[\chi(a_i,a_j,x)=+1],\qquad
+ \beta_{kl}=[\chi(b_k,b_l,x)=-1],\qquad
+ H_{ik}=[\chi(a_i,b_k,x)=-1],
+\]
+where a bracket is one when its condition holds, and zero otherwise.
+The quadrilateral $a_1a_2a_3a_4$ is counterclockwise. It has
+$3-\alpha_{12}-\alpha_{23}-\alpha_{34}+\alpha_{14}$ visible edges.
+The same expression with $\beta$ holds for the clockwise quadrilateral
+$b_1b_2b_3b_4$. Thus the choice of all four $a$'s succeeds when
+\begin{equation}\label{eq:pure}
+ \alpha_{12}+\alpha_{23}+\alpha_{34}-\alpha_{14}=2.
+\end{equation}
+The quadrilateral $a_i b_k b_l a_j$ is counterclockwise by
+\eqref{eq:mixed}. Its visible edges number
+$H_{ik}+\beta_{kl}+1-H_{jl}+\alpha_{ij}$. Write $ij\mid kl$ for
+the choice of these points, taking $\{k,l\}$ complementary to
+$\{5-i,5-j\}$ in $\{1,2,3,4\}$. This choice succeeds when
+\begin{equation}\label{eq:mix}
+ \alpha_{ij}+\beta_{kl}=H_{jl}-H_{ik}.
+\end{equation}
+Assume for contradiction that neither pure choice nor any of these
+mixed choices succeeds.
+
+\smallskip
+\noindent\emph{Switches in the matrix.}
+At $a_i$ the rays to the $b$'s run counterclockwise in an open
+semicircle. If $H_{ik}=0$ and $H_{il}=1$ for $k<l$, the vector
+$x-a_i$ is a positive combination of $b_k-a_i$ and $b_l-a_i$.
+By \eqref{eq:mixed}, all $\alpha$-bits incident to $i$ are zero.
+For a switch from one to zero, the vector lies in the negative
+cone instead, and all those bits are one. This also shows that
+each row is monotone. Two rows cannot switch in opposite senses,
+since they share an incident bit. Interchanging $A,B$ and reflecting
+the plane transposes $H$ and interchanges $\alpha,\beta$. Hence
+the same rules apply to columns. A decreasing row and a decreasing
+column cannot coexist. Indeed, a decreasing row puts $x$ on a ray
+from a point of $\conv(B)$ past a point of $A$, strictly on the
+$A$ side of a separating line. A decreasing column puts it on the
+opposite side.
+
+\smallskip
+\noindent\emph{Case 1. Every row switches or every column switches.}
+By transposition suppose that every column switches. If all
+decreased, every $\beta$-bit would be one and the pure $B$ choice
+would succeed. Thus all increase, all $\beta$-bits are zero,
+the first row is zero and the last row is one.
+The failure of \eqref{eq:mix} for the choices with $ij$ equal to
+$14,12,24,13,34$ gives respectively
+\[
+ \alpha_{14}=0,\quad \alpha_{12}=1-H_{22},\quad
+ \alpha_{24}=H_{22},\quad \alpha_{13}=1-H_{33},\quad
+ \alpha_{34}=H_{33}.
+\]
+Rows two and three must therefore be constant, as each has two
+different incident bits. Put $s=H_{22}$ and $u=H_{33}$.
+Then $s\le u$, and failure of $23\mid14$ gives
+$\alpha_{23}=1-u+s$. Substitution gives \eqref{eq:pure},
+a contradiction.
+
+\smallskip
+\noindent\emph{Case 2. There is a constant row and a constant column.}
+Their values agree. We can suppose the common value is one,
+since reversing both orders and reflecting the plane replaces
+$H_{ik}$ by $1-H_{5-i,5-k}$ while preserving the hypotheses and
+the pairing.
+
+For a column $k$ of ones, take $b_k$ as origin. The line $b_k x$
+places all $a_i$ strictly to one side. Tilting it slightly about
+$b_k$, then rotating the coordinate axes, gives positive second
+coordinates for $x$ and all $a_i$. On this half-plane the map
+\[
+   (X,Y)\longmapsto(X/Y,-1/Y)
+\]
+preserves the signs of orientations, as the determinant of three
+homogeneous point columns is divided by the product of their
+positive second coordinates. The new first coordinates increase
+in the order $x,a_1,a_2,a_3,a_4$ by $H_{ik}=1$ and
+$\chi(a_i,a_j,b_k)=-1$ for $i<j$.
+The $a_i$ form a strictly convex cup. At the first coordinate of
+$x$ the heights of their extended chords are nonincreasing as
+either endpoint index increases. Indeed, increasing either index
+increases the secant slope about the fixed endpoint, to the right
+of $x$. Hence $\alpha_{12}=1$ would force all $\alpha$-bits to be
+one. Also $\alpha_{23}=1$ forces $\alpha_{34}=1$. The failure of
+\eqref{eq:pure} implies
+\[
+   \alpha_{12}=0,\qquad
+   \alpha_{14}=0\ \Longrightarrow\ \alpha_{23}=0.
+\]
+The same relations hold for $\beta$ by transposition.
+
+No row decreases. Otherwise all columns are nondecreasing, so
+row one has a zero and, from the constant column, a one. It must
+then decrease, giving $\alpha_{12}=1$. Similarly no column decreases.
+If $H_{11}=H_{22}$, then $12\mid12$ succeeds.
+Otherwise $H_{11}=0$ and $H_{22}=1$. Row one and column one
+switch, giving $\alpha_{14}=\beta_{14}=0$, hence
+$\alpha_{23}=\beta_{23}=0$. If $H_{12}=1$, use $14\mid23$.
+If $H_{21}=1$, use $23\mid14$. In the remaining case row two
+and column two switch, so $\alpha_{24}=\beta_{24}=0$ and
+$24\mid24$ succeeds. Each outcome contradicts the assumed failure.
+\end{proof}
+
+\section{Counting defects}
+
+Mark an increasing triple of $A$ if its sign is $-1$, and an
+increasing triple of $B$ if its sign is $+1$. Write $D$ for the total
+number of marked triples. A marked triple together with any point
+of the opposite part has $q=1$ by \eqref{eq:mixed}. Each set of
+two points from each part also has $q=1$. It follows that every
+marked triple with \emph{any two} opposite points forms a convex
+pentagon. This accounts for $D\binom m2$ distinct pentagons, since
+the part contributing three points identifies the triple.
+
+Every nonconvex five-set inside either part contains a marked
+triple. Indeed, if all its increasing triples have the ordinary
+sign, every four-subset has $q=1$. A fixed triple belongs to
+$\binom{m-3}{2}$ internal five-sets. Thus
+\begin{equation}\label{eq:base}
+ f(A\cup B)\ \ge\
+ 2\binom m5+
+ \left(\binom m2-\binom{m-3}{2}\right)D .
+\end{equation}
+
+Now take four pair labels. The two selected four-sets satisfy
+Lemma~\ref{lem:local} unless one of them contains a marked triple.
+Each mark can spoil at most $m-3$ choices of four labels. For each
+$x\in E$, the remaining choices give at least
+$\binom m4-(m-3)D$ pentagons through $x$. Two different choices
+cannot give the same pentagon, because its four core points recover
+the pair labels. Pentagons counted for different $x$ are disjoint
+as families, since each uses just one point of $E$.
+
+Adding these estimates to \eqref{eq:base} gives
+\[
+ f(P)\ \ge\ 2\binom m5+t\binom m4+
+       \bigl(3m-6-t(m-3)\bigr)D .
+\]
+For $0\le t\le2$ the coefficient of $D$ is at least $m$.
+This proves Theorem~\ref{thm}. In particular, equality requires
+$D=0$. For $t=3$ the desired expression has an additional
+$\binom m3$ term, so the same argument leaves a gap when $D$ is small.
+
+\section{A limitation of deletion at one point}
+
+For $2m+1$ points a tempting induction would delete a point on at
+least $T(2m+1)-T(2m)=\binom m4$ convex pentagons. That incidence
+threshold can fail even when the desired count holds. For example,
+take the following integer points in the indicated order.
+\[
+\begin{array}{r|rr@{\qquad}r|rr}
+ i&x_i&y_i&i&x_i&y_i\\ \hline
+ 1&-232373&72194&10&-837&-81915\\
+ 2&-283645&92825&11&32648&-45306\\
+ 3&-188292&54449&12&37809&-41957\\
+ 4&-155194&41146&13&38220&-41711\\
+ 5&38974&41594&14&54674&-42705\\
+ 6&93703&43004&15&56532&-44567\\
+ 7&96461&44512&16&58883&-45511\\
+ 8&141852&103479&17&91030&-58471\\
+ 9&-144072&-267928&&&
+\end{array}
+\]
+All $\binom{17}{3}=680$ triangle determinants are nonzero. Computing
+$q$ on the four-subsets of each of the $6188$ five-sets yields $195$
+convex pentagons. Their incidences in row-index order are
+\[
+ (61,61,61,43,43,43,43,43,64,64,64,64,64,65,64,64,64).
+\]
+The accompanying check also counts hull vertices independently
+by the monotone chain algorithm. The maximum incidence is $65$,
+below $\binom84=70$, while $195>T(17)=182$.
+This example rules out the proposed universal deletion step.
+It gives no counterexample to the conjecture.
+
+\section{A finite check of Lemma~\ref{lem:local}}
+
+For a separate check of the local statement, label
+$a_1,\ldots,a_4,b_1,\ldots,b_4$ by $0,\ldots,7$ in order and label
+$x$ by $8$. For $i<j<k<8$,
+the prescribed sign is
+\[
+  \chi(i,j,k)=(-1)^{|\{i,j,k\}\cap\{4,5,6,7\}|}.
+\]
+The unknowns are the $28$ signs $\chi(i,j,8)$ with $i<j<8$.
+Extend by alternation. Apply two necessary tests.
+
+\smallskip
+\noindent (i) For each $i<j<k<8$, exclude
+\[
+  \chi(i,j,8)=\chi(j,k,8)=\chi(k,i,8)=-\chi(i,j,k).
+\]
+The three oriented areas before taking signs sum to the oriented
+area of $ijk$.
+
+\smallskip
+\noindent (ii) Choose a pivot $u<8$ and three other original labels
+$i<j<k$. The three entries
+\[
+  \chi(u,i,j)\chi(u,k,8),\quad
+  -\chi(u,i,k)\chi(u,j,8),\quad
+  \chi(u,i,8)\chi(u,j,k)
+\]
+cannot all agree. The corresponding three signed products of
+determinants sum to zero by the two-dimensional determinant identity
+on the four vectors based at $u$.
+
+Start with the singleton containing the empty assignment. Order
+the unknowns by increasing $j$ and then increasing $i$. At each step
+extend every retained assignment by both signs and discard a child
+if any fully specified test fails. In the following table the entries
+of row $j$ give the numbers retained after each of the $j$ extensions
+with that second label.
+\[
+\begin{array}{c|rrrrrrr}
+ j &\multicolumn{7}{c}{\text{number retained}}\\ \hline
+ 1&2\\
+ 2&4&7\\
+ 3&11&15&20\\
+ 4&28&34&36&42\\
+ 5&51&64&76&86&103\\
+ 6&121&145&169&195&209&234\\
+ 7&270&314&357&411&445&467&508
+\end{array}
+\]
+For each final assignment, range over the $16$ choices of
+$z_i\in\{i,7-i\}$ for $0\le i\le3$. Count a choice when all five
+four-subsets of $\{8,z_0,z_1,z_2,z_3\}$ have $q=1$. The distribution
+is
+\[
+\begin{array}{c|rrrrrrr}
+ \text{choices counted}&0&1&2&3&4&5&6\\ \hline
+ \text{assignments}&0&188&196&48&66&8&2 .
+\end{array}
+\]
+These frequencies sum to $508$. The accompanying \texttt{check.py}
+implements the recurrence with integer signs. Every geometric
+extension survives the two tests. We need no converse.
+
+\begin{thebibliography}{9}
+\bibitem{cross}
+B.~Aronov, P.~Erd\H{o}s, W.~Goddard, D.~J.~Kleitman,
+M.~Klugerman, J.~Pach and L.~J.~Schulman,
+\emph{Crossing families}, Combinatorica \textbf{14} (1994), 127--134,
+\href{https://doi.org/10.1007/BF01215345}{doi:10.1007/BF01215345}.
+\bibitem{c}
+I.~Choi, B.~Lidick\'y, J.~H.~Kim and W.~Joo,
+\emph{New computational bounds for convex $k$-gons:
+AI-assisted search and flag algebras},
+\href{https://arxiv.org/abs/2612.20719v1}{arXiv:2612.20719v1} (2026).
+\bibitem{ms}
+J.~Mackey and B.~Subercaseaux,
+\emph{Pentagon minimization without computation},
+\href{https://arxiv.org/abs/2409.17098v1}{arXiv:2409.17098v1} (2024).
+\bibitem{s}
+B.~Subercaseaux, J.~Mackey, M.~J.~H.~Heule and R.~Martins,
+\emph{Automated mathematical discovery and verification:
+minimizing pentagons in the plane},
+\href{https://arxiv.org/abs/2311.03645v2}{arXiv:2311.03645v2} (2024).
+\end{thebibliography}
+\end{document}

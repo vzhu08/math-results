@@ -1,0 +1,159 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Counting pure equilibria in three-player games]{An exact distribution for pure equilibria in three-player games by counting column types}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents located the question, devised and tested the algorithm, developed the proof and prepared this manuscript.}
+\date{December 26, 2026}
+\newcommand{\Prb}{\mathop{\rm Pr}}
+\newcommand{\E}{\mathbb E}
+\begin{abstract}
+We compute the exact distribution of the number of pure Nash equilibria when three players rank the pure profiles independently and uniformly. For strategy counts $a\le b\le c$, the algorithm uses one sum over $\binom{b+2^a-1}{b}$ column types. A matching polynomial accounts for a single level. A support sieve removes repetitions between levels and a derivative recurrence computes the coefficients needed from its $c$th power. For fixed $a$ the bit cost is polynomial in $b$ and $\log(c+1)$. The same calculation gives all partial Latin rectangle counts by weight.
+\end{abstract}
+\maketitle
+
+\section{Problem and result}
+
+Three players have positive numbers $a,b,c$ of pure strategies. Each player independently ranks the $N=abc$ joint profiles in a uniform random order. A pure Nash equilibrium maximizes the corresponding player's rank along each of the three coordinate lines through the profile. Let $X$ denote the number of these equilibria.
+
+Zeilberger \cite{Z} asks for an efficient way to compute $\Prb(X=s)$, at least for three players. His exact program \cite{C} considers all $2^N$ subsets of profiles. The inclusion--exclusion step converting counts to probabilities is already in that program. Stanford \cite{S} gave a probability formula for general finite games under a random selection model. Here we address the computational cost of obtaining the three-player distribution.
+
+Call a set of profiles \emph{compatible} if every projection onto two coordinates is injective on the set. Such sets of size $k$ are precisely the placements of $k$ nonattacking rooks in a three-dimensional box. Equivalently, enter the third coordinate in the cell specified by the first two coordinates. This gives a partial Latin rectangle of weight $k$, with $a$ rows, $b$ columns and $c$ symbols. Falc\'on and Stones \cite{FS} give several enumeration methods. Briand \cite{B} gives a multisymmetric-function formula for the full rook polynomial. Our approach uses ordinary bipartite matching polynomials and a sieve on the set of occupied cells.
+
+\begin{theorem}\label{main}
+Put $h=ab$ and $T=\binom{b+2^a-1}{b}$. For $1\le a\le b\le c$, all compatible-set counts and all probabilities $\Prb(X=s)$ are computable in
+\[
+ O\bigl(h\,2^a T+h^2\bigr)
+\]
+integer arithmetic operations, using $O(2^a+h)$ integers of $O(h\log(N+1))$ bits. The probabilities can be returned with common denominator $N^h$. The bit cost is polynomial in $b$ and $\log(c+1)$ for fixed $a$.
+\end{theorem}
+
+One may sort the dimensions first by symmetry. The identities below hold without sorting. The factor $T$ counts multisets of $b$ subsets of the row set. It is at most $2^{ab}$, the number of ordered lists of such subsets. Thus the general operation count is at most $2^{ab+a}\operatorname{poly}(ab)$. For $a=b=c=n$ this replaces the $2^{n^3}$ subset loop by a bound of $2^{n^2+O(n)}$. The algorithm remains exponential for balanced large dimensions.
+
+\section{The support sieve}\label{sieve}
+
+Let $A,B,C$ be the three strategy sets in the stated order. Write $R_k$ for the number of compatible sets of cardinality $k$. We have $R_0=1$ and $R_k=0$ for $k>h$. For each of the $c$ choices in $C$, the chosen profiles in that level must be a matching between $A$ and $B$. Across levels, no cell of $A\times B$ can be repeated. These conditions together give precisely the three projection conditions.
+
+For any board $S\subseteq A\times B$ write
+\[
+ M_S(z)=\sum_{P\subseteq S\ \mathrm{matching}} z^{|P|}.
+\]
+For $U\subseteq A$, let $\nu_U(S)$ be the number of columns of $S$ with row set $U$. The column type $\nu$ is the vector of these $2^a$ numbers, whose sum is $b$. Conversely every nonnegative vector with that sum occurs. Put
+\[
+ j_\nu=\sum_{U\subseteq A}|U|\nu_U,\qquad
+ w_\nu=\frac{b!}{\prod_{U\subseteq A}\nu_U!}.
+\]
+All $w_\nu$ boards of type $\nu$ have $j_\nu$ cells and the same matching polynomial $M_\nu$ by a permutation of columns. Empty columns are included.
+
+\begin{lemma}\label{count}
+For $0\le k\le h$,
+\begin{equation}\label{inc}
+ R_k=\sum_{\nu:\ j_\nu\le k} w_\nu(-1)^{k-j_\nu}
+ \binom{h-j_\nu}{k-j_\nu} [z^k]M_\nu(z)^c .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Temporarily allow repetitions of cells across the $c$ labeled matchings. For total size $k$, let $F$ be the union of their cells and put $f=|F|\le k$. On a board $S$, the tuple is counted by $[z^k]M_S(z)^c$ precisely when $F\subseteq S$. In the sum over boards before grouping, its total weight is
+\[
+ \sum_{j=f}^k \binom{h-f}{j-f}(-1)^{k-j}\binom{h-j}{k-j}
+ =\binom{h-f}{k-f}\sum_{i=0}^{k-f}(-1)^{k-f-i}\binom{k-f}{i}.
+\]
+This is one for $f=k$ and zero otherwise. The surviving tuples use each occupied cell just once and specify compatible placements uniquely. Grouping by column type gives \eqref{inc}.
+\end{proof}
+
+\begin{lemma}\label{prob}
+For each $s\ge0$,
+\begin{equation}\label{pmf}
+ \Prb(X=s)=\sum_{k=s}^{h}(-1)^{k-s}\binom{k}{s} R_k N^{-k},
+\end{equation}
+with the empty sum equal to zero.
+\end{lemma}
+\begin{proof}
+For each player, the lines parallel to that player's coordinate are disjoint. Their maximizing positions are independent uniform choices along their respective lines. Indeed arbitrarily permuting positions within each line preserves the uniform distribution of that player's ranking, and these permutations act transitively on all tuples of maximizing positions. Rankings of the three players are independent. A prescribed compatible set of $k$ profiles therefore consists entirely of equilibria with probability $a^{-k}b^{-k}c^{-k}$. An incompatible set requires two different maxima on the same line and has probability zero.
+
+Counting subsets of the equilibria gives $\E\binom Xk=R_k/N^k$. Expanding $\E t^X$ about $t=1$ and then extracting the coefficient of $t^s$ proves \eqref{pmf}. The constant term includes $R_0=1$.
+\end{proof}
+
+
+\section{Computing the counts}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use a bit mask for each row subset and iterate over nondecreasing lists of $b$ masks. Stars and bars gives exactly $T$ lists. One can advance by increasing the rightmost entry that is not maximal and setting every subsequent entry equal to the new value. An $O(b)$ scan suffices to advance, find run lengths and compute $w_\nu$ from factorials up to $b$. The sizes $j_\nu$ cost at most $O(ab)$ operations per list.
+
+For the current list start with $D(\varnothing)=1$ and all other $D(R)=0$. As each column $U$ is read, retain the count at $R$ and add that count to $D(R\cup\{i\})$ for each $i\in U\setminus R$. Visit masks $R$ in descending numerical order so that no new matching is extended twice in a single column. Inductively $D(R)$ counts matchings of processed columns using exactly $R$ as row set, because the possibilities for the last column are disjoint and exhaustive. At the end put
+\[
+ m_i=\sum_{|R|=i}D(R),\qquad M(z)=M_\nu(z)=\sum_{i=0}^a m_i z^i .
+\]
+This takes $O(h\,2^a)$ operations and $O(2^a)$ count registers.
+
+We only need the coefficients $F_k=[z^k]M(z)^c$ for $0\le k\le h$. Since $m_0=1$, the identity $M(M^c)'=cM'M^c$ gives $F_0=1$ and
+\begin{equation}\label{power}
+ k F_k=\sum_{i=1}^{\min(k,a)}\big((c+1)i-k\big)m_i F_{k-i}
+ \qquad(1\le k\le h).
+\end{equation}
+Indeed the term with $i=0$ on the left of the derivative identity contributes $kF_k$ at degree $k-1$. Moving the other terms to the right gives \eqref{power}. The division by $k$ is exact since the solution is the coefficient sequence of an integer polynomial. There is no loop over the $c$ levels.
+
+Each type requires $O(ah)$ further operations for \eqref{power} and $O(h)$ to update \eqref{inc}. For the latter, start the signed multiplier at $w_\nu$ for $k=j_\nu$. Advance from $k$ to $k+1$ by multiplying by $-(h-k)$ and dividing by $k+1-j_\nu$. After summing types, use \eqref{pmf} with common denominator $N^h$. Process $k$ from $h$ down to zero, maintaining $N^{h-k}$ by multiplication. For fixed $k$, begin at $s=k$ with $R_kN^{h-k}$ and advance downwards by multiplying by $-s$ and dividing by $k-s+1$. Both updates are exact by the binomial recurrence. This last stage takes $O(h^2)$ operations.
+
+The arrays for one type can be reused. Together with the counts and probability numerators, they use $O(2^a+h)$ integers. The matching counts are at most $2^h$. Even with repetitions between levels allowed, a tuple of total size $k$ specifies a subset of $k$ distinct profiles, so $F_k\le\binom Nk\le N^k$. The $w_\nu$ sum to $2^h$, and the binomial multipliers are at most $2^h$. The intermediate signed sums in \eqref{inc} are consequently bounded in absolute value by $2^{2h}N^h$. Since $R_k\le N^k$, the corresponding bound for each probability numerator is $(h+1)2^hN^h$. The factorials up to $b$ are bounded by $b^b$. Products before exact division in the recurrences require at most an additional $O(\log(N+1))$ bits beyond these bounds. Thus $O(h\log(N+1))$ bits per integer suffice, including counters and masks.
+
+The operation count includes additions, multiplications, exact divisions, comparisons and ordinary mask operations. Each has polynomial bit cost in the indicated bit length. For fixed $a$ the quantity $T=\binom{b+2^a-1}{2^a-1}$ is polynomial in $b$, which proves the final assertion.
+\end{proof}
+
+\section{Checks and examples}
+
+For $a=b=c=2$ the counts are $1,8,16,8,2$. Thus the distribution, in increasing order of $s$, is
+\[
+ \frac{1}{4096}(962,2232,844,56,2).
+\]
+Direct enumeration of the $2^{12}$ best-response tables gives the same vector. We also checked all $331\,776$ tables for $2\times2\times3$ and all $24^3$ triples of full rankings for $1\times2\times2$. The latter yield probabilities $1/8,3/4,1/8$.
+
+\begin{table}[ht]
+\centering
+\caption{Column types and compatible sets. The last column counts full rectangles.}\label{tab}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(a,b,c)$ & $T$ & $\sum_k R_k$ & $R_{ab}$\\
+\midrule
+$(2,2,2)$ & 10 & 35 & 2\\
+$(2,2,3)$ & 10 & 121 & 18\\
+$(2,3,4)$ & 20 & 3\,601 & 264\\
+$(3,3,3)$ & 120 & 11\,776 & 12\\
+$(4,4,4)$ & 3\,876 & 127\,545\,137 & 576\\
+$(3,5,9)$ & 792 & 13\,451\,823\,665\,776 & 577\,966\,112\,640\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The totals for orders three and four agree with \cite{T}. All sixteen positive weights at order four agree with Falc\'on \cite[Table~3, last identity row]{F}. Falc\'on and Stones \cite[\S7]{FS} computed all weights through side lengths seven and up to $6\times6\times8$. These are checks against known counts. For the $3\times3\times3$ box, direct enumeration of compatible subsets gave the same individual counts
+\[
+ 1,\ 27,\ 270,\ 1278,\ 3078,\ 3834,\ 2412,\ 756,\ 108,\ 12 .
+\]
+
+We used a separate two-row check for large symbol sets. If the occupied column sets in the two rows have sizes $r,s$ with intersection of size $t$, the number of choices of these sets is $\binom br\binom rt\binom{b-r}{s-t}$. With $(x)_i=x(x-1)\cdots(x-i+1)$, each choice admits
+\[
+ (c)_r\sum_{i=0}^t(-1)^i\binom ti(c-i)_{s-i}
+\]
+fillings. After labeling the first row injectively, forbid equal symbols on overlapping columns by inclusion--exclusion. Specifying $i$ such equalities fixes $i$ distinct symbols in the second row. This check matched all $41$ coefficients for $(2,20,10^{20})$, where the column calculation uses $1771$ types and the final count $R_{40}$ has $800$ digits.
+
+These checks illustrate the difference between the number of levels and the size of their representation. They do not decide which algorithm is fastest among the many methods for counting partial Latin rectangles.
+
+\begin{thebibliography}{9}
+\bibitem{B} E. Briand, \emph{Counting partial Latin rectangles and tridimensional rook placements with multisymmetric functions}, \href{https://arxiv.org/abs/2607.05214v2}{arXiv:2607.05214v2}, 2026.
+\bibitem{T} \emph{Classifying partial Latin rectangles}, table of counts for $r\le s\le n\le6$, p.~4, \href{https://idus.us.es/bitstreams/807b18a7-a8b2-4c67-83a0-f44de811f6ca/download}{University of Seville repository}.
+\bibitem{F} R. M. Falc\'on, \href{https://arxiv.org/pdf/1107.3248\#page=15}{arXiv:1107.3248}, Table~3, p.~15, 2011.
+\bibitem{FS} R. M. Falc\'on and R. J. Stones, \emph{Enumerating partial Latin rectangles}, \href{https://arxiv.org/abs/1908.10610}{arXiv:1908.10610}, 2019.
+\bibitem{S} W. Stanford, \emph{A note on the probability of $k$ pure Nash equilibria in matrix games}, \href{https://doi.org/10.1006/game.1995.1019}{Games and Economic Behavior \textbf{9}} (1995), 238--246.
+\bibitem{Z} D. Zeilberger, \href{https://sites.math.rutgers.edu/~zeilberg/math640_20.html}{Math 640, Rutgers University}, optional challenge 2 for April 27, 2020.
+\bibitem{C} D. Zeilberger, \emph{C26.txt}, Maple procedures \texttt{IsComp}, \texttt{WtSeq} and \texttt{ZLs}, course material linked from \cite{Z}.
+\end{thebibliography}
+\end{document}

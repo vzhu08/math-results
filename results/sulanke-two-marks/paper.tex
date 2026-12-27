@@ -1,0 +1,193 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\up}{\mathrm U}
+\newcommand{\dn}{\mathrm D}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\dd}{\operatorname{dd}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Two marks and the Narayana recurrence]{Two marks and a bijection for Sulanke's\\
+Narayana recurrence in dimension two}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the
+construction, carried out the finite checks and drafted the article.
+A separate AI session examined the argument and its scope.}
+\date{December 25, 2026}
+\begin{abstract}
+Sulanke obtained a recurrence for generalized Narayana numbers by
+hypergeometric summation. We give a bijective proof in dimension two.
+Mark two down-steps in an augmented Dyck path, interchange the
+unmarked up- and down-steps, and change the starting point. The
+longer path has one additional valley for each pair of
+consecutive down-steps in the shorter augmented path separated by one or both marks. This statistic gives
+the three summands of the recurrence.
+\end{abstract}
+\maketitle
+
+\section{The recurrence}
+
+Write $\up$ for the step $(0,1)$ and $\dn$ for $(1,0)$. A Dyck word
+of semilength $n$ contains $n$ letters of each kind and every prefix
+has at least as many $\up$'s as $\dn$'s. It records a path in the
+chamber $0\le x_1\le x_2$. The ascents in the terminology of the
+question are the valleys $\dn\up$ in this word.
+Let $\val(P)$ count these valleys and let $N(n,k)$ count the words
+with $\val(P)=k$. We put $N(0,0)=1$ and use zero for infeasible
+indices.
+
+Sulanke~\cite[Proposition~9, (10)]{sulanke} derived a recurrence in
+every dimension $d\ge2$ using the Pfaff--Saalsch\"utz identity.
+Tri~\cite{tri} asked for a bijection, at least in dimension two or
+three. We give one in dimension two.
+
+\begin{theorem}\label{thm:main}
+For $n\ge1$ and $0\le k<n$, the following recurrence holds.
+\begin{equation}\label{eq:main}
+ \binom{n+1}{2}N(n,k)=
+ \sum_{h=0}^{2}\binom{n-1-k+h}{h}
+ \binom{n+k+1-h}{2-h}N(n-1,k-h).
+\end{equation}
+\end{theorem}
+
+The objects on the left are words $P\dn$ with two distinct
+$\dn$'s marked. The appended letter is eligible. On the right start
+with $Q\dn$, where $Q$ has semilength $n-1$, and place two identical
+stars in the gaps after letters, allowing both stars in one gap.
+There is a gap after the final letter. Call a gap \emph{special} if
+it lies between consecutive $\dn$'s of $Q\dn$. The parameter $h$
+counts how many special gaps receive at least one star.
+
+\section{Two readings of one circle}
+
+Give $\up$ weight $1$ and $\dn$ weight $-1$. We use the following
+case of the cycle lemma~\cite{dm}.
+
+\begin{lemma}\label{lem:cut}
+A circular word containing $m$ letters $\up$ and $m+1$ letters $\dn$
+has a unique starting position from which it reads $R\dn$ with
+$R$ a Dyck word.
+\end{lemma}
+
+\begin{proof}
+Starting anywhere, write $S_i$ for the sum of the first $i$ weights,
+with $S_0=0$ and $S_{2m+1}=-1$. Let $t$ be the first index at which
+the minimum occurs. Cut immediately after letter $t$. A proper
+prefix ending before the old end has height $S_i-S_t\ge0$.
+A prefix passing through the old end and using the first $i<t$
+letters has height $-1+S_i-S_t\ge0$ by integrality.
+The final height is $-1$, so the last step is $\dn$ from height zero.
+
+Conversely, assign the original starting position the cut index
+$2m+1$. For a valid cut $t$ the two prefix inequalities force
+$S_i\ge S_t$ for $i>t$ and $S_i>S_t$ for $0\le i<t$.
+Thus $t$ is the first minimum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with a marked word $P\dn$. Replace its two marked letters by
+stars and interchange all remaining $\up$'s and $\dn$'s. Join the
+ends of this string, keeping its orientation. We use two readings
+of the circle.
+\begin{itemize}
+\item For the long reading, interchange the ordinary letters again
+and read each star as a marked $\dn$.
+\item For the short reading, skip the stars and leave the ordinary
+letters unchanged.
+\end{itemize}
+The long reading has $n$ up-steps and $n+1$ down-steps. The short
+one has $n-1$ up-steps and $n$ down-steps. Apply Lemma~\ref{lem:cut}
+to the short reading and start the decorated word at the first
+ordinary letter of the resulting $Q\dn$. Stars between its last and
+first ordinary letters go at the end.
+
+Conversely, start with any decorated $Q\dn$ of the indicated kind.
+Use the long reading and its unique cut. This recovers $P\dn$ and
+the two marked down-steps, one of which may be the terminal step.
+Both operations keep the circular order of all the letters and stars.
+The cuts are unique as positions, so the two maps are inverse.
+
+It remains to track the valleys. Suppose $n\ge2$ and write
+$j=\val(Q)$. There are $n-1-j$ special gaps. Indeed, of the $n$
+down-steps of $Q\dn$, one ends the word and $j$ are followed by
+up-steps. If stars occupy $h$ distinct special gaps, there remain
+$n-1-j-h$ adjacent ordinary $\dn\dn$ pairs. These are exactly the
+$\up\up$ pairs in $P\dn$. None crosses the cut in either reading,
+since $Q\dn$ begins with $\up$ and $P\dn$ ends with $\dn$.
+The $n$ up-steps in $P$ form $k+1$ runs. Consequently
+\[
+ n-1-j-h = n-(k+1),\qquad k=j+h.
+\]
+For $n=1$ the only choice is to mark both down-steps of
+$\up\dn\dn$. It maps to $\dn\star\star$, with no special gap and
+$j=h=k=0$.
+
+Fix $Q$ and choose the $h$ occupied special gaps. Place one star
+in each. We may distribute the remaining $2-h$ identical stars
+among the non-special gaps and those already chosen. There are
+\[
+ (2n-1)-(n-1-j)+h=n+j+h
+\]
+eligible gaps, so the number of decorations is
+\[
+ \binom{n-1-j}{h}\binom{n+j+1}{2-h}.
+\]
+The occupied special gaps determine which initial stars to remove,
+even when both stars lie in a single gap. Substituting $j=k-h$ gives
+the coefficient in~\eqref{eq:main}. Each $P$ offers $\binom{n+1}{2}$
+choices of marks, proving the formula.
+\end{proof}
+
+\section{An example with overlapping pairs}
+
+Take $Q=\mathrm{UUDUDD}$. Then $Q\dn=\mathrm{UUDUDDD}$ has one
+valley and two special gaps, which share a down-step. The following
+are three decorations and the corresponding long words. In the
+long column a star denotes a marked down-step.
+\[
+\begin{array}{@{}cllc@{}}
+\toprule
+h & \text{Decorated }Q\dn & \text{Marked }P\dn & \val(P)\\
+\midrule
+0 & \mathrm{UUDUDDD}\star\star & \mathrm{UDUUU}\star\star\mathrm{DD} & 1\\
+1 & \mathrm{UUDUD}\star\star\mathrm{DD} & \mathrm{UUDDUDU}\star\star & 2\\
+2 & \mathrm{UUDUD}\star\mathrm{D}\star\mathrm{D} &
+       \mathrm{UDU}\star\mathrm{U}\star\mathrm{UDD} & 3\\
+\bottomrule
+\end{array}
+\]
+For example, the middle long word becomes
+$\mathrm{DD}\mid\mathrm{UUDUD}\star\star$ after the interchange.
+Ignoring stars, the first minimum occurs at the bar. Reading from
+there gives $\mathrm{UUDUD}\star\star\mathrm{DD}$. Both marks interrupt
+the same pair, so only one valley is gained.
+
+For this fixed $Q$, the three classes contain $15$, $12$ and $1$
+decorations. They account for all $\binom{8}{2}=28$ placements
+of two identical stars in seven gaps.
+
+\begin{thebibliography}{9}
+\bibitem{dm}
+A.~Dvoretzky and T.~Motzkin,
+\emph{A problem of arrangements},
+Duke Math. J. \textbf{14} (1947), 305--313.
+\href{https://doi.org/10.1215/S0012-7094-47-01423-3}{doi:10.1215/S0012-7094-47-01423-3}.
+
+\bibitem{sulanke}
+R.~A.~Sulanke,
+\emph{Generalizing Narayana and Schr\"oder numbers to higher dimensions},
+Electron. J. Combin. \textbf{11} (2004), Research Paper 54, 20 pp.
+\href{https://doi.org/10.37236/1807}{doi:10.37236/1807}.
+
+\bibitem{tri}
+Tri, \emph{Seeking bijective proof of a recurrence for generalized
+Narayana numbers}, MathOverflow, 22 December 2019.
+\url{https://mathoverflow.net/questions/348907}.
+\end{thebibliography}
+\end{document}

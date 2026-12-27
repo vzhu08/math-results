@@ -1,0 +1,313 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Quadrature at perturbed points]{Stable trigonometric quadrature on perturbed grids}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents identified
+the question, developed and reviewed the argument, implemented the
+checks and prepared the manuscript.}
+\date{December 25, 2026}
+\begin{abstract}
+Move each of $2N+1$ equally spaced points on the circle by at most
+$\alpha$ grid spacings. For every $\alpha<1/2$ the interpolatory
+trigonometric quadrature weights for the mean have absolute sum at
+most $\sec(\pi\alpha)$. Consequently quadrature converges for every
+continuous periodic function, uniformly over the permitted perturbations.
+This proves a conjecture of Austin and Trefethen. The leading constant
+as $\alpha$ increases to $1/2$ is sharp. The proof compares positive
+weighted sums on two interlacing sets of points on the circle.
+\end{abstract}
+\maketitle
+
+\section{Quadrature on a perturbed grid}
+
+Write $M=2N+1$ with $N\ge0$. For $0\le j<M$, put
+\begin{equation}\label{grid}
+ \theta_j={2\pi\over M}(j+\delta_j),\qquad
+ x_j=e^{\ii\theta_j},\qquad |\delta_j|\le\alpha<\tfrac12 .
+\end{equation}
+The displacements are arbitrary real numbers, independently chosen
+for each $N$. The points $x_j$ are distinct on the unit circle $\T$.
+Let $\mathcal T_N$ consist of the Laurent polynomials
+$\sum_{k=-N}^N a_k z^k$. Multiplication by $z^N$ reduces interpolation
+at $X=\{x_j\}$ to ordinary polynomial interpolation of degree at most
+$M-1$. Thus there is a unique vector of weights $w_j$ satisfying
+\begin{equation}\label{exact}
+ \sum_{j=0}^{M-1} w_j x_j^k=\begin{cases}1&k=0,\\0&0<|k|\le N.\end{cases}
+\end{equation}
+Indeed the evaluation map is bijective, and these weights recover the
+constant coefficient. They are real by conjugation and uniqueness.
+For a continuous $2\pi$-periodic function $f$ write
+\[
+ Q_X f=\sum_j w_j f(\theta_j),\qquad
+ I f={1\over2\pi}\int_0^{2\pi} f(t)\,dt .
+\]
+Then $Q_X f$ is the mean of the trigonometric interpolant of $f$.
+For the unnormalized integral multiply all weights by $2\pi$.
+
+\begin{theorem}\label{tv}
+Let $\bar\delta=M^{-1}\sum_j\delta_j$. For every grid \eqref{grid},
+\begin{equation}\label{estimate}
+ \sum_j |w_j|\le {\cos(\pi\bar\delta)\over\cos(\pi\alpha)}
+ \le \sec(\pi\alpha).
+\end{equation}
+For every fixed $0\le\alpha<1/2$ and every continuous periodic $f$,
+$Q_X f\to I f$ as $N\to\infty$, uniformly over such grids.
+\end{theorem}
+
+\begin{theorem}\label{growth}
+Let $W(\alpha)$ be the supremum of $\sum_j|w_j|$ over all $N$ and all
+grids \eqref{grid} for the specified $\alpha$. Then
+\[
+ \lim_{\alpha\uparrow 1/2}\cos(\pi\alpha)\,W(\alpha)=1 .
+\]
+\end{theorem}
+
+Austin \cite[Conjecture 3.14]{A} conjectured bounded absolute weight
+sums for each fixed $\alpha<1/2$. Austin and Trefethen
+\cite[p.~2115]{AT} asked for convergence for every continuous function
+in this range. Yu and Townsend \cite[Theorem 4.2]{YT} proved the bound
+$1/(\cos(\pi\alpha)-\sin(\pi\alpha))$ in our normalization for
+$\alpha<1/4$. Chen, Lin and Zhang \cite[Corollary 1.6]{CLZ}
+address the regularity estimate on the same page of \cite{AT}.
+Their bound involves $N^{4\alpha-a-1}\log M$ for smoothness $a$.
+For $\alpha\ge1/4$ this estimate alone does not imply convergence
+for all continuous functions.
+
+The distinction here is between controlling a single Fourier
+coefficient and controlling the whole interpolant. We will recover
+the constant coefficient by a second, uniform grid. An identity
+matching two weighted square norms will suffice to bound that mean.
+
+\section{An identity for interlacing points}
+
+Let $X,Y$ each consist of $m\ge1$ points of $\T$, strictly alternating
+in cyclic order. For a finite set $S$ write
+$P_S(z)=\prod_{u\in S}(z-u)$. Let $P=P_X P_Y$ and define
+\[
+ \mu(u)=1/|P'(u)|\qquad(u\in X\cup Y).
+\]
+
+\begin{lemma}\label{interlace}
+The two positive weighted point sets have matching moments
+\begin{equation}\label{moments}
+ \sum_{x\in X}\mu(x)x^k=\sum_{y\in Y}\mu(y)y^k
+ \qquad (|k|<m,\ k\in\mathbb Z).
+\end{equation}
+Moreover, writing $\Delta=|P_X(0)-P_Y(0)|$, we have
+\begin{equation}\label{mass}
+ \sum_{x\in X}\mu(x)|P_Y(x)|^2
+ =\sum_{y\in Y}\mu(y)|P_X(y)|^2=\Delta .
+\end{equation}
+\end{lemma}
+
+Interlacing also arises in the inverse spectral problem for finite CMV
+matrices. In particular, the mass formula \eqref{mass} follows from
+Golinskii and Kudryavtsev \cite[(1.12) and proof of Theorem~2.2]{GK}. On $X$ their spectral weights are $|P_Y(x)|/(\Delta|P_X'(x)|)$,
+and likewise on $Y$. We give an elementary proof of both identities.
+
+\begin{proof}
+Order the $2m$ points as $u_j=e^{\ii t_j}$ with
+$t_0<\cdots<t_{2m-1}<t_0+2\pi$ and $u_0\in X$. Put
+$\lambda(u)=u^{m-1}/P'(u)$. These numbers have constant phase up
+to alternating signs. In fact
+\[
+ P'(u_j)=(2\ii)^{2m-1}
+ e^{\ii((m-1)t_j+\frac12\sum_\ell t_\ell)}
+ \prod_{\ell\ne j}\sin\bigl((t_j-t_\ell)/2\bigr).
+\]
+The sine product has sign $(-1)^{2m-1-j}$. Hence
+$\lambda=\xi\mu$ on $X$ and $\lambda=-\xi\mu$ on $Y$ for some
+$|\xi|=1$. For $|k|<m$, apply Lagrange interpolation at the $2m$
+points to $z^{m-1+k}$. Its degree lies between $0$ and $2m-2$.
+Comparing coefficients of $z^{2m-1}$ gives
+$\sum_{u\in X\cup Y} \lambda(u)u^k=0$, proving \eqref{moments}.
+
+To compute the first mass, interpolate $P_Y-P_X$ at $X$. The leading
+terms cancel, so evaluation at zero gives
+\[
+ P_Y(0)-P_X(0)=-P_X(0)
+ \sum_{x\in X}{P_Y(x)\over x P_X'(x)} .
+\]
+On the unit circle $\overline{P_Y(x)}=P_Y(x)/(x^m P_Y(0))$, by
+conjugating each factor. Consequently
+\[
+ {P_Y(x)\over x P_X'(x)}
+ =\lambda(x){P_Y(x)^2\over x^m}
+ =\xi\,\mu(x)P_Y(0)|P_Y(x)|^2.
+\]
+All terms have the same phase, and both constant coefficients have
+modulus one. Taking absolute values and interchanging $X,Y$ proves
+\eqref{mass}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{tv}}
+
+Set $m=M$ and take $Y$ to consist of the unperturbed midpoints
+$y_j=e^{2\pi\ii(j+1/2)/M}$. These interlace with $X$ even across
+the cut at $1$, since each displacement is strictly less than half
+a spacing in absolute value. Thus $P_Y(z)=z^M+1$. In particular,
+\begin{align}
+ |P_Y(x_j)|&=2\cos(\pi\delta_j)\ge 2\cos(\pi\alpha),\label{nonzero}\\
+ \Delta&=|1+e^{2\pi\ii\bar\delta}|=2\cos(\pi\bar\delta),\label{delta}\\
+ \mu(y_j)&={1\over M |P_X(y_j)|}.\label{muy}
+\end{align}
+For \eqref{delta}, use $\prod_j x_j=e^{2\pi\ii\bar\delta}$ and odd $M$.
+
+Take arbitrary data $v_j$ with $|v_j|\le1$ and interpolate by
+$p\in\mathcal T_N$ with $p(x_j)=v_j$. On $\T$, the frequencies of
+$|p|^2$ lie between $-2N$ and $2N$. Since $2N=M-1$, Lemma~\ref{interlace}
+therefore gives
+\begin{align*}
+ \sum_{y\in Y}\mu(y)|p(y)|^2
+ &=\sum_{x\in X}\mu(x)|p(x)|^2\\
+ &\le {1\over4\cos^2(\pi\alpha)}
+       \sum_{x\in X}\mu(x)|P_Y(x)|^2
+ ={\Delta\over4\cos^2(\pi\alpha)}.
+\end{align*}
+The midpoint average recovers the constant coefficient by a geometric
+sum. Using \eqref{muy}, Cauchy--Schwarz and \eqref{mass}, we obtain
+\begin{align*}
+ \left|\sum_j w_jv_j\right|
+ &\le {1\over M}\sum_{y\in Y}|p(y)|
+   =\sum_{y\in Y}\mu(y)|P_X(y)|\,|p(y)|\\
+ &\le \sqrt{\Delta}
+ \left(\sum_{y\in Y}\mu(y)|p(y)|^2\right)^{1/2}
+ \le {\Delta\over2\cos(\pi\alpha)}.
+\end{align*}
+Choose each $v_j$ to be the sign of $w_j$ to prove \eqref{estimate}.
+
+For completeness take any trigonometric polynomial $q$ of degree at
+most $N$. Exactness gives
+\[
+ |Q_X f-I f|\le (1+\sec(\pi\alpha))\norm{f-q}_\infty .
+\]
+Trigonometric polynomials approximate each continuous periodic $f$
+uniformly. For example convolve with the nonnegative kernels
+$L^{-1}|\sum_{k=0}^{L-1}e^{\ii kt}|^2$ using normalized measure.
+They have mean one, are trigonometric polynomials, and tend uniformly
+to zero outside each neighborhood of zero on the circle by the geometric
+sum formula. Uniform continuity gives the asserted approximation.
+The bound is independent of the grid, proving convergence.
+\hfill$\square$
+
+\section{Leading growth at the collision threshold}
+
+Fix $N\ge1$ and use the two blocks
+\begin{equation}\label{blocks}
+ \delta_j=\begin{cases}
+ \alpha,&0\le j\le N,\\
+ -\alpha,& N+1\le j\le 2N.
+ \end{cases}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.32]
+ \foreach \u in {0,3.45} {
+  \begin{scope}[xshift=\u cm]
+   \draw[gray] (0,0) circle (1);
+   \foreach \j in {0,...,6} {
+    \draw[black,fill=white] ({360*(\j+.5)/7}:1)
+      ++(-1.6pt,-1.6pt) rectangle ++(3.2pt,3.2pt);
+   }
+  \end{scope}
+ }
+ \foreach \j in {0,...,6} {
+  \fill[blue!70!black] ({360*(\j+ifthenelse(\j<4,.35,-.35))/7}:1)
+    circle (1.45pt);
+ }
+ \node[below] at (0,-1.04) {$\alpha=0.35$};
+ \begin{scope}[xshift=3.45cm]
+  \foreach \j in {0,...,5} {
+   \fill[blue!70!black] ({360*(\j+.5)/7}:1) circle (1.45pt);
+  }
+  \draw[blue!70!black] (-1,0) circle (3pt);
+  \node[left] at (-1.06,0) {$-1$};
+  \node[right] at ({-180/7}:1.03) {$b$};
+  \node[below] at (0,-1.04) {$\alpha\uparrow 1/2$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The two blocks in \eqref{blocks} for $M=7$.
+Squares mark the fixed midpoints and dots the displaced nodes.
+In the limit two nodes coincide at $-1$ (circled) and none reaches $b$.}
+\label{pair}
+\end{figure}
+
+As $\alpha\uparrow1/2$, both $x_N$ and $x_{N+1}$ tend to $y_N=-1$.
+The other points tend to the remaining midpoints, except that
+$b=y_{M-1}$ is omitted. For each fixed odd $M\ge3$ we claim
+\begin{equation}\label{fixed}
+ \lim_{\alpha\uparrow1/2}
+  \cos(\pi\alpha)\sum_j |w_j|=\cos\bigl(\pi/(2M)\bigr).
+\end{equation}
+
+For $R_j(z)=\prod_{\ell\ne j}(z-x_\ell)$ the cardinal Laurent
+polynomial of $x_j$ is $(x_j/z)^N R_j(z)/R_j(x_j)$.
+Taking its constant coefficient gives
+\[
+ |w_j|={|[z^N]R_j(z)|\over |R_j(x_j)|}.
+\]
+Weights outside the colliding pair stay bounded because their
+denominators have nonzero limits. For either index in the pair,
+$R_j$ tends coefficientwise to
+\[
+ R(z)={z^M+1\over z-b}=\sum_{k=0}^{M-1} b^{M-1-k} z^k.
+\]
+Thus the numerator tends to one. Removing the single factor
+$|x_N-x_{N+1}|$ from the denominator leaves a product tending to
+$|R'(-1)|=M/|-1-b|$. Finally, with $d=1/2-\alpha$,
+\[
+ {\cos(\pi\alpha)\over |x_N-x_{N+1}|}
+ ={\sin(\pi d)\over 2\sin(2\pi d/M)}\longrightarrow M/4 .
+\]
+The two terms together give $|-1-b|/2=\cos(\pi/(2M))$,
+proving \eqref{fixed}.
+
+Theorem~\ref{tv} bounds the scaled supremum by one. By \eqref{fixed}
+its lower limit is at least $\cos(\pi/(2M))$ for every odd $M\ge3$.
+Taking $M$ arbitrarily large proves Theorem~\ref{growth}. The order
+of the two limits requires no uniform estimate in $M$ for the
+colliding pair. We leave the exact value of $W(\alpha)$ at fixed
+$0<\alpha<1/2$ undetermined. \hfill$\square$
+
+\begin{thebibliography}{5}
+\bibitem{A} A.~P. Austin,
+\emph{Some New Results on and Applications of Interpolation in
+Numerical Computation}, D.Phil. thesis, University of Oxford, 2016,
+\href{https://www.mcs.anl.gov/~aaustin/pubs/DPhilThesis.pdf}{Section~3.5.2}.
+\bibitem{AT} A.~P. Austin and L.~N. Trefethen,
+\emph{Trigonometric interpolation and quadrature in perturbed points},
+SIAM J. Numer. Anal. \textbf{55} (2017), 2113--2122.
+\href{https://doi.org/10.1137/16M1107760}{doi:10.1137/16M1107760}.
+\bibitem{CLZ} L. Chen, R. Lin and H. Zhang,
+\emph{Smallest singular value estimates for nonuniform Fourier
+matrices via periodic nonuniform sampling},
+\href{https://arxiv.org/abs/2608.21960v4}{arXiv:2608.21960v4}, 2026.
+\bibitem{GK} L. Golinskii and M. Kudryavtsev,
+\emph{An inverse spectral theory for finite CMV matrices},
+Inverse Probl. Imaging \textbf{4} (2010), 93--110.
+\href{https://arxiv.org/abs/0705.4353}{arXiv:0705.4353}.
+\bibitem{YT} A. Yu and A. Townsend,
+\emph{On the stability of unevenly spaced samples for interpolation
+and quadrature}, BIT Numer. Math. \textbf{63} (2023), Art.~23.
+\href{https://doi.org/10.1007/s10543-023-00965-z}{doi:10.1007/s10543-023-00965-z}.
+Theorem numbering follows
+\href{https://arxiv.org/abs/2202.04722v1}{arXiv:2202.04722v1}.
+\end{thebibliography}
+\end{document}

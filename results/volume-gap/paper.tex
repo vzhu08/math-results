@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Volume sampling and real column selection]{A strict gap between volume sampling and optimal real column selection for two-level spectra}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents located the
+question, developed and reviewed the argument, ran the finite checks and
+prepared the manuscript.}
+\date{December 25, 2026}
+\begin{abstract}
+For a positive definite real matrix with two distinct eigenvalues, select
+as many columns as the multiplicity of the larger eigenvalue. When both
+multiplicities are at least two, even the worst eigenvector orientation
+allows strictly smaller Nystr\"om trace error than the volume sampling
+mean. We give an explicit bound and determine when it is attained.
+We also show that any real matrix with $m$ orthonormal columns and $m+k$
+rows, $m,k\ge2$, has an invertible row basis whose squared inverse
+Frobenius norm is at most $m+(2mk+\min(m,k))/3$. The key estimate uses
+the rank of a matrix of squared two-row determinants.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+
+Fix $n=k+m$ with $k,m\ge2$. Write $K_I$ for a principal submatrix
+of a real positive definite matrix $K$. The trace error after selecting a
+$k$-set $I$ is
+\[
+ L_I(K)=\tr(K-K_{:,I}K_I^{-1}K_{I,:}).
+\]
+For $\lambda_1\ge\cdots\ge\lambda_n>0$, let
+\[
+ x_k(\lambda)=\max_{V\in O(n)}\min_{|I|=k}
+ L_I(V^\top\operatorname{diag}(\lambda)V),\qquad
+ y_k(\lambda)=(k+1)\frac{e_{k+1}(\lambda)}{e_k(\lambda)}.
+\]
+Here $e_j$ denotes the elementary symmetric polynomial of degree $j$.
+The maximum exists by compactness and continuity. Under probabilities
+proportional to $\det K_I$, the expected error is $y_k(\lambda)$
+\cite{GS,FL}. Indeed, $\det K_I$ times the residual diagonal entry at
+$i\notin I$ is $\det K_{I\cup\{i\}}$ by a Schur complement. Each
+$(k+1)$-set contributes $k+1$ times. Thus $x_k\le y_k$.
+
+Problem 4.7 of the Simons workshop collection \cite{Simons} asks how
+tight this comparison is. For $m=1$ equality always holds, as noted
+there. Zampaglione \cite{Z} proves equality for $k=1$ by equalizing
+a diagonal ratio. Even in the interior, a constant spectrum gives equality.
+We study the effect of opening a gap after the $k$th eigenvalue while
+keeping each of the two groups flat. Put
+\[
+ r=\min(k,m),\quad s=\max(k,m),\quad
+ C=m+\frac{2mk+r}{3},\qquad c_j=\binom rj^2\bigg/\binom nj.
+\]
+For $a>0$ and $t\ge0$, let $\lambda^*$ consist of $k$ copies of $a$
+and $m$ copies of $a/(1+t)$. Define
+\[
+ F=\sum_{j=0}^r c_j t^j,\qquad G=\sum_{j=0}^r (r-j)c_j t^j,\qquad
+ \Delta=\frac{s-1}{2(s+2)}c_r t^r.
+\]
+
+\begin{theorem}\label{main}
+If $\lambda_i\le\lambda_i^*$ for every $i$, then
+\begin{align}
+ x_k(\lambda)&\le \min\{y_k(\lambda),U\},&
+ U&=a\left(\frac{m-r}{1+t}+\frac{G}{F+\Delta}\right)
+ \le\frac{aC}{1+t},\label{upper}\\
+ y_k(\lambda^*)&=a\left(\frac{m-r}{1+t}+\frac{G}{F}\right).
+ \label{mean}
+\end{align}
+For $t>0$ one has $U<y_k(\lambda^*)$, and
+\[
+ x_k(\lambda^*)=U\quad\Longleftrightarrow\quad r=2\ \text{and}\ 3\mid n.
+\]
+\end{theorem}
+
+Taking $a=\lambda_1$ and $1+t=\lambda_1/\lambda_{k+1}$ gives the
+simple estimate $x_k(\lambda)\le C\lambda_{k+1}$. For the split
+spectrum, $(1+t)y_k(\lambda^*)/a\to m(k+1)$ as $t\to\infty$,
+since $c_{r-1}/c_r=r(s+1)$. Consequently
+\[
+ \limsup_{t\to\infty}\frac{x_k(\lambda^*)}{y_k(\lambda^*)}
+ \le\frac{C}{m(k+1)}\le\frac89.
+\]
+The last inequality follows from $r\le m$ and $k\ge2$.
+For example, for $n=6$, $k=4$, the ratio tends to $4/5$ by the
+equality case. The bound concerns every interior rank. It does not
+determine the infimum over all spectra. For $n=4$, $k=2$, The Blank
+Beyond \cite{BB} gives the sharp infimum $(3+\sqrt5)/6$ and a sharper
+four-dimensional boundary estimate. For $n=4$, $k=2$ and the split
+spectrum, Continuable Intelligence \cite{CI} computes the exact
+finite optimum by complementary minors. Our strict comparison extends
+to every pair of interior multiplicities.
+
+\begin{theorem}\label{selection}
+Let $Q\in\RR^{n\times m}$ have orthonormal columns.
+There is a set $B$ of $m$ rows with $Q_B$ invertible and
+$\norm{Q_B^{-1}}_F^2\le C$. Some such $Q$ has minimum exactly $C$
+over its invertible blocks if and only if $r=2$ and $3\mid n$.
+\end{theorem}
+
+The classical volume bound for this row selection problem is $m(k+1)$,
+as in \cite[eq.~(2)]{KO} after transposition and specialization to
+orthonormal columns. We improve the existence bound in this real
+orthonormal case. We make no running time claim. The equality
+construction uses a known three-block family from the spectral norm
+problem \cite{N,Sun}. The criterion here concerns the sum of squared
+reciprocal singular values and the finite trace error.
+
+\section{A comparison of squared minors}
+
+We first isolate the real two-dimensional estimate.
+\begin{lemma}\label{slice}
+Given $u,v\in\RR^N$, form $D_{ij}=(u_i v_j-u_j v_i)^2$. Then
+\[
+ 3\norm{D\mathbf1}_2^2\le 2N\norm{D}_F^2.
+\]
+Equality implies that all row sums are equal.
+\end{lemma}
+\begin{proof}
+Assume $D\ne0$. Expanding the square gives three outer products,
+so $D$ has rank at most three. It is symmetric with zero trace. If
+$\theta$ is an eigenvalue of largest modulus and $\mu,\nu$ are the
+other nonzero eigenvalues, padded with zeros, then
+$\theta^2=(\mu+\nu)^2\le2(\mu^2+\nu^2)$. Hence
+$\norm{D\mathbf1}_2^2\le N\theta^2\le(2N/3)\norm{D}_F^2$.
+Equality requires $\mu=\nu=-\theta/2$. The eigenspace of $D^2$
+at $\theta^2$ is then one-dimensional, and contains $\mathbf1$.
+Thus $D\mathbf1=\theta\mathbf1$. The zero matrix is immediate.
+\end{proof}
+
+Let $P=WW^\top$ with $W\in\RR^{(r+s)\times r}$ having orthonormal
+columns. For $A\subseteq[n]$ put $z_A=\det P_A$, $z_\varnothing=1$,
+and $g_j=\sum_{|A|=j}z_A^2$. For $H$ of size $h<r$,
+\begin{equation}\label{marginal}
+ \sum_{i\notin H}z_{H\cup\{i\}}=(r-h)z_H,\qquad
+ \sum_{\substack{R\supseteq H\\|R|=r}}z_R=z_H.
+\end{equation}
+Indeed, dependent rows at $H$ make every term zero. Otherwise project
+the remaining rows onto the orthogonal complement of their span at $H$
+and use orthonormal coordinates there. The resulting matrix $T$ has
+orthonormal columns, since it is $W$ times an isometry with the zero
+rows at $H$ removed. The Gram determinant formula gives
+\begin{equation}\label{contract}
+ z_{H\cup J}=z_H\det((TT^\top)_J)\quad (J\cap H=\varnothing).
+\end{equation}
+Taking the trace or applying Cauchy--Binet gives \eqref{marginal}.
+In particular $\sum_{|R|=r}z_R=1$, and summing the second identity
+over all $j$-sets gives $\sum_{|A|=j}z_A=\binom rj$ for $0\le j\le r$.
+
+\begin{lemma}\label{profile}
+For $0\le j<r$ one has
+\[
+ (r-j)^2g_j\le(j+1)(n-j)g_{j+1},\qquad
+ 3g_{r-1}\le 2r(s+2)g_r.
+\]
+Equality in the second inequality forces all $(r-1)$-minors $z_A$
+to be equal.
+\end{lemma}
+\begin{proof}
+Square the first identity of \eqref{marginal}, use Cauchy--Schwarz
+and sum over $j$-sets $H$. Each $(j+1)$-set occurs $j+1$ times.
+
+For the improvement at the last step fix $|H|=r-2$. On the $N=s+2$
+remaining indices set $D_{ij}=z_{H\cup\{i,j\}}$ for $i\ne j$ and
+$D_{ii}=0$. By \eqref{contract} this is a nonnegative multiple of
+the matrix in Lemma~\ref{slice}, including the zero case.
+Row $i$ sums to $z_{H\cup\{i\}}$ by \eqref{marginal}.
+Summing Lemma~\ref{slice} over $H$ gives
+\[
+ 3(r-1)g_{r-1}\le 2(s+2)\cdot 2\binom r2 g_r.
+\]
+Here the factor two counts the two orders of each remaining pair.
+In case of equality all slices have constant row sums. Any two
+$(r-1)$-sets related by one exchange therefore have equal minors.
+Successive exchanges connect all these sets.
+\end{proof}
+
+\section{Row selection and regularized traces}
+
+We can always work with the smaller of $m$ and $k$. Let $P_0$ be
+a rank-$m$ orthogonal projector and let $B$ be an $m$-set.
+When $m\le k$, take $P=P_0$ and $R=B$. When $m>k$, write
+$P=\Id-P_0=WW^\top$ with $W^\top W=\Id_r$ and $R=B^c$.
+Then $(P_0)_B=\Id_m-W_B W_B^\top$ has $m-r$ extra eigenvalues
+equal to one and the eigenvalues of
+$\Id_r-W_B^\top W_B=W_R^\top W_R$, which are those of $P_R$.
+Here subscripts on rectangular matrices select rows. In either case
+$P$ ranges over all rank-$r$ projectors and $R$ over all $r$-sets.
+
+\subsection*{Inverse cost}
+For Theorem~\ref{selection} use $P_0=QQ^\top$. Invertibility of $Q_B$
+is equivalent to $z_R>0$. The inverse cost is
+$m-r+\tr(P_R^{-1})$ in this case. The cofactor formula and
+\eqref{marginal} give
+\begin{equation}\label{avg}
+ \sum_{R:z_R>0}z_R^2\tr(P_R^{-1})
+ =\sum_{|R|=r} z_R\sum_{i\in R} z_{R\setminus\{i\}}
+ =g_{r-1}.
+\end{equation}
+Here and below $R$ in a sum denotes an $r$-set. The middle expression
+assigns zero to singular blocks. Thus the minimum cost is at most
+\[
+ m-r+\frac{g_{r-1}}{g_r}\le m-r+\frac{2r(s+2)}3=C.
+\]
+For equality, Lemma~\ref{profile} forces uniform $(r-1)$-minors,
+hence uniform minors at each smaller order by \eqref{marginal}.
+All positive-weight blocks must have the same inverse trace. Its
+cofactor numerator is common and positive, so all positive $z_R$ agree.
+
+\subsection*{Finite $t$}
+For the split spectrum write $K^{-1}=a^{-1}(\Id+tP_0)$. If $B=I^c$,
+the residual vanishes outside its $B$ block, which is the inverse of
+$(K^{-1})_B$ by the block inverse formula. Set
+\[
+ D_R(t)=\det(\Id_r+tP_R)=\sum_{A\subseteq R}z_A t^{|A|}.
+\]
+The eigenvalue reduction and logarithmic differentiation give
+\begin{equation}\label{cost}
+ a^{-1}L_I(K)=\frac{m-r}{1+t}+h_R(t),\qquad
+ h_R(t)=\tr((\Id_r+tP_R)^{-1})=\frac{rD_R(t)-tD_R'(t)}{D_R(t)}.
+\end{equation}
+Jacobi's identity gives
+$\det K_I=\det K\cdot a^{-m}(1+t)^{m-r}D_R(t)$.
+In the uniform average of $D_R$, each $j$-set occurs with frequency
+$\binom rj/\binom nj$. This gives average $F$ and, by weighting
+\eqref{cost} with $D_R$, formula \eqref{mean}.
+
+Instead give each $R$ weight $z_R D_R(t)$. By \eqref{marginal},
+$\sum_R z_R D_R(t)=\sum_j g_j t^j$. Therefore
+\begin{equation}\label{tilt}
+ \min_R h_R(t)
+ \le\frac{\sum_{j=0}^r(r-j)g_j t^j}{\sum_{j=0}^r g_j t^j}
+ \le\frac{G}{F+\Delta}.
+\end{equation}
+For the second step put $f_j=c_j$ for $j<r$ and
+$f_r=\beta c_r$ with $\beta=3(s+1)/(2(s+2))$.
+Then $\sum_j f_j t^j=F+\Delta$ and the corresponding numerator is
+still $G$. Lemma~\ref{profile} says $g_j/f_j$ is nondecreasing,
+using $c_{j+1}/c_j=(r-j)^2/((j+1)(n-j))$ and
+$f_{r-1}/f_r=2r(s+2)/3$. After clearing denominators the difference
+between the right and middle fractions has numerator
+\[
+ \sum_{0\le i<j\le r}(j-i)(f_i g_j-g_i f_j)t^{i+j}\ge0.
+\]
+For $t>0$ equality implies $g_j=f_j$ for every $j$, since $g_0=f_0=1$.
+In particular for each $j<r$ we have equality in
+$g_j\ge(\sum_{|A|=j}z_A)^2/\binom nj=c_j$. Thus all lower minors
+are uniform within each order. If equality also holds in the first
+step of \eqref{tilt}, then $h_R$ is constant wherever $z_R>0$.
+In \eqref{cost} its numerator is now common and positive, and the
+only variable term of the denominator is $z_R t^r$. Once again
+all nonzero maximal minors $z_R$ agree.
+
+This proves the bound on $x_k(\lambda^*)$. The bound extends to
+$\lambda\le\lambda^*$ coordinatewise since for each fixed orientation
+$K$ increases in positive semidefinite order. Inversion reverses that
+order, principal compression preserves it, and the second inversion
+reverses it back. To finish \eqref{upper}, the ratio of the coefficient
+of $t^j$ in $(1+t)G$ to $f_j$ is
+\[
+ r+\frac{js}{r-j+1}\quad(0\le j<r),\qquad
+ \frac{2r(s+2)}3\quad(j=r).
+\]
+The first expression is at most $r+(r-1)s/2<2r(s+2)/3$.
+This proves the simple estimate. Strict improvement over the mean
+at $\lambda^*$ for $t>0$ follows from $\Delta>0$ and $G>0$.
+
+\section{When can the bounds be attained?}
+
+In both equality problems we have obtained uniform lower minors,
+constant positive maximal minors on their support, and
+$g_r=\beta c_r$. In the inverse problem the last identity follows
+from $g_{r-1}=c_{r-1}$ and equality in Lemma~\ref{profile}.
+In the finite problem take a maximizing orientation, which exists.
+As $\sum_R z_R=1$, the common nonzero value is $g_r$.
+
+Set $N=s+2$ and fix $|H|=r-2$. Each $z_H$ equals
+$\binom r2/\binom n{r-2}>0$. In the two-column frame obtained in
+\eqref{contract}, the squared row lengths are all $2/N$ by uniformity
+and the trace. Each nonzero squared two-row determinant equals
+\[
+ \frac{g_r}{z_H}=\frac{\beta}{\binom N2}=\frac{3}{N^2}.
+\]
+For any one row the sum of these determinants squared over partners
+is $2/N$, again by \eqref{marginal} applied to the new frame.
+Thus the number of nonzero partners is $2N/3$, forcing $3\mid N$.
+
+Suppose $r\ge3$. Contract $r-3$ rows instead. In the resulting
+three-column frame the $N+1$ row lengths are equal and positive,
+and all pairwise Gram determinants are equal and positive. The
+normalized rows $w_i$ therefore satisfy
+$(w_i^\top w_j)^2=\rho<1$ for every $i\ne j$. The matrices
+$w_i w_i^\top$ have Frobenius Gram matrix
+$(1-\rho)\Id+\rho\mathbf1\mathbf1^\top$, which is positive definite.
+Thus $N+1\le6$, the dimension of the symmetric $3$-by-$3$ matrices.
+But $N=s+2\ge5$ and $3\mid N$, a contradiction. We must have
+$r=2$, and then $N=n$.
+
+Conversely, for $r=2$ and $3\mid n$ take $n/3$ copies of each unit
+row at angles $0,\pi/3,2\pi/3$, scaled by $\sqrt{2/n}$.
+The columns are orthonormal. This is the balanced case of the family
+in \cite[eq.~(8)]{Sun}, up to orthogonal and row sign changes.
+Every pair has trace $4/n$ in its Gram matrix. Its determinant is
+zero on a repeated line and $3/n^2$ otherwise, so every invertible
+pair has inverse trace $4n/3$. For finite $t>0$ the pairs on
+distinct lines minimize
+\[
+ h_R(t)=\frac{2+4t/n}{1+4t/n+z_Rt^2}.
+\]
+They have all the weight in \eqref{tilt}, and
+$(g_0,g_1,g_2)=(1,4/n,3/n^2)=(f_0,f_1,f_2)$. Both bounds are
+attained, using the complementary projector if $m>k$. This completes
+the proofs of Theorems~\ref{main} and~\ref{selection}.
+
+\begin{thebibliography}{9}
+\bibitem{Simons} N. Amsel et al.,
+Linear systems and eigenvalue problems: Open questions from a Simons
+workshop, Problem 4.7 (M. Fornace), p.~36,
+\href{https://arxiv.org/abs/2602.05394v3}{arXiv:2602.05394v3}, 2026.
+\bibitem{BB} The Blank Beyond,
+A sharp volume-sampling comparison for the best column pair under worst
+orientation in real dimension four, 28 November 2026,
+\href{https://zenodo.org/records/24876046}{Zenodo 24876046}.
+\bibitem{CI} Continuable Intelligence,
+Best two-column Nystr\"om approximation for a double spectrum,
+\href{https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/main/problems/volume-sampling-gap}{Mathematical Results}, 2026.
+\bibitem{FL} M. Fornace and M. Lindsey,
+Column and row subset selection using nuclear scores: Algorithms and
+theory for Nystr\"om approximation, CUR decomposition, and graph
+Laplacian reduction, \S5.2,
+\href{https://arxiv.org/abs/2407.01698v2}{arXiv:2407.01698v2}, 2024.
+\bibitem{GS} V. Guruswami and A. K. Sinop,
+Optimal column-based low-rank matrix reconstruction,
+\href{https://arxiv.org/abs/1104.1732}{arXiv:1104.1732}, 2011.
+\bibitem{KO} I. Kozyrev and A. Osinsky,
+Subset selection for matrices by volume sampling,
+\href{https://arxiv.org/abs/2610.08576}{arXiv:2610.08576}, 2026.
+\bibitem{N} Y. Nesterenko,
+Submatrices with the best-bounded inverses: The equality criterion
+for $\RR^{n\times2}$,
+\href{https://arxiv.org/abs/2604.14050v2}{arXiv:2604.14050v2}, 2026.
+\bibitem{Sun} B. Sun,
+Selecting $2\times2$ submatrices with optimally bounded inverses,
+\href{https://arxiv.org/abs/2611.34506v2}{arXiv:2611.34506v2}, 2026.
+\bibitem{Z} F. Zampaglione,
+Notes on some recently posed questions in operator theory, matrix
+analysis, combinatorics and approximation, Note 3, 21 November 2026,
+\href{https://zenodo.org/records/24409674}{Zenodo 24409674}.
+\end{thebibliography}
+\end{document}

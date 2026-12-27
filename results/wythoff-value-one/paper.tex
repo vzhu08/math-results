@@ -1,0 +1,232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ph}{\varphi}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\title[Wythoff positions of value one]{A finite-state rule for the Wythoff positions of Grundy value one}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, found the substitution, developed and checked the argument, and prepared this manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+We give an unconditional random-access formula for the Wythoff pairs of Sprague--Grundy value one. The two corrections to a pair of Beatty coordinates are outputs of a 165-state machine reading Fibonacci digits. The proof checks a finite set of neighboring output patterns. For an endpoint collision one passes to the parent of the index, where the two coordinates have the same scale. The resulting certificate has 1,165 neighborhoods and 1,893 transitions. Determining whether two given piles have value one takes a logarithmic number of additions, subtractions, comparisons and table lookups.
+\end{abstract}
+\maketitle
+
+\section{The rule}
+In Wythoff's game a move removes a positive number of counters from one pile, or the same positive number from both. Write $G(x,y)$ for the least nonnegative integer missing from the values at the legal followers. This defines a unique symmetric function by induction on $x+y$. We take $\N$ to include zero. Zeilberger \cite{Z} asked for a fast analogue at value one of the classical golden-ratio description at value zero.
+
+Put $\ph=(1+\sqrt5)/2$, $f(k)=\fl{\ph k}$ and $C(n)=f(n+1)-1$.
+The last page gives the complete table of a substitution $\sigma$. Row $s$ has two signed outputs $A(s),D(s)$ and one or two successors, in order. Their word is $\sigma(s)$. Since $\sigma(0)=01$ and the iterates grow, there is an infinite fixed word $s_0s_1\cdots$ obtained by iterating $\sigma$ on $0$. Set
+\begin{equation}\label{pair}
+ a_n=C(n)+A(s_n),\qquad d_n=n+D(s_n),\qquad b_n=a_n+d_n .
+\end{equation}
+\begin{theorem}\label{thm}
+The pairs $(a_n,b_n)$ for $n\ge0$ are precisely the positions $x\le y$ with $G(x,y)=1$, in strictly increasing order of $x$. Given $n$, the pair takes $O(\log(n+2))$ arithmetic steps to compute. Membership for $(x,y)$ takes $O(\log(2+x+y))$ such steps. All integers in either algorithm have bit length at most a constant times the corresponding logarithm.
+\end{theorem}
+The list starts
+\[
+ (0,1),\ (2,2),\ (3,6),\ (4,8),\ (5,7),\ (9,14),\ (10,16).
+\]
+For instance the pair of index $10^{18}$ has smaller entry $1618033988749894849$ and difference $10^{18}$.
+
+Blass and Fraenkel \cite{BF} studied the bounded errors at value one. Nivasch \cite{N} obtained bounds at every fixed value and described a greedy enumeration and a recursive algorithm. The fast recursive approaches depend on regular occurrence or convergence properties \cite[\S\S1,3]{N}. Here verification starts directly from the table and uses neither conjecture. It gives no algorithm for all Grundy values at once.
+
+\section{Indexing by Fibonacci digits}
+Write $L(n)=C(n+1)-C(n)\in\{1,2\}$. The children of $p$ are the indices $C(p)+t$, $0\le t<L(p)$. They partition $\N$ into blocks, starting with the block $0,1$. For $p>0$, $C(p)>p$.
+\begin{lemma}\label{fib}
+For every child $n=C(p)+t$,
+\[
+ C(n)=C(p)+p+2t,\qquad s_n=\sigma(s_p)[t],\qquad |\sigma(s_p)|=L(p),
+\]
+where the first letter has subscript zero.
+\end{lemma}
+\begin{proof}
+For $k>0$ put $\theta=\ph k-f(k)\in(0,1)$. As $\ph f(k)=f(k)+k-(\ph-1)\theta$,
+\[
+ f(f(k))=f(k)+k-1,\qquad f(f(k)+1)=f(k)+k+1.
+\]
+Using $k=p+1$ gives the asserted formula for $C(n)$. The length at $C(p)$ is two, and the sum of the lengths over the children is $C(C(p+1))-C(C(p))=L(p)+1$. Thus the sequence of lengths is fixed by $2\mapsto 21$, $1\mapsto 2$ and starts with two. In the table the image lengths of the successors of each state are $2,1$ for a two-letter row and $2$ for a one-letter row. Consequently iterating the table projects to the same length sequence, whose initial letter and rule determine arbitrarily long prefixes. This also proves growth. Block starts in the fixed word are sums of preceding lengths and hence equal $C(p)$.
+\end{proof}
+
+Take the greedy expansion of $n$ with weights $1,2,3,5,8,\ldots$ and read it from the largest weight down. No two adjacent digits are one, since the sum of two adjacent weights is the next one. Start $(p,c,s)=(0,0,0)$ and for each digit $t$ replace it by
+\begin{equation}\label{update}
+ (c+t,\ c+p+2t,\ \sigma(s)[t]).
+\end{equation}
+A one is allowed initially or after a zero, by the successor lengths. A digit one contributes $(1,2)$ to the first two entries and each further digit shifts that contribution one Fibonacci place. Linearity of the first two updates therefore gives $p=n$ at the end. Lemma~\ref{fib} gives $c=C(n)$ and $s=s_n$ throughout, with $n$ here interpreted as the index of the prefix read so far. This proves the time bound for \eqref{pair}, including generation of the weights. For a membership test sort $x\le y$ and try just the nonnegative indices
+\[
+ y-x-2\ \le n\le\ y-x+4,
+\]
+because $-4\le D\le2$. The claimed bit lengths follow from geometric growth of the weights and the bound $C(n)\le 2n$.
+
+\section{What suffices for value one}
+
+Let $P$ consist of $(f(k),f(k)+k)$, $k\ge0$, and $Q$ of \eqref{pair}. Include the reflections in both sets. The positive coordinates of the pairs in $P$ with $k>0$ partition the positive integers. Indeed the two increasing sequences are $\fl{\ph k}$ and $\fl{\ph^2k}$, and their combined count up through $m$ is
+\[
+ \fl{(m+1)/\ph}+\fl{(m+1)/\ph^2}=m
+\]
+by irrationality and $1/\ph+1/\ph^2=1$. A move within $P$ is impossible by this partition and uniqueness of differences, with $(0,0)$ contributing only the zero coordinate. To move into $P$ from outside, sort $x\le y$. If $x=f(k)+k$ for $k>0$, lower $y$ to $f(k)$. Otherwise $x=f(k)$ for some $k\ge0$. If $y-x>k$, lower $y$ to $f(k)+k$. If $d=y-x<k$, reduce both piles until the smaller is $f(d)$. Thus the zero positions are exactly $P$.
+
+\begin{lemma}\label{mex}
+The following four conditions imply $Q=\{(x,y):G(x,y)=1\}$.
+\begin{enumerate}
+\item $a_0=0$, the $a_n$ increase strictly, and the $d_n$ permute $\N$.
+\item In $[a_n,a_{n+1})$ each integer strictly greater than $a_n$ occurs exactly once as an upper endpoint $b_j$. The number of occurrences of $a_n$ as an upper endpoint is one if $d_n=0$ and zero otherwise.
+\item $a_n\ne f(d_n)$ for every $n$.
+\item For $d\in\N$ with $n-4\le d<d_n$, one of the following conditions must hold.
+\[
+ a_n=f(d),\qquad d_j=d\ \text{for some }j<n,\qquad
+ b_j=a_n+d\ \text{for some }j<n.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first two conditions give disjoint sets of endpoints for distinct pairs, allowing equality of the two entries within a pair. No move joins two elements of $Q$, since diagonal moves preserve the signed difference and a one-pile move preserves a coordinate. Condition 3 separates $Q$ from $P$, so each member of $Q$ has a move into $P$.
+
+Consider a sorted position outside $P\cup Q$. If $x$ is strictly between successive lower endpoints, $x=b_j>a_j$, so lower $y$ to $a_j$. Otherwise $x=a_n$. When $y>b_n$, lower $y$ to $b_n$. In the remaining case $d=y-x<d_n$. If $d<n-4$, the unique $j$ with $d_j=d$ satisfies $j\le d+4<n$ by the output bounds. For $d\ge n-4$, apply condition 4, in which the first option is excluded. An earlier equal difference lets us reduce both piles to $(a_j,b_j)$. An earlier $b_j=y$ lets us reduce $x$ to $a_j$. This proves that every position outside $P\cup Q$ moves to $Q$. Induction on the total pile size now gives the assertion by the definition of the least excluded value.
+\end{proof}
+
+\section{A finite certificate at two scales}
+
+The checks below use only the table on the last page. For a center $p\ge0$ retain the word
+\[
+ V_p=(s_{p-6},\ldots,s_p,\ldots,s_{p+6}),
+\]
+using a blank for negative subscripts. Write $\sigma(\text{blank})=\text{blank}$. Start a list with $V_0$, found by padding the first seven letters of $\sigma^4(0)$ on the left with six blanks. For each word on the list, expand it by $\sigma$ and center a new radius-six word at each letter of the image of its middle state. Append each new word once. Process the list to exhaustion, checking every edge even when its destination is already known. This finite procedure works because each of the six symbols on either side contributes at least one letter. Blanks extend left padding exactly as needed. By Lemma~\ref{fib} the operation sends $V_p$ to all $V_{C(p)+t}$. Since every positive child has a smaller parent, the list covers every center.
+
+Here are the precise tests on an edge $V_p\to V_n$ with child digit $t$. The parent and child words give the two dictionaries
+\[
+ P_h=C(p+h)-C(p),\qquad E_h=C(n+h)-C(n).
+\]
+Use each for $-6\le h\le6$ with a nonblank letter in its own word. Compute their entries as signed sums of the intervening lengths, starting with zero at $h=0$. For child offsets set
+\[
+ u_h=E_h+A(s_{n+h})=a_{n+h}-C(n),\quad
+ v_h=h+D(s_{n+h})=d_{n+h}-n.
+\]
+The following instructions, with loops over integers, specify the entire check.
+\begin{enumerate}
+\item Require $u_0<u_1$, require $v_0$ to be a key of $E$, and require exactly one $h$ with $v_h=0$.
+\item Form the multiset over the keys of $P$
+\[
+ B=\big[ P_h+h+A(s_{p+h})+D(s_{p+h})-2t \big]_h .
+\]
+For $u_0\le r<u_1$, require the multiplicity of $r$ in $B$ to be one if $r>u_0$ or $v_0-1$ is absent from $E$, and zero otherwise.
+\item For each key $\delta$ needed below let
+\[
+ Z(\delta)=
+ \begin{cases}E_{\delta-1}+1&\delta-1\text{ is a key of }E,\\
+ E_\delta&\text{otherwise}.\end{cases}
+\]
+Require $u_0\ne Z(v_0)$.
+\item For each key $-4\le\delta<v_0$ of $E$ with $u_0\ne Z(\delta)$, require a negative key $h$ of $E$ satisfying
+\[
+ v_h=\delta\quad\text{or}\quad u_h+v_h=u_0+\delta.
+\]
+\end{enumerate}
+
+\begin{lemma}\label{local}
+The checks imply all four conditions of Lemma~\ref{mex}.
+\end{lemma}
+\begin{proof}
+Every index is a child, including zero, so the first test proves strict increase and $d_n=n+v_0\ge0$. The table gives $a_0=0$. Every occurrence of $n$ as a difference has index between $n-2$ and $n+4$. Thus counting $v_h=0$ tests the entire multiplicity of $n$.
+
+The key to the second test is the change in scale. Lemma~\ref{fib} gives
+\[
+ b_{p+h}-C(n)=P_h+h+A(s_{p+h})+D(s_{p+h})-2t .
+\]
+Any $r$ tested is between $-2$ and $2$, as $u_0\ge-2$ and $u_1\le3$. The formula holds for all existing indices, also beyond the retained window. For $h\ge7$ its right side is at least $2h-6-2\ge6$, and for $h\le-7$ at most $2h+3\le-11$. So the multiset counts all relevant endpoints. As $v_0$ is between $-4$ and $2$ and is a key, $v_0-1$ is absent exactly when $d_n=0$.
+
+For $-4\le\delta\le2$ with $n+\delta\ge0$, $Z(\delta)=f(n+\delta)-C(n)$, since $f(k)=C(k-1)+1$ for positive $k$ and $f(0)=C(0)=0$. This gives the third condition and the exceptional zero position in the fourth. Finally $u_h+v_h=b_{n+h}-C(n)-n$. The negative key in test 4 therefore supplies an earlier witness of the stipulated kind. Here only sufficiency of the witness matters.
+\end{proof}
+
+The table gives $-2\le A\le1$ and $-4\le D\le2$, with the successor lengths of Lemma~\ref{fib}. The computation above ends with 1,165 distinct words and 1,893 edges. All four tests pass on each edge. The list construction and tests are an exhaustive finite calculation, independent of how the table was found. Lemmas~\ref{mex} and~\ref{local} complete the proof of Theorem~\ref{thm}.
+
+\subsection*{Finding the table}
+We used a prefix of 317,811 pairs. To generate it, scan rows $r=0,1,\ldots$ not already used as an upper endpoint. Choose the least unused difference $d$ for which $r+d$ is also unused as an upper endpoint and $r\ne f(d)$. Label index $n$ by the two errors $r-C(n),d-n$. The first $F_j$ indices have their children in the first $F_{j+1}$, where $F_0=1,F_1=2$ and $F_{26}=317811$. This follows by iterating the length rule. Starting with the labels, replace each class by the original label together with the ordered list of current classes of its children. Restrict to a prefix one Fibonacci step shorter in each round and number classes by first appearance. After eight rounds the 165 classes gave candidate transitions, read from the next shorter prefix. Only the resulting table is needed for the proof.
+
+\begin{thebibliography}{9}
+\bibitem{BF} U. Blass and A. S. Fraenkel, \emph{The Sprague--Grundy function for Wythoff's game}, Theoret. Comput. Sci. \textbf{75} (1990), 311--333.
+\bibitem{N} G. Nivasch, \emph{More on the Sprague--Grundy function for Wythoff's game}, Games of No Chance 3, Math. Sci. Res. Inst. Publ. \textbf{56}, Cambridge University Press, 2009, 377--410.
+\bibitem{Z} D. Zeilberger, \emph{Experimental Mathematics}, Rutgers University, Math 640, Spring 2012, optional challenges for April 30, item 1, \url{https://sites.math.rutgers.edu/~zeilberg/math640_12.html}.
+\end{thebibliography}
+
+\clearpage
+\section*{The substitution}
+Each block gives the state $s$, the outputs $A,D$ and the successor states for digits $0,1$. An empty last column means that the digit one is forbidden. The initial state is zero.
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}rrrrr@{\qquad}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$s$ & $A$ & $D$ & $0$ & $1$ & $s$ & $A$ & $D$ & $0$ & $1$ & $s$ & $A$ & $D$ & $0$ & $1$\\
+\midrule
+$0$ & $0$ & $1$ & $0$ & $1$ & $55$ & $-1$ & $1$ & $75$ & $76$ & $110$ & $0$ & $1$ & $135$ & $136$\\
+$1$ & $0$ & $-1$ & $2$ &  & $56$ & $-1$ & $-3$ & $77$ & $78$ & $111$ & $-1$ & $1$ & $137$ & $90$\\
+$2$ & $0$ & $1$ & $3$ & $4$ & $57$ & $-2$ & $0$ & $79$ &  & $112$ & $-1$ & $1$ & $129$ & \\
+$3$ & $-1$ & $1$ & $5$ & $6$ & $58$ & $1$ & $0$ & $80$ & $9$ & $113$ & $-1$ & $1$ & $138$ & $69$\\
+$4$ & $-2$ & $-2$ & $7$ &  & $59$ & $-1$ & $1$ & $63$ & $81$ & $114$ & $-1$ & $1$ & $129$ & $139$\\
+$5$ & $1$ & $0$ & $8$ & $9$ & $60$ & $0$ & $1$ & $82$ &  & $115$ & $0$ & $1$ & $15$ & \\
+$6$ & $0$ & $0$ & $10$ &  & $61$ & $0$ & $-4$ & $83$ & $17$ & $116$ & $0$ & $-4$ & $16$ & $17$\\
+$7$ & $0$ & $1$ & $11$ & $12$ & $62$ & $-1$ & $-3$ & $84$ &  & $117$ & $-1$ & $-3$ & $77$ & \\
+$8$ & $-1$ & $1$ & $13$ & $14$ & $63$ & $-1$ & $0$ & $85$ & $86$ & $118$ & $-1$ & $1$ & $122$ & $19$\\
+$9$ & $-2$ & $-2$ & $15$ &  & $64$ & $-1$ & $1$ & $87$ &  & $119$ & $0$ & $-1$ & $74$ & \\
+$10$ & $-1$ & $0$ & $16$ & $17$ & $65$ & $0$ & $-1$ & $88$ & $31$ & $120$ & $0$ & $1$ & $53$ & $12$\\
+$11$ & $-1$ & $1$ & $18$ & $19$ & $66$ & $-1$ & $1$ & $37$ &  & $121$ & $1$ & $0$ & $135$ & $95$\\
+$12$ & $-2$ & $1$ & $20$ &  & $67$ & $-1$ & $-3$ & $89$ & $90$ & $122$ & $-1$ & $1$ & $140$ & $141$\\
+$13$ & $1$ & $-2$ & $21$ & $22$ & $68$ & $-1$ & $1$ & $91$ & $92$ & $123$ & $1$ & $-2$ & $93$ & $142$\\
+$14$ & $0$ & $0$ & $23$ &  & $69$ & $-1$ & $-1$ & $93$ &  & $124$ & $0$ & $0$ & $143$ & \\
+$15$ & $0$ & $1$ & $24$ & $25$ & $70$ & $1$ & $0$ & $94$ & $95$ & $125$ & $0$ & $1$ & $144$ & $101$\\
+$16$ & $0$ & $-1$ & $26$ & $19$ & $71$ & $0$ & $0$ & $63$ & $96$ & $126$ & $-1$ & $1$ & $140$ & $117$\\
+$17$ & $-1$ & $1$ & $27$ &  & $72$ & $-1$ & $1$ & $73$ &  & $127$ & $1$ & $2$ & $145$ & $146$\\
+$18$ & $-1$ & $1$ & $28$ & $29$ & $73$ & $-1$ & $1$ & $3$ & $97$ & $128$ & $0$ & $-4$ & $23$ & $92$\\
+$19$ & $-1$ & $1$ & $5$ &  & $74$ & $0$ & $-3$ & $30$ & $72$ & $129$ & $-1$ & $0$ & $83$ & $147$\\
+$20$ & $0$ & $-3$ & $30$ & $31$ & $75$ & $1$ & $0$ & $98$ & $99$ & $130$ & $-1$ & $1$ & $148$ & \\
+$21$ & $0$ & $0$ & $32$ & $33$ & $76$ & $0$ & $0$ & $63$ &  & $131$ & $0$ & $-1$ & $149$ & $150$\\
+$22$ & $-1$ & $1$ & $34$ &  & $77$ & $0$ & $1$ & $100$ & $101$ & $132$ & $-1$ & $1$ & $151$ & $119$\\
+$23$ & $-1$ & $1$ & $35$ & $36$ & $78$ & $0$ & $-1$ & $102$ &  & $133$ & $0$ & $1$ & $131$ & \\
+$24$ & $-1$ & $1$ & $37$ & $38$ & $79$ & $0$ & $1$ & $103$ & $104$ & $134$ & $1$ & $-4$ & $48$ & $49$\\
+$25$ & $-2$ & $-3$ & $39$ &  & $80$ & $-1$ & $1$ & $105$ & $106$ & $135$ & $-1$ & $1$ & $152$ & $76$\\
+$26$ & $0$ & $1$ & $40$ & $4$ & $81$ & $0$ & $0$ & $107$ &  & $136$ & $-2$ & $-2$ & $153$ & \\
+$27$ & $-1$ & $-2$ & $30$ & $31$ & $82$ & $0$ & $1$ & $108$ & $109$ & $137$ & $-1$ & $1$ & $28$ & $154$\\
+$28$ & $-1$ & $1$ & $41$ & $42$ & $83$ & $0$ & $-1$ & $110$ & $19$ & $138$ & $-1$ & $1$ & $148$ & $92$\\
+$29$ & $-1$ & $-1$ & $7$ &  & $84$ & $0$ & $1$ & $111$ & $101$ & $139$ & $0$ & $0$ & $148$ & \\
+$30$ & $0$ & $0$ & $10$ & $43$ & $85$ & $0$ & $-1$ & $102$ & $112$ & $140$ & $-1$ & $1$ & $70$ & $76$\\
+$31$ & $-1$ & $1$ & $44$ &  & $86$ & $-1$ & $1$ & $113$ &  & $141$ & $-1$ & $-3$ & $153$ & \\
+$32$ & $-1$ & $1$ & $45$ & $46$ & $87$ & $-1$ & $1$ & $114$ & $115$ & $142$ & $-1$ & $1$ & $121$ & \\
+$33$ & $-1$ & $1$ & $47$ &  & $88$ & $0$ & $-2$ & $116$ & $43$ & $143$ & $-1$ & $-2$ & $71$ & $72$\\
+$34$ & $-1$ & $-3$ & $48$ & $49$ & $89$ & $0$ & $0$ & $55$ & $117$ & $144$ & $-1$ & $1$ & $44$ & $90$\\
+$35$ & $-1$ & $1$ & $50$ & $51$ & $90$ & $-1$ & $1$ & $63$ &  & $145$ & $0$ & $0$ & $107$ & $155$\\
+$36$ & $0$ & $-1$ & $52$ &  & $91$ & $-1$ & $1$ & $118$ & $119$ & $146$ & $-1$ & $1$ & $156$ & \\
+$37$ & $1$ & $0$ & $53$ & $54$ & $92$ & $0$ & $-2$ & $120$ &  & $147$ & $-1$ & $1$ & $157$ & \\
+$38$ & $0$ & $0$ & $55$ &  & $93$ & $0$ & $1$ & $8$ & $9$ & $148$ & $-1$ & $1$ & $53$ & $119$\\
+$39$ & $0$ & $1$ & $56$ & $57$ & $94$ & $-1$ & $1$ & $121$ & $76$ & $149$ & $0$ & $-2$ & $120$ & $158$\\
+$40$ & $-1$ & $1$ & $58$ & $6$ & $95$ & $-2$ & $-2$ & $77$ &  & $150$ & $-1$ & $1$ & $159$ & \\
+$41$ & $-1$ & $1$ & $59$ & $60$ & $96$ & $-1$ & $1$ & $122$ &  & $151$ & $-1$ & $1$ & $160$ & $19$\\
+$42$ & $0$ & $-2$ & $61$ &  & $97$ & $-1$ & $-3$ & $7$ &  & $152$ & $1$ & $0$ & $40$ & $161$\\
+$43$ & $-1$ & $1$ & $18$ &  & $98$ & $-1$ & $1$ & $123$ & $124$ & $153$ & $0$ & $1$ & $118$ & $12$\\
+$44$ & $-1$ & $1$ & $3$ & $62$ & $99$ & $-2$ & $-2$ & $125$ &  & $154$ & $-1$ & $-1$ & $84$ & \\
+$45$ & $-1$ & $1$ & $63$ & $64$ & $100$ & $-1$ & $1$ & $126$ & $90$ & $155$ & $-1$ & $1$ & $134$ & \\
+$46$ & $0$ & $1$ & $65$ &  & $101$ & $-2$ & $1$ & $127$ &  & $156$ & $-1$ & $-3$ & $162$ & $49$\\
+$47$ & $1$ & $-4$ & $21$ & $22$ & $102$ & $0$ & $-2$ & $128$ & $69$ & $157$ & $-1$ & $-2$ & $30$ & $72$\\
+$48$ & $0$ & $0$ & $23$ & $66$ & $103$ & $-1$ & $1$ & $129$ & $130$ & $158$ & $-1$ & $1$ & $13$ & \\
+$49$ & $-1$ & $1$ & $67$ &  & $104$ & $-2$ & $1$ & $131$ &  & $159$ & $-1$ & $-2$ & $48$ & $49$\\
+$50$ & $-1$ & $1$ & $68$ & $69$ & $105$ & $1$ & $-2$ & $48$ & $49$ & $160$ & $-1$ & $1$ & $163$ & $29$\\
+$51$ & $-1$ & $1$ & $70$ &  & $106$ & $0$ & $0$ & $132$ &  & $161$ & $-2$ & $-2$ & $84$ & \\
+$52$ & $0$ & $-3$ & $71$ & $72$ & $107$ & $-1$ & $1$ & $103$ & $133$ & $162$ & $0$ & $0$ & $132$ & $66$\\
+$53$ & $-1$ & $1$ & $73$ & $19$ & $108$ & $-1$ & $1$ & $134$ & $106$ & $163$ & $-1$ & $1$ & $87$ & $164$\\
+$54$ & $-2$ & $1$ & $74$ &  & $109$ & $-2$ & $-3$ & $15$ &  & $164$ & $0$ & $-2$ & $116$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

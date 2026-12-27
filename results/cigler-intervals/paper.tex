@@ -1,0 +1,200 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\seg}[1]{\{1,\ldots,#1\}}
+\newcommand{\diff}{\mathcal{D}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[Marked intervals and a binomial inverse]{Marked intervals and the first column\\
+of a binomial inverse}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the arguments,
+ran the finite checks, formalized the recurrence equivalence in Lean and
+drafted the manuscript. A separate AI session examined the argument
+and the correspondence with the question.}
+\date{December 25, 2026}
+\begin{abstract}
+Cigler asked for another occurrence of the first inverse column of the
+triangular array with entries $(-1)^j\binom{2n+1-j}{j}$. We show that
+its $n$th entry, multiplied by $(n+1)!$, counts walks that return to
+their initial mark by choosing a marked interval at each step.
+The endpoint counts form the Green kernel of a growing path.
+Two finite differences recover the binomial array from the boundary
+condition. The same integers count families of vertex-disjoint lattice
+paths with three east steps per path.
+\end{abstract}
+\maketitle
+
+\section{A walk on growing intervals}
+
+For integers $0\le j\le n$, set
+\[
+ B_{n,j}=(-1)^j\binom{2n+1-j}{j},
+ \qquad B_{n,j}=0 \quad\text{for }j>n.
+\]
+Write $c(n)=(B^{-1})_{n,0}$. These entries are well defined by forward
+substitution since $B_{n,n}=(-1)^n(n+1)$. Cigler~\cite{question} gave
+expressions involving Bernoulli numbers and asked whether $c(n)$ occurs
+naturally elsewhere. The closely related array formed by replacing
+$2n+1$ with $2n$ gives the median Genocchi numbers after inversion
+\cite[Lemma~4.3]{cigler}, with the column signs absorbed into the array.
+
+Start at $x_0=1$. At step $s$, choose an interval $I_s$ of consecutive
+integers in $\seg{s}$ containing $x_{s-1}$, and then choose $x_s$ in
+$I_s$. A walk records both the intervals and the marks. It is closed
+if $x_n=1$. We include the empty walk.
+
+\begin{theorem}\label{thm}
+For every $n\ge0$ the number of closed walks of length $n$ is
+$(n+1)!\,c(n)$. In particular these rescaled entries are positive integers.
+\end{theorem}
+
+For example, $I_1=\{1\}$. At step 2 the mark 1 occurs twice and
+the mark 2 once. The number of choices at step 3 that return from
+1 to 1 is three, and the number that return from 2 to 1 is two.
+Thus the count is $2\cdot3+1\cdot2=8$, giving $c(3)=8/4!=1/3$.
+The counts starting at $n=0$ are
+\[
+  1,\ 1,\ 2,\ 8,\ 64,\ 960,\ 24576,\ 989184,\ \ldots\, .
+\]
+The factorial shift here corresponds to numbering the initial entry by zero.
+
+\section{The boundary calculation}
+
+Let $W_n(i)$ count walks ending at $i$, with $W_0(i)=[i=1]$.
+For $1\le i,j\le n$ there are $\min(i,j)$ choices of a left endpoint
+and $n+1-\max(i,j)$ choices of a right endpoint for an interval
+containing both marks. Consequently, for $n\ge1$,
+\begin{equation}\label{eq:transition}
+ W_n(i)=\sum_{j=1}^n K_n(i,j) W_{n-1}(j),\qquad
+ K_n(i,j)=\min(i,j)\bigl(n+1-\max(i,j)\bigr)
+\end{equation}
+on $0\le i\le n+1$. Both boundary values are zero. At step 1 the sum
+uses $W_0(1)=1$. For later steps the last term vanishes.
+
+Define the negative second difference
+$\diff f(k)=2f(k)-f(k-1)-f(k+1)$. For fixed $j$, the graph of
+$K_n(\cdot,j)$ has slope $n+1-j$ up to $j$ and slope $-j$ thereafter.
+Its negative second difference is $(n+1)[k=j]$. Thus $K_n/(n+1)$
+is the Green matrix for the path with zero boundary values. On putting
+$u_n(k)=W_n(k)/(n+1)!$ we obtain
+\begin{equation}\label{eq:dirichlet}
+ \diff u_n(k)=u_{n-1}(k)\quad(1\le k\le n),\qquad
+ u_n(0)=u_n(n+1)=0\quad(n\ge1).
+\end{equation}
+The data on the preceding path supply the load on the next one.
+These boundary problems have unique solutions since the homogeneous
+equation has only affine solutions.
+
+\begin{lemma}\label{lem}
+Set $d_n=u_n(1)$. For $n\ge0$ and $0\le k\le n+1$,
+\begin{equation}\label{eq:bin}
+ u_n(k)=\sum_{\ell=0}^n (-1)^\ell
+       \binom{k+\ell}{2\ell+1}d_{n-\ell}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We take a binomial coefficient to be zero when the lower index exceeds
+the upper one. The right side has the prescribed values $0,d_n$ at
+$k=0,1$, which also proves the assertion for $n=0$. For $\ell\ge1$
+two applications of Pascal's identity give
+\[
+ \diff\binom{k+\ell}{2\ell+1}
+   =-\binom{k+\ell-1}{2\ell-1}\qquad (k\ge1),
+\]
+where $\diff$ acts on $k$. The $\ell=0$ term in~\eqref{eq:bin} is linear.
+Applying $\diff$ to the sum and replacing $\ell$ by $\ell-1$ as summation
+index therefore gives the preceding row at $k$ by induction, for
+$1\le k\le n$. Equation~\eqref{eq:dirichlet} and the two starting
+values determine successive entries through $k=n+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+At $k=n+1$ the left side of~\eqref{eq:bin} is zero for $n\ge1$.
+Set $j=n-\ell$ and complement the lower binomial index to get
+\[
+ 0=(-1)^n\sum_{j=0}^n(-1)^j\binom{2n+1-j}{j}d_j.
+\]
+Since $d_0=1$, this says exactly that $Bd=e_0$. Uniqueness gives
+$d_n=c(n)$, as required. Choosing every interval to be $\{1\}$
+shows strict positivity.
+\end{proof}
+
+\section{An equivalent lattice path model}
+
+\begin{proposition}\label{prop}
+The same count $(n+1)!\,c(n)$ enumerates families of pairwise
+vertex-disjoint north and east unit-step paths
+\[
+     (2j,-j)\longrightarrow (2j+3,0),\qquad 0\le j<n.
+\]
+\end{proposition}
+
+\begin{proof}
+For $n=0$ both families are empty. Suppose $n\ge1$. Record the depths
+(the negatives of the ordinates) of the three east steps of path $j$
+as $j\ge a_j\ge b_j\ge h_j\ge0$. These integers determine the path.
+Only consecutive paths can meet. At abscissa $2j$ the vertical portions
+have depth intervals $[h_{j-1},b_{j-1}]$ and $[a_j,j]$.
+At $2j+1$ the intervals are $[0,h_{j-1}]$ and $[b_j,a_j]$.
+Thus disjointness is equivalent to
+\[
+     a_j>b_{j-1},\qquad b_j>h_{j-1}\qquad (1\le j<n).
+\]
+Adjoin $a_n=b_n=n$. The two strict inequalities hold also for $j=n$.
+Define
+\[
+ x_j=j+1-b_j\quad(0\le j\le n),\qquad
+ I_j=[j+1-a_j,\,j-h_{j-1}]\cap\mathbb Z\quad(1\le j\le n).
+\]
+Then $x_0=x_n=1$. The bounds on the depths and the two strict
+inequalities show that $I_j\subseteq\seg{j}$ contains both
+$x_{j-1}$ and $x_j$.
+
+Conversely, from a closed walk write $I_j=[L_j,R_j]\cap\mathbb Z$,
+with integer endpoints, and set $a_0=b_0=0$ and
+\[
+ a_j=j+1-L_j,\qquad b_j=j+1-x_j,\qquad h_{j-1}=j-R_j
+ \quad(1\le j\le n).
+\]
+Containment of $x_j$ gives $a_j\ge b_j>h_{j-1}$, and containment
+of $x_{j-1}$ gives $a_j>b_{j-1}\ge h_{j-1}$. The endpoint bounds
+give $a_j\le j$ and $h_{j-1}\ge0$. Finally $x_n=1$ forces $L_n=1$,
+recovering the adjoined values. These inverse maps give the bijection.
+\end{proof}
+
+\section*{Scope of the formalization}
+
+The Lean theorem \texttt{Cigler.interval\_walks} verifies the following
+equivalence for every rational sequence $c$, with $W_0(i)=[i=1]$ and
+$W_n$ defined by the recurrence~\eqref{eq:transition}. It states
+\[
+  Bc=e_0 \quad\Longleftrightarrow\quad
+  \forall n\ge0,\quad (n+1)!\,c(n)=W_n(1).
+\]
+The formal sum defining $W_n$ includes the vanishing column $j=0$
+and uses truncated subtraction outside the interval. The interpretation
+of the two factors in $K_n$ as choices of endpoints and the bijection
+in Proposition~\ref{prop} are given by the written arguments above.
+
+\begin{thebibliography}{9}
+\bibitem{question}
+J.~Cigler, \emph{Inverse of a matrix with binomial coefficients},
+MathOverflow, question 49878, posted December 19, 2010,
+edited December 20, 2010. \url{https://mathoverflow.net/questions/49878}.
+\bibitem{cigler}
+J.~Cigler, \emph{Fibonacci polynomials, generalized Stirling numbers,
+and Bernoulli, Genocchi and tangent numbers}, 2011, Lemma~4.3,
+p.~24. \url{https://arxiv.org/abs/1103.2610}.
+\end{thebibliography}
+\end{document}

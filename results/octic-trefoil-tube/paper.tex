@@ -1,0 +1,194 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb R/(2\pi\mathbb Z)}
+\title[An octic tube around a trefoil]{An octic tube around a trefoil}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed and checked the construction, and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+We give a polynomial of degree eight in three real variables whose entire
+zero set is the boundary of a tubular neighborhood of a trefoil.
+Together with Kuperberg's lower bound this determines the minimum degree.
+The construction cuts out the core by three quartics and takes a small
+positive level of their sum of squares.
+\end{abstract}
+\maketitle
+
+\section{The degree question}
+Kuperberg asks for the least degree of a polynomial surface bounding
+a tubular neighborhood of a trefoil \cite[Question~22]{K}.
+In his revised version the question is numbered 6.5.
+We use a smooth tubular neighborhood. Its closed disk fibers may vary
+with the point on the knot. The polynomial must have exactly the
+specified real zero set in $\R^3$.
+
+\begin{theorem}\label{main}
+The minimum degree is eight.
+\end{theorem}
+
+The lower bound is Kuperberg's Corollary~4 \cite{K}, numbered 1.4 in
+the revision. It applies to a polynomial surface containing the boundary
+of a knotted solid torus. His sharpness example uses a pair of linked
+tori. For the trefoil, Klaus \cite{S} gives an explicit construction of
+degree fourteen and later \cite[pp.~1434--1435]{O} obtains an upper
+bound of twelve from six sticks. We construct a single smooth torus of
+degree eight. Its bounded side is a solid torus with a trefoil core.
+We leave the separate outside-knotting problem in Conjecture~6.3 of
+the revision of \cite{K} aside.
+
+\section{The three quartics}
+With real coordinates $(x,y,z)$ write
+\[
+ w=x+\ii y,\qquad r=x^2+y^2,\qquad t=(r+z^2+3)/4 .
+\]
+Take
+\begin{align*}
+ P&=t^2-r,\\
+ H&=w^2(t-2-\ii z)-\overline{w}\,(r-2t+\ii zt),\\
+ F&=P^2+|H|^2.
+\end{align*}
+Our equation is $F-e=0$ for every sufficiently small $e>0$.
+Both real components of $H$ and the polynomial $P$ have degree at most
+four. On the $z$-axis we have $F=(z^2+3)^4/256$, so the total degree is
+exactly eight. Also $P$ tends to positive infinity with the norm of
+$(x,y,z)$, hence $F$ is proper.
+
+\begin{lemma}\label{core}
+The zero set of $F$ is the trefoil
+\[
+ k(s)=\big((2+\cos 3s)\e^{2\ii s},\ \sin 3s\big)
+ \quad\text{in }\C\times\R,\qquad s\in\T .
+\]
+The map $G=(P,\operatorname{Re} H,\operatorname{Im} H)$ has rank two
+at every point of this knot.
+\end{lemma}
+\begin{proof}
+Put $\rho=|w|$. Since $t>0$, the equation $P=0$ is equivalent to
+$t=\rho$, or
+\[
+ (\rho-2)^2+z^2=1 .
+\]
+Thus $\rho\ge1$ there. Write $w=\rho\e^{\ii\theta}$ and
+$\rho-2+\ii z=\e^{\ii\phi}$. On this torus,
+\[
+ H=\rho^2\left(\e^{\ii(2\theta-\phi)}
+                 -\e^{\ii(\phi-\theta)}\right).
+\]
+In particular the phase equation for $H=0$ is
+$3\theta-2\phi=0\pmod {2\pi}$. It describes precisely one curve.
+Indeed $s=\phi-\theta$ gives $\theta=2s$ and $\phi=3s$ modulo
+$2\pi$. This is the standard $(2,3)$ torus knot.
+
+The degree saving in $H$ comes from splitting the phase difference
+across two terms. The second term would naturally be
+$\overline w\,t(t-2+\ii z)$. Replacing $t^2$ by $r$ on $P=0$
+reduces its degree from five to four.
+
+For the rank assertion, use
+$4(t-\rho)=(\rho-2)^2+z^2-1$ and $P=(t+\rho)(t-\rho)$.
+Thus $dP$ is nonzero on the torus. Along the knot the derivative of
+$H$ with respect to $\theta$ at fixed $\phi$ is
+$3\ii\rho^2\e^{\ii(\phi-\theta)}\ne0$. This direction is tangent to
+$P=0$, so the rank is at least two. The tangent to the knot is in the
+kernel, giving equality.
+\end{proof}
+
+\section{From the core to the whole surface}
+We spell out the local change of variables and the global sublevel
+argument, since both are needed to identify the real zero set.
+
+\begin{lemma}\label{tube}
+There are $a>0$ and a smooth diffeomorphism $Y$ from
+$(\T)\times\{v\in\R^2:|v|<a\}$ onto an open neighborhood of the knot
+such that
+\[
+ Y(s,0)=k(s),\qquad F(Y(s,v))=|v|^2 .
+\]
+Each fiber lies in the normal plane of $k$ at $s$.
+\end{lemma}
+\begin{proof}
+Choose a smooth periodic orthonormal normal frame $N_1,N_2$.
+For instance take the unit normal of the ring torus at $k(s)$ and its
+cross product with the unit tangent. The map
+\[
+ Z(s,u)=k(s)+u_1N_1(s)+u_2N_2(s)
+\]
+is a diffeomorphism onto its image for $|u|$ small, by the inverse
+function theorem and compactness. In detail the derivative is invertible
+on the zero section, hence throughout a sufficiently small uniform
+tube. A failure of injectivity in arbitrarily small tubes would give
+two sequences with equal images converging along a subsequence to the
+same zero-section point, since $k$ is embedded. This contradicts local
+injectivity there.
+
+Using $G(k(s))=0$, write
+\[
+ G(Z(s,u))=A(s,u)u,\qquad
+ A(s,u)=\int_0^1 D_u(G\circ Z)(s,\tau u)\,d\tau .
+\]
+The $3$ by $2$ matrix $A$ is smooth. Its columns are independent at
+$u=0$ by Lemma~\ref{core}, because the kernel of $DG$ there is just
+the tangent line. They remain independent near the zero section.
+Thus $M=A^{\mathsf T}A$ is positive definite. We may write
+$M=B^{\mathsf T}B$ with $B$ smooth and invertible, for instance by
+the upper triangular Cholesky factor with positive diagonal.
+
+Now $(s,u)\mapsto(s,B(s,u)u)$ fixes the zero section and has invertible
+derivative there. The same compactness argument gives a diffeomorphism
+on a smaller tube. Its open image contains a uniform tube $|v|<a$ by
+compactness of the zero section. Compose its inverse there with $Z$
+to get $Y$. Then $F(Z(s,u))=u^{\mathsf T}Mu=|B(s,u)u|^2$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $V$ for the image of $Y$. The closed complement of $V$ contains
+no zero of $F$. By properness, $F$ is bounded away from zero there.
+Indeed a sequence in the complement with $F\to0$ would have a
+convergent subsequence with limit in $F^{-1}(0)\setminus V$.
+
+Choose $e>0$ below that bound and below $a^2/4$. Define
+$X(s,u)=Y(s,\sqrt e\,u)$ for $|u|<2$.
+Then $F(X(s,u))=e|u|^2$. In particular
+\[
+ \{F\le e\}=X((\T)\times\overline D),\qquad
+ \{F=e\}=X((\T)\times\partial D),
+\]
+where $D$ is the open unit disk. These are global equalities since
+every point of the sublevel lies in $V$. The level is regular by the
+coordinate formula. It is the entire boundary of a smooth closed disk
+tube with core $k$, so the upper bound follows. Applying the cited
+lower bound proves the minimum.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{S}
+S.~Klaus, \emph{The solid trefoil knot as an algebraic surface},
+February 2010. \href{https://www.imaginary.org/sites/default/files/imaginary-trefoil-stephan-klaus_1.pdf}{IMAGINARY manuscript}.
+\bibitem{O}
+S.~Klaus, \emph{On algebraic, PL and Fourier degrees of knots and braids},
+in \emph{Algebraic Structures in Low-Dimensional Topology},
+Oberwolfach Rep. \textbf{11} (2014), Report 26, 1434--1438.
+\href{https://doi.org/10.4171/OWR/2014/26}{doi:10.4171/OWR/2014/26}.
+\bibitem{K}
+G.~Kuperberg, \emph{Quadrisecants of knots and links},
+J.~Knot Theory Ramifications \textbf{3} (1994), 41--50.
+\href{https://doi.org/10.1142/S021821659400006X}{doi:10.1142/S021821659400006X}.
+Revised version \href{https://arxiv.org/abs/math/9712205v2}{arXiv:math/9712205v2}.
+\end{thebibliography}
+\end{document}

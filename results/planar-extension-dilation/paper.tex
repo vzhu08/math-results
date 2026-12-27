@@ -1,0 +1,437 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\len}{\ell}
+\title[Planar extensions with dilation three]{A geometric construction of planar\\ extensions with dilation three}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed the argument, wrote the integer check and prepared the manuscript.}
+\date{December 26, 2026}
+\begin{abstract}
+Every connected planar set of finite length is contained in a connected set
+of comparable length in which every pair of points can be joined by an arc
+of length at most three times their distance. We give a geometric proof.
+Growing circular arcs against a boundary produces thin regions with summable
+perimeters. We divide these regions into cells whose boundaries have small
+dilation, using a finite integer check for inversions of a square.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Write $\len$ for length and $\HH$ for one-dimensional Hausdorff measure.
+\begin{theorem}\label{thm}
+There is an absolute $C<\infty$ such that every connected $S\subset\mathbb C$
+has a connected extension $T\supset S$ with $\HH(T)\le C\HH(S)$.
+Each pair of distinct points $x,y\in T$ lies on an arc in $T$ of length at most $3|x-y|$ joining them.
+\end{theorem}
+Jones \cite[p.~262]{J} asked for a proof avoiding $L^2$ estimates.
+We include containment, implicit in this interpretation of the question.
+The path requirement applies also to added points. Kenyon and Kenyon
+\cite{K} treated pairs of original points. Azzam and Schul \cite{A}
+obtained a dimension-dependent constant in Euclidean space using
+multiscale flatness estimates. Bishop \cite[pp.~180--181]{B} explains how
+a planar bound with an unspecified constant follows from his decomposition by medial axis disks.
+
+We use two ideas from \cite{B}, normalization by circles and charging
+the length of a cut to the increase of a boundary. Here we construct the cuts directly against the boundary, without a medial axis.
+The proof uses arc lengths and elementary plane geometry. It needs neither
+a square function estimate nor an $L^2$ theorem on conformal maps.
+A quantitative issue is that inversion can turn a narrow rectangle into
+a region nearly surrounding a disk. Section~\ref{square} gives the
+bound we need in this case, including a reproducible integer calculation.
+
+\section{Growing circular arcs}\label{growth}
+Fix $\eps=10^{-3}$. Consider a bounded Jordan domain with rectifiable
+boundary made of two simple arcs $T_0,B_0$ meeting only at their ends.
+The base $T_0$ is on a circle, and the domain is exterior to its open disk. A straight base with a supporting half-plane is allowed.
+Write $t=\len(T_0)$. We will insert a simple curve $G$ with the same ends, of length $b$, and put $c=\HH(G\cap B_0)$.
+
+Normalize the exterior of the circle to the upper half-plane by a
+M\"obius map, allowing reflection. Send the midpoint of the complementary
+arc to infinity, and $T_0$ to $[-1,1]$. By symmetry, the inverse map, up to a similarity, is $z\mapsto 1/(z-\ii p)$ for some $p>0$.
+For a straight base the normalization is a similarity. Let $B$ denote the
+image of $B_0$, allowing it to pass through infinity on the sphere.
+
+\begin{lemma}\label{lift}
+There is an $\eps$-Lipschitz graph $y=g(x)$ on $[-1,1]$, zero at the ends and strictly positive between them, whose open subgraph above
+the base is in the normalized domain. Its inverse image is $G$. There is a closed set $F$ of abscissas of contacts with $B$, containing
+the two ends, such that on each complementary interval the graph is a concave circular arc reaching absolute slope $\eps$ at one end.
+The open disk on the underside of this arc is contained in the lower
+half-plane together with the closed strip between the graph and the base.
+\end{lemma}
+\begin{proof}
+Use increasing finite sets of obstacles dense in $B$, taking only finite
+points and always including the ends. For one such set start with the
+base. Raise a concave circular arc with fixed ends, starting from the
+straight segment, until one endpoint slope has absolute value $\eps$ or an obstacle strictly between the endpoint abscissas is met.
+In the second case split at the contact and continue raising each subarc independently, from its current position. If the slope bound
+is already attained keep that arc. At ties one may keep the saturated arc.
+An obstacle with the same abscissa as an endpoint causes no constraint beyond the endpoint value, which stays fixed.
+
+Indeed the tangent angles at the ends are the chord angle plus and minus a common angle. Increasing this angle continuously raises the
+minor arc over its chord. All our arcs remain graphs. There are finitely
+many splits because each uses a new obstacle abscissa. Every final arc
+reaches the slope bound and each join is an obstacle. At a raising step
+the new disk lies in the old disk together with the crescent swept out by the arc. The two circles meet at the fixed ends and the new arc
+is the portion outside the old disk. This also holds with a half-plane at the first step. Thus each final disk is contained in the lower
+half-plane and the closed strip up to the final graph.
+
+Pass to a uniformly convergent subsequence of graphs, taking also a Hausdorff limit $F$ of the finite sets of joins and ends.
+No finite point of $B$ over $[-1,1]$ is below the limit graph by density.
+Every point over $F$ on the graph is on $B$. If $(s,t)$ is complementary
+to $F$, the finite intervals containing its midpoint have ends tending
+to $s,t$. Their arcs converge to the indicated saturated arc, by the
+endpoint angle description. A linear limit of nonzero slope is impossible
+since its lower half-plane would protrude above the base outside $[-1,1]$.
+The disk containment passes to the limit by testing interior points. An extra contact in the middle of a limiting arc causes no problem.
+We use the whole arc for estimates and all contacts for the next subdivision.
+
+An interior zero of $g$ would be off $B$ and would be an interior minimum
+of a nonconstant concave arc, which is impossible. The open strip is
+connected and avoids the boundary. It lies on the domain side near the
+middle of the base, hence is inside. In particular the closed strip avoids the inverse pole, since the original domain is bounded.
+\end{proof}
+
+\begin{lemma}\label{charge}
+There is an absolute $A$ with $b\ge t$ and $t\le A(b-t+c)$.
+\end{lemma}
+\begin{proof}
+First consider a circular base. Drop the common similarity factor, set $m=\min(1,p)$, and write $K=[-m,m]$. Then
+\[
+ t=\frac{2}{p}\arctan(1/p)\le\frac{\pi m}{p^2}.
+\]
+Project $G$ radially onto the parent circle with center $C=\ii/(2p)$ and radius $R=1/(2p)$. The projection covers $T_0$ because the strip
+gives a homotopy relative to the endpoints in the closed exterior of
+the disk. Equivalently the continuous angular lift has the prescribed endpoint increment. At a differentiability point $z=x+\ii g(x)$ and
+$w=1/(z-\ii p)$ the ratio of projected speed to speed is
+\[
+ \rho=\frac{R}{|w-C|}|\cos\alpha|,\quad
+ \frac{R}{|w-C|}=\frac{|z-\ii p|}{|z+\ii p|},\quad
+ \alpha=\arg(1+\ii g')-\arg(z^2+p^2)\pmod\pi.
+\]
+The angle follows by dividing $w'$ by $\ii(w-C)$. Thus $b-t\ge\int_G(1-\rho)\,ds\ge0$.
+
+On $K$ we have $g(0)<p$, hence $g\le(1+\eps)p$ and $ds/dx\ge 1/(2p^2)$. Wherever $g\ge\eps p/1000$ the squared radial
+factor falls short of one by $4pg/|z+\ii p|^2$, bounded below by a positive absolute constant. Where $g<\eps p/1000$ we have
+$|\arg(z^2+p^2)|\le 3\eps/1000$. There $|g'|\ge\eps/20$ also gives a fixed loss in $\rho$. Contacts contribute directly to $c$.
+
+It suffices to count a fixed proportion of $K$ by these three tests. On a whole complementary interval of $F$ contained in $K$, the
+slope has absolute value at least $\eps/2$ on at least one eighth of the interval. Indeed for curvature $k$,
+\[
+ k\le -g''=k(1+(g')^2)^{3/2}\le 2k,
+\]
+so $k$ times the interval length is at most $2\eps$. Use the first or last eighth adjacent to the saturated end.
+This proves the assertion for $p\ge1$. For $p<1$ consider the inner half $[-p/2,p/2]$. If a complementary interval containing $x$ there
+leaves $K$, the distance $L$ from $x$ to its farther end is at least $p/2$. Nonnegativity there and the curvature bounds give
+\[
+ kL\le 2g(x)/L+2|g'(x)|,\qquad
+ \eps\le |g'(x)|+2kL .
+\]
+Thus the height and slope tests cannot both fail at $x$. Counting contacts and using the whole-interval estimate on intervals contained
+in $K$ gives the required proportion. For a straight base, ordinary orthogonal projection has speed ratio $(1+(g')^2)^{-1/2}$ and the
+whole-interval argument on $[-1,1]$ suffices.
+\end{proof}
+
+\subsection*{Iterating the cuts}
+Use the \emph{full} closed contact set of $G$ with $B_0$. The open gaps of $G$ between contacts are crosscuts. Each cuts off
+a Jordan domain bounded by that gap and the corresponding subarc of $B_0$. Here are details of the order and covering argument.
+Contact order along $G$ is the same as along $B_0$, with both parametrized from the same endpoint. Indeed a contact $u$ gives
+a crosscut from $T_0$ to $u$ along its vertical in the strip. For two distinct interior contacts these crosscuts are disjoint,
+so their ends cannot alternate on the Jordan boundary. Consequently corresponding gaps on the two arcs have the same endpoints.
+By Jordan separation the domains cut off away from the strip have disjoint interiors. They exhaust the region left in the original domain
+outside the closed strip. For example, for a point off both curves, replace each gap of $G$ by its partner on $B_0$ and compare winding
+numbers. Only finitely many replacements can affect the index, since
+both sets of gap diameters tend to zero by uniform continuity, and the
+replacements converge uniformly with a common parametrization obtained
+by interpolating the order correspondence. Each change is the index of the corresponding simple closed curve.
+
+The disk of each new base lies on the occupied side by Lemma~\ref{lift}, so the same construction applies to all these
+domains. Their base lengths sum to $b-c$. At each node of the resulting
+tree the length of the opposite arc is at least $t$, by projection as in Lemma~\ref{charge}. The projection covers the same base because
+the whole Jordan disk lies in the closed exterior. The straight case uses ordinary projection. If the initial opposite length is $L_0$,
+the total base length at each level is therefore at most $L_0$. The contact lengths summed over all nodes are at most $L_0$, since
+only the complementary parts pass to the next generation.
+Summing $b-t=(b-c)-t+c$ through any finite number of levels now gives $\sum(b-t)\le 2L_0$. Hence
+\begin{equation}\label{sum}
+ \sum t\le 3A L_0,\qquad \sum b<\infty .
+\end{equation}
+All base lengths at deep levels tend uniformly to zero. The opposite arcs are subarcs of the original simple arc, so their
+diameters also tend uniformly to zero by continuity of its inverse parametrization. The domains shrink to that boundary. Thus every
+interior point is on a cut or in an open strip.
+
+\section{Inverting a square}\label{square}
+For a simple closed curve its dilation is the supremum over pairs of
+distinct points of the shorter boundary distance divided by chord length.
+\begin{lemma}\label{inv}
+Invert the unit square $[0,1]^2$ about a pole $O=(-a,-d)$, where either
+\[
+ a=-1/2,\quad d>0,\qquad\text{or}\qquad a\ge31/64,\quad d\ge0.
+\]
+The image boundary has dilation at most $29/10$.
+\end{lemma}
+\begin{proof}
+Write $r(P)=|P-O|$. The transformed length element is $ds/r^2$ and the transformed chord is $|P-Q|/(r(P)r(Q))$. If $a$ or $d$ is at
+least $8$, use the ordinary square bound $2$ and multiply by at most $(1+\sqrt2/8)^2$. The square bound follows by the corner route for
+adjacent sides and the half-perimeter for opposite sides.
+
+For endpoints of one segment subtending angle $\theta$ at $O$, the transformed segment has length $\theta/\sin\theta$ times its
+transformed chord, with the continuous value at zero. This follows by integration along the segment, or by the circle angle formula.
+Here $\theta\le\pi/2$ on each side except possibly the bottom in the centered case. Put $\eta=2\arctan(1/2)$, so $\sin\eta=4/5$ and
+$0.91<\eta<0.94$ by the alternating series. Up to $\theta=\pi-\eta$ the increasing ratio is below $29/10$.
+Above this threshold, the bottom endpoints straddle the midpoint and
+$\theta\le2\arctan(1/(2d))$ implies $d\le1/4$. The transformed chord has length
+\[
+ \sin\theta/d\ \ge\ 1/(1/4+d^2)\ \ge\ 16/5 .
+\]
+Take the other route. Its two bottom portions together are at most $(\eta/\sin\eta)$ times the chord, by extending them to infinity to
+obtain the complementary circular arc. The other three sides have total transformed length at most their value at $d=0$, namely
+$4\arctan 2+2\arctan(1/2)=2\pi-\eta$. Thus the ratio is at most $\eta/\sin\eta+5(2\pi-\eta)/16<29/10$.
+
+For distinct sides in the centered case, consider first a bottom point $P$ with $r(P)\le1/12$. Go to the nearer bottom corner, then along
+the other three sides to $Q$. The first part costs at most
+$\pi/(2r(P))$ by the segment formula. Since $r(Q)\ge1/2$, the ratio is bounded by
+\[
+ \frac{\pi/2+(2\pi-\eta)/12}{1-2/12}<29/10 .
+\]
+
+We give the remaining finite interval calculation in the Appendix.
+Here we justify all its tests. Scale the square and the pole parameters
+by $N=256$. Parameterize the boundary at unit speed counterclockwise from
+the lower left corner. The parameters for the pole range in a rectangle
+$[a,b]\times[d,e]$ in the new units. The nearer corner $(a,d)$ minimizes
+all radii simultaneously, and $(b,e)$ maximizes them, since the first
+coordinate is fixed in the centered case. On each unit step the minimum
+squared radius $r_0^2$ occurs at an end because the nearer pole has integer coordinates. With $S=10^{12}$ the prefix array sums
+$\lceil S/r_0^2\rceil$, upper bounds for $S$ times the transformed lengths. A zero minimum carries a sentinel $10^6 S$.
+A route using this sentinel cannot pass the length test below, since
+both upper squared radii are at least one and the squared distance is at most $2N^2$.
+
+For intervals $[i,j]$ and $[k,l]$ on distinct sides in boundary order, the code computes lower and upper squared radii $u,U$ and $v,V$ on
+the respective intervals. It first allows the preceding near-pole bound. When the intervals meet at a corner, the two legs via the corner
+have untransformed length at most $\sqrt2$ times the chord. Hence $\sqrt{2UV}/\min(u,v)$ bounds the ratio if the denominator is positive.
+Otherwise, or if this test fails, take the shorter upper bound $W/S$ on the two routes, using the full intervals at both ends.
+If the two intervals are distance $D$ apart, it suffices that
+\[
+ 100 W^2 U V < (29 S)^2 D^2 .
+\]
+All these comparisons are integer operations. Failed boxes are subdivided,
+first in the endpoint parameters and then in the pole parameters. The resulting cover has 28 accepted pole boxes for the centered
+case and 212 for the side case. Each tests all six pairs of sides.
+\end{proof}
+
+\section{Cutting a strip into cells}\label{strips}
+Work with one normalized strip of Lemma~\ref{lift}. Put $h=g(0)$. Cut vertically at $-h/2,h/2$. From each of these abscissas $q$ go
+outward by $g(q)$ and repeat. The steps stay inside the interval since
+$g(q)\le\eps(1-|q|)$, and tend to the corresponding endpoint by positivity and continuity.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.18,line cap=round,line join=round]
+\draw (-1.5,.5) rectangle (1.5,1.5);
+\foreach \x in {-.5,.5} \draw[thick] (\x,.5)--(\x,1.5);
+\fill (0,0) circle (1.3pt) node[below] {$O$};
+\draw[->] (2,1)--node[above] {\small inversion} (3.85,1);
+\begin{scope}[xshift=5.5cm]
+\draw (-.6,.2) arc (233.130102:-53.130102:1);
+\draw (-.333333,.333333) arc (180:0:.333333);
+\foreach \s in {-1,1} {
+\begin{scope}[xscale=\s]
+\draw[thick] (1,1) arc (90:143.130102:1);
+\draw (.6,.2) arc (36.869898:90:.333333);
+\end{scope}}
+\end{scope}
+\end{tikzpicture}
+\caption{Three model cells and their inverses. The pole is half a unit below the central square. The thick arcs are the images of the two interior cuts.}
+\label{fig}
+\end{figure}
+
+Rescale each cell to unit width, reflecting the horizontal coordinate on the left so the outward coordinate increases. Take the base line
+to $y=1$ and the strip below it. For the central cell use width $h$, and for a side cell starting at $q$ use $h_q=g(q)$.
+In these units the cell is the image of the unit square by
+\[
+ \Phi(x,y)=\bigl(x,1-(1-y)f(x)\bigr)
+\]
+where $f$ is the rescaled height, $\eps$-Lipschitz, equal to one at $1/2$ in the central case and at zero in a side cell.
+Thus $\Phi-\mathrm{id}$ has Lipschitz constant at most $2\eps$.
+
+For a circular base the actual inverse pole $O'$ is $(1/2,1-p/h)$ in the central cell, so take $O=O'$.
+In a side cell it is $(-a,1-p/h_q)$ with
+\[
+ a=|q|/h_q\ge 1/(2+\eps)>31/64,\qquad 1-p/h_q\le\eps a.
+\]
+Use $O=(-a,\min(0,1-p/h_q))$. Then for any point $P$ of the square,
+\[
+ |(\Phi(P)-O')-(P-O)|\le 4\eps |P-O|.
+\]
+Indeed the central displacement is at most $\eps|x-1/2|$, and on a side square it is bounded together with the pole shift by
+$\eps(1+a)$. Comparing length elements and chord lengths as in Lemma~\ref{inv}, the physical boundary dilation is at most
+\[
+ \frac{29}{10}\frac{1+2\eps}{1-2\eps}
+ \left(\frac{1+4\eps}{1-4\eps}\right)^2 <3.
+\]
+In a similarity chart the ordinary square bound with the first distortion factor suffices.
+
+On either vertical edge the model pole distance is at least $31/64$. The largest distance on the base edge $y=1$ is at most
+$1+64\sqrt2/31$ times the smallest on that vertical edge, by the triangle inequality. With the same distortion factors this bounds the
+physical length of each vertical cut by $20$ times the corresponding piece of base. The cuts therefore cost at most $40t$ for a strip.
+By \eqref{sum} all cuts together have length bounded by a constant times the initial opposite length.
+
+\section{From polygons to arbitrary sets}
+For the Jordan domains above, retain the boundary and all cuts, both
+the graphs and the vertical edges. The complement inside the domain is exactly the union of open cells by the coverage arguments above.
+Their boundaries belong to the retained set, each with dilation at most
+three. We use this construction on two polygons partitioning a square.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+If $S$ has infinite length take the whole plane. If $S$ is empty or a singleton take a singleton containing it. Otherwise put $L=\HH(S)$,
+where $0<L<\infty$. Its diameter is at most $L$ by projection onto
+the line through any pair. Place $S$ centrally in a square of side $6L$ with margin at least $L$.
+
+Take $\delta=L/n$ for integers $n\ge 10$. There is a finite maximal $\delta$-separated subset of $S$, with
+cardinality at most $1+2L/\delta$. Indeed when there are at least two points, distance from each center maps $S$ in its open ball of
+radius $\delta/2$ onto $[0,\delta/2)$, and these balls are disjoint. The open $2\delta$-balls about the centers cover $S$ and their
+intersection graph is connected by connectedness of $S$. Round centers to the square grid of mesh $\delta$ aligned with the
+large square. Connect rounded centers along grid edges by coordinate
+paths for a spanning tree of this graph. Each connection costs at most
+$10\delta$. Connect the resulting grid graph to the top side by one vertical grid path and take a spanning tree of the union. It has
+length $O(L)$ and meets the bounding square boundary just at one point.
+
+Thicken this tree in the maximum norm by $\delta/10$ within the square.
+The tube and the closure of its complement in the square are Jordan polygons. To see this, use a little square at each vertex, clipped at
+the attachment, and join adjacent squares by rectangles along edges. There are no unintended contacts by the grid spacing. Building along
+the tree attaches each new branch along one boundary segment. The tube meets the outer boundary in just one segment and its other
+boundary arc is a crosscut. The two perimeters sum to $O(L)$ by adding the individual perimeters. Each rounded center lies within
+$\delta$ of that boundary, using a corner of its little square. The tube has its attachment as straight supporting base, and the
+other polygon has the bottom of the large square as such a base.
+
+Retaining both networks gives a compact set $T_n$ of length $O(L)$ whose distance from each point of $S$ is at most $4\delta$.
+For two points of $T_n$ start with their line segment, parametrized at constant speed. On each open interval in a cell replace that part
+by the shorter boundary arc at constant speed. This gives a path with Lipschitz constant at most three times the original speed.
+Indeed for parameters in different gaps one goes to the intervening gap endpoints and uses their original straight-line distance.
+This argument also covers infinitely many gaps.
+
+Take a Hausdorff convergent subsequence inside the square with limit
+$T$. It contains $S$. For any two limit points approximate the endpoints along this subsequence and apply Arzel\`a--Ascoli to the paths.
+The same Lipschitz bound holds in the limit. The length of $T$ is $O(L)$
+as well. For any fixed $\eta>0$ approximate any finite $\eta$-separated
+family in $T$ by an $\eta/2$-separated family in some connected $T_n$. The preceding ball count bounds its size by $1+O(L/\eta)$.
+A maximal family covers $T$ by balls of radius $\eta$, giving the length estimate as $\eta$ decreases to zero.
+
+For distinct endpoints, choose paths in $T$ with lengths approaching the infimum. Parametrize them at constant speed and take a uniformly
+convergent subsequence. Length is lower semicontinuous by the polygonal sum definition. A shortest path at
+constant speed has no repeated point since one could remove a positive length loop. This gives the required arc.
+\end{proof}
+
+\appendix
+\section{Integer check for Lemma~\ref{inv}}
+Run this listing with Python 3. The two outputs are
+\texttt{center 28} and \texttt{side 212}.
+{\footnotesize
+\begin{verbatim}
+"""Integer Darboux certificate for inverted unit squares. No external dependencies."""
+
+N = 256
+S = 10**12
+
+
+def position(t):
+    i, u = divmod(t, N)
+    return ((u, 0), (N, u), (N-u, N), (0, N-u))[i % 4]
+
+
+points = [position(t) for t in range(4*N+1)]
+
+
+def check_box(a, b, d, e):
+    # (-a,-d) is nearest, (-b,-e) farthest, to every boundary point.
+    sums = [0]
+    for (x,y),(u,v) in zip(points,points[1:]):
+        r = min((x+a)**2,(u+a)**2) + (min(y,v)+d)**2
+        sums.append(sums[-1] + ((S+r-1)//r if r else S*10**6))
+    perimeter = sums[-1]
+
+    def data(i,j):
+        x,y = points[i]
+        u,v = points[j]
+        x,u = min(x,u),max(x,u)
+        y,v = min(y,v),max(y,v)
+        low = max(0,x+a,-u-a)**2 + (y+d)**2
+        high = max((x+b)**2,(u+b)**2) + (v+e)**2
+        return x,u,y,v,low,high
+
+    def pair(i,j,k,l):
+        x,u,y,v,lo,hi = data(i,j)
+        X,U,Y,V,LO,HI = data(k,l)
+        # The first side is the only one with an interior singularity.
+        if a < 0 and j <= N and hi*144 <= N*N:
+            return True
+        if j == k or (i == 0 and l == 4*N):
+            if 2*hi*HI*100 < 29**2 * min(lo,LO)**2:
+                return True
+        dist = max(x-U,X-u,0)**2 + max(y-V,Y-v,0)**2
+        walk = min(sums[l]-sums[i], perimeter+sums[j]-sums[k])
+        if walk**2 * hi * HI * 100 < dist * (29*S)**2:
+            return True
+        if j-i == 1:
+            return False
+        m,n = (i+j)//2,(k+l)//2
+        return (pair(i,m,k,n) and pair(i,m,n,l)
+                and pair(m,j,k,n) and pair(m,j,n,l))
+
+    return all(pair(i*N,(i+1)*N,j*N,(j+1)*N)
+               for i in range(4) for j in range(i+1,4))
+
+
+def verify(a,b,d,e):
+    if check_box(a,b,d,e):
+        return 1
+    if max(b-a,e-d) <= 1:
+        raise ArithmeticError((a,b,d,e))
+    if b-a > e-d:
+        mid=(a+b)//2
+        return verify(a,mid,d,e)+verify(mid,b,d,e)
+    mid=(d+e)//2
+    return verify(a,b,d,mid)+verify(a,b,mid,e)
+
+
+if __name__ == "__main__":
+    print("center",verify(-N//2,-N//2,0,8*N),flush=True)
+    print("side",verify(31*N//64,8*N,0,8*N),flush=True)
+\end{verbatim}
+}
+
+\begin{thebibliography}{9}
+\bibitem{A}
+J.~Azzam and R.~Schul, \emph{How to take shortcuts in Euclidean space:
+making a given set into a short quasi-convex set},
+\href{https://arxiv.org/abs/0912.1356v2}{arXiv:0912.1356v2}.
+\bibitem{B}
+C.~J.~Bishop, \emph{Tree-like decompositions of simply connected domains},
+Rev. Mat. Iberoam. \textbf{28} (2012), 179--200.
+\href{https://doi.org/10.4171/RMI/673}{doi:10.4171/RMI/673}.
+\bibitem{J}
+P.~W.~Jones, \emph{The traveling salesman problem and harmonic analysis},
+Publ. Mat. \textbf{35} (1991), 259--267.
+\href{https://doi.org/10.5565/PUBLMAT_35191_12}{doi:10.5565/PUBLMAT\_35191\_12}.
+\bibitem{K}
+C.~Kenyon and R.~Kenyon, \emph{How to take short cuts},
+Discrete Comput. Geom. \textbf{8} (1992), 251--264.
+\href{https://doi.org/10.1007/BF02293048}{doi:10.1007/BF02293048}.
+\end{thebibliography}
+\end{document}
