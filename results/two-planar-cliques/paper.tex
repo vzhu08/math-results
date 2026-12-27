@@ -1,0 +1,299 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\K}{K}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Separating curves in 2-planar graphs]{Separating curves in 2-planar graphs\\
+and obstructions to a smallest eight-chromatic example}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. Codex developed the arguments,
+computed the rotations and drafted this note. Separate Codex sessions
+checked the arguments, including the two finite rotations. The enumeration
+theorem used for the seven-clique is due to Angelini, Bekos, Kaufmann
+and Schneck.}
+\date{December 27, 2026}
+\begin{abstract}
+In a finite simple 2-planar graph, every seven-clique contains two vertices
+that no component outside the clique can reach simultaneously by incident
+edges. The proof identifies a separating curve in each of the two known
+drawing types of the clique. For a smallest graph in this class requiring
+eight colors we also prove that a triangular region with two vertex
+corners and one crossing corner must be empty under a specified condition
+on the continuing arcs. We use this to exclude a six-clique drawn as a
+triangular prism with both diagonals in each quadrilateral.
+\end{abstract}
+\maketitle
+
+\section{The coloring question}
+A graph is \emph{2-planar} if it admits a drawing in the plane in which
+each edge is crossed at most twice. Throughout, graphs are finite and
+simple. The complete graph $\K_7$ is 2-planar, and Karpov~\cite{Karpov}
+proved that nine colors suffice for all 2-planar graphs. Zhang~\cite{MO}
+asked whether more than seven colors are ever necessary. Zhang and
+Li~\cite[Problem~2]{ZL} posed the same question. Recent work of
+Jain~\cite{Jain} reports exclusions at small orders and for graphs with
+independence number at most two.
+
+Call a 2-planar graph \emph{minimal} here if it is not seven-colorable
+and has the fewest vertices among all such graphs. This convention
+permits adding edges to smaller graphs, provided they remain 2-planar.
+If a minimal graph exists, it has chromatic number eight by deleting a
+vertex and then giving it a new color. It has minimum degree at least
+seven. Deleting any clique leaves at most one component, since otherwise
+the proper induced graphs on the clique and each component can be colored
+separately. Permuting the colors on each piece makes them agree on the
+clique.
+
+We work on the sphere. Edge arcs are simple, avoid other vertices in
+their interiors and have no triple interior contacts. Isolated contacts
+that do not cross can be separated locally. We may use a \emph{good}
+drawing, in which adjacent edges never cross and any two edges cross at
+most once. Indeed, minimize the number of crossings within the two-crossing
+bound. If two edges meet twice, exchange the portions between the crossings
+and smooth the joins. Neither portion has another crossing. If two edges
+from the same vertex cross once, exchange their initial portions and
+smooth the crossing. Each of the resulting edges inherits at most one
+other crossing from each of its two parts. Both moves would decrease the
+total. These local modifications may equally be made after representing
+the finite planarization by polygonal arcs.
+
+\section{A curve in a seven-clique}
+
+\begin{theorem}\label{thm:seven}
+For every seven-clique $Q$ of a 2-planar graph $G$ there are distinct
+$a,b\in Q$ such that no component of $G-Q$ has a neighbor at both $a$
+and $b$. In particular, every minimal graph is $\K_7$-free.
+\end{theorem}
+\begin{proof}
+Restrict a good drawing of $G$ to $Q$. We use the enumeration by
+Angelini, Bekos, Kaufmann and Schneck~\cite[pp.~579, 586]{ABKS}.
+They report exactly two simple 2-planar drawings of $\K_7$ up to
+homeomorphism of the sphere and relabeling.
+
+The following rotations exhibit the two types. In each column the
+word at a node lists its neighbors cyclically. Numbers are original
+vertices and letters are crossings. An edge passing through a crossing
+continues along the opposite ray.
+\begin{center}
+\small
+\begin{tabular}{ccc@{\hspace{2.5em}}ccc}
+\toprule
+Node & I & II & Node & I & II\\
+\midrule
+$0$ & \texttt{3AC4D5} & \texttt{3AC4ED} & $B$ & \texttt{124C} & \texttt{124C}\\
+$1$ & \texttt{2BA3EG} & \texttt{2BA3FG} & $C$ & \texttt{0AB4} & \texttt{0AB4}\\
+$2$ & \texttt{1GH64B} & \texttt{1GH64B} & $D$ & \texttt{0465} & \texttt{0I53}\\
+$3$ & \texttt{05FE1A} & \texttt{0D5F1A} & $E$ & \texttt{13FG} & \texttt{046I}\\
+$4$ & \texttt{0CB26D} & \texttt{0CB26E} & $F$ & \texttt{35IE} & \texttt{135G}\\
+$5$ & \texttt{0D6IF3} & \texttt{3DI6HF} & $G$ & \texttt{1EH2} & \texttt{1FH2}\\
+$6$ & \texttt{2HI5D4} & \texttt{2H5IE4} & $H$ & \texttt{2GI6} & \texttt{2G56}\\
+$A$ & \texttt{031C} & \texttt{031C} & $I$ & \texttt{56HF} & \texttt{5DE6}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are details for checking the table. On an oriented segment $(u,v)$
+take the successor $(v,w)$ with $w$ immediately after $u$ in the word
+at $v$. This partitions the 78 oriented segments into 25 face cycles
+in either column. The connected orientable maps have Euler characteristic
+$16-39+25=2$. Following opposite rays instead gives all 21 pairs of
+numbers exactly once as unoriented paths. Each path has at most two
+letters and each letter joins paths with disjoint endpoints. No pair of
+paths crosses twice. The numbers of paths with two letters are seven
+and six respectively, so these sphere drawings are inequivalent.
+
+In both columns the paths for $02,34,01$ are $0CB2,3AC4,0A1$.
+Follow $02$ from $2$ to $C$, then $34$ to $3$, and return along $32$.
+This gives the simple cycle
+\[
+      2BCA3EG2\quad\text{or}\quad 2BCA3FG2.
+\]
+The path $0A1$ crosses it once at $A$. Thus $0$ and $1$ are on opposite
+sides. Each supporting edge of the cycle already has two crossings in
+the clique. No additional edge can cross it or pass through a crossing.
+Its only original vertices are $2$ and $3$, so a path from $0$ to $1$
+with a nonempty interior consisting of vertices outside $Q$ is impossible.
+
+For a minimal graph color $Q$ with seven colors. Each outside component
+together with its neighbors in $Q$ is a smaller induced graph by the
+first assertion. Its seven-coloring can be permuted to agree on those
+neighbors. This colors the entire graph, a contradiction.
+\end{proof}
+
+\section{Triangles with a crossing corner}
+
+Karpov~\cite[Lemma~15]{Karpov} also splits a graph, augments the pieces
+and matches colorings across a short cycle. In his setting the palette
+has eight or nine colors, the corners are vertices of the graph and
+only one edge of the cycle may have crossings. Here one corner is a
+crossing, and we must accommodate up to four exits with seven colors.
+
+\begin{lemma}\label{lem:triangle}
+In a good drawing of a minimal graph, let the edge $ab$ and initial
+portions $ax,bx$ of two edges $au,bv$ bound a disk, with $x$ a crossing
+of those edges. If both continuations from $x$ lie outside the disk,
+then the open disk contains no vertex.
+\end{lemma}
+\begin{proof}
+Suppose its interior contains vertices $P$, and let $R$ be the set of
+vertices on the other side. The latter contains $u,v$, since
+neither continuing arc can cross the base or meet the other leg again.
+The boundary
+consists of the base interval $I=ab$ and the interval $J=axb$.
+There are at most two further crossings on $I$ and at most one on each
+leg of $J$. Each edge from $P$ to $R$ therefore crosses the boundary
+exactly once, since it must cross an odd number of times and has at most
+two crossings. Call such a point an \emph{exit}.
+
+We construct two smaller 2-planar graphs, starting from the subgraphs
+induced by $P\cup\{a,b\}$ and $R\cup\{a,b\}$. At each exit we will join
+the two original endpoints, in their respective graphs, to opposite
+members of $\{a,b\}$. A repeated or already present edge can be omitted.
+With no exits we use the induced graphs themselves.
+
+In each drawing keep the base and keep the two supporting edges through
+$x$ in the outside graph. Retain all portions of induced edges on the
+chosen side. In the opposite disk we must reconnect the portions of
+these edges that enter it. An edge with both ends off the boundary can
+make an excursion joining two crossing positions on distinct boundary
+edges. An edge incident to $a$ can cross only the opposite leg $bx$,
+so its portion in the opposite disk joins that leg to $a$. There is
+a symmetric possibility for $b$. Call the latter two types corner arcs.
+Over both drawings an excursion uses two of the four positions, a
+corner arc uses one, and each exit uses one. With an exit present
+there is at most one excursion.
+
+Inside the disk being redrawn these connections may be represented
+by chords in their boundary order. Only alternating endpoint pairs
+need cross, and those pairs already crossed in the original disk.
+A fan to a single corner can be drawn without self-intersections.
+We specify the added connections so that they never cross a retained
+chord.
+\begin{itemize}
+\item With no excursion, corner arcs have their ends on $J$ and do not
+obstruct a fan from $I$ to either corner. If a leg exit coexists with a
+corner arc, it is the only leg exit and lies on the other leg. On the
+side retaining this arc send all exits to the corner of the arc,
+and on the opposite side send all to the other corner. Otherwise use
+either choice of opposite constant fans.
+\item If an excursion joins the two legs, every exit is on $I$. Use
+opposite constant fans.
+\item An excursion from $I$ to $J$ separates $a$ from $b$. On the side
+retaining it send each exit to the corner in its own part. There is at
+most one exit on each interval. On the other side the opposite choices
+are compatible, since connections from different intervals to their
+endpoints need not cross. A remaining corner arc is possible only with
+a single exit on $I$, which can reach either corner.
+\end{itemize}
+For each new edge follow the original edge up to its exit and then the
+specified connection. It incurs at most one crossing before the exit
+and at most one at the exit. The base and any retained leg use only
+their original crossing positions. The chord replacement does not
+increase any retained edge's count. This proves the required 2-planarity.
+
+Color both graphs by minimality, naming the two corner colors alike.
+At every exit the two endpoints cannot conflict in a corner color,
+since opposite corner colors are forbidden there. Permute the other
+five colors uniformly on one side. The expected number of conflicts is
+at most $4/5$. Some permutation therefore gives a coloring of the
+original graph, a contradiction.
+\end{proof}
+
+\section{The triangular prism drawing}
+
+\begin{theorem}\label{thm:prism}
+A good drawing of a minimal graph cannot contain a six-clique drawn
+as a triangular prism with the diagonals of each quadrilateral crossing
+one another and no other crossings within the clique.
+\end{theorem}
+\begin{proof}
+Write the two ends as $A_0A_1A_2$ and $B_0B_1B_2$ and the joining edges
+as $A_iB_i$. By Lemma~\ref{lem:triangle}, the four triangular regions
+in every subdivided quadrilateral are empty of original vertices.
+An edge joining the two end disks would need a crossing on each end
+boundary and at least one more between the distinct faces immediately
+across those boundaries. Since the graph outside the clique is connected
+and nonempty, all remaining vertices lie in one end disk, say $A$.
+
+Each $B_i$ needs at least two neighbors in that disk by minimum degree.
+This uses all six possible crossings of the three sides of $A$. Each
+$B_i$ therefore has exactly two such neighbors. An edge leaving across
+$A_iA_j$ enters the triangle $A_iA_jX$, where $X$ is the diagonal
+crossing. Its one remaining crossing must be on $A_iX$ to reach $B_i$
+or on $A_jX$ to reach $B_j$. Each diagonal can carry only one of these
+new crossings. Thus each side has one contact of each kind, in the
+order of the corresponding ends, since the two arcs cannot cross again.
+
+Call the six crossing positions on the boundary of $A$ the slots and
+the corresponding neighbors in the disk their origins. In cyclic order,
+pairs from a common side alternate with pairs leading to a common $B_i$.
+The portions between origins and slots are free of crossings.
+
+Delete the three $B_i$. Join the origins of each same-side pair when
+distinct, omitting redundant edges. These joins follow copies of the two
+free portions and run just inside the boundary between their slots.
+Suppose a seven-coloring of the smaller graph fails to extend to the
+deleted triangle. Each $B_i$ has a list of at least two colors after
+excluding the three colors on $A$ and its two contact colors. By Hall's
+theorem the three lists must be the same two-element set. Thus all
+three pairs leading to the $B_i$ use the same pair of colors outside the three on $A$.
+In this two-color pattern, same-side pairs agree exactly when their
+origins coincide. The six cyclic comparisons determine the partition
+of the slots up to a swap. If no such partition is possible, every
+coloring extends.
+
+Otherwise some two distinct origins must be in the same part. Indeed,
+if just two origins supplied all slots, the three prescribed changes
+of color give at least four changes around the circle by parity.
+Four slots would alternate between the two origins. The corresponding
+two paths joining alternating boundary points through their origins
+cannot be disjoint in a disk.
+
+Choose two such distinct origins in one part of the forced partition.
+They have slots on different sides. Join them too if necessary, using
+the two corresponding free portions and crossing the two sides once
+each before completing the edge in the empty complementary disk.
+For simultaneous routing take disjoint thin strips along the free
+portions outside small disjoint disks about the origins. In a strip
+used twice, place the same-side copy toward its partner and the other
+copy on the opposite side. The copies meet only at the origin, even
+when several slots have the same origin. The boundary was freed by
+deleting the $B_i$, so the new edge has only the two stated crossings.
+The augmented graph remains 2-planar. Minimality gives a seven-coloring,
+and the last adjacency rules out the only possible failure pattern.
+This contradiction completes the proof.
+\end{proof}
+
+Theorem~\ref{thm:prism} concerns a specified drawing of a six-clique.
+Other configurations, including graphs with no six-clique, remain to
+be treated. Whether any 2-planar graph needs eight colors is still open
+in this analysis.
+
+\begin{thebibliography}{9}
+\bibitem{ABKS} P. Angelini, M. A. Bekos, M. Kaufmann and T. Schneck,
+\emph{Efficient generation of different topological representations of
+graphs beyond-planarity}, J. Graph Algorithms Appl. \textbf{24} (2020),
+573--601. \href{https://doi.org/10.7155/jgaa.00531}{doi:10.7155/jgaa.00531}.
+\bibitem{Jain} B. Jain, \emph{Small 2-planar graphs are 7-colourable,
+and a 3-connected plane graph with face size 5 attaining the
+Plummer--Toft bound}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25141908}{doi:10.5281/zenodo.25141908}.
+\bibitem{Karpov} D. V. Karpov, \emph{An upper bound on the chromatic
+number of 2-planar graphs}, Discuss. Math. Graph Theory \textbf{43}
+(2023), 703--720.
+\bibitem{MO} X. Zhang, \emph{Does there exist 2-planar graph with chromatic
+number 8 or 9 or 10}, \href{https://mathoverflow.net/questions/346655}
+{MathOverflow question 346655} (2019).
+\bibitem{ZL} X. Zhang and Y. Li, \emph{Dynamic list coloring of
+1-planar graphs}, Discrete Math. \textbf{344} (2021), 112333.
+\href{https://doi.org/10.1016/j.disc.2021.112333}{doi:10.1016/j.disc.2021.112333}.
+\end{thebibliography}
+\end{document}

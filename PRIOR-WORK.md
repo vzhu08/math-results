@@ -1436,6 +1436,16 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Seven-clique separation in two-planar graphs
+**Screened** · 2026-12-27 · [Result](results/two-planar-cliques/README.md)
+
+[Angelini, Bekos, Kaufmann and Schneck, pp. 579 and 586](https://doi.org/10.7155/jgaa.00531) report the two simple 2-planar drawing types for the seven-clique up to equivalence on the sphere. The separation proof uses that reported exhaustiveness and checks a separating curve in each representative. [Zhang and Li](https://doi.org/10.1016/j.disc.2021.112333) pose the coloring question.
+
+### Crossing-corner triangles in two-planar graphs
+**Screened** · 2026-12-27 · [Result](results/two-planar-cliques/README.md#crossing-corner-triangles-and-one-prism-drawing)
+
+[Karpov, §3.2, Lemma 15](https://doi.org/10.7151/dmgt.2397) glues colorings along a short cycle of original vertices under different drawing and palette assumptions. The present argument uses a crossing as a corner, up to four exits, and the order of contacts for one crossed-prism drawing. [Jain](https://aixiv.online/abs/2612.04323) reports results under different size and independence conditions.
+
 ### Folded wire finite cut transport
 **Screened** · 2026-12-27 · [Result](results/folded-wire/README.md#finite-cut-transport)
 

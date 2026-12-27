@@ -462,3 +462,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Capped fractional cost](results/folded-wire/README.md#capped-fractional-cost) | [Lean](results/folded-wire/greedy/README.md) verifies the dual optimum and selected threshold. | [Screened](PRIOR-WORK.md#folded-wire-capped-fractional-duality) |
 | [Exact threshold attainment](results/folded-wire/README.md#exact-threshold-attainment) | [Lean](results/folded-wire/saturation/README.md) verifies both directions for the finite abstract profiles. | [Screened](PRIOR-WORK.md#folded-wire-exact-threshold-attainment) |
 | [Simultaneous integer powers for bounded digits](results/folded-wire/README.md#simultaneous-integer-powers-for-bounded-digits) | [Lean](results/folded-wire/simultaneous/README.md) verifies the finite existence and correction bound. | [Screened](PRIOR-WORK.md#folded-wire-simultaneous-integer-powers) |
+
+## [Clique restrictions in a smallest non-seven-colorable 2-planar graph](results/two-planar-cliques/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Crossing-corner triangles and one prism drawing](results/two-planar-cliques/README.md#crossing-corner-triangles-and-one-prism-drawing) | [Written proof](results/two-planar-cliques/paper.pdf) and [finite cases](results/two-planar-cliques/cut_check.py). | [Screened](PRIOR-WORK.md#crossing-corner-triangles-in-two-planar-graphs) |
