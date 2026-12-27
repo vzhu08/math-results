@@ -6,11 +6,26 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Sharp heights for a family of width-two integer catalysts](results/catalyst-height/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Integral orbit](results/catalyst-height/README.md#integral-orbit) | [Written proof](results/catalyst-height/paper.pdf). | [Believed novel](PRIOR-WORK.md#integral-orbit-of-width-two-catalysts) |
+| [Conditional real frame lower bound](results/catalyst-height/README.md#conditional-real-frame-lower-bound) | [Lean](results/catalyst-height/lean/README.md) checks the real frame inequality. | [Believed novel](PRIOR-WORK.md#conditional-real-frame-lower-bound) |
+| [Conditional candidate filters](results/catalyst-height/README.md#conditional-candidate-filters) | [Lean](results/catalyst-height/filters/README.md) checks seven inequalities. | [Believed novel](PRIOR-WORK.md#conditional-catalyst-height-candidate-filters) |
+| [Oscillating second term and exact algorithm](results/catalyst-height/README.md#oscillating-second-term-and-exact-algorithm) | [Written proof](results/catalyst-height/paper.pdf) and [exact checks](results/catalyst-height/test_height.py). | [Believed novel](PRIOR-WORK.md#second-term-and-exact-catalyst-height-algorithm) |
+
+## [Maximum commuting families of self-maps](results/commuting-transformations/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Partial maps and commuting cliques](results/commuting-transformations/README.md#partial-maps-and-commuting-cliques) | [Written corollaries](results/commuting-transformations/paper.pdf). | [Known in part](PRIOR-WORK.md#partial-maps-and-cliques-from-the-full-map-classification) |
+
 ## [Greedy scores for English peg solitaire](results/peg-solitaire-scores/README.md)
 
 | Companion | Evidence | Novelty |
 |---|---|---|
-| [Symmetric degree-two bound](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound) | [Written proof](results/peg-solitaire-scores/paper.pdf) with [exact checks](results/peg-solitaire-scores/check.py). | [Believed novel](PRIOR-WORK.md#symmetric-degree-two-bound-for-peg-solitaire) |
+| [Symmetric degree-two bound](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound) | [Partial Lean](results/peg-solitaire-scores/symmetry/README.md) checks the greedy tie cases and priority obstruction. The orbit identification and affine reduction are [written](results/peg-solitaire-scores/paper.pdf). | [Believed novel](PRIOR-WORK.md#symmetric-degree-two-bound-for-peg-solitaire) |
 
 ## [Placing competing wire networks in arithmetic tensor geometry](results/wire-placement/README.md)
 

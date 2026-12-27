@@ -12,6 +12,41 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp heights for width-two integer catalysts
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/catalyst-height/README.md)
+
+[Liu and Liu, Proposition 6.2](https://hexagonmath.org/pdf/2612.08714v1), establishes minimum width two, a diagonal minimum $27^m$ and a width-two witness below $3\cdot18^m$. It gives a height-16 witness at $m=1$ and leaves its optimality undecided. Their [earlier Theorem 5.1](https://hexagonmath.org/pdf/2612.07845v1) treats Galois orbit bounds under different hypotheses. The paper here proves the sharp leading constant and exact minima for this split family only.
+
+### Second term and exact catalyst height algorithm
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/catalyst-height/README.md#oscillating-second-term-and-exact-algorithm)
+
+[Liu and Liu, §6.1](https://hexagonmath.org/pdf/2612.08714v1) constructs a rounded witness that separates the positive diagonal and unrestricted integer heights. The present computation determines the actual minimum and its oscillating second term for this one family. Dated registry and equivalent-formulation checks located no earlier exact algorithm or second-term estimate.
+
+### Integral orbit of width-two catalysts
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/catalyst-height/README.md#integral-orbit)
+
+[Liu and Liu, Lemma 3.1 and Proposition 4.1](https://hexagonmath.org/pdf/2612.08714v1) give the rational summands and their content cycle. Here the distinguished integral map blocks force unimodular bases for the two-letter family and an integral common multiplier.
+
+### Conditional real frame lower bound
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/catalyst-height/README.md#conditional-real-frame-lower-bound)
+
+[Liu and Liu, Proposition 6.2](https://hexagonmath.org/pdf/2612.08714v1) provides an explicit upper witness. The paper here instead bounds the height from below for the normalized two-term real frame. The verified inequality is conditional on the exact frame and entry hypotheses.
+
+### Conditional catalyst height candidate filters
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/catalyst-height/README.md#conditional-candidate-filters)
+
+[Liu and Liu, §6.1](https://hexagonmath.org/pdf/2612.08714v1) presents a rounded upper witness, while the present inequalities bound the candidates that can attain a prescribed cost. They are tied to the normalized real search variables in the paper.
+
+### Maximum commuting families of self-maps
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/commuting-transformations/README.md)
+
+[Cameron et al.](https://doi.org/10.5070/C63362799) treat null semigroups. [Cain, Malheiro and Paulista, Conjecture 4.1](https://doi.org/10.1007/s00233-024-10444-8) proposes the large maximum and the equality family. [Paulista, Theorems 4.22 and 5.10 and Conjecture 7.5](https://arxiv.org/abs/2511.09495v1) treats the unique-idempotent case, the small cases and the large lower bound and states the general conjecture. The new claim is the full upper bound and classification for all $n\ge7$. Known constructions, small cases and unique-idempotent cases are credited separately.
+
+### Partial maps and cliques from the full-map classification
+**Known in part** · 2026-12-27 · [Result](results/commuting-transformations/README.md#partial-maps-and-commuting-cliques)
+
+[Paulista, §§5–7 and the consequences of Conjecture 7.5](https://arxiv.org/html/2511.09495v1#S7) sets out the reduction to a pointed set and the corresponding clique-number consequences. They follow here from the full-map classification with the identity adjoined to the partial null family and the appropriate center removed in each graph. We make no separate priority claim for those reductions.
+
 ### Symmetric degree-two bound for peg solitaire
 
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound)

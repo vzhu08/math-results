@@ -16,6 +16,8 @@ The [Maple caller](score.mpl) uses the separately published [course routine](htt
 
 With square symmetry and arbitrary choices among maximizers, the minimum polynomial degree in the occupancy bits is two. Seven weights on single-hole orbits and eight weights on orbits of adjacent pairs suffice. For the lower bound, any invariant affine score assigns equal gains to all jumps of a fixed directed symmetry type. For every fixed priority order of the twelve types, at least one allowed play stops with two or more pegs. The case of a favorable tie rule remains open.
 
+[Partial Lean verification](symmetry/README.md) checks all maximizing paths for the given quadratic score and an adverse stopping path for each real priority on zone triples. The dihedral orbit identification and reduction from affine scores are written.
+
 ## Verification
 
-[Finite checks](check.py) reproduce all 196 strict comparisons for central play. For the quadratic score they enumerate all 226 distinct reachable positions and confirm that all 16 histories reach a central singleton. They also verify the obstruction for fixed priorities. The symmetric bound is a written proof with reproducible exact computations. Independent AI reviewers assessed the written arguments. Vincent Zhu directed the research. OpenAI Codex developed the scoring rules, checked and formalized the results within the stated scope, and prepared the manuscript.
+[Finite checks](check.py) reproduce all 196 strict comparisons for central play. For the quadratic score they enumerate all 226 distinct reachable positions and confirm that all 16 histories reach a central singleton. They also verify the obstruction for fixed priorities. Independent AI reviewers assessed the written arguments. Vincent Zhu directed the research. OpenAI Codex developed the scoring rules, checked and formalized the results within the stated scope, and prepared the manuscript.
