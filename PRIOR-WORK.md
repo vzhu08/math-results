@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Analytic classification and the Bar-Natan symmetry
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/bar-natan-equations/README.md#analytic-classification-and-the-symmetry-condition)
+
+[The 2011 offer](https://katlas.math.toronto.edu/drorbn/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf) gives a hint for the first equation and lists a proposed symmetry. [The 2012 exact matrix notes](https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/index.html) use additional equations and different coordinates. The present scalar result classifies the analytic family and characterizes the branch selected by the symmetry or parity condition.
+
+### Formal series and the restricted two-arrow condition
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/bar-natan-equations/README.md#formal-series-and-the-two-arrow-conditions)
+
+[Kurlin, Theorem 1.1](https://www.heldermann-verlag.de/jlt/jlt17/kurla2e.pdf) supplies the metabelian BCH factor. [Bar-Natan and Dancso](https://arxiv.org/abs/1405.1955v5) treat a broader twist construction. The paper gives the rational scalar classification and derives the extra condition and sharp finite-order cutoff inside the stated two-arrow logarithm.
+
 ### A direct AMRR constant-term evaluation
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/amrr-constant-term/README.md)
 
@@ -1380,6 +1390,11 @@ remaining tail.
 The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/35202d041e218947339ac36309575c473b90c550/05-knowledge/results/kaczynski_erdos50_fixed_power_converse_full_pnt_range_20261211.md) covers our sufficient condition for Erdős 50. The size estimate follows from the [earlier lower tail](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md). We retain the note as an alternative derivation.
 
 ## Further comparisons
+
+### Explicit solutions of Bar-Natan's scalar equations
+**Screened** · 2026-12-27 · [Result](results/bar-natan-equations/README.md)
+
+[Bar-Natan's note, pp. 2 and 6](https://katlas.math.toronto.edu/drorbn/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf) supplies a partial analytic hint and considers a symmetry specialization. His [2012 notes](https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/index.html) give a matrix calculation with additional equations. This release verifies the explicit scalar family in the 2011 coordinates under its stated domain conditions.
 
 ### The literal AMRR exponents
 **Screened** · 2026-12-27 · [Result](results/amrr-constant-term/README.md#literal-reversed-exponents)

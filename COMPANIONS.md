@@ -433,3 +433,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Literal reversed exponents](results/amrr-constant-term/README.md#literal-reversed-exponents) | [Lean](results/amrr-constant-term/lean/README.md) verifies the literal online display has constant term 1. | [Screened](PRIOR-WORK.md#the-literal-amrr-exponents) |
 | [Triangular coefficient identity](results/amrr-constant-term/README.md#triangular-coefficient-identity) | [Lean](results/amrr-constant-term/straightening/README.md) verifies the rational polynomial lemma. [Paper](results/amrr-constant-term/paper.pdf). | [Believed novel](PRIOR-WORK.md#triangular-coefficient-extraction-for-alternating-polynomials) |
+
+## [Two scalar functional equations of Bar-Natan](results/bar-natan-equations/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Analytic classification and the symmetry condition](results/bar-natan-equations/README.md#analytic-classification-and-the-symmetry-condition) | [Written proof](results/bar-natan-equations/paper.pdf). | [Believed novel](PRIOR-WORK.md#analytic-classification-and-the-bar-natan-symmetry) |
+| [Formal series and the two-arrow conditions](results/bar-natan-equations/README.md#formal-series-and-the-two-arrow-conditions) | [Written proof](results/bar-natan-equations/paper.pdf) and [finite checks](results/bar-natan-equations/arrows.py). | [Believed novel](PRIOR-WORK.md#formal-series-and-the-restricted-two-arrow-condition) |

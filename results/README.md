@@ -127,6 +127,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Two scalar functional equations of Bar-Natan](bar-natan-equations/README.md) | Gives an explicit family of solutions to both 2011 scalar equations and an elementary choice. | [Lean](bar-natan-equations/lean/README.md) · [Paper](bar-natan-equations/paper.pdf) | [Screened](../PRIOR-WORK.md#explicit-solutions-of-bar-natans-scalar-equations) |
 | [One scale for a continuum of power moments](joint-log-quadrature/README.md) | Gives the sharp support threshold for endpoint balance across a positive exponent interval. | [Lean](joint-log-quadrature/endpoint/README.md) · [Paper](joint-log-quadrature/paper.pdf) | [Believed novel](../PRIOR-WORK.md#the-sharp-support-threshold-for-endpoint-balance) |
 | [Mesh grading in recovered finite elements](rfem/README.md) | Gives second-order energy and third-order $L^2$ convergence on quasiuniform meshes and the sharp worst-case energy order $3/2$ under grading. | Written · [Paper](rfem/paper.pdf) · [Mesh checks](rfem/check.py) | [Believed novel](../PRIOR-WORK.md#mesh-grading-in-recovered-finite-elements) |
 | [Entropy loss under projected translation](sldg-entropy/README.md) | Exact integrated entropy can decrease for strictly positive data under cellwise projection after translation at every positive degree. | [Lean](sldg-entropy/lean/README.md) · [Paper](sldg-entropy/paper.pdf) | [Believed novel](../PRIOR-WORK.md#entropy-loss-under-projected-translation) |
