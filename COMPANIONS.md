@@ -492,3 +492,21 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [A finite bound for blocked translations](results/orbit-width/README.md#a-finite-bound-for-blocked-translations) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-blocked-translations) |
 | [A rank bound for blocked translations](results/orbit-width/README.md#a-rank-bound-for-blocked-translations) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-rank-induction) |
 | [A lower bound for annihilator degree](results/orbit-width/README.md#a-lower-bound-for-annihilator-degree) | Written · [Paper](results/orbit-width/paper.pdf) | [Screened](PRIOR-WORK.md#orbit-width-polynomial-carries) |
+
+## [Two-tap filters over a radix ring](results/two-tap-grid/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Binary grid](results/two-tap-grid/README.md#binary-grid) | Written · [Paper](results/two-tap-grid/paper.pdf) | [Screened](PRIOR-WORK.md#two-tap-grid-binary-grid) |
+| [Correction lower](results/two-tap-grid/README.md#correction-lower) | Written · [Paper](results/two-tap-grid/paper.pdf) | [Screened](PRIOR-WORK.md#two-tap-grid-correction-lower) |
+| [Local rank](results/two-tap-grid/README.md#local-rank) | Lean lemma · [Proof](results/two-tap-grid/lean/lower/README.md) | [Screened](PRIOR-WORK.md#two-tap-grid-local-rank) |
+| [Normalized grid](results/two-tap-grid/README.md#normalized-grid) | Lean lemma · [Proof](results/two-tap-grid/lean/normalized/README.md) | [Screened](PRIOR-WORK.md#two-tap-grid-normalized-grid) |
+| [Rational grid](results/two-tap-grid/README.md#rational-grid) | Written · [Paper](results/two-tap-grid/paper.pdf) | [Screened](PRIOR-WORK.md#two-tap-grid-rational-grid) |
+| [Tail weight](results/two-tap-grid/README.md#tail-weight) | Written · [Paper](results/two-tap-grid/paper.pdf) | [Screened](PRIOR-WORK.md#two-tap-grid-tail-weight) |
+
+## [Locking thirteen L-trominoes in an eight-by-eight tray](results/rigid-trominoes/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Fifty](results/rigid-trominoes/README.md#fifty) | Written · [Paper](results/rigid-trominoes/paper.pdf) | [Screened](PRIOR-WORK.md#rigid-trominoes-fifty) |
+| [Isolation](results/rigid-trominoes/README.md#isolation) | Lean lemma · [Proof](results/rigid-trominoes/lean/isolation/README.md) | [Screened](PRIOR-WORK.md#rigid-trominoes-isolation) |

@@ -49,6 +49,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Locking thirteen L-trominoes in an eight-by-eight tray](rigid-trominoes/README.md) | An exact census gives 58,833 colorable square-symmetry orbits and 631 distinct hole profiles. | Written · [Paper](rigid-trominoes/paper.pdf) | [Screened](../PRIOR-WORK.md#rigid-trominoes-census) |
 | [Distinct squares in a strip](square-stacks/README.md) | Certifies all 61 geometric maxima in OEIS A350417. | [Paper](square-stacks/paper.pdf) · [Exact checks](square-stacks/README.md#verification) | [Known in part](../PRIOR-WORK.md#distinct-square-stacking-maxima) |
 | [Large openings in Catch-Up](catch-up/README.md) | Taking one prevents a loss against the largest ⌊(N − 2)/√5⌋ opening choices. The third-largest case holds for all N ≥ 6. The full draw conjecture stays open. | [Written proof](catch-up/large-openings.pdf) · [Partial Lean](catch-up/AstraLive/Solution.lean) · [Checks](catch-up/endpoints.py) | [Believed novel](../PRIOR-WORK.md#large-openings-in-catch-up) |
 | [A finite-state rule for Wythoff value one](wythoff-value-one/README.md) | A 165-state rule classifies every pair of pile sizes with Grundy value one in ordinary Wythoff Nim, including equal and empty piles.. | Written · [Paper](wythoff-value-one/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-one) |
@@ -132,6 +133,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Two-tap filters over a radix ring](two-tap-grid/README.md) | The exact radix-ring product count is n + ceil((n−1)/p), with p the least prime missing from the radix. | Written · [Paper](two-tap-grid/paper.pdf) | [Screened](../PRIOR-WORK.md#two-tap-grid-unequal-corrections) |
 | [Two scalar functional equations of Bar-Natan](bar-natan-equations/README.md) | Gives an explicit family of solutions to both 2011 scalar equations and an elementary choice. | [Lean](bar-natan-equations/lean/README.md) · [Paper](bar-natan-equations/paper.pdf) | [Screened](../PRIOR-WORK.md#explicit-solutions-of-bar-natans-scalar-equations) |
 | [One scale for a continuum of power moments](joint-log-quadrature/README.md) | Gives the sharp support threshold for endpoint balance across a positive exponent interval. | [Lean](joint-log-quadrature/endpoint/README.md) · [Paper](joint-log-quadrature/paper.pdf) | [Believed novel](../PRIOR-WORK.md#the-sharp-support-threshold-for-endpoint-balance) |
 | [Mesh grading in recovered finite elements](rfem/README.md) | Gives second-order energy and third-order $L^2$ convergence on quasiuniform meshes and the sharp worst-case energy order $3/2$ under grading. | Written · [Paper](rfem/paper.pdf) · [Mesh checks](rfem/check.py) | [Believed novel](../PRIOR-WORK.md#mesh-grading-in-recovered-finite-elements) |

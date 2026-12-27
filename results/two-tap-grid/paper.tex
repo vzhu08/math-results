@@ -1,0 +1,746 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\norm}[1]{\lVert#1\rVert_{\mathrm F}}
+\newcommand{\loc}{R_B}
+\newcommand{\one}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Private manuscript \quad Two-tap filters over a radix ring]
+{Small correction terms for two-tap filters\\over a radix ring}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the arguments, wrote and tested the exact implementations and drafted
+the manuscript. Independent Codex sessions challenged the proofs,
+checked the stated scope and reproduced finite calculations.}
+\date{December 27, 2026. Private manuscript. Do not distribute.}
+\begin{abstract}
+We study decompositions of the lower shift and the identity into
+simultaneous rank-one terms with coefficients in $\Z[1/B]$.
+For the shift of size $n$ the minimum length is
+$n+\lceil(n-1)/p\rceil$, where $p$ is the least prime not dividing $B$.
+At this length one can retain the sharp real growth rate at residual
+$h$, with only one correction of order $h$ and all other corrections
+arbitrarily smaller. We control the common denominator as the requested
+separation grows. The construction yields a uniform law for the maximum
+weighted term norm at every feasible length. We also bound the least
+common grid denominator when the number of corrections is prescribed.
+Even a purely binary grid of order $h^{-1}$ suffices for an optimal
+$n$-term approximation.
+\end{abstract}
+\maketitle
+
+\section{Three costs for one filter}
+Let $e_0,\ldots,e_{n-1}$ be the coordinate vectors, with $n\ge2$.
+Write $Je_i=e_{i+1}$ for $i<n-1$ and $Je_{n-1}=0$. The pair
+$T=(I,J)$ represents the bilinear map
+\[
+       ((a,b),x)\longmapsto (aI+bJ)x.
+\]
+A product of linear forms in the two inputs, followed by multiplication
+by a fixed output vector, contributes a pair
+\[
+        U=(\alpha uv^{\mathsf T},\beta uv^{\mathsf T}).
+\]
+Call this a simple term. Use the Frobenius norm on both slices together.
+For an integer $B\ge2$ put $\loc=\Z[1/B]$. We want all coefficients
+in $\loc$, so every coefficient has a terminating base-$B$ expansion.
+The case $B=2$ is particularly illustrative. At size $8$, nine terms
+suffice over the reals, while the minimum binary length is eleven.
+We will attain eleven with two corrections as small as desired relative
+to a third one.
+
+The underlying real problem belongs to matrix pencil theory
+\cite{jaja}. Liu \cite[Proposition~5, pp.~13--14]{liu} determines the
+real precision exponent for two taps. At small residual $h$ every term
+of an $n$-term approximation has norm at least a constant times
+$h^{-(n-1)/2}$. A split companion matrix gives a matching construction
+with one extra term of norm $O(h)$ restoring the exact answer.
+The interpolation denominators in this construction need not be
+invertible in $\loc$. Three distinct questions arise. What length permits
+an exact formula over $\loc$? What norm bounds persist at this length?
+How finely must we represent the simple terms themselves?
+
+\subsection{Arithmetic length and unequal corrections}
+Write
+\[
+      p=\min\{r\text{ prime}:r\nmid B\},\qquad
+      k_B=\ceil{\frac{n-1}{p}},\qquad g_B=n+k_B.
+\]
+A grid of denominator $D$ means that all entries of every complete term
+lie in $D^{-1}\Z$. This invariant is insensitive to rescaling the three
+factors of a term. We allow zero slots in upper bounds. Constants in
+the next two theorems may depend on $n$ and $B$ only.
+
+\begin{theorem}\label{main}
+The minimum length of an exact formula for $T$ over $\loc$ is $g_B$.
+For integers $L\ge1$ and $E\ge0$, put $q=B^L$. There is such a formula
+$T=\sum_{i=1}^{g_B}U_i$ satisfying
+\begin{align}
+ \max_{i\le n}\norm{U_i}&\ll q^{n-1},&
+ \norm{U_{n+1}}&\ll q^{-2},&
+ \max_{n+1<i\le g_B}\norm{U_i}&\ll q^{-2}B^{-E}.\label{scale}
+\end{align}
+An empty maximum is zero. A common denominator $B^{C(L+E+1)}$ works
+for an integer $C=C(n,B)$. After this multiplication each term has
+integer factors of bit length $O_{n,B}(L+E+1)$.
+\end{theorem}
+
+The counting obstruction is the two-dimensional case of the coding
+method for bilinear complexity \cite{codes}. Our main concern is
+attainment with the simultaneous bounds \eqref{scale}. We place the
+nodes in blocks whose internal gaps are units. Between blocks we adjust
+the links by very small amounts that clear all remaining denominators.
+A triangular change of basis restores the shift, up to errors confined
+to the cuts of this partition and one endpoint. The endpoint sets
+the scale of the residual.
+
+\subsection{Unequal weights}
+Suppose $b_1\ge\cdots\ge b_m\ge0$ are integers, $w_i=2^{b_i}$ and
+$m\ge g_B$. Define
+\[
+   \tau=\inf_{\substack{\sum_i U_i=T\\ U_i\text{ simple over }\loc}}
+       \max_{1\le i\le m}\frac{\norm{U_i}}{w_i},\qquad
+   S=\sum_{i=n+1}^m w_i,\qquad \rho=\frac{n-1}{2}.
+\]
+Here and below the infimum concerns representations with $m$ slots.
+The objective prices the largest weighted term. A sum of errors or a
+stochastic model may have a different dependence on $m$.
+
+\begin{theorem}\label{weight}
+Uniformly in $m$ and the bits,
+\[
+      \tau\asymp_{n,B}
+      \min\bigl\{S^{-1},(w_n S^\rho)^{-1/(1+\rho)}\bigr\}.
+\]
+The lower estimate holds even over $\R$. An upper witness over $\loc$
+has a common denominator which is a power of $B$, with exponent
+$O_{n,B}(1+b_n+\log m)$. Its cleared terms have integer factors with
+the same order of bit length.
+\end{theorem}
+
+For fixed $m$, $S$ is comparable to $2^{b_{n+1}}$. Thus the rate is
+$2^{-(b_n+\rho b_{n+1})/(1+\rho)}$ within fixed factors, extending
+Liu's real allocation exponent to exact formulas over $\loc$ at every
+feasible length. Dependence on $S$ is essential for variable $m$.
+For example, with all weights one, splitting each term of any fixed
+exact formula into $B^j$ equal parts divides the objective by $B^j$.
+The two adjacent weights stay unchanged.
+
+\subsection{Grids with a fixed correction budget}
+Our second construction addresses the denominator directly. Here $k$
+is any prescribed integer in $[1,\fl{n/2}]$, independent of $k_B$.
+Use $n$ main terms and $k$ corrections, each correction of norm
+$O(q^{-2})$, with $q$ a positive integer. Constants can depend on $n,k$
+and any fixed norm bounds. Put
+\[
+                    d=\max\left\{2,\ceil{\frac{n-1}{k}}\right\}.
+\]
+\begin{theorem}\label{grid}
+For an exact rational decomposition as above, any grid denominator
+satisfies
+\begin{equation}\label{bounds}
+              D\gg \max\{q^2,q^{(n-1)/k}\}.
+\end{equation}
+There are rational formulas with $D\ll q^d$ and every main term of norm
+$O(q^{n-1})$. For $k=\fl{n/2}$ and all sufficiently large powers of
+two $q$, the particular denominator $D=q^2$ works.
+\end{theorem}
+These exponents agree if $k\mid n-1$ or $(n-1)/k\le2$.
+Proposition~\ref{normalized} gives the rounded exponent in two more
+restricted settings. We leave the general nonintegral gap open.
+
+For approximations alone, let $D(h)$ be the least positive grid
+denominator for an $n$-term formula of residual at most $h$. The
+residual has entries on the same grid, and exactness is impossible at
+length $n$. Thus $D(h)\ge h^{-1}$. The binary case of
+Theorem~\ref{grid}, dropping all corrections and taking a power of two
+$q\asymp_n h^{-1/2}$ with a sufficiently large constant, gives
+\[
+             D(h)\asymp_n h^{-1}
+\]
+even with binary grids and term norms $O_n(h^{-\rho})$. This answers
+a different question from the exact length over $\loc$.
+
+\section{Real growth and the finite-field obstruction}
+
+\begin{lemma}[Real projector estimate {\cite[Proposition~5]{liu}}]\label{liu}
+If $n$ real terms sum to $(A,F)$ and $\norm{(A-I,F-J)}\le h$
+for sufficiently small $h>0$, then $X=FA^{-1}$ has $n$ distinct real
+eigenvalues of size $O_n(\sqrt h)$. Every term has norm
+$\gg_n h^{-\rho}$. No exact real formula has length $n$.
+\end{lemma}
+\begin{proof}
+The invertibility of $A$ forces all first weights to be nonzero and both
+factor matrices to be invertible. Absorb the first weights to write
+$A=UV^{\mathsf T}$, $F=U\operatorname{diag}(\lambda_i)V^{\mathsf T}$.
+Then $X=J+O(h)$ is real diagonalizable. The determinant of the columns
+$X^j e_0$, $0\le j<n$, tends to one. Hence $X$ is cyclic, and its
+eigenvalues are distinct. Since $\tr(J^2)=0$ and the eigenvalues are
+real, $\sum_i\lambda_i^2=\tr(X^2)=O(h)$. The first slice of term $i$ is
+\[
+       P_i A=\frac{\prod_{j\ne i}(X-\lambda_j I)}
+                         {\prod_{j\ne i}(\lambda_i-\lambda_j)}A .
+\]
+The matrix numerator times $A$ tends to $J^{n-1}\ne0$, and the
+denominator is $O(h^\rho)$. For exact equality $X$ would be the
+nondiagonalizable matrix $J$.
+\end{proof}
+
+\begin{lemma}\label{clear}
+Every simple term whose entries lie on a grid of denominator $D$ has,
+after multiplication by $D$, a factorization over the integers.
+\end{lemma}
+\begin{proof}
+Discard the zero case. In one mode take the primitive integral generator
+of the line of a nonzero integer fiber of the cleared tensor.
+An integral linear functional taking value one on this generator exists
+by B\'ezout. Applying it to every parallel fiber extracts an integral
+array for the remaining modes. Repeat in the next mode. The product
+of the largest absolute factor coordinates equals the largest absolute
+entry. Each nonzero integer factor therefore has maximum coordinate at
+most that entry bound.
+\end{proof}
+
+\begin{lemma}\label{count}
+If $m$ simple terms on a grid of denominator $D$ sum to $T$ and a
+prime $p$ does not divide $D$, then $(p+1)n-1\le pm$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{clear}, multiply by $D$ and reduce modulo $p$.
+At each $x\in\F_p$ consider $D(xI+J)$, and at infinity take $DI$.
+Their ranks sum to $(p+1)n-1$. A nonzero coefficient pair contributes
+a matrix of rank at most one at precisely $p$ possible parameters,
+vanishing at the unique zero of the associated linear form.
+A zero pair contributes nothing. Summing the rank inequalities gives
+the claim.
+\end{proof}
+Every finite family over $\loc$ admits a common denominator $B^s$.
+With $p$ the least missing prime, Lemma~\ref{count} proves the lower
+bound in Theorem~\ref{main}.
+
+\section{A construction at minimum length}\label{construct}
+
+\subsection{The two-dimensional case}
+When $n=2$ we need only one correction. Put $t=q\bmod 2$ and take
+\[
+       x=\frac{t+qB}{2q^2},\qquad y=\frac{t-qB}{2q^2},\qquad
+       V=\begin{pmatrix}0&-xy\\1&x+y\end{pmatrix}.
+\]
+The numerators are even, $x-y=B/q$ is a unit in $\loc$, and
+$|xy|+|x+y|\ll_B q^{-2}$. The spectral projectors
+$P_x=(V-yI)/(x-y)$ and $P_y=I-P_x$ have entries in $\loc$ and norm
+$O_B(q)$. The terms $(P_x,xP_x)$ and $(P_y,yP_y)$ sum to $(I,V)$.
+The remaining term $(0,J-V)$ is supported on the last column. All
+coefficients have bit length $O_B(L+1)$ after clearing a suitable
+power of $B$.
+
+\subsection{Nodes for the reciprocal construction}
+Suppose henceforth $N=n-1\ge2$. We construct an $N$ by $N$ matrix
+with large integer eigenvalues $x_i$ and use its projectors with slopes
+$1/x_i$. Only the complete pairs of slices have to be in $\loc$.
+The reciprocal slopes need not themselves belong to this ring.
+
+Let $\theta$ be the zero in $(-1,0)$ of the derivative of
+$f(t)=\prod_{j=0}^{N-1}(t+j)$. Rolle's theorem gives exactly one zero
+in each consecutive gap, since the derivative has degree $N-1$. Put
+\[
+ x_i=\fl{q\theta}+iq\quad(0\le i<N),\qquad
+ \prod_{i=0}^{N-1}(z-x_i)=z^N-a_1z^{N-1}-\cdots-a_N.
+\]
+For sufficiently large $q$ all $|x_i|\asymp_n q$, $|a_N|\asymp_n q^N$
+and $|a_r|\ll_n q^r$. The important improvement is
+\begin{equation}\label{balance}
+                    |a_{N-1}|\ll_n q^{N-2}.
+\end{equation}
+Indeed up to sign the coefficient is
+$q^{N-1} f'(\fl{q\theta}/q)$. The argument is within $1/q$ of
+$\theta$ and $f''$ is bounded there. Computing $\fl{q\theta}$ requires
+only integer comparisons, using the sign of the derivative of
+$\prod_i(t+iq)$ on $(-q,0)$.
+
+\subsection{Clearing the cross-block denominators}
+Partition the nodes in order into blocks of size $p$, the last
+possibly shorter. A block of size $s$ with monic polynomial
+$z^s-c_1z^{s-1}-\cdots-c_s$ receives the companion matrix with first
+column $(c_1,\ldots,c_s)^{\mathsf T}$ and column $j$ equal to
+$e_{j-1}$ for $1\le j<s$. The resulting matrix $K$ is block upper
+triangular. The only entries outside these blocks are
+\[
+       K_{j-1,j}=\mu\qquad(j=p,2p,\ldots<N).
+\]
+Put $M=(N-1)!$ and take $H$ to be the least power of $B$ at least $M$.
+Choose $\mu$ as a nearest multiple of $M/(Hq^{N+1}B^E)$ to one. Thus
+\begin{equation}\label{mu}
+ \mu=\frac{d_0 M}{Hq^{N+1}B^E},\qquad
+ \delta=|\mu-1|\le q^{-N-1}B^{-E},\qquad d_0\in\Z .
+\end{equation}
+The diagonal blocks determine the characteristic polynomial, so the
+spectrum remains simple for all $\mu$.
+
+\begin{lemma}\label{integral}
+Every spectral projector of $K$ has entries in $\loc$.
+\end{lemma}
+\begin{proof}
+For node $x_i$ the projector is
+\[
+   \frac{\prod_{t\ne i}(K-x_t I)}{\Delta_i},\qquad
+   \Delta_i=(-1)^{N-1-i}q^{N-1}i!(N-1-i)!.
+\]
+On any diagonal block this polynomial evaluates to the projector for
+the internal node $x_i$, or to zero if the node lies elsewhere.
+For two nodes in the same block their gap is $q$ times a signed integer
+of absolute value less than $p$. Every prime divisor of this integer
+divides $B$ by the choice of $p$. Thus local interpolation is over
+$\loc$. In an off-diagonal block every contributing product of entries
+of the numerator uses at least one link. All such products are therefore
+in $\mu\loc$, and
+\[
+       \frac{\mu}{\Delta_i}
+       =\frac{(-1)^{N-1-i} d_0 \binom{N-1}{i}}{H q^{2N}B^E}\in\loc .
+\]
+This proves the assertion on all blocks.
+\end{proof}
+
+\subsection{A triangular change of basis}
+Write $\nu_j=K_{j-1,j}$ for $1\le j<N$. Define $W$ by its columns
+\begin{equation}\label{columns}
+       w_{N-1}=e_{N-1},\qquad
+       w_{j-1}=Kw_j+(1-\nu_j)e_{j-1}\qquad(j=N-1,\ldots,1).
+\end{equation}
+Since $K$ has at most one superdiagonal, induction gives
+$w_j=e_j+\sum_{i>j}w_{ij}e_i$. In particular $W$ is lower unit
+triangular over $\loc$ and its inverse is a finite polynomial in $W-I$.
+Let $V=W^{-1}KW$. Its projectors $P_i$ have entries in $\loc$ by
+Lemma~\ref{integral}, and
+\begin{equation}\label{middle}
+           Ve_j=e_{j-1}+(\nu_j-1) W^{-1}e_{j-1}\qquad(j>0).
+\end{equation}
+
+\begin{lemma}\label{scaled}
+Uniformly in $E$, $\norm{P_i}\ll_n q^{N-1}$,
+$V_{r-1,0}=a_r+O_n(\delta q^r)$ for $1\le r\le N$, and
+$\norm{W^{-1}}\ll_n q^{N-1}$.
+\end{lemma}
+\begin{proof}
+Let $S_0=\operatorname{diag}(1,q,\ldots,q^{N-1})$,
+$K'=q^{-1}S_0^{-1}KS_0$ and $W'=S_0^{-1}WS_0$.
+The coefficients $c_r$ in each block are $O_n(q^r)$.
+It follows that $K'$ is bounded and uniformly Lipschitz in $\mu$
+near one. The columns of $W'$ satisfy \eqref{columns} with $K'$ in
+place of $K$, so the same two bounds hold for $W'$ and its polynomial
+inverse. Hence $V'=q^{-1}S_0^{-1}VS_0$ has both bounds too.
+For $\mu=1$, \eqref{middle} and the characteristic polynomial make
+$V$ the full companion with first column $(a_r)_{r=1}^N$. Undoing
+the scaling gives the claimed first-column errors. The spectral
+projectors of $V'$ are bounded by the interpolation formula, since its
+nodes $x_i/q$ are bounded and their gaps have magnitude at least one.
+Conjugating back costs at most $q^{N-1}$, both for these projectors
+and for $(W')^{-1}$.
+\end{proof}
+
+\subsection{Closing the endpoints}
+For an $N$ by $N$ matrix $Y$ let $\iota(Y)$ place it in rows
+$1,\ldots,N$ and columns $0,\ldots,N-1$ of an otherwise zero $n$ by
+$n$ matrix. The $N$ simple terms
+\[
+            \bigl(x_i\iota(P_i),\,\iota(P_i)\bigr)
+\]
+sum to $(\iota(V),J)$, since $\iota(I_N)=J$.
+Each has norm $O_n(q^N)$. It remains to represent the first-slice
+defect $I-\iota(V)$. By \eqref{middle}, each column $0<j<N$ vanishes
+unless $j$ is a cut. At a cut its norm is at most
+$O_n(\delta q^{N-1})=O_n(q^{-2}B^{-E})$. Use one simple term per cut.
+
+The two endpoint columns are $c=e_0-\iota(V)e_0$ and $e_N$.
+By \eqref{balance} and Lemma~\ref{scaled},
+\[
+              |c_N|\asymp_n q^N,\qquad
+              \max_{i<N}|c_i|\ll_n q^{N-2}.
+\]
+Let $A_0$ be the least power of $B$ at least $q^2\max_i|c_i|$,
+and let $\lambda$ be a nearest multiple of $1/A_0$ to $1/c_N$.
+Add the main term and the endpoint correction
+\[
+ \bigl(c(e_0+\lambda e_N)^{\mathsf T},0\bigr),\qquad
+ \bigl((e_N-\lambda c)e_N^{\mathsf T},0\bigr).
+\]
+The last coordinate of $e_N-\lambda c$ is $O(q^{-2})$ by rounding.
+Every other coordinate is $O_n(q^{-2})$ by the ratio bound above.
+This gives $N+1=n$ main terms, one ordinary correction and
+$\ceil{N/p}-1$ smaller corrections.
+
+\subsection{Height and small scales}
+For fixed $n,B$, the nodes, link and rounded endpoint multiplier have
+numerator and denominator bit lengths $O_{n,B}(L+E+1)$. Indeed the
+link follows directly from \eqref{mu}, $c$ is computed from the nodes
+and link by a bounded number of field operations, and
+$A_0\ll_{n,B} q^{N+2}$. Each complete entry uses a bounded number
+of further rational operations on such data, which preserves this order
+of bit length. All the entries belong to $\loc$. If the reduced
+denominator $d$ of an entry has all its prime factors in $B$, then
+$d\mid B^{\lceil\log_2 d\rceil}$. This argument covers composite radices
+as well. Enlarge the exponent to $C(L+E+1)$ and use
+Lemma~\ref{clear}. For the finitely many smaller $L$, perform the
+construction at a fixed sufficiently large scale, keeping $E$
+unchanged. Increasing the constant in \eqref{scale} suffices.
+This completes the proof of Theorem~\ref{main}.
+
+\section{The uniform law for weighted slots}
+\begin{proof}[Proof of Theorem~\ref{weight}]
+For any exact real formula put $t=\max_i\norm{U_i}/w_i$. Omitting
+all terms after the first $n$ leaves residual at most $tS$. If $tS$
+is bounded below by a sufficiently small positive constant, we have
+$t\gg_n 1/S$. In the other case Lemma~\ref{liu} applied to term $n$
+gives
+\[
+                t w_n\gg_n (tS)^{-\rho}.
+\]
+Together these inequalities give the stated lower estimate.
+
+For the upper estimate we first describe how to share a term $U$
+among slots of total weight $W$. Choose the smallest power $P$ of
+$B$ at least $W$. Round each $P w_i/W$ down to an integer, then
+add one to as many of these integers as needed to make the sum $P$.
+The resulting integers $c_i$ satisfy
+\[
+        \sum_i c_i/P=1,\qquad 0<c_i/P\le 2w_i/W,
+\]
+because $P w_i/W\ge1$. Thus the terms $(c_i/P)U$ are over the same
+ring, with weighted norm at most $2\norm{U}/W$.
+
+Put $g=g_B$, $k=k_B$. Suppose first that $S\le2g w_n$. Choose $L\ge1$
+and $E\ge0$ minimal subject to
+\[
+       q^{n+1}\ge w_n/S,\qquad B^E\ge S,\qquad q=B^L .
+\]
+Use Theorem~\ref{main} for the first $n$ slots and the $k-1$ smallest
+slots, the latter receiving the smaller corrections. Among the tail
+slots the remaining weight is at least $S/k$. Indeed if there are
+$r\ge k$ tail slots, deleting the $k-1$ smallest leaves at least
+$(r-k+1)S/r$. Share the endpoint correction among these remaining slots.
+The resulting objective satisfies
+\[
+          t\ll_{n,B}
+          \max\bigl\{q^{n-1}/w_n,\;q^{-2}/S\bigr\}.
+\]
+If $S\le w_n$, the choice $q\asymp_B(w_n/S)^{1/(n+1)}$ gives the
+second expression in the minimum of Theorem~\ref{weight}. Otherwise
+$q=B$ and $1/w_n\le2g/S$, giving the first expression within constants.
+
+Finally suppose $S>2g w_n$. Each tail weight is less than $S/(2g)$.
+Take successive tail slots until their combined weight reaches $S/(2g)$,
+and do this $g-1$ times. Each group consumes less than $S/g$, so the
+remaining slots form an adequate last group. Share each term of a fixed
+exact $g$-term formula among one of these groups, leaving the first
+$n$ slots zero. This gives $t\ll_{n,B}1/S$.
+
+In every case $S\le m w_n$. Each sharing denominator is a power of
+$B$ at most $B S$, so all divide one common power with exponent
+$O_B(1+b_n+\log m)$. The same bound applies to $L+E+1$.
+The cleared factors have the asserted bit bound by Lemma~\ref{clear}
+and the bounds on the actual terms before sharing. In particular,
+large values of $b_1,\ldots,b_{n-1}$ impose no additional storage cost
+on this construction.
+\end{proof}
+
+\section{The grid cost of correction products}
+
+\subsection{Two lower bounds}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{grid}]
+Some correction is nonzero by Lemma~\ref{liu}. Its norm is at least
+$1/D$ and at most $C q^{-2}$. This proves the first bound.
+For the second let $(A,F)$ denote the sum of the $n$ main terms.
+For large $q$ we have $A=I+O(q^{-2})$, $F=J+O(q^{-2})$.
+By Lemma~\ref{liu} the roots of
+\[
+          G(z)=\det(zA-F)=(\det A)\prod_{i=1}^n(z-\lambda_i)
+\]
+are distinct and $O(1/q)$. At least one of the constant and linear
+coefficients is nonzero, and both are $O(q^{-(n-1)})$.
+
+Expand the determinant by columns from $zI-J$ and the $k$ correction
+pencils. In any selection using the same correction twice, two columns
+are multiples of its fixed output vector, so the summand vanishes.
+Thus every coefficient of $G$ lies in $D^{-k}\Z$. Comparison with the
+nonzero coefficient yields $D^k\gg q^{n-1}$. For bounded $q$ enlarge
+the constants.
+\end{proof}
+
+\begin{proposition}\label{normalized}
+Assume the first slice of the $n$ main terms sums to $I$, the
+$k\ge1$ corrections have zero first slice, and at most one main slope
+is zero. Put $d_0=\ceil{(n-1)/k}$.
+If the slopes are $\lambda_i=z_i/q$ for integers $|z_i|\le M$, then
+\[
+                    q^{d_0}\mid (M!)^{d_0}D.
+\]
+For arbitrary dyadic slopes of size at most $C/q$, one still has
+$D\gg_{n,k,C}q^{d_0}$. These conclusions require no size bound on
+the corrections.
+\end{proposition}
+\begin{proof}
+Write the main terms as $(P_i,\lambda_i P_i)$. Since the $n$ first
+slices are rank one and sum to $I$, they have the form
+$P_i=Ue_i e_i^{\mathsf T} U^{-1}$, with indices adjusted to the
+coordinate convention. Thus $P_iP_j=0$ for $i\ne j$ and $P_i^2=P_i$.
+For $F=\sum_i\lambda_i P_i$ one has $\rk(F-J)\le k$. Put
+$\ell=d_0-1$. Telescoping gives
+$\rk(F^\ell-J^\ell)\le k\ell\le n-2$. Over $\Q$ choose a nonzero
+vector in its kernel, also in the kernel of the possible zero-slope
+projector. The extra condition has codimension at most one.
+Scale the vector to a primitive $v\in\Z^n$. Then
+\begin{equation}\label{primitive}
+    Dv=\sum_{\lambda_i\ne0}
+      \lambda_i^{-d_0}\,(D\lambda_iP_i)J^\ell v .
+\end{equation}
+Indeed $P_iJ^\ell v=P_iF^\ell v=\lambda_i^\ell P_i v$.
+The parenthesized matrices have integral entries. In the first case
+multiplication by $(M!)^{d_0}$ makes each summand divisible by
+$q^{d_0}$. Primitivity gives the claimed divisibility for $D$.
+In the second case each nonzero reduced slope has power-of-two
+denominator at least $q/C$. For $q>C$ its numerator is odd, so each
+term on the right of \eqref{primitive} has coordinatewise $2$-adic
+valuation at least $d_0\log_2(q/C)$. At least one coordinate of
+$v$ is odd. Hence $D\ge(q/C)^{d_0}$, and bounded $q$ is harmless.
+\end{proof}
+
+\subsection{Rational grids from balanced block sizes}
+Split $n-1$ as evenly as possible into $k$ positive integers and append
+a terminal block of size one. If $n=2k$, instead take $k$ blocks of
+size two without the terminal block. In all cases there are $k$
+nonsingletons of size between two and $d$. Give each nonsingleton a
+set of nonzero integer roots of sum zero, distinct across all blocks.
+One can use pairs $\pm r$ and, for odd size, one triple $a,b,-a-b$,
+choosing the next magnitudes beyond all previous ones.
+The singleton, if present, has root zero.
+
+Form $K$ from $J$ by putting the negative coefficients of each monic
+block polynomial, in ascending powers below its leading term, in the
+last column of that block within its rows. Retain all interblock
+subdiagonal ones. The resulting block lower triangular matrix has these
+distinct eigenvalues. Write $P_a$ for its spectral projectors,
+$H=\operatorname{diag}(1,q,\ldots,q^{n-1})$ and $X=q^{-1}HKH^{-1}$.
+Use the $n$ main terms
+\begin{equation}\label{forward}
+             (H P_a H^{-1},\;(a/q)H P_a H^{-1})
+\end{equation}
+which sum to $(I,X)$. Their norms are $O_n(q^{n-1})$. All subdiagonal
+entries of $X$ equal one. Each block has trace zero, so every added
+entry of $X$ is $O_n(q^{-2})$. The $k$ affected columns of $J-X$
+give the correction terms in the second slice.
+
+Let $M$ clear the fixed rational projectors. Each $P_a$ is block
+lower triangular, so $(P_a)_{ij}=0$ when $j>i+d-1$. The powers
+of $q$ in either slice of \eqref{forward} are at least $-d$, and
+$Mq^d$ clears all main entries. By subtraction it also clears the
+column corrections. This proves the rational upper bound.
+
+For comparison consider a single companion block of even size $n$
+with distinct symmetric nonzero integer roots. The top right entry of
+each unscaled projector is nonzero. Indeed the projector in the basis
+$1,z,\ldots,z^{n-1}$ sends $z^{n-1}$ to $a^{n-1}$ times the Lagrange
+basis polynomial for $a$, whose constant coefficient is nonzero.
+Thus a second-slice entry in \eqref{forward} is a nonzero rational
+constant times $q^{-n}$. The least grid denominator for this particular
+choice is of order $q^n$.
+
+\section{Binary grids and the effect of local divisors}\label{binary}
+Take $k=\fl{n/2}$, use pairs with roots $\pm 2^j$ for $j=1,\ldots,k$,
+and append a singleton zero when $n$ is odd. Use the same $K,P_a,M$
+as above, but change the diagonal scaling. Number blocks from zero.
+If there are $b$ blocks, choose positive integer links
+$m_0,\ldots,m_{b-2}$ and put
+\[
+        H_{ii}=q^{\epsilon_i}\prod_{t<\fl{i/2}}m_t,\qquad
+        \epsilon_i=i\bmod 2.
+\]
+For now take every link to be a nearest positive multiple of $M$ to $q^2$.
+Again $X=q^{-1}HKH^{-1}$ and use \eqref{forward}.
+Within a pair with positive root $r$ the modified block of $X$ is
+\[
+            \begin{pmatrix}0&r^2/q^2\\1&0\end{pmatrix}.
+\]
+The subdiagonal entry between consecutive blocks is $m_t/q^2$.
+Consequently $J-X$ is still supported on the $k$ last columns of
+pairs and has norm $O_n(q^{-2})$. Also $H_{ii}\asymp_n q^i$ for large
+$q$, so the main norm bound persists.
+
+For a nonzero entry strictly below the diagonal blocks, the ratio
+$H_{ii}/H_{jj}$ contains a link divisible by $M$ and a power of $q$ of
+exponent at least $-1$. Thus $q^2$ clears both slices there.
+Within a pair the nonzero projector blocks are
+\[
+              \frac12\begin{pmatrix}1&\pm r\\\pm1/r&1\end{pmatrix}.
+\]
+Their scaled first-slice entries are $1/2,\ \pm r/(2q),\
+\pm q/(2r),\ 1/2$. Multiplying by $a/q$ for the second slice does
+not prevent $q^2$ from clearing each entry for a power of two
+$q\ge 2^k$. Here $r$ is even and divides $q$. A singleton contributes
+only a diagonal $1$ or $0$ in the first slice and zero in the second.
+Subtraction clears the corrections. This proves Theorem~\ref{grid}.
+
+\subsection{Reducing the link displacements}
+Using the same modulus $M$ everywhere can give unnecessarily large
+errors at finite scales. We give a refinement with a monotonicity
+guarantee. For $s<r$ let $d_{sr}$ be the least common multiple of the
+reduced denominators of
+\[
+ q^{2+\epsilon_i-\epsilon_j}(P_a)_{ij},\qquad
+ a q^{1+\epsilon_i-\epsilon_j}(P_a)_{ij}
+\]
+over all $a$ and all $i,j$ in blocks $r,s$, respectively.
+Each $d_{sr}$ divides $M$. The exact conditions on off-block entries
+for the grid $q^2$ are
+\begin{equation}\label{interval}
+                  d_{sr}\mid\prod_{t=s}^{r-1}m_t
+                  \qquad(0\le s<r<b).
+\end{equation}
+Indeed the product on the right is precisely the factor left out of
+the two displayed expressions.
+
+Start with moduli $h_t=1$. Process intervals in increasing order of
+length, breaking ties by the left endpoint. On $[s,r)$ pick the first
+index $j$ with smallest $h_j$ there and multiply $h_j$ by
+\[
+      \frac{d_{sr}}{\gcd(d_{sr},\prod_{t=s}^{r-1}h_t)}.
+\]
+Finally take $m_t$ to be a nearest positive multiple of $h_t$ to $q^2$.
+
+\begin{proposition}\label{refine}
+The local rule clears the grid $q^2$ and never increases the Frobenius
+norm of the residual of the main formula relative to the common
+modulus rule.
+\end{proposition}
+\begin{proof}
+Each update enforces the current divisibility in \eqref{interval} on
+the moduli, preserving all earlier ones. The new $h_j$ divides
+$\operatorname{lcm}(h_j^{\rm old},d_{sr})$, since $h_j^{\rm old}$
+divides the interval product. Inductively every modulus divides $M$.
+Thus the common rule's link is always an admissible alternative in the
+local rounding step. Each $|m_t-q^2|$ can only decrease. The claim
+follows from the exact identity
+\[
+       q^4\norm{J-X}^2
+          =\sum_{j=1}^k 2^{4j}+\sum_{t=0}^{b-2}(m_t-q^2)^2 .
+\]
+\end{proof}
+The proof gives $|m_t-q^2|\le M$, enough for the same asymptotic
+estimates. It guarantees neither a smaller least denominator nor
+smaller main-term norms. No optimality of the greedy choices is used.
+
+\subsection{An exact comparison}
+For $n=8$, $q=2^{16}$ the common modulus is $371589120$.
+The three adjacent requirements are $6,6,6$, the length-two
+requirements are $360,1440$, and the length-three requirement is
+$362880$. The algorithm yields $(60,240,126)$, so the link offsets
+from $2^{32}$ are $(-16,-16,-4)$. Both main formulas have least
+denominator $2^{31}$ after including the corrections. The normalized
+squared residual $q^4\norm{J-X}^2$ changes from
+$80\,788\,540\,996\,260\,112$ to $70\,432$. This comparison fixes
+the nodes, the term count and the scale. It measures the effect of the
+two rounding rules on this formula alone.
+
+\section{Implementation and limitations}\label{tests}
+The accompanying programs use integer and rational arithmetic.
+For the reciprocal construction the matrix $V$ has one superdiagonal,
+with entries $\nu_j\ne0$. A right eigenvector $r$ for $x$ can be
+computed from $r_0=1$ and
+\[
+        r_{i+1}=
+        \frac{xr_i-\sum_{j\le i}V_{ij}r_j}{\nu_{i+1}}.
+\]
+Starting with $\ell_{N-1}=1$, solve the transposed equations backwards
+for the left eigenvector $\ell$. The endpoint equations are checked
+separately. The projector is $r\ell^{\mathsf T}/(\ell^{\mathsf T}r)$
+by simplicity. This uses $O(N^2)$ field operations per projector after
+forming $V$. The arithmetic cost in bits depends on the heights.
+
+For each computed formula a separate check finds the least common
+denominator from the complete entries, extracts integer factors as in
+Lemma~\ref{clear}, and reconstructs every entry of both slices by
+integer summation. The same factors give the squared term norms.
+Table~\ref{sample} reports a sample from the minimum-length construction.
+Here $L=6$, $E=12$, $D$ is the least grid denominator of the computed
+formula, and
+\[
+      A=\max_{i\le n}\norm{U_i}^2/q^{2n-2},\qquad
+      C=q^4\norm{U_{n+1}}^2 .
+\]
+The displayed normalized norms are rounded after exact evaluation.
+Times are medians of three local runs with Python 3.7.9, including
+integer replay. They describe the reference implementation only.
+
+\begin{table}[ht]
+\centering
+\caption{Size of the computed witnesses at minimum length.}\label{sample}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $B$ & $g_B$ & bits of $D$ & $A$ & $C$ & ms\\
+\midrule
+5 & 2 & 7 & 168 & $8.76$ & $54.1$ & 8.8\\
+5 & 6 & 6 & 94  & $8.94$ & $123.8$ & 11.2\\
+8 & 2 & 11 & 651 & $6.89\cdot10^7$ & $60.6$ & 40.6\\
+8 & 3 & 12 & 1311 & $7.00\cdot10^7$ & $51.7$ & 54.8\\
+8 & 6 & 10 & 928 & $7.01\cdot10^7$ & $81.2$ & 33.6\\
+11 & 2 & 15 & 1708 & $1.35\cdot10^{16}$ & $65.5$ & 237.2\\
+11 & 3 & 16 & 2820 & $1.36\cdot10^{16}$ & $182.7$ & 430.5\\
+11 & 6 & 13 & 1245 & $1.37\cdot10^{16}$ & $63.5$ & 200.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dependence on dimension can be substantial. Already for $n=11$
+some denominators occupy thousands of bits, and the constants in the
+real norm estimate are large. Using the unperturbed links is not a
+general remedy. For $n=5$, $q=16$, $B=2$, the critical-point nodes
+give an entry with reduced denominator divisible by three in the first
+projector when $\mu=1$. Likewise a binary grid cannot be inferred
+from symmetric integer roots alone. For the single pair $\pm3$ at
+$q=8$ the first-slice lower-left entry has magnitude $4/3$.
+
+The exact tests cover reconstruction, the two weight regimes, selected
+adversarial inputs and agreement of the eigenvector and interpolation
+formulas. They provide finite checks of the implementations. The bounds
+in growing scale use the arguments above. In particular, it remains
+open here whether one can attain the best grid size and the minimum
+radix length simultaneously in general. The objective in
+Theorem~\ref{weight} does not charge for storing the coefficients or
+rounding the linear maps.
+
+\begin{thebibliography}{9}
+\bibitem{codes}
+J.~von zur Gathen,
+\emph{Maximal bilinear complexity and codes},
+Linear Algebra Appl. \textbf{144} (1991), 49--61.
+\href{https://doi.org/10.1016/0024-3795(91)90060-A}{doi:10.1016/0024-3795(91)90060-A}.
+\bibitem{jaja}
+J.~J\'aJ\'a,
+\emph{Optimal evaluation of pairs of bilinear forms},
+SIAM J. Comput. \textbf{8} (1979).
+\href{https://doi.org/10.1137/0208037}{doi:10.1137/0208037}.
+\bibitem{liu}
+M.~Liu,
+\emph{Precision Complexity of Algebraic Computation: From Border Rank to
+Quantization and Dropout}, December 14, 2026.
+\href{https://arxiv.org/abs/2612.21447v1}{arXiv:2612.21447v1}.
+\end{thebibliography}
+\end{document}
+

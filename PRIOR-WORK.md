@@ -1481,6 +1481,56 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### rigid trominoes isolation
+**Screened** · 2026-12-27 · [Result](results/rigid-trominoes/README.md#isolation)
+
+The 25 Holes Challenge supplies the tray model. The written proof and exhaustive computation connect axial blocking with local isolation in this tray, using a sufficient endpoint contact criterion. See [the source](https://gamepuzzles.com/25holes.htm) and [the paper](results/rigid-trominoes/paper.pdf).
+
+### rigid trominoes fifty
+**Screened** · 2026-12-27 · [Result](results/rigid-trominoes/README.md#fifty)
+
+The 25 Holes Challenge supplies the tray model. The written proof and exhaustive computation connect axial blocking with local isolation in this tray, using a sufficient endpoint contact criterion. See [the source](https://gamepuzzles.com/25holes.htm) and [the paper](results/rigid-trominoes/paper.pdf).
+
+### rigid trominoes census
+**Screened** · 2026-12-27 · [Result](results/rigid-trominoes/README.md)
+
+The 25 Holes Challenge supplies the tray model. The written proof and exhaustive computation connect axial blocking with local isolation in this tray, using a sufficient endpoint contact criterion. See [the source](https://gamepuzzles.com/25holes.htm) and [the paper](results/rigid-trominoes/paper.pdf).
+
+### two tap grid tail weight
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md#tail-weight)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
+### two tap grid rational grid
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md#rational-grid)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
+### two tap grid normalized grid
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md#normalized-grid)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
+### two tap grid local rank
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md#local-rank)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
+### two tap grid correction lower
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md#correction-lower)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
+### two tap grid binary grid
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md#binary-grid)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
+### two tap grid unequal corrections
+**Screened** · 2026-12-27 · [Result](results/two-tap-grid/README.md)
+
+Liu studies the related real approximation problem. This paper studies exact radix-ring length, denominator growth and weighted term norms. See [the source](https://arxiv.org/abs/2612.21447v1) and [the paper](results/two-tap-grid/paper.pdf).
+
 ### Wicketed Ferrers bijection
 **Screened** · 2026-12-27 · [Result](results/wicketed-ferrers/README.md)
 
