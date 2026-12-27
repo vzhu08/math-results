@@ -1,8 +1,12 @@
 # Checking the results
 
+## Placing competing wire networks in arithmetic tensor geometry
+
+The [two-hub criterion](results/wire-placement/two-hubs/README.md) and the [conditional finite entropy implication](results/wire-placement/entropy-floor/README.md) have exact Lean checks. See the [paper](results/wire-placement/paper.pdf) for the written terminal-flow dual, sharp planar gaps and arithmetic application.
+
 ## Three-universal transversals for Suzuki groups
 
-The [written proof](results/suzuki-transversals/paper.pdf) gives the uniform result. The [finite checks](results/suzuki-transversals/check.py) test the coordinate model and graph identities at q = 8 and 32. See the [result page](results/suzuki-transversals/README.md) for scope.
+The [Lean package](results/suzuki-transversals/lean/README.md) verifies the explicit-action theorem. The [written paper](results/suzuki-transversals/paper.pdf) identifies the standard action and gives the prescribed-point strengthening. The [finite checks](results/suzuki-transversals/check.py) test the coordinate model and graph identities at q = 8 and 32. See the [result page](results/suzuki-transversals/README.md) for scope.
 
 ## Minimum spanning tree costs under connectivity conditioning
 
@@ -10,7 +14,7 @@ The [Lean check](results/rwg-mst/lean/README.md) records the exact scope of RwgM
 
 ## Sharp first-order error growth for recursive matrix multiplication
 
-The [Lean check](results/dyadic-roundoff/lean/README.md) records the exact scope of DyadicRoundoff.sharp_recursion. See the [paper](results/dyadic-roundoff/paper.pdf) and [result page](results/dyadic-roundoff/README.md) for the whole written argument.
+The [initial Lean check](results/dyadic-roundoff/lean/README.md) verifies DyadicRoundoff.sharp_recursion. The [weighted recursion check](results/dyadic-roundoff/weighted/README.md) verifies the stronger conditional result. See the [paper](results/dyadic-roundoff/paper.pdf) and [result page](results/dyadic-roundoff/README.md) for the whole written argument.
 
 ## An improved one-sided error bound for the randomized cross-validation classifier
 

@@ -14,6 +14,6 @@ The bound treats stationary recursion to scalar leaves, fixed linear circuits an
 
 ## Verification
 
-The pinned Lean Comparator verifies the conditional recursion, given the one-level Hilbert-space estimate, a scalar equality witness, and the specified base case and recurrence. The numerical DPS certificate, gate-error derivation and first-order exponent remain written. See the [checked declaration](lean/README.md).
+The pinned Lean Comparator verifies the conditional recursion, given the one-level Hilbert-space estimate, a scalar equality witness, and the specified base case and recurrence. The numerical DPS certificate, gate-error derivation and first-order exponent remain written. See the [checked declaration](lean/README.md). A [second checked declaration](weighted/README.md) derives the one-level Hilbert estimate from weighted scalar quadratic bounds and proves the conditional all-depth bound and leaf-only equality.
 
 The [exact certificate](certificate.py) checks 4,096 coefficient identities and all 16 one-level output bounds from the [coefficient data](dps.txt). The [benchmark](benchmark.py) checks selected rational witnesses and a dyadic denominator example. Vincent Zhu directed the research. OpenAI Codex developed the arguments, implemented the checks, drafted the manuscript and formalized the conditional recursion. A separate Codex session reviewed the written argument.

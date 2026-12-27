@@ -6,6 +6,14 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Placing competing wire networks in arithmetic tensor geometry](results/wire-placement/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Strict two-hub criterion](results/wire-placement/README.md#strict-two-hub-criterion) | [Lean](results/wire-placement/two-hubs/README.md) checks the arbitrary-site equivalence. | [Believed novel](PRIOR-WORK.md#strict-two-hub-savings-for-arbitrary-terminal-sites) |
+| [Sharp planar three-wire gaps](results/wire-placement/README.md#sharp-planar-three-wire-gaps) | [Written](results/wire-placement/paper.pdf) · [Exact examples](results/wire-placement/check_examples.py) | [Believed novel](PRIOR-WORK.md#sharp-planar-gaps-for-three-wires) |
+| [Conditional finite error floor](results/wire-placement/README.md#conditional-finite-error-floor) | [Lean](results/wire-placement/entropy-floor/README.md) checks the conditional entropy implication. The arithmetic application is written. | [Known in part](PRIOR-WORK.md#conditional-finite-entropy-floor-for-wire-placement) |
+
 ## [Minimum spanning tree costs under connectivity conditioning](results/rwg-mst/README.md)
 
 | Result | Evidence | Novelty |

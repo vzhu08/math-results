@@ -1244,6 +1244,30 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Terminal-flow duality for competing wire networks
+
+**Screened** · 2026-12-27 · [Result](results/wire-placement/README.md)
+
+[Feng, Section 20.1](https://arxiv.org/html/2612.21913v1#S20.SS1) asks about positions for competing branches. [Xue, Rosen and Pardalos](https://doi.org/10.1016/0167-6377(95)00050-X) give earlier duality for a single Euclidean multifacility problem. The present application compares several branch prices at the same terminal sites, with a possible diameter error. The method uses familiar convex duality, and the exact scope here concerns finite pairwise networks.
+
+### Strict two-hub savings for arbitrary terminal sites
+
+**Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/wire-placement/README.md#strict-two-hub-criterion)
+
+[Liyunyi, Theorem 1.1 and Proposition 2.2](https://doi.org/10.5281/zenodo.25313109) give an antipodal signed-cut construction under its cost convention. Here each endpoint has a charged spoke. The converse for arbitrary site locations and the exact common-direction criterion are the advances identified by the 27 December comparison.
+
+### Sharp planar gaps for three wires
+
+**Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/wire-placement/README.md#sharp-planar-three-wire-gaps)
+
+[Feng's two-bank rectangle](https://arxiv.org/html/2612.21913v1) and [Notik's four-site comparison](https://hexagonmath.org/2612.03544v1) concern different networks. Here one placement is used against three cyclic cuts or all six signed cuts. The exact planar formulas, the shifted cyclic optimizer and the strict loss from imposing a common point are the claims believed new.
+
+### Conditional finite entropy floor for wire placement
+
+**Known in part** · 2026-12-27 · [Result](results/wire-placement/README.md#conditional-finite-error-floor)
+
+[Feng's amplification](https://arxiv.org/html/2612.21913v1) and the [arithmetic tensor geometry inequalities](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) are inputs. The specific six-branch finite deduction uses the sharp planar comparison and Gaussian mean-width normalization. Lean verifies the finite inference under the amplified premise.
+
 ### Three-universal transversals for Suzuki groups
 
 **Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/suzuki-transversals/README.md)

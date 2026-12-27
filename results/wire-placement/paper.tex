@@ -1,0 +1,637 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype,tikz}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\cF}{\mathcal F}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Placing competing wire networks]{Placing competing wire networks in arithmetic tensor geometry}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the mathematical arguments, ran the example checks and drafted this paper.
+Independent Codex reviewers checked the arguments and identified a necessary
+correction to the normalization of the arithmetic estimate.}
+\date{December 27, 2026}
+\begin{abstract}
+A target and several competing networks charge for Euclidean lengths at a
+common set of sites. We express the optimal price ratio through terminal flows.
+For a matching, every strict advantage over networks with full terminal spokes
+can be realized by antipodal pairs on the unit sphere. The largest advantage
+per unit mean width can behave differently. For three cyclic cuts we find
+the sharp planar gap and prove that every placement with a common point on
+the three segments falls short. Adding the three opposite signs gives a
+different sharp gap attained by a regular hexagon. We use it to bound the
+error of modular approximation with six competing rank factorizations.
+\end{abstract}
+\maketitle
+
+\section{A geometric question about shared labels}
+An equality wire with alphabet of size $d$ carries the tensor
+$\sum_{a=1}^d e_a\otimes e_a$. At two sites a distance $s$ apart, its
+logarithmic price is $s\log_2 d$. A product of independent wires costs
+the sum of these prices. A sum of competing realizations is governed by
+the largest branch price, up to a penalty for the choice of branch.
+Consequently one must find a \emph{single} placement at which every
+branch is cheaper than the target.
+
+Feng \cite[\S20.1]{feng} asks how to choose the sites in the plane.
+The optimal rectangle in a two-bank model illustrates what can be gained
+by moving them \cite[\S14.4]{feng}. We study the question for finite
+networks of pairwise wires. Our variables are the common terminal sites.
+Each branch is free to position its own internal vertices. We optimize
+the price certificates for these prescribed networks. A tensor may
+admit other realizations, so failure to separate these prices need not
+give a construction.
+
+The distinction between a positive gap and a large gap is central.
+For a matching, any positive gap in the spoke model of
+Section~\ref{sec:strict} can be preserved in sign by placing the two
+ends of every wire at opposite points of a sphere. At such a placement
+one can gather all indices at the center for the exact target price.
+This property controls two simultaneous arithmetic errors. On three
+wires the best normalized gap can require giving it up.
+
+\subsection*{Comparison}
+Liyunyi \cite[Theorem~1.1]{li} gives the signed-vector sufficient
+condition for antipodal placements and studies structured cut systems
+by Gram matrices. See also the Johnson family in \cite{johnson}.
+Our matching result proves necessity from arbitrary positions and treats
+general internal graphs. In the proof of \cite[Theorem~1.1]{li}, a pair
+whose two ends are on the same side is billed at the cost of a local
+wire. For general factors on that side we need to send both indices
+to a hub. We pay for both spokes even when the pair does not cross.
+The resulting quadratic saving uses the weight of the entire matching.
+The four-site excesses studied by Notik \cite{notik} have a different
+target and a minimum-distance constraint.
+
+Our dual for one branch uses classical Euclidean multifacility
+duality \cite{xue}. Its role here is to compare a whole family of branches
+with a common movable target. For the arithmetic application we assume
+the written flat and two-error theorems in \cite{atg} and use the
+fixed-modulus amplification of \cite[Lemma~14.3b]{feng}. We give a finite
+entropy estimate and an exponential rate for the resulting price gap.
+Throughout, $\log$ means $\log_2$ and $\ln$ means the natural logarithm.
+
+\section{All competing pairwise networks}
+Take a finite nonempty set $I$ of terminals. A placement is
+$x=(x_i)_{i\in I}$ in $\R^d$, $d\ge1$, with coincidences allowed.
+A network $B$ is a finite graph on $I$ and possibly additional vertices.
+For edge weights $r_e\ge0$ define
+\[
+ C_B(x)=\min_{z|_I=x}\sum_{e=uv}r_e\norm{z_u-z_v}.
+\]
+Projecting the additional sites onto the convex hull of the terminals
+cannot increase any distance, so a minimum exists.
+A target graph $H$ on $I$ alone has price $T=C_H$. For a finite nonempty
+family $B_j$, put $C=\max_j C_{B_j}$.
+
+Orient the edges arbitrarily. A vector flow $f_e\in\R^d$ contributes
+$f_e$ to the divergence at its tail and $-f_e$ at its head.
+Write $\cF(B)$ for all terminal divergences attainable with
+$\norm{f_e}\le r_e$ and zero divergence at every other vertex. Put
+\[
+ D=\cF(H),\qquad F=\conv\bigcup_j\cF(B_j).
+\]
+These are compact convex subsets of the balanced tuples
+$\{v:\sum_i v_i=0\}$. On this subspace let $N(v)$ be the minimum
+of $\sum_e\norm{f_e}$ for a flow with divergence $v$ on the complete
+terminal graph, without capacity bounds. Its unit ball $K$ is the
+convex hull of zero and single-edge flows of norm at most one, identified with
+their divergences. Indeed a flow of total norm at most one splits into
+such a convex combination, and conversely.
+
+\begin{theorem}\label{thm:dual}
+For $c,g\ge0$ one has
+\[
+ T(x)\le c C(x)+g\diam(x)\quad\text{for all }x
+ \quad\Longleftrightarrow\quad D\subset cF+gK.
+\]
+In particular the optimal price ratio is $\inf\{c\ge0:D\subset cF\}$,
+allowing $+\infty$, and
+\[
+ \max_{\diam(x)\le1}(T(x)-C(x))
+   =\max_{v\in D}\min_{u\in F}N(v-u).
+\]
+\end{theorem}
+\begin{proof}
+Write $h_A(x)=\max_{v\in A}\sum_i\ip{v_i}{x_i}$. For one graph,
+delete zero-weight edges. Form the vector of oriented edge differences
+for any extension of $x$ and give the edge space the norm
+$\sum_e r_e\norm{z_e}$. Its distance to the subspace of differences
+induced by moving only the additional vertices is $C_B(x)$.
+By finite-dimensional quotient duality, take the maximum over linear
+functionals of dual norm at most one annihilating this subspace.
+The norm constraint is exactly $\norm{f_e}\le r_e$. Summation over
+vertices shows that annihilation is conservation at the additional
+vertices, leaving the terminal pairing. This gives $C_B=h_{\cF(B)}$,
+also for an edgeless graph.
+
+Thus $T=h_D$, $C=h_F$ and $\diam=h_K$. Support functions add under
+Minkowski addition and characterize inclusion of compact convex sets.
+For the gap, set $c=1$ and use homogeneity. A constant placement gives
+zero and fixing one terminal gives compactness.
+\end{proof}
+
+For fixed $v$ the inclusion test uses only linear and second-order
+cone constraints. Choose $c_j\ge0$ with $\sum_j c_j=c$, scale the
+capacities in $B_j$ by $c_j$ and add the resulting terminal divergences.
+The remaining demand must be routable at cost at most $g$. This describes
+$cF+gK$ exactly, including $c=0$. Dropping the residual and minimizing
+$\sum_j c_j$ computes the dilation required by $v$. Infeasibility means
+infinite dilation.
+
+\subsection*{A finite planar approximation}
+The arithmetic normalization on a terminal set $S$ is its normalized
+Gaussian mean width
+\[
+ \Delta(S)=\sqrt{2\pi}\,\E\max_{s\in S}\ip{G}{s},
+ \qquad G\sim N(0,I_d).
+\]
+It dominates the diameter by monotonicity and equality on a segment.
+In the plane it is half the perimeter of the convex hull.
+Writing $u_\theta=(\cos\theta,\sin\theta)$ and
+$W(\theta)=\max_{s,t\in S}\ip{u_\theta}{s-t}$, polar integration gives
+$\Delta=\tfrac12\int_0^\pi W(\theta)\,d\theta$.
+
+Let $m\ge2$, $\delta=\pi/m$ and $U=\sum_{i=0}^{m-1}W(i\delta)$. Then
+\begin{equation}\label{eq:sample}
+ \sin(\delta/2)U\le\Delta\le\tan(\delta/2)U.
+\end{equation}
+For the lower bound, fix a maximizing pair at each sampled direction
+and integrate its projection on the interval of radius $\delta/2$
+about that direction. For the upper bound, the vector at offset
+$t\in[0,\delta]$ between two samples is a nonnegative linear combination
+of the two unit sample vectors with coefficients
+$\sin(\delta-t)/\sin\delta$ and $\sin t/\sin\delta$. Use subadditivity
+of the width in the vector argument, integrate and sum.
+
+Replace $\Delta$ by $\Delta_-=\sin(\delta/2)U$ and each target edge
+ball by a regular inscribed even $M$-gon, $M\ge4$, preserving the
+edge's radius. Call the resulting target price $T_M$. With
+$A=\max_{\Delta\le1}(T-C)$ and $b=\max_{\Delta_-\le1}(T_M-C)$,
+\begin{equation}\label{eq:error}
+ \cos(\delta/2)b\le A\le b+(1-\cos(\pi/M))\sum_{e\in H}r_e .
+\end{equation}
+Indeed the first inequality follows by scaling with \eqref{eq:sample}.
+For the second, each edge price loses at most the stated relative
+fraction, and no distance exceeds one on the original feasible set.
+
+To compute $b$, replace $K$ in Theorem~\ref{thm:dual} by the body with
+support $\Delta_-$. It is a sum, over sampled directions, of convex
+hulls of directed terminal-pair demands in that direction scaled by
+$\sin(\delta/2)$. Testing each independent choice of polygon vertices
+on the target edges suffices by convexity. The resulting list of conic
+programs can be exponentially long. The bounds in \eqref{eq:error}
+control directional discretization only. A numerical solver would need
+its own error control.
+
+\section{When does a strict advantage exist?}\label{sec:strict}
+The target now consists of $\ell\ge1$ disjoint pairs $(x_i,y_i)$
+of weights $w_i>0$, with $W=\sum_iw_i$. In each branch an endpoint
+is joined by a single edge, called a spoke, to a prescribed internal
+vertex or hub. The spoke has the weight of its target wire. Between
+hubs there is any finite network with capacities $\rho_e$. The price
+is the cost of all spokes and all internal edges.
+
+\begin{theorem}\label{thm:strict}
+A placement with $T>C$ exists in $\R^d$ if and only if there are unit
+vectors $p_i\in\R^d$ with the following property in every branch.
+At the hub of $x_i$ place demand $w_i p_i$, and at the hub of $y_i$
+place demand $-w_i p_i$, adding coincident demands. No internal flow
+of capacities $\rho_e$ realizes the resulting divergence.
+
+Whenever this holds, $x_i=p_i$, $y_i=-p_i$ give a strict advantage.
+\end{theorem}
+\begin{proof}
+From a strict placement, take $p_i$ in the direction of $x_i-y_i$,
+arbitrary unit if the difference vanishes. In one branch denote the
+assigned hubs by $a_i,b_i$ and their positions by $z_{a_i},z_{b_i}$.
+Projection shows that the spoke cost is at least
+\[
+ T-\sum_i w_i\ip{p_i}{z_{a_i}-z_{b_i}}.
+\]
+If the flow existed, the subtracted sum would be
+$\sum_{e=uv}\ip{f_e}{z_u-z_v}$, at most the internal cost.
+
+Conversely, separate the prescribed demand from the compact convex
+body of internal divergences, treating all hubs as terminals.
+Rescale the separating tuple $z$ so $\max_h\norm{z_h}=1$. Then
+\[
+ \delta=\sum_i w_i\ip{p_i}{z_{a_i}-z_{b_i}}
+      -\sum_{e=uv}\rho_e\norm{z_u-z_v}>0 .
+\]
+Use the antipodal sites and place the hubs at $tz_h$.
+For any unit vector $p$,
+$\norm{p-u}\le1-\ip p u+\norm{u}^2/2$ by
+$(\norm{p-u}-1)^2\ge0$. Summing over every spoke gives cost at most
+$2W-t\delta+Wt^2$. Take $t=\delta/(2W)\le1$.
+The saving is at least $\delta^2/(4W)$. Each branch may make its own
+choice, while the terminal sites stay fixed.
+\end{proof}
+
+For two hubs take one edge of capacity $\rho_j$ in branch $j$. Give
+the hubs signs $+1,-1$ and put $M_{ji}$ equal to half the difference
+of the signs assigned to $x_i,y_i$. Define
+$v_j=\sum_iw_iM_{ji}p_i$. The internal flow condition becomes
+\begin{equation}\label{eq:signed}
+ \norm{v_j}>\rho_j\quad\text{for every }j.
+\end{equation}
+The separating vectors $\pm v_j/\norm{v_j}$ give raw savings at least
+$(\norm{v_j}-\rho_j)^2/W$. The choice of side for an uncut pair
+disappears from this test. Its two spokes are still present in $W$.
+
+Squaring \eqref{eq:signed} gives linear inequalities in the positive
+semidefinite Gram matrix of the $p_i$, which has diagonal one and rank
+at most $d$. Dropping the rank restriction permits all dimensions.
+Coincident sites are harmless here. For strict inequalities one may
+perturb to distinct unit directions in dimension at least two.
+
+\begin{corollary}\label{cor:circle}
+Use the vertices of a finite simple graph $G$ with an edge to index unit
+wires. For each edge $ij$ include both rows $e_i+e_j,e_i-e_j$,
+with arbitrary prescribed sides for all uncut wires. In the plane the
+supremum of common widths allowing a strict price advantage is
+\[
+ 2\sin\frac{\pi}{2\chi_c(G)} ,
+\]
+where $\chi_c$ is the circular chromatic number. For the complete graph
+on $\ell\ge2$ vertices this is $2\sin(\pi/(2\ell))$. The unrestricted
+threshold $\sqrt2$ for the complete graph requires dimension $\ell$.
+\end{corollary}
+\begin{proof}
+The smaller chord has square $2-2|\ip{p_i}{p_j}|$. In the plane it
+is twice the sine of half the angular distance between the two lines
+on the circle of circumference $\pi$. The least circumference permitting
+edge distances at least one is $\chi_c(G)$ \cite{zhu}. Rescale, and for
+a clique use equally spaced lines and the smallest gap. In any dimension
+equality at $\sqrt2$ on all edges of a clique requires mutually orthogonal
+vectors, which also suffice.
+\end{proof}
+
+\section{Two sharp three-wire gaps}\label{sec:sharp}
+A placement of a matching has \emph{zero gathering excess} if
+\[
+ \min_o\sum_i w_i(\norm{x_i-o}+\norm{y_i-o})=T.
+\]
+Equivalently, one point lies on all the segments. We compare this
+condition with optimality for the true mean-width normalization.
+Use three unit wires and cyclic triples $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$.
+In a minus branch attach $x_i,y_j$ to the positive hub and $y_i,x_j$
+to the negative one. In a plus branch swap $x_j,y_j$. Both ends of
+wire $k$ always go to the same hub.
+\begin{theorem}\label{thm:sharp}
+Let $A=T-C$ and take the maximum of $A/\Delta$ over planar placements
+with $\Delta>0$. Every hub edge has width $\rho$.
+\begin{enumerate}
+\item In the three minus branches, attach wire $k$ to the positive hub.
+For $0<\rho<\sqrt3$ the maximum is
+\[
+ \frac{4-\sqrt3\,\rho-\sqrt{4-\rho^2}}{3}.
+\]
+The maximum with zero gathering excess is strictly smaller.
+\item Take all six branches, with either prescribed hub for each uncut
+pair. For $0<\rho<1$ the maximum is
+\[
+ \frac{4-\rho-\sqrt3\sqrt{4-\rho^2}}{3}.
+\]
+A regular hexagon with diametrically paired sites attains it.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{A bound for two crossed pairs}
+Let $L_i=\norm{x_i-y_i}$ and use unit directions $p_i$ as in the proof
+of Theorem~\ref{thm:strict}. Fix one of the branches. The directions
+from negative to positive endpoints are $u=p_i$ and $v=-p_j$ or
+$p_j$. Write $c=\norm{u+v}/2$, $b=\sqrt{1-c^2}$ and
+\[
+ r=\rho/2,\qquad a=\sqrt{1-r^2},\qquad R=\arcsin r,
+ \qquad D(z)=1-\cos(z-R).
+\]
+If $A>0$ we have $c>r$ by the necessity argument. Write
+$u=ce+bf$ and $v=ce-bf$ in orthonormal axes. When $b=0$ choose
+$f$ arbitrarily perpendicular to $e$. Project the crossed spokes
+along the unit vectors $re+af$ and $re-af$, reversing each vector
+at its negative endpoint. Their sum $\rho e$ lets the internal edge
+pay for the hub terms. The uncut spokes cost at least $L_k$. Therefore
+\begin{equation}\label{eq:pair}
+ A\le (L_i+L_j)(1-cr-ba)=(L_i+L_j)D(z),\qquad z=\arcsin c>R .
+\end{equation}
+For a minus branch, $z$ is half the angle between $p_i,p_j$.
+
+\subsection*{Three lines and the half perimeter}
+For three distinct unoriented lines in the plane write $2x_{ij}$ for
+the cyclic gap between consecutive lines $i,j$ modulo $\pi$.
+All three unordered pairs occur, and $\sum x_{ij}=\pi/2$.
+The projection width along a unit vector $u$ is at least
+$\max_i L_i|\ip{u}{p_i}|$. On the cell closest to line $i$, use just its
+term in this maximum. Integrating gives
+\begin{equation}\label{eq:cell}
+ \Delta\ge\frac12\sum_{ij}(L_i+L_j)\sin x_{ij}.
+\end{equation}
+
+In the six-branch case with $A>0$, the smaller of the two values of
+$z$ is $\min(x_{ij},\pi/2-x_{ij})>R$. In particular the lines are
+distinct and \eqref{eq:pair} gives $A\le(L_i+L_j)D(x_{ij})$.
+For $R<x<\pi/2$ the function $f(x)=\sin x/D(x)$ satisfies
+\[
+ f''(x)=\frac{\sin x+2\sin R}{D(x)^2}>0.
+\]
+Consequently $\Delta\ge(A/2)\sum f(x_{ij})\ge 3A/(4D(\pi/6))$,
+the desired upper bound.
+
+For the three minus branches suppose first that two directions make
+an angle at most $\pi/2$. If $A>0$ then $R<\pi/4$. Since $L_i\le\Delta$,
+\[
+ \frac{A}{\Delta}\le2D(\pi/4)<\frac43D(\pi/3).
+\]
+Indeed $D(\pi/4)/D(\pi/3)$ is the square of the ratio of the sines of
+$(\pi/4-R)/2$ and $(\pi/3-R)/2$. This ratio decreases with $R$ and
+its square at zero is $2-\sqrt2<2/3$.
+
+Otherwise the three angles are obtuse. The three oriented directions
+surround the origin, since in a closed semicircle some two have angle
+at most $\pi/2$. Their successive gaps are exactly the three angles.
+Reducing modulo $\pi$ gives $2x_{ij}=\pi-\angle(p_i,p_j)$.
+Put $\theta=\pi/2-R$. Now $z=\pi/2-x_{ij}$, and on $0<x<\theta$
+we use
+\[
+ f(x)=\frac{\sin x}{1-\cos(\theta-x)},\qquad
+ f''(x)=\frac{\sin x+2\sin\theta}{(1-\cos(\theta-x))^2}>0 .
+\]
+The same integration and Jensen inequality give $A/\Delta\le
+4D(\pi/3)/3$. Equality requires $x_{ij}=\pi/6$ throughout. The three
+bounds in \eqref{eq:pair} must all be tight, so the lengths are equal.
+Rescale them to two.
+
+\subsection*{The two attaining configurations}
+Choose $p_i$ at $120^\circ$ intervals in positive cyclic order. In the
+six-branch case set the sites to $\pm p_i$. For the plus branch
+$p_i+p_j=-p_k$. Put the two hubs at $\pm t(-p_k)$, where
+$t=1/2-\sqrt3\,r/(2a)>0$. The uncut pair costs exactly two on either
+side. Each crossed spoke has length $\sqrt3/(2a)$, and the hub cost
+is $2\rho t$. The raw saving is $4D(\pi/6)$. For the minus branch
+Theorem~\ref{thm:strict} guarantees at least
+$(\sqrt3-\rho)^2/3\ge(1-\rho)^2$.
+This suffices since $4-\rho-\sqrt3\sqrt{4-\rho^2}$ and its derivative
+vanish at one and its second derivative is at most $4/3$ on $[0,1]$.
+The hexagon has $\Delta=3$.
+
+For the three minus branches put
+\begin{equation}\label{eq:shift}
+ c=\sqrt3/2,\quad t=c-\frac{r}{2a},\quad
+ s=\frac{t}{3-\sqrt3\,t},\quad m_i=sJp_i,\quad
+ x_i=m_i+p_i,\quad y_i=m_i-p_i ,
+\end{equation}
+where $J$ is a positive quarter turn. We have $0<t<c$ and
+$0<s<1/\sqrt3$. The six sites lie on a circle of radius $\sqrt{1+s^2}$
+with alternating angular gaps $\pi/3\pm2\arctan s$. The side lengths
+are $1\pm\sqrt3\,s$, so again $\Delta=3$.
+In the coordinates of a cyclic pair,
+$p_i=(c,1/2)$, $p_j=(-c,1/2)$ and $p_k=(0,-1)$.
+Write $e=(1,0)$, set $h_+=m_k=se$, $h_-=(s-2t)e$ and let
+$q=(h_++h_-)/2$. Direct substitution gives
+\begin{equation}\label{eq:alignment}
+ m_i-q=\sqrt3\,s(p_i-te),\qquad
+ m_j-q=-\sqrt3\,s(p_j+te).
+\end{equation}
+Since $\sqrt3\,s<1$, the two spokes of each crossed pair point in the
+required opposite directions for projection equality. Indeed
+$p_i-te=(re+af)/(2a)$ with $f=(0,1)$, and similarly for the other
+pair. The uncut pair also has equality. This attains the bound.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.28, line cap=round]
+\foreach \shift/\s/\lab in {0/0/{Six branches},3.8/0.2886751346/{Three branches}}{
+ \begin{scope}[xshift=\shift cm]
+ \foreach \i/\ang in {1/30,2/150,3/270}{
+  \coordinate (x\i) at ({cos(\ang)-\s*sin(\ang)},{sin(\ang)+\s*cos(\ang)});
+  \coordinate (y\i) at ({-cos(\ang)-\s*sin(\ang)},{-sin(\ang)+\s*cos(\ang)});
+ }
+ \draw[black!50] (x1)--(y3)--(x2)--(y1)--(x3)--(y2)--cycle;
+ \foreach \i in {1,2,3}{
+   \draw[very thick,blue!45!black] (x\i)--(y\i);
+   \fill (x\i) circle (1.6pt) (y\i) circle (1.6pt);
+ }
+ \node[above right] at (x1) {$x_1$};
+ \node[above left] at (x2) {$x_2$};
+ \node[below] at (x3) {$x_3$};
+ \node[below left] at (y1) {$y_1$};
+ \node[below right] at (y2) {$y_2$};
+ \node[above] at (y3) {$y_3$};
+ \node at (0,-1.68) {\small \lab};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Both planar optima have half perimeter three. The three
+matching segments meet on the left. On the right, $\rho=1$ and
+$s=\sqrt3/6$ in \eqref{eq:shift}.}
+\label{fig:hex}
+\end{figure}
+
+\subsection*{Why gathering loses}
+Suppose a maximizing placement for the three minus branches has a
+common point on the three segments. Translate it to the origin.
+By the equality conditions above, in the same coordinates and scale
+(up to reflection) the centers satisfy $m_i=\alpha_i p_i$,
+$|\alpha_i|\le1$. Take minimizing hubs. Equality in the projection of
+the internal edge forces $h_+-h_-$ to be a nonnegative multiple of $e$.
+The vector $2p_i-(h_+-h_-)$ is a nonnegative multiple of $re+af$.
+Its second component is one, so $h_+-h_-=2te$ as in \eqref{eq:shift}.
+Equality of both crossed spoke pairs requires
+\[
+ m_i-q=\beta_i(p_i-te),\qquad m_j-q=\beta_j(p_j+te)
+\]
+for some scalars. The second components give
+$\alpha_i-\beta_i=\alpha_j-\beta_j$. The first then give
+$2\ip qe=t(\alpha_i-\alpha_j)$. But $h_+$ lies on the uncut segment
+parallel to $p_k$, so $\ip qe=-t$. This forces
+$\alpha_i-\alpha_j=-2$ around the cycle, a contradiction.
+With one terminal fixed and $\Delta=1$ the zero-excess placements
+form a compact set. The prices are continuous by Theorem~\ref{thm:dual}
+and its proof. The maximum on this subset is therefore strictly smaller.
+This finishes Theorem~\ref{thm:sharp}.
+
+\begin{observation}
+The cyclic construction also gives the sharp raw gap at diameter two
+in every dimension at least two. Indeed
+$4\sum_{i<j}(\norm{p_i-p_j}/2)^2=9-\norm{\sum_i p_i}^2$,
+so one pair has $z\le\pi/3$ and \eqref{eq:pair} applies.
+In \eqref{eq:shift} the same-sign distances are $\sqrt{3(1+s^2)}$,
+the other inter-pair distances are $1\pm\sqrt3\,s$ and each pair
+has length two.
+\end{observation}
+
+\section{Modular approximation}\label{sec:modular}
+Use fixed terminal sites of positive mean width $\Delta$ and a matching
+with distinct ends within each pair. Group all indices at the same site.
+Let $Y$ be the product of equality wires with integer alphabets $d_i$
+and let $w=\sum_i L_i\log d_i$. A branch tensor is a restriction of
+a product of equality wires, with local linear maps at the vertices.
+An internal bond of dimension $D$ costs length times $\log D$.
+Each endpoint spoke uses dimension $d_i$. In the two-hub case this
+realizes arbitrary factors of matrix rank at most $D$ across the
+prescribed cut of labeled endpoints. Expand the matrix as a sum of at
+most $D$ outer products and store the two arrays of factors at the hubs.
+
+Let $X$ be the sum of $m$ such tensors. If every branch costs at most
+$C_*$, then
+\begin{equation}\label{eq:price}
+ P(X)\le C_*+\Delta\log m .
+\end{equation}
+Here $P$ is the supremum of ordinary complex prices on the whole flat
+as in \cite[Theorem~8.1]{atg}. For each price use monotonicity and
+wire additivity, delete auxiliary trivial factors and only then apply
+the direct-sum bound \cite[(3.2), (4.3)]{atg}. This explains why the
+penalty depends on the terminal set alone.
+
+Suppose $X$ has entries in $2^{-B}\mathbb Z$, and permit entrywise
+corrections $G\in2^Q\mathbb Z$, with integers $B\ge0$ and $Q\ge1$.
+Only the sum must satisfy the grid condition. Put
+$L=Y-X-G$ and $\epsilon=\norm L_{\mathrm F}/\norm Y_{\mathrm F}$.
+The two-error comparison in \cite[Theorems~5.8 and~8.1]{atg} uses
+the normalized mean width $\Delta$, including in dimensions above two.
+For exact congruence, $X=Y-G$ is integral and the theorem gives
+$P(X)\ge w$. Thus any strict inequality $C_*+\Delta\log m<w$ rules
+out exact congruence, with no gathering condition.
+
+\begin{proposition}\label{prop:floor}
+Suppose the matching has zero gathering excess. Fix a lower bound
+$\lambda\le(w-P(X))/\Delta$. For any positive integer $k$ put
+$t=Q/(kB+Q)$ and $F=\lambda-\log k$. If $F\ge0$, then
+\begin{equation}\label{eq:floor}
+ 3\epsilon^k F\ \ge\ t\big(F\ln 2-1-\ln2+\ln t\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $\epsilon\ge1$ the assertion is immediate. Otherwise $X\ne0$,
+since each nonzero entry of $Y$ differs from any multiple of $2^Q$
+by at least one. We recall the amplification of
+\cite[Lemma~14.3b]{feng}. Put $V=Y-G$ and
+\[
+ Z=V^{\otimes k}-L^{\otimes k}
+   =\sum_{j=0}^{k-1}V^{\otimes j}\otimes X\otimes L^{\otimes(k-1-j)}.
+\]
+In $Y^{\otimes k}=Z+L^{\otimes k}+(Y^{\otimes k}-V^{\otimes k})$
+the last term is still divisible by $2^Q$ and $Z$ is on the grid with
+$kB$ fractional bits. Its target has price $kw$, with the same sites
+and zero gathering excess. Gathering bounds the price of any tensor
+of the original format by $w$. Therefore $kw-P(Z)\ge\Delta F$ by
+telescoping and the direct-sum bound. Also $Z\ne0$ since $\epsilon^k<1$.
+
+Put $\alpha=\log(1+3\epsilon^k)$. For $\alpha<t$, the two-error
+inequality applied to the new target, in natural logarithms, gives
+\[
+ (t-\alpha)F\ln2\le
+ -(t-\alpha)\ln(t-\alpha)-\alpha\ln\alpha-(1-t)\ln(1-t).
+\]
+For $x\ge0$ and $c>0$ we have
+$-x\ln x\le c-x-x\ln c$ by $\ln(c/x)\le c/x-1$, using $0\ln0=0$.
+Use $c=t/2,t/2,1$ on the three terms. The sum is at most
+$t(1+\ln2-\ln t)$. Now $\alpha\ln2\le3\epsilon^k$ proves
+\eqref{eq:floor}. When $\alpha\ge t$ this last bound suffices directly.
+\end{proof}
+
+\begin{corollary}\label{cor:rate}
+Fix the network types of Section~\ref{sec:strict}, the placement and
+its zero gathering excess. Suppose $\log d_i=nw_i+o(n)$ and each
+internal bond has log dimension at most $n\rho_e+o(n)$, with uniform
+bounds across $2^{o(n)}$ summands. Use the limiting weights in $T,C$.
+If
+\[
+ g=(T-C)/\Delta>R_*=\limsup_{n\to\infty}\frac{\log(1+B/Q)}{n},
+\]
+then for $0<\eta<(g-R_*)/2$ every realization and correction has
+$\epsilon>1-2^{-\eta n}$ for all sufficiently large $n$.
+If $B=0$ throughout, any $0<\eta<g$ suffices.
+\end{corollary}
+\begin{proof}
+Fix the growth bounds and precision sequences. From \eqref{eq:price}
+we may take $\lambda=gn-o(n)$. Choose
+$k=\lceil n^2 2^{\eta n}\rceil$. Then $F/n\to g-\eta$ and
+$\limsup(-\ln t)/n\le(R_*+\eta)\ln2$.
+Dividing \eqref{eq:floor} by $tF$ shows $3\epsilon^k/t$ has positive
+limit inferior. But $\epsilon\le1-2^{-\eta n}$ on a subsequence
+would give $\epsilon^k/t\le\exp(-n^2+O(n))$. If $B=0$, use $t=1$.
+\end{proof}
+
+Returning zero attains error one. Thus the infimum tends to one.
+The placement of Theorem~\ref{thm:strict} gives
+$g\ge\min_j\delta_j^2/(4W\Delta)$, where $\delta_j$ is the separation
+in branch $j$. For two hubs the lower bound becomes
+$\min_j(\norm{v_j}-\rho_j)^2/(W\Delta)$.
+
+\subsection*{Six competing ranks at finite precision}
+Take the six branches of Theorem~\ref{thm:sharp} with
+$\rho=2/7$, alphabets $2^n$, and ranks at most $\lfloor2^{2n/7}\rfloor$.
+The regular hexagon gives $g=2/21$. The general quadratic bound would
+give $25/441$ at these same directions. Every one-dimensional placement
+fails to separate all six branches, by \eqref{eq:signed}.
+With $n=1024$ and $B=Q=1$ we have
+\[
+ (w-P(X))/\Delta\ \ge\ 2048/21-\log 6>94 .
+\]
+Take $\lambda=94$ and $k=2^{42}$, so $F=52$ and $t>2^{-43}$.
+The right side of \eqref{eq:floor} exceeds
+$2^{-43}(8\ln2-1)>3\cdot2^{-43}$. If
+$\epsilon\le1-2^{-36}$, its left side is at most
+$156e^{-64}<156\cdot2^{-64}$, a contradiction.
+Thus the relative error exceeds $1-2^{-36}$ despite arbitrary
+multiples of two in the lift.
+
+This conclusion uses the grid and the two-error theorem. The shifted
+configuration in Figure~\ref{fig:hex} serves a different purpose.
+It sharpens the exact-congruence price test, but gathering there costs
+extra, so Proposition~\ref{prop:floor} cannot be applied to it.
+A sharp geometric gap alone does not determine the best tensor error.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{feng}
+P.~Feng, \emph{Arithmetic tensor geometry and the cost of sharing
+information}, 2026, \href{https://arxiv.org/abs/2612.21913v1}{arXiv:2612.21913v1}.
+\bibitem{li}
+Liyunyi, \emph{The antipodal elliptope theorem: semidefinite geometry,
+Walsh--Hadamard optimality, and exact thresholds for arbitrary $m$-way
+competing tensor factorizations}, 2026,
+\href{https://doi.org/10.5281/zenodo.25313109}{doi:10.5281/zenodo.25313109}.
+\bibitem{johnson}
+Liyunyi, \emph{The Johnson-scheme phase transition in Euclidean and
+arithmetic tensor geometry: exact three-regime Hilbert-space optimality
+and unbounded $\sqrt L$ dimension separation}, 2026,
+\href{https://doi.org/10.5281/zenodo.25317851}{doi:10.5281/zenodo.25317851}.
+\bibitem{notik}
+E.~Notik, \emph{Geometric frustration in two-dimensional tensor price
+geometry}, 2026,
+\href{https://hexagonmath.org/2612.03544v1}{Hexagon 2612.03544v1}.
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint dated December~9,
+2026, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{December~11 release}, in particular (3.2) and Theorems~4.2, 5.8, 8.1.
+\bibitem{xue}
+G.~L. Xue, J.~B. Rosen and P.~M. Pardalos, A polynomial time dual
+algorithm for the Euclidean multifacility location problem,
+\emph{Oper. Res. Lett.} \textbf{18} (1996), 201--204,
+\href{https://doi.org/10.1016/0167-6377(95)00050-X}{doi:10.1016/0167-6377(95)00050-X}.
+\bibitem{zhu}
+X.~Zhu, Circular chromatic number: a survey, \emph{Discrete Math.}
+\textbf{229} (2001), 371--410,
+\href{https://doi.org/10.1016/S0012-365X(00)00217-X}{doi:10.1016/S0012-365X(00)00217-X}.
+\end{thebibliography}
+\end{document}
