@@ -92,6 +92,8 @@ The arithmetic width, realization and rank-induction results have written proofs
 | [OrbitWidth.prefix](lean/prefix/README.md) | Conditional averaging bound for prefix events |
 | [OrbitWidth.blocked](lean/blocked/README.md) | Strict half counting under the given probability bounds |
 | [OrbitWidth.amplify](lean/amplify/README.md) | Covered-weight bound under three stated estimates |
+| [OrbitWidth.carry](lean/carry/README.md) | Reciprocal-gcd bound with divisible upward endpoints and controlled overshoots |
+| [OrbitWidth.indicator_loss](lean/indicator_loss/README.md) | Numerical loss bound under the stated size relation |
 
 [Orbit examples](orbit_examples.py), [displacement checks](displacements.py) and [carry checks](carry_checks.py) reproduce the finite diagnostics with the Python standard library.
 
