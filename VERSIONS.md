@@ -1,5 +1,9 @@
 # Versions and citation
 
+- 27 December 2026 · [Minimum spanning tree costs under connectivity conditioning, version 1](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/rwg-mst/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/rwg-mst/paper.tex) · [Current note](results/rwg-mst/README.md).
+
+- 27 December 2026 · [Sharp first-order error growth for recursive matrix multiplication, version 1](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/dyadic-roundoff/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/51619befba32da77a16153d7b6564742b5336729/results/dyadic-roundoff/paper.tex) · [Current note](results/dyadic-roundoff/README.md).
+
 - 26 December 2026 · [An improved one-sided error bound for the randomized cross-validation classifier, version 1](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/kfold-risk/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/kfold-risk/paper.tex) · [Current note](results/kfold-risk/README.md).
 
 - 26 December 2026 · [An exact distribution for pure equilibria in three-player games by counting column types, version 1](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/three-player-nash/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/0dd2f8b516666efd16a1a51d371fc177930e44e7/results/three-player-nash/paper.tex) · [Current note](results/three-player-nash/README.md).
