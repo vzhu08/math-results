@@ -6,6 +6,12 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Greedy scores for English peg solitaire](results/peg-solitaire-scores/README.md)
+
+| Companion | Evidence | Novelty |
+|---|---|---|
+| [Symmetric degree-two bound](results/peg-solitaire-scores/README.md#symmetric-degree-two-bound) | [Written proof](results/peg-solitaire-scores/paper.pdf) with [exact checks](results/peg-solitaire-scores/check.py). | [Believed novel](PRIOR-WORK.md#symmetric-degree-two-bound-for-peg-solitaire) |
+
 ## [Placing competing wire networks in arithmetic tensor geometry](results/wire-placement/README.md)
 
 | Result | Evidence | Novelty |

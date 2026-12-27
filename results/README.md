@@ -50,7 +50,6 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 | [A finite-state rule for Wythoff value one](wythoff-value-one/README.md) | A 165-state rule classifies every pair of pile sizes with Grundy value one in ordinary Wythoff Nim, including equal and empty piles.. | Written · [Paper](wythoff-value-one/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-one) |
 | [Fibonacci digits and Wythoff value two](wythoff-value-two/README.md) | A 6,711-state Fibonacci-digit construction recognizes the positions of Grundy value two in ordinary Wythoff Nim. | Written · [Paper](wythoff-value-two/paper.pdf) | [Screened](../PRIOR-WORK.md#wythoff-value-two) |
 | [Greedy scores for English peg solitaire](peg-solitaire-scores/README.md) | A linear score gives 31 uniquely best jumps to the center. | [Lean](peg-solitaire-scores/lean/README.md) · [Paper](peg-solitaire-scores/paper.pdf) | [Screened](../PRIOR-WORK.md#greedy-central-play-with-a-linear-score) |
-| [Symmetric degree-two bound](peg-solitaire-scores/README.md#symmetric-degree-two-bound) | Quadratic scores are necessary and sufficient under square symmetry for all tie choices. | Written · [Checks](peg-solitaire-scores/check.py) | [Believed novel](../PRIOR-WORK.md#symmetric-degree-two-bound-for-peg-solitaire) |
 
 ## Coding theory
 
