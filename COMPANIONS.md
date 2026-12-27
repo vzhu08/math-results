@@ -6,6 +6,13 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Natural density and first exclusions for delayed congruences](results/erdos-25/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Capped harmonic first exclusions](results/erdos-25/README.md#capped-harmonic-first-exclusions) | [Written proof](results/erdos-25/paper.pdf). | [Believed novel](PRIOR-WORK.md#capped-harmonic-first-exclusions) |
+| [Finite weighted cut inequality](results/erdos-25/README.md#finite-weighted-cut-inequality) | [Lean](results/erdos-25/lean/README.md) checks the conditional finite estimate. | [Screened](PRIOR-WORK.md#finite-weighted-cut-for-delayed-residue-classes) |
+
 ## [Sharp heights for a family of width-two integer catalysts](results/catalyst-height/README.md)
 
 | Result | Evidence | Novelty |

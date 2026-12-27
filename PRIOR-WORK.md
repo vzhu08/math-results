@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Prime-tail natural density for delayed congruences
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-25/README.md)
+
+[Erdős, §4, p. 167](https://revistas.usp.br/resenhasimeusp/article/download/74798/78366/0#page=3) asks for logarithmic density with congruences activated at their moduli. [Chojecki](https://www.ulam.ai/research/erdos25.pdf) treats summable reciprocal moduli and pairwise coprime moduli. The [effective-denominator criterion](https://github.com/1337isnot1337/solved-conjectures/blob/c320bf197f6bafc03679812588170a2dc7cdf5c0/research/erdos-25-delayed-congruences/EFFECTIVE-DENOMINATORS.md) bounds a random least common multiple. [Sarnak’s Program for Erdős Sieves, Proposition 3.24](https://arxiv.org/html/2602.24031v1) uses access to a class representative before activation. The present sufficient condition instead controls growth through the extra Haar measure contributed by large primes. It imposes a quantitative tail bound and leaves the general question open.
+
+### Capped harmonic first exclusions
+**Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/erdos-25/README.md#capped-harmonic-first-exclusions)
+
+[First exclusions and the prime factors of the modulus, §5](https://github.com/1337isnot1337/solved-conjectures/blob/1ceb6ace616535c58b463a24a59bc376df5cd7e7/research/erdos-25-delayed-congruences/prime-tail.md) introduced the capped harmonic statistic and gave bounds for finite affine templates and rules local at the primes. Here the residue rules may be arbitrary under the stated divergence condition on the prime tail. The estimate is for the capped contribution.
+
 ### Sharp heights for width-two integer catalysts
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/catalyst-height/README.md)
 
@@ -1771,3 +1781,8 @@ The [August construction](https://groups.google.com/g/superpermutators/c/D5sKkV2
 **Screened** · 2026-12-27 · [Result](results/peg-solitaire-scores/README.md)
 
 [Homework 22, question 7](https://sites.math.rutgers.edu/~zeilberg/math640_19.html) asks for a score for SmartGame in the central game. The [course source](https://sites.math.rutgers.edu/~zeilberg/EM19/C22.txt) uses both its score argument and the global name EF. [Li](https://sites.math.rutgers.edu/~zeilberg/EM19/hw22/hw22JingzeLi.txt) proposes a score using move counts. [Coelho](https://sites.math.rutgers.edu/~zeilberg/EM19/hw22/hw22TerenceCoelho.txt) reports experiments. [Jefferson et al.](https://doi.org/10.1016/j.cor.2005.01.018) use constraint and integer programming, [Bell](https://arxiv.org/abs/0903.3696) studies winning positions, and [Kirchhof](https://doi.org/10.3233/ICG-2013-36207) discusses rules and solutions for human play. Our checked comparison covers a fixed linear score with a unique best move at all 31 steps. Central solutions and scores defined by membership in a fixed path are classical. We reserve judgment on priority.
+
+### Finite weighted cut for delayed residue classes
+**Screened** · 2026-12-27 · [Result](results/erdos-25/README.md#finite-weighted-cut-inequality)
+
+The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjectures/blob/1ceb6ace616535c58b463a24a59bc376df5cd7e7/research/erdos-25-delayed-congruences/prime-tail.md) supplies the setting for this finite estimate. The Lean declaration checks grouping by a chosen divisor and residue and applying Cauchy–Schwarz under explicit budgets. We make no separate priority claim for the finite inequality.
