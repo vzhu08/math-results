@@ -1,5 +1,13 @@
 # Checking the results
 
+## Minimum spanning tree costs under connectivity conditioning
+
+The [Lean check](results/rwg-mst/lean/README.md) records the exact scope of RwgMst.conditional_mean. See the [paper](results/rwg-mst/paper.pdf) and [result page](results/rwg-mst/README.md) for the whole written argument.
+
+## Sharp first-order error growth for recursive matrix multiplication
+
+The [Lean check](results/dyadic-roundoff/lean/README.md) records the exact scope of DyadicRoundoff.sharp_recursion. See the [paper](results/dyadic-roundoff/paper.pdf) and [result page](results/dyadic-roundoff/README.md) for the whole written argument.
+
 ## An improved one-sided error bound for the randomized cross-validation classifier
 
 The [written paper](results/kfold-risk/paper.pdf) gives the argument. The [result page](results/kfold-risk/README.md) records the scope and statement-only Lean check.

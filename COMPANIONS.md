@@ -6,6 +6,12 @@ This index links directly to extensions and partial findings. The evidence colum
 
 Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in the linked comparison. **Screened** means we reserve judgment on novelty.
 
+## [Minimum spanning tree costs under connectivity conditioning](results/rwg-mst/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Joint law of threshold component counts](results/rwg-mst/README.md#joint-threshold-law) | [Written theorem and exact checks](results/rwg-mst/README.md#verification) | [Screened](PRIOR-WORK.md#joint-law-of-threshold-component-counts) |
+
 ## [Entropy loss under projected translation](results/sldg-entropy/README.md)
 
 | Result | Evidence | Novelty |

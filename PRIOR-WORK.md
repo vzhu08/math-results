@@ -1244,6 +1244,24 @@ The [earlier dyadic converse](https://github.com/eliottcassidy2000/math/blob/352
 
 ## Further comparisons
 
+### Minimum spanning tree costs under connectivity conditioning
+
+**Screened** · 2026-12-27 · [Result](results/rwg-mst/README.md)
+
+[Zeilberger's Homework 19, Problem 3](https://sites.math.rutgers.edu/~zeilberg/qc25.html) asks for the expected cost in the RWG model. [The supplied program](https://sites.math.rutgers.edu/~zeilberg/EM25/C19.txt) rejects disconnected samples. [Fill and Steele](https://www.ams.jhu.edu/~fill/papers/mst.pdf) treat a fixed connected graph. [Gamarnik](https://www.mit.edu/~gamarnik/Papers/SODA05_paper_SpanningTrees1.pdf) uses component counts for continuous costs on complete graphs, and [Sarikhani and Hartmann](https://arxiv.org/abs/2512.13418) sample a connected ensemble with continuous weights. The scope here is a finite, discrete recurrence, including absent edges and ties, and a triangular inversion that isolates the mean on connected outcomes. The dated comparison did not establish priority.
+
+### Sharp first-order error growth for recursive matrix multiplication
+
+**Believed novel** · 2026-12-27 (moderate confidence) · [Result](results/dyadic-roundoff/README.md)
+
+[Dumas, Pernet and Sedoglavic](https://arxiv.org/abs/2603.18699v3) supply the fixed scheme, and their [earlier bound](https://arxiv.org/abs/2506.19405v1) uses separate row norms. [Dai and Lim](https://arxiv.org/abs/2207.08769) bound growth by products of norms. [Ben-Tal and Nemirovski](https://doi.org/10.1137/S1052623400374756) and [Juditsky, Kotsalis and Nemirovski](https://doi.org/10.5802/ojmo.19) develop the one-level robust norm methods. The present argument controls simultaneous child norms and obtains a matching first-order rate across depth under independent perturbations. We believe the sharp rate for this fixed scheme and its general stationary first-order formula are new with moderate confidence, based on the 27 December 2026 comparison.
+
+### Joint law of threshold component counts
+
+**Screened** · 2026-12-27 · [Joint law](results/rwg-mst/README.md#joint-threshold-law)
+
+The threshold identity for the cost in [Fill and Steele](https://www.ams.jhu.edu/~fill/papers/mst.pdf) is a starting point. The joint recurrence separates the component containing vertex 1 at the last threshold and tracks its component count at every preceding threshold. It gives the full finite joint law on connected outcomes, including ties. No priority assertion.
+
 ### Randomized Cross Validation Risk
 
 **Screened** · 2026-12-26 · [Result](results/kfold-risk/README.md)
