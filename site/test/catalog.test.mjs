@@ -42,3 +42,9 @@ test('every note, section and PDF gets one unique, versioned citation', () => {
   }
   assert.match(files.get(base + 'citations.bib'), /90\/\\pi\$/)
 })
+
+test('reads accented and wrapped manuscript titles without using the short title', () => {
+  const papers = new Map(index.papers.map(paper => [paper.file, paper.title]))
+  assert.match(papers.get('results/erdos-889/paper.pdf'), /Erdős and Selfridge/)
+  assert.equal(papers.get('results/two-tap-grid/paper.pdf'), 'Small correction terms for two-tap filters over a radix ring')
+})

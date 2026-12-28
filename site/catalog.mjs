@@ -116,7 +116,8 @@ export function catalog({ read, data }) {
     const text = data.has(tex) ? read(tex) : ''
     const illustrated = file === 'results/subtree-polynomials/inflections.pdf'
     const title = illustrated ? read('results/subtree-polynomials/INFLECTIONS.md').split('\n')[0].slice(2) :
-      (text.match(/pdftitle\s*=\s*\{([^{}]+)\}/) || text.match(/\\title(?:\[[^\]]+\])?\{([^{}]+)\}/))?.[1]
+      (text.match(/pdftitle\s*=\s*\{([^{}]+)\}/) ||
+        text.replace(/\\H\{o\}/g, 'ő').match(/\\title(?:\[[^\]]+\])?\s*\{([^{}]+)\}/))?.[1]
     assert(title && (illustrated || /(?:\\author|pdfauthor=)\{Vincent Zhu\}/.test(text)), `Review byline and title in ${file}`)
     const paper = { file, tex: text ? tex : null, illustrated, key: 'zhu-' + file.slice(0, -4).replaceAll('/', '-') + '-pdf',
       title: title.replaceAll('\\\\', ' ').replace(/\s+/g, ' ').replaceAll('--', '–'), parent }
