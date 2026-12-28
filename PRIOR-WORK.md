@@ -2263,26 +2263,26 @@ The [August construction](https://groups.google.com/g/superpermutators/c/D5sKkV2
 The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjectures/blob/1ceb6ace616535c58b463a24a59bc376df5cd7e7/research/erdos-25-delayed-congruences/prime-tail.md) supplies the setting for this finite estimate. The Lean declaration checks grouping by a chosen divisor and residue and applying Cauchy–Schwarz under explicit budgets. We make no separate priority claim for the finite inequality.
 
 ### Oscillation and additive patch rigidity for the string
-**Believed novel** · 2026-12-28 · [Result](results/string-observation-traces/README.md)
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/string-observation-traces/README.md)
 
 [Haraux, §4.3(1)](https://doi.org/10.4171/PM/1964) asks for sufficient conditions for strong oscillation. [Cazenave and Haraux, Theorems 2.1.1 and 2.1.3](https://doi.org/10.1090/S0002-9947-1987-0871673-2) establish closely related boundary and point-observation results. The paper applies this sign mechanism to additive potentials and proves a converse under a local additivity hypothesis. We believe the patch converse is new after the 28 December registry, literature and citation checks.
 
 ### Uniform string trace closure at the critical time
-**Believed novel** · 2026-12-28 · [Result](results/string-observation-traces/README.md#closure-at-the-critical-time)
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/string-observation-traces/README.md#closure-at-the-critical-time)
 
 [Haraux's later discussion of constants](https://arxiv.org/pdf/2610.06515#page=6) treats oscillation. [Delage, Theorem 1.1](https://arxiv.org/abs/1510.04911) gives a nonnegative orthogonal for sums of periodic spaces. We believe the uniform closure for arbitrary omitted modes and the exact annihilator dimensions are new within the dated comparison.
 
 ### Sharp amplitude cost for string traces
-**Believed novel** · 2026-12-28 · [Result](results/string-observation-traces/README.md#sharp-approximation-cost)
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/string-observation-traces/README.md#sharp-approximation-cost)
 
 [Cazenave and Haraux, Remark 2.1.8](https://doi.org/10.1090/S0002-9947-1987-0871673-2) use finite propagation to study long zero intervals. We believe the leading cost and its exact coefficient for finitely many omitted modes are new within the dated comparison. The paper credits the classical Chebyshev minimum and the symmetric averaging argument that motivates the free-string construction.
 
 ### Uniform prolate trial energy
-**Believed novel** · 2026-12-28 · [Result](results/weil-prolate/README.md)
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/weil-prolate/README.md)
 
 [Connes and Kastoris, Remarks 8.6, 10.1 and 10.2](https://arxiv.org/pdf/2612.11934v1#page=27) study this test. [Andrews, Connes and La Gatta, (29)](https://arxiv.org/pdf/2611.13129v1#page=14) already state the leading equivalent at displacement one. We believe the displacement-uniform power saving and the two-term energy calculation are new within the dated comparison.
 
 ### Single-logarithm parity upper bounds
-**Believed novel** · 2026-12-28 · [Result](results/weil-prolate/README.md#fixed-index-parity-upper-bounds)
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/weil-prolate/README.md#fixed-index-parity-upper-bounds)
 
 [Andrews, Connes and La Gatta, Theorem 3.2 and Hypothesis 3.4](https://arxiv.org/pdf/2611.13129v1#page=14) give an upper bound with three logarithmic factors and ask for one. The paper proves the two fixed-index upper inequalities with one logarithm. The dated comparison supports novelty for that upper-bound scope.
