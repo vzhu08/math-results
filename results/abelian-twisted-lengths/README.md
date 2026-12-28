@@ -12,9 +12,13 @@ Theorem 1 constructs pairs of closed, connected, oriented three-manifolds whose 
 
 Theorem 6 gives pairs with the same properties and constant curvature $-1$.
 
+[Dated comparison](../../PRIOR-WORK.md#abelian-twists-at-constant-curvature)
+
 ## Every prescribed positive first Betti number
 
 Theorem 8 gives closed hyperbolic pairs for every integer first Betti number $r\ge1$. The identified first homology is $\mathbb{Z}^r\times\mathbb{Z}/p\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$ for arbitrarily large $p$. The classwise length equality implies equality of the geodesic $L$-series for all complex characters, including nonunitary ones, on right half-planes that may depend on the character.
+
+[Dated comparison](../../PRIOR-WORK.md#abelian-twists-at-positive-first-betti-number)
 
 ## Evidence and prior work
 
