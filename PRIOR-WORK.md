@@ -12,6 +12,11 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Fast asymmetric Fourier zeros
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/asymmetric-fourier-zeros/README.md)
+
+[Lysen](https://arxiv.org/abs/2509.17600) studies critical and asymmetric uniqueness. Earlier conjugate-power nonuniqueness regimes do not give the exponential examples here. The paper proves an infinite-dimensional Schwartz kernel at the stated strict weighted gaps and fast scales. See [the manuscript](results/asymmetric-fourier-zeros/paper.pdf).
+
 ### Sharp primitive length discrepancy
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/primitive-length-spectrum/README.md)
 
