@@ -583,3 +583,7 @@ The [Lean project](results/spin-lens-rigidity/lean/README.md) checks the generat
 ## Norm convergence and endpoint recovery for de Branges Hermite series
 
 The [written paper](results/de-branges-hermite/paper.pdf) proves the bounded sampling map, the exact node criterion and finite correction, and the separate endpoint trace and corrected recovery. The comparison refers to the arXiv v2 reconstruction statement.
+
+## Impulse counts and nonuniqueness in nonnegative scalar control
+
+The [written paper](results/nonnegative-control-impulses/paper.pdf) proves the common support bound and sharp fixed-system growth coefficient, and constructs the nonunique families at matching measure and bounded-density infima. The [LaTeX source](results/nonnegative-control-impulses/paper.tex) contains both proofs and precise hypotheses.

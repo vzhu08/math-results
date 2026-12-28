@@ -541,3 +541,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [The endpoint with infinitely many nodes](results/de-branges-hermite/README.md#the-endpoint-with-infinitely-many-nodes) | Written · [Paper](results/de-branges-hermite/paper.pdf) | [Believed novel](PRIOR-WORK.md#the-de-branges-hermite-endpoint) |
+
+## [Minimum-time nonnegative scalar control](results/nonnegative-control-impulses/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Nonuniqueness of the minimum-time measure](results/nonnegative-control-impulses/README.md#nonuniqueness-of-the-minimum-time-measure) | Written · [Paper](results/nonnegative-control-impulses/paper.pdf) | [Believed novel](PRIOR-WORK.md#nonuniqueness-in-minimum-time-nonnegative-control) |

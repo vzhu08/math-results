@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp impulse counts in nonnegative control
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/nonnegative-control-impulses/README.md)
+
+[Lohéac, Trélat and Zuazua, Open Problem 4](https://cmc.deusto.eus/wp-content/uploads/2019/10/DiscHeat.pdf#page=21) ask for a bound with nonreal eigenvalues; their Proposition 5.2.5 treats real spectra. The new result uses the classical [Voorhoeve zero bound as presented by Zeng](https://www.ist.uni-stuttgart.de/de/forschung/pdfs./thesis_shenzeng.pdf#page=78) for an explicit bound on the common support of all optima, and determines the sharp fixed-system growth rate. [Novikov and Shapiro](https://arxiv.org/abs/1503.04026) treat a distinct-real-part zero problem. [Cavaré, Jungers and Lohéac](https://doi.org/10.1016/j.automatica.2025.112672) pursue sparsity and norm objectives.
+
+### Nonuniqueness in minimum-time nonnegative control
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/nonnegative-control-impulses/README.md#nonuniqueness-of-the-minimum-time-measure)
+
+[Open Problem 5](https://cmc.deusto.eus/wp-content/uploads/2019/10/DiscHeat.pdf#page=21) asks for uniqueness with nonreal eigenvalues. Nonuniqueness from proportional columns is elementary. The new written construction provides arbitrarily large optimizer polytopes in one fixed stable system, including an example with all impulse rays distinct. The comparison about a prescribed minimizer's support uses the wording of [Corollary 5.2.2 in the author manuscript](https://cmc.deusto.eus/wp-content/uploads/2019/10/DiscHeat.pdf#page=33).
+
 ### Norm convergence of de Branges Hermite series
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/de-branges-hermite/README.md)
 
