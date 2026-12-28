@@ -12,6 +12,11 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp positive Hermite interpolation costs
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/positive-hermite-cost/README.md)
+
+[OpenAI, Remark 6.12](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf#page=28) asks for the sharp exponential cost. [Chen](https://doi.org/10.5281/zenodo.25683929) proves estimates on the line and half-lines. [Pouly, §1](https://hexagonmath.org/pdf/2612.09378v1#page=4) treats a separate character-constrained problem at Dirichlet zeros. The new written result takes a uniform small-frequency limit for all closed supports with the stated interval property, computes its leading exponent as an attained variational radius and proves a strict mixed-frequency advantage for some parameters. The [paper](results/positive-hermite-cost/paper.pdf) gives the exact scopes and comparisons.
+
 ### Fast asymmetric Fourier zeros
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/asymmetric-fourier-zeros/README.md)
 

@@ -133,6 +133,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Sharp exponential costs for positive Hermite interpolation](positive-hermite-cost/README.md) | Determines the sharp small-frequency exponential cost on closed supports with the stated interval property. | Written · [Paper](positive-hermite-cost/paper.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-positive-hermite-interpolation-costs) |
 | [Simultaneous zeros beyond power-law Fourier sampling](asymmetric-fourier-zeros/README.md) | Infinite-dimensional simultaneous Schwartz zeros for fast asymmetric scales, including exponential powers. | Lean · [Paper](asymmetric-fourier-zeros/paper.pdf) | [Believed novel](../PRIOR-WORK.md#fast-asymmetric-fourier-zeros) |
 | [Two-tap filters over a radix ring](two-tap-grid/README.md) | The exact radix-ring product count is n + ceil((n−1)/p), with p the least prime missing from the radix. | Written · [Paper](two-tap-grid/paper.pdf) | [Screened](../PRIOR-WORK.md#two-tap-grid-unequal-corrections) |
 | [Two scalar functional equations of Bar-Natan](bar-natan-equations/README.md) | Gives an explicit family of solutions to both 2011 scalar equations and an elementary choice. | [Lean](bar-natan-equations/lean/README.md) · [Paper](bar-natan-equations/paper.pdf) | [Screened](../PRIOR-WORK.md#explicit-solutions-of-bar-natans-scalar-equations) |
