@@ -1,0 +1,666 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.1in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Weil}{\mathcal W}
+\newcommand{\La}{\Lambda}
+\newcommand{\ga}{\gamma}
+\newcommand{\dl}{\delta}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The energy of a prolate test]{The energy of a prolate test\\ for the Weil quadratic form}
+\author{Vincent Zhu}
+\date{December 28, 2026}
+\thanks{Vincent Zhu directed the research. OpenAI Codex selected the question, developed the
+proof and wrote the paper. Separate Codex sessions checked the arguments.}
+\begin{abstract}
+We prove a power-saving estimate for the conjectured tail of a smoothed two-mode prolate vector
+of Connes and Kastoris. Its energy gives an upper bound for the lowest Weil eigenvalue with one
+factor of $\log\lambda$ in place of three. The archimedean multiplier accounts for the
+logarithm. At integer dilations some of the oscillatory terms coincide exactly, giving a
+convergent prime-power contribution on the smaller scale of the prolate eigenvalue deficit. We
+also prove the upper bounds of the conjecture of Andrews, Connes and La~Gatta for each fixed
+eigenvalue in both symmetry classes. The proof makes no assumption on the zeros of zeta.
+\end{abstract}
+\maketitle
+
+\section{The test and the result}
+Write $d^*u=du/u$, $\lambda>1$, and $\ga=2\pi\lambda^2$. All additive Fourier transforms of
+prolate functions use the kernel $\e^{2\pi i xy}$. Let $h_{j,\lambda}$ be the real, unit $L^2$
+prolate functions of indices $j=0,4$ on $[-\lambda,\lambda]$, positive at zero and extended by
+zero. Their finite Fourier eigenvalues and deficits are $\chi_j$ and $\dl_j=1-\chi_j$. Set
+$\dl=\dl_4$. The vector $h_\lambda=a_\lambda h_{0,\lambda}+b_\lambda h_{4,\lambda}$ has norm
+one, integral zero and $b_\lambda>0$.
+
+We use precisely the corrections of Connes and Kastoris \cite[\S\S4--7]{CK}. Fix a Gevrey order
+$s>1$ and their cutoffs. Smooth $h_\lambda$ by multiplication with their even cutoff
+$\theta_\lambda$, equal to one on $|x|\le\lambda-2\lambda^{-3}$ and zero on
+$|x|\ge\lambda-\lambda^{-3}$. Subtract linear combinations of their two fixed even bumps to
+obtain $f_\lambda$ with $f_\lambda(0)=\int f_\lambda=0$. Define
+\[
+ E(f)(u)=\sqrt u\sum_{n\ge1} f(nu),\quad
+ K_\lambda=E(f_\lambda),\quad
+ k_\lambda=\chi_\lambda K_\lambda,\quad r_\lambda=K_\lambda-k_\lambda .
+\]
+Here the multiplicative cutoff $\chi_\lambda$ is zero on $u\le1/\lambda$ and one on
+$u\ge\e^\eta/\lambda$, where $\eta=\lambda^{-4}$. Thus $k_\lambda$ is supported on
+$[\lambda^{-1},\lambda]$. Its energy for the Weil form in the normalization of
+\cite[(27)--(31)]{CK} satisfies $\Weil(k_\lambda)=\Weil(r_\lambda)$ by the radical identity
+\cite[Lemma 8.1]{CK}. Denote the lowest eigenvalue of the restricted form by $\epsilon_\lambda$.
+
+Put $c_*=16/(11\pi)$ and define
+\begin{equation}\label{const}
+ C_m=c_*\sum_{j\ge1}\frac{\arcsin(1/(mj))}{j}\quad(m\ge1),
+ \qquad C_*=C_1 .
+\end{equation}
+In particular $C_m\ll1/m$. For $z>1$ put $V(z)=z^2/\sqrt{z^2-1}$.
+
+\begin{theorem}\label{main}
+For some $\kappa>0$, as $\lambda\to\infty$,
+\begin{align}
+ \norm{r_\lambda}_{L^2(d^*u)}^2
+ &=\dl(C_*+O(\lambda^{-\kappa})),\label{tail}\\
+ \Weil(k_\lambda)&=\dl\left(2C_*\log\lambda+C_\infty
+    -2\sum_{m\ge2}\frac{\La(m)}m C_m+o(1)\right), \label{energy}\\
+ C_\infty&=c_*\int_1^\infty
+   \frac{\log V(z)}{z\sqrt{z^2-1}}
+   \left(\sum_{1\le n\le z}\frac1n\right)\dd z .\notag
+\end{align}
+Here $\La$ is the von Mangoldt function. Both constant terms converge absolutely. For the
+Hermite limit $h$ of $h_\lambda$,
+\begin{equation}\label{rayleigh}
+ \epsilon_\lambda\le
+ \frac{\Weil(k_\lambda)}{\norm{k_\lambda}_{L^2(d^*u)}^2}
+ \sim \frac{2C_*}{\norm{E(h)}_{L^2(d^*u)}^2}\,\dl\log\lambda .
+\end{equation}
+\end{theorem}
+
+The leading equivalent in \eqref{tail} was already stated by Andrews, Connes and La~Gatta
+\cite[(29)]{ACL} with a reference to Connes and Kastoris. In the available version of that
+reference it is a conjecture \cite[Remark 10.2, (77)]{CK}. We prove a uniform power saving for
+all integer dilations in Lemma~\ref{sep}, which includes \eqref{tail}. Equation \eqref{rayleigh}
+sharpens \cite[Theorem 9.2]{CK}. The asymptotic equivalence concerns this particular Rayleigh
+quotient. A matching lower bound for the infimum would be a different question. We use the
+organization of the explicit formula into the two masses, the logarithmic Fourier multiplier and
+translated profiles in \cite[\S5.2, Lemma 5.6 and Proposition 5.7]{SAC}. At the trivial level we
+work directly with the geometric side at twice the normalization in that paper. In particular we
+do not use its extra input on the location of zeros, nor an identification with a positive
+spectral sum. Keeping the translates at their actual integer dilations is essential to the
+second term.
+
+\section{A finite family of oscillatory terms}
+Write $x=(\lambda u)^{-1}$ and define $F=F_\lambda$ by
+\[
+ r_\lambda(1/(\lambda x))=\sqrt{\dl x}\,F(x),\qquad
+ F(x)=\sqrt{\lambda/\dl}\sum_{n\ge1}\widehat f_\lambda(n\lambda x)
+ \quad (x\ge1).
+\]
+The second identity follows by Poisson summation. The part $x<1$ is supported on
+$[\e^{-\eta},1]$ and has $L^2(dx)$ norm $O(\lambda^{-1})$ by \cite[Proposition 7.4(ii)]{CK}. In
+the sequel $\norm{\cdot}_{X}$ means the $L^2(dx)$ norm on $[X,\infty)$. Take
+$Y=D_s\lambda^{3+2s}$ as in \cite[(59)]{CK} and $B=\lceil Y/\lambda\rceil$. Constants may depend
+on the fixed cutoffs and $s$.
+
+\begin{lemma}\label{model}
+For $x>1$ one has
+\begin{equation}\label{finite}
+ F(x)=\sum_{n=1}^B \{H(nx)+D(nx)\} + E_\lambda(x),\qquad
+ \norm{E_\lambda}_{X}\ll\lambda^{-1}X^{-1/2}\quad(X\ge1).
+\end{equation}
+Here, with $0\le b=O(\ga^{-1})$ and $c^2=2c_*+O(\lambda^{-1})$,
+\begin{align}
+ H(z)&=c A(z)\cos(\ga\xi(z)-\pi/4),&
+ A(z)&=((z^2-1)(z^2-b))^{-1/4},\label{phase}\\
+ \xi(z)&=\int_1^z \sqrt{\frac{w^2-b}{w^2-1}}\dd w,&
+ D(z)&=\sqrt{\lambda/\dl}\,(\widehat f_\lambda-\widehat h_\lambda)(\lambda z).
+ \notag
+\end{align}
+The correction satisfies
+\begin{equation}\label{repair}
+ D(z)=z^{-1}\int\sin(tz)\dd\mu(t),\qquad
+ \|\mu\|_{\rm TV}\ll1,\quad
+ \norm{\sum_{n\le B}D(n\,\cdot)}_1\ll\lambda^{-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The omitted frequencies have $n\lambda x\ge Y$. The exponential bound \cite[(60)]{CK} implies,
+for any fixed $L$ and $p>1$,
+\[
+ \sqrt{\lambda/\dl}\sum_{n>B}|\widehat f_\lambda(n\lambda x)|
+ \ll_{L,p}\lambda^{-L}x^{-p}\qquad(x\ge1).
+\]
+Indeed split the exponential at $4\pi\lambda^2$, absorb a factor $(n x/B)^{-p}$ in the remainder
+and use $\dl\asymp\lambda^9\e^{-4\pi\lambda^2}$. The same bound holds for $F(x)$ itself with
+$x^{-p}$ on $x\ge Y/\lambda$, by the same argument with $(n\lambda x/Y)^{-p}$.
+
+For either index $j$, the finite Fourier identity continues to the regular radial solution
+beyond the endpoint. Dunster's formula \cite[(3.5)--(3.7), (3.10)]{Dun}, as used in
+\cite[(43)--(46)]{CK}, applies with order zero, fixed index $j$, and parameter
+$b_j=\sigma_j^2=O(\ga^{-1})$. For this paragraph use $b_j$ in $A,\xi$ and write $P_j(z)$ for the
+ratio of the regular solution to its value at $1$. Then
+\[
+ L_j(z):=\sqrt{\pi\ga/2}\,P_j(z)
+ = A(z)\{\cos(\ga\xi(z)-\pi/4)
+     +O(\ga^{-1}+(\ga\xi(z))^{-1})\}
+ \quad(\ga\xi(z)\ge1)
+\]
+by the large argument expansion of $J_0$. Also $|L_j(z)|\ll A(z)$ everywhere on $z>1$, by the
+Bessel envelope. These assertions concern values only. They require no derivative estimate for
+the error. Since $\xi(1+v)\asymp\sqrt v$ on $0<v\le1$, the squared error on $1<z\le2$ is at most
+a constant times
+\[
+ \int_0^1 v^{-1/2}\min(1,\ga^{-2}/v)\dd v=O(\ga^{-1}).
+\]
+On $z\ge2$ the pointwise error is $O(1/(\ga z))$.
+
+We include a normalization check which avoids differentiating any eigenvalue asymptotic. The
+identity $A(z)^2/\xi'(z)=1/(z^2-b_j)$ gives, by integration by parts,
+\[
+ \int_a^\infty A(z)^2\cos^2(\ga\xi(z)-\pi/4)\dd z
+ =\tfrac12\arcsin(1/a)+O((\ga a^2)^{-1})\qquad(a\ge1).
+\]
+For the mean term use $A(z)^2=(1+O(b_j/z^2))/(z\sqrt{z^2-1})$. At $a=1$ take a one-sided limit
+after integration. Hence $\norm{L_j}_1^2 =\pi/4+O(\lambda^{-1})$. Write
+$\sqrt{\lambda/\dl}\widehat h_{j,\lambda}(\lambda z)=c_j L_j(z)$. Exact one-sided leakage
+\cite[(19)]{CK} gives
+\[
+ c_j^2(\pi/4+O(\lambda^{-1}))=(1-\chi_j^2)/(2\dl).
+\]
+In particular $c_0=O(\lambda^{-4})$, $c_4^2=4/\pi+O(\lambda^{-1})$ by \cite[(21)--(22)]{CK}.
+This calculation also gives $|h_{4,\lambda}(\lambda)|^2\sim4\pi\lambda\dl$. Taking $b=b_4$,
+$c=b_\lambda c_4$ and using $b_\lambda^2=8/11+O(\lambda^{-2})$ proves the asserted
+normalization. In summing errors the first index costs $O(\lambda^{-1})$ in norm on $[1,2]$. For
+$nx\ge2$ the error is $O((\ga^{-1}+\lambda^{-4})/(nx))$ and $\log B=O(\log\lambda)$. This proves
+\eqref{finite}.
+
+Finally put $d=f_\lambda-h_\lambda$. Integration by parts against the even function $d$ gives
+the sine integral in \eqref{repair} with $\mu$ the pushforward of
+$-(2\pi\sqrt{\lambda\dl})^{-1}\dd d$ under $t\mapsto2\pi\lambda t$, including the endpoint
+atoms. Theorem 5.1 of \cite{CK} gives $\|\mu\|_{\rm TV}\ll1$ and, by Plancherel,
+$\norm{D}_{1}\ll\lambda^{-1}$. The part of $\mu$ due to the two fixed bumps has variation
+$O(\lambda^{-3})$. The rest is supported at $|t|\asymp\lambda^2$. For $N=\lfloor\lambda\rfloor$,
+the first $N$ correction terms cost $O(\lambda^{-1}\sum_{n\le N}n^{-1/2})=O(\lambda^{-1/2})$ in
+norm. For $Y_0\ge1$ and $|t|\asymp\lambda^2$, covering by periods gives
+\[
+ \int_{Y_0}^{2Y_0}\left|\sum_{N<n\le B}\frac{\sin(ntx)}n\right|^2
+ \dd x\ll Y_0\sum_{n>N}n^{-2}\ll Y_0/N.
+\]
+Apply Minkowski with $\mu$, divide by $x$ and sum the squared bounds over dyadic intervals. The
+bump part costs $O(\lambda^{-3}\log B)$ by the triangle inequality. This proves \eqref{repair}.
+\end{proof}
+
+\section{Integer displacements}
+A dilation by $m$ matches the $j$th term with the $mj$th term. We quantify the entire
+correlation, allowing $m$ to grow.
+
+\begin{lemma}\label{sep}
+Uniformly in $1\le N\le B$ and $X\ge1$,
+\begin{align}
+ \norm{\sum_{N<n\le B}H(n\,\cdot)}_X
+ &\ll X^{-1/2}\left(N^{-1/2}+\lambda^{-1}\log B\right),
+ \qquad \norm{F}_X\ll X^{-1/2}.\label{local}
+\end{align}
+For some $\kappa>0$, uniformly in positive integers $m$,
+\begin{equation}\label{corr}
+ m\int_0^\infty F(x)F(mx)\dd x=C_m+O(\lambda^{-\kappa}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $U_n(x)=n\xi'(nx)$, allowing real indices for differentiation. For $n\ge2$, $x\ge1$ and
+$q=n^2x^2$,
+\[
+ \partial_n U_n(x)=\frac{q^2-2q+b}{(q-1)^{3/2}\sqrt{q-b}}
+ \ge\tfrac12,\qquad
+ -U_n'(x)=\frac{(1-b)n^3x}{(q-1)^{3/2}\sqrt{q-b}} .
+\]
+The second quantity is decreasing in $n$ even for $n\ge1$, $x>1$, as seen by dividing the
+denominator by $n^3$. Thus, for unequal $n,l\ge2$, the sum and difference of the two phase
+slopes are monotone and have magnitude at least $|n-l|/2$. The amplitude $A(nx)A(lx)$ decreases.
+The first derivative test gives
+\begin{equation}\label{off}
+ \left|\int_X^\infty H(nx)H(lx)\dd x\right|
+ \ll\frac{1}{\ga X^2 nl |n-l|}.
+\end{equation}
+Together with $|H(nx)|\ll1/(nx)$ this yields the first bound of \eqref{local}. For $n=1$,
+$\norm{H}_X\ll X^{-1/2}$. The partial sums of $\sum_{n\ge1}\sin(nv)/n$ are uniformly bounded in
+length and $v$. Indeed reduce to $|v|\le\pi$, split at $1/|v|$ and use partial summation on the
+upper range. Hence by \eqref{repair} $|\sum_{n\le B}D(nx)|\ll1/x$. This proves the second bound.
+
+For $l\ge2$ we also have
+\begin{equation}\label{first}
+ \left|\int_1^\infty H(x)H(lx)\dd x\right|
+ \ll\lambda^{-3/4}/l .
+\end{equation}
+On $1<x<1+\lambda^{-1}$ integrate the envelope $O((x-1)^{-1/4}/l)$. From $1+\lambda^{-1}$ to 2
+the second derivatives of the sum and difference phases have magnitude $\gg\ga$. Indeed $|U_1'|$
+is bounded below there and $|U_l'|/|U_1'|\le1/l$. The second derivative test with monotone
+amplitude costs $O(\ga^{-1/2}\lambda^{1/4}/l)$. For $x\ge2$ the estimate \eqref{off} applies
+with $n=1$ as $q\ge4$.
+
+In \eqref{corr} the strip $x<1$ costs $O(\lambda^{-1})$ by Cauchy--Schwarz, since
+$\norm{mF(m\,\cdot)}_{\exp(-\eta)}\ll1$ by \eqref{local} for $m\ge2$, and directly for $m=1$.
+For $x\ge1$ discard $E_\lambda$ in both factors and the unshifted correction by
+Lemma~\ref{model} and \eqref{local}, at cost $O(\lambda^{-1/2})$. In the product of the two sums
+of $H$, the pairs $n\ne mj$ with $n,mj\ge2$ cost at most
+\[
+ \frac{C}{\ga}\sum_{\substack{n,j\le B\\ n\ne mj}}\frac{1}{nj|n-mj|}
+ \ll\ga^{-1}\log^2 B .
+\]
+The other unequal pairs cost $O(\lambda^{-3/4}\log B)$ by \eqref{first}. The diagonal
+computation in Lemma~\ref{model} gives
+\[
+ m\sum_{mj\le B}\int_1^\infty H(mjx)^2\dd x
+ =\frac{c^2}2\sum_{mj\le B}\frac{\arcsin(1/(mj))}j+O(\ga^{-1}).
+\]
+Extending the sum to infinity costs $O(B^{-1})$ even when $m>B$.
+
+It remains to test the shifted correction $m\sum_{j\le B}D(mjx)$. Its norm is bounded uniformly,
+though it need not tend to zero uniformly. Put $T=\lambda^{1/10}$. By \eqref{local} and
+$|H(x)|\ll(x-1)^{-1/4}$ near one we can restrict the unshifted sum to $n\le T$ and $1+1/T\le
+x\le T$ at cost $O(T^{-1/4})$. For the left endpoint, separate $n=1$ and bound the remaining
+terms pointwise by $O(\log(2T))$. The sine integral in \eqref{repair} gives phases
+$\pm\ga\xi(nx)\pm tmjx$. Their second derivatives have magnitude $\gg\ga/(nT^3)$ independently
+of $m,j,t$. The amplitude $A(nx)/x$ decreases from at most $O(T^{1/4})$. After summation the
+second derivative test costs at most
+\[
+ C\|\mu\|_{\rm TV}\sum_{j\le B}\frac1j
+ \sum_{n\le T}T^{1/4}(nT^3/\ga)^{1/2}
+ \ll T^{13/4}\lambda^{-1}\log B .
+\]
+This proves \eqref{corr}, for example with $\kappa=1/50$.
+\end{proof}
+
+At $m=1$ we obtain \eqref{tail}. More generally, writing $R(t)=r_\lambda(\e^t)$ and $P(v)=\int
+R(t)R(t+v)\dd t$, we have
+\begin{equation}\label{arith}
+ P(\log m)=\dl\sqrt m\int F(x)F(mx)\dd x
+ =\frac\dl{\sqrt m}(C_m+O(\lambda^{-\kappa})).
+\end{equation}
+In particular \eqref{local} gives $\int_{-\infty}^{-\log\lambda-v}|R(t)|^2\dd t\ll\dl\e^{-v}$
+for every $v\ge0$. This is the localized estimate requested in \cite[Remark 10.2(d)]{CK}.
+
+\section{The two masses and the prime powers}
+For clarity we state the profile formula that we need. Take the real balanced function $R$ and
+the profile $\e^{-t/2}R(t)$ on the trivial group, in the terminology of \cite[Definition
+5.4]{SAC}. Let $I_\pm=\int \e^{\pm t/2}R(t)\dd t$ be its two masses and use the unitary Fourier
+transform $\mathcal F$ in angular frequency. The scalar geometric identity reads
+\begin{equation}\label{profile}
+ \Weil(r_\lambda)=2I_+I_-+
+ \int_{\R} w(\tau)|\mathcal F R(\tau)|^2\dd\tau
+ -2\sum_{m\ge2}\frac{\La(m)}{\sqrt m}P(\log m),
+\end{equation}
+where
+\[
+ w(\tau)=2\Re\frac{\Gamma_\R'}{\Gamma_\R}(1/2+i\tau),
+ \qquad \Gamma_\R(z)=\pi^{-z/2}\Gamma(z/2).
+\]
+Indeed the pole and prime terms follow from \cite[(28)--(29)]{CK}. For the real place, insert
+the Fourier representation of $P$ into \cite[(30)]{CK} and set $x=\e^v$. The negative of its
+multiplier is
+\[
+ -\log(4\pi)-\gamma_E+
+ \int_0^\infty\frac{\e^{-v/2}-\cos(\tau v)}{\sinh v}\e^{v/2}\dd v.
+\]
+The integral representation of the digamma function at $1/4+i\tau/2$ minus its value at $1/2$
+gives $w(\tau)$ for this expression. The interchange follows from the first derivative bound on
+$R$ in \cite[Proposition 7.7]{CK}, using $1-\cos(\tau v)\le\tau^2v^2/2$ near zero. Stirling's
+formula gives
+\begin{equation}\label{mult}
+ w(\tau)=\log(|\tau|/(2\pi))+O(1/|\tau|)\quad(|\tau|\ge1),
+ \qquad |w(\tau)|\ll\log(2+|\tau|).
+\end{equation}
+
+By \eqref{arith}, the prime sum without its factor $-2$ is
+\[
+ \dl\sum_{m\ge2}\frac{\La(m)}m C_m+o(\dl).
+\]
+Indeed up to $2Y/\lambda$ the total normalized error is $O(\lambda^{-\kappa}\log^2\lambda)$ even
+with $\La(m)\le\log m$. Beyond this range $x\ge\e^{-\eta}$ implies $mx\ge Y/\lambda$. By
+Cauchy--Schwarz and the rapid decay in Lemma~\ref{model}, $\sqrt m\,|P(\log
+m)|/\dl\ll_L\lambda^{-L}m^{-2}$. Absolute convergence follows from \eqref{const}. Grouping
+$n=mj$ and using $\sum_{m\mid n}\La(m)=\log n$ gives
+\[
+ \sum_{m\ge2}\frac{\La(m)}m C_m =
+ c_*\sum_{n\ge1}\frac{\log n}{n}\arcsin(1/n).
+\]
+
+For the two masses we have
+\[
+ I_-=\sqrt{\lambda\dl}\int F(x)\dd x,\qquad
+ I_+=\sqrt{\dl/\lambda}\int F(x)\frac{\dd x}{x}.
+\]
+By \eqref{local} the first integral costs $O(1)$ in absolute value per dyadic interval from $1$
+to $Y/\lambda$, hence $O(\log\lambda)$ in total, including the strip and the rapid tail. The
+second integral is $O(\lambda^{-\kappa})$. Indeed the strip, correction and error are
+$O(\lambda^{-1/2})$ by Cauchy--Schwarz. For $n\ge2$ integration of $H(nx)/x$ costs $O(1/(\ga
+n^2))$ by the first derivative test. For $n=1$ the interval of length $\lambda^{-1}$ next to one
+costs $O(\lambda^{-3/4})$ and on the rest the same test costs $O(\lambda^{1/4}/\ga)$.
+Consequently $I_+I_-=o(\dl)$.
+
+Already \eqref{mult}, $\|R\|_2^2\ll\dl$ and $\|R'\|_2\ll\lambda^{11+6s}\sqrt\dl$ from
+\cite[Proposition 7.7]{CK} give $\Weil(k_\lambda)=O(\dl\log\lambda)$ by splitting at
+$|\tau|=\lambda^{12+6s}$. Thus the improved upper bound follows independently of the more
+precise frequency analysis below.
+
+\section{The logarithmic frequency distribution}
+To compute the real-place term, reflect and translate the logarithmic variable and normalize by
+$\sqrt\dl$. This gives
+\[
+ U(v)=\e^{v/2}F(\e^v),\qquad
+ |\mathcal F U(\tau)|^2=|\mathcal F R(\tau)|^2/\dl
+\]
+by reality. Write $\rho_\lambda$ for the image of $|\mathcal F U(\tau)|^2\dd\tau$ under
+$\tau\mapsto|\tau|/\ga$.
+
+\begin{proposition}\label{spec}
+For every bounded continuous function $g$ on $[0,\infty)$,
+\begin{equation}\label{weak}
+ \lim_{\lambda\to\infty}\int g\,d\rho_\lambda
+ =c_*\sum_{n=1}^\infty\frac1n
+ \int_n^\infty g(V(z))\frac{\dd z}{z\sqrt{z^2-1}} .
+\end{equation}
+Moreover,
+\begin{equation}\label{archlimit}
+ \int\big(w(\ga y)-2\log\lambda\big)\dd\rho_\lambda(y)
+ \longrightarrow C_\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $4\le T\le\lambda$ let $\psi_T(v)$ be a smooth cutoff to $1+1/T\le x=\e^v\le2T$, equal to
+one on $1+2/T\le x\le T$, with values in $[0,1]$, total variation two and $|\psi'_T|\ll T$. Put
+\[
+ U_T(v)=\psi_T(v)\sqrt x\sum_{1\le n\le T} H(nx).
+\]
+The estimates in Lemmas~\ref{model} and \ref{sep} give
+\begin{equation}\label{smooth}
+ \norm{U-U_T}_{L^2(\R)}\ll T^{-1/4},\qquad
+ \norm{U'_T}_{L^2(\R)}\ll\ga T^6 .
+\end{equation}
+Indeed the omitted strip and correction cost $O(\lambda^{-1/2})$. The discarded indices and
+$x>T$ cost $O(T^{-1/2})$. Near one the first envelope costs $O(T^{-1/4})$ in norm and the
+remaining sum costs $O(T^{-1/2}\log T)$. For the derivative, each $\sqrt x A(nx)$ is decreasing
+and $O(T^{1/4})$ on the support. Its logarithmic derivative in $v$ is $O(T)$, while
+$nx\xi'(nx)\ll T^{5/2}$ there. This proves the crude derivative estimate even by summing the $T$
+suprema over a support of length $O(\log T)$.
+
+First fix $T$. The characteristic function on the signed frequency scale $\tau/\ga$ is the
+integral of $U_T(v)U_T(v+h/\ga)$ for a fixed real $h$, by Plancherel. Expand the cosines. On
+this compact interval all amplitudes and phase functions without the factor $\ga$ converge
+smoothly as $b\to0$, apart from the common scalar $c$, whose square converges. The phase
+increment for index $n$ tends uniformly to $hV(nx)$, by Taylor's formula. For two distinct
+indices the limiting derivatives differ except at finitely many points. In fact $V(nx)=V(lx)$
+with $n\ne l$ requires $x^2=n^{-2}+l^{-2}$. Remove arbitrarily small neighborhoods of these
+points and integrate by parts on the remaining intervals. The sum phases have strictly positive
+limiting derivative, including when the indices agree. Thus only the differences for equal
+indices remain. The limit of the characteristic function is
+\[
+ c_*\sum_{n\le T}\int_1^\infty
+ \psi_T(\log x)^2\cos(hV(nx))
+ \frac{\dd x}{nx\sqrt{n^2x^2-1}} .
+\]
+Let $T\to\infty$, using \eqref{smooth} for the translated products and the summable diagonal
+masses on the right. The continuity theorem for characteristic functions, or its probability
+version after dividing by the total mass, now gives \eqref{weak} upon taking absolute values of
+frequencies.
+
+We give the tail estimates because weak convergence alone would not suffice for the energy. For
+$|\tau|\le\ga/2$ each exponential in $\mathcal F U_T$ has phase derivative of magnitude at least
+$\ga/2$. Indeed $nx\xi'(nx)\ge1$. This derivative has at most two intervals of monotonicity,
+since the derivative of $q(q-b)/(q-1)$ in $q>1$ has numerator $q^2-2q+b$. By the first
+derivative test and the variation bound on the cutoff, $|\mathcal F U_T(\tau)|\ll T^{5/4}/\ga$.
+Choosing $T=\lambda^{1/10}$ in \eqref{smooth} yields
+\begin{equation}\label{low}
+ \rho_\lambda([0,1/2])\ll T^{-1/2}+T^{5/2}/\ga
+ \ll\lambda^{-1/20}.
+\end{equation}
+On this range $|w(\ga y)-2\log\lambda|\ll\log\lambda$, so its contribution vanishes.
+
+For $L\ge4^{20}$ use $T=\min(\lambda,L^{1/20})$. By \eqref{smooth} and Plancherel,
+\[
+ \rho_\lambda([L,\infty))\ll T^{-1/2}+T^{12}/L^2
+ \ll L^{-1/40}+\lambda^{-1/2}.
+\]
+For $L>\lambda^{14+6s}$ instead use the derivative bound on $R$, which gives
+$\rho_\lambda([L,\infty))\ll \lambda^{22+12s}/(\ga L)^2$. Summing on dyadic intervals, weighted
+by $1+\log L$, proves
+\[
+ \lim_{A\to\infty}\limsup_{\lambda\to\infty}
+ \int_{y>A}(1+\log y)\dd\rho_\lambda(y)=0 .
+\]
+Indeed the constant $\lambda^{-1/2}$ contributes only $O_s(\lambda^{-1/2}\log^2\lambda)$ below
+the switching point. Now \eqref{mult} gives $w(\ga y)-2\log\lambda=\log y+O(\ga^{-1})$ uniformly
+on $y\ge1/2$. Since $V\ge2$, equations \eqref{weak} and \eqref{low} and the upper tail estimate
+give \eqref{archlimit}. The integral defining $C_\infty$ is finite by comparison with
+$(z-1)^{-1/2}(1+|\log(z-1)|)$ near one and $z^{-2}\log^2z$ at infinity.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+By \eqref{tail} the total mass in \eqref{archlimit} is $C_*+O(\lambda^{-\kappa})$.
+Multiplication by $2\log\lambda$ therefore introduces an $o(1)$ error. Substitution in
+\eqref{profile} and the estimates of Section~4 prove \eqref{energy}.
+
+Finally, $k_\lambda\to E(h)$ in $L^2(d^*u)$. Indeed \cite[Proposition 9.1]{CK} reduces this to
+comparing $E(h_\lambda)$ with $E(h)$ on the window. By the uniform Hermite estimate of
+\cite[\S2.3]{CK}, the part of the difference from $nu\le\lambda$ is $O(\lambda^{-1}u^{-1/2})$
+there, with squared norm $O(\lambda^{-1})$. The remaining sum has exponentially small norm by
+the Gaussian decay of $h$. Also $h(0)=\int h=0$, by Fourier invariance and \cite[(25)]{CK}. Thus
+$E(h)$ is square integrable by Poisson summation. It is nonzero since $h$ is a nonzero
+polynomial times a Gaussian, of constant strict sign sufficiently far out. This proves
+\eqref{rayleigh} by the variational principle.
+\end{proof}
+
+\section{The upper bounds in both symmetry classes}\label{ladder}
+Write $\epsilon_{\lambda,+}(j)$ and $\epsilon_{\lambda,-}(j)$ for the $j$th eigenvalues,
+starting at $j=1$, in the even and odd subspaces for $u\mapsto1/u$, respectively. For any even
+prolate index $r$ put $\dl_r=1-|\chi_r|$, as in \cite[\S2.5]{ACL}. The unrestricted estimate
+does not by itself bound either prescribed symmetry class. In particular, orthogonal projection
+need not decrease an indefinite quadratic form.
+
+\begin{theorem}\label{upper}
+For every fixed positive integer $J$, for $1\le j\le J$ and $\lambda$ sufficiently large
+depending on $J$,
+\[
+ \epsilon_{\lambda,+}(j)\le C_J\dl_{4j}\log\lambda,\qquad
+ \epsilon_{\lambda,-}(j)\le C_J\dl_{4j+2}\log\lambda
+\]
+for a constant $C_J$. These are the two upper inequalities of \cite[Hypothesis 3.4, (32)]{ACL}.
+\end{theorem}
+
+We first explain how to project without assuming positivity. Use the centered transform
+$L_g(z)=\int_{\R}g(\e^t)\e^{zt}\dd t$ and write $\Pi_\sigma$ for projection onto reciprocal
+parity $\sigma=\pm1$. The classical explicit formula \cite{W} with the normalization
+\eqref{profile} gives, for smooth real tests of compact logarithmic support,
+\begin{equation}\label{zeros}
+ \Weil(g)=\sum_{z}L_g(z)L_g(-z),
+\end{equation}
+where $z=\rho-1/2$ runs over the centered nontrivial zeta zeros with multiplicity. This follows
+by applying the formula to the autocorrelation, whose transform is the displayed product. The
+series converges absolutely by integration by parts and the classical $O(T\log(2+T))$ zero count
+for $T\ge1$. At $z$ purely imaginary each term is nonnegative.
+
+\begin{lemma}\label{proj}
+For any $J$, either both parity classes have at least $J$ strictly negative eigenvalues on all
+sufficiently large windows, or there is a finite multiset $S$ of centered zeros with $|\Re
+z|<1/2$ such that
+\[
+ \Weil(\Pi_\sigma g)\le\Weil(g)+\sum_{z\in S}|L_g(z)|^2
+\]
+for every such $g$ and both choices of $\sigma$.
+\end{lemma}
+\begin{proof}
+If the off-line zeros comprise fewer than $J$ distinct quartets, take all of them, with
+multiplicity, for $S$. By \eqref{zeros}, $\Weil(\Pi_{-\sigma}g)\ge-\sum_{z\in
+S}|L_{\Pi_{-\sigma}g}(z)|^2$. The sum here is at most $\sum_{z\in S}|L_g(z)|^2$ by symmetry. The
+two projections are orthogonal for $\Weil$, proving the claim.
+
+Otherwise choose $J$ distinct quartets with representatives $z_i$ in the open first quadrant, of
+multiplicities $d_i$. There are no real nontrivial zeta zeros, by the alternating series. Let
+$\xi_{\rm Riem}$ be Riemann's entire completed function and put
+\[
+ B_0(z)=\xi_{\rm Riem}(1/2+z)
+ \prod_{i=1}^J\big((z^2-z_i^2)(z^2-\bar z_i^2)\big)^{-d_i}.
+\]
+It is real entire and even, is nonzero at the selected zeros and vanishes at every other
+centered zero. Take $e=0$ or $1$ according as $\sigma=+$ or $-$. Among transforms $z^e
+B_0(z)P(z^2)$ with $P$ a real polynomial prescribe arbitrary values $i a_j$ in the even case or
+$a_j$ in the odd case at $z_j$, where $a_j$ are real. Indeed the nodes $z_j^2,\bar z_j^2$ are
+distinct, and interpolation at conjugate nodes with conjugate data gives real coefficients.
+Choose $P$ linearly in the data by interpolation of degree $<2J$.
+
+These transforms are realized by real tests of parity $\sigma$ decaying with all derivatives
+faster than every exponential in $|t|$. To see this, invert on the imaginary axis. Stirling's
+formula and polynomial strip bounds for zeta give rapid decay on each bounded vertical strip, so
+one may shift the contour to any fixed real part, also after multiplying by powers of $z$. The
+resulting transforms in \eqref{zeros} give $-4\sum_j d_j a_j^2$. To apply the formula with
+compact support, multiply the inverse transforms by a common even smooth cutoff equal to one on
+$[-T,T]$ and zero outside $[-2T,2T]$, by rescaling a fixed cutoff. The transforms converge at
+each zero and are dominated by $O((1+|\Im z|)^{-2})$ on $|\Re z|\le1/2$, uniformly for $T\ge1$,
+by integration by parts. Thus the matrices of the forms converge to the displayed negative
+definite form. Fix a sufficiently large $T$ and apply the min--max principle on every larger
+window.
+\end{proof}
+
+\begin{lemma}\label{fixed}
+Fix $d\in\{0,2\}$ and $r=d+4i$ with $i\ge1$ fixed. Carry out the construction of Section~1 for
+the unit, zero-integral combination of $h_{d,\lambda}$ and $h_{r,\lambda}$ with positive
+coefficient of $h_{r,\lambda}$. Denote the result by $k_{\lambda,i}$ and its remainder by
+$r_{\lambda,i}$. Then
+\[
+ |\Weil(k_{\lambda,i})|\ll_i\dl_r\log\lambda,\qquad
+ |L_{k_{\lambda,i}}(z)|\ll_{i,z}\sqrt{\dl_r}
+ \quad\text{at each fixed centered zero }z.
+\]
+Also $k_{\lambda,i}$ converges in $L^2(d^*u)$ to the image under $E$ of the limiting Hermite
+combination.
+\end{lemma}
+
+\begin{proof}
+Here are the details of the fixed-index changes. By \cite[(14)--(17), \S2.6]{ACL}, the two
+Fourier eigenvalues have the same sign $\sigma=(-1)^{d/2}$, the ratio $\dl_d/\dl_r$ is
+$O_i(\lambda^{-8})$ and the coefficients converge, with nonzero coefficient of the higher mode.
+The common sign and the zero integral give an $O_i(\dl_r)$ value at zero, by subtracting
+$\sigma$ times the integral from that value. Dunster's radial formula applies to either fixed
+index. The normalization argument in Lemma~\ref{model} therefore gives
+$|h_{l,\lambda}(\lambda)|\ll_i\sqrt{\lambda\dl_l}$ for $l=d,r$. Here and below the factors of
+$\chi_l$ in the radial continuation are kept with their signs before taking absolute values.
+
+For an explicit check on the inner layer, let $P$ be the prolate solution in the variable
+$y=x/\lambda$ normalized by $P(1)=1$. Its equation is $((1-y^2)P')'=\ga^2(y^2-b_l)P$.
+Integrating from the regular endpoint gives
+\[
+ |P'(y)|\le C\ga^2\max_{y\le v\le1}|P(v)|
+ \qquad(1-2\lambda^{-4}\le y<1).
+\]
+The integral Gronwall inequality bounds $|P|$ by $\exp(2C\ga^2\lambda^{-4})=O(1)$ on that
+interval. In the physical variable the derivative thus costs a factor $O(\lambda^3)$ times the
+endpoint size. At the other endpoint use evenness. The omitted layer has total length
+$4\lambda^{-3}$, so its integral is $O_i(\lambda^{-5/2}\sqrt{\dl_r})$. This also bounds both
+bump coefficients. Its variation, including the jump and the cutoff derivative, is
+$O_i(\sqrt{\lambda\dl_r})$, yielding \eqref{repair}.
+
+For the frequency cutoff, differentiation of the finite Fourier identity of a unit mode costs at
+most $|\chi_l|^{-1}\sqrt{2\lambda}(2\pi\lambda)^a$ in derivative order $a$. In particular the
+negative sign of $\chi_{4i+2}$ costs nothing. Leibniz's rule, the cutoff derivative bounds and
+integration over $[-\lambda,\lambda]$ give
+\[
+ \|f_\lambda^{(a)}\|_1+\lambda^{-1}\|(xf_\lambda)^{(a)}\|_1
+ \ll_i\lambda^{3/2}(C_i\lambda^3)^a(a!)^s
+\]
+in ordinary additive $L^1$. Optimizing by \cite[Lemma 4.2]{CK} gives (58)--(60) there after
+enlarging $D_s$. All powers multiplying $\exp(-4\pi\lambda^2)$ are harmless in the rapid tail
+bound, since $\dl_r\asymp_i\lambda^{2r+1}\exp(-4\pi\lambda^2)$. The strip estimate uses just the
+inner layer for the first term and the radial bound and repair for the others. The derivative
+estimate $\|R'\|_2\ll_i\lambda^{O_i(1)}\sqrt{\dl_r}$ follows as in \cite[Proposition 7.7]{CK}.
+Indeed the radial derivative bound \cite[(49)]{CK} follows by integrating the differential
+equation from $1$ for either fixed mode, giving $|yP'(y)|\ll\ga^2 y^2$ for $y\ge1$ by the radial
+envelope. Below $Y$ there are polynomially many terms with polynomial derivative bounds times
+$\sqrt{\dl_r}$ on an interval of logarithmic length $O_i(\log\lambda)$. For the repair use
+$\|x(f_\lambda-h_\lambda)\|_1\ll_i\lambda^{-3/2}\sqrt{\dl_r}$. Above $Y$ the extra frequency in
+the derivative part of (60) is absorbed in the same exponential margin as in Lemma~\ref{model}.
+
+We consequently have \eqref{finite}, \eqref{repair} and \eqref{local} with $\dl_r$ and bounded
+$c$ for this pair. These suffice for the energy upper bound. The prime terms up to $2Y/\lambda$
+cost $O_i(\dl_r\log\lambda)$ by \eqref{local} and $\sum_{m\le X}\La(m)/m\ll\log(2X)$, with a
+negligible tail as above. For the masses use the absolute dyadic bounds of Section~4 on $\int
+F(x)\dd x$ and $\int F(x)\dd x/x$. The multiplier costs $O_i(\dl_r\log\lambda)$ by the
+polynomial derivative bound. The Hermite convergence follows by the same argument as for
+\eqref{rayleigh}. In that argument the comparison with the hard window in \cite[Proposition
+9.1]{CK} only uses the size of the endpoint layer, the two bump coefficients and the strip
+bound, all just checked for this pair.
+
+For the assertion at fixed zeros, $L_{K_\lambda}(z)=0$ there, by the Mellin identity for
+$E(f_\lambda)$, initially in $\Re z>1/2$ and then by continuation. Its Mellin factor multiplying
+$\zeta(1/2+z)$ is regular for $\Re z>-1/2$. Thus it suffices to bound
+\[
+ L_{r_{\lambda,i}}(z)
+ =\sqrt{\dl_r}\,\lambda^{-z}\int_0^\infty F(x)x^{-1/2-z}\dd x.
+\]
+The strip costs $O(\lambda^{-1})$ inside this integral. The error of \eqref{finite} on a dyadic
+interval $[X,2X]$ costs $O_z(\lambda^{-1} X^{-1/2-\Re z})$, which is summable. For the $H$ terms
+the first derivative test as in the estimate of $I_+$ gives $O_z(\lambda^{-3/4})$ in total,
+since $x^{-1/2-z}$ is bounded and has finite variation on $[1,\infty)$. For the correction in
+\eqref{repair} integrate $x^{-3/2-z}\sin(ntx)$ over $x\ge1$. This costs $O_z(1/(n|t|))$ at
+$|t|\asymp\lambda^2$ by parts. The extra $1/n$ makes the sum converge. The bump measure costs
+$O_z(\lambda^{-3}\log B)$ by absolute integration. Since $|\lambda^{-z}|\le\lambda^{1/2}$, this
+proves the required bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{upper}]
+Fix $j\le J$ and put $d=0$ for $\sigma=+$ or $d=2$ for $\sigma=-$. The first alternative of
+Lemma~\ref{proj} is immediate for the desired upper bounds. In the second, use $k=\sum_{i=1}^j
+a_i k_{\lambda,i}$ for real coefficients $a_i$. In the expansion \eqref{zeros}, the
+critical-line part is a sum of squares. For each $k_{\lambda,i}$ this part is
+$O_J(\dl_{d+4i}\log\lambda)$ by Lemma~\ref{fixed}, since the total off-line part is
+$O_J(\dl_{d+4i})$ and there are only finitely many off-line zeros. By Cauchy--Schwarz the
+critical-line part for $k$ is $O_J(\dl_{d+4j}\log\lambda\sum_i a_i^2)$. The off-line part and
+the projection cost in Lemma~\ref{proj} are both $O_J(\dl_{d+4j}\sum_i a_i^2)$.
+
+The limiting Hermite combinations have Fourier sign $\sigma$ and zero integral and thus vanish
+at zero. Their images under $E$ have the required parity by Poisson summation. They are linearly
+independent because any nonzero combination before applying $E$ is a polynomial times a Gaussian
+with constant strict sign far out. Gram convergence now gives $\|\Pi_\sigma k\|_2^2\gg_J\sum_i
+a_i^2$. This supplies a $j$-dimensional trial space in the indicated sector. The min--max
+principle proves the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ACL}
+R.~Andrews, A.~Connes and A.~La~Gatta, \emph{The uncertainty operator, the Weil ground state and
+the zeros of zeta: a numerical study and conditional positivity of the Weil quadratic form},
+2026,
+\href{https://arxiv.org/abs/2611.13129v1}{arXiv:2611.13129v1}.
+\bibitem{CK}
+A.~Connes and D.~Kastoris, \emph{On eigenvalues of the Weil quadratic form}, 2026,
+\href{https://arxiv.org/abs/2612.11934v1}{arXiv:2612.11934v1}.
+\bibitem{Dun}
+T.~M.~Dunster, \emph{Asymptotics of prolate spheroidal wave functions}, J. Classical Analysis
+\textbf{11} (2017),
+\href{https://arxiv.org/abs/1601.00699v3}{arXiv:1601.00699v3}.
+\bibitem{SAC}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}, December 25,
+2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{OpenAI/math, revision 0364b3e}.
+\bibitem{W}
+A.~Weil, \emph{Sur les formules explicites de la th\'eorie des nombres premiers}, Comm. S\'em.
+Math. Univ. Lund, Tome suppl\'ementaire (1952), 252--265.
+\end{thebibliography}
+\end{document}

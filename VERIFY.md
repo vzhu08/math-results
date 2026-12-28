@@ -593,3 +593,15 @@ The [written paper](results/nonnegative-control-impulses/paper.pdf) proves the c
 ## Gaussian convolution and extreme rays
 
 The [written paper](results/doubly-positive-extremals/paper.pdf) proves the tent–Gaussian conclusions for the full cone, the common-factor criterion and the paired-shift extremals with perturbations. The comparison uses the numbered questions in the preprint.
+
+## Positive Kohn spectra of standard sphere quotients
+
+The [Lean project](results/kohn-spectrum/lean/README.md) checks weighted divisor inversion from all positive tests, congruence-model rigidity, and the higher-dimensional bidegree formula and obstruction. The geometric dictionary, finite cutoffs, general free-unitary classification and five-dimensional bidegree rigidity are in the [written paper](results/kohn-spectrum/kohn.pdf). The three Python files alongside it reproduce the finite calculations.
+
+## Critical traces of a vibrating string
+
+The [written paper](results/string-observation-traces/paper.pdf) proves strong oscillation and the patch converse, the critical-time closure and the sharp cost for finitely many omitted modes. The [LaTeX source](results/string-observation-traces/paper.tex) accompanies the six-page PDF. The project has written proof status.
+
+## The energy of a prolate test for the Weil quadratic form
+
+The [written paper](results/weil-prolate/weil.pdf) gives the displacement-uniform trial estimate, the two-term trial energy and the fixed-index even and odd upper bounds. The [LaTeX source](results/weil-prolate/weil.tex) supplies exact hypotheses and derivations.

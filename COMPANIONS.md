@@ -554,3 +554,26 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [The order-two real-zero criterion](results/doubly-positive-extremals/README.md#the-order-two-real-zero-criterion) | Written · [Paper](results/doubly-positive-extremals/paper.pdf) | [Believed novel](PRIOR-WORK.md#an-order-two-criterion-for-extremality) |
 | [Paired sign shifts](results/doubly-positive-extremals/README.md#paired-sign-shifts) | Written · [Paper](results/doubly-positive-extremals/paper.pdf) | [Believed novel](PRIOR-WORK.md#extreme-rays-from-paired-sign-shifts) |
+
+## [The positive Kohn spectrum of standard sphere quotients](results/kohn-spectrum/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Finite free unitary actions in complex dimension two](results/kohn-spectrum/README.md#finite-free-unitary-actions-in-complex-dimension-two) | Written · [Paper](results/kohn-spectrum/kohn.pdf) | [Believed novel](PRIOR-WORK.md#kohn-rigidity-for-free-unitary-actions-on-the-three-sphere) |
+| [Equal-order divisor inversion](results/kohn-spectrum/README.md#equal-order-divisor-inversion) | [Lean infinite-test theorem](results/kohn-spectrum/lean/README.md) · [Paper](results/kohn-spectrum/kohn.pdf) | [Believed novel](PRIOR-WORK.md#equal-order-divisor-inversion) |
+| [The bidegree obstruction](results/kohn-spectrum/README.md#the-bidegree-obstruction) | [Lean formula theorem](results/kohn-spectrum/lean/README.md) · [Paper](results/kohn-spectrum/kohn.pdf) | [Believed novel](PRIOR-WORK.md#the-kohn-bidegree-obstruction) |
+| [Bidegree rigidity in real dimension five](results/kohn-spectrum/README.md#bidegree-rigidity-in-real-dimension-five) | Written · [Paper](results/kohn-spectrum/kohn.pdf) | [Believed novel](PRIOR-WORK.md#bidegree-rigidity-on-five-sphere-quotients) |
+| [Finite determination with unknown order and dimension](results/kohn-spectrum/README.md#finite-determination-with-unknown-order-and-dimension) | Written · [Paper](results/kohn-spectrum/kohn.pdf) | [Believed novel](PRIOR-WORK.md#finite-determination-of-positive-kohn-multiplicities) |
+
+## [Critical traces of a vibrating string](results/string-observation-traces/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Closure at the critical time](results/string-observation-traces/README.md#closure-at-the-critical-time) | Written · [Paper](results/string-observation-traces/paper.pdf) | [Believed novel](PRIOR-WORK.md#uniform-string-trace-closure-at-the-critical-time) |
+| [Sharp approximation cost](results/string-observation-traces/README.md#sharp-approximation-cost) | Written · [Paper](results/string-observation-traces/paper.pdf) | [Believed novel](PRIOR-WORK.md#sharp-amplitude-cost-for-string-traces) |
+
+## [The energy of a prolate test for the Weil quadratic form](results/weil-prolate/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Fixed-index parity upper bounds](results/weil-prolate/README.md#fixed-index-parity-upper-bounds) | Written · [Paper](results/weil-prolate/weil.pdf) | [Believed novel](PRIOR-WORK.md#single-logarithm-parity-upper-bounds) |

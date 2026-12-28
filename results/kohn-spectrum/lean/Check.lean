@@ -1,0 +1,8 @@
+import AstraLive.Solution
+
+#check SpectralGeometry.kohnDivisorInversion
+#print axioms SpectralGeometry.kohnDivisorInversion
+#check SpectralGeometry.kohnLensRigidity
+#print axioms SpectralGeometry.kohnLensRigidity
+#check SpectralGeometry.kohnBidegreeRecovery
+#print axioms SpectralGeometry.kohnBidegreeRecovery
