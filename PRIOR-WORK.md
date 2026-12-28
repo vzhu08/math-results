@@ -13,7 +13,7 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 ## Claims we believe are new
 
 ### Abelian-twisted geodesic lengths
-**Believed novel** · 2026-12-28 · [Result](results/abelian-twisted-lengths/README.md)
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/abelian-twisted-lengths/README.md)
 
 [Cornelissen and Peyerimhoff](https://doi.org/10.1007/978-3-031-27704-7_12) ask whether abelian twists determine isometry. [Garoufalidis and Reid, §5](https://arxiv.org/abs/1509.05309) construct cusped isospectral examples. [Arapura et al., Theorem 1.1](https://arxiv.org/abs/1705.01647) give length isospectrality and compatible integral cohomology, and [Bartel and Page, Theorem 3.8](https://arxiv.org/abs/1605.04866v5) give rational homology module realizations. The new constructions give equality of primitive oriented length multisets in each corresponding integral homology class under a single identification. They give smooth examples near curvature −1, hyperbolic examples, and hyperbolic examples at every prescribed positive first Betti number. See the [paper](results/abelian-twisted-lengths/twisted.pdf).
 
