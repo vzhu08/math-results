@@ -319,3 +319,9 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Minimum-time nonnegative control, version 2, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/50930372a276c6022bd88d39e435fc16d63ff325/results/nonnegative-control-impulses/README.md) adds the Lean support bound and nonuniqueness theorem to the original written paper.
 
 **Gaussian convolution and extreme rays, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/50930372a276c6022bd88d39e435fc16d63ff325/results/doubly-positive-extremals/README.md) links one paper covering the three written contributions.
+
+**Positive Kohn spectra of standard sphere quotients, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/c1db8d0c722dadca0137701e6bf8a2e511b9d801/results/kohn-spectrum/README.md) accompanies six written results and the three stated Lean formula theorems.
+
+**Critical traces of a vibrating string, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/c1db8d0c722dadca0137701e6bf8a2e511b9d801/results/string-observation-traces/README.md) accompanies the three reviewed written results.
+
+**The energy of a prolate test for the Weil quadratic form, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/c1db8d0c722dadca0137701e6bf8a2e511b9d801/results/weil-prolate/README.md) accompanies the two reviewed written results.
