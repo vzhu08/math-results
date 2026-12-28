@@ -325,3 +325,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Critical traces of a vibrating string, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/c1db8d0c722dadca0137701e6bf8a2e511b9d801/results/string-observation-traces/README.md) accompanies the three reviewed written results.
 
 **The energy of a prolate test for the Weil quadratic form, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/c1db8d0c722dadca0137701e6bf8a2e511b9d801/results/weil-prolate/README.md) accompanies the two reviewed written results.
+
+**Divisor rank on expanders, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/2fc6ac291a02ff6a26b0a69f377d2d490d0077ea/results/graph-divisor-expansion/README.md) accompanies two reviewed written results.
