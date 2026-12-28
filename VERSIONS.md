@@ -309,3 +309,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Adjacency polynomial reconstruction, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/8f7560782be259575e66b027837f5d105f9d342e/results/edge-vertex-polynomial-decks/README.md) accompanies the written theorems, finite census and two distinct Lean proof packages.
 
 **Minimal-time nonnegative heat controls, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/4335dc2927e2c63f595e7117fcf51d956b4a9007/results/heat-boundary-impulses/README.md) accompanies the written theorems and the linked Lean proofs of atomicity with terminal mass and uniqueness with symmetry.
+
+**Signed Dirac rigidity for round spin lens spaces, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/3f2aeffab9176be380a63d8f24ae5ced4a00b74d/results/spin-lens-rigidity/README.md) accompanies the written geometric theorem, finite checks and the verified Lean generating-function theorem.
+
+**de Branges Hermite series, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/3f2aeffab9176be380a63d8f24ae5ced4a00b74d/results/de-branges-hermite/README.md) accompanies the written norm-convergence and endpoint theorems.
