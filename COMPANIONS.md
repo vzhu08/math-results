@@ -510,3 +510,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Fifty](results/rigid-trominoes/README.md#fifty) | Written · [Paper](results/rigid-trominoes/paper.pdf) | [Screened](PRIOR-WORK.md#rigid-trominoes-fifty) |
 | [Isolation](results/rigid-trominoes/README.md#isolation) | Lean lemma · [Proof](results/rigid-trominoes/lean/isolation/README.md) | [Screened](PRIOR-WORK.md#rigid-trominoes-isolation) |
+
+## [The sharp threshold for primitive length multiplicities on closed hyperbolic surfaces](results/primitive-length-spectrum/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Structure at the critical scale](results/primitive-length-spectrum/README.md#structure-at-the-critical-scale) | Written · [Paper](results/primitive-length-spectrum/paper.pdf) | [Believed novel](PRIOR-WORK.md#primitive-length-structure) |

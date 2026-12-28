@@ -202,6 +202,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [The sharp threshold for primitive length multiplicities on closed hyperbolic surfaces](primitive-length-spectrum/README.md) | The sharp order of the absolute primitive-length discrepancy on closed hyperbolic surfaces is exp(T/2)/T. | Written · [Paper](primitive-length-spectrum/paper.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-primitive-length-discrepancy) |
 | [An octic tube around a trefoil](octic-trefoil-tube/README.md) | The paper constructs a degree-eight polynomial whose entire real zero set at the specified level is the smooth boundary of a tube around a trefoil, and obtains the matching degree minimum for that scope using Kuperberg’s geometric lower bound.. | Written · [Paper](octic-trefoil-tube/paper.pdf) | [Screened](../PRIOR-WORK.md#octic-trefoil-tube) |
 | [A geometric construction of planar extensions with dilation three](planar-extension-dilation/README.md) | A written construction enlarges a connected planar set of finite length by a controlled amount so that any pair of points of the enlarged set can be joined within three times its Euclidean distance. | Written · [Paper](planar-extension-dilation/paper.pdf) | [Screened](../PRIOR-WORK.md#planar-extension-dilation) |
 

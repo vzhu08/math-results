@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sharp primitive length discrepancy
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/primitive-length-spectrum/README.md)
+
+[Kelmer](https://arxiv.org/abs/1108.2977) proves a strong multiplicity-one result under a strict small-discrepancy threshold. The paper proves the exact critical order for unequal pairs in dimension two and constructs a pair that attains it. [Kelmer's cusped extension](https://arxiv.org/abs/1402.4780) concerns finite-volume manifolds under sparse exceptions.
+
+### Primitive length structure
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/primitive-length-spectrum/README.md#structure-at-the-critical-scale)
+
+[Bartel and Page](https://arxiv.org/abs/2407.07240) analyze spectral multiplicity and supply arithmetic context. This paper gives a criterion for existing surface pairs at the critical scale in terms of finitely many rays and a phase-sum identity. See the [motivating threshold](https://arxiv.org/abs/1108.2977).
+
 ### Orbit width exact elementary width
 **Believed novel** · 2026-12-27 · Moderate confidence · [Result](results/orbit-width/README.md)
 
