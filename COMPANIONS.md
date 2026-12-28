@@ -583,3 +583,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Orientation rank and directed cutwidth](results/graph-divisor-expansion/README.md#orientation-rank-and-directed-cutwidth) | Written · [Paper](results/graph-divisor-expansion/expansion.pdf) | [Believed novel](PRIOR-WORK.md#orientation-rank-and-directed-cutwidth) |
+
+## [Moment counterexamples for quasi-infinitely divisible laws](results/quasi-levy-moments/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Weight classification and matching Fourier jets](results/quasi-levy-moments/README.md#weight-classification-and-matching-fourier-jets) | Written · [Paper](results/quasi-levy-moments/paper.pdf) | [Believed novel](PRIOR-WORK.md#weight-classification-and-matching-fourier-jets) |

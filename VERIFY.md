@@ -609,3 +609,7 @@ The [written paper](results/weil-prolate/weil.pdf) gives the displacement-unifor
 ## Divisor rank on expanders
 
 The [written paper](results/graph-divisor-expansion/expansion.pdf) proves the conductance-band existence theorem and the orientation rank bound. The [LaTeX source](results/graph-divisor-expansion/expansion.tex) supplies the precise multigraph hypotheses.
+
+## Moment counterexamples for quasi-infinitely divisible laws
+
+The [written paper](results/quasi-levy-moments/paper.pdf) proves both Jordan-tail counterexamples and the Fourier interpolation under the stated counting hypotheses. The exact proof appears in the [LaTeX source](results/quasi-levy-moments/paper.tex).

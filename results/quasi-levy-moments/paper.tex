@@ -1,0 +1,437 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Moments of quasi-infinitely divisible laws]{Moments of quasi-infinitely divisible laws\\
+and interpolation of characteristic functions}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in Codex,
+identified the problem, developed the proofs and wrote the paper.
+Separate AI sessions reviewed the arguments and their scope.}
+\date{December 28, 2026}
+\begin{abstract}
+We answer a question of Lindner, Pan and Sato. A finite first
+moment of a quasi-infinitely divisible law need not give a finite
+first moment on either Jordan tail of its quasi-L\'evy measure.
+An exponential density with short added pulses gives an explicit example.
+More generally, among submultiplicative weights on the real line,
+exactly the bounded ones give the universal moment implication.
+For any countable family of unbounded GRS weights we construct a
+single counterexample with a positive entire density, an exponential
+moment and a finite signed jump density. Its characteristic function
+agrees with that of a fixed infinitely divisible law to prescribed
+orders at real frequencies of total count $O(R\log R)$ up to $R$.
+The two densities and the two characteristic functions can each be
+made uniformly close in relative error.
+\end{abstract}
+\maketitle
+
+\section{The moment question}
+
+We use $\widehat\mu(t)=\int e^{itx}\,\mu(\dd x)$. A probability law
+$\mu$ on $\R$ is quasi-infinitely divisible (QID) if $\widehat\mu$
+is a quotient of two infinitely divisible (ID) characteristic functions.
+Subtracting the L\'evy--Khintchine exponents gives a unique signed
+jump measure $\nu$ away from zero, called the quasi-L\'evy measure.
+Uniqueness follows by cross multiplication and uniqueness of ID
+triplets. Write $\nu^+,\nu^-$ for its Jordan parts. Their restrictions
+to $|x|>1$ are finite. We call these restrictions the two tails.
+
+A weight is a finite nonnegative Borel function satisfying
+\begin{equation}\label{weight}
+ h(x+y)\le B h(x)h(y)\qquad(x,y\in\R)
+\end{equation}
+for some $B>0$. We allow nonsymmetric weights. Write
+$H(\mu)=\int h\,\dd\mu$ and $H_\infty(\rho)=\int_{|x|>1}h\,\dd\rho$
+for positive measures. Lindner, Pan and Sato \cite[Theorem 6.2(a)]{LPS}
+show that
+\[
+ H_\infty(\nu^+)<\infty
+ \quad\Longleftrightarrow\quad
+ H(\mu)<\infty\ \text{and}\ H_\infty(\nu^-)<\infty .
+\]
+For integer-supported laws they show that $H(\mu)<\infty$ alone
+suffices under the Gelfand--Raikov--Shilov (GRS) condition
+\cite[Theorem 8.10]{LPS}. For nonzero weights on $\R$ we write
+this condition as $\log h(x)=o(|x|)$ at infinity.
+At the end of \cite[Section 6]{LPS} they ask whether the same holds
+in general. Their Example~6.3 uses exponential growth outside GRS.
+Berger and Kutlu \cite[Theorem 2.5]{BK} prove the GRS implication
+for mixtures of discrete and absolutely continuous laws with
+strictly positive discrete mass.
+
+\begin{theorem}\label{class}
+The following conditions on a weight $h$ are equivalent.
+\begin{enumerate}
+\item $h$ is bounded.
+\item For every QID law $\mu$ on $\R$, $H(\mu)<\infty$ implies
+$H_\infty(\nu^+)<\infty$.
+\item The implication in (2) holds for symmetric QID laws with a
+positive density extending to an entire function, some exponential
+moment, Gaussian variance one and a finite signed jump density.
+\end{enumerate}
+For every unbounded $h$ one can make both tails have infinite
+$h$-moment in the class in (3).
+\end{theorem}
+
+We first give an elementary example for $h(x)=1+|x|$.
+We then prove a simultaneous interpolation theorem that implies
+Theorem~\ref{class}. In that construction a Gaussian factor suppresses
+high frequencies in the law while the signed jump density can retain
+large weighted tails. To maintain exact interpolation we combine
+the positive translations of \cite[Lemma 6.7]{OAI} with rational
+factors for nearby frequencies. A short translation separates the
+two modulations required by symmetry.
+
+\section{An explicit one-sided example}
+
+\begin{theorem}\label{pulse}
+For integers $n\ge0$ put
+\[
+ X_n=2^n+\sqrt2,\qquad d_n=2^{-n-1},\qquad
+ Y_n=X_n+d_n,\qquad b_n=2^{-n-4}.
+\]
+The probability density
+\[
+ p(x)=\frac{1}{C}\left(e^{-x}\mathbf1_{[0,\infty)}(x)
+       +\sum_{n\ge0} b_n e^{X_n-x}\mathbf1_{[X_n,Y_n)}(x)\right),
+ \qquad C=1+\sum_{n\ge0}b_n(1-e^{-d_n}),
+\]
+is QID and has finite first moment. Both Jordan tails of its
+quasi-L\'evy measure have infinite first moment.
+\end{theorem}
+
+\begin{proof}
+The additional masses are $b_n(1-e^{-d_n})$. Their first moments
+are at most $b_n Y_n d_n$, a summable sequence. The transform is
+\[
+ \widehat p(t)=\frac{1+R(t)}{C(1-it)},\qquad
+ R(t)=\sum_{n\ge0} b_n(e^{itX_n}-e^{-d_n}e^{itY_n}).
+\]
+Use two letters per $n$, with respective sites $X_n,Y_n$ and
+coefficients $b_n,-b_ne^{-d_n}$. The sum of absolute coefficients
+is at most $1/4$. For a nonempty ordered word $w$ of length $k$,
+let $S_w$ be the sum of its sites and let $c_w$ be the product of
+its coefficients times $(-1)^{k+1}/k$. Then
+$\sum_w|c_w|\le\sum_{k\ge1}4^{-k}/k$.
+The power series for the logarithm, with $1+R(0)=C$, gives
+\[
+ \widehat p(t)=
+ \exp\left\{\int_0^\infty(e^{itx}-1)\frac{e^{-x}}x\,\dd x
+                 +\sum_w c_w(e^{itS_w}-1)\right\}.
+\]
+Indeed the integral vanishes at zero and has derivative $i/(1-it)$.
+It is an absolutely convergent jump exponent with nonnegative
+density. All $S_w$ exceed one. Splitting the signed atomic series
+into positive and negative contributions therefore gives a quotient
+of ID transforms.
+
+The one-letter sites are distinct because $X_n<Y_n<X_{n+1}$.
+Every $k$-letter site is a rational number plus $k\sqrt2$. Thus
+longer words cannot change a one-letter mass, and the continuous
+part has no atoms. Each $X_n$ contributes at least $1/16$ to the
+positive first moment, while each $Y_n$ contributes at least
+$e^{-1}/16$ to the negative one.
+\end{proof}
+
+\section{Simultaneous interpolation}
+
+Let $\Gamma$ be a locally finite symmetric multiset of real
+frequencies with multiplicities $m(t)=m(-t)$ and $m(0)\ge1$.
+Write $N(R)=\sum_{|t|\le R}m(t)$. Agreement at $\Gamma$ means
+equality of derivatives of orders $0,\ldots,m(t)-1$ at every node.
+In particular $m(0)$ determines how many moments agree.
+
+\begin{theorem}\label{sample}
+Assume $N(R)=O(R\log R)$. Take $r=0$, or any $r\ge0$ if
+$N(R)=o(R\log R)$. There exist $r<c<a$ and a symmetric ID
+density $f$ with Gaussian variance one and jump density
+\[
+ j_0(x)=\frac{e^{-a|x|}-e^{-\sqrt2 a|x|}}{|x|}\quad(x\ne0),
+ \qquad j_0(0)=0,
+\]
+depending only on $\Gamma,r$, with the following property.
+Given any sequence of unbounded weights $h_n$ satisfying
+$h_n(x)\le C_n e^{c|x|}$ and any $\eps>0$, there exists a
+symmetric QID density $p$ with Gaussian variance one and real
+even jump density $j\in L^1(\R)$ such that
+\begin{align*}
+ &\int |j-j_0|<\eps,\qquad \int j=\int j_0,\qquad
+   \widehat p,\widehat f\ \text{agree at }\Gamma,\\
+ &\sup_{x\in\R}\abs{\frac{p(x)}{f(x)}-1}<\eps,\qquad
+   \sup_{t\in\R}\abs{\frac{\widehat p(t)}{\widehat f(t)}-1}<\eps,\\
+ &\int h_n p<\infty,\qquad
+   \int_{|x|>1}h_n(x) j^\pm(x)\,\dd x=\infty\quad\text{for every }n.
+\end{align*}
+Here $j^\pm=\max(\pm j,0)$. Both densities extend to entire
+functions and integrate against $e^{c|x|}$. They and their
+characteristic functions are strictly positive on $\R$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{class}]
+Every nonzero weight is everywhere positive by \eqref{weight}.
+It is locally bounded. Indeed some set in $[-1,1]$ where both
+$h(x)$ and $h(-x)$ are bounded by the same integer has positive
+measure. Its difference set contains an interval about zero by
+Steinhaus's theorem. Apply \eqref{weight} there and iterate.
+Writing $x$ as a sum of $\lfloor |x|\rfloor$ copies of $1$ or $-1$
+and a bounded remainder now gives $h(x)\le C e^{r|x|}$ for some
+$r\ge0$. For GRS weights every $r>0$ works. The integer version of
+GRS gives the same condition on $\R$ by bounded remainders and
+$h(0)\le B h(x)h(-x)$.
+
+Apply Theorem~\ref{sample} to a single node at zero and repeat any
+unbounded weight as a constant sequence. This disproves (3) for that
+weight. Condition (1) implies (2) by finiteness of each tail, and
+(2) implies (3) immediately.
+\end{proof}
+
+For instance the symmetric multiset with each integer $k$ repeated
+$1+\lfloor\log(1+|k|)\rfloor$ times is allowed. One may increase
+$m(0)$ to any finite order and ask simultaneously for all weights
+$1+|x|^{1/n}$, $n\ge1$. The single law then has all moments while
+each jump tail lacks every positive power moment.
+
+\section{Fourier perturbations with exact zeros}
+
+Choose $d>r$ as in Lemma~\ref{product} below, and fix
+$r<c<a<s<d$. On the real even functions $v\in L^1(\R)$ require
+that $\widehat v$ extend holomorphically to $|\Im z|<d$, with
+zeros at $\Gamma$ to the required orders. Let $V$ consist of those
+functions for which, writing $F$ for this extension,
+\[
+ \norm{v}_V=\norm{v}_1+
+       \sup_{t\in\R,\ |y|<d}\frac{|F(t+iy)|}{1+t^2}<\infty .
+\]
+This is a real Banach space. A Cauchy sequence converges in $L^1$
+and the extensions converge in the displayed weighted supremum
+norm, hence locally uniformly. Their limit retains the zeros and
+agrees with the transform of the limit on $\R$. In particular
+$\int v=0$. We do not require exponential integrability of $|v|$.
+
+\begin{lemma}\label{product}
+Put $\eta=1/8$. Under the hypotheses of Theorem~\ref{sample},
+there exist $d>r$ and arbitrarily large $T>0$ such that a holomorphic
+function $P_T$ on $|\Im z|<d$, real on $\R$, has the prescribed
+zeros at $\Gamma-T$ and satisfies
+\[
+ P_T(0)\ge T^{-\eta},\qquad
+ |P_T(t+iy)|\le e^{d^2} T^\eta e^{-t^2}\quad (|y|<d).
+\]
+\end{lemma}
+
+\begin{proof}
+For $T\notin\Gamma$, split the nodes $\gamma$ into near and far
+according as $|\gamma-T|\le1$ or $|\gamma-T|>1$. Count all
+multiplicities. Set
+\[
+ S_T=\sum_{\rm far}|\gamma-T|^{-2},\qquad
+ D_T=\sum_{\rm near}\log\left(1+\frac{4d^2}{(T-\gamma)^2}\right).
+\]
+Average over $R\le T\le2R$. Each node in $[-4R,4R]$ contributes
+at most $2/R$ to the average of $S_T$ and $4\pi d/R$ to that of
+$D_T$. These bounds follow by integrating $u^{-2}$ on $|u|>1$
+and $\log(1+4d^2/u^2)$ on $\R$, respectively. The latter integral
+is obtained by differentiating in $d$ or by parts. Nodes outside
+$[-4R,4R]$ contribute in total at most
+$4\sum_{|\gamma|>4R}|\gamma|^{-2}=O(\log R/R)$ to the first
+average, by dyadic summation, and zero to the second. Thus
+\[
+ \frac1R\int_R^{2R}\left(D_T+\frac{\pi^2d^2}{8}S_T\right)\dd T
+ \le\left(4\pi d+\frac{\pi^2d^2}{4}\right)\frac{N(4R)}R
+       +O_d\left(\frac{\log R}R\right).
+\]
+For $r=0$ take $d>0$ small enough that this is strictly below
+$\eta\log R$ for all large $R$. Under the little-$o$ hypothesis
+any fixed $d>r$ works. Choose $T$ off the nodes so that the
+integrand is at most $\eta\log T$.
+
+For this $T$ put
+\[
+ P_T(z)=e^{-z^2}
+   \prod_{\rm far}\cos\left(\frac{\pi z}{2(\gamma-T)}\right)
+   \prod_{\rm near}\frac{(z+T-\gamma)^2}{(z+T-\gamma)^2+4d^2}.
+\]
+The far product is the positive translation construction of
+\cite[Lemma 6.7]{OAI} applied at the shifted nodes. Each factor
+averages translations by the two opposite displacements of
+magnitude $\pi/(2|\gamma-T|)$. The squared displacements are
+summable, so the product converges locally uniformly in the plane.
+Since $|\cos(u+iv)|\le\cosh v\le e^{v^2/2}$ for real $u,v$,
+its modulus is at most $\exp(\pi^2 d^2 S_T/8)$ on the strip.
+The rational factors have modulus at most one there since
+$|w^2+4d^2|^2-|w^2|^2=8d^2(\Re(w^2)+2d^2)>0$ for $|\Im w|<d$.
+The required zeros follow factor by factor, and $P_T(0)=e^{-D_T}$.
+\end{proof}
+
+\begin{lemma}\label{unbounded}
+If $h$ is an unbounded weight satisfying $h(x)\le C e^{c|x|}$,
+then $v\mapsto\int h|v|$ is unbounded on the unit ball of $V$.
+\end{lemma}
+
+\begin{proof}
+Along the sequence in Lemma~\ref{product}, let
+\[
+ U_T(x)=\frac1{2\pi}\int_\R e^{-itx}P_T(t)\,\dd t,
+ \qquad M_T=\norm{U_T}_1 .
+\]
+Shift the contour to height $-s$ for $x\ge0$ and $s$ otherwise.
+The same shift with the factor $-iz$ treats the derivative.
+The Gaussian bound makes the vertical sides tend to zero and yields
+\[
+ |U_T(x)|+|U_T'(x)|\le C_1 T^\eta e^{-s|x|}.
+\]
+By Fourier inversion $M_T\ge P_T(0)\ge T^{-\eta}$. Also
+$U_T(-x)=\overline{U_T(x)}$ since $P_T$ is real on $\R$.
+
+Fix any $b\in\R$. The complex even function
+\[
+ A(x)=e^{-iTx}U_T(x-b)+e^{iTx}U_T(-x-b)
+\]
+has transform extending as
+\[
+ e^{i(z-T)b}P_T(z-T)+e^{-i(z+T)b}P_T(-z-T).
+\]
+Both terms have the required zeros by symmetry of $\Gamma$.
+The real and imaginary parts of $A$ belong to $V$ by reflection
+of the transform across the real axis and evenness. Divided by
+$M_T$, each has $L^1$ norm at most two. The strip part of the
+norm after division is $O(e^{d|b|}T^{2\eta-2})$, since
+$\sup_t e^{-(t\pm T)^2}/(1+t^2)=O(T^{-2})$.
+Consequently both normalized norms are at most three for all
+sufficiently large $T$, with threshold depending on $b$.
+
+Suppose $\int h|v|\le K\norm{v}_V$ on $V$. Then
+$\int h|A|\le6KM_T$. Put $\Delta=\pi/(2T)$. We have
+\[
+ A(x)+iA(x+\Delta)=2e^{-iTx}U_T(x-b)+E_T(x),
+\]
+where $|E_T(x)|$ is bounded by the sum of the increments in
+absolute difference of $U_T$ from $x-b$ to $x-b+\Delta$ and
+from $-x-b$ to $-x-b-\Delta$. The derivative bound and $s>c$
+give $\int h|E_T|=O_{h,b}(T^{\eta-1})=o(M_T)$. By \eqref{weight},
+$h(x-\Delta)\le L h(x)$ with $L=B\sup_{|u|\le1}h(u)<\infty$
+for large $T$. Thus for each fixed $b$,
+\[
+ \limsup_{T\to\infty}\frac{\int h(x+b)|U_T(x)|\,\dd x}{M_T}
+ \le3K(1+L).
+\]
+The bound is independent of $b$. Apply Cauchy--Schwarz under
+the even probability density $|U_T|/M_T$ to
+$\sqrt{h(b)}\le\sqrt{B h(x+b)h(-x)}$. Using the last estimate
+at $b$ and at zero gives $h(b)\le B[3K(1+L)]^2$. This contradicts
+unboundedness.
+\end{proof}
+
+For any weight in Lemma~\ref{unbounded}, each finite sublevel of
+$\int h|v|$ is closed in $V$ by subsequence convergence almost
+everywhere and Fatou's lemma. If it contained a ball, differences
+and rescaling would bound the integral on the unit ball. By Baire's
+theorem, for every sequence as in Theorem~\ref{sample} there are
+$v\in V$ of arbitrarily small norm with
+\begin{equation}\label{large}
+ \int h_n |v|=\infty\qquad\text{for all }n .
+\end{equation}
+
+\section{Positivity and the two tails}
+
+\begin{proof}[Proof of Theorem~\ref{sample}]
+Let $g$ be the standard Gaussian density, $\lambda$ the Laplace
+law of density $(a/2)e^{-a|x|}$, and $M=(\delta_0+\lambda)/2$.
+This mixture is ID. Indeed $j_0$ is nonnegative and integrable,
+and direct integration gives
+\[
+ \widehat M(t)=\frac{t^2+2a^2}{2(t^2+a^2)}
+   =\exp\left(\int_\R(\cos(tx)-1)j_0(x)\,\dd x\right).
+\]
+For the identity one may differentiate the logarithms in $t$
+and use equality at zero. Put $f=g*M$. There are positive constants
+$C_2,C_3$ with
+$C_2 e^{-a|x|}\le f(x)\le C_3 e^{-a|x|}$, by the triangle inequality
+in the Laplace convolution and Gaussian decay.
+
+Take $v$ as in \eqref{large} with $\delta=\norm{v}_V\le1/4$.
+Use an even Borel representative and set
+\[
+ E(v)=\sum_{k\ge0}\frac{(v\,\dd x)^{*k}}{k!},
+ \qquad p=f*E(v),\qquad j=j_0+v.
+\]
+The series starts with $\delta_0$ and converges in total variation.
+Since $\int v=0$, $E(v)$ has mass one and $\int j=\int j_0$.
+Both $f,p$ extend to entire functions of the spatial variable by
+convolution of $g$ with finite measures, using the uniform bound
+on $|g(z-u)|$ for real $u$ and $z$ in any fixed compact set.
+They are real and even on $\R$.
+
+Write $F$ for the holomorphic extension of $\widehat v$.
+The transform of $g*E(v)-g$ extends as
+$e^{-z^2/2}(e^{F(z)}-1)$. For $z=t+iy$, $|y|\le s$, its
+absolute value is at most
+\[
+ e^{(s^2-t^2)/2}\,\delta(1+t^2)e^{\delta(1+t^2)}
+ \le C_4\delta(1+t^2)e^{-t^2/4}.
+\]
+Inversion and the same contour shift as before bound the spatial
+difference by $C_5\delta e^{-s|x|}$. Convolving with $M$ and
+using $s>a$ gives
+\[
+ |p(x)-f(x)|\le C_6 \delta e^{-a|x|}\le C_7\delta f(x).
+\]
+Here the constants are independent of $v$. For sufficiently small
+$\delta$, $p$ is strictly positive, has integral one, and satisfies
+both the relative error and the exponential moment requirements.
+
+On the real axis $\widehat p/\widehat f=e^F$ is positive with
+relative error at most $e^\delta-1$. Both transforms are holomorphic
+on $|\Im z|<a$ by the spatial bounds, so the identity
+$\widehat p=\widehat f e^F$ extends there and gives all prescribed
+derivatives. Evenness and the zero mass of $v$ give
+\[
+ \widehat p(t)=
+ \exp\left(-\frac{t^2}{2}+\int_\R(\cos(tx)-1)j(x)\,\dd x\right).
+\]
+Thus $p$ is QID with jump density $j$, by splitting into Jordan
+parts, and $\norm{j-j_0}_1\le\delta$.
+
+Finally, each $h_n$ is locally bounded, integrates against $j_0$
+since $a>c$, and has finite integral against $p$. By \eqref{large}
+it has infinite integral against $|j|$ on $|x|>1$. If the positive
+tail moment were finite, so would be the negative one by
+\cite[Theorem 6.2(a)]{LPS}. Conversely, a finite negative tail
+moment together with the law moment would give a finite positive
+tail moment. Both alternatives contradict the divergence for $|j|$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BK} D. Berger and M. Kutlu,
+\emph{Quasi-infinite divisibility of a class of distributions with discrete part},
+\href{https://arxiv.org/abs/2204.09651v1}{arXiv:2204.09651v1} (2022).
+\href{https://doi.org/10.1090/proc/16312}{doi:10.1090/proc/16312}.
+\bibitem{LPS} A. Lindner, L. Pan and K.-i. Sato,
+\emph{On quasi-infinitely divisible distributions},
+\href{https://arxiv.org/abs/1701.02400v1}{arXiv:1701.02400v1} (2017).
+\href{https://doi.org/10.1090/tran/7249}{doi:10.1090/tran/7249}.
+\bibitem{OAI} OpenAI, \emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026.
+\end{thebibliography}
+\end{document}

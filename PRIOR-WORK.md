@@ -2296,3 +2296,13 @@ The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjec
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/graph-divisor-expansion/README.md#orientation-rank-and-directed-cutwidth)
 
 [Baker and Norine, Lemma 2.7 and Corollary 3.4](https://arxiv.org/abs/math/0608360) give the rank theory used in the paper. [Backman, Theorem 5.8](https://arxiv.org/abs/1401.3309) characterizes rank by path reversal. We believe the directed cutwidth lower bound for the orientation divisor is new in the dated comparison.
+
+### Finite first moment and divergent quasi-Levy tails
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/quasi-levy-moments/README.md)
+
+[Lindner, Pan and Sato, Theorem 6.2(a) and the question at the end of §6](https://arxiv.org/pdf/1701.02400v1#page=28) give a moment implication with an additional one-sided finiteness assumption. [Berger and Kutlu, Theorem 2.5](https://arxiv.org/pdf/2204.09651v1#page=7) require a nonzero discrete part. We believe the absolutely continuous example with finite law first moment and both Jordan first moments divergent is new within the dated comparison.
+
+### Weight classification and matching Fourier jets
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/quasi-levy-moments/README.md#weight-classification-and-matching-fourier-jets)
+
+[Lindner, Pan and Sato, Theorem 8.10 and Example 6.3](https://arxiv.org/abs/1701.02400) treat integer support and an exponential example outside GRS, respectively. We believe the boundedness classification and the positive interpolation construction for prescribed countable weights are new within the dated comparison.
