@@ -523,3 +523,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Constant curvature](results/abelian-twisted-lengths/README.md#constant-curvature) | Written · [Paper](results/abelian-twisted-lengths/twisted.pdf) | [Believed novel](PRIOR-WORK.md#abelian-twists-at-constant-curvature) |
 | [Every prescribed positive first Betti number](results/abelian-twisted-lengths/README.md#every-prescribed-positive-first-betti-number) | Written · [Paper](results/abelian-twisted-lengths/twisted.pdf) | [Believed novel](PRIOR-WORK.md#abelian-twists-at-positive-first-betti-number) |
+
+## [Adjacency polynomial reconstruction](results/edge-vertex-polynomial-decks/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [The triangle and claw exception](results/edge-vertex-polynomial-decks/README.md#the-triangle-and-claw-exception) | [Lean](results/edge-vertex-polynomial-decks/lean/collision/README.md) · [Paper](results/edge-vertex-polynomial-decks/reconstruction.pdf) | [Believed novel](PRIOR-WORK.md#the-triangleclaw-polynomial-deck-exception) |

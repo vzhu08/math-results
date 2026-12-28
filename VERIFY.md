@@ -567,3 +567,7 @@ The [written paper](results/abelian-twisted-lengths/twisted.pdf) gives Theorems 
 ## Sign uncertainty for general measures
 
 The [written paper](results/sign-uncertainty-measures/paper.pdf) states the exact one-dimensional criterion, gives the value and extremizer classification, and treats the exceptional cases. The [LaTeX source](results/sign-uncertainty-measures/paper.tex) includes exact examples for the formulas. The mathematical argument has written review status.
+
+## Adjacency polynomial reconstruction from edge and endpoint decks
+
+The [equal-order package](results/edge-vertex-polynomial-decks/lean/equal-order/README.md) checks the reconstruction theorem for equal counts. The [collision package](results/edge-vertex-polynomial-decks/lean/collision/README.md) checks the exact triangle–claw classification and its existence statement. Run `lake build Check` and `lake env lean Check.lean` in either package with the pinned toolchain. For the finite census, run `python -B results/edge-vertex-polynomial-decks/ev_census.py`.

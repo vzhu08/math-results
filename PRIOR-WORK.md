@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Adjacency polynomials at equal edge and vertex counts
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/edge-vertex-polynomial-decks/README.md)
+
+[Zhang, Jin, Yan and Liu, §5 Question 1](https://arxiv.org/pdf/2310.07104v1#page=12) ask about edge and endpoint polynomial decks at equal edge and vertex counts. Their [journal article](https://doi.org/10.1016/j.disc.2024.114063) states the unequal-count result. The related second-immanant arguments of [Wu, Geng and Lai](https://arxiv.org/abs/2502.12781) and [Wu](https://arxiv.org/abs/2507.14607) use unequal counts. Theorem 1 answers the equal-count question for two independent adjacency polynomial multisets, including disconnected graphs and isolates.
+
+### The triangle–claw polynomial deck exception
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/edge-vertex-polynomial-decks/README.md#the-triangle-and-claw-exception)
+
+The adjacency part of [arXiv:2310.07104v1, Theorem 4.1](https://arxiv.org/pdf/2310.07104v1#page=11) claims reconstruction at unequal counts. The triangle and claw are a classical edge-deck exception, as recorded by [Annweiler, Example 1.109](https://d-nb.info/1211557928/34). Theorem 2 establishes that this pair, padded with isolates, exhausts all collisions that change the adjacency polynomial when both independent polynomial decks agree. This comparison concerns the arXiv version.
+
 ### Sign uncertainty for general measures
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/sign-uncertainty-measures/README.md)
 
