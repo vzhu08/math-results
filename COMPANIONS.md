@@ -535,3 +535,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Uniqueness of the attaining pair](results/heat-boundary-impulses/README.md#uniqueness-of-the-attaining-pair) | [Lean](results/heat-boundary-impulses/lean/README.md) · [Paper](results/heat-boundary-impulses/paper.pdf) | [Believed novel](PRIOR-WORK.md#uniqueness-of-two-ended-heat-controls) |
+
+## [de Branges Hermite series](results/de-branges-hermite/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [The endpoint with infinitely many nodes](results/de-branges-hermite/README.md#the-endpoint-with-infinitely-many-nodes) | Written · [Paper](results/de-branges-hermite/paper.pdf) | [Believed novel](PRIOR-WORK.md#the-de-branges-hermite-endpoint) |

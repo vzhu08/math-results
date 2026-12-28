@@ -575,3 +575,11 @@ The [equal-order package](results/edge-vertex-polynomial-decks/lean/equal-order/
 ## Minimal-time heat controls at both ends
 
 The [Lean package](results/heat-boundary-impulses/lean/README.md) checks both atomicity with terminal mass and uniqueness with symmetry, in the endpoint-inclusive trace of the paper. Run `lake build Check` and `lake env lean Check.lean` in the proof project.
+
+## Signed Dirac rigidity for round spin lens spaces
+
+The [Lean project](results/spin-lens-rigidity/lean/README.md) checks the generating-function implication used in the written geometric rigidity theorem. Run `lake build Check` and `lake env lean Check.lean` in the project. The [finite script](results/spin-lens-rigidity/lens_check.py) checks signed multiplicities through order 55 and projected invariants through order 900.
+
+## Norm convergence and endpoint recovery for de Branges Hermite series
+
+The [written paper](results/de-branges-hermite/paper.pdf) proves the bounded sampling map, the exact node criterion and finite correction, and the separate endpoint trace and corrected recovery. The comparison refers to the arXiv v2 reconstruction statement.

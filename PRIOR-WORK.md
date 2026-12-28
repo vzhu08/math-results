@@ -12,6 +12,21 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Norm convergence of de Branges Hermite series
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/de-branges-hermite/README.md)
+
+[Gonçalves and Littmann, arXiv v2, before Theorem 15](https://arxiv.org/pdf/1510.08383v2#page=21) ask about norm convergence. Their [later Proposition 10](https://arxiv.org/pdf/1809.05744v4#page=13) proves the multiplicity-two result under stronger global phase hypotheses. The new written result gives all multiplicities for the precise lower bound at the sampling nodes, and the finite-node polynomial correction. It credits the infinite-node Hilbert cases and distinguishes the arXiv text from the typeset article.
+
+### The de Branges Hermite endpoint
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/de-branges-hermite/README.md#the-endpoint-with-infinitely-many-nodes)
+
+The lattice Hardy trace due to Eoff is described by [Bellavita and Peloso](https://arxiv.org/pdf/2308.01818v1#page=3) and [Bessonov](https://arxiv.org/pdf/1401.0452#page=3), whose result concerns a one-component disk Clark trace. The new written endpoint result characterizes the simple-residue trace for general qualifying node sets, identifies failure of strong convergence for the raw truncations, and gives bounded corrected finite-rank recovery.
+
+### Signed Dirac rigidity for round spin lens spaces
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/spin-lens-rigidity/README.md)
+
+[Boldt, Conjecture 4.12](https://arxiv.org/pdf/1504.03121v2#page=13) asks whether signed Dirac isospectrality forces the corresponding spin isometry. His Theorems 3.8 and 4.10 cover homogeneous spaces and prime order, and Remark 4.11 reports checks through order 10,000. [Boldt and Lauret](https://arxiv.org/abs/1412.2599) give multiplicity formulas. [Sharma](https://arxiv.org/abs/2606.06403) uses equivariant eta data in a specific family. The new [written theorem](results/spin-lens-rigidity/lens.pdf) covers all orders and both signs for round three-dimensional spin lens spaces. The [Lean package](results/spin-lens-rigidity/lean/README.md) verifies the generating-function implication, with the geometric identification supplied by the cited literature.
+
 ### Atomicity of two-ended heat controls
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/heat-boundary-impulses/README.md)
 
