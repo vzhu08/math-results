@@ -12,6 +12,21 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Gaussian convolution and the tent extreme ray
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/doubly-positive-extremals/README.md)
+
+[Jaming, Matolcsi and Révész, Questions 1 and 3](https://arxiv.org/pdf/0801.0941v1#page=18) ask about convolution with a Gaussian and closure of extreme rays under multiplication and convolution. The tent and Gaussian separately are known extremes, with Gaussian credit also to [Borisov, Theorem 5.2](https://arxiv.org/pdf/math/9906126#page=12). The written result gives an extreme tent–Gaussian convolution and explicit integrable counterexamples to both closure properties. The comparison uses the checked preprint numbering.
+
+### An order-two criterion for extremality
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/doubly-positive-extremals/README.md#the-order-two-real-zero-criterion)
+
+[Jaming, Matolcsi and Révész, Theorem 3.2](https://arxiv.org/pdf/0801.0941v1#page=8) use compact support and order at most one. The new written result allows order at most two and finitely many nonreal zeros, giving the shared factor and degree bound for every cone summand. With only real zeros this gives extremality.
+
+### Extreme rays from paired sign shifts
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/doubly-positive-extremals/README.md#paired-sign-shifts)
+
+[OpenAI, Lemma 6.7](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf) uses sign averages to impose Fourier zeros. The new paired-shift theorem gives an extreme ray and its Fourier image for the stated square-summable shift lists and describes infinitely many independent perturbations after Gaussian multiplication. The classical sign construction is credited.
+
 ### Sharp impulse counts in nonnegative control
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/nonnegative-control-impulses/README.md)
 

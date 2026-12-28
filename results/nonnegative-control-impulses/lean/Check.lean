@@ -1,0 +1,6 @@
+import AstraLive.Solution
+
+#check NonnegativeControl.steady_nonuniqueness
+#print axioms NonnegativeControl.steady_nonuniqueness
+#check NonnegativeControl.common_support_bound
+#print axioms NonnegativeControl.common_support_bound

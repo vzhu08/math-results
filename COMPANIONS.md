@@ -546,4 +546,11 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Nonuniqueness of the minimum-time measure](results/nonnegative-control-impulses/README.md#nonuniqueness-of-the-minimum-time-measure) | Written · [Paper](results/nonnegative-control-impulses/paper.pdf) | [Believed novel](PRIOR-WORK.md#nonuniqueness-in-minimum-time-nonnegative-control) |
+| [Nonuniqueness of the minimum-time measure](results/nonnegative-control-impulses/README.md#nonuniqueness-of-the-minimum-time-measure) | [Lean](results/nonnegative-control-impulses/lean/README.md) · [Paper](results/nonnegative-control-impulses/paper.pdf) | [Believed novel](PRIOR-WORK.md#nonuniqueness-in-minimum-time-nonnegative-control) |
+
+## [Gaussian convolution and extreme rays](results/doubly-positive-extremals/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [The order-two real-zero criterion](results/doubly-positive-extremals/README.md#the-order-two-real-zero-criterion) | Written · [Paper](results/doubly-positive-extremals/paper.pdf) | [Believed novel](PRIOR-WORK.md#an-order-two-criterion-for-extremality) |
+| [Paired sign shifts](results/doubly-positive-extremals/README.md#paired-sign-shifts) | Written · [Paper](results/doubly-positive-extremals/paper.pdf) | [Believed novel](PRIOR-WORK.md#extreme-rays-from-paired-sign-shifts) |

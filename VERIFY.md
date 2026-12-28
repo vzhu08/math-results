@@ -586,4 +586,10 @@ The [written paper](results/de-branges-hermite/paper.pdf) proves the bounded sam
 
 ## Impulse counts and nonuniqueness in nonnegative scalar control
 
+The [Lean package](results/nonnegative-control-impulses/lean/README.md) checks both the explicit common support bound and the nonuniqueness model. Run `lake build Check` and `lake env lean Check.lean` to inspect both independently checked declarations. The sharp growth coefficient and its attaining examples are written.
+
 The [written paper](results/nonnegative-control-impulses/paper.pdf) proves the common support bound and sharp fixed-system growth coefficient, and constructs the nonunique families at matching measure and bounded-density infima. The [LaTeX source](results/nonnegative-control-impulses/paper.tex) contains both proofs and precise hypotheses.
+
+## Gaussian convolution and extreme rays
+
+The [written paper](results/doubly-positive-extremals/paper.pdf) proves the tent–Gaussian conclusions for the full cone, the common-factor criterion and the paired-shift extremals with perturbations. The comparison uses the numbered questions in the preprint.

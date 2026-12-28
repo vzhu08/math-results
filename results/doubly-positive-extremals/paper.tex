@@ -1,0 +1,390 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega_1^+}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\ind}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Gaussian convolution and extreme rays]{Gaussian convolution and extreme rays\\
+of nonnegative positive definite functions}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in Codex,
+identified the questions, developed the proofs and wrote the manuscript.
+Separate AI sessions reviewed the arguments and their scope.}
+\date{December 28, 2026}
+\begin{abstract}
+The convolution of the tent function with a Gaussian generates an extreme
+ray of the cone of continuous nonnegative positive definite functions on
+the real line. Multiplying the result by another Gaussian destroys
+extremality. This answers Question 3 of Jaming, Matolcsi and R\'ev\'esz.
+It also gives negative answers to both parts of their Question 1 on
+products and convolutions of extremals. We extend the real-zero criterion
+for extremality to entire Fourier transforms of order at most two.
+A construction by positive translation averages gives extremals with
+prescribed Fourier zeros. After Gaussian multiplication each of these
+examples admits infinitely many independent two-sided perturbations.
+\end{abstract}
+\maketitle
+
+\section{The questions}
+Write $\Om$ for the cone of continuous nonnegative positive definite
+functions on $\R$. Thus every member is even and the matrix
+$(f(x_i-x_j))_{i,j=1}^n$ is positive semidefinite for every finite list
+of real points. Call a nonzero member \emph{extreme} if $f=g+h$ with
+$g,h\in\Om$ forces both terms to be nonnegative multiples of $f$.
+There is no regularity or integrability requirement on the summands
+beyond membership in the cone.
+
+Put $G_b(x)=e^{-\pi b x^2}$ for $b>0$ and
+\[
+ f=\ind_{[-1/2,1/2]}*\ind_{[-1/2,1/2]}=(1-|x|)_+,\qquad
+ \gamma=G_1,\qquad A=f*\gamma .
+\]
+Jaming, Matolcsi and R\'ev\'esz \cite[Question 3, p.~18]{JMR} ask
+whether $A$ is extreme and, if it is, whether $\gamma A$ is extreme.
+Their Question 1 asks whether forming products or convolutions preserves
+extremality. We use their preprint numbering and the Fourier convention
+$\ft F(\xi)=\int_{\R} F(x)e^{-2\pi i x\xi}\,\dd x$.
+
+\begin{theorem}\label{answers}
+The functions $\gamma$ and $A$ are extreme in $\Om$, while $\gamma A$
+is not. The functions $\ft\gamma$ and $\ft A$ are extreme, while
+$\ft\gamma*\ft A$ is not. All functions in these examples are integrable.
+\end{theorem}
+
+In fact both conclusions about the tent hold with arbitrary positive
+Gaussian parameters. We give a class of examples obtained by the
+translation averages of \cite[Lemma 6.7]{OAI}, applied twice at each
+shift. The double use makes the Fourier multiplier nonnegative.
+
+\begin{theorem}\label{shifts}
+Let $(h_j)$ be a nonempty finite or countable list of positive reals
+with $\sum_j h_j^2<\infty$. Let
+\[
+ X=\sum_j h_j(\eps_j+\eps'_j)
+\]
+with all signs independent and fair, the sum taken in $L^2$. For $b>0$ set
+\begin{equation}\label{family}
+ F(x)=\E G_b(x-X),\qquad
+ \ft F(\xi)=b^{-1/2}e^{-\pi\xi^2/b}\prod_j\cos^2(2\pi h_j\xi).
+\end{equation}
+Then $F$ and $\ft F$ are extreme in $\Om$.
+For each $a>0$, $P=G_a F$ and $\ft P$ are strictly positive.
+There exist integrable real functions $v_1,v_2,\ldots$ such that
+$P,v_1,v_2,\ldots$ are linearly independent and for each $j$,
+$P\pm\eps v_j\in\Om$ for all sufficiently small $\eps>0$.
+\end{theorem}
+
+In particular, take positive frequencies $\xi_k$ and positive
+multiplicities $m_k$ with $\sum_k m_k/\xi_k^2<\infty$. Using the shift
+$1/(4\xi_k)$ exactly $m_k$ times gives an extreme $F$ with Fourier
+zeros of order at least $2m_k$ at both $\pm\xi_k$. Other zeros can occur.
+No spacing condition is needed.
+
+Gaussian extremality follows already from Hardy's uncertainty principle,
+as in Borisov \cite[Theorem 5.2]{Bor}. The question there about other
+extremals is related to the one in \cite[p.~18]{JMR} concerning strict
+positivity of both a function and its Fourier transform. Our example
+$A$ has Fourier zeros. Both $\gamma A$ and its transform
+are strictly positive and admit perturbations. The broader question
+remains open in this argument.
+
+\section{A criterion at order two}
+Jaming, Matolcsi and R\'ev\'esz \cite[Theorem 3.2]{JMR} treat compactly
+supported functions using the real zeros of the transform. Their argument
+bounds an entire quotient on the real and imaginary axes. At order two,
+growth on the axes alone does not control a quadrant. We obtain the
+additional bound in a sector next to the imaginary axis.
+
+\begin{theorem}\label{criterion}
+Let $F$ be a nonzero integrable member of $\Om$. Suppose its Fourier
+transform $\Phi$ extends to an entire function of order at most two
+and has only $N<\infty$ nonreal zeros counted with multiplicity.
+Let $B$ be the polynomial with those zeros and $B(0)=1$. Then
+\begin{equation}\label{fact}
+ \Phi(z)=E(z)B(z),\qquad
+ E(z)=\Phi(0)e^{-a z^2}\prod_{r>0}(1-z^2/r^2),
+ \qquad a\ge0,\qquad \sum_{r>0}r^{-2}<\infty ,
+\end{equation}
+where $r$ ranges over the positive zeros with multiplicity.
+If $F=g+h$ in $\Om$, then $\ft g$ extends to $E Q$ with $Q$ a real
+even polynomial of degree at most $N$, allowing $Q=0$. On both axes
+$0\le Q\le B$. In particular every nonzero summand has at most $N$
+nonreal Fourier zeros with multiplicity, and $F$ is extreme if $N=0$.
+\end{theorem}
+
+We use order at most two in the sense that for each $\delta>0$,
+$\log^+|\Phi(z)|\le C_\delta(1+|z|^{2+\delta})$. No finite type
+assumption at order two is imposed.
+
+\begin{lemma}\label{cone}
+The Fourier transform is an involution of $\Om\cap L^1(\R)$ and preserves
+extremality in $\Om$. If $\ft F$ extends to an entire function for a
+nonzero $F$ in this intersection, then $F$ has all exponential moments.
+In particular for any splitting $F=g+h$ in $\Om$, $U=\ft g$ is entire and
+\begin{equation}\label{axes}
+ 0\le U(x)\le \Phi(x),\qquad
+ |U(x+iy)|\le U(iy)\le\Phi(iy),\qquad \Phi(iy)\ge\Phi(0)>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $H$ be continuous and integrable. If $H$ is positive definite,
+its finite Bochner measure has density $\ft H$ by Fourier uniqueness,
+so $\ft H$ is nonnegative and integrable. Conversely, if $\ft H\ge0$,
+then by Fubini and the Gaussian approximate identity,
+\[
+ \int_{\R}\ft H(\xi)e^{-\pi s\xi^2}\,\dd\xi
+ =\int_{\R} H(t)s^{-1/2}e^{-\pi t^2/s}\,\dd t
+ \longrightarrow H(0)\qquad(s\downarrow0).
+\]
+Monotone convergence gives $\ft H\in L^1$. Inversion gives positive
+definiteness, and for even functions the transform is an involution.
+All cone summands of a nonnegative integrable function are integrable by
+domination, which proves the extremality assertion.
+
+For an integer $k\ge1$ consider
+\[
+ \int_{\R}\left(\frac{2\sin(\pi t x)}{t}\right)^{2k}F(x)\,\dd x
+ =t^{-2k}\sum_{j=-k}^k(-1)^j\binom{2k}{k+j}\Phi(jt).
+\]
+This is bounded as $t\to0$ by the centered difference of order $2k$.
+Fatou's lemma gives a finite $2k$-th moment. Differentiating under the
+integral now identifies $(-1)^k\Phi^{(2k)}(0)$ with this moment times
+$(2\pi)^{2k}$. The even power series at $iy$ and monotone convergence
+give
+\[
+ \Phi(iy)=\int_{\R}\cosh(2\pi yx) F(x)\,\dd x .
+\]
+This proves the moment assertion and identifies the entire extension
+with the absolutely convergent Fourier integral everywhere. Domination
+gives the same convergence for $g$ and proves \eqref{axes}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+Reality, evenness and \eqref{axes} give nonaxis quartets of nonreal
+zeros and even multiplicities at real zeros. The polynomial $B$ is even
+and real, positive on both axes. By Hadamard factorization, pairing the
+zeros $\pm r$ in the canonical product of genus two and absorbing the
+finite exponential corrections from the nonreal zeros, we obtain
+\[
+ \Phi(z)=\Phi(0) B(z)e^{c z^2}
+          \prod_{r>0}(1-z^2/r^2)e^{z^2/r^2}.
+\]
+The remaining exponential has this form with $c$ real by evenness,
+reality and normalization at zero. At $iy$, \eqref{axes} implies
+\[
+ \sum_{r>0}\left(\frac{y^2}{r^2}
+       -\log(1+y^2/r^2)\right)\le \log B(iy)-c y^2 .
+\]
+Divide by $y^2$ and let $y\to\infty$. The summands are nonnegative,
+so Fatou's lemma gives $\sum r^{-2}\le-c$. This proves \eqref{fact}
+with $a=-c-\sum r^{-2}$. In particular $\log^+|E|$, $\log^+|\Phi|$ and
+$\log^+|U|$ are $O(1+|z|^2)$ by the product and \eqref{axes}.
+
+On the real axis the inequality $0\le U\le\Phi$ forces every zero
+of $E$ to be a zero of $U$ to at least the same order, unless $U$
+vanishes identically, when the result is immediate. Thus $Q=U/E$
+is entire. It is real and even, and $0\le Q\le B$ on both axes,
+using continuity at real zeros. For radius $R\ge1$, Jensen's formula
+bounds the circle mean of $\log^-|E|$ by the mean of $\log^+|E|$
+minus $\log\Phi(0)$. Thus the mean of $\log^+|Q|$ is $O(R^2)$.
+The subharmonic Poisson bound on the disk of radius $R/2$ gives
+$\log^+|Q(z)|=O(1+|z|^2)$.
+
+For $z=x+iy$ with $|x|\le |y|/2$,
+\[
+ \frac{|1-z^2/r^2|}{1+y^2/r^2}\ge 1-\frac{x^2}{r^2+y^2}.
+\]
+Since $\log(1-t)\ge-2t$ for $0\le t\le 1/4$, multiplying the
+inequalities gives
+\[
+ |E(x+iy)|\ge E(iy)e^{-C x^2},\qquad
+ C=a+2\sum_{r>0} r^{-2}.
+\]
+Together with \eqref{axes} this gives $|Q(x+iy)|\le B(iy)e^{C x^2}$.
+
+Fix $\eps>0$. On the first quadrant consider
+\[
+ V(z)=\frac{Q(z)}{(z+i)^N}e^{i\eps z^2}.
+\]
+On the positive real axis $V$ is bounded independently of $\eps$.
+Choose $0<\delta\le1/2$ with $C\delta\le2\eps$. In the sector
+$0\le x\le\delta y$ we have $C x^2-2\eps xy\le0$, so
+$|V|\le B(iy)/(1+y)^N$, again uniformly. The remaining sector has
+opening $\alpha<\pi/2$. For clarity, choose $2<p<\pi/\alpha$ and
+multiply $V$ there by
+\[
+ \exp\bigl(-\eta e^{-ip\alpha/2} z^p\bigr),\qquad \eta>0 ,
+\]
+using arguments between $0$ and $\alpha$. The factor has modulus
+at most $\exp(-\eta |z|^p\cos(p\alpha/2))$. The maximum principle
+on truncated sectors gives the same boundary bound, since the quadratic
+growth is absorbed at infinity. Let $\eta$ decrease to zero, then
+$\eps$ decrease to zero. Evenness and conjugation give
+$|Q(z)|\le C'(1+|z|)^N$ globally. Cauchy's estimates give the asserted
+degree. When $N=0$ the constant lies in $[0,1]$, and inversion proves
+extremality.
+\end{proof}
+
+\section{Gaussian smoothing of positive shifts}
+The sum in Theorem~\ref{shifts} converges in $L^2$ by the assumption
+on $(h_j)$. Continuity, strict positivity and integrability of $F$
+follow by dominated convergence and Tonelli's theorem. Taking transforms
+and using the characteristic functions of the partial sums gives
+\eqref{family}. The product extends locally uniformly in $z$, since
+the deviations of the factors from $1$ are bounded by $C_K h_j^2$ on
+each compact set $K$. At a point where no factor vanishes the product
+is nonzero. Thus all its zeros are real. Moreover,
+\[
+ |\cos(2\pi h_j z)|^2\le\cosh^2(2\pi h_j\Im z)
+                  \le \exp(4\pi^2 h_j^2 |\Im z|^2).
+\]
+The transform satisfies the order bound in Theorem~\ref{criterion}.
+It is nonnegative on $\R$, so $F\in\Om$ and the criterion with $N=0$
+proves extremality. Lemma~\ref{cone} gives the dual assertion.
+The same proof with no shifts gives Gaussian extremality.
+
+We next quantify the effect of multiplying by $G_a$.
+The following elementary estimate will allow division by a nonreal
+Fourier zero while controlling both signs of the perturbation.
+
+\begin{lemma}\label{tail}
+For $P=G_a F$ as in Theorem~\ref{shifts}, there is $C<\infty$ with
+\[
+ P(x+t)\le C e^{-\pi a t^2}P(x)\qquad(x,t\ge0).
+\]
+\end{lemma}
+\begin{proof}
+For every $\eta>0$ there is $C_\eta$ such that
+$\E e^{sX}\le C_\eta e^{\eta s^2}$ for every real $s$.
+Indeed, in the product of hyperbolic cosines use
+$\log\cosh u\le |u|$ on a finite initial part and
+$\log\cosh u\le u^2/2$ on the remaining tail, chosen to have
+$\sum h_j^2<\eta/2$ there. The initial linear growth is absorbed in
+the remaining quadratic allowance. Pass to the limit by Fatou along
+an almost surely convergent subsequence. Optimizing the exponential
+Markov bound gives, for every $D>0$,
+\[
+ \PP(|X|\ge r)\le C_D e^{-D r^2}\qquad(r\ge0).
+\]
+Choose $L$ with $c=\PP(|X|\le L)>0$. For $x\ge0$,
+$F(x)\ge c e^{-\pi b(x+L)^2}$. On $X\le x/2$ we have
+$G_b(x+t-X)\le G_b(x-X)$ for $t\ge0$. Consequently
+\[
+ F(x+t)\le F(x)+\PP(X>x/2)\le C F(x),
+\]
+on taking $D>4\pi b$. Multiplication by $G_a$ proves the lemma.
+\end{proof}
+
+\section{Division at nonreal zeros}
+We finish the proof of Theorem~\ref{shifts}. Write $\Psi=\ft P$.
+Since $0<P\le G_a$, the function $\Psi$ is entire of order at most
+two and strictly positive on the imaginary axis. It is strictly
+positive on the real axis as the convolution of $\ft F$ with a Gaussian.
+In particular $P\in\Om$.
+
+The function $\Psi$ has infinitely many distinct nonreal zeros.
+Indeed, otherwise Hadamard factorization and the symmetries give
+$\Psi(z)=e^{-c z^2}p(z)$ with $p$ a nonzero polynomial and $c$ real.
+Decay on $\R$ implies $c>0$. Inversion then gives
+$P(x)=e^{-d x^2}q(x)$ for another polynomial $q$ and $d>0$.
+Integrability of $F=P/G_a$ forces $d>\pi a$. This makes $\ft F$
+a polynomial times a Gaussian, whereas any one shift in
+\eqref{family} gives infinitely many distinct real zeros of $\ft F$.
+
+For each quartet $\zeta,-\zeta,\bar\zeta,-\bar\zeta$ of zeros, set
+\[
+ D(z)=(z^2-\zeta^2)(z^2-\bar\zeta^2).
+\]
+This polynomial has a positive minimum on $\R$. We show that $\Psi/D$
+is the Fourier transform of a continuous real even function $v$ with
+$|v|\le C_D P$. For each root $w$ of $D$, put
+\[
+ v_w(x)=-2\pi i e^{2\pi i w x}\int_x^\infty P(t)e^{-2\pi i w t}\,\dd t .
+\]
+For $x\le0$ use $\Psi(w)=0$ to replace the integral by the negative
+of the integral from $-\infty$ to $x$. Lemma~\ref{tail} and evenness
+give on the whole line
+\[
+ |v_w(x)|\le 2\pi C P(x)
+ \int_0^\infty e^{2\pi|\Im w|t-\pi a t^2}\,\dd t .
+\]
+The equation $v_w'=2\pi i w v_w+2\pi i P$ now gives
+$\ft{v_w}(\xi)=\Psi(\xi)/(\xi-w)$ by integration by parts.
+Combine these functions according to the partial fractions of $1/D$.
+The resulting $v$ is real and even by Fourier uniqueness, with
+$\ft v=\Psi/D$ and the stated bound.
+
+Taking $\eps$ small enough gives $P\pm\eps v\ge0$ and
+$\Psi(1\pm\eps/D)\ge0$ on $\R$. This proves membership in $\Om$.
+The functions obtained from distinct quartets are linearly independent
+modulo $P$, since after Fourier transformation and division by $\Psi$
+a dependence would relate the constant $1$ and rational functions
+with disjoint poles. This proves Theorem~\ref{shifts}.
+
+\section{The tent and the two closure questions}
+In \eqref{family} take $h_j=2^{-j-2}$ for $j=0,1,\ldots$.
+The sum of the first sequence of signed shifts is uniform on
+$[-1/2,1/2]$, by the binary expansion of a uniform variable.
+The second sequence gives an independent copy. Thus $X$ has density
+$f$ and $F=f*G_b$. Theorem~\ref{shifts} gives both the extremality of
+this function and the failure of extremality after multiplying by
+$G_a$. Taking $a=b=1$ proves the two assertions about $A$ and
+$\gamma A$ in Theorem~\ref{answers}. Lemma~\ref{cone} and the identity
+$\ft{\gamma A}=\ft\gamma *\ft A$ give the two assertions about the
+Fourier transforms.
+
+\subsection*{An explicit splitting}
+For the particular product in Question 3 one can avoid locating
+nonreal zeros altogether. Complete the square to write
+\[
+ \gamma A=G_2*B_0,\qquad
+ B_0(u)=2(1-2|u|)_+e^{-2\pi u^2}.
+\]
+Let $v=\ind_{[-1/8,1/8]}*\ind_{[-1/8,1/8]}$. Its support is contained
+in $[-1/4,1/4]$, so $0\le v\le C B_0$. We claim that also
+$0\le\ft v\le C'\ft{B_0}$. Indeed,
+\[
+ \ft{B_0}(\xi)=\frac1{\sqrt2}\int_{\R}
+ e^{-\pi(\xi-t)^2/2}\left(\frac{\sin(\pi t/2)}{\pi t/2}\right)^2\,\dd t .
+\]
+Restrict to $[\xi,\xi+2]$. The Gaussian has a fixed positive lower
+bound there, $|t|\le|\xi|+2$, and the integral of $\sin^2(\pi t/2)$
+over this interval is one. Hence $\ft{B_0}(\xi)\ge c/(1+\xi^2)$,
+while $\ft v(\xi)=(\sin(\pi\xi/4)/(\pi\xi))^2$ has the matching upper
+bound, with the continuous value at zero. Therefore
+\[
+ \gamma A=G_2*(B_0-\eps v)+\eps G_2*v
+\]
+is a decomposition in $\Om$ for small $\eps>0$. Its summands are
+nonproportional by the supports of $B_0,v$ and injectivity of
+convolution with a Gaussian.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Bor} A. Borisov, \emph{Positive positive-definite functions on
+abelian groups}, \href{https://arxiv.org/abs/math/9906126}{arXiv:math/9906126}.
+\bibitem{JMR} P. Jaming, M. Matolcsi and S. G. R\'ev\'esz,
+\emph{On the extremal rays of the cone of positive, positive definite
+functions}, J. Fourier Anal. Appl. \textbf{15} (2009), 561--582.
+\href{https://doi.org/10.1007/s00041-008-9057-6}{doi:10.1007/s00041-008-9057-6}.
+\href{https://arxiv.org/abs/0801.0941v1}{arXiv:0801.0941v1}, 7 January 2008.
+\bibitem{OAI} OpenAI, \emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026.
+\end{thebibliography}
+\end{document}
