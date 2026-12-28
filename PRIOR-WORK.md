@@ -2286,3 +2286,13 @@ The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjec
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/weil-prolate/README.md#fixed-index-parity-upper-bounds)
 
 [Andrews, Connes and La Gatta, Theorem 3.2 and Hypothesis 3.4](https://arxiv.org/pdf/2611.13129v1#page=14) give an upper bound with three logarithmic factors and ask for one. The paper proves the two fixed-index upper inequalities with one logarithm. The dated comparison supports novelty for that upper-bound scope.
+
+### Brill–Noether existence in a conductance band
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/graph-divisor-expansion/README.md)
+
+[Baker, Conjecture 3.9(1)](https://doi.org/10.2140/ant.2008.2.613) asks for divisors with the Brill–Noether rank bound. [Manjunath, Theorem 1.2 and Corollary 1.3](https://arxiv.org/abs/2607.15213) obtain square-root-scale estimates in selected regular cases. [Baker and Jensen, Remark 4.8](https://arxiv.org/abs/1504.05544) record a gap in Caporaso's general claim. We believe the conductance bound and the linear degree interval for uniformly expanding families are new in the dated comparison.
+
+### Orientation rank and directed cutwidth
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/graph-divisor-expansion/README.md#orientation-rank-and-directed-cutwidth)
+
+[Baker and Norine, Lemma 2.7 and Corollary 3.4](https://arxiv.org/abs/math/0608360) give the rank theory used in the paper. [Backman, Theorem 5.8](https://arxiv.org/abs/1401.3309) characterizes rank by path reversal. We believe the directed cutwidth lower bound for the orientation divisor is new in the dated comparison.

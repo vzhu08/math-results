@@ -577,3 +577,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Fixed-index parity upper bounds](results/weil-prolate/README.md#fixed-index-parity-upper-bounds) | Written · [Paper](results/weil-prolate/weil.pdf) | [Believed novel](PRIOR-WORK.md#single-logarithm-parity-upper-bounds) |
+
+## [Divisor rank on expanders](results/graph-divisor-expansion/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Orientation rank and directed cutwidth](results/graph-divisor-expansion/README.md#orientation-rank-and-directed-cutwidth) | Written · [Paper](results/graph-divisor-expansion/expansion.pdf) | [Believed novel](PRIOR-WORK.md#orientation-rank-and-directed-cutwidth) |

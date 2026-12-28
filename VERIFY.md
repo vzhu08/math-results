@@ -605,3 +605,7 @@ The [written paper](results/string-observation-traces/paper.pdf) proves strong o
 ## The energy of a prolate test for the Weil quadratic form
 
 The [written paper](results/weil-prolate/weil.pdf) gives the displacement-uniform trial estimate, the two-term trial energy and the fixed-index even and odd upper bounds. The [LaTeX source](results/weil-prolate/weil.tex) supplies exact hypotheses and derivations.
+
+## Divisor rank on expanders
+
+The [written paper](results/graph-divisor-expansion/expansion.pdf) proves the conductance-band existence theorem and the orientation rank bound. The [LaTeX source](results/graph-divisor-expansion/expansion.tex) supplies the precise multigraph hypotheses.
