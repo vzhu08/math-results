@@ -315,3 +315,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **de Branges Hermite series, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/3f2aeffab9176be380a63d8f24ae5ced4a00b74d/results/de-branges-hermite/README.md) accompanies the written norm-convergence and endpoint theorems.
 
 **Minimum-time nonnegative control, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/f2903491c4e070ffbe1c5ca22874e7e0f7e25810/results/nonnegative-control-impulses/README.md) gives the scope of both written theorems and links their common paper.
+
+**Minimum-time nonnegative control, version 2, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/50930372a276c6022bd88d39e435fc16d63ff325/results/nonnegative-control-impulses/README.md) adds the Lean support bound and nonuniqueness theorem to the original written paper.
+
+**Gaussian convolution and extreme rays, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/50930372a276c6022bd88d39e435fc16d63ff325/results/doubly-positive-extremals/README.md) links one paper covering the three written contributions.
