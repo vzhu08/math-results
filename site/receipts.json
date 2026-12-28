@@ -565,5 +565,61 @@
     "theorems": [
       "LegendreDeficit.all_node"
     ]
+  },
+  {
+    "id": "fe1bff571172",
+    "date": "2026-12-27",
+    "subdir": "results/sup-norm-periods/lean",
+    "commit": "653937ecfd8c3504f45e58ad1f31b10fdddd14d3",
+    "title": "Uniform stretching for finite transitive abelian actions",
+    "theorems": [
+      "SupPeriods.action_full"
+    ]
+  },
+  {
+    "id": "7980e1235f48",
+    "date": "2026-12-27",
+    "subdir": "results/kimberling-23/lean",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "A binary characterization of the Kimberling special numbers",
+    "theorems": [
+      "SpecialNumbers.classification",
+      "Kimberling.bounded_test",
+      "Kimberling.reconstruct"
+    ]
+  },
+  {
+    "id": "3145bac605af",
+    "date": "2026-12-27",
+    "subdir": "results/weird-numbers",
+    "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+    "title": "the Iannucci bound for weird numbers of the form 2^k p q",
+    "theorems": [
+      "Iannucci.quotient_sq",
+      "Iannucci.strong",
+      "Iannucci.conjecture_six"
+    ]
+  },
+  {
+    "id": "6433dab63741",
+    "date": "2026-12-27",
+    "subdir": "results/unitary-perfect",
+    "commit": "325ee3179fd5c2127c98165dc3e6fa050d233c74",
+    "title": "Unitary perfect numbers through 10^100",
+    "theorems": [
+      "Unitary.through100",
+      "Unitary.sixth_gt",
+      "Unitary.proper_through100"
+    ]
+  },
+  {
+    "id": "951bc1859e1b",
+    "date": "2026-12-27",
+    "subdir": "results/rare-counts/finite-equality",
+    "commit": "cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d",
+    "title": "Equality in the finite strong FKG inequality",
+    "theorems": [
+      "StrongFKG.finite_equality_classification"
+    ]
   }
 ]
