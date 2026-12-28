@@ -133,7 +133,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
-| [Simultaneous zeros beyond power-law Fourier sampling](asymmetric-fourier-zeros/README.md) | Infinite-dimensional simultaneous Schwartz zeros for fast asymmetric scales, including exponential powers. | Written · [Paper](asymmetric-fourier-zeros/paper.pdf) | [Believed novel](../PRIOR-WORK.md#fast-asymmetric-fourier-zeros) |
+| [Simultaneous zeros beyond power-law Fourier sampling](asymmetric-fourier-zeros/README.md) | Infinite-dimensional simultaneous Schwartz zeros for fast asymmetric scales, including exponential powers. | Lean · [Paper](asymmetric-fourier-zeros/paper.pdf) | [Believed novel](../PRIOR-WORK.md#fast-asymmetric-fourier-zeros) |
 | [Two-tap filters over a radix ring](two-tap-grid/README.md) | The exact radix-ring product count is n + ceil((n−1)/p), with p the least prime missing from the radix. | Written · [Paper](two-tap-grid/paper.pdf) | [Screened](../PRIOR-WORK.md#two-tap-grid-unequal-corrections) |
 | [Two scalar functional equations of Bar-Natan](bar-natan-equations/README.md) | Gives an explicit family of solutions to both 2011 scalar equations and an elementary choice. | [Lean](bar-natan-equations/lean/README.md) · [Paper](bar-natan-equations/paper.pdf) | [Screened](../PRIOR-WORK.md#explicit-solutions-of-bar-natans-scalar-equations) |
 | [One scale for a continuum of power moments](joint-log-quadrature/README.md) | Gives the sharp support threshold for endpoint balance across a positive exponent interval. | [Lean](joint-log-quadrature/endpoint/README.md) · [Paper](joint-log-quadrature/paper.pdf) | [Believed novel](../PRIOR-WORK.md#the-sharp-support-threshold-for-endpoint-balance) |

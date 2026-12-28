@@ -14,6 +14,6 @@ The complex Schwartz functions that vanish on $\Lambda$ and have Fourier transfo
 
 ## Evidence and prior work
 
-The theorem has a written proof reviewed in separate AI sessions. [Lysen, §4.2](https://arxiv.org/pdf/2509.17600v2#page=10) supplies the motivating asymmetric setting. The result extends the nonuniqueness regime to the fast scales above. See the [dated comparison](../../PRIOR-WORK.md#fast-asymmetric-fourier-zeros).
+The theorem has a written proof reviewed in separate AI sessions. The [Lean supplement](lean/README.md) verifies the full stated theorem under the strict two-tail scale and gap hypotheses. It does not establish the boundary case, the weighted-space assertion or a separate verification of the examples. [Lysen, §4.2](https://arxiv.org/pdf/2509.17600v2#page=10) supplies the motivating asymmetric setting. The result extends the nonuniqueness regime to the fast scales above. See the [dated comparison](../../PRIOR-WORK.md#fast-asymmetric-fourier-zeros).
 
 Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the argument.
