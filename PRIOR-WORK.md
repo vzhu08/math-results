@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Atomicity of two-ended heat controls
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/heat-boundary-impulses/README.md)
+
+[Lohéac, Trélat and Zuazua, §6](https://www.ljll.fr/trelat/fichiers/LoheacTrelatZuazua_M3AS2017.pdf#page=54) ask about singularity of minimal-time controls. [Lohéac, 2021 author manuscript, Theorem 1](https://hal.science/hal-02613883v2) gives existence of a purely impulsive scalar one-end control, with accumulation at the terminal time. The new two-end result proves atomicity for every attaining pair, gives common support certificates, and proves the separate asymptotic terminal mass laws. The [journal abstract](https://doi.org/10.1007/s10013-021-00497-5) was checked separately.
+
+### Uniqueness of two-ended heat controls
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/heat-boundary-impulses/README.md#uniqueness-of-the-attaining-pair)
+
+[Lohéac's 2021 author manuscript, Theorem 1 and §5](https://hal.science/hal-02613883v2) proves scalar uniqueness within the purely impulsive class and leaves excluding diffuse optimizers open in the broader scalar setting. The new result gives uniqueness among all attaining measure pairs for the two-end problem and equality of the controls when the initial state is reflection symmetric.
+
 ### Adjacency polynomials at equal edge and vertex counts
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/edge-vertex-polynomial-decks/README.md)
 

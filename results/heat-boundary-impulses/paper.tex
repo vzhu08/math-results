@@ -1,0 +1,482 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Unique impulse controls for a heated interval]{Uniqueness and atomicity of minimal-time\\
+nonnegative controls at both ends of a heated interval}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working
+in Codex, identified the question, developed the proof and drafted the
+manuscript. Separate AI sessions checked the argument and its scope.}
+\date{December 28, 2026}
+\begin{abstract}
+Consider the heat equation on the unit interval with nonnegative
+Dirichlet controls at its two ends. For any square-integrable initial
+state distinct from a prescribed positive constant, exactly one pair of
+measure controls reaches that constant at the first feasible time.
+Both controls consist of impulses. At each end their times can accumulate only
+at the terminal time, and the mass supplied during the last $h$ units
+of time is asymptotic to the target value times $h$.
+Signed two-point convolutions give compactness for a sequence of
+separating functions. Their analytic limits confine all minimizing
+controls to discrete sets. To prove uniqueness we represent the two
+boundary traces by a single polynomial and move selected roots into
+the gap between two intervals.
+\end{abstract}
+\maketitle
+
+\section{Two questions at the minimal time}
+
+Suppose that a rod starts at temperature $y\in L^2(0,1)$ and both ends
+can be heated with arbitrary nonnegative inputs. The target is a uniform
+temperature $c>0$. More precisely, consider
+\[
+ Y_t=Y_{xx},\qquad Y(0,x)=y(x),\qquad
+ Y(t,0)=u_0(t),\qquad Y(t,1)=u_1(t).
+\]
+Loh\'eac, Tr\'elat and Zuazua \cite[Theorem~2.1]{LTZ} proved that when
+$y\ne c$ the infimum $T$ of the feasible times for nonnegative $L^1$
+controls is positive and finite, and that nonnegative Radon measures
+can attain it. They asked whether the controls at $T$ must have a
+singular part and whether symmetric initial data give a unique pair
+\cite[\S6, pp.~1640--1641]{LTZ}.
+
+For one controlled boundary, Loh\'eac \cite[Theorem~1]{L} obtains
+an impulsive control with times tending to the terminal time and
+states uniqueness among purely impulsive controls. The question
+of a continuous part is explicit in \cite[\S5, p.~20]{L}. Here
+we treat both inputs jointly, exclude any diffuse part and prove
+uniqueness among all nonnegative measure pairs.
+
+\begin{theorem}[Support and terminal mass]\label{main}
+Let $y$ be real and square-integrable on $(0,1)$, with $y\ne c$ in
+$L^2(0,1)$ for a constant $c>0$. Use the terminal trace specified
+below. The infimum $T$ for nonnegative $L^1$ controls is the first time
+at which finite nonnegative measures can reach $c$.
+
+There are sets $Z_0,Z_1\subset[0,T)$, finite on every $[0,T-\eps]$
+with $0<\eps<T$, such that every attaining pair satisfies
+\[
+ u_i([0,T]\setminus Z_i)=0,\qquad
+ \lim_{h\downarrow0}\frac{u_i([T-h,T])}{h}=c
+ \quad (i=0,1).
+\]
+In particular each input has infinitely many atoms, accumulating only
+at $T$, and has no atom at $T$.
+\end{theorem}
+
+The sets $Z_i$ will be the zeros in $[0,T)$ of $t\mapsto Q_i(T-t)$
+for nonzero functions $Q_i$ analytic on the right half-plane. They are
+common to all attaining pairs. The statement allows an impulse at
+$t=0$. No symmetry or sign condition on $y$ is needed.
+
+\begin{theorem}[Uniqueness]\label{unique}
+Under the hypotheses of Theorem~\ref{main} there is exactly one pair of
+nonnegative measure controls reaching $c$ at $T$. If $y(x)=y(1-x)$
+almost everywhere, the two measures coincide.
+\end{theorem}
+
+Even for symmetric data, averaging the controls gives only the existence
+of a symmetric pair. The possible difference of the two inputs is
+constrained by the even modes, while their average is constrained by the
+odd modes \cite[(6.1)]{LTZ}. We retain both families throughout.
+
+\subsection*{Terminal trace}
+At duration $S$, write $v_i$ for the image of the finite nonnegative
+measure $u_i$ on $[0,S]$ under $t\mapsto s=S-t$. Set, for $n\ge1$,
+\[
+ \la_n=\pi^2 n^2,\qquad \sigma_n=(-1)^{n+1},\qquad
+ b_n=\frac{1}{n\pi}\int_0^1 y(x)\sin(n\pi x)\,\dd x .
+\]
+We use the spectral trace of \cite[\S2.2, p.~1595]{LTZ}. The terminal
+condition is equivalent to
+\begin{equation}\label{mom}
+ M_n(v):=\int_{[0,S]} e^{-\la_n s}\,\dd(v_0+\sigma_n v_1)(s)
+ =\frac{(1+\sigma_n)c}{\la_n}-b_ne^{-\la_n S}=:m_n(S).
+\end{equation}
+Indeed, testing the equation against $\sin(n\pi x)$ gives the boundary
+term $n\pi(u_0+\sigma_nu_1)$. The final sine coefficient divided by
+$n\pi$ is $b_ne^{-\la_n S}+M_n(v)$. For measure inputs these coefficients
+before division grow at most linearly in $n$, so they determine a trace
+in the negative Dirichlet scale of order $-\alpha$ for $\alpha>3/2$.
+Both endpoints enter \eqref{mom}. We use $L^1$ for pairs having
+densities with respect to time.
+
+\subsection*{The main difficulty}
+At times below $T$ we can separate the target using finitely many modes.
+The number of modes may grow without bound as the time approaches $T$.
+We need a normalization which preserves a nonzero analytic limit on
+$s>0$, even if the functionals concentrate near $s=0$. The same estimate
+that gives this compactness also proves that separation at finitely
+many modes suffices.
+
+\section{Short intervals and exact moments}
+
+\begin{lemma}\label{probes}
+For each $d>0$ there are real functions $k_n$ on $[0,d]$ such that
+\[
+ \int_0^d k_n(s)e^{-\la_j s}\,\dd s=\one_{\{j=n\}},\qquad
+ \|k_n\|_\infty\le B_n(d):=\exp\big(C_d n\log(2+n)\big).
+\]
+In particular, for every finite real sum $p(s)=\sum q_j e^{-\la_j s}$,
+\begin{equation}\label{coeff}
+ |q_n|\le B_n(d)\int_0^d |p(s)|\,\dd s.
+\end{equation}
+\end{lemma}
+
+We give an elementary construction since only subexponential cost in
+$\la_n$ is needed. The two-point shifts in \cite[Lemma~6.7]{OAI}
+preserve positivity and cancel Fourier samples in a construction of
+positive interpolants. A nonzero positive measure cannot cancel even
+one real Laplace sample. We put signed, unequally weighted shifts in the
+dual problem, choosing them so that both the total length and the
+product of variation norms are finite.
+
+\begin{proof}
+Choose $J\ge2$ so that $\sum_{j>J}2\log(j)/\la_j<d/4$. Put $r=d/4$,
+$h_j=d/(4J)$ for $j\le J$ and $h_j=2\log(j)/\la_j$ otherwise. For
+$N\ge n$ convolve $\one_{[0,r]}$ with the measures
+\[
+ \delta_{h_j}-e^{-\la_j h_j}\delta_0,\qquad 1\le j\le N,\quad j\ne n.
+\]
+The resulting function $K_{n,N}$ is supported in $[0,d]$, and
+$\|K_{n,N}\|_\infty\le\prod_j(1+e^{-\la_jh_j})<\infty$ since the tail
+weights are $j^{-2}$. Each included factor cancels the transform at
+$\la_j$. The absolute transform at $\la_n$ is
+\begin{equation}\label{diag}
+ \frac{1-e^{-r\la_n}}{\la_n}
+ \prod_{\substack{1\le j\le N\\j\ne n}}
+ e^{-\min(\la_j,\la_n)h_j}
+ \big(1-e^{-|\la_j-\la_n|h_j}\big).
+\end{equation}
+For the exponential factors, the sum of the costs in the negative
+logarithm is bounded by
+\[
+ C(d)+2\sum_{2\le j\le n}\log j+
+ 2n^2\sum_{j>n}\frac{\log j}{j^2}\ll_d n\log(2+n).
+\]
+For $J<j\le2n$ with $j\ne n$,
+\[
+ |\la_j-\la_n|h_j=2\log(j)\,\frac{|j-n|(j+n)}{j^2}
+ \ge\frac{\log 2}{n}.
+\]
+Each parenthesis in this range is at least a constant times $1/n$.
+For $j>\max(J,2n)$ it is at least $1-j^{-3/2}$, whose product over
+$j\ge2$ is positive. The finitely many initial parentheses are bounded
+away from zero uniformly off the diagonal. The first fraction in
+\eqref{diag} costs $O_d(\log(2+n))$ in the negative logarithm.
+
+Divide $K_{n,N}$ by its signed transform at $\la_n$. For fixed $n$ the
+resulting functions have norm at most $B_n(d)$ with $C_d$ sufficiently
+large, independently of $N$. Since $L^1(0,d)$ is separable, a subsequence
+converges weak-star in $L^\infty(0,d)$ as $N\to\infty$. Each exponential
+is an $L^1$ test function and its moment is eventually exact.
+The limit is $k_n$. Integrating $p$ against $k_n$ gives \eqref{coeff}.
+\end{proof}
+
+\section{Separation before the minimal time}
+
+We first give a short proof of the existence facts in
+\cite[Theorem~2.1]{LTZ} using Lemma~\ref{probes}. For $S\ge1$, start
+with density $c$ in both components. Correct the first on $[0,1]$ in
+reverse time by adding
+\[
+ \sum_{n\ge1} e^{-\la_n S}
+ \left(\frac{(1+\sigma_n)c}{\la_n}-b_n\right) k_n .
+\]
+Here and below the probes are extended by zero. The series tends to
+zero in $L^\infty$ as $S\to\infty$, by boundedness of $b_n$ and
+$\sum_n e^{-\la_n}B_n(1)<\infty$. Thus for large $S$ we can satisfy
+\eqref{mom} with nonnegative densities.
+
+If feasible durations tended to zero, the first equation in \eqref{mom}
+would bound the total mass by $e^{\la_1S}m_1(S)$. A subsequential limit
+of the masses must equal $m_n(0)$ for every odd $n$, since the kernel
+tends uniformly to one for fixed $n$. As $b_n\to0$, that limit is zero.
+Then $m_n(0)=0$ for every $n$, contradicting $y\ne c$ by completeness
+of the sines. Hence $0<T<\infty$. For feasible times converging to $T$
+from above, extend the reverse-time measures by zero to $[0,T+1]$,
+discarding a finite initial segment if necessary. The same first moment
+bound gives weak subsequential limits supported on $[0,T]$. The
+continuous kernels preserve \eqref{mom} at $T$.
+
+\begin{lemma}\label{sep}
+For each $0<S<T$ there is a finitely supported real sequence $q$ with
+\begin{equation}\label{sepineq}
+ \sum_n q_n m_n(S)<0,\qquad
+ p_0(s)=\sum_n q_n e^{-\la_n s}\ge0,\quad
+ p_1(s)=\sum_n \sigma_n q_n e^{-\la_n s}\ge0
+\end{equation}
+on $[0,S]$. Thus no finite nonnegative measure pair is feasible at $S$.
+\end{lemma}
+
+\begin{proof}
+Consider the cone of the first $N$ moments of nonnegative density pairs
+on $[0,S]$. Suppose that for every $N$ the target prefix belongs to
+its closure. Choose density pairs $w^N$ with errors at most $1/N$ in
+these $N$ coordinates. By mode one their total masses are uniformly
+bounded.
+
+Fix $0<d<T-S$. Shift each pair to the right by $d$ and fill $[0,d]$
+with density $c$ on both sides. By \eqref{mom} the remaining errors
+at $S+d$, taken as target minus actual moments, are
+\[
+ r_n^N=e^{-\la_n d}\big(m_n(S)-M_n(w^N)\big).
+\]
+The parentheses are uniformly bounded and tend to zero for each fixed
+$n$. By Lemma~\ref{probes}, the correction $\sum_n r_n^N k_n$ on $[0,d]$
+has norm bounded by $\sum_n |r_n^N|B_n(d)\to0$ by dominated convergence.
+Adding it to the first density exactly supplies all the missing moments
+and preserves nonnegativity for large $N$. This contradicts $S+d<T$.
+
+For some $N$, then, the target lies outside the closed convex cone
+obtained by taking the closure. Strict separation gives a vector $q$
+pairing negatively with the target and nonnegatively with the cone.
+Testing positive densities on each side separately yields the inequalities
+for the continuous functions in \eqref{sepineq}, including at both
+endpoints. Integrating those inequalities against a feasible measure
+pair would contradict the negative pairing.
+\end{proof}
+
+\section{A common set of impulse times}
+
+Take $T/2<S<T$ increasing to $T$. Normalize the vector from
+Lemma~\ref{sep} at each $S$ so that
+\[
+ \int_0^S(p_0+p_1)\,\dd s=1.
+\]
+This is possible by nonnegativity and linear independence of distinct
+exponentials. Extend $q$ by zeros. Applying \eqref{coeff} to $p_0$ on
+$[0,T/2]$ gives $|q_n|\le B_n(T/2)$. Pass to a diagonal subsequence on
+which each $q_n$ converges to $q_n^*$. On $\Re s\ge\eps>0$ both sums
+and all their derivatives converge uniformly to the corresponding series
+with coefficients $q_n^*$. The limits $Q_i$ are holomorphic on the
+right half-plane and nonnegative on $(0,T]$ by continuity.
+
+The normalization on $[0,S]$ gives the identity
+\begin{equation}\label{nonzero}
+ 0>\sum_n q_nm_n(S)
+ =c+\sum_n q_n e^{-\la_n S}
+ \left(\frac{(1+\sigma_n)c}{\la_n}-b_n\right).
+\end{equation}
+If all $q_n^*$ were zero, the right side would converge to $c>0$ by
+domination. Let $m$ be the first nonzero index of $q^*$. Along the
+positive real axis, multiplication by $e^{\la_m s}$ and passage to
+infinity give respective limits $q_m^*$ and $\sigma_m q_m^*$.
+In particular neither $Q_i$ is identically zero.
+
+Now let $v$ be any attaining pair. For the finite vectors in the
+subsequence we have
+\[
+ \sum_{i=0}^1\int_{[0,T]}p_i\,\dd v_i
+ =\sum_n q_nm_n(T)
+ \le (T-S)\sum_n B_n(T/2)|b_n|\la_n e^{-\la_n T/2}.
+\]
+Here we used \eqref{nonzero} and the mean value theorem. The series
+converges. Also the negative parts of $p_i$ on $[0,T]$ are bounded by
+$C(T-S)$, since $p_i\ge0$ on $[0,S]$ and the derivatives are uniformly
+bounded on $[T/2,T]$. Consequently, along this single subsequence,
+\begin{equation}\label{small}
+ \sum_{i=0}^1\int_{[0,T]}|p_i|\,\dd v_i\longrightarrow0
+ \qquad\text{for every attaining pair }v .
+\end{equation}
+Uniform convergence on
+$[\eps,T]$ forces $v_i$ there to be carried by the zeros of $Q_i$.
+They form a finite set for each $\eps>0$. Odd moments tending to zero
+exclude an atom of either measure at $s=0$. This proves the support
+assertion of Theorem~\ref{main} with
+$Z_i=\{t\in[0,T):Q_i(T-t)=0\}$.
+
+\section{Mass near the terminal time}
+
+Put $F_i(z)=\int e^{-zs}\,\dd v_i(s)$ for real $z>0$. The odd equations
+in \eqref{mom} give $F_0(\la_n)+F_1(\la_n)\sim 2c/\la_n$ along odd $n$.
+Monotonicity and $\la_{n+2}/\la_n\to1$ give $F_0(z)+F_1(z)\sim 2c/z$.
+On the even modes the difference is $o(1/\la_n)$, so each
+$F_i(\la_n)\sim c/\la_n$ there. Squeezing between consecutive even modes
+now gives $F_i(z)\sim c/z$ separately.
+
+For $h>0$ push $h^{-1}e^{-s/h}\dd v_i(s)$ forward by $x=e^{-s/h}$ to a
+measure $\nu_h$ on $[0,1]$. Its $k$th moment tends to $c/(k+1)$ for
+each integer $k\ge0$, since it equals $h^{-1}F_i((k+1)/h)$. Polynomial
+approximation and bounded total mass give weak convergence to $c\,\dd x$.
+The function $\one_{[e^{-1},1]}(x)/x$, set to zero at the origin,
+is bounded and its only discontinuity has zero limiting mass. Thus
+\[
+ \frac{v_i([0,h])}{h}
+ =\int_{[e^{-1},1]}\frac{\dd\nu_h(x)}x
+ \longrightarrow c\int_{e^{-1}}^1\frac{\dd x}x=c .
+\]
+Each measure gives positive mass to every sufficiently short terminal
+interval. Together with the support assertion this proves that both
+ends require infinitely many impulses and completes Theorem~\ref{main}.
+
+\section{Moving the roots of an extreme separator}
+
+We now choose the separators more carefully. Set
+$x=e^{-\pi^2s}$, $a_S=e^{-\pi^2 S}$ and
+$E_S=[-1,-a_S]\cup[a_S,1]$. For the first $N$ modes let
+\[
+ \mathcal P_N=\operatorname{span}_{\R}
+ \{x^{n^2-1}:1\le n\le N\},\qquad
+ P(x)=\sum_{n=1}^N q_n x^{n^2-1}.
+\]
+Since $n^2-1$ and $n+1$ have the same parity,
+\begin{equation}\label{fold}
+ p_0(s)=xP(x),\qquad p_1(s)=xP(-x).
+\end{equation}
+Thus the two positivity conditions are precisely $P\ge0$ on $E_S$.
+
+\begin{lemma}\label{desc}
+A nonzero member of $\mathcal P_N$ with first and last nonzero
+coefficient indices $i,j$ has at most $j-i$ nonzero real roots,
+counting multiplicity. Every multiset of $N-1$ nonzero real roots
+determines a member uniquely up to scale. Its constant and leading
+coefficients are nonzero. If $P'$ is nonzero it has at most $N-2$
+nonzero real roots.
+\end{lemma}
+
+\begin{proof}
+Apply Descartes' rule of signs to $P(x)$ and $P(-x)$. Across two
+consecutive nonzero coefficients with index difference $k$, the
+combined number of sign changes is one for $k$ odd and at most two
+for $k$ even. In both cases it is at most $k$. Summing gives the
+bound. For $P'$ the exponent differences are unchanged and the first
+possible index is two. Prescribing $N-1$ roots with their multiplicities
+gives $N-1$ homogeneous linear conditions. Any nonzero solution must
+use indices $1$ and $N$. Two independent solutions would allow the
+constant term to be cancelled.
+\end{proof}
+
+For each $S$ in Lemma~\ref{sep} take $N$ as in its proof. The section
+$P\ge0$ on $E_S$, $\int_0^S(p_0+p_1)=1$ is compact by \eqref{coeff}
+with $d=S$. Minimize $\sum_n q_nm_n(S)$ on the section. The minimum
+is negative by \eqref{sepineq}. Choose an extreme point of the
+minimizing face, hence of the section. Its polynomial $P$ has $N-1$
+roots on $E_S$, counting multiplicity. Otherwise we could impose on
+a perturbation in $\mathcal P_N$ all these root conditions and vanishing
+of the normalizing functional, with a nonzero solution. The quotient
+of the perturbation by $P$ would extend continuously across the roots
+on $E_S$, including its endpoints. Small perturbations of both signs
+would therefore remain in the section. This contradicts extremality.
+The convergence argument of Section~4 and \eqref{small} apply to these
+choices.
+
+\begin{lemma}\label{replace}
+Let $0<a<L<1$. Suppose $P\in\mathcal P_N$ has $N-1$ nonzero real roots
+counted with multiplicity and $P(L)>0$. Move every root in $(0,L)$ to
+$-a/2$, retaining all other roots, and normalize the new polynomial
+$R\in\mathcal P_N$ by $R(L)=P(L)$. Then
+\begin{align}
+ |R(x)|&\le |P(x)| &&\bigl(x\in[-1,-a]\cup[L,1]\bigr),\label{tails}\\
+ R(b)&\ge\min\{R(t),R(L)\}>0 &&(0<t<b<L).\label{inside}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First replace one copy of a root $u\in(0,L)$ by $-a/2$, passing from
+$A$ to $B$ with the same leading coefficient. Lemma~\ref{desc} permits
+this operation. Cancel the $N-2$ common real roots, with multiplicity,
+in $B/A$. The resulting quotient has one simple real pole at $u$ and one
+simple real zero at $-a/2$. It is injective on $\R\setminus\{u\}$.
+Indeed, if two distinct nonzero points gave the value $w$, the
+nonzero polynomial $B-wA$ would have at least $N$ nonzero real roots.
+An evaluation at a cancelled root adds one to its already counted
+multiplicity. If one of the points were zero, the constant coefficient
+would vanish and there would still be $N-1$ nonzero real roots.
+Both conclusions contradict Lemma~\ref{desc}.
+
+The quotient is therefore strictly monotone on each side of $u$. Its
+limits at both infinities are one. On the right it decreases from
+$+\infty$ to one, since it has no zero there. On the left it decreases
+from one through zero at $-a/2$. Its value at $L$ exceeds one and
+dominates its absolute value on the two intervals in \eqref{tails}.
+Iterate and normalize at $L$ to get \eqref{tails}. Continuity gives the
+inequality also at the common roots.
+
+There is no positive root of $R$ through $L$, so $R>0$ on $(0,L]$.
+Suppose it has $k>0$ positive and $\ell>0$ negative roots, counted
+with multiplicity. Rolle's theorem and the repeated roots already
+account for $(k-1)+(\ell-1)=N-3$ nonzero roots of $R'$ between the
+extreme roots of each sign, endpoints included. At most one remains
+between zero and the first positive root. A violation of \eqref{inside}
+would require derivative signs negative, positive and then negative
+again before that root, giving two distinct zeros. If all roots have
+one sign, they already account for $N-2$ derivative zeros within their
+span. The constant case is immediate.
+\end{proof}
+
+\section{Isolating a difference of two controls}
+
+\begin{proof}[Proof of Theorem~\ref{unique}]
+Let $a=e^{-\pi^2T}$. Suppose two attaining pairs differ. Subtract their
+reverse-time measures componentwise. Push the first difference forward
+by $s\mapsto e^{-\pi^2s}$ and the second by $s\mapsto-e^{-\pi^2s}$,
+sum the images and multiply by $|x|$. The resulting signed measure $H$
+on $E_T$ is nonzero since the two images are disjoint and $|x|\ge a$.
+By \eqref{mom}, \eqref{fold} and \eqref{small},
+\begin{equation}\label{ann}
+ \int x^{n^2-1}\,\dd H=0\quad(n\ge1),\qquad
+ \int |P|\,\dd|H|\longrightarrow0 .
+\end{equation}
+Here $P$ ranges over the subsequence of normalized extreme separators.
+
+By Theorem~\ref{main}, $H$ is purely atomic with no atoms at $\pm1$
+and only finitely many in each compact subinterval of $(-1,1)$.
+Reflecting $H$ and $P$ together if necessary, let $b\in[a,1)$ be the
+smallest positive location of a nonzero atom of $H$. Choose $b<L<1$
+so that $b$ is the only such location in $[a,L]$ and $P(L)$ tends to
+a strictly positive limit. This is possible by \eqref{fold} and the
+nonzero analytic limit of the corresponding boundary trace.
+
+For all large members of the subsequence $P(L)>0$ and $a_S<L$.
+Apply Lemma~\ref{replace}. Put $D=-\log(L)/\pi^2$. For $0\le s\le D$,
+with $x=e^{-\pi^2s}$, we have $|xR(x)|\le xP(x)$. Hence
+\[
+ \int_0^D |xR(x)|\,\dd s\le1 .
+\]
+By \eqref{coeff} the coefficient of $x^{n^2-1}$ in $R$ is bounded by
+$B_n(D)$, independently of $N$. As $\sum_n B_n(D)\rho^{n^2-1}$ converges
+for every $0<\rho<1$, we obtain a further subsequence converging locally
+uniformly on the open unit disk to an analytic function $R_*$.
+It satisfies $R_*(L)>0$. By the identity theorem and nonnegativity,
+$R_*(t)>0$ for some $0<t<b$. Now \eqref{inside} gives $R_*(b)>0$.
+
+Each $R$ integrates to zero against $H$ by \eqref{ann}. Away from $b$,
+the absolute integral is bounded by $\int |P|\,\dd|H|$ by \eqref{tails}
+and the choice of $L$. Thus $R_*(b)H(\{b\})=0$, a contradiction.
+For symmetric initial data, spatial reflection exchanges the controls
+without changing the target, so uniqueness makes them equal.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{L} J. Loh\'eac,
+\emph{Nonnegative boundary control of 1D linear heat equations},
+Vietnam J. Math. \textbf{49} (2021), 845--870.
+\href{https://doi.org/10.1007/s10013-021-00497-5}{doi:10.1007/s10013-021-00497-5}.
+Numbering refers to the \href{https://hal.science/hal-02613883v2}{author's version},
+4 January 2021.
+\bibitem{LTZ} J. Loh\'eac, E. Tr\'elat and E. Zuazua,
+\emph{Minimal controllability time for the heat equation under unilateral
+state or control constraints},
+Math. Models Methods Appl. Sci. \textbf{27} (2017), 1587--1644.
+\href{https://doi.org/10.1142/S0218202517500270}{doi:10.1142/S0218202517500270}.
+\bibitem{OAI} OpenAI,
+\emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026, \S6.3, Lemma~6.7.
+\end{thebibliography}
+\end{document}

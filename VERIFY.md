@@ -571,3 +571,7 @@ The [written paper](results/sign-uncertainty-measures/paper.pdf) states the exac
 ## Adjacency polynomial reconstruction from edge and endpoint decks
 
 The [equal-order package](results/edge-vertex-polynomial-decks/lean/equal-order/README.md) checks the reconstruction theorem for equal counts. The [collision package](results/edge-vertex-polynomial-decks/lean/collision/README.md) checks the exact triangle–claw classification and its existence statement. Run `lake build Check` and `lake env lean Check.lean` in either package with the pinned toolchain. For the finite census, run `python -B results/edge-vertex-polynomial-decks/ev_census.py`.
+
+## Minimal-time heat controls at both ends
+
+The [Lean package](results/heat-boundary-impulses/lean/README.md) checks both atomicity with terminal mass and uniqueness with symmetry, in the endpoint-inclusive trace of the paper. Run `lake build Check` and `lake env lean Check.lean` in the proof project.

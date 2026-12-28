@@ -529,3 +529,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [The triangle and claw exception](results/edge-vertex-polynomial-decks/README.md#the-triangle-and-claw-exception) | [Lean](results/edge-vertex-polynomial-decks/lean/collision/README.md) · [Paper](results/edge-vertex-polynomial-decks/reconstruction.pdf) | [Believed novel](PRIOR-WORK.md#the-triangleclaw-polynomial-deck-exception) |
+
+## [Minimal-time nonnegative controls at both ends](results/heat-boundary-impulses/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Uniqueness of the attaining pair](results/heat-boundary-impulses/README.md#uniqueness-of-the-attaining-pair) | [Lean](results/heat-boundary-impulses/lean/README.md) · [Paper](results/heat-boundary-impulses/paper.pdf) | [Believed novel](PRIOR-WORK.md#uniqueness-of-two-ended-heat-controls) |
