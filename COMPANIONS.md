@@ -516,3 +516,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Structure at the critical scale](results/primitive-length-spectrum/README.md#structure-at-the-critical-scale) | Written with partial Lean verification · [Paper](results/primitive-length-spectrum/paper.pdf) | [Believed novel](PRIOR-WORK.md#primitive-length-structure) |
+
+## [Abelian-twisted geodesic lengths](results/abelian-twisted-lengths/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Constant curvature](results/abelian-twisted-lengths/README.md#constant-curvature) | Written · [Paper](results/abelian-twisted-lengths/twisted.pdf) | [Believed novel](PRIOR-WORK.md#abelian-twists-at-constant-curvature) |
+| [Every prescribed positive first Betti number](results/abelian-twisted-lengths/README.md#every-prescribed-positive-first-betti-number) | Written · [Paper](results/abelian-twisted-lengths/twisted.pdf) | [Believed novel](PRIOR-WORK.md#abelian-twists-at-positive-first-betti-number) |

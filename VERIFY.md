@@ -559,3 +559,7 @@ Run the commands in each note from its own directory. The release checks used Py
 The replays included all 400 restricted tableau counts supplied by the authors, 27 determinant tests for A110128, the walk through 250 million, the Hankel calculation through 8,192 and the solid-tableau tests. For the [paired-column search](observations/paired-columns/README.md) we rebuilt the program, regenerated the keys and rechecked all 94,465 saved hits from the original enumeration. All 1,296 candidate rows failed. The release check did not repeat that full enumeration. The linked instructions allow an independent run from the source table.
 
 For [seven-symbol cycle splicing](observations/superperm7/README.md#replay-and-limitations), compile [kernel.cpp](observations/superperm7/kernel.cpp) with GCC 15.2.0 and assertions enabled. The control must succeed, followed by a table and nine counts totaling 96,315 rejected encodings. This is a finite computation without Lean verification.
+
+## Abelian-twisted geodesic lengths
+
+The [written paper](results/abelian-twisted-lengths/twisted.pdf) gives Theorems 1, 6 and 8. Run `python -B results/abelian-twisted-lengths/twisted_check.py` to check the two signed cycle actions and the two determinants, each equal to −2. Run `python -B results/abelian-twisted-lengths/rank_check.py` to check the matrices and their fourteen principal cofactors, all equal to −1. These scripts check the finite computations used in the written geometric proofs.

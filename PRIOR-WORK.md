@@ -17,6 +17,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Cornelissen and Peyerimhoff](https://doi.org/10.1007/978-3-031-27704-7_12) ask whether abelian twists determine isometry. [Garoufalidis and Reid, §5](https://arxiv.org/abs/1509.05309) construct cusped isospectral examples. [Arapura et al., Theorem 1.1](https://arxiv.org/abs/1705.01647) give length isospectrality and compatible integral cohomology, and [Bartel and Page, Theorem 3.8](https://arxiv.org/abs/1605.04866v5) give rational homology module realizations. The new constructions give equality of primitive oriented length multisets in each corresponding integral homology class under a single identification. They give smooth examples near curvature −1, hyperbolic examples, and hyperbolic examples at every prescribed positive first Betti number. See the [paper](results/abelian-twisted-lengths/twisted.pdf).
 
+### Abelian twists at constant curvature
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/abelian-twisted-lengths/README.md#constant-curvature)
+
+[Garoufalidis and Reid, §5](https://arxiv.org/abs/1509.05309) treat cusped examples. [Arapura et al., Theorem 1.1](https://arxiv.org/abs/1705.01647) give length isospectrality alongside integral cohomology. Theorem 6 gives closed hyperbolic examples with length multiplicities matched in every corresponding integral homology class.
+
+### Abelian twists at positive first Betti number
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/abelian-twisted-lengths/README.md#every-prescribed-positive-first-betti-number)
+
+[Bartel and Page, Theorem 3.8](https://arxiv.org/abs/1605.04866v5) give rational module realizations. Theorem 8 gives examples at every prescribed positive first Betti number with classwise lengths matched under one integral homology identification, and agrees for nonunitary twists on their right half-planes.
+
 ### Sharp positive Hermite interpolation costs
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/positive-hermite-cost/README.md)
 
