@@ -9,9 +9,10 @@ function record(ctx, r, inline = false) {
   const targets = r.targets.map(path => index.byTarget.get(path))
   const tag = inline ? 'h3' : 'h2'
   const replay = r.type === 'replay'
+  const journal = r.type === 'journal-review'
   const checked = r.subdir || r.material
   const pinned = path => sourceLink(r.commit, path, r.subdir ? 'tree' : 'blob')
-  const source = link(r.source, (replay ? 'Receipt ' + r.id : 'Source passage') + ' ' + icon('external'))
+  const source = link(r.source, (replay ? 'Receipt ' + r.id : journal ? 'Journal version' : 'Source passage') + ' ' + icon('external'))
   const label = kinds[r.type]
   const keywords = targets.flatMap(e => [e.project, e.subject, index.byTarget.get(e.parent).title]).join(' ')
   return `<article class="event ${r.type}" id="event-${r.id}" data-kind="${r.type}" data-item data-keywords="${esc(keywords + ' ' + r.commit)}">
@@ -23,7 +24,7 @@ function record(ctx, r, inline = false) {
     <div class="relates">${targets.map(e => link(e.url, esc(plain(e.title)))).join(' · ')}</div>
     <div class="sources">${source}
     ${r.reference ? link(r.reference, 'Reference ' + icon('external')) : ''}
-    ${checked ? link(pinned(checked), (replay ? 'Checked revision ' : 'Cited version ') + r.commit.slice(0, 7))
+    ${checked ? link(pinned(checked), (replay ? 'Checked revision ' : journal ? 'Reviewed manuscript ' : 'Cited version ') + r.commit.slice(0, 7))
       : r.targets.map((path, i) => link(pinned(path), 'Cited note ' + (i+1))).join(' ')}
     ${link(base + 'record/#event-' + r.id, 'Permalink')}</div></div></article>`
 }
@@ -40,7 +41,7 @@ export function entryRecord(ctx, entry) {
 
 export function recordPage(ctx) {
   const { log, tree } = ctx
-  const description = 'Public sources showing where a result was cited, applied, independently confirmed, corrected or checked by an external Lean service.'
+  const description = 'Public sources showing where a result was cited, applied, independently confirmed, corrected, reviewed by Is It Solved or checked by an external Lean service.'
   const menu = [['all','All entries', log.list.length]]
   for (const [key, label] of Object.entries(kinds)) {
     const total = log.list.filter(row => row.type === key).length
@@ -55,6 +56,7 @@ export function recordPage(ctx) {
     <p>An <strong>independent confirmation</strong> requires a separate argument or reproduction with an explicit scope.
     A <strong>Lean replay</strong> records an external machine check we requested. It covers the named declarations alone.
     It cannot establish novelty or whether the formal statement captures the intended question.</p>
+    <p><strong>Is It Solved review status</strong> records the service’s verdict for a specific manuscript version. It does not establish human peer review or a separate proof.</p>
     <p>Dates refer to the source revision or receipt, in UTC. Coverage is incomplete. Inclusion does not imply peer review.
     To add evidence or a correction, open a public GitHub issue with the exact claim, revision, author, date and link.
     We check the source before adding it here. ${link(base + 'record.json', 'Download the public record (JSON)')}.</p></details>

@@ -4,7 +4,8 @@ import { sourceLink } from './cite.mjs'
 
 export const kinds = {
   use: 'Subsequent use', citation: 'Citation', confirmation: 'Independent confirmation',
-  correction: 'Correction', replay: 'Lean replay'
+  correction: 'Correction', replay: 'Lean replay',
+  'journal-review': 'Is It Solved review status'
 }
 
 function receipt(r) {
