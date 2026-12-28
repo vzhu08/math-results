@@ -305,3 +305,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Abelian-twisted geodesic lengths, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/32ac3d5b57dc9e47a2cac33778f9a784d5fffbf8/results/abelian-twisted-lengths/README.md) accompanies the written paper and two finite verification scripts. The paper gives examples near curvature −1, examples of constant curvature −1, and hyperbolic examples at every prescribed positive first Betti number.
 
 **Sign uncertainty for general measures, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/b4343b44bd0ae2af3d4c874d60a999f53acd9df6/results/sign-uncertainty-measures/README.md) accompanies the written paper on the qualitative criterion, sharp radius and extremizers in dimension one.
+
+**Adjacency polynomial reconstruction, version 1, 28 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/8f7560782be259575e66b027837f5d105f9d342e/results/edge-vertex-polynomial-decks/README.md) accompanies the written theorems, finite census and two distinct Lean proof packages.
