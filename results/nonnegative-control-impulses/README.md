@@ -1,12 +1,12 @@
 # Impulse counts and nonuniqueness in minimum-time nonnegative control
 
-**Vincent Zhu** · Research direction · Version 2 · 28 December 2026
+**Vincent Zhu** · Research direction · Version 3 · 28 December 2026
 
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Source ZIP](paper-source.zip)
 
 Consider a real cyclic pair in dimension $n$ with one nonnegative scalar input, no state constraint, and endpoint impulses allowed. Let $T_M$ be the measure-control infimum and $T_U$ the bounded-density infimum.
 
-If a measure is feasible at a positive finite time $T$ equal to either infimum, Theorem 1 bounds the union of the supports of all feasible measures for those endpoints by $\lfloor(n+1+\Omega T/\pi)/2\rfloor$, where $\Omega$ is the largest absolute imaginary part of an eigenvalue. For fixed $A$, the sharper bound is $WT/(2\pi)+C_A$. Here $W$ is the largest positive imaginary part whose real part is itself a real eigenvalue, or zero if none exists or the flow is periodic. For $W>0$, at every positive $T$ some transfer attains both infima and uses exactly $1+\lfloor WT/(2\pi)\rfloor$ sites in one optimizer. The count answers [Open Problem 4](https://cmc.deusto.eus/wp-content/uploads/2019/10/DiscHeat.pdf#page=21), under the stated feasibility hypothesis. [Lean common-support bound](lean/AstraLive/SupportProof.lean) · [Dated comparison](../../PRIOR-WORK.md#sharp-impulse-counts-in-nonnegative-control)
+If a measure is feasible at a positive finite time $T$ equal to either infimum, Theorem 1 bounds the union of the supports of all feasible measures for those endpoints by $\lfloor(n+1+\Omega T/\pi)/2\rfloor$, where $\Omega$ is the largest absolute imaginary part of an eigenvalue. For fixed $A$, the sharper bound is $WT/(2\pi)+C_A$. Here $W$ is the largest positive imaginary part whose real part is itself a real eigenvalue, or zero if none exists or the flow is periodic. For $W>0$, at every positive $T$ some transfer attains both infima and uses exactly $1+\lfloor WT/(2\pi)\rfloor$ sites in one optimizer. The count answers [Open Problem 4](https://cmc.deusto.eus/wp-content/uploads/2019/10/DiscHeat.pdf#page=21), under the stated feasibility hypothesis. [Lean impulse bounds and sharpness](lean/AstraLive/ImpulseBoundsProof.lean) · [Dated comparison](../../PRIOR-WORK.md#sharp-impulse-counts-in-nonnegative-control)
 
 ## Nonuniqueness of the minimum-time measure
 
@@ -14,6 +14,6 @@ Theorem 2 answers Open Problem 5 in the negative. For every $d\ge0$, one fixed s
 
 ## Evidence and scope
 
-The [Lean package](lean/README.md) verifies the explicit common support bound in Theorem 1 and the exact fixed-system nonuniqueness theorem, including the optimizer dimension and the two single-atom witnesses. The sharper fixed-system growth coefficient in Theorem 1, the matching lower construction, and the asymptotic classification have written proof status. The paper credits Voorhoeve's zero estimate via Zeng and the earlier control results of [Lohéac, Trélat and Zuazua](https://doi.org/10.1016/j.anihpc.2020.07.004). The general questions on feasibility and gaps between the two infima remain outside the scope.
+The [Lean package](lean/README.md) verifies both common-support bounds in Theorem 1, the coefficient formula including the periodic case, and the sharp positive-width construction with both infima. It also checks the exact fixed-system nonuniqueness theorem, including the optimizer dimension and the two single-atom witnesses. The paper credits Voorhoeve's zero estimate via Zeng and the earlier control results of [Lohéac, Trélat and Zuazua](https://doi.org/10.1016/j.anihpc.2020.07.004). The general questions on feasibility and gaps between the two infima remain outside the scope.
 
 Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the argument.

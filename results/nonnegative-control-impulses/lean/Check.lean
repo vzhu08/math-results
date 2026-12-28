@@ -4,3 +4,5 @@ import AstraLive.Solution
 #print axioms NonnegativeControl.steady_nonuniqueness
 #check NonnegativeControl.common_support_bound
 #print axioms NonnegativeControl.common_support_bound
+#check NonnegativeControl.impulse_bounds
+#print axioms NonnegativeControl.impulse_bounds

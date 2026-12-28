@@ -1,6 +1,8 @@
-# Common support and nonuniqueness of minimum-time controls
+# Minimum-time impulses in nonnegative scalar control
 
-[NonnegativeControl.common_support_bound](AstraLive/SupportProof.lean) proves the common finite support bound for a real cyclic system with one nonnegative input, at every measure-feasible positive time minimizing either clock. The bound is `2 |D| ≤ n + 1 + Ω T / π`. The sharp fixed-system coefficient and attaining examples for that coefficient have written proof status.
+[NonnegativeControl.impulse_bounds](AstraLive/ImpulseBoundsProof.lean) proves both common-support bounds for a real cyclic system with one nonnegative input, at every positive measure-feasible time minimizing either clock. It verifies the definition of the fixed-system coefficient $W$, including the periodic case, and the sharp construction for every positive time when $W>0$. In that construction both infima equal the stated time, there is a measure using all $\lfloor WT/(2\pi)\rfloor+1$ sites, and the span of admissible weight differences has the stated dimension bound.
+
+[NonnegativeControl.common_support_bound](AstraLive/SupportProof.lean) is the earlier standalone proof of the general bound.
 
 [NonnegativeControl.steady_nonuniqueness](AstraLive/SteadyProof.lean) proves the stated fixed-system nonuniqueness family, with both optimal time infima, nonattainment by bounded densities, positive weights and the optimizer dimension. The dimension-three two-singleton example is included.
 
