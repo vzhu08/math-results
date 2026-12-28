@@ -1,0 +1,386 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.12in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Sharp growth of recursive multiplication errors]{Sharp first-order error growth for recursive matrix multiplication}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the argument,
+computed the certificates and drafted the text. A separate Codex review checked
+the argument and repeated the finite checks on the supplied arrays.}
+\date{December 27, 2026}
+\begin{abstract}
+We determine the worst first-order error exponent of a stationary recursive
+real matrix multiplication scheme with independent relative perturbations,
+Frobenius input norms and maximum entry output norm. The rate per level is a
+one-level optimization over two Gram matrices. This optimization multiplies
+exactly on tensor products, so Gaussian projection costs only a constant factor
+over the whole recursion. For the dyadic 48-product scheme of Dumas, Pernet
+and Sedoglavic, a rational certificate gives exponent $1.412603$ to six
+decimal places, improving the published upper exponent of about $2.335$.
+The upper estimate applies to ordinary floating-point arithmetic at first
+order. The matching lower estimate uses the independence of the allowed
+perturbations.
+\end{abstract}
+\maketitle
+
+\section{The error exponent}
+An input block participates in many products in fast matrix multiplication.
+Bounding each linear combination by its separate worst case may charge
+the same input for incompatible choices of direction. This occurs in the
+passage from (46) to (47) of \cite[Theorem~18]{analysis}. Keeping the inner
+products between input blocks gives a bound with an exact asymptotic
+interpretation.
+
+Fix a real bilinear algorithm for multiplying $b\times b$ matrices, with
+$b\ge 2$. Use row-major block indices and write $q=b^2$. With block
+inputs $A=(A_h)$ and $B=(B_h)$, the algorithm produces block $j$ as
+\[
+  \sum_{t=1}^{m} p_{jt}
+     \left(\sum_{h=1}^q a_{th}A_h\right)
+     \left(\sum_{h=1}^q b_{th}B_h\right).
+\]
+Here $a_t,b_t\in\R^q$ are column vectors. The ordered products make this
+formula valid for noncommuting blocks. At order $n=b^k$ repeat the same
+scheme until the leaves are scalar products of two real numbers.
+Each of the $m$ children is evaluated separately. The two input maps and
+the output map use fixed linear circuits applied entrywise, possibly with
+shared intermediate sums. Their coefficients are exact.
+
+After each scalar arithmetic operation multiply its result by $1+u e$ with
+$\abs e\le 1$. All such parameters can vary independently. A fixed subset
+of the linear circuit operations may be exact. All scalar leaf
+multiplications admit the full interval. Write $\widehat C_k(u,e)$ for the
+output on exact inputs $A,B$, suppressing them in the notation. Define
+\[
+ E_k=\max_{\norm A_{\F}=\norm B_{\F}=1,\ \norm e_\infty\le1}
+       \left\|\left.\frac{d}{du}\widehat C_k(u,e)\right|_{u=0}
+       \right\|_{\max},
+ \qquad \norm D_{\max}=\max_{h,l}\abs{D_{hl}} .
+\]
+At fixed depth the computed entries are polynomials in $u$ with coefficients
+continuous in the inputs and perturbations. They are bilinear in the
+inputs for fixed errors. Compactness therefore gives the upper bound
+\begin{equation}\label{upper}
+ \norm{\widehat C_k-AB}_{\max}
+ \le \bigl(uE_k+O_k(u^2)\bigr)\norm A_{\F}\norm B_{\F}.
+\end{equation}
+This holds when the parameters depend on the operands and on
+$u$, provided the relative error bound holds, as in the usual model
+without overflow or underflow \cite[\S3.2]{analysis}. We make no uniform
+claim on the remainder as $k$ grows.
+
+Let $\mathcal D_q$ consist of the real positive semidefinite $q\times q$
+matrices of trace one. Set
+\begin{equation}\label{functional}
+ g_j=\max_{X,Y\in\mathcal D_q}
+ \sum_{t=1}^{m}\abs{p_{jt}}\sqrt{(a_t^\top X a_t)(b_t^\top Y b_t)},
+ \qquad g=\max_j g_j .
+\end{equation}
+Each summand is a geometric mean with a convex hypograph, so the maximum
+for a fixed $j$ can be computed by semidefinite programming. The problem
+size is independent of depth.
+
+\begin{theorem}\label{general}
+There is a constant $C\ge0$ depending only on the one-level scheme and its
+linear circuits such that for every $k\ge0$,
+\[
+ \frac2\pi g^k \ \le\ E_k\ \le\ g^k+C\sum_{i=0}^{k-1}g^i.
+\]
+In particular $\lim_{k\to\infty} E_k^{1/k}=g$, and the first-order exponent
+in the matrix order is $\log_b g$. If one maximizing pair in
+\eqref{functional} for an output attaining $g$ has both matrices of rank
+one, then $E_k\ge g^k$.
+\end{theorem}
+
+\begin{theorem}\label{dps}
+For the 48-product scheme in \cite[Table~1]{dps}, let $\rho=g^2$.
+Then
+\[
+ \abs{\rho-50.227682154149}<10^{-8},\qquad
+ \log_4 g = \log_{16}\rho \simeq 1.412603 .
+\]
+A rank-one pair attains $g$. In particular $E_k=\Theta(g^k)$ for this
+scheme with any fixed linear circuits as above.
+\end{theorem}
+
+The same scheme has growth factor $18\sqrt2$ in the separate row estimate
+of \cite[Table~2, column $(\infty,2)$]{dps}, giving exponent
+$\log_4(18\sqrt2)\simeq2.335$. The products, coefficients and arithmetic
+complexity are unchanged here. The lower bound in Theorem~\ref{dps} is
+for the independent error model. Real hardware rounding may impose
+dependencies or force exact products.
+
+\section{Gram matrices and depth}
+Fix one output and abbreviate its list of triples by
+$D=((w_t,a_t,b_t))_t$, with $w_t=\abs{p_{jt}}$. Write $G(D)$ for the
+maximum in \eqref{functional}. If $U,V$ are linear maps out of $\R^q$
+into any finite-dimensional real Hilbert spaces, then
+\begin{equation}\label{block}
+ \sum_t w_t\norm{Ua_t}\norm{Vb_t}
+ \le G(D)\norm U_{\F}\norm V_{\F}.
+\end{equation}
+Indeed, for nonzero $U,V$ use their Gram matrices divided by the respective
+squared Frobenius norms. Conversely any pair of admissible Gram matrices
+has a factorization of this kind with unit Frobenius norms.
+Taking scalar maps and using the triangle inequality shows $g_j\ge1$,
+since one pair of matrix units can give output entry $j$ equal to one.
+
+\begin{lemma}\label{product}
+For lists $D,D'$ define $D\otimes D'$ by taking products of weights and
+tensor products of the two corresponding input vectors, over all pairs of
+indices. Then $G(D\otimes D')=G(D)G(D')$.
+\end{lemma}
+\begin{proof}
+Tensor products of optimal Gram matrices give the lower bound. For the
+upper bound fix $U,V$ on the tensor input spaces. For each $t$ apply
+\eqref{block} for $D'$ to $z\mapsto U(a_t\otimes z)$ and
+$z\mapsto V(b_t\otimes z)$. Their Frobenius norms are the output norms
+of the maps
+\[
+ a\mapsto [z\mapsto U(a\otimes z)],\qquad
+ b\mapsto [z\mapsto V(b\otimes z)]
+\]
+into Hilbert spaces of matrices. The latter maps have Frobenius norms
+$\norm U_{\F}$ and $\norm V_{\F}$, by summing in product orthonormal
+bases. Applying \eqref{block} to $D$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+First set all errors outside the leaves to zero. An output entry is
+specified by a sequence of $k$ output block indices. Its expanded products
+have coefficient magnitudes and input forms given by the tensor product
+of the corresponding lists, up to a common reordering of coordinates.
+The signs of the errors on those leaves can be chosen so that the absolute
+derivative at this entry is exactly
+\[
+    \sum_s W_s\abs{A_s^\top x}\abs{B_s^\top y},
+\]
+where $(W_s,A_s,B_s)$ are the product triples and $x,y$ are vectorized
+inputs. Repeat an index attaining $g$. By Lemma~\ref{product} the Gram
+maximum of this list equals $g^k$. A rank-one optimizing pair at one
+level gives rank-one product optimizers, hence unit real inputs attaining
+$g^k$.
+
+In general take independent centered Gaussian vectors $x,y$ whose
+covariance matrices are a maximizing pair for the product list.
+The expected displayed sum is $(2/\pi)g^k$ by the formula for the
+absolute first moment of a real normal variable. Meanwhile
+$\mathbb E(\norm x\norm y)\le1$ by Cauchy--Schwarz and the trace
+conditions. Since the sum is at most $E_k\norm x\norm y$, the lower
+bound follows. The one-level signed norm problem is a robust matrix norm with
+rank-one summands, as in \cite[\S4]{robust}. The reciprocal factor
+$\pi/2$ also occurs in the rank-two matrix cube bound
+\cite[Theorem~2.1]{cube}. Applying the estimate only
+after taking the full tensor product keeps it independent of $k$.
+
+For the upper bound, $E_0=1$. At positive depth separate the derivative
+into perturbations inside child calls and those in the linear circuits
+of the current node. The chain rule evaluates the former on ideal
+child inputs. With $U,V$ having the vectorized input blocks as columns,
+their contribution to an entry in output block $j$ is at most
+\[
+ E_{k-1}\sum_t\abs{p_{jt}}\norm{Ua_t}\norm{Vb_t}
+ \le E_{k-1}g\norm A_{\F}\norm B_{\F}.
+\]
+A differentiated input circuit has uniformly bounded coefficients for
+each location, by compactness of its finite perturbation cube. Summing
+squares over locations bounds the Frobenius norm of each child input
+derivative by a fixed multiple of the corresponding parent norm.
+The ideal child map is exact matrix multiplication. Its derivative in
+one argument has maximum entry bounded by the product of the Frobenius
+norms of that argument's derivative and the other ideal argument. The
+latter norm is itself at most a fixed multiple of its parent norm.
+Finally each coefficient of the differentiated output circuit is bounded
+and multiplies an ideal child entry with the same dimension-independent
+bound. These estimates allow shared intermediate results, since the
+whole linear circuit at one location has fixed size.
+
+Consequently $E_k\le g E_{k-1}+C$. Iterating proves the assertion,
+including the case $g=1$ where the upper estimate is $1+Ck$.
+\end{proof}
+
+\section{A certificate for equality}
+Omit zero weights from $D$. Positive numbers $d_t$ give the upper bound
+\begin{equation}\label{means}
+ G(D)^2\le \norm H_{\op}\norm K_{\op},\qquad
+ H=\sum_t w_t d_t a_t a_t^\top,\quad
+ K=\sum_t \frac{w_t}{d_t} b_t b_t^\top .
+\end{equation}
+Indeed, weighted Cauchy--Schwarz bounds the square of the objective by
+$\tr(HX)\tr(KY)$. In the other direction, signs $s_t\in\{-1,1\}$ give
+\[
+ Z=\sum_t w_t s_t a_t b_t^\top,\qquad \norm Z_{\op}\le G(D),
+\]
+by taking scalar inputs along singular vectors.
+
+\begin{proposition}\label{saddle}
+Suppose $ZZ^\top x=\rho x$ with $x\ne0$, $\rho>0$, and put
+$y=Z^\top x$. Suppose
+$s_t(a_t^\top x)(b_t^\top y)>0$ for every active term. Use
+$d_t=\abs{b_t^\top y}/\abs{a_t^\top x}$ in \eqref{means}.
+If the quadratic forms of $\rho I-H$ and $I-K$ are each positive
+definite on some hyperplane through zero, then $G(D)=\sqrt\rho$ and
+unit vectors along $x,y$ attain it.
+\end{proposition}
+\begin{proof}
+The signs give $Hx=Zy=\rho x$ and $Ky=Z^\top x=y$. If $H$ had a
+larger eigenvalue, the span of a corresponding eigenvector and $x$
+would meet the stated hyperplane nontrivially, a contradiction.
+The same argument applies to $K$. Now use \eqref{means} and
+$x^\top Zy=\rho\norm x^2$ with $\norm y=\sqrt\rho\norm x$.
+\end{proof}
+
+\section{The dyadic 48-product scheme}
+We give the finite checks in detail so that no optimization software or
+floating-point eigensolver is needed to reproduce the result. Use
+\cite[Table~1 and Listings~1--4]{dps}. Number the output entries
+$0,\ldots,15$ in row-major order and the terms $0,\ldots,47$ in
+the order of Listing~3. Equivalently, to recover the data apply each
+input listing to the sixteen matrix units and the output listing to
+the 48 coordinate vectors of the product space. Store the resulting
+coefficient rows as $a_t^\top,b_t^\top$ and $(p_{jt})_t$.
+Here $a_t,4b_t,4p_{jt}$ have integer entries. For a consistency check,
+direct summation gives
+\[
+ \sum_t p_{4i+l,t} \, a_{t,4h+r}\, b_{t,4s+v}
+ = [i=h][r=s][l=v]\qquad (0\le i,l,h,r,s,v<4).
+\]
+Also $\norm{a_t}^2\in\{4,16\}$ and $\norm{b_t}^2=2$.
+The maximum over $j$ of $\sum_t\abs{p_{jt}}\norm{a_t}\norm{b_t}$
+is $18\sqrt2$.
+
+\begin{proof}[Proof of Theorem~\ref{dps}]
+For each output omitted from Table~\ref{signs}, use $d_t=1/2$ when
+$\norm{a_t}^2=16$ and $d_t=1$ otherwise. The matrices $8I-H$ and
+$4I-K$ have positive pivots, so $g_j^2<32$.
+
+\begin{table}[ht]
+\centering
+\caption{Read 1 as $+1$ and 0 as $-1$. Apply the signs to $\abs{p_{jt}}$
+in increasing term order, skipping terms with $p_{jt}=0$.}\label{signs}
+\begin{tabular}{r@{\quad}l@{\qquad}r@{\quad}l}
+\toprule
+$j$ & $s$ & $j$ & $s$\\
+\midrule
+0 & \texttt{10101 01111 11010 00101} & 9 & \texttt{00100 10010 11010 10101}\\
+2 & \texttt{10010 10001 00111 10110} & 11 & \texttt{10110 10101 11101 10101}\\
+4 & \texttt{00101 01011 01000 00000} & 13 & \texttt{01110 11111 11000 01001}\\
+6 & \texttt{01011 11011 11101 10001} & 15 & \texttt{00101 00011 01100 01000}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the eight listed outputs let $M=ZZ^\top$. All eight matrices have
+trace 76 and the same characteristic polynomial $t^5 f(t)$, where
+\begin{align*}
+ 16384 f(t)={}&16384 t^{11}-1245184 t^{10}+25450496 t^9
+             -234729472 t^8\\
+ &+1150054976 t^7-3165491968 t^6+4887787712 t^5\\
+ &-4017179120 t^4+1556532624 t^3-237257736 t^2\\
+ &+11731689 t-14112 .
+\end{align*}
+One way to check the coefficients is to initialize $D_1=M$ and successively
+form $c_i=-\tr(D_i)/i$, $D_{i+1}=M(D_i+c_i I)$ for $1\le i\le16$.
+The coefficients of $t^{16-i}$ are $c_i$ by Newton's identities.
+
+Put $r=50.227682154149$, $\epsilon=10^{-8}$, $\eta=10^{-5}$. Compute
+\[
+ z_0=M^{18}\mathbf1,\qquad z=z_0/\norm{z_0}_\infty,\qquad
+ v=Z^\top z,\quad \alpha_t=a_t^\top z,\quad \beta_t=b_t^\top v.
+\]
+The following rational tests hold for each row of Table~\ref{signs}.
+\begin{enumerate}
+\item The squared Euclidean norm of $Mz-rz$ is below $\epsilon^2$.
+\item For every active term,
+$s_t\alpha_t\beta_t>0$ and
+$\min(\abs{\alpha_t},\abs{\beta_t})>\eta$.
+\item Form $H^+,K^+$ as in \eqref{means}, replacing $d_t$ and $1/d_t$
+respectively by
+\[
+ \frac{\abs{\beta_t}+\eta}{\abs{\alpha_t}-\eta},\qquad
+ \frac{\abs{\alpha_t}+\eta}{\abs{\beta_t}-\eta}.
+\]
+From $50I-H^+$ delete the row and column of a largest absolute
+coordinate of $z$. From $I-K^+$ do the same using $v$, breaking ties
+by first position. Both remaining matrices have positive pivots.
+\end{enumerate}
+Throughout, the pivot test on $N$ reads $d=N_{11}$, checks $d>0$ and
+replaces $N$ by the trailing submatrix minus
+$(N_{i1}N_{1j}/d)_{i,j>1}$ until the matrix is empty.
+
+Since $\norm z\ge1$, the first test places an eigenvalue $\rho$ within
+$\epsilon$ of $r$. Positivity and the trace force all others below 26.
+Thus $\rho$ is simple, largest and common to the eight rows. Let $x$ be
+the orthogonal projection of $z$ onto its eigenspace. Resolving the
+residual into eigenvectors gives $\norm{x-z}<\epsilon/(r-26)<\epsilon$.
+For $y=Z^\top x$ we have $\norm{y-v}<\sqrt{76}\epsilon$. The input row
+norms therefore bound the discrepancies of the two forms from
+$\alpha_t,\beta_t$ by $\eta$. Test 2 certifies their signs, while
+test 3 gives upper bounds in the positive semidefinite order for $H,K$.
+As $\rho>50$, Proposition~\ref{saddle} applies on the indicated
+coordinate hyperplanes. This proves the claim.
+\end{proof}
+
+\section{Which errors can cancel?}
+The signed scalar witness gives a direct depth comparison. With all linear
+operations exact, the largest derivative from independent leaf perturbations
+is precisely $g^k$. At depth two the separate estimate is $648$, whereas
+the sharp leaf coefficient is $\rho\simeq50.227682$. At depth four the
+corresponding quantities are $419904$ and $\rho^2\simeq2522.82$.
+These numbers compare amplification factors. They do not measure the
+performance of a particular implementation.
+
+There is also a simple arithmetic check on this model. Take integral
+inputs and multiply each leaf product by $1+2^h e_s$, where $h\ge0$ is
+integral and the $e_s$ are arbitrary integers. The linear operations are
+exact. Each output error belongs to $2^{h-4k}\mathbb Z$, since each
+level contributes only the denominators of $b_t$ and $p_{jt}$, both
+dividing four. This loss of $4k$ bits is attainable. On inputs
+$A=B=E_{11}$ in conventional one-based notation, term 47 contributes
+$1/16$ to the top left entry at one level. Set only the perturbation of
+the path repeating this term to one. The error in that entry is
+$2^{h-4k}$. If all $e_s$ equal one instead, the error is $2^h AB$ and
+the entire denominator loss disappears. Hence the arithmetic of the
+coefficients alone does not justify a cancellation assumption for
+independent errors. The real norm argument above uses no adelic
+comparison theorem.
+
+\begin{thebibliography}{9}
+\bibitem{cube}
+A.~Ben-Tal and A.~Nemirovski,
+On tractable approximations of uncertain linear matrix inequalities
+affected by interval uncertainty,
+\emph{SIAM J. Optim.} \textbf{12} (2002), 811--833.
+\href{https://doi.org/10.1137/S1052623400374756}{doi:10.1137/S1052623400374756}.
+\bibitem{analysis}
+J.-G.~Dumas, C.~Pernet and A.~Sedoglavic,
+Towards automated generation of fast and accurate algorithms for
+recursive matrix multiplication,
+\href{https://arxiv.org/abs/2506.19405v1}{arXiv:2506.19405v1} (2025).
+\bibitem{robust}
+A.~Juditsky, G.~Kotsalis and A.~Nemirovski,
+Tight computationally efficient approximation of matrix norms with applications,
+\emph{Open J. Math. Optim.} \textbf{3} (2022), article 7.
+\href{https://doi.org/10.5802/ojmo.19}{doi:10.5802/ojmo.19}.
+\bibitem{dps}
+J.-G.~Dumas, C.~Pernet and A.~Sedoglavic,
+A more accurate rational non-commutative algorithm for multiplying
+$4\times4$ matrices using 48 multiplications,
+\href{https://arxiv.org/abs/2603.18699v3}{arXiv:2603.18699v3} (2026).
+\end{thebibliography}
+\end{document}

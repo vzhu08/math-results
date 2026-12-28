@@ -1,0 +1,980 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Pp}{\mathfrak p}
+\newcommand{\cost}{\operatorname{cost}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Orbit cycles and catalyst width]{Orbit cycles and the width of exact catalysts\\
+for abelian $p$-extensions}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the
+arguments, carried out the finite checks and drafted the paper. Independent
+Codex agents reviewed the mathematical arguments and their scope.}
+\date{December 27, 2026}
+\begin{abstract}
+Consider the integral conversion of a sum of multiplication tensors
+studied by Liu and Liu. For elementary abelian extensions of degree $d=p^r$
+we determine the minimum catalyst width exactly at any concentrated
+prime with positive deficit. It equals $(d^2+p)/(p+1)$, independently
+of the size of the deficit. We encode all lifts of an orbit cycle by
+a polynomial on a finite grid. A monomial count in a truncated
+polynomial ring converts coverage of the embedding labels into
+the sharp lower bound. For a general abelian $p$-extension
+with group exponent $M_0$, set $b=d/M_0$. At a concentrated prime
+with tight denominator bound, the exact minimum is
+$d(pb^2+1)/((p+1)b)$. The proof combines a single cycle of orbits,
+an integer obstruction on stabilizers and a flag of subgroups.
+\end{abstract}
+\maketitle
+
+\section{The width problem}
+
+Let $R$ be an order in a number field $E$ of degree $d\ge2$.
+In an integral basis write $C_a$ for the coefficient tensor of
+$(x,y)\mapsto axy$ on $R$ and put $A=C_1$. For nonzero $\alpha\in R$
+with $m=N_{E/\Q}(\alpha)>0$, consider the pair from \cite[(1.4)]{LL}
+\[
+ X=A^{\oplus(d-1)}\oplus mA,\qquad Y=C_\alpha^{\oplus d}.
+\]
+We call the distinguished last block heavy. A catalyst at a positive
+integer denominator $D$ is a nonzero integer three-tensor $K$ such that
+\begin{equation}\label{eq:target}
+ (F_1\otimes F_2\otimes F_3)(X\boxtimes K)=D^3(Y\boxtimes K)
+\end{equation}
+for square integer matrices on the three sites. The product pairs indices
+site by site. The width is the largest side of $K$, and $\mu(D)$ denotes
+the minimum width. The effective dimension at one site is the rank over
+$\Q$ of the corresponding flattening of $K$.
+
+Let $M$ be the normal closure, $G=\operatorname{Gal}(M/\Q)$,
+$n=|G|$ and $\Omega=\operatorname{Hom}_{\Q}(E,M)$. Take a positive
+integer $H$ such that $HP^{-1}$ is integral over $\Z$ entrywise, where
+$P=(\tau(b_j))_{\tau,j}$ for our basis $(b_j)$.
+For each rational prime $q$, set
+\[
+ e_q=v_q(m),\quad \delta_q=e_q-3v_q(D),\qquad
+ U=\prod_{q\mid m}q^{\lceil(d-1)e_q/(3d)\rceil}.
+\]
+Throughout we assume $\gcd(m,H)=1$ and $HU\mid D$. Thus
+$d\delta_q\le e_q$. Fix a prime $\Pp$ of $M$ over $q$ and normalize
+$v_{\Pp}(q)=1$. The nonnegative values $v_{\Pp}(\tau\alpha)$ sum to
+$e_q$. We call $q$ concentrated if exactly one of them is positive.
+This condition is independent of the choice of $\Pp$.
+A tight prime here means $d\delta_q=e_q>0$. The group prime $p$ and
+the arithmetic prime $q$ play different roles.
+
+\begin{theorem}\label{thm:main}
+Suppose $E/\Q$ is Galois with abelian $p$-group $G$ of exponent $M_0$.
+Set $b=d/M_0$. For every denominator as above,
+\begin{equation}\label{eq:price}
+ \mu(D)\le C(d,b):=\sum_{i=0}^{b-1}\frac{d}{\gcd(i,b)}
+       =\frac{d(pb^2+1)}{(p+1)b}.
+\end{equation}
+If some tight prime is concentrated, equality holds. In this case
+every effective dimension is at least $C(d,b)$ and one catalyst
+attains the bound at all three sites.
+\end{theorem}
+
+For $G=(\Z/p\Z)^r$ this gives $(d^2+p)/(p+1)$. The values for
+$d=4,8,9,16,27,81$ are $6,22,21,86,183,1641$.
+Liu and Liu prove a general upper bound $dn$. Under concentration at a
+prime with positive deficit their orbit argument gives
+$n\sum_{j=1}^b 1/j$ as a lower bound in this family. They also give
+exact results including the cyclic and Klein four cases \cite[Theorem 1.1 and Lemma 3.5]{LL}.
+For elementary abelian groups, tightness can be removed entirely.
+
+\begin{theorem}\label{thm:exact}
+For $G=(\Z/p\Z)^r$ acting regularly, if any concentrated prime has
+positive deficit, then
+\[
+ \mu(D)=\frac{d^2+p}{p+1}.
+\]
+The same minimum holds for each effective dimension.
+\end{theorem}
+
+The key fact is that a closed walk of heavy moves must use every
+embedding label. In Section~\ref{sec:poly} we take the top homogeneous
+part of a polynomial expressing this coverage. The resulting monomial
+relations turn stabilizer sizes into divisibility conditions.
+If the twist can be canceled inside a single turn, we enforce the
+endpoint by a low-degree polynomial indicator.
+
+Sections~\ref{sec:slack} and~\ref{sec:bridge} develop independent
+bounds on individual cycles and on shorter lists of subspaces.
+The exact proof uses the lift description in Section~\ref{sec:slack}
+but does not require those estimates.
+
+The setting is exact single-copy arithmetic tensor conversion.
+The denominator is charged separately on each of the three maps.
+The orbit and lattice arguments of \cite{LL} are an essential input.
+The diagonal spectra in \cite{spectra} and descent of recognizable
+series in \cite{series} address different questions.
+We first give an exact finite optimization for all actions in this
+model when some concentrated prime has positive deficit. It allows
+slack at that prime. We then evaluate the optimum under the sharper
+hypotheses of Theorem~\ref{thm:main}.
+
+\section{One cycle suffices}\label{sec:cycle}
+
+Let $B$ be the set of $d$ block indices with distinguished element $*$.
+We recall the needed parts of \cite[Theorem 2.1 and Lemmas 2.2--2.3]{LL}.
+An integral witness gives a nonempty finite $G$-set $S$ with size at
+most each effective dimension, and a $G$-equivariant permutation of
+$B\times\Omega\times S$, with $G$ fixing $B$. Regard a match
+$(j,\tau,z)\mapsto(k,\lambda,z')$ as an edge $z\to z'$ labelled
+by $\lambda$. For $\Pp\mid q$ with $q\mid m$, its normalized weight is
+\[
+  \ind_{j=*} e_q-3v_q(D)-v_\Pp(\lambda\alpha).
+\]
+Every closed walk has nonpositive total weight at each such $\Pp$.
+Conversely any permutation on such a set passing these tests gives an
+integer catalyst of side and effective dimension $|S|$ at all sites.
+Indeed the splitting hypothesis of that theorem holds since the only
+source weights are $1,m$ and $\gcd(H,m^d)=1$. Normalization multiplies
+all edge weights at a fixed place by a common positive factor. The
+same permutation must work simultaneously at all places.
+
+\begin{definition}\label{def:cycle}
+Take $L\ge1$ disjoint transitive $G$-sets $S_i$ indexed cyclically,
+with stabilizers acting freely on $\Omega$. For each $i$ choose
+a triple $(z_i,\lambda_i,z'_i)\in S_i\times\Omega\times S_{i+1}$.
+Use all its translates as edges from layer $i$ to layer $i+1$,
+with the corresponding translated label. We call this orbit cycle
+admissible if for every $\Pp$ above a prime dividing $m$ all closed
+walks have nonpositive total weight, using the heavy weight on every
+edge. Its cost is $\sum_i n/h_i$, with $h_i=|G_{z_i}|$.
+\end{definition}
+
+\begin{theorem}\label{thm:cycle}
+If some concentrated prime has positive deficit, $\mu(D)$ is
+the minimum cost of one admissible orbit cycle. This is also the
+minimum effective dimension at each site. It suffices to take
+$L\le d^2$. The upper construction from an admissible cycle does
+not need concentration.
+\end{theorem}
+
+\begin{proof}
+Every closed heavy walk in the witness graph uses every label.
+Indeed translate the walk so that a missing label becomes the unique
+embedding with positive valuation at the chosen place. All the heavy
+weights on the translate would then be strictly positive.
+If an element fixes a state and an embedding, follow the heavy edge
+out of that state at this same source embedding at every step.
+Equivariance makes the element fix all subsequent states and labels.
+A repetition gives a closed walk, so the element fixes all embeddings.
+The action is faithful. This proves freeness as in \cite[Lemma 3.5]{LL}.
+
+In the graph of state orbits every vertex has an outgoing heavy edge.
+Choose a simple directed cycle, taking one edge and all its translates
+at each step. Its layers are distinct orbits, so its cost is at most
+$|S|$. The closed-walk tests are inherited.
+
+Conversely fix a cycle as in Definition~\ref{def:cycle}.
+At layer $i$ choose $h_i$ moving source blocks including the heavy one.
+This is possible since $h_i$ divides $d$ by freeness. The moving slots
+form a free $G$-set of size $h_i d(n/h_i)=nd$.
+For each target block $k$ at layer $i+1$ reserve the slots
+\[
+ (k,g\lambda_i,gz'_i),\qquad g\in G.
+\]
+These are distinct because the stabilizer of $z'_i$ acts freely on
+$\Omega$. The reserved slots form another free $G$-set of size $nd$.
+There are $d$ free orbits on each side. For each source orbit choose
+a representative with state $z_i$ by transitivity. Match these
+representatives bijectively to the slots $(k,\lambda_i,z'_i)$ and
+extend by equivariance.
+
+At each layer the remaining source and target slots have equal size
+and both are free $G$-sets. Match them orbit by orbit using representatives
+at the same fixed state of that layer. These matches are ordinary loops.
+All moves lie on the chosen translates. An ordinary move has weight
+smaller than the heavy weight by $e_q$, and every ordinary loop has
+nonpositive weight. Deleting the unused ordinary loops and increasing the weights of
+the remaining moves to the heavy weights proves the closed-walk tests.
+The matching theorem quoted above supplies the integral witness.
+
+Finally \cite[Proposition 4.1]{LL} gives an initial witness of width
+$dn$. Each retained orbit costs at least $n/d$, so $L\le d^2$ suffices.
+\end{proof}
+
+This gives a finite search over subgroups, embeddings and endpoints,
+using only the heavy tests. One can take $S_i=G/H_i$, $z_i=H_i$,
+$z'_i=t_i H_{i+1}$, and bound $L$ further by any known cost bound
+divided by $n/d$. At a fixed place it suffices to check simple
+directed cycles in the resulting state graph. The selected orbit
+cycle itself need not lift to a single cycle of states.
+
+\section{An integer obstruction at a tight prime}
+
+Suppose $q$ is concentrated with $\delta=\delta_q>0$.
+For an admissible orbit cycle fix a place $\Pp$ over $q$, and let $\tau_*$
+be its unique positive embedding. Let $c(z)$ be the maximum weight of
+a path ending at $z$, allowing arbitrary starts and the empty path.
+Deleting nonpositive closed subwalks gives a finite maximum.
+As in \cite[(3.11)--(3.12)]{LL}, set
+\[
+ R_z(\tau)=\frac1{|\{g:g\tau=\tau_*\}|}
+ \sum_{g:g\tau=\tau_*}c(gz).
+\]
+Transitivity makes the denominator positive. Changing variables gives
+$R_{gz}(\tau)=R_z(g^{-1}\tau)$. Along every edge $z\to z'$ labelled
+$\lambda$, applying the path inequality to its translates gives
+\begin{equation}\label{eq:drift}
+ R_{z'}(\tau)-R_z(\tau)\ge
+ \delta-e_q\ind_{\tau=\lambda}.
+\end{equation}
+
+Lift one turn, successively translating each chosen edge so its source
+is the current state. Write $u_0,\ldots,u_L$ for the states,
+$u_L=gu_0$, and $\lambda_i$ for the resulting labels.
+Here $|G_{u_i}|=h_i$ for $0\le i<L$.
+
+\begin{lemma}\label{lem:length}
+The length $L$ is at least the number of cycles of $g$ on $\Omega$,
+and $h_i\le L$ for each $i$.
+\end{lemma}
+\begin{proof}
+Concatenating translates of the lift by successive powers of $g$
+gives a closed walk. Its labels cover $\Omega$, hence every cycle
+of $g$ meets the original label list. Starting a turn at layer $i$,
+every maximizing coordinate of $R_{u_i}$ must occur as a label.
+Otherwise that coordinate increases strictly at every step while
+the maximum returns to its initial value. The stabilizer acts freely
+on the nonempty set of maximizers. This gives both assertions
+as in \cite[Lemma 3.5]{LL}.
+\end{proof}
+
+\begin{lemma}\label{lem:clock}
+If $e_q=d\delta$, there is an integer $a$ such that
+\begin{equation}\label{eq:clock}
+                 h_i\mid a-i\qquad(0\le i<L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum \eqref{eq:drift} over all coordinates and all steps.
+The two endpoint vectors are permutations of each other, and
+$d\delta-e_q=0$. Every individual inequality is therefore an equality.
+Define
+\[
+ a_i=\sum_{\tau\in\Omega}
+       \fl{\frac{R_{u_i}(\tau)/\delta-i}{d}}.
+\]
+In passing from $i$ to $i+1$, exactly one summand falls by one and the
+others stay fixed. This is valid for negative and nonintegral arguments
+as well. The summands are constant on the free stabilizer orbits, all
+of size $h_i$. Thus $h_i$ divides $a_i=a_0-i$.
+\end{proof}
+
+\begin{lemma}\label{lem:charges}
+Let $b$ be a power of $p$, including $1$. Suppose $L\ge b$ and
+$h_0,\ldots,h_{L-1}$ are powers of $p$ at most $L$, satisfying
+\eqref{eq:clock}. Then
+\[
+ \sum_{i=0}^{L-1} \frac{n}{h_i}
+ \ \ge\ \sum_{j=0}^{b-1}\frac{n}{\gcd(j,b)} .
+\]
+\end{lemma}
+\begin{proof}
+There is a block of $b$ consecutive indices with $h_i\le b$
+throughout. Indeed if $L<2b$ this holds everywhere. Otherwise a
+violation forces $pb\mid a-i$, which occurs at most once among the
+first $2b$ indices. One of the first two disjoint blocks of size $b$
+avoids it. On this block $h_i$ divides both $b$ and $a-i$.
+The residues of $a-i$ run through all classes modulo $b$ exactly once.
+Use $\gcd(0,b)=b$ and sum.
+\end{proof}
+
+For a group of order $d=p^r$ acting regularly, an element of order
+$M_0$ maximal among the element orders has the fewest cycles,
+namely $b=d/M_0$. All stabilizer sizes are powers of $p$. Thus the
+three lemmas imply the desired lower bound, even without commutativity.
+The sum is $(d/b)\sum_{t\mid b}t\varphi(t)$ by grouping the residues
+according to the order $t$ in $\Z/b\Z$. Summing the geometric series
+over powers of $p$ gives \eqref{eq:price}.
+
+\section{The flag construction}\label{sec:flag}
+
+Now let $G$ be abelian of order $d=p^r$ and exponent $M_0$.
+Identify $\Omega$ with $G$ by a choice of base embedding, and write
+$G=B_0\oplus\langle g\rangle$ additively, with $g$ of order $M_0$
+and $|B_0|=b$. Such a decomposition follows from the structure
+theorem for finite abelian groups. For $b=p^s$ choose a chain
+\[
+ \{0\}=J_0<J_1<\cdots<J_s=B_0,\qquad |J_j|=p^j .
+\]
+Enumerate $B_0$ as $x_0,\ldots,x_{b-1}$ so that every aligned
+block of $p^j$ elements is a coset of $J_j$.
+For $s=0$ the list has one term. Otherwise list each coset of $J_s$ by its $J_{s-1}$-cosets, and
+continue down the chain.
+
+For $0\le i<b$ put $H_i=J_j$ where $p^j=\gcd(i,b)$.
+Use $S_i=G/H_i$. The prefix of length $i$ of the list is a union
+of $H_i$-cosets. Put $\epsilon_i=0$ except that $\epsilon_{b-1}=g$.
+The orbit cycle is generated by
+\[
+ (H_i,x_i,\epsilon_i+H_{i+1}),
+\]
+where the layer subscript is cyclic. All stabilizers act freely on
+$\Omega$. For $0\le i\le b$, define a vector on the embeddings by
+\begin{equation}\label{eq:vector}
+ V_i(x_j+kg)=d-1-bk+i-d\ind_{\{k=0,\ j<i\}},
+ \qquad 0\le k<M_0 .
+\end{equation}
+The prefix property gives $H_i$-invariance for $i<b$. With
+$(tV)(x)=V(x-t)$, we have
+\[
+ V_b=gV_0,\qquad V_{i+1}-V_i=\mathbf1-d\,\mathbf e_{x_i}.
+\]
+The first equality uses $bM_0=d$ at the wrap. Assign $V_z=tV_i$
+to $z=t+H_i$ in layer $i$. This is well defined and every selected
+edge with label $\lambda$ has vector difference
+$\mathbf1-d\,\mathbf e_{\lambda}$.
+
+At any $\Pp\mid q$ over $m$, take
+\[
+ Q_{\Pp}(z)=\frac1d\sum_{\tau\in\Omega}V_z(\tau)v_\Pp(\tau\alpha).
+\]
+Along the edge this changes by $e_q/d-v_\Pp(\lambda\alpha)$, at least
+$\delta_q-v_\Pp(\lambda\alpha)$ since $U\mid D$.
+The walk test follows by telescoping, with no concentration assumption.
+This is the valuation transfer of \cite[(4.7)--(4.8)]{LL}.
+The construction of Theorem~\ref{thm:cycle} now gives exactly the
+cost \eqref{eq:price}, completing Theorem~\ref{thm:main}.
+
+\section{Positive deficit without tightness}\label{sec:slack}
+
+Suppose $G=(\Z/p\Z)^r$ acts regularly, with $d=p^r$ and $b=d/p$.
+Fix a concentrated prime $q$ with $\delta=\delta_q>0$ and write $e=e_q$.
+Set
+\[
+ F(a)=\sum_{j=1}^{a}\frac{1}{\gcd(j,a)}
+     =\frac{pa^2+1}{(p+1)a}\qquad (a\text{ a power of }p).
+\]
+Thus $C(d,b)=dF(b)$.
+
+\begin{theorem}\label{thm:threshold}
+An admissible orbit cycle of length $L$ and largest stabilizer order
+$a$ satisfies
+\begin{equation}\label{eq:threshold}
+ \frac{\cost}{d}\ge F(a)+\frac{L-a}{a}
+ =\frac{pa}{p+1}+\frac{L+1/(p+1)}{a}-1 .
+\end{equation}
+Consequently
+\[
+ \mu(D)\ge d\left(2\sqrt{\frac p{p+1}
+                    \left(b+\frac1{p+1}\right)}-1\right).
+\]
+\end{theorem}
+\begin{proof}
+Start the lift at a layer attaining $a$. Let $M_1$ be the largest
+coordinate of $R_{u_0}$ in \eqref{eq:drift}. For $0\le i\le L$, put
+\[
+ s_i=\#\{\tau\in\Omega:R_{u_i}(\tau)\ge M_1+i\delta\}.
+\]
+The stabilizer acts freely on each of these sets, so $h_i\mid s_i$
+for $i<L$. We have $s_0\ge a$ and $s_L=0$, since the maximum returns
+to $M_1$. The threshold rises by precisely the guaranteed drift away
+from the one exceptional coordinate. Thus $s_{i+1}\ge s_i-1$.
+
+For each $1\le j\le a$ take the step just before the first value
+strictly below $j$. These are distinct steps with $s_i=j$.
+At the step assigned to $j$, the stabilizer order divides both $j$
+and $a$, the latter since all the orders are powers of $p$ at most
+$a$. The step costs at least $d/\gcd(j,a)$. Every unassigned step
+costs at least $d/a$. This proves \eqref{eq:threshold}.
+Apply the arithmetic-geometric mean inequality and $L\ge b$, then
+Theorem~\ref{thm:cycle}.
+\end{proof}
+
+At fixed $p$ this raises the general lower bound in this family
+from order $d\log d$ to order $d^{3/2}$ without any small-slack
+condition. A cycle beating $C(d,b)$ must have $a\le b/p$,
+since $F$ is increasing on powers of $p$ and $L\ge a$.
+For $b=p$ this would force $a=1$, hence cost at least $db$,
+which is impossible. Thus \eqref{eq:price} is exact for all groups
+$(\Z/p\Z)^2$ under concentration and positive deficit alone.
+
+\subsection{A test on individual turns}
+Write the group additively. An orbit cycle
+admits choices of basepoints such that the triples at the base have
+displacement zero except at the last step, where the displacement
+is some $t\in G$. Take $H_i$ to be the stabilizer of the basepoint
+at step $i$. Write $\lambda_i$ for the base labels. For $v_i\in H_i$
+lift a turn using the translations
+$w_i=\sum_{j=0}^i v_j$. This gives labels $\lambda_i+w_i$
+and returns to a translate by $T=t+\sum_i v_i$. Repeating with
+translations by $0,T,\ldots,(p-1)T$ always closes the walk,
+even for $T=0$.
+
+\begin{proposition}\label{prop:fourier}
+Suppose every such length-$pL$ walk has equal numbers of all
+labels. Then the orbit cycle costs at least $C(d,b)$.
+\end{proposition}
+\begin{proof}
+Write $F_i=\mathbf1-d\mathbf e_{\lambda_i}$.
+We seek real vectors $V_i$ on $G$ invariant under $H_i$, satisfying
+$V_{i+1}=V_i+F_i$ and $V_L=t V_0$. For the trivial character we take
+the coefficients zero. For any nontrivial complex character $\chi$,
+use the convention $\widehat f(\chi)=\sum_x f(x)\chi(x)$. Translation
+by $u$ multiplies this coefficient by $\chi(u)$. Put
+$f_i=-d\chi(\lambda_i)$ and $a_i=\chi(v_i)$. Call an index active
+if $\chi$ is nontrivial on $H_i$. At active indices $a_i$ ranges
+freely over the $p$th roots of unity, and elsewhere it is one.
+Balance gives
+\begin{equation}\label{eq:chars}
+ \sum_{i=0}^{L-1} f_i\prod_{j=0}^i a_j=0
+ \qquad\text{whenever }\ \prod_{j=0}^{L-1} a_j=\chi(t)^{-1}.
+\end{equation}
+Indeed under this condition the $p$ turns contribute identical
+character sums.
+
+The desired scalar recurrence is $u_{i+1}=u_i+f_i$ with
+$u_L=\chi(t)u_0$ and $u_i=0$ at active indices.
+If no index is active, either $\chi(t)\ne1$ and one solves directly,
+or \eqref{eq:chars} gives $\sum_i f_i=0$.
+Otherwise let the active indices be $i_1<\cdots<i_s$. In \eqref{eq:chars}
+the partial products between successive active indices range
+independently over the $p$th roots of unity. The first prefix has
+factor one and the last suffix factor $\chi(t)^{-1}$. Varying one
+partial product at a time gives
+\[
+ \sum_{i=i_j}^{i_{j+1}-1} f_i=0\quad(j<s),\qquad
+ \sum_{i<i_1} f_i+\chi(t)^{-1}\sum_{i\ge i_s} f_i=0 .
+\]
+Thus $u_0=-\sum_{i<i_1}f_i$ works. Fourier inversion followed
+by taking real parts provides the claimed vectors. The equalities
+on translates now hold on every heavy edge, including the wrap.
+Telescoping them forces balance on every closed walk.
+The proof of Lemma~\ref{lem:clock} applies with $\delta=1$ and
+$e=d$. Lemmas~\ref{lem:length} and \ref{lem:charges} give the result.
+\end{proof}
+
+\begin{corollary}\label{cor:window}
+Any admissible cycle of length $b$ costs at least $C(d,b)$.
+More generally, for a cycle of strictly smaller cost write
+$L=kb+s$, $0\le s<b$. Then $k\ge1$, and
+\[
+ \frac e\delta\ge
+ \begin{cases}
+ d+ps/k,& s>0,\\
+ d+d/(k-1),&s=0,
+ \end{cases}
+\]
+where the second case requires $k\ge2$.
+\end{corollary}
+\begin{proof}
+A walk of length $pL$ uses every label by concentration.
+At $L=b$ each is used exactly once. In general if the cost is
+smaller, Proposition~\ref{prop:fourier} gives such a walk with
+unequal counts. The least count $u$ satisfies $1\le u\le k$,
+and $u\le k-1$ if $s=0$. Translate a least frequent label to the
+positive embedding to obtain $pL\delta\le ue$. Rearrangement gives
+the inequalities.
+\end{proof}
+
+Since a cheaper cycle has $a\le b/p$, its layers each cost at least
+$p^2$. Put $K_*=\lfloor (C(d,b)-1)/(p^2 b)\rfloor$.
+If $K_*=0$, no cheaper cycle exists. Otherwise the inequalities
+imply that \eqref{eq:price} remains exact whenever
+$e/\delta<d+p/K_*$. Indeed $k\le K_*$ and $d\ge p$.
+
+For $(\Z/2\Z)^3$ we can remove the small-slack condition entirely.
+Here $d=8$, $b=4$ and $C(d,b)=22$. A cheaper cycle would require
+$a\le2$ and $L\ge5$ by Corollary~\ref{cor:window}.
+At $a=2$, \eqref{eq:threshold} gives cost at least
+$8(3/2+(5-2)/2)=24$. At $a=1$ even $8L$ suffices.
+Section~\ref{sec:poly} handles all ranks by a different argument.
+
+\subsection{An interpolation by integer parts}\label{sec:interpolation}
+
+The deficit gives a second lower bound that has quadratic order
+at fixed $p$ for any fixed positive fraction of the largest possible deficit.
+
+\begin{theorem}\label{thm:interpolate}
+In the setting of Theorem~\ref{thm:threshold}, put
+$c=d\delta/e\in(0,1]$. Then
+\begin{equation}\label{eq:interp}
+ \frac{\cost}{d}\ \ge\
+ \frac{L}{a}\big(1+c(F(a)-1)\big).
+\end{equation}
+In particular $\mu(D)\ge d c\,p b/(p+1)$.
+If $cL>b-1$ then the cycle costs at least $C(d,b)$.
+\end{theorem}
+\begin{proof}
+Continue a lift for arbitrarily many turns. The layer orders $h_i$
+repeat with period $L$. At the end of every whole turn the multiset
+of coordinates returns to the initial multiset. For real $y$ put
+\[
+ A_i(y)=\sum_{\tau\in\Omega}
+ \fl{\frac{R_{u_i}(\tau)-i\delta}{e}+y}.
+\]
+This time we divide by the full valuation $e$. The only summand
+that can decrease is the one at the chosen label, and it decreases
+by at most one by \eqref{eq:drift}. Also $h_i\mid A_i(y)$.
+The average of $A_0(y)-A_L(y)$ for $0\le y<1$ is $cL$,
+since the average of $\lfloor u+y\rfloor$ is $u$.
+If $cL>b-1$, some choice therefore gives a drop of at least $b$.
+For a cheaper cycle $a<b$, hence all $h_i\mid b$. The first downward
+crossings of $b$ consecutive integer levels would charge at least
+$F(b)$ in units of $d$, a contradiction.
+
+For \eqref{eq:interp}, take $ae$ whole turns and $y=0$.
+The net decrease is exactly $ad\delta L$, since the arguments
+of the floors return up to permutation and a common integer shift.
+The first downward crossings of these $ad\delta L$ consecutive
+levels each cost at least $1/\gcd(j,a)$ at level $j$ in units of $d$.
+Here the gcd uses the least nonnegative residue of the signed level.
+The other $aeL-ad\delta L$ steps each cost at least $1/a$.
+There are $d\delta L$ complete residue blocks, so
+\[
+ ae\,\cost/d \ \ge\ d\delta L\,F(a)+(aeL-ad\delta L)/a .
+\]
+Division gives \eqref{eq:interp}. Use $L\ge b$ and
+$F(a)/a\ge p/(p+1)$ for the width bound.
+\end{proof}
+
+Combining Corollary~\ref{cor:window} with the last assertion of
+Theorem~\ref{thm:interpolate} gives the exact answer whenever
+$b>1$ and
+\[
+ e/\delta < d(b+1)/(b-1).
+\]
+Indeed a cheaper cycle would have $L\ge b+1$.
+
+\section{A uniform bound by counting translations}\label{sec:bridge}
+
+We first obtain a bound with a logarithmic loss and then remove it.
+The argument uses the fact that any heavy closed walk must visit every label,
+without a quantitative frequency bound.
+
+\begin{theorem}\label{thm:bridge}
+For $G=(\Z/p\Z)^r$ acting regularly, a single concentrated positive
+deficit implies
+\[
+  d \le 2r \left\lceil\frac{2p\,\mu(D)}{d}\right\rceil,
+  \qquad
+  \mu(D)>\frac{d^2}{4pr}-\frac{d}{2p}.
+\]
+In particular for fixed $p$ the logarithm of the minimum width
+divided by $\log d$ tends to two as $r\to\infty$.
+\end{theorem}
+\begin{proof}
+Let $W=\sum_{i=0}^{L-1}1/h_i$ for an admissible cycle and use the
+basepoints of the individual-turn argument. Start a walk at the base state
+translated by $x\in G$. Traverse $p$ turns, now allowing fresh
+choices $v_i\in H_{i\bmod L}$ at each of the $pL$ steps. Absorb the
+fixed twist into the labels by putting
+$\ell_i=\lambda_{i\bmod L}+\lfloor i/L\rfloor t$.
+The label at step $i$ is
+\begin{equation}\label{eq:label}
+ x+\ell_i+\sum_{j=0}^i v_j.
+\end{equation}
+Indeed the current translate may be incremented by an element
+of the source stabilizer without changing the state. When the sum of
+all the $v_j$ is zero, the walk is closed because $pt=0$.
+
+Write $H_i,h_i$ periodically. Partition the $pL$ steps into consecutive
+intervals by ending each interval as soon as its sum of $1/h_i$
+reaches $1/2$, retaining any final remainder. At most
+$\lceil 2p W\rceil$ intervals are needed. In each interval the sum
+before its last step is strictly less than $1/2$.
+
+Within an interval $I$, fix any displacement $u\in\sum_{j\in I} H_j$
+and restrict to choices with $\sum_{j\in I}v_j=u$.
+Call $x$ blocked on $I$ at $u$ if every such choice visits the zero label
+somewhere on $I$, using \eqref{eq:label} with the prefix sum restarted
+at the beginning of $I$. We claim at most $2r$ starting translations
+are blocked at any fixed displacement. For $i\in I$ put
+\[
+ U_i=\sum_{\substack{j\in I\\j>i}} H_j .
+\]
+There are at most $r$ indices with $H_i\nsubseteq U_i$, since each
+strictly increases the dimension of the suffix span when read backwards.
+Call these indices exceptional.
+
+Choose uniformly from all the allowed tuples on $I$. For an index
+with $H_i\subseteq U_i$, the prefix sum up to and including $i$
+has a distribution invariant under translation by $H_i$. Indeed
+one may add any member of $H_i$ at step $i$ and cancel it by a
+fixed choice of later increments. This is a bijection on the allowed
+tuples. Thus for fixed $x$ the probability of the zero label at this
+index is at most $1/h_i$. The last step is exceptional unless its
+stabilizer is trivial. In the latter case the last prefix sum is
+$u$, so remove its one possible starting translation $x=-\ell_i-u$
+from consideration.
+
+The sum of the nonexceptional probabilities on the remaining steps
+is strictly less than $1/2$. Hence for each blocked $x$ still under
+consideration the sum of exceptional probabilities is strictly
+greater than $1/2$. At each exceptional step its probability summed
+over all $x\in G$ is exactly one by \eqref{eq:label}. There are
+therefore fewer than $2r$ such blocked translations. Restoring
+the one possible removal proves the claim. In fact one may replace
+$r$ by the dimension of the span of the subgroups of $I$ if that
+dimension is positive. In dimension zero $I$ has just one step, so
+at most one translation is blocked.
+
+Now set all interval displacements equal to zero.
+If any $x$ were unblocked on every interval, concatenating its choices
+would produce a heavy closed walk missing zero. Thus every $x$ is
+blocked somewhere, and $d\le 2r\lceil2p W\rceil$.
+Take a minimum cycle by Theorem~\ref{thm:cycle}. The strict inequality
+follows from $\lceil u\rceil<u+1$, and the asymptotic assertion
+uses the upper bound from Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection{Removing the logarithmic loss}\label{sec:induction}
+
+An interval in the preceding partition is now called a block.
+Give block $j$ its space $U_j$ of possible displacements, the
+sum of the subgroups in that block. For $v\in U_j$ its bad set
+$B_j(v)\subset G$ consists of starting translations blocked at $v$.
+The proof above gives
+\begin{equation}\label{eq:small}
+ |B_j(v)|\le\max(1,2\dim U_j).
+\end{equation}
+An arbitrary consecutive list $J$ of blocks has displacement space
+$U_J=\sum_{j\in J}U_j$. For $v\in U_J$, define $B_J(v)$ by the
+same obstruction to avoiding the zero label on the whole list at
+fixed total displacement $v$. Equivalently, $x\in B_J(v)$ if and only if for every choice
+$v_j\in U_j$ summing to $v$, at least one block $j$ has
+$x+\sum_{k\in J,\,k<j}v_k\in B_j(v_j)$. All fixed twists are
+already included in the labels $\ell_i$. In particular, fixing any
+one choice and taking a union proves subadditivity of
+$\beta(J)=\max_v |B_J(v)|$ under concatenation.
+
+\begin{lemma}\label{lem:multi}
+Let $J$ have $N$ blocks and $\dim U_J\le R$ with $R$ a nonnegative
+integer. Put $T_R=2^{\lfloor R/2\rfloor}$ and
+$C_R=384(1-32/(R+64))$. Then
+\begin{equation}\label{eq:beta}
+  \beta(J)\le C_R N+2R T_R.
+\end{equation}
+The starting translations are counted in the entire ambient group.
+\end{lemma}
+\begin{proof}
+We induct on $R$. If $R<160$, subadditivity and \eqref{eq:small}
+give $\beta(J)\le\max(1,2R)N$. The claim follows since $C_R-2R$
+is concave and positive at both endpoints of $[0,160]$.
+
+Take $R\ge160$ and set $D_0=\lfloor5R/8\rfloor$. We use the estimates
+\begin{equation}\label{eq:aux}
+ T_R\ge2R^3,\qquad 4R^2\le2^{R/8},\qquad
+ 8R^5\le 800\cdot2^{3R/16}.
+\end{equation}
+For the first use $T_R\ge2^{R/2-1}$. In each case the exponential
+divided by the corresponding power increases from $R=160$ onward,
+where the inequalities hold.
+
+Cut the list into chunks of $T_R$ blocks and a possible tail.
+The latter costs at most $2RT_R$ by subadditivity.
+For a full chunk it suffices to prove the bound $C_R T_R$.
+Split it into consecutive pieces of $\lfloor T_R/R^3\rfloor$
+blocks with a possibly shorter last piece. By \eqref{eq:aux} there
+are at most $2R^3$ pieces. Write $V_i$ for the displacement space
+of piece $i$. A piece is small if $\dim V_i\le D_0$. Call a
+remaining piece exceptional if $V_i$ is not contained in the sum
+of earlier spaces, or is not contained in the sum of later spaces.
+There are at most $2R$ exceptional pieces by reading the dimension
+increases from the two ends.
+
+Prescribe any total displacement in the space of the chunk and
+choose uniformly a tuple $w_i\in V_i$ with that sum. For a piece
+neither small nor exceptional, condition on $w_i$.
+The prefix sum before $i$ is invariant in distribution under every
+translation by $V_i$. Indeed one can add the translation using
+earlier spaces and cancel it using later ones, preserving $w_i$
+and the total. Thus for any fixed starting translation, the probability
+of failure in this piece is at most its bad set bound divided by
+$2^{D_0}$. For a piece of length $l_i$ a bad set bound is $2R l_i$
+by \eqref{eq:small} and subadditivity. Summing over all such pieces
+gives probability at most $2R T_R/2^{D_0}\le4R/2^{R/8}\le1/R$.
+
+For every blocked starting translation the union of the failure
+events has probability one. The small and exceptional pieces must
+therefore contribute at least $1-1/R$ in summed probabilities. For each
+piece the sum of its failure probabilities over all starting
+translations is bounded by its $\beta$, by fixing the tuple first.
+By induction the sum of bounds for small pieces is at most
+$C_{D_0}T_R+4R^4 T_{D_0}$. The extra term is at most $800T_R/R$,
+since $T_{D_0}/T_R\le 2^{1-3R/16}$ and \eqref{eq:aux} holds.
+For the exceptional pieces the sum is at most
+$2R\cdot2R T_R/R^3=4T_R/R$. The number of blocked translations
+in the chunk is therefore at most
+\[
+ T_R\frac{C_{D_0}+804/R}{1-1/R}\le T_R C_R.
+\]
+For the last inequality, $D_0+64\le (41/40)R$ and $R+64\le(7/5)R$
+give
+\[
+ (1-1/R)C_R-C_{D_0}\ge384\left(
+ \frac{12R}{(D_0+64)(R+64)}-\frac1R\right)\ge804/R.
+\]
+This proves the induction.
+\end{proof}
+
+\begin{corollary}
+Under the assumptions of Theorem~\ref{thm:exact}, the counting
+argument alone gives $\mu(D)\ge d^2/(1000p)$.
+\end{corollary}
+\begin{proof}
+Take a minimum cycle and the entire $p$-turn list at prescribed
+total displacement zero. Every starting translation must be
+blocked, since otherwise there is a closed walk missing a label.
+The list has $N\le\lceil2p\mu(D)/d\rceil$ blocks.
+For $r\ge160$ we have $2r T_r\le 2^r/32\le d/32$, so
+Lemma~\ref{lem:multi} gives $d\le384N+d/32$ and hence
+$d\le400N$. For smaller ranks the bound $d\le2rN$ in the
+preceding proof suffices. Since $\mu(D)/d\ge1$ by
+\cite[Theorem 3.3]{LL}, $N\le(5/2)p\mu(D)/d$.
+This gives the stated bound.
+\end{proof}
+
+\section{Exact width for every positive deficit}\label{sec:poly}
+
+We now prove Theorem~\ref{thm:exact}. We may assume $r\ge2$, since the
+cyclic case follows from \cite[Theorem 1.1]{LL}. Keep the notation of
+Section~\ref{sec:slack}. Put $S=\sum_i H_i$, $h_i=|H_i|$,
+$W=\sum_i 1/h_i$ and $a=\max_i h_i$. Enumerate the layers from a
+largest stabilizer so that $h_0=a$, and take basepoints with the only
+twist $t$ on the last edge. For arbitrary choices $v_i\in H_i$ write
+$P_i=\sum_{j=0}^i v_j$ and $T=P_{L-1}$. Repeating this lift for $p$
+turns closes the walk, so
+\begin{equation}\label{eq:cover}
+ G=\{\lambda_i+P_i+k(t+T):0\le i<L,\ k\in\mathbb F_p\}.
+\end{equation}
+Only coverage is needed. We will show $W\ge F(b)$.
+
+\subsection{A polynomial count}
+If a polynomial vanishes on a product of finite subsets of a field,
+its top homogeneous part is zero modulo the pure powers of the
+variables with exponents the respective set sizes. Indeed, reduce by
+the monic vanishing polynomial of each set in its own variable.
+Every reduction lowers total degree in the affected monomial.
+The remainder vanishes by successive univariate interpolation.
+
+Over a field $\mathbb F$ of characteristic $p$, take a power $m$ of $p$
+with $m\ge a$ and consider
+\begin{equation}\label{eq:ring}
+ \mathcal A_m=\frac{\mathbb F[y_0,\ldots,y_{L-1}]}
+ {(y_0^m,\ y_i^{h_i}-y_{i-1}^{h_i}\ (1\le i<L))}.
+\end{equation}
+A basis consists of monomials with exponents below $m$ at $0$ and
+below $h_i$ elsewhere, by successive monic division.
+Equivalently start with $x^m=v_i^{h_i}=0$ for all $i$ and impose
+$T=0$. Eliminating $v_0$ introduces no further relation since the
+$a$th power of $-\sum_{i>0}v_i$ vanishes by Frobenius. The invertible
+change $y_i=x+P_i$ now gives \eqref{eq:ring}, using
+$y_0^m=x^m+v_0^m$ and $y_i-y_{i-1}=v_i$ for $i>0$.
+
+\begin{lemma}\label{lem:carry}
+If $Q\ne0$ is homogeneous of degree $D_0$ in $\mathcal A_m$ and
+$Q\prod_i y_i=0$, then
+\[
+ W+D_0\ge F(m)=\sum_{j=1}^m\frac1{\gcd(j,m)}.
+\]
+\end{lemma}
+\begin{proof}
+Multiply a basis monomial of exponents $q_i$ by $\prod_i y_i$ and
+reduce from right to left. At $i>0$, given incoming exponent $z$,
+carry $z'=h_i\lfloor(z+1+q_i)/h_i\rfloor$ to the preceding variable,
+keeping the remainder. Start with $z=0$. At the root the monomial
+vanishes precisely when $z+1+q_0\ge m$.
+Surviving products are distinct. The last remainder determines the
+last input exponent since it was below $h_{L-1}$ when $L>1$.
+This determines the next carry and so on, and the root exponent is
+then recovered by subtraction. Hence every basis term of $Q$ is killed.
+
+For one such term follow the carries until reaching or exceeding $m$,
+including the root addition if necessary. The upward steps cover the
+levels $1,\ldots,m$. For a step from $z$ to $z'>z$ charge the levels
+in $(z,\min(z',m)]$. Its right endpoint is divisible by $h_i$, also
+at the root where the endpoint equals $m$. That level costs at most
+$1/h_i$ in $F(m)$. There are at most $q_i$ other levels, each costing
+at most one. Summing proves the claim even if some steps went down.
+\end{proof}
+
+\subsection{The twist lies outside the span}
+Suppose $t\notin S$. Choose a complement $B$ to $\langle t\rangle$
+containing $S$ and identify it additively with $\mathbb F_b$.
+Write $\lambda_i=u_i+c_it$ with $u_i\in B$, $c_i\in\mathbb F_p$.
+For every $x\in B$, the label $-x$ occurs in \eqref{eq:cover}.
+Its turn must be $k=-c_i$. Thus
+\[
+ \prod_i(x+u_i+P_i-c_i T)=0
+\]
+on the independent grid $B\times\prod_i H_i$. Take the top homogeneous
+part modulo $x^b,v_i^{h_i}$ and only then impose $T=0$. This gives
+$\prod_i y_i=0$ in $\mathcal A_b$, since $a\le |B|$.
+Lemma~\ref{lem:carry} with $Q=1$ gives $W\ge F(b)$.
+
+\subsection{The twist lies in the span}
+Now suppose $t\in S$. Fix $w_i\in H_i$ with $\sum_i w_i=-t$.
+Using $v_i+w_i$ in \eqref{eq:cover} absorbs the fixed prefix sums
+of the $w_i$ into new labels $\lambda_i'$ and sets the twist to zero.
+For $T=0$ a single turn already covers all of $G$.
+Identify $G$ additively with $\mathbb F_d$. The polynomial
+\[
+ A(x,v)=\prod_i(x+\lambda_i'+P_i)
+\]
+therefore vanishes for every $x\in\mathbb F_d$ and tuple
+$v\in\prod_i H_i$ with $T=0$. To recover an independent grid, we
+multiply by a polynomial indicator of the constraint.
+
+Let $c=\dim_{\mathbb F_p}(S/H_0)$, and let $\ell_1,\ldots,\ell_c$
+be coordinates on this quotient pulled back to $S$.
+On the grid the indicator is
+\begin{equation}\label{eq:indicator}
+ I(v)=\prod_{0\ne z\in H_0}(1-T/z)
+       \prod_{j=1}^c\left(1-\left(\sum_i\ell_j(v_i)\right)^{p-1}\right).
+\end{equation}
+The last product imposes $T\in H_0$, and the first then selects zero.
+On a subspace $H_i$ of dimension $s>0$, any $\mathbb F_p$-linear map
+into $\mathbb F_d$ is represented by a polynomial
+$\sum_{k=0}^{s-1}a_k X^{p^k}$. Indeed evaluation on a basis is
+injective on the coefficients, since a nonzero such polynomial has
+degree at most $p^{s-1}$ and cannot vanish on all $p^s$ points.
+The domain and codomain have equal dimension over $\mathbb F_d$.
+Use zero on the trivial subspace. Thus each coordinate restriction
+in \eqref{eq:indicator} has a representative of degree at most $a/p$.
+
+Reduce the resulting indicator on the grid and denote the top
+homogeneous part of the remainder by $q$. Since the value at zero is
+one, $q$ is nonzero in
+$\mathcal R=\mathbb F_d[v_0,\ldots,v_{L-1}]/(v_i^{h_i}:0\le i<L)$.
+We have
+\[
+ \deg q\le a-1+ca(1-1/p),\qquad Tq=0\quad\text{in }\mathcal R,
+\]
+the latter by applying the grid observation to $T$ times the
+reduced indicator. Replacing $v_0$ by $T$ in this ring gives exactly
+$T^a=0$ and the other pure power relations, by Frobenius. Hence
+$q=T^{a-1}q'$ for a nonzero homogeneous $q'$ in the other variables,
+of degree at most $ca(1-1/p)$.
+
+The reduced indicator times $A$ vanishes on the full grid. Taking
+its highest homogeneous part gives
+\[
+ q\prod_i(x+P_i)=0\quad\text{in }\mathcal R[x]/(x^d).
+\]
+In the $T$ coordinates extract the coefficient of $T^{a-1}$.
+Since $q=T^{a-1}q'$, this multiplies $q'$ by the product evaluated
+at $T=0$. Under the change of variables for \eqref{eq:ring} this is
+$Q\prod_i y_i=0$ in $\mathcal A_d$, with $Q$ the nonzero image
+of $q'$. In particular we have kept $q'$ through the elimination.
+Lemma~\ref{lem:carry} yields
+\[
+ W\ge F(d)-ca(1-1/p).
+\]
+Write $d/a=p^k$. As $c\le k$ and $k/p^k\le 1/p$ for $k\ge0$,
+\[
+ \frac{ca(1-1/p)}{d}\le\frac{p-1}{p^2}\le\frac14,\qquad
+ F(d)-F(b)=\frac{p-1}{p+1}\left(d-\frac1d\right)\ge\frac d4 .
+\]
+Thus $W\ge F(b)$ in this case as well. Since $dF(b)=C(d,b)$,
+Theorem~\ref{thm:cycle} and the flag construction complete the
+proof of Theorem~\ref{thm:exact}.
+
+\section{Realizations and the role of concentration}
+
+The tight regime occurs for every abelian $p$-group of order $d\ge2$.
+Indeed write the group as a product of cyclic groups of orders $p^{a_i}$.
+Choose distinct rational primes $\ell_i\equiv1\pmod{p^{a_i}}$ by
+Dirichlet's theorem. The Galois group of the cyclotomic field of conductor
+$\prod_i\ell_i$ surjects onto the prescribed product by the Chinese
+remainder theorem and cyclicity of the multiplicative groups modulo
+$\ell_i$. Take the corresponding fixed field $E$ and its full ring of
+integers. Choose a completely split prime $q\nmid H$ by taking
+$q\equiv1\pmod{\prod_i\ell_i}$ outside the finite exceptional set.
+For one prime ideal $\mathfrak q$ of $E$ above $q$, a positive power
+$\mathfrak q^c=(\beta)$ is principal by finiteness of the class group.
+Set $\alpha=\beta^{6d}$ and $D=H q^{2c(d-1)}$.
+Then $m=q^{6dc}$ is positive, $D=HU$ and $\delta_q=6c$.
+The unique supporting prime of $\alpha$ and complete splitting give
+concentration. This supplies tight examples in unbounded degrees.
+
+To see the effect of the valuation profile, use instead
+$\alpha=q^{6c}$ in the same field. The norm and denominator stay
+unchanged. The input maps can now be identities and the output map can
+be block diagonal, scaling by $D^3 q^{6c}$ on each ordinary block and
+$D^3q^{6c}/m=H^3$ on the heavy block. Width one suffices.
+Thus the tight norm and denominator alone do not imply the lower bound.
+
+\section{Finite checks and remaining questions}
+
+The accompanying script \texttt{orbit\_examples.py} enumerates all
+$502\,269$ source slots across ten examples. It verifies injectivity,
+equivariance on generators, vector differences for every type of marked
+move, the unused loops and two finite valuation profiles. In the
+program the heavy block is numbered zero. The mixed-radix order reverses
+the base-$p$ digits within each cyclic factor. For example, in
+$\Z/4\Z$ the first two entries must form a coset of $\{0,2\}$.
+The natural order fails this invariance test.
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Cyclic orders & $d$ & width & slots\\
+\midrule
+$8$         & 8 & 8 & 512\\
+$2,2$       & 4 & 6 & 96\\
+$2,2,2$     & 8 & 22 & 1\,408\\
+$2,2,2,2$   & 16 & 86 & 22\,016\\
+$4,4$       & 16 & 44 & 11\,264\\
+$2,4,4$     & 32 & 172 & 176\,128\\
+$4,8$       & 32 & 88 & 90\,112\\
+$3,3$       & 9 & 21 & 1\,701\\
+$3,3,3$     & 27 & 183 & 133\,407\\
+$5,5$       & 25 & 105 & 65\,625\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The computations test the construction. They do not establish optimality.
+The proof in Section~\ref{sec:poly} uses a common prime exponent to
+describe repeated lifts and to convert powers into carries. For abelian
+$p$-groups of higher exponent the exact answer at a concentrated tight
+prime is given by Theorem~\ref{thm:main}. Does it persist for all positive
+deficits in that broader family?
+
+\begin{thebibliography}{9}
+\bibitem{LL}
+C. Liu and C. Liu,
+\emph{Exact Catalysis and Galois Orbits in Arithmetic Tensor Geometry},
+\href{https://hexagonmath.org/pdf/2612.07845v1}{Hexagon 2612.07845v1},
+25 December 2026.
+
+\bibitem{spectra}
+C. Liu and C. Liu,
+\emph{Denominator Spectra and Minimum Catalyst Width in Arithmetic
+Tensor Geometry},
+\href{https://hexagonmath.org/pdf/2612.08714v1}{Hexagon 2612.08714v1},
+26 December 2026.
+
+\bibitem{series}
+C. Liu and C. Liu,
+\emph{Two Local--Global Obstructions and Descent by Recognizable
+Series for Exact Tensor Catalysis},
+\href{https://hexagonmath.org/pdf/2612.09147v1}{Hexagon 2612.09147v1},
+27 December 2026.
+\end{thebibliography}
+\end{document}
+

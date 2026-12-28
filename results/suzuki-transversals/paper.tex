@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sz}{\operatorname{Sz}}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\one}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Universal transversals for Suzuki groups]{The $3$-universal transversal property\\ for the Suzuki groups}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the
+proof, checked small cases and drafted the paper. A separate Codex
+session reviewed the mathematical argument.}
+\date{December 27, 2026}
+\begin{abstract}
+For $q=2^{2m+1}$ with $m\ge1$, we prove that every orbit of
+$\Sz(q)$ on triples in its natural action contains a transversal of
+every partition into three nonempty parts. The transversal may be
+required to contain any prescribed point of a smallest part.
+In the link of each triple orbit we find a regular graph whose
+adjacency operator on the mean-zero space has norm less than half
+the degree. The key estimate uses an orthogonal translation squaring
+to minus the identity on each nontrivial additive character space.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+A permutation group on a finite set $\Omega$ has the
+\emph{$3$-universal transversal property} if for every three-element
+subset $T$ and every partition of $\Omega$ into three nonempty parts,
+some image of $T$ meets all three parts. The points of $T$ are
+unordered. Ara\'ujo and Cameron asked whether the Suzuki groups
+have this property~\cite[Problem 2]{AC1}, \cite[Problem 3.2]{AC2}.
+The question also appears in Ara\'ujo's Durham lectures~\cite{A}.
+
+\begin{theorem}\label{main}
+Let $m\ge1$, $q=2^{2m+1}$ and let $\Sz(q)$ act on its $q^2+1$
+ovoid points. Given a triple $T$, a partition into three nonempty
+parts and a point $x$ in a smallest part, some image of $T$ contains
+$x$ and meets all three parts. In particular, $\Sz(q)$ and all its
+permutation overgroups in this action have the $3$-universal
+transversal property.
+\end{theorem}
+
+Ara\'ujo, Ara\'ujo, Bentz, Cameron and Spiga~\cite[Proposition 6.1]{AABCS}
+list $\Sz(8)$ among the positive cases and larger Suzuki groups among
+the candidates. Cameron~\cite[pp.~26--27]{C} reports a computer-free
+proof for $\Sz(8)$ by Spiga and computational verification for
+$\Sz(8)$ and $\Sz(32)$ by Soicher.
+
+The \emph{link} at $x$ of a triple orbit has vertices
+$\Omega\setminus\{x\}$ and edges $\{y,z\}$ with $\{x,y,z\}$ in the orbit.
+
+\begin{lemma}\label{mix}
+Suppose a link at $x$ contains a spanning $d$-regular graph with
+$d>0$ whose adjacency operator has norm at most $d/2$ on the
+mean-zero space. Then the orbit contains a transversal through $x$
+whenever $x$ belongs to a smallest part.
+\end{lemma}
+
+\begin{proof}
+Write $X,Y,Z$ for the parts with $x\in X$,
+$a=|X|-1$, $b=|Y|$, $e=|Z|$ and $v=a+b+e$.
+Thus $a<b$ and $a<e$. Let $A$ denote the adjacency operator
+of the given graph. If there is no edge from $Y$ to $Z$, then for
+$u=\one_Y-(b/v)\one$ and $w=\one_Z-(e/v)\one$ we have
+\[
+ \langle u,Aw\rangle=-dbe/v,\qquad
+ \|u\|^2=b(v-b)/v,\qquad \|w\|^2=e(v-e)/v.
+\]
+By Cauchy--Schwarz the norm on the mean-zero space is at least
+\[
+ d\sqrt{\frac{be}{(a+e)(a+b)}}>\frac d2,
+\]
+contrary to the hypothesis. An edge from $Y$ to $Z$ now gives the triple.
+\end{proof}
+
+\section{A graph inside each link}
+
+Put $\theta=2^{m+1}$, so $(t^\theta)^\theta=t^2$ in $\F$.
+The map $f(t)=t^{\theta+1}$ permutes $\F$, since
+$f(t)^{\theta-1}=t$. Let $U=\F^2$ with group law
+\begin{equation}\label{law}
+ (a,b)(x,y)=(a+x,b+y+a^\theta x).
+\end{equation}
+Associativity follows from additivity of $t\mapsto t^\theta$.
+The identity is $0=(0,0)$ and $(a,b)^{-1}=(a,b+f(a))$.
+
+We recall the coordinate model to fix the side of multiplication.
+Use the two root groups of Van Maldeghem~\cite[\S2, p.~4]{VM}
+with both fields there equal to $\F$. In projective row
+coordinates the points are $\infty=(1,0,0,0)$ and
+\[
+ (x,y)\longleftrightarrow (N(x,y),1,y,x),\qquad
+ N(x,y)=x^{\theta+2}+xy+y^\theta.
+\]
+Write $J$ for the matrix interchanging the first two entries and
+the last two entries. The two root groups generating $\Sz(q)$
+consist of $L_{a,b}$ and $JL_{a,b}J$, respectively, where
+\[
+ L_{a,b}=
+ \begin{pmatrix}
+  1&0&0&0\\
+  N(a,b)&1&b&a\\
+  a&0&1&0\\
+  f(a)+b&0&a^\theta&1
+ \end{pmatrix}.
+\]
+Right multiplication of projective rows by $L_{a,b}$ fixes
+$\infty$ and acts on $U$ by \emph{left} translation in~\eqref{law}.
+
+The swap $J$ belongs to the group by the matrix identity
+\[
+ L_{0,1}(J L_{1,1} J)L_{1,0}=J.
+\]
+It interchanges $\infty$ and $0$ and takes a nonzero $(x,y)$ to
+$(y/N(x,y),x/N(x,y))$. Indeed $N$ is nonzero there. If $x\ne0$,
+write $y=c f(x)$ and observe that
+$N=x^{\theta+2}(1+c+c^\theta)$. A zero of $1+c+c^\theta$
+would satisfy $c^2=c$ by applying the $\theta$-power map, and
+neither element of the prime field is a zero.
+
+For $h\in\F^\times$ let
+$D_h=\operatorname{diag}(h^{\theta+2},1,h^{\theta+1},h)$.
+Then $D_h^{-1}L_{a,b}D_h=L_{ha,f(h)b}$ and $JD_hJ$ is
+projectively $D_h^{-1}$. Thus $D_h$ normalizes both root groups.
+Consequently $D_hJD_h^{-1}J$, projectively $D_h^2$, belongs
+to $\Sz(q)$. Every $h$ is a square, so all the dilations
+$(x,y)\mapsto(hx,f(h)y)$ belong to the group.
+
+\begin{lemma}\label{link}
+Every triple orbit has a link at $\infty$ containing, for some
+$c\in\F$, the Cayley graph on $U$ with right multipliers
+\begin{equation}\label{conn}
+ S_c=\{(t,c f(t)),\ (t,(c+1)f(t)):t\in\F^\times\}.
+\end{equation}
+This is a simple undirected graph of degree $2(q-1)$.
+\end{lemma}
+
+\begin{proof}
+Send one point to $\infty$ by translation and $J$ if necessary,
+then a second to $0$ by translation. If the remaining point is
+$(0,b)$, applying $J$ interchanges the two distinguished points and
+makes the first coordinate of the third point nonzero. A dilation
+now puts the triple in the form $\{\infty,0,(1,c)\}$.
+Dilation by $t$ followed by left translation by $u$ gives
+$\{\infty,u,u(t,c f(t))\}$. Reversing the edge introduces the inverse
+multiplier $(t,(c+1)f(t))$. The $2(q-1)$ multipliers are distinct
+and none is the identity.
+\end{proof}
+
+\section{The norm estimate}
+
+\begin{lemma}\label{bound}
+For every $c\in\F$ the adjacency operator $A$ of the graph
+in~\eqref{conn} satisfies
+\[
+ \|A\|_{\one^\perp}\le \sqrt{q(q-2)}<q-1.
+\]
+\end{lemma}
+
+\begin{proof}
+The additive characters $\chi$ of $\F$ take values in $\{1,-1\}$.
+They give an orthogonal basis of real functions on the field:
+in binary vector space coordinates they are the signs associated
+with all linear forms, and a nonconstant sign sums to zero by
+translation. Decompose the functions on $U$ into the mutually
+orthogonal spaces of functions $(x,y)\mapsto g(x)\chi(y)$.
+Within each space the norm of the function is $\sqrt q\,\|g\|$.
+By~\eqref{law} each space is invariant under $A$, and the matrix
+$M$ acting on $g$ has zero diagonal and entries
+\begin{equation}\label{entry}
+ M_{x,x+t}=\chi(x^\theta t+c f(t))\bigl(1+\chi(f(t))\bigr),
+ \qquad t\ne0 .
+\end{equation}
+For the trivial character the off-diagonal entries are all $2$,
+so $M$ acts by $-2$ on mean-zero functions of $x$.
+
+Fix a nontrivial $\chi$. Precisely $q/2-1$ nonzero $t$ have
+$\chi(f(t))=1$, since $f$ permutes $\F$ and fixes zero. Hence
+\begin{equation}\label{squares}
+ \sum_{x,y\in\F} M_{x,y}^2=4q(q/2-1)=2q(q-2).
+\end{equation}
+We need a factor of two improvement over the resulting direct
+bound on the squared operator norm.
+
+Choose $r$ with $\chi(f(r))=-1$. Pullback by left translation
+by $(r,0)$ commutes with $A$, which is a sum of right translations.
+It preserves the chosen character space and acts there by
+\[
+ (Rg)(x)=\chi(r^\theta x)g(x+r).
+\]
+This is orthogonal, and $R^2=-I$ since $(r,0)^2=(0,f(r))$.
+In particular $R^{\mathsf T}=-R$. For any real unit vector $g$,
+the vectors $g$ and $Rg$ are orthonormal. Apply Bessel's
+inequality to each row of $M$ with this pair of vectors. Since
+$M$ commutes with $R$, equation~\eqref{squares} yields
+\[
+ 2\|Mg\|^2=\|Mg\|^2+\|MRg\|^2
+          \le \sum_{x,y\in\F}M_{x,y}^2=2q(q-2).
+\]
+This proves the required bound on each nontrivial space.
+The trivial space contributes norm $2$ away from the constants,
+which is smaller since $q\ge8$. Finally $q(q-2)=(q-1)^2-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Send the prescribed point $x$ to $\infty$ and carry the partition
+along. By Lemmas~\ref{link} and~\ref{bound}, the link at $\infty$
+of the orbit of $T$ contains a spanning regular graph whose norm
+on the mean-zero space is less than half its degree.
+Lemma~\ref{mix} gives a transversal through $\infty$.
+Pulling it back gives the required image through $x$.
+The same image works for every permutation group containing
+$\Sz(q)$ in this action.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{A}
+J. Ara\'ujo, \emph{Groups and semigroups: from a duet to a chorus},
+\href{https://www.maths.dur.ac.uk/lms/102/talks/0647arau.pdf}{Durham lectures}
+(2015), pp.~114 and 118.
+\bibitem{AABCS}
+J. Ara\'ujo, J.~P. Ara\'ujo, W. Bentz, P.~J. Cameron and P. Spiga,
+\emph{A transversal property for permutation groups motivated by
+partial transformations}, \href{https://doi.org/10.1016/j.jalgebra.2020.12.024}{J. Algebra} (2021).
+\bibitem{AC1}
+J. Ara\'ujo and P.~J. Cameron, \emph{Two generalizations of
+homogeneity in groups with applications to regular semigroups},
+\href{https://arxiv.org/abs/1204.2195v2}{arXiv:1204.2195v2} (2014).
+\bibitem{AC2}
+J. Ara\'ujo and P.~J. Cameron, \emph{Permutation groups and
+transformation semigroups: results and problems},
+\href{https://arxiv.org/abs/1308.3585}{arXiv:1308.3585} (2013).
+\bibitem{C}
+P.~J. Cameron, \emph{The road closure problem},
+\href{https://cameroncounts.github.io/web/talks/25/uwgtc.pdf}{Urals Seminar on
+Group Theory and Combinatorics}, 9 December 2025.
+\bibitem{VM}
+H. Van Maldeghem, \emph{Moufang lines defined by (generalized)
+Suzuki groups}, \href{https://cage.ugent.be/~hvm/artikels/163.pdf}{author's version}.
+\end{thebibliography}
+\end{document}

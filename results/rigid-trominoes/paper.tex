@@ -1,0 +1,406 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.48in,textheight=9.38in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[Rigid tromino packings]{A four-direction test for locking thirteen\\
+L-trominoes in an eight-by-eight tray}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed the proof,
+wrote and ran the programs, and drafted the paper. Separate Codex reviewers
+examined the geometry, the enumeration, and the arithmetic certificates.}
+\date{December 27, 2026}
+\begin{abstract}
+Place thirteen L-trominoes on the unit grid of an $8\times 8$ tray. We
+prove by exhaustive computation that a packing is isolated under arbitrary
+simultaneous planar rigid motions precisely when no single piece can slide
+one unit along either coordinate axis in either direction. Of the $58\,891$
+such packings up to square symmetry, $58\,833$ admit three colors, at most
+seven pieces per color, with different colors across each shared side.
+Their empty cells realize $631$ different partitions of $25$ by component
+size. We enumerate with a two-row boundary state and certify isolation by
+integer elimination of the velocity inequalities at shared sides.
+\end{abstract}
+\maketitle
+
+\section{From individual slides to collective motion}
+
+The 25 Holes Challenge of Kadon Enterprises \cite{challenge,contest}
+asks for distinct locked arrangements of thirteen V-shaped trominoes
+leaving $25$ unit spaces empty. Empty cells may coalesce. For the set of
+pieces described in \cite{stock}, each of three colors occurs seven times
+in the full supply. In the arrangement, pieces of the same color must not
+share a side. Previous constructions are displayed in \cite{challenge}.
+We count the arrangements under explicit geometric conventions.
+
+Our tray is $[0,8]^2$. Initially, each tile is a $2\times 2$ block of
+unit grid cells with one corner cell removed. The tiles are rigid and
+have disjoint interiors. The reference packing is \emph{blocked} if each
+of the four axial unit translations of each single tile would overlap
+another tile in positive area or cross a wall. Call it \emph{locked} if
+it is isolated amongst placements in the tray with no interior overlap,
+allowing all tiles to translate and rotate in the plane. We distinguish
+the bodies locally when considering motion. A coloring is a condition on
+the initial placement only.
+
+\begin{theorem}\label{thm:main}
+For thirteen tiles as above, blocked and locked are equivalent.
+The counts of locked sets of tiles are as follows. Each set contributes
+once, regardless of how many colorings it admits.
+\[
+\begin{array}{lrrrr}
+ &\text{sets}&\text{orbits of size 4}&\text{orbits of size 8}&\text{all orbits}\\
+\hline
+\text{admitting the coloring}&469\,596&267&58\,566&58\,833\\
+\text{others}&464&0&58&58\\
+\hline
+\text{total}&470\,060&267&58\,624&58\,891
+\end{array}
+\]
+The action is by all eight symmetries of the tray. Removing the bound of
+seven tiles of each color adds no sets. For the colorable sets, the sorted
+sizes of side-connected components of unoccupied cells take $631$
+distinct values.
+\end{theorem}
+
+If $s$ is a packing, let
+\[
+  M(s)=\sum_{(x,y)\ \mathrm{occupied}}
+          \left((2x-7)^2+(2y-7)^2\right)
+\]
+where $(x,y)$ is the lower left corner of a cell. This is four times
+the sum of squared distances of the occupied cell centers from the
+tray center. It is invariant under the square symmetries.
+
+\begin{proposition}\label{prop:fifty}
+Fifty colorable locked packings with pairwise different values of $M$
+can be certified using directed paths alone, independently of the
+exhaustive computation.
+\end{proposition}
+
+For instance, the following packing has $M=1166$. The letters denote
+pieces and the dots denote empty cells. The three color classes are
+$\{\mathrm{A,B,E,I,L}\}$, $\{\mathrm{C,D,J,K}\}$, and $\{\mathrm{F,G,H,M}\}$.
+\begin{center}
+\begin{tabular}{c}
+\texttt{...MM...}\\
+\texttt{..KMLL..}\\
+\texttt{.IKKLJJ.}\\
+\texttt{FIIGGJHH}\\
+\texttt{FF..GEEH}\\
+\texttt{.CC.DDE.}\\
+\texttt{AACBBD..}\\
+\texttt{.A..B...}
+\end{tabular}
+\end{center}
+The result concerns ideal planar pieces in an exact tray. It does not
+address clearances in manufactured sets or packings that start outside
+the grid. In particular, the counts use geometric equivalence and leave
+the evaluation of new submissions to the organizers.
+
+\section{Contact inequalities}
+
+First-order jamming and its linear programming tests have a substantial
+history. In particular, Donev, Connelly, Stillinger and Torquato discuss
+flat-side contacts and first-order jamming for hard particles
+\cite[pp.~4 and 15--16 of the preprint]{donev}. Our pieces are nonconvex.
+We give the argument for unions of grid cells, using only points on
+shared unit sides and omitting all isolated corner contacts.
+
+For tile $i$ choose an origin $c_i=(a_i,b_i)$. Its velocity at $(x,y)$
+is
+\begin{equation}\label{eq:vel}
+   (X_i(y),Y_i(x))=
+       (u_i-w_i(y-b_i),\ v_i+w_i(x-a_i)).
+\end{equation}
+A fixed wall has velocity zero. For each shared vertical unit segment
+with $i$ to the left of $j$, impose $X_i(y)\le X_j(y)$ at both endpoints.
+On a horizontal one with $i$ below $j$ impose $Y_i(x)\le Y_j(x)$.
+We use the term \emph{contact cone} for this system of inequalities.
+
+\begin{lemma}\label{lem:isolate}
+For any finite collection of grid pieces, including fixed pieces,
+a trivial contact cone implies isolation under planar rigid motions.
+\end{lemma}
+
+\begin{proof}
+Change each velocity origin to $(0,0)$ by an invertible linear
+substitution. Suppose distinct legal poses approach the initial pose.
+For each body write its translation as $(h_i,k_i)$ and its rotation
+about the origin with cosine $r_i$ and sine $s_i$. Divide the differences
+$h_i,k_i,r_i-1,s_i$ by their joint maximum absolute value $d>0$.
+Along a subsequence the normalized vector converges and has limit of
+maximum norm one. Since $(1-r_i)(1+r_i)=s_i^2$, every normalized cosine
+difference tends to zero. The remaining limits $(u_i,v_i,w_i)$ are
+therefore jointly nonzero. Fixed bodies have zero limits.
+
+Take a point $(x,y)$ in the relative interior of a common vertical side.
+If $X_i(y)>X_j(y)$, choose $m$ strictly between the two values and
+consider $(x+dm,y)$. In the inverse coordinates of piece $\ell$, its
+first coordinate is
+\[
+  r_\ell(x+dm-h_\ell)+s_\ell(y-k_\ell)
+       =x+d\big(m-u_\ell+yw_\ell+o(1)\big).
+\]
+It is strictly less than $x$ for the left piece and greater than $x$
+for the right. Both second coordinates approach $y$, strictly between
+the levels delimiting the cells. Thus the test point lies in the two
+open cells for small enough $d$, an impossibility. With $(x,y+dm)$
+on a horizontal contact the corresponding coefficient in the second
+coordinate is $m-v_\ell-xw_\ell$. This gives the other inequality.
+Taking limits along the sides gives both endpoint tests. The nonzero
+limiting vector lies in the contact cone, a contradiction.
+\end{proof}
+
+A stationary ring of grid cells immediately outside the tray supplies
+the wall contacts. Every legal in-tray motion avoids their interiors.
+Isolation rules out a continuous departure, regardless of
+differentiability, since the singleton is open and closed in the feasible
+pose space. Conversely a free axial unit step gives a continuous slide
+of one piece. Each translated cell up to that step stays in the union
+of its initial and final closed cells, and no other cell interior can
+intersect it in positive area. Thus locking requires blockedness.
+
+\section{A short certificate for fifty examples}\label{sec:paths}
+
+Here is a direct proof of Proposition~\ref{prop:fifty}. It also gives
+a way to check individual examples without linear programming.
+
+Use one directed graph per coordinate. In the first graph a vertex
+$(i,h)$ represents $X_i(h)$, for an integer endpoint height $h$ appearing
+in a vertical contact of $i$. Draw an arrow for each inequality, from
+the smaller side to the larger. Identify all wall vertices with a
+vertex $o$ of value zero. The other graph uses $Y_i(h)$ at integer
+abscissae. All vertices reachable from $o$ and able to reach $o$ have
+value zero. If two of them in one graph belong to the same tile and
+have different levels, \eqref{eq:vel} gives $w_i=0$ by subtraction.
+Consequently all vertices of that tile in the first graph have the same
+value, and the same holds separately in the second graph. In each
+graph add arrows both ways between these vertices.
+
+Repeat this operation in rounds, marking all newly certified zero
+angular velocities at once. No operation removes an actual solution
+of the contact inequalities. Once each tile is marked, it remains to
+check that every tile occurs in the component of $o$ in \emph{each}
+graph, where component means strong component. This forces all
+translations to vanish. Lemma~\ref{lem:isolate} then applies.
+
+We use the following tile code throughout. For $0\le x,y\le6$ and
+$0\le q\le3$, the index
+\begin{equation}\label{eq:code}
+    28y+4x+q
+\end{equation}
+denotes the block with lower left corner $(x,y)$ from which we delete
+the cell at $(x+(q\bmod 2),y+\lfloor q/2\rfloor)$.
+The accompanying file \texttt{paths.py} contains the fifty lists of
+indices. It checks disjointness, computes the moments, finds a coloring,
+and applies the two graphs. The first list, giving the displayed
+example, is
+\[
+     0,12,32,44,76,87,96,108,119,133,151,157,181 .
+\]
+In order of increasing moment, the fifty checks give the following
+distribution of the number of rounds until all angular velocities vanish.
+\[
+\begin{array}{c|rrrr}
+\text{rounds} &2&3&4&5\\ \hline
+\text{lists}  &12&29&8&1
+\end{array}
+\]
+The final translation test succeeds on every list. There are fifty
+distinct moments. This proves Proposition~\ref{prop:fifty}.
+
+\section{Enumerating all blocked sets}\label{sec:enum}
+
+For a tile $T$ viewed as a set of cells and an axial unit vector $e$,
+the requirement in direction $e$ is automatic if $T+e$ leaves the tray.
+Otherwise it requires an occupied cell in
+\[
+      D(T,e)=(T+e)\setminus T.
+\]
+This set has two cells, since exactly one adjacent pair of the three
+cells is parallel to the chosen direction. Thus the unfulfilled
+requirements of a partial packing are simple to store.
+
+A \emph{band} at $y$ is a disjoint set of tiles whose lowest cell row
+is $y$. All its cells therefore have row $y$ or $y+1$. There are $28$
+possible tiles in a band and at most five can fit. Enumerating subsets
+by appending an index larger than all preceding indices, subject only
+to disjointness, gives $1793$ bands, including the empty one. Each final
+set has a unique sequence of seven bands.
+
+Before appending band $y$, keep the following state.
+\begin{itemize}
+\item Keep the number of tiles already used, the occupied mask of row
+$y-1$ (zero initially), and the cells of row $y$ occupied by band $y-1$.
+\item For each unmet requirement keep its remaining cells of rows $y$
+and $y+1$. A singleton is compulsory. A pair requires at least one
+of its cells. Remove repeated pairs and any pair containing a compulsory
+cell.
+\end{itemize}
+The state is sufficient by induction. Earlier bands cannot occupy cells
+above row $y$, and a new tile can test for a blocker no lower than
+$y-1$. Every earlier requirement lies at most one row above the old
+tiles. Append each band disjoint from the occupied part of row $y$ and
+covering its compulsory cells. Remove all requirements met by occupied
+cells. Do the same for new requirements, using the occupied rows
+$y-1,y,y+1$. For the remaining requirements delete all cells in rows
+at most $y$, rejecting an empty requirement. The survivors lie in
+rows $y+1,y+2$, as required. Simplification of the clauses preserves
+their conjunction.
+
+Reject any prefix with more than thirteen tiles or with too few tiles
+to reach thirteen even at five per remaining band. At the end of the
+last band require exactly thirteen and no outstanding requirement.
+These transitions are both necessary and sufficient. The program
+\texttt{enumerate.cpp} caches counts for equal states and revisits
+every prefix with a nonzero number of completions to output each
+set once. The state counts, before appending bands zero through six,
+are
+\[
+     1,\quad1793,\quad4212,\quad31632,\quad75397,\quad106776,\quad79129 .
+\]
+No two tiles can have the same block origin, since they would overlap
+in at least two cells. Thus every suffix count, for any one fixed prefix
+leading to the state, is bounded by
+$\binom{49}{13}4^{13}<2^{64}$. All partial sums are nonnegative.
+
+\section{Certifying the census}\label{sec:cert}
+
+The second program, \texttt{classify.cpp}, reads each placement as a
+sorted list of tile indices. It rejects duplicates. For each remaining
+list it removes the full orbit, failing if any member is absent.
+Reflections in the coordinate midlines and exchange of coordinates
+generate all eight transformations. Acting on the entire tray conjugates
+the motions and preserves the coloring and the sizes of the empty
+components, so testing one representative suffices. The program checks
+overlap and blockedness directly on that representative.
+
+\subsection*{The linear certificate}
+Write $z$ for the $39$ parameters of \eqref{eq:vel}, using the center
+of the $2\times2$ block of each tile. The inequalities become $Cz\le0$.
+In a row for an endpoint $(x,y)$, take the unit normal $(d_x,d_y)$
+from $i$ towards $j$. The three coefficients for $i$ are
+\[
+  d_x,\qquad d_y,\qquad d_y(x-a_i)-d_x(y-b_i).
+\]
+For $j$ negate the corresponding coefficients with its own center,
+omitting them at a wall. Since the tangential displacement from the
+center at each endpoint lies in $\{-1,0,1\}$, all entries of $C$ have
+magnitude at most one. The perimeter of each tile is eight, so there
+are at most $2\cdot13\cdot8=208$ rows.
+
+We give details of the certificate test in \texttt{cone.hpp} so that
+correctness does not require assumptions on a numerical optimizer.
+Introduce nonnegative slacks $s=-Cz$ and let $Z=-\sum_i s_i$.
+The equality rows initially read
+\[
+    s_i+C_i z=0,\qquad Z-\sum_i C_i z=0.
+\]
+The last row records the objective. Each row has one distinguished
+variable $b$, with equation $d b+a\cdot t=0$ where $d>0$, and $t$
+is a common list of $39$ other variables. Initially $t=z$. The objective
+variable $Z$ is never exchanged.
+
+A pivot exchanges a variable in $t$ with the distinguished variable
+of a row in which its coefficient is nonzero. After the exchange,
+negate that row if necessary so its new distinguished coefficient $D$
+is positive. To substitute into another row with old coefficient $c$
+in the exchanged column, zero that column, multiply by $D$, and
+subtract $c$ times the non-distinguished part of the pivot row.
+This is substitution in a linear equation. Divide through by the
+positive common divisor of the resulting coefficients.
+
+First exchange each of the $39$ velocity variables for a slack by
+ordinary elimination with row interchanges. Require all $39$ pivots to
+succeed. Now $t$ consists entirely of slacks. Keeping all the velocities
+as distinguished variables, exchange slacks until the objective row
+has all $a_j\le0$. Then
+\[
+       dZ=-a\cdot t\ \ge 0,\qquad Z=-\sum_i s_i\ \le 0 .
+\]
+Every slack must vanish, and the velocity rows give $z=0$.
+This is the acceptance test. When some objective coefficient is positive,
+the implementation selects the least indexed such slack and exchanges
+it with the least indexed distinguished slack having a positive
+coefficient in that column in its row. A missing pivot or a step-limit
+failure stops the computation without a certificate.
+
+The initial coefficients have magnitude at most $208$. The program
+stops if a reduced coefficient exceeds $10^9$ in magnitude. The pivot
+row exchange only permutes and possibly negates entries. The unreduced
+difference of products therefore has magnitude at most $2\cdot10^{18}$,
+within the signed $64$-bit range. The run completed on every orbit with
+$4\,118\,760$ slack exchanges after the initial rank tests. The largest
+number for one orbit was $493$. The largest magnitude observed after
+row reduction was $4514$. Thus every blocked set is locked by
+Lemma~\ref{lem:isolate}.
+
+\subsection*{Colors and holes}
+Join two tiles if they share a unit side. On this graph the program
+tries all legal colors on a selected uncolored vertex, keeping a count
+per color. The vertex order favors fewer available colors and then
+higher degree. Only the first unused color need be tried, since unused
+colors can be permuted. A failed test with bound seven is repeated with
+bound thirteen. No failure becomes a success. When two colors suffice,
+a single piece can be changed to the unused third color. At least six
+pieces had each of the first two colors, so the output then uses all
+three.
+
+Finally, flood each unoccupied cell component through shared sides
+and sort the sizes. The output contains one colored witness for each
+different list of sizes. The numbers by list length are
+\[
+\begin{array}{c|rrrrrrrrrr}
+\text{length}&2&3&4&5&6&7&8&9&10&11\\ \hline
+\text{lists}&2&9&53&123&147&125&86&50&25&11 .
+\end{array}
+\]
+There are no other lengths. These counts sum to $631$. In particular,
+even if one disregards all distinctions except this partition, the
+construction gives hundreds of different configurations. The two
+programs give the orbit counts of Theorem~\ref{thm:main} and complete
+its proof.
+
+\subsection*{Reproduction}
+For the independent path proof run \texttt{python3 paths.py}.
+For the full census use a C++20 compiler and the following commands,
+checking both exit codes and the totals above.
+\begin{verbatim}
+g++ -O3 -std=c++20 enumerate.cpp -o enumerate
+g++ -O3 -std=c++20 classify.cpp -o classify
+./enumerate > placements.txt
+./classify < placements.txt > examples.txt
+\end{verbatim}
+Each example gives thirteen indices in the convention of
+\eqref{eq:code}, then a string of thirteen color labels in the same
+order, and finally the sorted component sizes.
+
+\begin{thebibliography}{9}
+\bibitem{donev}
+A. Donev, R. Connelly, F. H. Stillinger and S. Torquato,
+Underconstrained jammed packings of nonspherical hard particles:
+ellipses and ellipsoids, \emph{Phys. Rev. E} \textbf{75} (2007), 051304.
+\href{https://doi.org/10.1103/PhysRevE.75.051304}{doi:10.1103/PhysRevE.75.051304}.
+Preprint \href{https://arxiv.org/abs/cond-mat/0608334}{arXiv:cond-mat/0608334}.
+\bibitem{challenge}
+Kadon Enterprises, \emph{The 25 Holes Challenge},
+\url{https://gamepuzzles.com/25holes.htm}, accessed December 27, 2026.
+\bibitem{contest}
+Kadon Enterprises, \emph{Contests}, entry for the 25 Holes Challenge,
+\url{https://gamepuzzles.com/contests.htm}, accessed December 27, 2026.
+\bibitem{stock}
+Kadon Enterprises, \emph{Polyominoes and Polycubes}, page 2, Vee-21,
+\url{https://www.gamepuzzles.com/polycub2.htm}, accessed December 27, 2026.
+\end{thebibliography}
+\end{document}

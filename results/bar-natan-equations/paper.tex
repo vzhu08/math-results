@@ -1,0 +1,459 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.2in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Two equations of Bar-Natan]{Closed forms and a missing symmetry in\\
+two equations of Bar-Natan}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the
+argument, wrote the checks and drafted the paper. Independent Codex
+reviewers examined the proofs and checked the published coefficients.}
+\date{December 27, 2026}
+\begin{abstract}
+We solve two scalar equations posed by Bar-Natan in 2011. A single
+arbitrary symmetric function describes all formal and real analytic
+solutions. Even the entire published Taylor polynomial
+admits infinitely many elementary continuations. The proposed shifted
+symmetry selects a unique branch, as does oddness beyond the constant
+terms. We explain why the original calculation saw this branch. In the
+two-arrow logarithm used there, the full twist equation retains a condition
+lost in the scalar projection. We prove uniqueness to all orders and
+determine exactly which coefficients a finite calculation fixes.
+\end{abstract}
+\maketitle
+
+\section{The question and an elementary answer}
+
+In August 2011 Bar-Natan asked for a closed form for two functions
+$f_{12}$ and $f_{21}$ \cite[pp.~1--2]{bounty}. Write $f=f_{12}$,
+$h=f_{21}$ and $a^\T(x,y)=a(y,x)$. Thus $g_{12}=h^\T$ and $g_{21}=f^\T$.
+Set
+\[
+ s=x+y,\quad t=(x-y)/2,\quad u=xf+yh,\quad w=u^\T=xh^\T+yf^\T .
+\]
+In this notation the two equations are
+\begin{align}
+ \frac{e^{-s-u}\bigl((-y+e^us)f+yh\bigr)}{su}
+   &=\frac{e^{-s}(e^x-1)}{(e^s-1)x}, \label{eq:first}\\
+ \frac{e^{-x-u}\bigl(xy(f-h)+e^uysh+e^{s/2}xu\bigr)}{su}
+   &=\frac{e^{-w}xh^\T+yf^\T}{w}. \label{eq:second}
+\end{align}
+The note suggests uniqueness and the symmetry
+\begin{equation}\label{eq:balance}
+ h=f^\T+\tfrac12 .
+\end{equation}
+It also gives Taylor coefficients through degree ten. We call a pair
+satisfying \eqref{eq:balance} \emph{balanced}.
+
+Use the functions
+\[
+ E(z)=\frac{e^z-1}{z},\qquad d(z)=E(-z),\qquad D(z)=\frac1{d(z)}
+\]
+with value $1$ at zero. For an immediate answer take
+$U=-\log E(t)$ and set
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle
+ f=\frac{E(x)/E(s)-e^{-U}}{s\,d(U)},\qquad
+ h=\frac{e^x E(y)/E(s)-e^{-U}}{s\,d(U)}.}
+\end{equation}
+These formulas work in particular when $x\ne0$, $s\ne0$ and $x\ne y$.
+Both functions extend real analytically to the entire plane.
+
+\begin{theorem}\label{thm:family}
+In each of $\Q[[x,y]]$, real analytic germs at the origin and real
+analytic functions on $\R^2$, the solutions of
+\eqref{eq:first}--\eqref{eq:second} correspond bijectively to the
+symmetric elements $K$ of the same class. Use \eqref{eq:answer} with
+\begin{equation}\label{eq:family}
+ U=-\log E(t)+sK(x,y).
+\end{equation}
+Then $u=U$ and $w=u+t$. For arbitrary symmetric real functions $K$,
+without a regularity assumption, the formulas still give the literal
+equalities wherever $s,x,u,w$ are nonzero.
+\end{theorem}
+
+In the classification, equations between fractions mean identities
+in the fraction field. For real analytic functions this agrees with
+equality on the common domain of definition, required to be nonempty.
+The functions $f,h$ extend across $s=0$. The first right hand side
+$e^{-s}E(x)/(sE(s))$ has a genuine pole there. The second extends on
+solutions by the formula $1-xd(w)h^\T$.
+
+\section{Eliminating one function}
+
+Let $q=h-f$ and introduce divided differences
+\begin{equation}\label{eq:FG}
+ F=\frac{1-E(x)/E(s)}{y}
+   =\frac{e^x E(y)/E(s)-1}{x},\qquad
+ G=F^\T=\frac{1-E(y)/E(s)}{x}.
+\end{equation}
+Here and below, subtraction followed by division by a coordinate is
+legitimate when the numerator vanishes on its zero set. This follows
+by expanding in that coordinate. In the global analytic case local
+quotients agree off the line and hence agree on overlaps. The equality
+in \eqref{eq:FG} follows from
+\begin{equation}\label{eq:split}
+ x E(x)+y e^x E(y)=s E(s).
+\end{equation}
+Both $F$ and $G$ have constant term $1/2$. They are everywhere positive
+on the real plane, since $E(z)=\int_0^1 e^{rz}\,dr$ has positive derivative.
+
+\begin{lemma}\label{lem:reduce}
+For the three regularity classes in Theorem~\ref{thm:family}, the
+rescaled equations are equivalent to
+\begin{equation}\label{eq:reduce}
+ q=F D(u),\qquad w=u+t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply \eqref{eq:first} by $se^s$ and \eqref{eq:second} by $se^x$.
+Using $sf=u-yq$ and $sh=u+xq$ gives
+\begin{align}
+ 1-yq d(u)&=E(x)/E(s), \label{eq:reg1}\\
+ y(1+xq d(u))+x e^{s/2-u}&=e^x s(1-xd(w)h^\T). \label{eq:reg2}
+\end{align}
+In the second calculation $xy(f-h)+ysh=yu$. The first identity is
+equivalent to $q d(u)=F$. Its transpose yields $q^\T d(w)=G$. Since
+$sh^\T=w+yq^\T$, the right hand side of \eqref{eq:reg2} becomes
+\[
+ e^x\bigl(y(1-xG)+xe^{-w}\bigr)
+     =y(1+xF)+xe^{x-w}.
+\]
+The remaining equality is $e^{s/2-u}=e^{x-w}$. The real exponential is
+injective, as is its formal version on series of constant term zero.
+All steps reverse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Given \eqref{eq:reduce}, $sf=u-yF D(u)$ and $sh=u+xF D(u)$.
+Multiplying by $d(u)$ gives \eqref{eq:answer} with $U=u$. On the
+antidiagonal $s=0$, the equation for $h$ requires
+\[
+ 0=u\,d(u)+xF=1-e^{-u}+E(x)-1.
+\]
+Thus $u(x,-x)=-\log E(x)$. Since $t=x$ on that line, the difference
+$u+\log E(t)$ is divisible by $s$. Moreover $E(-t)=e^{-t}E(t)$, so
+$w=u+t$ makes this difference symmetric. This proves necessity and
+uniqueness of $K$.
+
+Conversely, \eqref{eq:family} gives $U^\T=U+t$. On $s=0$ the numerators
+in \eqref{eq:answer} both reduce to $E(x)-e^{-U}=0$. Division by $s$
+therefore gives elements of the original class. The other factors in
+the denominators are units, positive on the real plane. By
+\eqref{eq:split}, $xf+yh=U$ and $q=F D(U)$. The restriction of $U$
+to $y=-x$ has linear term $-x/2$, so neither $u$ nor $w$ vanishes
+identically. This also proves that the rescaled equations introduce
+no extra solutions. The lemma finishes the proof in all three classes.
+
+For arbitrary symmetric $K$ and $s\ne0$, the identities for $u,w,q$
+still follow pointwise from \eqref{eq:answer} and \eqref{eq:split},
+including when $y=0$. They imply \eqref{eq:reg1} and \eqref{eq:reg2}
+directly. When $K=0$ and $x\ne y$, strict monotonicity of $E$ ensures
+that $-\log E(t)$ and $-\log E(-t)$ are both nonzero.
+\end{proof}
+
+\section{What selects the published series?}
+
+At the origin we have $f(0,0)=K(0,0)-1/4$ and $h(0,0)=K(0,0)+1/4$,
+by comparison of the linear terms in $u$. Thus even with the two
+suggested constants fixed there are many elementary choices. For
+example, take $K=cs$ with $c=1$ or $2$. At $x=y=1$ these give
+\[
+ f+h=4c,\qquad h-f=\frac{e-1}{e+1}D(4c)>\tfrac12 .
+\]
+Indeed $e>2$ and $D(4c)>4c$. This disproves both uniqueness and
+automatic balance at a point where all printed fractions are defined.
+
+\begin{theorem}\label{thm:balance}
+In each class of Theorem~\ref{thm:family} there is exactly one
+balanced solution. It is also the unique solution for which both $f$
+and $h$ are odd under simultaneous sign reversal after subtracting
+their respective constants. Its $u$ is the unique root of
+\begin{equation}\label{eq:implicit}
+ F D(u)+G D(u+t)=1
+\end{equation}
+with zero constant term in the formal case. For real arguments the
+root exists and is unique at every point.
+\end{theorem}
+
+\begin{proof}
+By the lemma and the reconstruction,
+\[
+ s(h-f^\T-\tfrac12)=x(q+q^\T-1).
+\]
+Hence balance is equivalent to \eqref{eq:implicit}. On the real line
+$D=1/E(-\,\cdot\,)$ has strictly positive derivative, tends to zero
+at $-\infty$ and tends to infinity at $+\infty$. Since $F,G>0$,
+there is a unique root for every $x,y$. It is real analytic by the
+implicit function theorem. At the origin the root is zero and the
+derivative with respect to $u$ is $1/2$. This also gives a unique
+formal root by successive homogeneous degrees, over $\Q$.
+
+Swapping $x,y$ in \eqref{eq:implicit} shows $u^\T=u+t$ by uniqueness.
+On $y=-x$ put $v=-\log E(x)$. Then
+\[
+ xF D(v)=-v,\qquad xG D(v+x)=v+x,
+\]
+because $xF=E(x)-1$ and $xG=1-E(-x)$. Thus $v$ solves the equation
+there, including at zero. Uniqueness also holds on this line, so
+Theorem~\ref{thm:family} reconstructs a solution.
+
+Write $a^-(x,y)=a(-x,-y)$. Since $F^-=G$ and $G^-=F$ by
+\eqref{eq:FG}, uniqueness gives $u^-=w$ and $q^-=q^\T$.
+The reconstruction then gives $f^-=-h^\T$ and $h^-=-f^\T$.
+Using balance proves the asserted parity.
+
+Conversely suppose both parity conditions hold and let $k=K(0,0)$.
+Then $q^-=1-q$ and $u^-=w-2ks$, so
+\[
+ F D(u)+G D(w-2ks)=1,\qquad G D(w)+F D(u-2ks)=1 .
+\]
+If $k\ne0$, subtract these equations and divide by $2ks$. The two
+divided differences of $D$ specialize on $s=0$ to give
+\[
+ F D'(u)=G D'(w).
+\]
+There $F=1/2+x/6+O(x^2)$, $G=1/2-x/6+O(x^2)$,
+$u=-x/2+O(x^2)$ and $w=x/2+O(x^2)$. As
+$D'(z)=1/2+z/6+O(z^2)$, the left side minus the right has linear
+term $x/12$. This contradiction forces $k=0$, giving
+\eqref{eq:implicit}.
+\end{proof}
+
+\subsection*{Evaluation}
+For instance, on $x=y=z\ne0$ put $r=z/(2\tanh(z/2))>1$.
+Equation \eqref{eq:implicit} becomes $D(u)=r$. The desired positive
+root is
+\[
+ u=r+W_0(-re^{-r}),
+\]
+where $W_0$ is the inverse of $v\mapsto ve^v$ on $[-1,\infty)$.
+The other real inverse gives the extraneous zero introduced on
+clearing $1-e^{-u}$. At $z=0$ take $u=0$. For arbitrary real $x,y$
+one can bracket the root by
+\[
+ [\,b-\max(t,0),\,b-\min(t,0)\,],\qquad
+ b=D^{-1}\bigl(1/(F+G)\bigr).
+\]
+At the left endpoint both arguments of $D$ are at most $b$ and at
+the right both are at least $b$. Bisection therefore gives absolute
+interval width $|t|/2^m$ after $m$ steps. We make no elementary
+closed-form assertion for the general balanced branch.
+
+\subsection*{Finite data}
+Start with $u_0=0$ and for $n\ge1$ put
+\[
+ u_n=u_{n-1}-2\bigl[F D(u_{n-1})+G D(u_{n-1}+t)-1\bigr]_n ,
+\]
+where brackets extract the homogeneous part of total degree $n$.
+The derivative $1/2$ proves the recurrence by induction.
+Reconstructing through degree ten gives the two tables on page~2 of
+\cite{bounty}. For example,
+\[
+ f=-\tfrac14+\tfrac{x}{32}+\tfrac{5y}{96}
+ -\frac{57x^3+169x^2y+187xy^2+99y^3}{138240}+O((x,y)^5).
+\]
+Our accompanying exact rational check compares all $132$ coefficients,
+including zero coefficients. Independent checks by restriction to
+eleven slopes also suffice, since each coefficient at degree $j\le10$
+on $(x,y)=(v,zv)$ is a polynomial of degree at most $j$ in $z$.
+
+For any solution in the three classes of Theorem~\ref{thm:family}
+and any $m\ge0$ let $K_m$ be the Taylor polynomial
+of its parameter through degree $m$. Replacing $K$ by
+$K_m+c s^{m+1}$ gives elementary solutions for arbitrary rational $c$
+with the original coefficients through $m$. Indeed $u$ changes only
+in degree at least $m+2$, and the reconstruction loses at most one
+degree. Between two such solutions the leading changes in both $f,h$
+are exactly the difference of the two $c$'s times $s^{m+1}$, by
+$sf=u-yq$, $sh=u+xq$. This applies to the entire published table.
+
+\section{Why an arrow calculation sees uniqueness}
+
+The perturbative program \cite{program,results} works with equations
+before a matrix projection \cite{analytic}. We now show exactly how the
+extra condition enters those equations. All statements in this section
+are for the two-arrow logarithm in the loop \texttt{In[18]} of
+\cite{results}.
+
+Use the Lie algebra over $\Q[[x,y]]$ free as a module on
+\[
+ A=r_{12},\quad B=r_{21},\quad C=r_{11},\quad H=r_{22},\quad
+ P=r_{13},\quad Q=r_{23}.
+\]
+With $x=h[1]$, $y=h[2]$ in the notation of \cite{program}, the required
+instances of its rule for interchanging adjacent arrows give central
+$C,H$ and
+\begin{align*}
+ [A,B]&=R=yA-xB+yC-xH, & [P,Q]&=S=xQ-yP,\\
+ [A,P]&=[B,Q]=0, & [A,Q]&=-S,\qquad [B,P]=S.
+\end{align*}
+For example the out-of-order word $BA$ rewrites as $AB-R$.
+The Jacobi identity follows directly. On $\langle P,Q\rangle$ the
+actions of $A,B$ are $-\ad_P,-\ad_Q$, whose commutator is
+$\ad_S=y(-\ad_P)-x(-\ad_Q)$ there. The bracket on
+$\langle A,B,C,H\rangle$ already satisfies Jacobi.
+Give $x,y$ and each arrow degree one. We work in the completion of the
+enveloping algebra for total degree. The Poincar\'e--Birkhoff--Witt
+theorem applies over this coefficient ring since the module is free.
+
+Put $X=fA+hB$ and $Y=h^\T A+f^\T B$. Under the exchange of the two
+labels, both the coefficients and the arrows are exchanged. The two
+equations \texttt{R4Eqn} and \texttt{TwistEqn} in \cite{program} read
+\begin{align}
+ e^X e^{P+Q}&=e^P e^Q e^X, \label{eq:R4}\\
+ e^Y e^{(A+B)/2}&=e^A e^X. \label{eq:twist}
+\end{align}
+
+\begin{theorem}\label{thm:arrow}
+In this two-arrow model, \eqref{eq:R4} and \eqref{eq:twist} together
+are equivalent to \eqref{eq:first}, \eqref{eq:second} and
+\eqref{eq:balance}. In particular they have exactly one formal solution.
+\end{theorem}
+
+\begin{proof}
+Conjugate by $e^X$ and take logarithms in \eqref{eq:R4}. The left side
+of the resulting equation is
+\[
+ e^{\ad_X}(P+Q)=P+Q+q\,d(u)S
+\]
+since $[X,P+Q]=qS$ and $[X,S]=-uS$. On the right we have
+\begin{equation}\label{eq:BCH}
+ \log(e^P e^Q)=P+Q+F S.
+\end{equation}
+This is the metabelian Baker--Campbell--Hausdorff formula of
+Kurlin \cite[Theorem~1.1]{kurlin}, since $\ad_P,\ad_Q$ act on $S$
+by $x,y$. For a direct verification write
+$M(a,b)=\left(\begin{smallmatrix}a&b\\0&0\end{smallmatrix}\right)$.
+Map $P$ to $M(x,1)$ and $Q$ to $M(y,0)$. The map is injective on
+their span and sends $S$ to $M(0,-y)$. The exponentials on the two
+sides of \eqref{eq:BCH} agree since the upper right entries are
+$E(x)$ and $E(s)(1-yF)$, respectively, and both upper left entries
+are $e^s$. In these triangular representations, products of $n$
+generator matrices have order at least $n-1$ in $x,y$. Thus completed
+expressions converge formally. We conclude that \eqref{eq:R4} is
+equivalent to $q\,d(u)=F$.
+
+For \eqref{eq:twist} the logarithms on both sides lie in the span of
+$A,B,R$, because $[A,R]=-xR$ and $[B,R]=-yR$. These three elements
+are independent by the central part $yC-xH$ of $R$. Modulo the
+derived submodule $\langle R\rangle$ the twist requires
+\[
+ h^\T+\tfrac12=1+f,\qquad f^\T+\tfrac12=h .
+\]
+This is exactly balance. To detect a remaining discrepancy in
+$\langle R\rangle$, map $A$ to $M(-x,1)$, $B$ to $M(-y,0)$ and
+$R$ to $M(0,y)$. This Lie representation is injective on
+$\langle R\rangle$. Equality of the matrix products is equivalent to
+\begin{align*}
+ e^{-w-s/2}&=e^{-x-u},\\
+ h^\T d(w)+e^{-w}d(s/2)/2&=d(x)+e^{-x}f d(u).
+\end{align*}
+Under \eqref{eq:R4}, multiplying the second line by $s$ gives
+\[
+ e^y E(x)/E(s)-e^{-w-s/2}=e^y E(x)/E(s)-e^{-x-u}
+\]
+by \eqref{eq:answer} with $U=u$ and its transpose. Hence the matrix
+test imposes precisely $w=u+t$, which follows from balance. The
+abelian and matrix tests together detect the full logarithmic
+difference. Lemma~\ref{lem:reduce} and Theorem~\ref{thm:balance}
+complete the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+If both arrow equations hold through total degree $m\ge2$, the scalar
+coefficients through degree $m-2$ agree with the balanced solution.
+At degree $m-1$ the allowed differences are exactly $(a,a^\T)$ for an
+arbitrary homogeneous polynomial $a$ of degree $m-1$.
+\end{proposition}
+
+\begin{proof}
+Suppose the first difference in $X$ from the balanced solution is
+$aA+bB$, with $a,b$ homogeneous of degree $n\le m-2$. In the
+logarithmic twist at degree $n+1$ the difference in $Y$ must be the
+same. In the conjugated equation \eqref{eq:R4} at degree $n+2$ the
+change is $(b-a)S$, whence $b=a$. The terms of bracket length two
+in the logarithmic twist, left side minus right, change in degree
+$n+2$ by
+\[
+ \tfrac12[a(A+B),(A+B)/2]-\tfrac12[A,a(A+B)]
+   =-aR/2 .
+\]
+Terms of length at least three contribute only later. Changes to the
+linear terms contribute no $C,H$ components. Thus the central part
+$-a(yC-xH)/2$ must vanish, a contradiction. At degree $m-1$ in the
+scalar series, only equality of the two changes to $X,Y$ can still
+be detected, giving precisely the stated freedom.
+\end{proof}
+
+This explains the degree offset in the loop of \cite{results}.
+The accompanying ordered multiplication check through degree seven
+finds both identities for the balanced solution. For the elementary
+choice $K=0$, it finds the first discrepancy in the twist at degree
+three while \eqref{eq:R4} still holds.
+
+\newpage
+\section{Comparison and scope}
+
+The example accompanying \cite{bounty} addresses the first scalar
+equation alone. Its scratch calculation on page~6 substitutes balance
+into the second one. The program \cite{results} reports both arrow
+checks through total degree seven in \texttt{In[18]} and stops during
+degree eight. The matrix computation in \cite{analytic} and the
+degree-ten data in \cite{bounty} motivate distinct questions. The
+free parameter in Theorem~\ref{thm:family} and the abelian comparison
+in Theorem~\ref{thm:arrow} locate the difference.
+
+Bar-Natan later gave an exact vertex in the coordinates of the
+$\beta$-calculus \cite{beta}. Those notes use four matrix entries
+and a scalar weight, with further vertex and cap conditions. We do
+not assert a new solution in those coordinates or identify their
+logarithm with the two-arrow ansatz. Bar-Natan and Dancso study a
+broader twist equation and its relation to the Kashiwara--Vergne
+problem \cite[\S4 and equation~(17)]{wko}. Our conclusions concern
+the displayed scalar problem and the specified restricted logarithm.
+They do not imply a universal solution, a uniqueness assertion for
+general vertices, or an evaluation of a cap.
+
+\begin{thebibliography}{99}
+\bibitem{bounty} D.~Bar-Natan,
+\href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/Projects/w-Computations/nb/FiftyDollarsBounty.pdf}{\emph{FiftyDollarsBounty}},
+Academic Pensieve, August 23 and 25, 2011.
+\bibitem{program} D.~Bar-Natan,
+\href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/Projects/w-Computations/AlexanderBlobs-Program.m}{\emph{AlexanderBlobs-Program.m}},
+Academic Pensieve, w-Computations, especially
+\texttt{ArrowRules}, \texttt{R4Eqn} and \texttt{TwistEqn}.
+\bibitem{results} D.~Bar-Natan,
+\href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/Projects/w-Computations/nb/AlexanderBlobs-Results.pdf}{\emph{AlexanderBlobs-Results}},
+Academic Pensieve, w-Computations, pp.~1--5 and subsequent output of
+\texttt{In[18]}.
+\bibitem{analytic} D.~Bar-Natan,
+\href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/Projects/w-Computations/nb/AlexanderBlobs-AnalyticResults.pdf}{\emph{AlexanderBlobs-AnalyticResults}},
+Academic Pensieve, w-Computations, pp.~1--3.
+\bibitem{beta} D.~Bar-Natan,
+\href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/index.html}{\emph{Academic Pensieve, May 2012, beta5.1}},
+especially \href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/nb/betaExact.pdf}{\emph{betaExact}} and
+\href{https://katlas.math.toronto.edu/drorbn/AcademicPensieve/2012-05/beta5.1/nb/PrintingTheExact.pdf}{\emph{PrintingTheExact}}.
+\bibitem{wko} D.~Bar-Natan and Z.~Dancso,
+\emph{Finite type invariants of w-knotted objects II: Tangles, foams
+and the Kashiwara--Vergne problem},
+\href{https://arxiv.org/abs/1405.1955v5}{arXiv:1405.1955v5},
+revised with corrigendum, 2024.
+\bibitem{kurlin} V.~Kurlin,
+\href{https://www.heldermann-verlag.de/jlt/jlt17/kurla2e.pdf}{\emph{The Baker--Campbell--Hausdorff formula in the free metabelian
+Lie algebra}}, J.~Lie Theory \textbf{17} (2007), 525--538.
+\end{thebibliography}
+\end{document}

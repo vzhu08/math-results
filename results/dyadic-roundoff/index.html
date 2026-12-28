@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp first-order error growth for recursive matrix multiplication · Vincent Zhu</title>
+<meta name="description" content="A sharp first-order exponent of about 1.412603 for the fixed 48-product recursion under independent perturbations.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/dyadic-roundoff/">
+<meta property="og:title" content="Sharp first-order error growth for recursive matrix multiplication · Vincent Zhu">
+<meta property="og:description" content="A sharp first-order exponent of about 1.412603 for the fixed 48-product recursion under independent perturbations.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/dyadic-roundoff/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Analysis and quadrature · Research project</div><h1 id="sharp-first-order-error-growth-for-recursive-matrix-multiplication">Sharp first-order error growth for recursive matrix multiplication</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>A sharp first-order exponent of about 1.412603 for the fixed 48-product recursion under independent perturbations.</p>
+    <dl><dt>Evidence</dt><dd>Written and partial Lean · <a href="/math-results/results/dyadic-roundoff/paper.pdf">Paper</a> · <a href="/math-results/results/dyadic-roundoff/lean/">Lean</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#sharp-first-order-error-growth-for-recursive-matrix-multiplication">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/dyadic-roundoff/paper/">Sharp first-order error growth for recursive matrix multiplication</a><div class="sources">
+  <a href="/math-results/results/dyadic-roundoff/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/dyadic-roundoff/paper.tex">LaTeX</a><a href="/math-results/papers/dyadic-roundoff/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · Research direction · Version 1 · 27 December 2026</p>
+<p><a href="/math-results/results/dyadic-roundoff/paper.pdf">Paper (PDF)</a> · <a href="/math-results/results/dyadic-roundoff/paper.tex">LaTeX source</a> · <a href="/math-results/prior-work/#sharp-first-order-error-growth-for-recursive-matrix-multiplication">Prior work</a></p>
+<h2 id="result">Result</h2>
+<p>For the fixed 48-product recursion of <a href="https://arxiv.org/abs/2603.18699v3">Dumas, Pernet and Sedoglavic</a>, take real inputs normalized in Frobenius norm. The paper studies maximum-entry error when every scalar operation may be independently perturbed by a relative factor of magnitude at most (u). The worst first-order coefficient has sharp growth exponent (\log_{16}\rho\approx1.412603) in the matrix dimension, with (\rho) about (50.227682).</p>
+<h2 id="scope">Scope</h2>
+<p>The bound treats stationary recursion to scalar leaves, fixed linear circuits and separate recursive children. Ordinary deterministic rounding inherits the upper bound at each fixed depth. The matching lower bound uses independently selected perturbations. The paper makes no depth-uniform claim on the higher-order remainder.</p>
+<h2 id="verification">Verification</h2>
+<p>The pinned Lean Comparator verifies the conditional recursion, given the one-level Hilbert-space estimate, a scalar equality witness, and the specified base case and recurrence. The numerical DPS certificate, gate-error derivation and first-order exponent remain written. See the <a href="/math-results/results/dyadic-roundoff/lean/">checked declaration</a>. A <a href="/math-results/results/dyadic-roundoff/weighted/">second checked declaration</a> derives the one-level Hilbert estimate from weighted scalar quadratic bounds and proves the conditional all-depth bound and leaf-only equality.</p>
+<p>The <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/dyadic-roundoff/certificate.py">exact certificate</a> checks 4,096 coefficient identities and all 16 one-level output bounds from the <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/dyadic-roundoff/dps.txt">coefficient data</a>. The <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/dyadic-roundoff/benchmark.py">benchmark</a> checks selected rational witnesses and a dyadic denominator example. Vincent Zhu directed the research. OpenAI Codex developed the arguments, implemented the checks, drafted the manuscript and formalized the conditional recursion. A separate Codex session reviewed the written argument.</p>
+</article>
+    
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+Sharp+first-order+error+growth+for+recursive+matrix+multiplication&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23%2Fresults%2Fdyadic-roundoff%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-dyadic-roundoff.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-dyadic-roundoff,
+  author = {Zhu, Vincent},
+  title = {{Sharp first-order error growth for recursive matrix multiplication}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-27, revision 0b5ef32f7f9e},
+  url = {https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/dyadic-roundoff/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/dyadic-roundoff/README.md">revision 0b5ef32f7f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#result">Result</a><a href="#scope">Scope</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/dyadic-roundoff/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 27 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23">0b5ef32f7f</a></div>
+</footer></body></html>

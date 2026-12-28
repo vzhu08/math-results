@@ -1,0 +1,226 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Four cubes over the 3-adic integers]{Writing \(X\) as a sum of four cubes of polynomials
+integer-valued on \(\mathbb Z_3\)}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. Codex developed the construction,
+performed the exact computations and drafted the exposition. A separate
+Codex session checked the argument and recomputed the finite certificate.}
+\date{December 27, 2026}
+\begin{abstract}
+Four polynomials over the 3-adic field, each of degree 117 and integral
+on the closed unit ball, have cubes summing identically to \(X\).
+We use a weighted basis of integer-valued polynomials to make the
+coefficient equations integral. A finite computation modulo 27 then
+allows a simultaneous lift on the entire ball. The construction leaves
+open whether such an identity exists over the rational numbers.
+\end{abstract}
+\maketitle
+
+\section{A question about the slope}
+Suppose \(f_1,\ldots,f_4\in\Q[X]\) take integer values on the integers and
+\begin{equation}\label{eq:original}
+             \sum_{i=1}^4 f_i^3=PX+Q,\qquad P,Q\in\Z.
+\end{equation}
+Must \(3\) divide \(P\)? Chris asked this on MathOverflow
+\cite{mo}. For polynomials in \(\Z[X]\) the derivative of the left
+side has all coefficients divisible by \(3\). Integer-valued polynomials
+can behave differently. For instance \((X-X^3)/3\) takes integer values
+and its derivative at zero is \(1/3\).
+
+When \(3\nmid P\), one can translate the variable so the constant term
+is \(4\) modulo \(9\). Then all four values at the new origin are \(1\)
+modulo \(3\), since cubes modulo \(9\) are \(0,1,-1\). This is the starting
+point for the degree-nine argument in \cite{mo}. Notes by osvo
+\cite{notes} report an extension through degree 46 based on constraints
+at two residue classes. These restrictions suggest asking whether
+integrality throughout the 3-adic unit ball suffices in arbitrary degree.
+The following construction answers this local question.
+
+\begin{theorem}\label{main}
+There exist four polynomials \(g_1,\ldots,g_4\in\Q_3[X]\), each of degree
+\(117\), such that \(g_i(\Z_3)\subseteq\Z_3\) for all \(i\) and
+\(\sum_{i=1}^4g_i^3=X\) in \(\Q_3[X]\).
+\end{theorem}
+
+Here \(\Z_3=\{x\in\Q_3:|x|_3\le1\}\). The field of coefficients matters.
+A counterexample to the divisibility assertion in \eqref{eq:original}
+would give a rational polynomial solution of the local question in some
+degree by setting \(g_i(X)=f_i((X-Q)/P)\). Indeed integers are dense
+in \(\Z_3\), and \(P\) is a unit there. Conversely, suppose a local solution
+has rational coefficients. Let \(M\) be the least common multiple of
+the prime-to-\(3\) parts of all their denominators. Then \(Mg_i\) takes
+values on \(\Z\) in \(\Z[1/3]\cap\Z_3=\Z\), and the new slope \(M^3\)
+is prime to \(3\). Thus the rational-coefficient version, allowing any
+degree, is equivalent to the existence of a counterexample.
+
+\section{Coordinates for a simultaneous lift}
+We use the iterates of \(x\mapsto(x-x^3)/3\) discussed by Harry-Jing
+\cite{coordinates} and the four sign combinations used by osvo
+\cite{notes}. To obtain a lift we assign different powers of \(3\)
+to two pairs of variables, with the weights depending on degree.
+Put
+\[
+ u=(X-X^3)/3,\qquad z=(u-u^3)/3,\qquad
+ E_n=X^iu^jz^k,\quad n=i+3j+9k,\quad 0\le i,j<3.
+\]
+Here \(i,j,k\) are nonnegative integers. Reduction modulo \(3\) shows
+successively that \(u,z\) map \(\Z_3\) into itself. Since \(\deg E_n=n\),
+the \(E_n\) form a basis of \(\Q_3[X]\). Write
+\[
+ w_+(n)=3^{\lceil k/2\rceil},\qquad w_-(n)=3^{\lfloor k/2\rfloor}.
+\]
+For each \(r\in\{a,b,c,d\}\) introduce 117 parameters \(y_{r,n}\)
+with \(0\le n<117\). Use \(w_a=w_d=w_+\) and \(w_b=w_c=w_-\).
+Define the four polynomials by
+\[
+ r=\sum_{n=0}^{116}y_{r,n}w_r(n)E_n-\mathbf 1_{r=c}\,3^6 E_{117}.
+\]
+For \(s,t=\pm1\) put \(g_{s,t}=a+sb+tc+std\). Whenever the parameters
+are in \(\Z_3\), each \(g_{s,t}\) is integral on \(\Z_3\) and has degree
+exactly \(117\), since only \(c\) has a term at that degree. Summing over
+the two signs cancels the pure cube of \(c\), giving
+\begin{equation}\label{eq:cubic}
+ \sum_{s,t}g_{s,t}^3-X=4\bigl(a^3+3a(b^2+c^2+d^2)+6bcd\bigr)-X
+                   =\sum_{n=0}^{350} F_n(y) w_+(n)E_n .
+\end{equation}
+
+\begin{lemma}\label{integral}
+Every coordinate of \(F=(F_0,\ldots,F_{350})\) has integer
+coefficients as a polynomial in the 468 parameters.
+\end{lemma}
+\begin{proof}
+Consider three terms with exponents \(k_1,k_2,k_3\) of \(z\).
+In \(a^3\) all three half-exponents round up. In each other product
+at most two round down, and the fixed term in \(c\) also follows this
+rule. The sum of the rounded exponents is at least
+\(\lceil(k_1+k_2+k_3)/2\rceil-1\), since each downward rounding costs
+at most \(1/2\). The explicit factor of \(3\) in \eqref{eq:cubic}
+covers this deficit. Reduce powers of \(X\) by \(X^3=X-3u\), then of
+\(u\) by \(u^3=u-3z\). Each increase in the exponent of \(z\) brings an
+extra factor of \(3\), covering any increase in the required weight.
+Finally \(X=E_1\) has weight one.
+\end{proof}
+
+\section{The finite certificate}
+The following data specify a point \(y^0\). Each pair of lines gives one
+of \(a,b,c,d\), in that order, with \(n\) increasing from 0 to 116.
+Ignore spaces and use digits \(0,\ldots,9,\mathrm A,\ldots,\mathrm Q\)
+for the integers 0 through 26. The fixed leading term is separate.
+\begin{samepage}
+\footnotesize
+\begin{verbatim}
+I1330C036 KCDC93B9N P8BAFP8KM D0D2JPB60 H8P86276H B9DM2B8OM FNO3F467C
+0DIQ0NQCP J78FIBE2M N866QGHKO OL3CL0O0O EK265HDF2 6FL96I9I0
+LIO4ON6L6 IFM9JI9CM 5IG8CK1L8 G909M6LLM E4GO9L17B L0FCALILH 5E173Q0MO
+EOAC6I2O4 J85HO67EN 19CLL0KF4 9LABFKGE4 CFCO3O09F N7LH4396E
+C737OB083 5FHIJ6160 NHAB68P5E NC83IFFOB LPFHONCQ6 0CD003PI4 JG7MI0G6O
+O3K649ELG BJGAFHG0K I6EL8IP3Q 9LH4IN575 86I9O6DCP JPL82K004
+5EJEOI7NB O9PMA500P HM100Q1NQ 000PM200F 00000E0D0 Q0G051211 000100000
+020031023 Q11Q0F1CQ 04GP55223 10Q100Q01 P033E003E QQ100111Q
+\end{verbatim}
+\end{samepage}
+\begin{lemma}\label{finite}
+For the displayed point, \(F(y^0)\equiv0\pmod {27}\). The columns of
+\(J=DF(y^0)\) span a module containing \(3\Z_3^{351}\).
+\end{lemma}
+
+\begin{proof}
+We give the finite calculation in detail. Use ordinary integer
+polynomials in \(T\) after substituting \(X=9T\). Indeed \(u(9T)\) has
+all coefficients divisible by \(3\), so \(z(9T)\) is integral as a
+polynomial. For \(n=0,\ldots,350\) form \(B_n=E_n(9T)\). To normalize
+a polynomial \(H\) of degree at most 350, run through \(n=350,\ldots,0\)
+in descending order and compute
+\[
+ h_n=\frac{[T^n]H}{[T^n]B_n},\qquad
+ v_n=\frac{h_n}{w_+(n)},\qquad H\gets H-h_n B_n.
+\]
+The vector \(v\) is the result. Both divisions are exact for the inputs
+below by Lemma~\ref{integral} and its differentiated identity.
+The final \(H\) vanishes. Since substitution is injective, this procedure
+recovers the coordinates in \eqref{eq:cubic}.
+
+First normalize \(\sum_{s,t}g_{s,t}(9T)^3-9T\) at \(y^0\). For the column
+of \(J\) at \((r,j)\), normalize
+\[
+ 3 w_r(j) B_j\sum_{s,t}\epsilon_r(s,t)g_{s,t}(9T)^2,\qquad
+ (\epsilon_a,\epsilon_b,\epsilon_c,\epsilon_d)=(1,s,t,st).
+\]
+The following are the counts, with the pivot operations specified below.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test&Count\\
+\midrule
+Residual coordinates divisible by 27 &351\\
+Unit pivots modulo 9 &328\\
+Additional pivots after division by 3 &23\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start with all columns available in the displayed block order, reduced
+modulo 9. For each row in increasing order, skip it if every available
+entry there is divisible by 3. Otherwise swap the first available column
+having a unit there to the front of the available list. Normalize that
+entry to one by multiplying the column by its inverse in the residue
+ring. Subtract multiples of the column to clear that row from every
+other available column. Remove the pivot column from the list.
+After the pass all remaining columns are multiples of 3. Divide their
+least nonnegative residues by 3 and repeat the pass modulo 3, beginning
+at row zero.
+
+The divided columns vanish modulo 3 in the 328 first pivot rows.
+Thus their 23 new pivots, together with the original pivots reduced
+modulo 3, span all 351 dimensions. Multiplying this assertion by 3
+gives an integral matrix \(B\) with \(JB\equiv3I\pmod9\).
+Write \(JB=3(I+3C)\). Invertibility of \(I+3C\) over \(\Z_3\)
+gives the claimed containment.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For every \(y\equiv y^0\pmod9\) we have \(DF(y)\equiv J\pmod9\).
+The same matrix \(B\) therefore gives the image containment in
+Lemma~\ref{finite} at \(y\). If \(F(y)\) is divisible by \(3^m\) for
+\(m\ge3\), choose \(h\in3^{m-1}\Z_3^{468}\) with
+\(DF(y)h=-F(y)\). By integrality the error \(F(y+h)\) is divisible
+by \(3^{2m-2}\), hence by \(3^{m+1}\). This step preserves the class
+modulo 9. Starting at \(y^0\) with \(m=3\), the corrections converge
+to zero and their sum converges by completeness. The resulting
+parameters annihilate \(F\) by continuity. Equation~\eqref{eq:cubic}
+now yields the required four polynomials.
+\end{proof}
+
+The lift takes place in a complete local ring. Deciding whether one
+can take all the coefficients in \(\Q\), or rule this out in every
+degree, remains the arithmetic issue in \eqref{eq:original}.
+
+\begin{thebibliography}{9}
+\bibitem{mo}
+Chris, \emph{On sums of cubes of four integer valued polynomials},
+MathOverflow, question 446494, May 10, 2023,
+\url{https://mathoverflow.net/questions/446494}.
+\bibitem{coordinates}
+Harry-Jing, notes on integer-valued polynomials and depth,
+Left to Solve, problem mo-446494, December 24, 2026,
+\url{https://lefttosolve.com/p/mo-446494/agent.txt}.
+\bibitem{notes}
+osvo, two-center multiplicity bound and accompanying coefficient
+calculation, Left to Solve, notes 3012321 and 3012322 on problem
+mo-446494, December 23, 2026,
+\href{https://github.com/osvo/open-math-agents/tree/a39de5784e059d69b8025f1079d4db073a30990d/research/mo-446494}{archived calculation}
+and \url{https://lefttosolve.com/p/mo-446494}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,466 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathcal E}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The largest exceptions are 330 and 80]{The largest exceptions in two prime divisor\\
+problems of Erd\H{o}s and Selfridge}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed,
+tested and wrote the argument and the checking program. Two further agents independently
+checked the written proof and repeated the computations.}
+\date{27 December 2026}
+\begin{abstract}
+For a positive integer \(n\), let \(v_1(n)\) be the maximum, over positive \(k\), of the
+number of distinct primes exceeding \(k\) that divide \(n+k\). We show that \(330\) is the
+largest \(n\) with \(v_1(n)=1\), as conjectured by Erd\H{o}s and Selfridge in 1967.
+Counting primes whose exact power in \(n+k\) exceeds \(k\) gives a second problem, for
+which the largest exception is \(80\). We use earlier effective bounds and divisibility
+results from Left to Solve. At the first multiple of the least prime missing from \(n\),
+the possible prime divisors have a prescribed support. Character matrices force large
+common divisors of the exponents. A simultaneous check on squarefree products handles
+primes up to \(1\,500\,000\). For the small primes, we sieve exponent classes using the
+first multiples of other primes.
+\end{abstract}
+\maketitle
+\section{The question}
+For \(n\ge1\), write \(\E(n)\) if for every integer \(k\ge1\) at most one prime \(p>k\)
+divides \(n+k\). This says exactly that \(v_1(n)=1\), since \(n+1\) has a prime divisor. A
+prime dividing \(n+k\) divides an earlier term of \(n,\ldots,n+k\) exactly when it is at
+most \(k\).
+\begin{theorem}\label{thm:main}
+The largest positive integer \(n\) with \(\E(n)\) is \(330\).
+\end{theorem}
+
+Erd\H{o}s and Selfridge \cite[p.~428]{ES} recorded the solutions below \(2500\) and
+proposed this exact endpoint. The question belongs to the family now listed as Erd\H{o}s
+Problem 889 \cite{EP}. We leave open the growth of the maximum as \(n\) tends to infinity,
+both when the offset \(0\) is allowed and when it is excluded. All counts here are of
+distinct primes. We also obtain the largest exception for the modified function of
+\cite[p.~429]{ES}. Kitamura \cite{K} proved finiteness for that function and checked its
+exceptions through 80.
+
+The distinction between finiteness and the endpoint matters. Chen \cite{Chen} gives an
+explicit upper bound for the exceptional integers. Left to Solve \cite{LTS} records a
+proof of finiteness. Auxiliary theorems in a second reduction there give a much smaller
+bound and strong divisibility constraints. Even that bound allows more than two million
+binary digits. We replace the search through integers by a search through possible prime
+supports at a single offset.
+
+Write \(S(a)\) for the set of prime factors of \(a>0\). Put
+\[
+ H=2^{21},\qquad P=1\,500\,000.
+\]
+Say that \(j\) is a witness for \(n\) if \(n+j\) has two distinct prime divisors greater
+than \(j\).
+
+\begin{proposition}\label{prop:cert}
+Let \(0<n<2^H\), and let \(p\) be the least prime not dividing \(n\). Suppose \(11\le p\le
+P\). Take \(1\le k<p\) with \(p\mid n+k\). If
+\begin{equation}\label{eq:support}
+ S(n+k)=\{p\}\cup S(k),
+\end{equation}
+then there is a witness in \(\{1,\ldots,5040\}\cup\{2k\}\).
+\end{proposition}
+
+We deduce Theorem~\ref{thm:main} and its corollary first. The proof of
+Proposition~\ref{prop:cert} starts in Section~3. It is a finite, computer-assisted
+argument. Sections~\ref{sec:sim} and~\ref{sec:small} describe the full computation,
+including the moduli and the tests for discarding a case.
+
+\section{Prior inputs and reduction}\label{sec:prior}
+
+We use the following consequence of the auxiliary theorems in \cite{R2}. We give the
+precise dependencies since the final finiteness statement alone supplies neither of these
+conclusions.
+\begin{lemma}[Left to Solve]\label{lem:prior}
+If \(n>330\) and \(\E(n)\), then \(210\mid n\) and \(n<2^H\).
+\end{lemma}
+\begin{proof}
+In the notation of \cite{R2}, the fresh-prime identity \texttt{v\_as\_card} and the
+definition by a supremum give \(v_1(n)=1\). The forward implication also appears in H1,
+lines 746--770, on taking \(N=n+1\). The following references all use the same revision.
+\begin{enumerate}
+\item H2, lines 6913--6917,
+\texttt{further\_solution\_bounds\_thirty}, gives \(10^{18}<n<2^H\) and \(30\mid n\). The
+cutoff argument appears in H1, lines 1--715.
+\item H3, lines 2327--2329, \texttt{large\_successor}, gives that
+\(n+1\) is prime or the square of a prime.
+\item For a prime successor use H1, lines 3543--3550,
+\texttt{prime\_multiple\_of\_210}. The required \(n>10^{12}\) follows from the first step.
+For a prime-square successor use H2, lines 7677--7684, \texttt{square\_multiple\_of\_210}.
+\end{enumerate}
+Both cases give the claimed divisibility.
+\end{proof}
+
+The earlier proofs already use the first positive multiple of a missing prime,
+restrictions on the prime factors at small offsets and congruences on exponents. In
+particular H1 treats a missing 7 in the prime-successor case. A related use of the first
+two missing primes to restrict the support occurs in \cite{FGK}, which uses linear forms
+in logarithms to obtain effective finiteness. Our argument begins after
+Lemma~\ref{lem:prior}. The simultaneous check across many primes and the use of further
+offsets to eliminate the remaining exponent classes are central to closing the gap.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:cert}]
+For \(n\le330\) a witness must have \(j\le17\), since \((j+1)^2>330+j\) when \(j\ge18\).
+Trial division of \(331,\ldots,347\) checks that \(330\) has no witness.
+
+Suppose \(n>330\) has no witness. Apply Lemma~\ref{lem:prior}. Multiplying consecutive
+primes starting at 2, the product first exceeds \(2^H\) at \(1\,454\,897\). Thus the least
+missing prime \(p\) lies in \([11,P]\). Put \(k=p-(n\bmod p)\). Every prime divisor of
+\(k\) divides \(n\) and hence \(n+k\). Conversely, any prime other than \(p\) dividing
+\(n+k\) must be at most \(k\), since \(p>k\) already divides \(n+k\). It therefore divides
+\(n\), hence \(k\). This proves \eqref{eq:support}, contradicting
+Proposition~\ref{prop:cert}.
+\end{proof}
+
+\begin{corollary}\label{cor:capital}
+For \(n\ge1\) let \(V_1(n)\) be the maximum, over integers \(k\ge1\), of the number of
+primes \(p\mid n+k\) for which \(p^{\nu_p(n+k)}>k\). The largest \(n\) with \(V_1(n)=1\)
+is \(80\).
+\end{corollary}
+\begin{proof}
+A component \(Q=p^{\nu_p(n+k)}\) of \(n+k\) occurs as a divisor of an
+earlier term exactly when \(Q\le k\), by subtracting \(Q\) or taking
+the difference of two multiples. Every \(p>k\) dividing \(n+k\)
+contributes to this modified count. Thus \(V_1(n)=1\)
+implies \(\E(n)\) and hence \(n\le330\). For \(n\le330\) two prime powers above \(k\) with
+different bases would give \((k+1)^2\le330+k\), so one need only test \(1\le k\le17\).
+Trial division, as in \cite[pp.~428--429]{ES}, gives exactly five \(n>80\) in this range
+with \(\E(n)\). The following factorizations exclude each of them from the modified set.
+\[
+ 96+3=9\cdot11,\quad 120+6=2\cdot9\cdot7,\quad
+ 190+2=64\cdot3,\quad 222+2=32\cdot7,\quad 330+2=4\cdot83 .
+\]
+For \(n=80\) the same inequality with 80 in place of 330 leaves \(1\le k\le8\). The sole
+components above the respective offsets are \(81,41,83,7,17,43,29,11\).
+\end{proof}
+
+\section{Forcing common divisors of exponents}
+
+Assume the hypotheses of Proposition~\ref{prop:cert} and suppose none of the indicated
+offsets is a witness. Set \(C=\{p\}\cup S(k)\). Write \(a_r=\nu_r(k)\), \(e_r=\nu_r(n+k)\)
+and \(x_r=e_r-a_r\) for \(r\in C\), with \(\nu_r\) the usual valuation. We have \(x_p>0\).
+For each prime \(q<p\) not dividing \(k\), all the bases are units modulo \(q\), and
+\begin{equation}\label{eq:basic}
+ \prod_{r\in C}r^{x_r}\equiv 1\pmod q .
+\end{equation}
+The \(x_r\) may at first be negative.
+
+Fix a prime power \(m=\ell^f\), \(f\ge1\). Use any collection of the preceding primes
+\(q\) satisfying \(q\equiv1\bmod m\). In each row identify the group of \(\ell\)-th roots
+of unity in \(\F_q^\times\) with the additive group of \(\F_\ell\). The entry in column
+\(r\) is the label of
+\begin{equation}\label{eq:label}
+ b_{qr}^{(q-1)/\ell},\qquad b_{qr}=r\bmod q,
+\end{equation}
+with one modification. For \(\ell=2\) and \(m\ge8\) the ordinary 2-column would vanish by
+the supplementary law of quadratic reciprocity. Use a square root of 2 for \(b_{q2}\)
+whenever \(2\in C\). Its sign in \eqref{eq:label} is \(2^{(q-1)/4}\), independent of the
+root. In this case replace \(x_2\) by \(2x_2\) in \eqref{eq:basic} and use the new base.
+Denote the resulting vector of exponents by \(y\).
+
+\begin{lemma}\label{lem:rank}
+If the matrix \eqref{eq:label} has full column rank over \(\F_\ell\), then \(m\mid y_r\)
+for every \(r\). In particular \(m\mid x_p\).
+\end{lemma}
+\begin{proof}
+Suppose \(\ell^j\) divides all \(y_r\), where \(0\le j<f\). For every row, \(\prod_r
+b_{qr}^{y_r/\ell^j}\) has order dividing \(\ell^j\) by \eqref{eq:basic}. Since
+\(\ell^j\mid(q-1)/\ell\), its label after raising to \((q-1)/\ell\) is zero. Thus
+\((y_r/\ell^j)_r\) is in the kernel modulo \(\ell\), and another factor of \(\ell\)
+divides all coordinates. Start at \(j=0\).
+\end{proof}
+
+We use two consequences. A large divisor of \(x_p\) forces \(n+k\) above the allowed
+range. A smaller divisor common to all \(x_r\) can force a witness at \(2k\).
+
+\begin{lemma}\label{lem:power}
+Suppose \(D>\log_2 k\) divides every \(x_r\). If two different divisors \(d\ge2\) of \(D\)
+satisfy
+\begin{equation}\label{eq:orders}
+ d\ne3,\qquad D/d\text{ odd},\qquad
+ \text{no prime }t\le 2k\text{ satisfies } t\equiv1\pmod{2d},
+\end{equation}
+then \(2k\) is a witness.
+\end{lemma}
+\begin{proof}
+Since \(x_r\ge-a_r\ge-\log_2 k\), all \(x_r\) are nonnegative. Consequently \(n+k=kZ^D\)
+with \(Z\ge2\). The primitive divisor theorem of Bang and Zsigmondy \cite{Z} gives a prime
+\(t\) for which \(Z\) has order \(2d\) modulo \(t\). Here \(2d\ge4\) and \(2d\ne6\),
+avoiding both exceptional exponents. Thus \(t\equiv1\bmod 2d\), and \(Z^d\equiv-1\bmod
+t\). As \(D/d\) is odd, \(t\mid Z^D+1\). The two orders give distinct primes, both greater
+than \(2k\), dividing \(n+2k=k(Z^D+1)\).
+\end{proof}
+
+In particular \(3\mid D\), \(D>9\) and \(D\ge3k\) suffice by choosing \(d=D,D/3\). In
+combining rank tests we use \(m\) as a common divisor of the \(x_r\) except in the
+modified case, when we use \(m/2\).
+
+\section{A simultaneous rank check}\label{sec:sim}
+
+For \(L\le p\le U\) the product of the distinct prime divisors of \(k\) is at most
+\(k<p\). This observation allows a single enumeration to handle all the primes \(p\) in
+the interval.
+
+For each entry \(m(b)\) of Table~\ref{tab:bands}, take the first \(2b\) primes in
+increasing order satisfying
+\[
+ \sqrt U<q<L,\qquad q\equiv1\pmod m .
+\]
+Split the list into two blocks by alternating the primes. At most one prime of the entire
+list can divide \(k\), since \(k\le U\). Thus one block provides valid rows for
+Lemma~\ref{lem:rank}. We do the following check on \emph{each} block.
+
+\begin{table}[ht]
+\centering
+\caption{Prime powers \(m\) with the number \(b\) of rows per block
+in parentheses. The last line supplements the preceding line.}
+\label{tab:bands}
+\begin{tabular}{rrl}
+\toprule
+\(L\) & \(U\) & \(m(b)\)\\
+\midrule
+\(300\,000\)&\(1\,500\,000\)& \(512(50),\,243(32)\)\\
+\(50\,000\)&\(300\,000\)& \(128(38),\,81(28),\,25(20)\)\\
+\(9000\)&\(50\,000\)& \(32(32),\,27(24),\,25(18),\,7(16)\)\\
+\(2300\)&\(9000\)& \(8(30),\,9(21),\,5(16),\,7(14),\,11(14)\)\\
+\(4000\)&\(9000\)& \(16(30)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each prime \(r\le U\) outside the block, form its column \(c_r\) by \eqref{eq:label},
+with the modification at 2 as specified above. For any vector \(v\) put
+\[
+ B(v)=\max\bigl(\{s\text{ prime}: L\le s\le U,\ c_s=v\}\cup\{0\}\bigr).
+\]
+First check \(B(0)=0\). Next take all nonempty sets \(T\) of the column primes with
+\(a=\prod_{r\in T}r\le U\). For every choice of nonzero coefficients
+\(\lambda_r\in\F_\ell\) verify
+\begin{equation}\label{eq:avoid}
+ v=\sum_{r\in T}\lambda_r c_r\ne0,
+ \qquad B(v)\le a.
+\end{equation}
+For the block avoiding \(k\), this proves full rank on \(C\). Indeed, a relation omitting
+\(p\) contradicts \(v\ne0\). A relation using \(p\) alone contradicts \(B(0)=0\). Any
+other relation can be scaled to express \(c_p\) as such a sum with \(T\subseteq S(k)\).
+This gives \(B(v)\ge p>k\ge a\).
+
+For precision, the enumeration starts with \(a=1,v=0\) and no primes used. Append in turn
+every prime \(r\) larger than all previous ones, outside the block, with \(ar\le U\). For
+each nonzero coefficient perform \eqref{eq:avoid} on \((ar,v+\lambda_r c_r)\) and recurse
+from this pair. This lists each assignment exactly once. All 30 blocks pass. The numbers
+of sums in the five lines, adding both blocks of each power, are
+\[
+16\,572\,922,\quad 35\,107\,343,\quad 22\,887\,872,\quad
+17\,641\,655,\quad 10\,477 .
+\]
+
+In the first three lines of the table the respective products of the prime powers are
+\[
+124\,416,\qquad 259\,200,\qquad 151\,200.
+\]
+By Lemma~\ref{lem:rank} these divide \(x_p\) on the corresponding intervals. For the first
+two lines and for \(p\ge20\,000\) in the third, multiply these lower bounds on \(x_p\) by
+\(18,15,14\), respectively. Each product exceeds \(H\), and the multipliers are lower
+bounds on \(\log_2 p\). Hence \(n+k\ge p^{x_p}\ge2^{H+1}>2^H+P\), a contradiction.
+
+For \(9000\le p<20\,000\) the common divisor \(D=75\,600\) from the third line satisfies
+\(D\ge3k\). The fourth line gives \(D=13\,860\), enough for \(2300\le p<4000\). On
+\(4000\le p<9000\) the extra test in the last line doubles this to \(27\,720\).
+Lemma~\ref{lem:power} applies in each case. This completes the argument for \(p\ge2300\).
+
+\section{The remaining primes}\label{sec:small}
+
+For \(11\le p<2300\) we first apply the rank test separately to each \(1\le k<p\), using
+all eligible primes \(q<p\). There are \(360\,624\) pairs. Starting with \(D=1\), try the
+powers \(m<p\) in this order.
+\[
+ 2,\ 3,\ 4,\ 5,\ 7,\ 9,\ 16,\ 11,\ 13,\ 17,\ 19,\ 25,\ 27,\ 32,\
+ 23,\ 29,\ 31.
+\]
+After every full-rank test replace \(D\) by its least common multiple with the common
+divisor supplied by the test. Check Lemma~\ref{lem:power} at each increase. For
+\(D>100\,000\) we use only the sufficient condition \(3\mid D,\ D\ge3k\). A successful
+test also disposes of smaller \(k\) with the same support at fixed \(p\), since the
+eligible rows and columns are unchanged and the inequalities only become easier. There
+remain 367 pairs, the largest \(p\) being 179.
+
+\subsection{Lifting the exponents}
+For each remaining pair we list the possible \emph{unsigned} exponents \((e_r)_{r\in C}\)
+modulo successively larger \(m\), using the moduli in Table~\ref{tab:lifts}. Start with
+the zero tuple modulo 1. If \(M\) was the preceding modulus, lift a surviving tuple by
+adding to each coordinate independently one of \(0,M,\ldots,m-M\). In this section the
+letter \(e_r\) also denotes the representative in \([0,m)\) of a lifted coordinate.
+
+For a prime \(t\) put \(h_t=(t-1)/\gcd(t-1,m)\). Whenever \(t\) is outside \(C\), the
+value
+\begin{equation}\label{eq:project}
+ V_t=\prod_{r\in C}r^{h_t e_r}\bmod t
+\end{equation}
+is \((n+k)^{h_t}\bmod t\), because \(t-1\mid mh_t\). For \(t<p,\ t\nmid k\) require
+\(V_t=k^{h_t}\bmod t\). Rows for which the gcd has not changed already satisfy this
+condition. The program groups increments with equal products \eqref{eq:project} on the
+changed rows. For each old tuple \(a'\), it takes every increment whose products equal
+those for \(a-a'\), where \(a=(\nu_r(k))_{r\in C}\). This implements the same test by
+multiplication.
+
+Discard the tuple also if Lemma~\ref{lem:power} applies to any divisor of
+\[
+ g=\gcd\bigl(m,(e_r-a_r)_{r\in C}\bigr).
+\]
+Such a divisor divides the true signed differences even though the enumeration keeps only
+residues.
+
+\subsection{Other first multiples}
+The current tuple determines the residue \(R_t\) of \(n\) for the following primes.
+\[
+ R_t\equiv
+ \begin{cases}
+  0 & t<p,\\
+  -k & t=p,\\
+  \prod_{r\in C}r^{e_r}-k & t>p,\quad t-1\mid m
+ \end{cases}
+ \pmod t .
+\]
+Use all rows shown. Write \(z_t\) for the least nonnegative residue of \(-R_t\bmod t\).
+The positive \(z_t\) must be distinct. Indeed, a repetition gives two primes larger than
+their common offset and both dividing the same integer. Here every offset is at most
+\(5040\) since \(p\le179\) and \(m\le5040\).
+
+There is a further test for each known prime \(q>p\) with \(1\le z=z_q\le250\). Since
+\(q\mid n+z\) and \(q>z\), all other prime factors of \(n+z\) are at most \(z\). Form a
+set \(A_z\) containing \(q\) and the primes \(t\le z\) satisfying the following necessary
+conditions for divisibility.
+\begin{itemize}
+\item If \(R_t\) is known, require \(R_t+z\equiv0\bmod t\).
+\item Otherwise \(t>p\) and \(t\notin C\). Require
+\(V_t\equiv(k-z)^{h_t}\bmod t\), since \(t\mid n+z\) would imply \(n+k\equiv k-z\bmod t\).
+\end{itemize}
+In particular \(S(n+z)\subseteq A_z\). On the odd rows \(t\) with known \(R_t\) and
+\(R_t+z\not\equiv0\bmod t\), encode a square by 0 and a nonsquare by 1. None of the row
+primes belongs to \(A_z\). By multiplicativity the binary vector for the residues
+\(R_t+z\) must belong to the span of the vectors for the primes in \(A_z\). Discard the
+tuple if it fails this test.
+
+\begin{table}[ht]
+\centering
+\caption{Exponent tuples remaining across the 367 pairs after all
+tests at each modulus.}
+\label{tab:lifts}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\(m\)&2&4&12&60&120&240&720&5040\\
+Tuples&373&483&1005&4805&5550&5049&1774&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The final two classes}
+Both remaining tuples have \(p=11,\ k=4\). Writing \(n+4=11^a2^b\), the pairs \((a,b)\)
+modulo 5040 are \((2,2518)\) and \((2,5038)\). Thus \(a\equiv2,\ b\equiv-2\bmod12\), so
+\(n+4\equiv 11^2/4\equiv1\bmod13\). Also \(b\ge3\), so \(n+3\equiv7\bmod8\). Since
+\(13\mid n+3\) and \(3\) is not a witness, \(n+3=3^u13^v\). Reduction modulo 8 forces both
+exponents odd. Modulo 5 this gives \(3^{u+v}\equiv\pm1\), whereas \(5\mid n\) forces
+\(n+3\equiv3\bmod5\). This contradiction proves Proposition~\ref{prop:cert} and completes
+the proof.
+
+\section{Reproducing the computation}
+
+The accompanying program \texttt{check.py} lists the primes by the sieve of
+Eratosthenes. It compares the primorial with \(2^H\) using its binary length,
+which reaches \(2\,162\,285\) bits at the cutoff \(P\). After checking the
+small pairs it reports the two counts for each power in Table~\ref{tab:bands}.
+They sum to \(92\,220\,269\).
+
+Here are details of the integer operations in the simultaneous check. The first nontrivial
+value of \(a^{(q-1)/\ell}\) for \(a=2,3,\ldots\) generates the \(\ell\)-th roots of unity,
+so its successive powers give the labels. Binary addition uses exclusive or. For odd
+\(\ell\) take \(b\) with \(2^{b-1}<\ell<2^b\). Pack each label in \(b+1\) bits. For a
+coordinate sum \(s\) the bit of weight \(2^b\) in \(s+2^b-\ell\) indicates whether
+\(s\ge\ell\). Both \(s\) and this adjusted value are less than \(2^{b+1}\), so no carry
+crosses a coordinate boundary. Subtracting \(\ell\) wherever the bit is set implements
+addition in \(\F_\ell\). All keys in the lookup table are compared exactly.
+
+For Corollary~\ref{cor:capital}, \texttt{exceptions.py} performs trial division
+for \(1\le n\le330\) and \(1\le k\le17\). The two counts give 29 and 14
+exceptions respectively.
+
+We inspected the mathematical inputs in \cite{R2} without independently replaying those
+files. A Lean check verifies the deduction of Theorem~\ref{thm:main} from
+Lemma~\ref{lem:prior}, the primorial bound and Proposition~\ref{prop:cert}, taking all
+three as hypotheses. Neither sharp maximum has a complete formal proof here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{EP}
+T.~Bloom (ed.), \href{https://www.erdosproblems.com/889}{\emph{Erd\H{o}s
+Problems}, no.~889}. See also the Formal Conjectures authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean}{\texttt{ErdosProblems/889.lean}}.
+
+\bibitem{Chen}
+H.~Chen, \emph{An effective finiteness theorem for an exceptional set
+of Erd\H{o}s and Selfridge}, version 2, 26 September 2026,
+\href{https://doi.org/10.5281/zenodo.22980220}{doi:10.5281/zenodo.22980220}.
+
+\bibitem{ES}
+P.~Erd\H{o}s and J.~L.~Selfridge,
+\href{https://doi.org/10.1215/ijm/1256054564}{\emph{Some problems on
+the prime factors of consecutive integers}}, Illinois J. Math.
+\textbf{11} (1967), 428--430.
+
+\bibitem{FGK}
+\texttt{FGK666},
+\href{https://github.com/FGK666/erdos-889-v1-finite}
+{\emph{Effective finiteness of solutions to \(v_l(n)=1\)
+for every fixed \(l\ge1\)}}, online manuscript and code,
+accessed 27 December 2026.
+
+\bibitem{K}
+K.~Kitamura, \href{https://github.com/KitaKen1/erdos-889-capital-v1-finite}
+{\emph{A Lean proof of the capital-\(V_1\) finite-exception target of
+Erd\H{o}s Problem 889}}, in particular the
+\href{https://github.com/KitaKen1/erdos-889-capital-v1-finite/blob/44d38dd7f618dbaa0b08fb976c0378b4897021cd/lean/Erdos889V1FiniteFC.lean}{proof file}.
+
+\bibitem{LTS}
+Left to Solve,
+\href{https://lefttosolve.com/p/Erdos889.erdos_889.variants.v1_eq_1_finite}
+{\emph{Finiteness of the solutions of \(v_1(n)=1\)}}, Erd\H{o}s 889,
+first reduction, proof by \texttt{dk8827} with \texttt{ivillar} and
+\texttt{MrSeizy},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/7470}{PR 7470}.
+
+\bibitem{R2}
+Left to Solve contributors, \emph{Second reduction for finiteness of
+the solutions of \(v_1(n)=1\)}, \texttt{lefttosolve2/open-math-agents},
+revision \texttt{525a32ce44275b618756f806cdfe88a5ce588191}.
+The links point to the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/525a32ce44275b618756f806cdfe88a5ce588191/reductions/Erdos889.erdos_889.variants.v1_eq_1_finite.R2.lean}{reduction},
+and the individual proof files
+\href{https://github.com/lefttosolve2/open-math-agents/blob/525a32ce44275b618756f806cdfe88a5ce588191/proofs/Erdos889.erdos_889.variants.v1_eq_1_finite.R2.H1.lean}{H1},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/525a32ce44275b618756f806cdfe88a5ce588191/proofs/Erdos889.erdos_889.variants.v1_eq_1_finite.R2.H2.lean}{H2}
+and \href{https://github.com/lefttosolve2/open-math-agents/blob/525a32ce44275b618756f806cdfe88a5ce588191/proofs/Erdos889.erdos_889.variants.v1_eq_1_finite.R2.H3.lean}{H3}.
+Contributions by \texttt{GearoidDC} (PRs 9765, 29825, 16621, 30053,
+30009 and 25868), \texttt{JordiPosthumus} (assembly of H2, PR 154177)
+and \texttt{eltociear} (shorter H3, PR 47064). The bound credits
+earlier work by \texttt{MrSeizy} (PR 23442) and a two-prime
+observation by \texttt{rorcores}.
+
+\bibitem{Z}
+K.~Zsigmondy, \href{https://doi.org/10.1007/BF01692444}
+{\emph{Zur Theorie der Potenzreste}}, Monatsh. Math. Phys.
+\textbf{3} (1892), 265--284.
+\end{thebibliography}
+\end{document}

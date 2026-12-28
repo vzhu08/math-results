@@ -1,0 +1,520 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Delayed congruences and prime cutoffs]{Natural density and first exclusions for delayed
+congruences under prime-tail conditions}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents developed the
+arguments, compared earlier results and prepared the manuscript. Two additional
+Codex agents reviewed the mathematical arguments separately.}
+\date{27 December 2026}
+\begin{abstract}
+For each modulus \(q\) choose one residue class and count its hits only
+from \(q\) onward. Let \(\tau_y\) be the extra Haar measure covered by
+allowing prime factors greater than \(y\) in the moduli. The resulting
+set has natural density if \(\tau_y\) is at most \(\exp(-c(\log y)^2/\log\log y)\) eventually for
+some \(c>1/2\). Under a weaker divergence condition, first exclusions
+have negligible logarithmic mass when the contribution of each modulus
+\(q\) is capped at \(B/q\). We group hits by the smooth part of
+the modulus and control these parts at many prime cutoffs together.
+\end{abstract}
+\maketitle
+
+\section{Two density criteria}
+
+Let \(D\) be a set of positive integers. For \(q\in D\) fix a single
+integer \(0\le a(q)<q\). Our deleted set is
+\[
+ E=\{n\ge1:\ \exists q\in D,\ q\le n,\ n\equiv a(q)\pmod q\}.
+\]
+Thus \(q\) deletes precisely \(a(q)+tq\) for \(t=1,2,\dots\).
+Erd\H os \cite[\S4, p.~167]{erdos} asked whether the complement of
+\(E\) always has logarithmic density, singling out this one-residue
+case. We treat two restricted questions.
+
+Write \(G=\widehat{\Z}=\prod_p\Z_p\) with Haar probability \(\mu\),
+so the prime coordinates are independent and uniform. Put
+\[
+ C_q=a(q)+qG,\quad U=\bigcup_{q\in D} C_q,\quad
+ U_y=\bigcup_{\substack{q\in D\\q\text{ is }y\text{-smooth}}} C_q,\quad
+ \tau_y=\mu(U\setminus U_y).
+\]
+An integer is \(y\)-smooth if all its prime divisors are at most
+\(y\), and \(y\)-rough if all are greater than \(y\). Both conventions
+include \(1\). Each finite union has measure equal to its density
+in a common period. Taking suprema over finite subfamilies gives the
+two measures above. Thus \(\tau_y\) measures the \emph{additional}
+coverage of the omitted classes, ignoring their overlaps with \(U_y\).
+It decreases to zero. All logarithms are natural and we set
+\(\log(1/0)=+\infty\).
+
+\begin{theorem}\label{natural}
+For integers \(k,r\ge2\) put
+\[
+ L_k=\min\{k^2,\log(1/\tau_{\exp k})\},\qquad
+ A_r=\frac{L_r}{r}+\sum_{k=2}^{r-1}\frac{L_k}{k(k+1)}.
+\]
+If \(\liminf_{r\to\infty} A_r(\log r)/r>1\), then \(E\) has natural
+density \(\mu(U)\). In particular it suffices that for some \(c>1/2\) and all sufficiently large \(y\),
+\begin{equation}\label{decay}
+ \tau_y\le\exp\!\left(-c\frac{(\log y)^2}{\log\log y}\right).
+\end{equation}
+\end{theorem}
+
+Indeed, \eqref{decay} gives \(L_k\ge c k^2/\log k\) eventually.
+The endpoint and the sum in \(A_r\) each contribute at least
+\((c-o(1))r/\log r\), using \(\log k\le\log r\) in the sum.
+The survivors have natural density \(1-\mu(U)\) and hence the same logarithmic density by partial summation.
+
+For \(n\in E\) let \(q(n)\) be the least active modulus hitting \(n\).
+Define
+\[
+ H_X=\sum_{1\le n\le X}\frac1n,\qquad
+ W_X(q)=\sum_{\substack{n\in E,\ n\le X\\q(n)=q}}\frac qn .
+\]
+We use the capped statistic of \cite[\S5, (7)]{prime}.
+
+\begin{theorem}\label{capped}
+Put \(y_j=\exp(2^j)\). If
+\begin{equation}\label{div}
+ \sum_{j\ge1}2^{-j}\log(1/\tau_{y_j})=\infty ,
+\end{equation}
+then for every fixed \(B>0\),
+\begin{equation}\label{cap}
+ \lim_{X\to\infty}\frac1{H_X}
+   \sum_{\substack{q\in D\\q\le X}}\frac{\min\{B,W_X(q)\}}{q}=0.
+\end{equation}
+\end{theorem}
+
+For example, \eqref{div} holds if
+\(\tau_y\le\exp(-c\log y/\log\log y)\) eventually with any \(c>0\).
+For hits \(n=a(q)+tq\) with \(t\le K\) the cost in \(W_X(q)\)
+is at most \(H_K\). One interval \(T_q\le t<2T_q\), \(T_q\ge1\),
+costs at most \(2\), even when chosen separately for each \(q\)
+after seeing the hits. Thus \eqref{cap} gives zero logarithmic density
+for fixed such selections and a uniform vanishing bound for selections
+depending on \(X\). The excess \((W_X(q)-B)_+\) can still carry
+substantial mass. A single fixed class already illustrates this. The unrestricted question remains open here.
+
+\subsection*{Relation to earlier work}
+Chojecki \cite[Theorems 3.1 and 3.2]{chojecki} treats summable
+reciprocal moduli and pairwise coprime moduli, and studies the partition
+into first exclusions. The relative form of Rogers's compression
+appears in \cite{plasma,prime}. The note \cite[\S\S1--5]{prime}
+proves \eqref{cap} for finite affine templates and for rules local at
+the primes. We retain its prime split and allow arbitrary residue rules
+subject to conditions on \(\tau_y\). The proof below first controls all
+labels with small smooth part. For Theorem~\ref{natural}, a label missed
+at every useful cutoff must have large smooth parts simultaneously.
+For Theorem~\ref{capped}, it is enough that typical labels return infinitely often to a small smooth part.
+
+\section{A weighted estimate at a prime cutoff}
+
+Write \(U(Q)=\bigcup_{m\in Q}C_m\) for finite \(Q\subset D\).
+
+\begin{lemma}\label{cut}
+Let \(N\) be a finite set of positive integers with one active label
+\(q(n)\in Q\) chosen for each \(n\in N\). It need not be the first.
+Choose for each \(m\in Q\) a divisor \(s(m)\) from a finite set \(S\)
+of positive integers. Let \(w,g\) on \(N\), \(h\) on \(S\), and \(B\)
+be nonnegative. Suppose \(\sum_{n\in N:q(n)=m}w(n)\le B/m\)
+for \(m\in Q\) and, for each \(n\in N\) with \(d=s(q(n))\),
+\begin{equation}\label{cell}
+ \sum_{\substack{m\in Q,\ s(m)=d\\a(m)\equiv n\bmod d}}\frac d m
+ \le h(d)g(n).
+\end{equation}
+Then
+\begin{equation}\label{weight}
+ \left(\sum_{n\in N} w(n)\right)^2
+ \le B\left(\sum_{d\in S}h(d)\right)\sum_{n\in N}w(n)g(n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Group \(n\) by \(d=s(q(n))\) and \(b=n\bmod d\). Write \(W_{db}\)
+and \(V_{db}\) for the sums of \(w\) and \(wg\) in that cell.
+A represented label \(m\) has \(a(m)\equiv b\pmod d\) since
+\(d\mid m\). Summing the budgets over eligible labels and using
+\eqref{cell} gives \(d W_{db}\le B h(d)g(n)\) for every point of the
+cell. Multiply by \(w(n)\) and sum to obtain
+\(d W_{db}^2\le B h(d)V_{db}\), also true for empty cells. With
+\(W_d=\sum_bW_{db}\) and \(V_d=\sum_bV_{db}\), Cauchy's inequality gives
+\[
+ W_d^2\le d\sum_b W_{db}^2\le B h(d)V_d.
+\]
+Sum the square-root bounds over \(d\) and apply Cauchy again.
+Equality holds when \(N=Q=S=\{1\}\) and all weights and costs are one.
+\end{proof}
+
+For a real \(y\ge2\) write \(s_y(m)=\prod_{p\le y}p^{v_p(m)}\)
+and put
+\[
+ H_y(Z)=\sum_{\substack{1\le l\le Z\\l\text{ is }y\text{-rough}}}
+ \frac1l,\qquad c_y=\prod_{p\le y}(1-1/p).
+\]
+An empty sum is zero. For fixed \(y,d\), inclusion-exclusion gives
+\(H_y(X/d)/H_X\to c_y\). We use the classical estimates
+\(c_y\asymp 1/\log y\) and \(\sum_{p\le y}1/p=\log\log y+O(1)\)
+of Mertens \cite{mertens}.
+
+\begin{lemma}\label{arithmetic}
+Suppose \(Q\subseteq D\cap[1,X]\) and take \(s=s_y\). Let \(g(n)\)
+be the probability of \(U(Q)\) when the prime coordinates through
+\(y\) are fixed at those of \(n\) and the others are uniform and
+independent. Then \eqref{cell} holds with \(h(d)=H_y(X/d)\).
+The function \(g\) is periodic modulo any common multiple of the
+\(s_y(m)\), \(m\in Q\).
+\end{lemma}
+
+\begin{proof}
+Fix \(n,d\) and let \(\mathcal R\) consist of the rough factors
+\(l=m/d\) represented on the left of \eqref{cell}. Distinct moduli
+give distinct \(l\). If the set is empty there is nothing to prove.
+The small-prime conditions for these labels hold at \(n\).
+
+On the remaining coordinates the classes prescribe one residue
+modulo each \(l\). Replacing each residue by zero can only decrease
+the union probability. Indeed, work one prime at a time, fixing
+the other coordinates. The nonempty sections are prime-adic balls,
+and centering them at zero makes them nested while preserving their
+individual measures. This is the relative compression argument of
+\cite[\S1]{prime}. See also the account of Rogers's result in
+\cite[p.~498]{ffkpy}.
+
+Take independent valuations \(V_p\) with
+\(\Prob(V_p\ge a)=p^{-a}\) for integers \(a\ge0\) and \(y<p\le X/d\).
+Writing \(Z=\prod p^{V_p}\) over these primes, we have shown
+\(\Prob(\exists l\in\mathcal R:\ l\mid Z)\le g(n)\).
+Conditioning on \(Z\le X/d\) gives mass \(1/(lH_y(X/d))\) to
+each rough integer \(l\le X/d\). Divisibility by a member of
+\(\mathcal R\) is increasing in the valuations and the conditioning
+event is decreasing. Hence the conditional probability is at most
+the original one. This product correlation inequality follows for
+one variable by comparing two independent copies, then by induction
+using conditional expectations. Every \(l\in\mathcal R\) witnesses
+its own divisibility, proving \eqref{cell}. The last assertion follows
+because the small-prime part of each test depends only on
+\(n\bmod s_y(m)\).
+\end{proof}
+
+We will repeatedly use the following consequence. If \(F\) is a
+finite family of \(y\)-smooth moduli in \(D\), then
+\begin{equation}\label{cost}
+ \int_{G\setminus U(F)} g\,d\mu
+   =\mu(U(Q)\setminus U(F))
+   \le\tau_y+\mu(U_y\setminus U(F)).
+\end{equation}
+Here \(g\) denotes the same conditional probability on \(G\).
+The equality holds since \(U(F)\) depends only on the fixed coordinates.
+
+\section{Simultaneous cutoffs and natural density}
+
+\begin{proof}[Proof of Theorem~\ref{natural}]
+Take \(X\) a large integer. Set
+\[
+ r=\left\lfloor\log\frac{\log X}{(\log\log X)^3}\right\rfloor,\qquad
+ k_0=\lceil r^{2/3}\rceil,\qquad R=\exp(4r^2).
+\]
+Thus \(\log H_X=r+o(r)\). For \(k_0\le k\le r\) use
+\[
+ y=\ee^k,\qquad
+ P_k=\prod_{p\le y}p^{\lfloor\log R/\log p\rfloor},\qquad
+ F_k=\{q\in D:q\mid P_k\}.
+\]
+Each \(P_k\) divides \(P_r\) and
+\(\log P_r\le 4r^2\ee^r=o(\log X)\).
+Every \(y\)-smooth modulus absent from \(F_k\) but present in \(D\)
+has an excessive prime power. Summing geometric series over all smooth integers gives
+\begin{equation}\label{missing}
+ \mu(U_y\setminus U(F_k))
+ \le c_y^{-1}\sum_{p\le y}p^{-1-\lfloor\log R/\log p\rfloor}
+ \le c_y^{-1}y/R .
+\end{equation}
+
+\smallskip
+\noindent\emph{Small parts at some cutoff.}
+Discard \(n<P_r\) and hits from \(F_r\). By periodicity their combined
+cost divided by \(X\) is at most \(\mu(U)+O(P_r/X)\). Each remaining
+hit avoids \(U(F_k)\) for every \(k\), since every modulus in \(F_r\)
+is already active. Choose one active label for each of these hits before varying \(k\).
+
+Retain a cutoff \(k\) if \(L_k\ge4r\) and put \(T=\exp(L_k-4r)\).
+Restrict attention to remaining hits with \(s_y(q(n))\le T\). Apply Lemmas~\ref{cut} and~\ref{arithmetic} with
+\(Q=\{m\in D:m\le X,\ s_y(m)\le T\}\), \(S\) the smooth integers
+through \(T\), and \(w=1/X\). We may take \(B=1\) because \(m\)
+has at most \(X/m\) active hits. Each \(s_y(m)\le T\le R\)
+divides \(P_k\). Thus \(g\ind_{G\setminus U(F_k)}\) is periodic
+modulo \(P_k\), takes values in \([0,1]\), and its average through
+\(X\) differs from its integral by at most \(P_k/X\).
+By \eqref{cost} and \eqref{missing} the number of restricted hits divided by \(X\), squared, is at most
+\begin{equation}\label{small}
+ T H_X\big(\tau_y+c_y^{-1}y/R+P_k/X\big)
+ \le\exp(-3r+o(r)).
+\end{equation}
+Indeed \(T\tau_y\le\exp(-4r)\), \(T\le\exp(r^2)\),
+\(c_y^{-1}=O(r)\) and \(y\le\ee^r\), uniformly in \(k\).
+Summing the square roots of \eqref{small} over at most \(r\) cutoffs gives \(o(1)\).
+
+\smallskip
+\noindent\emph{Large parts at every cutoff.}
+Write \(S_k(q)=s_{\exp k}(q)\). For an uncounted label \(q\),
+\(\log S_k(q)\ge L_k-4r\) at every \(k_0\le k\le r\), trivially
+so at discarded cutoffs. Summation by parts gives
+\begin{align}
+ Z(q)&=\frac{\log S_r(q)}{r}+
+    \sum_{k=k_0}^{r-1}\frac{\log S_k(q)}{k(k+1)}
+     =\sum_{p\le\ee^r}b_p v_p(q), \label{additive}\\
+ b_p&=\frac{\log p}{\max(k_0,\lceil\log p\rceil)}.\notag
+\end{align}
+Consequently
+\[
+ Z(q)\ge A_r-k_0-4r/k_0\ge(1+\eta)\frac r{\log r}
+\]
+for some fixed \(\eta>0\) and all sufficiently large \(X\).
+Here the omitted terms of \(A_r\) are at most one each and the
+weights of the remaining terms sum to \(1/k_0\).
+
+Take \(\lambda=\log r-2\log\log r\). Then
+\begin{equation}\label{moment}
+ \sum_{q\le X}\frac{\exp(\lambda Z(q))}{q}
+ \le H_X\prod_{p\le\ee^r}
+       \frac{1-1/p}{1-\exp(\lambda b_p)/p}.
+\end{equation}
+To see this, write \(f(q)=\exp(\lambda Z(q))=\sum_{d\mid q}u(d)\), where \(u\) is multiplicative with
+\(u(p^a)=f(p^a)-f(p^{a-1})\ge0\) for \(a\ge1\).
+Sum first over multiples of \(d\) and extend the sum of \(u(d)/d\)
+to infinity. Since \(b_p\le\min(1,(\log p)/k_0)\), we have
+\(\exp(\lambda b_p)/p\le p^{-3/4}\) for large \(r\). The logarithm
+of the product in \eqref{moment} is therefore
+\[
+ O\left(\ee^\lambda\sum_{p\le\ee^r}\frac1p\right)
+ =O(r/\log r)=o(r).
+\]
+The reciprocal sum of the exceptional labels is at most
+\(\exp(r+o(r)-\lambda(1+\eta)r/\log r)=o(1)\).
+Each contributes at most \(X/q\) hits. This proves the upper
+density bound \(\mu(U)\). Each fixed finite subfamily eventually
+acts as its full periodic union, giving the matching lower bound.
+\end{proof}
+
+\section{Recurrent small parts and capped first exclusions}
+
+\begin{proof}[Proof of Theorem~\ref{capped}]
+Assign each first hit \(n\le X\) the weight
+\[
+ w_X(n)=\frac1n\min\{1,B/W_X(q(n))\}.
+\]
+A label used here has \(W_X(q(n))>0\). The total weight divided by
+\(H_X\) is the expression in \eqref{cap}. Each point has weight
+at most \(1/n\) and all the points with a given label \(q\) have total weight at most \(B/q\).
+
+\smallskip
+\noindent\emph{A fixed cutoff.}
+Fix \(y\ge2\), \(T\ge1\), and a finite subfamily \(F\) of
+\(y\)-smooth moduli in \(D\). To bound the weight from labels with
+\(s_y(q)\le T\), we may omit \(q\le\max F\) at a cost of at most
+\(B H_{\max F}/H_X\) after normalization. Take \(\max\varnothing=0\).
+Each remaining first hit avoids \(U(F)\). Use Lemmas~\ref{cut} and~\ref{arithmetic} with the corresponding
+\(Q=\{m\in D:\max F<m\le X,\ s_y(m)\le T\}\) and \(S\) as in the
+preceding section. We obtain
+\begin{equation}\label{fixedcut}
+ \limsup_{X\to\infty}
+ \left(\frac1{H_X}\sum_{\substack{n\le X,\ n\in E\\s_y(q(n))\le T}}
+    w_X(n)\right)^2\le B c_y\lfloor T\rfloor\tau_y.
+\end{equation}
+Indeed \(\sum_{d\in S}H_y(X/d)/H_X\to c_y |S|\).
+The other normalized factor is bounded by the harmonic average of
+\(g_X\ind_{G\setminus U(F)}\), where \(g_X\) is the conditional
+probability for this \(Q\). It is bounded by one and has a common
+period for all \(X\), given by the least common multiple of \(S\cup F\).
+Harmonic frequencies converge to uniform on this fixed residue ring,
+so the error is uniform even for varying \(g_X\).
+Apply \eqref{cost}, then exhaust the smooth moduli by finite \(F\).
+
+\smallskip
+\noindent\emph{A sequence of cutoffs.}
+Write \(l_j=\min\{2^j,\log(1/\tau_{y_j})\}\).
+The series \(\sum_j2^{-j}l_j\) still diverges, since either infinitely
+many terms are capped at one or the tail is unchanged. Keep indices
+with \(l_j\ge j\), discarding a summable contribution, and set
+\(T_j=\exp(l_j/4)\). By \eqref{fixedcut}, at each retained index
+the limsup of the normalized weight with \(s_{y_j}(q)\le T_j\)
+is at most \(\sqrt B\,\exp(-3l_j/8)\). These bounds are summable.
+
+For independent Haar valuations \(V_p\), put
+\(S_j^*=\prod_{p\le y_j}p^{V_p}\), \(R_j=\exp(l_j/8)\), and
+\(A_j^*=\{S_j^*\le R_j\}\). Since \(R_j\le y_j\), every integer
+through \(R_j\) is smooth at this cutoff. Hence
+\begin{equation}\label{prob}
+ p_j:=\Prob(A_j^*)=c_{y_j}H_{R_j}\asymp l_j/2^j.
+\end{equation}
+For retained \(i<j\), \(A_j^*\) requires all valuations on
+\((\max(y_i,R_j),y_j]\) to vanish. This condition is independent
+of \(A_i^*\), so Mertens's estimate and \eqref{prob} give
+\[
+ \Prob(A_i^*\cap A_j^*)\le
+ p_i\frac{c_{y_j}}{c_{\max(y_i,R_j)}}\ll p_i(2^{i-j}+p_j).
+\]
+The count of \(A_j^*\) in any finite interval of retained indices,
+of mean \(M\), has second moment \(O(M^2+M)\). Cauchy's inequality
+gives a uniform positive lower bound for the probability of a
+nonzero count when \(M\ge1\). By divergence this holds in every
+infinite tail, so infinitely many \(A_j^*\) occur with positive probability. The event
+\(\liminf_j(\log S_j^*)/l_j\le1/8\) on retained indices is
+unchanged by altering finitely many finite valuations, since
+\(l_j\ge j\). Kolmogorov's zero-one law now gives
+\[
+ \Prob(S_j^*\le T_j\ \text{for infinitely many retained }j)=1.
+\]
+
+Finally, escape from all the events \(s_{y_j}(q)\le T_j\) on a
+fixed finite interval of retained indices is periodic in \(q\).
+Each test needs only finitely many prime powers. By the label budget,
+the limsup of the normalized weight of escaping labels is at most
+\(B\) times the corresponding Haar probability, using all positive
+integers as possible labels. Hold the start of the interval fixed
+and send its end to infinity. The escaping term tends to zero.
+Then send the start to infinity to remove the summable bounds from \eqref{fixedcut}.
+\end{proof}
+
+\section{An example and a limitation}
+
+\begin{example}\label{essential}
+Condition \eqref{decay} allows \(\sum_{q\in D}1/q=\infty\) even
+with positive survivor density and a positive measure of points covered exclusively by each class.
+\end{example}
+
+\begin{proof}
+Start with \(k_1=2\). Given \(k_i\), choose a finite set \(B_i\)
+of fresh odd primes above \((i+2)2^{k_i+1}\) with
+\(\sum_{p\in B_i}1/p\ge2^{k_i}\). Put
+\(M_i=\max B_i\) and take an integer \(m_i\ge1\) so large that
+\[
+ 2^{-k_i-m_i}\le 2^{-i}\exp(-(\log M_i)^2).
+\]
+Set \(k_{i+1}=k_i+m_i+1\). Write \(b_i=1+2^{k_i-1}\).
+Inside \(x\equiv b_i\pmod {2^{k_i}}\) include the classes
+\[
+ x\equiv b_i+2^{k_i+j-1}\pmod{2^{k_i+j}},
+ \qquad 1\le j\le m_i.
+\]
+They partition the parent except for
+\(x\equiv b_i\pmod {2^{k_i+m_i}}\).
+For each \(p\in B_i\) also include the class
+\[
+ q=2^{k_i}p,\qquad a(q)=b_i+2^{k_i}\lfloor p/(i+2)\rfloor .
+\]
+
+All moduli are distinct. The parents are disjoint by the exact
+\(2\)-adic valuations of \(x-1\), and their measures sum to less
+than one. Avoiding the other odd-prime residues leaves positive
+exclusive measure for every class, using the exceptional subcylinder
+for any odd-prime label. The odd-prime labels contribute at least one
+per block to the reciprocal sum. For \(y\ge2\),
+\[
+ \tau_y\le\sum_{i:M_i>y}2^{-k_i-m_i}\le\exp(-(\log y)^2).
+\]
+
+This choice separates two earlier tests. Along the odd-prime
+labels, \(a(q)/q\to0\) but \(a(q)\to\infty\).
+A rule \(\lfloor\alpha q+\beta\rfloor\bmod q\) with fixed nonintegral
+slope has limiting normalized residue \(\{\alpha\}>0\).
+With integral slope its representative stays bounded or differs
+from \(q\) by a bounded amount. Thus no finite list covers these labels.
+
+Also \(\gcd(q,a(q))=1\). Indeed \(a(q)\) is odd and divisibility by
+\(p\) would force \(p\mid (i+2)b_i-2^{k_i}(p\bmod(i+2))\).
+This integer has absolute value less than \(p\) and is nonzero
+since \(b_i\) is odd and \(0<i+2<2^{k_i}\).
+In the effective-denominator criterion \cite{effective}, a coprime
+label \(q\le X\) contributes \(q\) to a least common multiple
+whenever the independent Haar valuations at its prime factors vanish.
+The criterion asks that this least common multiple be at most
+\(R(X)\) with probability tending to one, where
+\(\log R=o(\sqrt{\log\log X}\log\log\log X)\).
+At \(X=q\) it is at least \(q\) with probability at least
+\((1-1/p)/2\). Thus this test also fails. Both obstructions persist
+after deleting any subfamily of finite reciprocal sum, since each
+block of odd-prime labels has reciprocal mass at least one.
+
+In this example there is also a direct density argument. The hits
+from a parent start after \(2^{k_i}-1\), so at most \(X/2^{k_i}\)
+occur through \(X\). These bounds have summable tails.
+\end{proof}
+
+\subsection*{Why the exceptional labels matter}
+For \(0<c<1/2\) and \(k_0,r\) as in Theorem~\ref{natural}'s proof, consider all \(q\le X\) satisfying
+\begin{equation}\label{exception}
+ \log S_k(q)> c k^2/\log k\qquad(k_0\le k\le r).
+\end{equation}
+Their reciprocal sum tends to infinity. This limits the last
+union bound in that proof. It makes no assertion that a residue system actually needs the threshold \(1/2\).
+
+To see the divergence choose \(2c<a<1\) and, starting at a sufficiently
+large fixed \(j\), put \(t_j=\lceil j\log j/a\rceil\). The gaps exceed
+one. Require \(q\) to have a prime divisor in each interval
+\((\exp(t_j-1),\exp(t_j)]\) with \(t_j\le r\).
+By the prime number theorem there are \(\gg\exp(t_j)/t_j\) primes
+in each such interval. The probability in a common period of at least
+one divisor there is \(\gg1/r\), by taking the product of \(1-1/p\)
+for the complementary event. The Chinese remainder theorem gives
+independence over the intervals. There are \((a+o(1))r/\log r\)
+conditions and their joint density is at least \(\exp(-(a+o(1))r)\).
+
+For every \(k_0\le k\le r\),
+\[
+ \log S_k(q)\ge\sum_{t_j\le k}(t_j-1)
+   \sim\frac{a k^2}{2\log k}.
+\]
+Indeed the last index is asymptotic to \(ak/\log k\), and
+\(\sum_{j\le u}j\log j\sim u^2\log u/2\).
+This proves \eqref{exception} throughout the range for large \(X\).
+A period \(M\) for the imposed conditions is the product of their
+primes, with \(\log M\le r\exp r=o(\log X)\). The complete block
+\(((l-1)M,lM]\) contributes at least the joint density divided by
+\(l\). Summing gives a lower bound \(\exp((1-a+o(1))r)\).
+To go further one could try to control how often these labels hit the same integer.
+
+\begin{thebibliography}{9}
+\bibitem{chojecki}
+P.~Chojecki, \emph{Truncated congruence sieves and Erd\H os problem 25},
+19 March 2026, \href{https://www.ulam.ai/research/erdos25.pdf}{research note}.
+\bibitem{prime}
+C.~Davis research project, \emph{First exclusions and the prime factors
+of the modulus}, written by Codex, December 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1ceb6ace616535c58b463a24a59bc376df5cd7e7/research/erdos-25-delayed-congruences/prime-tail.md}{revision 1ceb6ace}.
+\bibitem{effective}
+C.~Davis research project, \emph{Effective denominators of the divisors
+actually available}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/c320bf197f6bafc03679812588170a2dc7cdf5c0/research/erdos-25-delayed-congruences/EFFECTIVE-DENOMINATORS.md}{revision c320bf19}.
+\bibitem{erdos}
+P.~Erd\H os, \emph{Some of my favourite problems in number theory,
+combinatorics, and geometry}, Resenhas Inst. Mat. Estat. Univ. S\~ao Paulo \textbf{2} (1995), 165--186,
+\href{https://doi.org/10.11606/resimeusp.v2i2.74798}{doi:10.11606/resimeusp.v2i2.74798}.
+\bibitem{ffkpy}
+M.~Filaseta, K.~Ford, S.~Konyagin, C.~Pomerance and G.~Yu,
+\emph{Sieving by large integers and covering systems of congruences},
+J. Amer. Math. Soc. \textbf{20} (2007), 495--517.
+\bibitem{mertens}
+F.~Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie},
+J. Reine Angew. Math. \textbf{78} (1874), 46--62.
+\bibitem{plasma}
+Plasma AI, \emph{Profinite residue endpoints}, Erd\H os Problems
+research notes, \href{https://erdosproblems.ai/wiki/research/erdos_25/profinite_residue_endpoints}{accessed 27 December 2026}.
+\end{thebibliography}
+\end{document}

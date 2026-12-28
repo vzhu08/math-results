@@ -1,0 +1,498 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\ls}{\log_2^*}
+\newcommand{\PP}{\mathcal P}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Large multipliers in prime chains]{Large multipliers and the spacing of
+Cunningham runs in prime chains}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the
+arguments, wrote and ran the computations, compared prior work and prepared
+the manuscript. Two additional Codex agents reviewed the proofs separately
+and checked the finite calculations.}
+\date{27 December 2026}
+
+\begin{abstract}
+Suppose \(q_{i+1}=m_iq_i+1\) is a strictly increasing sequence of primes.
+We prove that \(m_i\ge10\) infinitely often. A finite calculation with
+nonzero residues shows that in a segment with multipliers at most eight,
+all steps outside a bounded distance from the ends have multiplier two.
+We give an iterated logarithmic lower bound for the total contribution
+of multipliers at least ten to \(\log q_n\).
+Under the predicted density of primes with primitive root two, this
+contribution is at least a constant times \((\log q_n)^{0.51}\).
+The latter estimate follows by separating pairs of runs of twos and
+packing the resulting intervals on a logarithmic scale.
+\end{abstract}
+\maketitle
+
+\section{The growth question}
+
+Erd\H{o}s \cite[p.~81]{E} asked whether every strictly increasing
+sequence of primes satisfying \(q_{i+1}\equiv1\pmod{q_i}\) has
+\(q_n^{1/n}\to\infty\). We use indices starting at zero. We can
+discard a finite initial segment and take \(q_0>41\). Then
+\[
+ q_{i+1}=m_iq_i+1,\qquad m_i\in\{2,4,6,\ldots\}.
+\]
+A run of \(r\) twos means \(r\) consecutive multipliers equal to two,
+so it gives \(r+1\) terms of a Cunningham chain of the first kind.
+For an interval \(I\) of transition indices put
+\[
+ E(I)=\prod_{\substack{i\in I\\m_i\ge10}}\frac{m_i}{2},
+ \qquad E_N=E([0,N)).
+\]
+In particular \(q_N\ge q_0\,2^N E_N\). Write \(\ls x\) for the
+number of iterations of the base-two logarithm required to reach a
+value at most one. Other unmarked logarithms are natural.
+
+\begin{theorem}\label{main}
+Every infinite prime chain as above has \(m_i\ge10\) infinitely often.
+For all finite segments with \(q_0>41\),
+\begin{equation}\label{iter}
+ \log E_N \ge (\log 1024)(\ls q_N-\ls q_0)-O(1).
+\end{equation}
+If there are infinitely many primes with primitive root two, then
+\(1024\) may be replaced by any integer \(B\ge2\), with the constant depending on \(B\).
+\end{theorem}
+
+\newpage
+Let \(\PP\) denote the odd primes \(p\) for which the order of \(2\)
+modulo \(p\) is \(p-1\), and put \(\theta_2(x)=\sum_{p\le x,\,p\in\PP}\log p\).
+
+\begin{theorem}\label{gain}
+Suppose \(\theta_2(n)\ge an\) for all sufficiently large integers
+\(n\), where \(a>0\). For each \(d>0\) with
+\begin{equation}\label{exponent}
+ (2+(\log 2)/a)^d<2
+\end{equation}
+there is a constant \(K\) such that, for every finite segment with \(q_0>41\),
+\[
+ \bigl(\log(q_N+1)\bigr)^d
+ \le K\bigl(1+\log(q_0+1)+\log E_N\bigr).
+\]
+\end{theorem}
+
+For example, Artin's predicted density for \(2\) is
+\(A=0.373955\ldots\) \cite{Moree}. By partial summation the prediction
+gives \(\theta_2(x)\sim Ax\). One may then take \(a=0.373\) and
+\(d=0.51\) in \eqref{exponent}. The constant in Theorem~\ref{gain}
+can depend on the threshold in the hypothesis.
+
+For almost all primes \(p\), every chain ending at \(p\) has at most
+\((\log p)^{0.9503}\) terms by Ford, Konyagin and Luca
+\cite[Theorem~4]{FKL}. This estimate allows exceptional endpoints.
+Under Artin's conjecture a run of twos starting at \(p\) has length
+\(O(\log p)\) \cite[p.~687]{Ford}. See also \cite[item~49]{Moree}.
+We apply the primitive-root constraint at both ends of a word between
+two runs. A positive integer determined by that word must then be
+divisible by a product of primes.
+
+For the full question one needs \(N^{-1}\sum_{i<N}\log m_i\to\infty\), since
+\(\sum_i (m_iq_i)^{-1}\) converges. Theorems~\ref{main} and~\ref{gain}
+give lower bounds on a part of this sum but do not establish the
+required divergence of the mean.
+
+\section{A finite restriction on the interior}
+
+For a different family of affine recurrences, Wang
+\cite[Theorem~1.2]{Wang} uses acyclicity of a residue graph to
+bound twin-prime inheritance. In our problem the residue \(-1\)
+survives every modulus under \(x\mapsto 2x+1\). We instead determine
+which labels can occur far from both ends of a path.
+
+\begin{proposition}\label{core}
+If \(q_0,\ldots,q_N>41\) and \(m_i\le8\) throughout, then
+\[
+ m_i=2\qquad(1054\le i,\ i+1054<N).
+\]
+For \(q_0>19\) and \(m_i\le6\), the analogous bound is \(70\).
+\end{proposition}
+
+\begin{proof}
+Use the label set \(S=\{2,4,6,8\}\) for the first assertion. Start
+with \(P=1\) and \(V=\{0\}\). To add a prime \(p\) replace \(V\) by
+\[
+ \{x+jP:x\in V,\ 0\le j<p,\ p\nmid x+jP\},
+\]
+then set \(P\leftarrow pP\). Put an arrow labelled \(m\in S\)
+from \(x\) to \(y\) when both are in \(V\) and \(y=(mx+1)\bmod P\).
+Delete simultaneously every vertex missing an incoming or an outgoing
+arrow. Iterate until stable, then add the next prime.
+
+After \(R\) deletion rounds in total, the residues of
+\(q_R,\ldots,q_{N-R}\) still form a path whenever the interval is
+nonempty. Lifting preserves the actual residues because each term is
+a prime larger than the added prime. In a deletion round all internal
+vertices of the path have both required arrows.
+
+Here are the complete per-prime counts. The two columns for each
+bound give the stable vertex count and the number of rounds changing
+the set. For the bound six use \(S=\{2,4,6\}\).
+\begin{center}
+\begin{tabular}{r rr rr}
+\toprule
+ & \multicolumn{2}{c}{Bound six} & \multicolumn{2}{c}{Bound eight}\\
+\(p\)&Vertices&Rounds&Vertices&Rounds\\
+\midrule
+3  & 2 & 0 & 2 & 0\\
+5  & 5 & 2 & 5 & 2\\
+7  & 21 & 2 & 22 & 2\\
+11 & 73 & 13 & 122 & 10\\
+13 & 194 & 17 & 883 & 13\\
+17 & 216 & 19 & 7085 & 44\\
+19 & 36 & 17 & 36317 & 118\\
+23 & & & 635 & 707\\
+31 & & & 11253 & 102\\
+41 & & & 235872 & 56\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entire inner loop after each lift is
+\begin{verbatim}
+repeat:
+    A, B, L = empty sets
+    for (x,m) in the Cartesian product of V and S:
+        y = (m*x + 1) mod P
+        if y in V:
+            insert x into A, y into B, m into L
+    if |A| = |B| = |V|: break
+    V = intersection(A,B)
+\end{verbatim}
+At the final prime for each bound the loop returns \(L=\{2\}\).
+The totals are \(70\) and \(1054\). Whenever both endpoints of a
+transition lie in the trimmed path, its label must belong to \(L\).
+\end{proof}
+
+A run of twos beginning at a prime \(p>2\) has length less than
+\(p-1\), since its term at offset \(p-1\) would be the larger multiple
+\(2^{p-1}(p+1)-1\) of \(p\). Thus an infinite tail with \(m_i\le8\)
+is impossible by Proposition~\ref{core}. This proves the first part of
+Theorem~\ref{main}. The obstruction to an eventually periodic multiplier
+sequence \cite{wiki} by itself allows aperiodic words on a finite alphabet.
+
+For later use, if \(J\) transitions in any segment have \(m_i\ge10\),
+the number of other transitions with \(m_i\ne2\) is at most
+\begin{equation}\label{small}
+ 2108(J+1).
+\end{equation}
+Indeed the \(J\) transitions separate at most \(J+1\) segments to
+which Proposition~\ref{core} applies.
+
+\section{Leaving a run of twos}
+
+Write \(y_i=q_i+1\). On a run beginning at \(i\) we have
+\(y_{i+j}=2^j y_i\). If \(p\in\PP\) and the run contains
+\(p-1\) consecutive prime terms larger than \(p\), we must have
+\(p\mid y_i\). Otherwise the \(p-1\) values of \(y\) run through
+the nonzero residues, so one prime term would be a multiple of \(p\).
+This is the primitive-root test of \cite[Theorem~2]{Stones}. Since
+\(2\) is invertible modulo \(p\), the divisibility holds at both ends of the run.
+
+\begin{proposition}\label{exit}
+Let \(q_0,\ldots,q_{215}>211\). If \(m_i=2\) for \(0\le i<209\)
+and \(m_{209}\ne2\), then some \(m_i\) with \(209\le i<215\) is at least \(12\).
+\end{proposition}
+
+\begin{proof}
+Take \(S=\{3,5,11,13,19,59,163,211\}\). The successive powers
+\(2^j\bmod p\), \(0\le j<p-1\), have \(p-1\) distinct values for
+each \(p\in S\), by direct calculation. There are 210 prime terms
+through \(q_{209}\). Thus \(q_{209}\equiv-1\) modulo every \(p\in S\).
+
+Represent the simultaneous residues of \(q_i\) by \(-w\).
+A step with multiplier \(m\) replaces \(w\) by \(mw-1\).
+In the table each number in a multiplier column is a divisor of
+\(mw-1\) belonging to \(S\), ruling out that choice. A star leads
+to the next row, and the dash uses \(m_{209}\ne2\).
+\begin{center}
+\begin{tabular}{r rrrrr}
+\toprule
+\(w\)&2&4&6&8&10\\
+\midrule
+1     &--&3&5&\(\ast\)&3\\
+7     &13&3&\(\ast\)&5&3\\
+41    &3&163&5&3&\(\ast\)\\
+409   &19&3&11&\(\ast\)&3\\
+3271  &211&3&5&\(\ast\)&3\\
+26167 &59&3&13&5&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sixth step has no surviving choice below twelve.
+\end{proof}
+
+Thus if the multipliers are eventually at most ten, a sufficiently
+late run of twos has length at most 208. Indeed the run must end, and
+one can apply Proposition~\ref{exit} to its last 209 steps if it is
+longer. Each late block of 209 steps then has a multiplier at least four, giving
+\[
+ \liminf_{n\to\infty}q_n^{1/n}\ge 2\cdot 2^{1/209}
+ \qquad\text{under the eventual ceiling of ten.}
+\]
+
+\section{The product between two runs}
+
+A word of multipliers acts in the coordinate \(y=q+1\) by
+\begin{equation}\label{defect}
+ y\longmapsto My-D,\qquad
+ M=\prod m_i,\qquad 0\le D<M.
+\end{equation}
+Indeed appending \(m\) replaces \((M,D)\) by
+\((mM,mD+m-2)\), starting from \((1,0)\). Since \(D\) is an integer,
+\(D\le M-1\) implies \(mD+m-2\le mM-2\).
+In particular \(D>0\) whenever the word contains a non-two.
+
+Call a run maximal if it cannot be extended in either direction
+within the finite segment. The gap between two distinct maximal
+runs is the word after the last step of the earlier run and before
+the first step of the later run. It can itself contain further runs.
+
+\begin{lemma}\label{bridge}
+For \(B=1024\), there exists \(H\) such that the gap \(I\) between
+any two maximal runs of length at least \(H\) has \(E(I)\ge B\).
+If \(\PP\) is infinite, this holds for every integer \(B\ge2\), with \(H\) depending on \(B\).
+\end{lemma}
+
+\begin{proof}
+For the unconditional statement take \(H=10020\). The final 10000
+steps of the earlier run start above 10000, since at least 20 steps
+precede them. Thus at the right end of that run,
+\[
+ q\equiv-1\pmod Q,\qquad Q=\prod_{\substack{p<10000\\p\in\PP}}p.
+\]
+We claim that the next 123 steps have product \(E\) at least 1024.
+They exist because of the later run. If they extend into that run,
+the additional steps are twos, with no effect on \(E\).
+
+Here is the finite calculation. As in Proposition~\ref{exit}, let
+\(-w\) represent the current prime modulo \(Q\). Retain the running
+product \(c\) only while it is below 1024. A candidate step \(m=2a\)
+multiplies \(c\) by \(v(a)\), where \(v(a)=1\) for \(a\le4\) and
+\(v(a)=a\) otherwise. The first step must differ from two. We use lists with multiplicities.
+\begin{samepage}
+\begin{verbatim}
+states = [(1,1)]
+for i = 0,...,122:
+    new = []
+    for (w,c) in states:
+        for a = (2 if i = 0 else 1),...,max(4,floor(1023/c)):
+            z = 2*a*w - 1
+            if gcd(z,Q) = 1:
+                append (z,c*v(a)) to new
+    states = new
+\end{verbatim}
+\end{samepage}
+The test omits only steps violating the product bound or giving
+a multiple of a prime smaller than the new term. Trial division
+and the order test for \(2\) give 470 factors of \(Q\).
+The lists at depths 0 through 122 have total length 112813.
+There are 483732 candidate transitions, one surviving entry at
+depth 122 and none at depth 123. This proves the unconditional claim.
+
+Now assume \(\PP\) infinite. If the conclusion failed for some \(B\),
+we could take pairs of runs with both lengths tending to infinity
+and gap product below \(B\). Each factor contributing to that product
+is at least five. By \eqref{small} the number of non-twos in the gap
+is bounded in terms of \(B\), and their values are also bounded.
+Pass to a subsequence with the same ordered list of non-twos, which
+is nonempty by maximality. Pass again so each length of twos between
+successive entries is fixed or tends to infinity.
+
+Including the two boundary runs, take consecutive members of the
+list of runs whose lengths tend to infinity. The word between them
+is fixed and contains a non-two. For any fixed \(p\in\PP\), each
+of these runs eventually contains \(p-1\) consecutive prime terms
+above \(p\). Hence \(p\) divides \(y\) at the two endpoints of the
+fixed word. By \eqref{defect}, \(p\mid D\). This is impossible since
+the same positive integer \(D\) would be divisible by every prime in \(\PP\).
+\end{proof}
+
+\begin{proof}[Proof of the product bound in Theorem~\ref{main}]
+Fix \(B,H\) as in Lemma~\ref{bridge}. Put \(T(x)=2^x\), with
+\(T^{[k]}\) denoting \(k\)-fold composition. We prove that for some
+integer \(C\) independent of the segment and all integers \(r\ge0\),
+\begin{equation}\label{tower}
+ E_N<B^{r+1}\quad\Longrightarrow\quad q_N\le T^{[r+C]}(q_0).
+\end{equation}
+
+Mark the maximal runs of length at least \(H\). Consider any gap \(I\)
+between consecutive marked runs, also allowing the initial and final
+gaps. With no marked run there is just one gap. Write
+\[
+ s=\log_B E(I),\qquad j=\max(1,\lfloor s\rfloor).
+\]
+There are \(O_B(1+s)\) non-twos by \eqref{small}, and fewer than
+\(H\) twos in each intervening run. If the gap starts at \(x\) and ends at \(p\), then
+\[
+ p\le 2^{A(1+s)}x
+\]
+for a fixed integer \(A\ge1\). In fact each step with \(m_i\le8\)
+increases \(\log_2 q\) by at most \(\log_2 9\), and those with
+\(m_i\ge10\) together increase it by at most \(O_B(s)\).
+
+Attach to the gap the marked run immediately following it, if any.
+Since its length is less than \(p\), the enlarged piece ends at
+most at \(2^{2p}\). Put \(D_0=2^{3A+1}\) and \(F(x)=2^{D_0 x}\).
+For positive integers \(x\), \(F(x)\ge2^A x\). Since \(s<j+1\),
+\[
+ D_0 F^{[j-1]}(x)\ge 2^{A(j+2)+1}x\ge2p.
+\]
+Thus \(j\) iterates of \(F\) suffice for the piece. Every interior
+gap has \(s\ge1\) by Lemma~\ref{bridge}. Only the two boundary gaps
+can require an extra iterate. Under the hypothesis of \eqref{tower}
+the sum of the \(j\)'s is at most \(r+2\).
+
+Choose \(b\) with \(2^b\ge2D_0\). Then \(T^{[b]}(x)\ge2D_0x\)
+on positive integers. If \(u\ge2D_0 v\) and \(v\ge1\), then
+\(T(u)\ge 2D_0 F(v)\). Induction proves \eqref{tower} with \(C=b+2\).
+Taking \(r=\lfloor\log_B E_N\rfloor\) gives \eqref{iter} and its conditional analogue.
+\end{proof}
+
+In particular, if \(\PP\) is infinite, fixing the initial prime and
+then allowing \(B\) to increase gives
+\(\log E_N/\ls q_N\to\infty\). This conclusion uses no rate of growth of \(\theta_2\).
+
+\section{Separation at every large scale}
+
+We now assume the hypothesis of Theorem~\ref{gain}. Choose \(0<c<a/\log 2\) such that
+\begin{equation}\label{choice}
+ (2+1/c)^d\le2.
+\end{equation}
+This is possible by \eqref{exponent}, which also implies \(0<d<1\).
+Set \(t_i=\log_2(q_i+1)\). A run of \(r\) twos starting at index
+\(i\) gives an interval \([t_i,t_{i+r}]\) of length exactly \(r\).
+
+\begin{lemma}\label{sep}
+For some \(R\), every maximal run of length \(r\ge R\) starts at
+distance at least \(cr\) from the origin on the \(t\)-axis. Any two
+such intervals have distance at least \(c\) times the shorter length.
+\end{lemma}
+
+\begin{proof}
+Put \(n(r)=r-\lceil\log_2 r\rceil\). For each \(p\in\PP\) up to
+\(n(r)\), a run of length at least \(r\) contains \(p-1\) successive
+terms exceeding \(p\). Indeed after the first \(\lceil\log_2 r\rceil\)
+steps all remaining primes exceed \(r\). Thus the product of those
+\(p\)'s divides \(y_i\) at both ends of the run. The initial coordinate
+is at least \(\theta_2(n(r))/\log 2\).
+
+For two such intervals take \(r\) to be the shorter length, and
+\(y,y'\) the values at the start and end of the gap. The same prime
+product divides both values, hence divides \(D\) in \eqref{defect}.
+Since \(0<D<M\) and \(y\ge2\), the gap on the \(t\)-axis has length
+\[
+ \log_2(y'/y)\ge\log_2 M-1
+ \ge \frac{\theta_2(n(r))}{\log 2}-1.
+\]
+For sufficiently large \(R\) this is at least \(cr\) for all \(r\ge R\).
+\end{proof}
+
+\begin{lemma}\label{pack}
+Let a finite collection of disjoint intervals in \([0,T]\) have
+lengths at least \(1/c\), and suppose each has distance from zero
+at least \(c\) times its length. Suppose also that any pair has
+distance at least \(c\) times the shorter length and that the last
+interval ends at least one unit before \(T\). For \(T\ge1\), the
+complement has length at least \(\lambda T^d\), where \(\lambda=(c/(c+1))^d\).
+\end{lemma}
+
+\begin{proof}
+In each remaining piece remove a longest interval, of length \(L\),
+splitting the piece into lengths \(u,v\) from left to right. The
+preceding boundary is zero or an earlier removal of length at least
+\(L\), so \(u\ge cL\). Likewise \(v\ge cL\) unless the piece ends at
+\(T\). All terminal pieces have length at least one.
+
+Induct from these terminal pieces. For a piece of length \(s\) the
+required lower bound on the complement inside it is \(s^d\) if its
+right end is an earlier removal, and \(\lambda s^d\) if it ends at \(T\). In the first case
+\[
+ u^d+v^d\ge (u+L+v)^d.
+\]
+The difference increases with each of \(u,v\), so it suffices to
+take both equal to \(cL\), when the assertion is \eqref{choice}. In the second case,
+\[
+ u^d+\lambda v^d
+ \ge\lambda\bigl((u+L)^d+v^d\bigr)
+ \ge\lambda(u+L+v)^d.
+\]
+This also covers the original right boundary when there is only one removal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gain}]
+Increase \(R\) so that \(cR\ge1\). Apply Lemmas~\ref{sep} and
+\ref{pack} to the maximal runs of length at least \(R\) in
+\([0,t_N+1]\). Their complement includes the initial length \(t_0\)
+and the final unit. The remaining parts are shorter runs of twos and individual non-twos.
+
+Since \(J\le\log_5 E_N\) in \eqref{small}, there are
+\(O(1+\log E_N)\) non-twos and at most one more short run than
+non-twos. Each non-two advances the coordinate by at most
+\(\log_2 m_i\), which is at most \(2\log_2(m_i/2)\). Those below ten
+have bounded cost, and the others contribute at most
+\(2\log_2 E_N\) in total. The complement therefore has length
+\(O_R(1+t_0+\log E_N)\). Its lower bound \(\lambda(t_N+1)^d\) proves the assertion.
+\end{proof}
+
+\begin{remark}
+The exponent from \eqref{choice} is sharp for the interval argument
+alone. Start with a unit segment containing no removed interval.
+At each stage place two copies of the previous segment, of length
+\(s\) each, on the two sides of a new removed interval of length
+\(s/c\). An interval of length \(L\) has margins of length \(cL\) on
+both sides within the copy in which it first appears. Those margins
+separate it from the origin and from any other interval of length
+at least \(L\). After \(k\) stages the total length is \((2+1/c)^k\) and the
+complement has length \(2^k\). These configurations need not arise from prime chains.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{E}
+P. Erd\H{o}s, \emph{Some unconventional problems in number theory},
+Ast\'erisque \textbf{61} (1979), 73--82.
+\href{https://numdam.org/item/AST_1979__61__73_0.pdf}{Numdam}.
+
+\bibitem{FKL}
+K. Ford, S.~V. Konyagin and F. Luca,
+\emph{Prime chains and Pratt trees}, Geom. Funct. Anal.
+\textbf{20} (2010), 1231--1258.
+\href{https://arxiv.org/abs/0904.0473}{arXiv:0904.0473}.
+
+\bibitem{Ford}
+K. Ford, \emph{Prime chains and Pratt trees}, report on joint work
+with S.~V. Konyagin and F. Luca, in \emph{Analytic Number Theory},
+Oberwolfach Report 14/2008, p.~687.
+\href{https://ems.press/content/serial-article-files/46159\#page=19}{EMS Press}.
+
+\bibitem{Moree}
+P. Moree, \emph{Artin's primitive root conjecture---a survey},
+Integers \textbf{12} (2012), 1305--1416. See
+\href{https://arxiv.org/abs/math/0412262}{item 49 in the expanded version}.
+
+\bibitem{Stones}
+D.~S. Stones, \emph{On prime chains}, preprint (2009).
+\href{https://arxiv.org/abs/0908.2166v2}{arXiv:0908.2166v2}.
+
+\bibitem{Wang}
+X. Wang, \emph{Finite descent and uniform bounds for twin-prime
+inheritance in a fixed-origin expansion}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25171749}{Zenodo, version 2.0}.
+
+\bibitem{wiki}
+Erd\H{o}s Problems Wiki, \emph{Problem 695}, current assessment, accessed 27 December 2026.
+\href{https://erdosproblems.ai/wiki/problems/integer_sequences/E0695}{Research note}.
+\end{thebibliography}
+\end{document}

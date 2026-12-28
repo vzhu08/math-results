@@ -1,6 +1,293 @@
 {
-  "revision": "b201d2a866409b07c48d20cb73d6e18669e0290a",
+  "revision": "0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23",
   "entries": [
+    {
+      "id": "iis-journal-ac432fa3f5f6",
+      "type": "journal-review",
+      "title": "A degree threshold for graph matrix products with a prescribed factor",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/prescribed-factor/README.md"
+      ],
+      "material": "results/prescribed-factor/paper.pdf",
+      "source": "https://isitsolved.com/journal/ac432fa3f5f6",
+      "description": "Is It Solved Journal marked version 2 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-16f44a6fcf04",
+      "type": "journal-review",
+      "title": "The shift is extremal for the Wiener coefficient of triangular contractions",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/triangular-wiener/README.md"
+      ],
+      "material": "results/triangular-wiener/paper.pdf",
+      "source": "https://isitsolved.com/journal/16f44a6fcf04",
+      "description": "Is It Solved Journal marked version 2 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-4bf923c06abe",
+      "type": "journal-review",
+      "title": "Surjectivity onto the plane for ReLU networks with one hidden layer",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/relu-plane/README.md"
+      ],
+      "material": "results/relu-plane/paper.pdf",
+      "source": "https://isitsolved.com/journal/4bf923c06abe",
+      "description": "Is It Solved Journal marked version 2 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-7c7e0a29f446",
+      "type": "journal-review",
+      "title": "The numerical radius of the zero-mean ideal of a subdiagonal algebra",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/subdiagonal-radius/README.md"
+      ],
+      "material": "results/subdiagonal-radius/paper.pdf",
+      "source": "https://isitsolved.com/journal/7c7e0a29f446",
+      "description": "Is It Solved Journal marked version 2 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-4f5b5b08d6eb",
+      "type": "journal-review",
+      "title": "Strict improvement for binary propelinear subgroup codes",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/propelinear-codes/README.md"
+      ],
+      "material": "results/propelinear-codes/paper.pdf",
+      "source": "https://isitsolved.com/journal/4f5b5b08d6eb",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-9f19dbf12765",
+      "type": "journal-review",
+      "title": "A negative term in the middle hyperpfaffian expansion",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/hyperpfaffian-duality/README.md"
+      ],
+      "material": "results/hyperpfaffian-duality/paper.pdf",
+      "source": "https://isitsolved.com/journal/9f19dbf12765",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-f6bd2869af14",
+      "type": "journal-review",
+      "title": "The sharp Fibonacci density in sets with more sums than differences",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/fibonacci-density/README.md"
+      ],
+      "material": "results/fibonacci-density/paper.pdf",
+      "source": "https://isitsolved.com/journal/f6bd2869af14",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-780429f73d0b",
+      "type": "journal-review",
+      "title": "DP-completeness of strict primality for graph matrix products",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/strict-prime-mpf/README.md"
+      ],
+      "material": "results/strict-prime-mpf/paper.pdf",
+      "source": "https://isitsolved.com/journal/780429f73d0b",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-5b63fc9f6242",
+      "type": "journal-review",
+      "title": "Distance one in full Marcinkiewicz block spaces without concavity",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/marcinkiewicz-weights/README.md"
+      ],
+      "material": "results/marcinkiewicz-weights/paper.pdf",
+      "source": "https://isitsolved.com/journal/5b63fc9f6242",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-480b4f5f3616",
+      "type": "journal-review",
+      "title": "Removing weights from uniform recurrence of linear operators",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/weighted-uniform-recurrence/README.md"
+      ],
+      "material": "results/weighted-uniform-recurrence/paper.pdf",
+      "source": "https://isitsolved.com/journal/480b4f5f3616",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-3b2bbfbe13ae",
+      "type": "journal-review",
+      "title": "Sharp bounds for small-coefficient witnesses of normal sequences",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/bidual-witnesses/README.md"
+      ],
+      "material": "results/bidual-witnesses/paper.pdf",
+      "source": "https://isitsolved.com/journal/3b2bbfbe13ae",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-1e9f9d86c09f",
+      "type": "journal-review",
+      "title": "A three-summand obstruction to prescribed representation growth",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/representation-range/README.md"
+      ],
+      "material": "results/representation-range/paper.pdf",
+      "source": "https://isitsolved.com/journal/1e9f9d86c09f",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-5dae0d301bc1",
+      "type": "journal-review",
+      "title": "Distance one and ordinal ranks of hereditary families",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/hereditary-packing/README.md"
+      ],
+      "material": "results/hereditary-packing/paper.pdf",
+      "source": "https://isitsolved.com/journal/5dae0d301bc1",
+      "description": "Is It Solved Journal marked version 1 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "iis-journal-8652c7f9356c",
+      "type": "journal-review",
+      "title": "Persistence of linear operators characterizes finite dimension",
+      "by": "Is It Solved",
+      "date": "2026-12-28",
+      "commit": "7c1de124f7b2aa213a3115698c4413c6150609ab",
+      "targets": [
+        "results/operator-persistence/README.md"
+      ],
+      "material": "results/operator-persistence/paper.pdf",
+      "source": "https://isitsolved.com/journal/8652c7f9356c",
+      "description": "Is It Solved Journal marked version 2 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "fe1bff571172",
+      "date": "2026-12-27",
+      "subdir": "results/sup-norm-periods/lean",
+      "commit": "653937ecfd8c3504f45e58ad1f31b10fdddd14d3",
+      "title": "Uniform stretching for finite transitive abelian actions",
+      "theorems": [
+        "SupPeriods.action_full"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/sup-norm-periods/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/fe1bff571172",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "7980e1235f48",
+      "date": "2026-12-27",
+      "subdir": "results/kimberling-23/lean",
+      "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+      "title": "A binary characterization of the Kimberling special numbers",
+      "theorems": [
+        "SpecialNumbers.classification",
+        "Kimberling.bounded_test",
+        "Kimberling.reconstruct"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/kimberling-23/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/7980e1235f48",
+      "description": "External Lean build requested by the project. The receipt covers only the 3 named declarations at this revision."
+    },
+    {
+      "id": "3145bac605af",
+      "date": "2026-12-27",
+      "subdir": "results/weird-numbers",
+      "commit": "5e881c951676b5a1e6c3ce42dd178ea144d8d50c",
+      "title": "the Iannucci bound for weird numbers of the form 2^k p q",
+      "theorems": [
+        "Iannucci.quotient_sq",
+        "Iannucci.strong",
+        "Iannucci.conjecture_six"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/weird-numbers/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/3145bac605af",
+      "description": "External Lean build requested by the project. The receipt covers only the 3 named declarations at this revision."
+    },
+    {
+      "id": "6433dab63741",
+      "date": "2026-12-27",
+      "subdir": "results/unitary-perfect",
+      "commit": "325ee3179fd5c2127c98165dc3e6fa050d233c74",
+      "title": "Unitary perfect numbers through 10^100",
+      "theorems": [
+        "Unitary.through100",
+        "Unitary.sixth_gt",
+        "Unitary.proper_through100"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/unitary-perfect/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/6433dab63741",
+      "description": "External Lean build requested by the project. The receipt covers only the 3 named declarations at this revision."
+    },
+    {
+      "id": "951bc1859e1b",
+      "date": "2026-12-27",
+      "subdir": "results/rare-counts/finite-equality",
+      "commit": "cc7a47ce4111ce3e66eb680d91e12ec8672f1c3d",
+      "title": "Equality in the finite strong FKG inequality",
+      "theorems": [
+        "StrongFKG.finite_equality_classification"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/rare-counts/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/951bc1859e1b",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
     {
       "id": "5e3db43d005e",
       "date": "2026-12-25",

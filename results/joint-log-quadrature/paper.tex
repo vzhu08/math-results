@@ -1,0 +1,457 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SD}{\operatorname{SD}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\li}{\operatorname{li}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[One scale for power moments]{One scale for a continuum of power moments}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the
+arguments, wrote the computations and drafted the paper. Separate Codex
+reviewers checked the proofs and independently reproduced the numerical
+comparisons.}
+\date{December 27, 2026}
+\begin{abstract}
+We choose a single scale $y$ to keep $\E[(yX)^p]$ close to one for
+all $p\in[a,b]$, where $X$ is positive and bounded away from zero
+and infinity. Balancing the two endpoint errors solves this minimax
+problem under a sharp restriction on the ratio of the largest to the
+smallest possible value of $X$. A ratio larger than one suffices exactly
+when $b/a<1+\sqrt2$. The same transition determines the leading error
+for small centered perturbations. For powers one and two we give a
+common denominator for two logarithmic integrals. A rational interval
+calculation certifies lower sample standard deviations than three
+published formulas for every choice of one argument per decimal decade
+in two specified ranges.
+\end{abstract}
+\maketitle
+
+\section{The scale problem}
+
+Suppose that one wants to approximate all the moments $\E[X^p]$,
+$a\le p\le b$, by the powers $y^{-p}$ of one number. We measure
+error by dividing the true value by the approximation and subtracting
+one. Write
+\[
+ L_p(y)=\E[(yX)^p],\qquad
+ G(y)=\max_{a\le p\le b}|L_p(y)-1|.
+\]
+Throughout, $0<a<b$, $y>0$ and $0<m\le X\le M<\infty$ almost surely.
+In particular the moments and their derivatives in $p$ are continuous.
+For $x>1$ and $X=(\log x+\log u)^{-1}$ with $u$ uniform on $[1,2]$, the problem
+asks for one denominator $y$ in the approximations
+\[
+ \int_x^{2x}\frac{dt}{(\log t)^p}\simeq\frac{x}{y^p}.
+\]
+The case $p=1,2$ arises in a numerical challenge of
+ryzenmulti~\cite{P}. We return to its precise score in Section~\ref{score}.
+
+\begin{lemma}\label{balance}
+For each $p\in[a,b]$ there is a unique $y_p>0$ satisfying
+$L_p(y_p)+L_b(y_p)=2$. The unique minimizer of $G$ is
+$y_*=\max_p y_p$, with error $L_b(y_*)-1$.
+The two endpoints alone give minimizer $y_a$. They give the same
+optimal error as the full interval if and only if
+\begin{equation}\label{slope}
+ \E[Q\log Q]\ge0,\qquad Q=(y_aX)^a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The sum increases strictly through two on $[1/M,1/m]$, allowing
+equality at an endpoint. Its root varies continuously by compactness
+and uniqueness. At $y_*$ we have $L_b(y_*)\ge1$ by the choice $p=b$.
+For all $p$, the root condition and Jensen's inequality give
+\[
+ 2-L_b(y_*)\le L_p(y_*)\le L_b(y_*)^{p/b}\le L_b(y_*).
+\]
+Decreasing $y$ strictly worsens the lower error at an exponent
+attaining $\max y_p$, and increasing $y$ worsens the upper error at $b$.
+For the pair $a,b$, Jensen likewise implies $L_b(y_a)\ge1$ since
+$L_a(y_a)+L_b(y_a)=2$. The same argument proves uniqueness for the pair.
+
+At $y_a$ the upper bound holds for every exponent. The lower one
+holds precisely when $L_a(y_a)$ is the minimum over the interval.
+The function $p\mapsto L_p(y_a)$ is convex and its right derivative
+at $a$ equals $\E[Q\log Q]/a$. This proves the criterion. If it fails,
+attainment and uniqueness for the pair force a strictly larger optimal
+error on the full interval.
+\end{proof}
+
+\section{A sharp support threshold}
+Set $r=b/a$ and define
+\[
+ H_r(q)=(1+r)q\log q-q-q^r+2\qquad(q>0).
+\]
+For $1<r<1+\sqrt2$ let $R(r)$ be the unique zero of $H_r$ strictly
+larger than one. For $r\ge1+\sqrt2$ put $R(r)=1$.
+
+\begin{theorem}\label{threshold}
+If $M/m\le R(r)^{1/a}$, the endpoint solution minimizes $G$.
+For every $C>R(r)^{1/a}$ there is a two-point law with
+$M/m<C$ for which using the full interval strictly increases the
+optimal error over that for the pair.
+\end{theorem}
+
+\begin{proof}
+We have $H_r(1)=H'_r(1)=0$ and
+\[
+ qH''_r(q)=1+r-r(r-1)q^{r-1}.
+\]
+If $1<r<1+\sqrt2$, this expression changes sign once, from positive to
+negative, to the right of one. Thus $H_r$ is strictly convex up to
+that change and strictly concave afterwards. Since $H_r(q)\to-\infty$
+as $q\to\infty$, the root defining $R(r)$ exists and is unique.
+The function is nonnegative on $(0,R(r)]$ and negative beyond it.
+If $r\ge1+\sqrt2$ it is strictly negative for every $q>1$.
+
+By balance, $\E[Q+Q^r]=2$, so $\E[H_r(Q)]=(1+r)\E[Q\log Q]$.
+Since $y_a\le 1/m$, we have $Q\le(M/m)^a$. The sign just proved
+gives~\eqref{slope} in the first regime. In the second the ratio
+hypothesis makes $X$ constant.
+
+For sharpness fix $R(r)<v<C^a$ and take $u<1$ sufficiently close
+to one that $v/u<C^a$. Put $W(q)=q+q^r-2$. Give $Q$ mass
+\[
+ \pi=\frac{-W(u)}{W(v)-W(u)}
+\]
+at $v$ and the remaining mass at $u$. Then $\E[W(Q)]=0$, so
+$X=Q^{1/a}$ has $y_a=1$. As $u$ increases to one, $H_r(u)=O((1-u)^2)$
+while $\pi/(1-u)\to(1+r)/W(v)>0$. Therefore $\E[H_r(Q)]<0$ for
+$u$ close enough to one, as $H_r(v)<0$. Apply Lemma~\ref{balance}.
+\end{proof}
+
+For $a=1,b=2$, the threshold is approximately $2.81696$. A concrete
+failure has $u=0.99$, $v=3$, $\pi=299/100299$. Indeed $\E[Q+Q^2]=2$,
+while $10u\log u+0.0299v\log v<0$ by $\log(0.99)<-0.01$ and
+$\log3<1.1$. This expression has the sign of $\E[Q\log Q]$.
+
+\section{Small centered perturbations}
+
+Let $X=(1+Z)^{-1}$ with $\E Z=0$, $|Z|\le\rho<1$ almost surely and
+$s=\E Z^2$. Variance controls the error in approximating a single
+moment by the value at the mean, as in bounds on the Jensen
+gap~\cite{LB}. Here one may move the evaluation point, but the same
+point must serve every exponent.
+
+\begin{theorem}\label{asym}
+Fix $0<a<b$. Choose $t,k,F$ by
+\[
+\begin{array}{c|ccc}
+ &t&k&F\\ \hline\noalign{\vskip 3pt}
+ b/a\le 1+\sqrt2 &\dfrac{a^2+b^2}{2(a+b)}&a&
+ \dfrac{ab(b-a)}{2(a+b)}\\[6pt]
+ b/a>1+\sqrt2 &b(\sqrt2-1)&b(\sqrt2-1)&
+ \dfrac{b^2(\sqrt2-1)^2}{2}
+\end{array}
+\]
+and put $d=1-(1/2+t)s$. As $\rho\to0$, uniformly over the laws of $Z$,
+\[
+ G(d)=Fs+O_{a,b}(\rho s),\qquad
+ \min_{y>0}G(y)=Fs+O_{a,b}(\rho s),\qquad
+ y_*=d+O_{a,b}(\rho s).
+\]
+The lower bound up to $O_{a,b}(\rho s)$ already holds for the two
+exponents $k,b$.
+\end{theorem}
+
+\begin{proof}
+For bounded $c$ take $\rho$ small enough that $\rho\le1/2$ and
+$|c|\rho^2\le1/2$. Uniformly for $p\in[a,b]$,
+\[
+ L_p(1-cs)=1+s\left(\frac{p^2}{2}-(c-\tfrac12)p\right)+O(\rho s).
+\]
+Indeed the third derivative in $z$ of $(1+z)^{-p}$ is bounded on the
+indicated compact rectangle and $\E|Z|^3\le\rho s$. Thus the expected
+second-order expansion is $1+p(p+1)s/2+O(\rho s)$. Multiply by
+$(1-cs)^p=1-pcs+O(s^2)$ and use $s\le\rho^2$.
+
+For $c=1/2+t$ the quadratic $p^2/2-tp$ has minimum $-F$ at $k$ and
+maximum $F$ at $b$. Indeed, balancing its values at $a,b$ gives the
+first row, with vertex $t\le a$ exactly in that regime. Balancing
+the vertex value $-t^2/2$ against the value at $b$ gives the second
+row. This proves the upper estimate. For $y\ge d$ use
+$L_b(y)-1\ge L_b(d)-1$, and for $y\le d$ use
+$1-L_k(y)\ge1-L_k(d)$. Either bound gives $Fs-O(\rho s)$.
+Moreover $y_*\in[1-\rho,1+\rho]$ by Lemma~\ref{balance}, and on the
+segment between $d$ and $y_*$ the derivatives of $L_k,L_b$ in $y$
+are bounded below by a positive constant depending only on $a,b$.
+Applying the same two comparisons to $y_*$ gives the estimate on
+$|y_*-d|$.
+\end{proof}
+
+\begin{corollary}\label{explicit}
+For $[a,b]=[1,2]$ and $0\le\rho\le1/16$, put $d=1-4s/3$. Then
+\begin{gather*}
+ |L_1(d)-1+s/3|\le 2\rho s,\qquad
+ |L_2(d)-1-s/3|\le5\rho s,\\
+ (1/3-5\rho)s\le\min_{y>0}G(y)\le G(d)\le(1/3+5\rho)s .
+\end{gather*}
+\end{corollary}
+
+\begin{proof}
+Write $U=\E X$ and $V=\E X^2$. The exact remainders after the
+quadratic terms of $(1+z)^{-1}$ and $(1+z)^{-2}$ are respectively
+$-z^3/(1+z)$ and $-z^3(4+3z)/(1+z)^2$. On the support,
+$9(1+z)^2-2(4+3z)=1+12z+9z^2\ge1/4$. Hence
+\[
+ |U-1-s|\le(16/15)\rho s,\qquad |V-1-3s|\le(9/2)\rho s .
+\]
+Now $d(1+s)-1+s/3=-4s^2/3$ and
+$d^2(1+3s)-1-s/3=-56s^2/9+16s^3/3$. Since $0<d\le1$ and
+$s^2\le\rho s/16$, these yield the first two inequalities.
+
+To include the intermediate powers put $Q=dX$. For $q$ between $1$
+and any possible value of $Q$, the second derivative of $q\log q$
+is at least $1-\rho$. Also $U=1+\E[Z^2/(1+Z)]$ and
+$Q-1=-(Z+4s/3)/(1+Z)$. Thus
+\[
+ \E[Q\log Q]\ge \E[Q-1]+\tfrac{1-\rho}{2}\E[(Q-1)^2]
+ \ge s\left(-\frac43+\frac{d}{1+\rho}
+                  +\frac{1-\rho}{2(1+\rho)^2}\right).
+\]
+The bracket is at least $21/1156$ since $d\ge191/192$.
+Convexity in $p$ makes $L_p(d)$ nondecreasing for $1\le p\le2$,
+giving the upper estimate. The lower estimate follows by testing
+$p=1$ for $y\le d$ and $p=2$ for $y\ge d$.
+\end{proof}
+
+In particular the exact minimizer for $[1,2]$ in this regime is
+\[
+ y_*=\frac{4}{U+\sqrt{U^2+8V}},\qquad |y_*-d|\le\frac{7\rho s}{U}.
+\]
+Indeed $(1+\rho)/(1-\rho)\le17/15<R(2)$, the last inequality
+following from $H_2''(q)>0$ up to $17/15$. Theorem~\ref{threshold}
+therefore gives the positive root of $yU+y^2V=2$. The sum at $d$
+differs from two by at most $7\rho s$ and its derivative is at least $U$.
+
+\section{A denominator on positive logarithmic bins}\label{bins}
+
+Take $x\ge10^4$, $n\ge1$ an integer and $u$ uniform on $[n,n+1]$.
+Let $L=\log x$. Direct integration gives
+\begin{align*}
+ A_n&=\E\log u=(n+1)\log(n+1)-n\log n-1,\\
+ V_n&=\Var(\log u)=1-n(n+1)\log^2(1+1/n).
+\end{align*}
+For $m_0=L+A_n$, set $Z=(\log u-A_n)/m_0$. The mean value theorem
+gives
+\[
+ |\log u-A_n|\le n^{-1}\int_n^{n+1}|u-t|\,dt\le(2n)^{-1}.
+\]
+Consequently $\rho=1/(2nm_0)<1/16$ is admissible and $s=V_n/m_0^2$.
+The denominator
+\[
+ D_n=m_0-\frac{4V_n}{3m_0}
+\]
+yields the approximation $x/D_n^p$ to the reciprocal logarithm
+integral over $[nx,(n+1)x]$. The ratio of the integral to this
+approximation is exactly $L_p(d)$ of Corollary~\ref{explicit}.
+It is a one-point rule in the bin. In fact, with
+$\ell=\log n$, $h=\log(n+1)$,
+\[
+ V_n\le(A_n-\ell)(h-A_n)
+\]
+by integrating $(\log u-\ell)(h-\log u)\ge0$.
+Since $4(h-\ell)<3m_0$, we have $L+\ell<D_n<L+h$.
+Thus the evaluation point $\exp D_n$ is interior.
+
+For $n=1$, $A_1=\log4-1$ and $4V_1/3=4(1-2\log^2 2)/3$.
+Rounding the two constants gives the rule below. We treat its
+rounding, the additional twin correction and the sample score
+separately, since the preceding minimax problem concerns pointwise
+relative error.
+
+\section{The decimal-decade comparison}\label{score}
+
+The challenge~\cite{P} asks for simpler, more accurate formulas on
+$(x,2x)$. Its programs score two smooth functions. With $L=\log x$,
+$J_k(x)=\int_x^{2x}(\log t)^{-k}\,dt$ and
+\[
+ \phi(z)=\frac1z-\frac1{z^2}+\frac{\log z}{z^3}
+                     -\frac{1}{4z^{3/2}},
+\]
+the reference values are
+\[
+ P=J_1(x),\qquad T=A\{J_2(x)+\phi(\log(2x))-\phi(L)\},
+\]
+where the decimal used for $A$ is
+\[
+ \textstyle 1.320323631693739147855624220029111556865246720569466826638896846 .
+\]
+We call these the prime and twin scores solely to identify the two
+tests. Actual counts of primes and twin primes are outside the argument.
+
+Each rule predicts $x/D$ and $x/(\beta D^2)$. The first three rows
+below are the opening formulas, the literal formulas printed March~21
+and the single-bin choice in revision~3.2 of~\cite{P}. All constants
+are taken as written, and $h=L+0.3863$.
+\[
+\begin{array}{lcc}
+\text{rule}&D&\beta\\ \hline
+\text{opening}&\log(1.469465x)&4.0156/(\log10)^2\\
+\text{March 21}&\log(1.465416x)&0.75739\\
+\text{rev.\ 3.2}&\log(1.470x)&0.75739\\
+\text{short}&L+0.384&0.75739\\
+\text{corrected}&h-0.052/h&0.75739
+\end{array}
+\]
+The short rule uses one logarithm and a three-digit shift. Both
+predictions can be obtained by computing $x/D$ and dividing this
+result by $0.75739D$. The corrected rule also requires a reciprocal
+correction. We leave the judgment of simplicity to the reader.
+
+\begin{theorem}\label{scorethm}
+For each $i$ in either $4,\ldots,150$ or $5,\ldots,149$, choose any
+$x_i\in[10^i,10^{i+1}]$. Repetitions at common endpoints are allowed.
+Compute the sample standard deviation of the reference divided by
+the prediction, separately for $P$ and $T$. In both tests the short
+rule has strictly smaller deviation than the opening and revision~3.2
+rules. The corrected rule has strictly smaller deviation than all
+three comparison rules.
+\end{theorem}
+
+The 147 indices follow the posted programs. The inner 145 correspond
+to the stated range $10^5<x<10^{150}$, with endpoints included in the
+theorem. We give the rational certificate in detail so that it can be
+checked independently of the high-precision tests.
+
+\begin{proof}
+Set $c=0.3863$, $z=1/h$ and $w=\log u-c$ for uniform $u$ on $[1,2]$.
+Write $B=D/h$, so $B=1+(\log b-c)z$ for $D=\log(bx)$,
+$B=1+(0.384-c)z$ for the short rule and $B=1-0.052z^2$ for the
+corrected rule. In each case $0<B\le1$. The ratios before the additive
+twin adjustment are
+\[
+ C_k B^k\E[(1+zw)^{-k}], \qquad C_1=1,\quad C_2=A\beta.
+\]
+For $k=1,2$ replace the expectation by
+\[
+ \sum_{j=0}^6(-1)^j\binom{k+j-1}{j}M_j z^j,\qquad
+ M_0=1,\quad M_j=2(\log2-c)^j-(-c)^j-jM_{j-1}.
+\]
+This recursion for $\E w^j$ follows by parts. Since $|zw|\le1/23$
+and $C_k\le1.01$, the omitted contribution is bounded by
+$1.01\cdot8(1/23)^7/(1-1/23)^2<4\cdot10^{-9}$.
+
+For $t\ge9$ we have $-1/t^2\le\phi'(t)\le0$. Indeed,
+\[
+ 1+t^2\phi'(t)=\frac2t+\frac{1-3\log t}{t^2}+\frac{3}{8\sqrt t}
+\]
+lies in $[0,1]$ by $0\le\log t\le t/2$. Therefore the additional
+term in the twin ratio lies in $[-0.8\cdot10^{-i},0]$ since
+$1.01\log2\,(1+c/9)^2<0.8$.
+
+For clarity, all intervals in the following calculation have rational
+endpoints. For $1\le v\le2$ use the first 24 terms of
+$2\sum_{j\ge0} t^{2j+1}/(2j+1)$, $t=(v-1)/(v+1)$, for $\log v$,
+adding at most $2t^{49}/(49(1-t^2))$. Round out to multiples of
+$10^{-21}$ and take $\log10=3\log2+\log(5/4)$.
+Multiply out the polynomials before interval evaluation by Horner's
+rule, using
+\[
+ z\in\left[\frac{1}{(i+1)\log10+c},\frac{1}{i\log10+c}\right].
+\]
+Subtract one to work with errors and include the two remainder
+bounds. Round out in parts per billion.
+
+For $N$ errors $r_i$, sample variance equals
+\begin{equation}\label{pairs}
+ \frac{1}{N(N-1)}\sum_{i<j}(r_i-r_j)^2 .
+\end{equation}
+For boxes $[a,b]$, $[c',d]$ use distances between
+$\max(0,a-d,c'-b)$ and $\max(b-c',d-a)$.
+Applying~\eqref{pairs} and rounding the square roots out gives these
+bounds on standard deviations in parts per million (ppm).
+The first row gives upper bounds and the other three lower bounds.
+\[
+\begin{array}{lrrrr}
+ &P_{147}&P_{145}&T_{147}&T_{145}\\ \hline
+\text{corrected}&15.467&10.819&17.185&11.909\\
+\text{opening}&17.620&11.332&62.201&45.498\\
+\text{March 21}&22.263&22.433&32.745&31.613\\
+\text{rev.\ 3.2}&21.284&14.378&70.299&52.454
+\end{array}
+\]
+
+To compare a competitor $r$ to the short rule $s$, exploit the fact
+that both use the same $x_i$. With $\Delta f=f_i-f_j$,
+\[
+ (\Delta r)^2-(\Delta s)^2=\Delta(r+s)\,\Delta(r-s).
+\]
+Add or subtract the two polynomials \emph{before} evaluating their
+intervals. Use $8\cdot10^{-9}$ for the combined tail. For the twin
+sum and difference use respectively $[-1.6,0]10^{-i}$ and
+$[-0.8,0.8]10^{-i}$ for the additive corrections. For each pair
+take the smallest of the four products of endpoints of the two
+difference intervals. Substituting into~\eqref{pairs} and rounding
+down gives the following lower bounds for the competitor variance
+minus the short variance, in squared ppm.
+\[
+\begin{array}{lrrrr}
+ &P_{147}&P_{145}&T_{147}&T_{145}\\ \hline
+\text{opening}&157&40&1361&1060\\
+\text{rev.\ 3.2}&299&117&2403&1736
+\end{array}
+\]
+All are positive. The accompanying \texttt{certificate.py} implements
+these finite operations with rational numbers and integer square roots.
+\end{proof}
+
+\section{A fixed sample and its limitations}
+
+The separate \texttt{benchmark.py} reproduces the fixed-seed protocol
+of message 180050 using CPython 3.12 and mpmath 1.3.0 at 75 decimal
+digits. It uses $J_1=\li(2x)-\li(x)$ and
+$J_2=J_1-2x/\log(2x)+x/\log x$ by parts. The logarithmic integral is
+classical~\cite{D}. Direct quadrature after division by $x$ agreed
+within $10^{-60}$ in relative error. The following sample standard
+deviations are numerical observations, in ppm.
+\[
+\begin{array}{lrrrr}
+ &P_{147}&P_{145}&T_{147}&T_{145}\\ \hline
+\text{opening}&18.95140&12.61176&71.45726&50.45716\\
+\text{March 21}&24.98528&24.91981&38.30232&34.68755\\
+\text{rev.\ 3.2}&22.78479&15.83044&79.79036&57.73403\\
+\text{short}&12.60100&9.23227&52.66912&34.80828\\
+\text{corrected}&11.29398&8.58792&12.07918&9.38287
+\end{array}
+\]
+The March~21 row uses the printed constants, without inferring a
+replacement from the displayed output in that post. Its twin score
+beats the short rule on both samples. A smaller standard deviation
+also need not reduce bias. For $P_{145}$ the short rule has mean
+error $-13.77811$ ppm and root mean square error $16.56754$ ppm,
+where the opening rule gives $-4.81261$ and $13.45811$ ppm.
+The corrected rule gives $-2.92937$ and $9.04571$ ppm.
+Theorem~\ref{scorethm} concerns precisely the two sample deviations.
+It gives no comparison for a bin starting at zero, an arbitrary
+partition of the positive axis or the underlying prime-counting
+functions.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/6.2.E8}{Eq.~6.2.8} and
+\href{https://dlmf.nist.gov/6.12.E2}{Eq.~6.12.2},
+\emph{Exponential, Logarithmic, Sine, and Cosine Integrals}.
+\bibitem{LB}
+J.~G.~Liao and A.~Berg,
+\href{https://doi.org/10.1080/00031305.2017.1419145}{\emph{Sharpening
+Jensen's inequality}}, Amer. Statist. \textbf{73} (2019), 278--281, Theorem~1.
+\bibitem{P}
+ryzenmulti, \href{https://www.primegrid.com/forum_thread.php?id=11067}{\emph{Prime count -- open challenge for charity}},
+PrimeGrid forum, messages 180037, 180050 (including the fixed-seed
+archive), 180053 and 180261 (revision~3.2), March 20--29, 2025.
+Accessed December 27, 2026.
+\end{thebibliography}
+\end{document}

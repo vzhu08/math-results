@@ -1,0 +1,706 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype,tikz}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\prodv}[1]{#1_1\otimes #1_2\otimes #1_3}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Heights of width-two catalysts]{Sharp heights for a family of width-two integer catalysts}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the proofs, wrote and tested the integer certificate programs, and drafted
+the paper. Two independent Codex reviewers checked the mathematics and
+the finite computations.}
+\date{December 27, 2026}
+\begin{abstract}
+For the width-two separation of Liu and Liu, we determine the least
+coefficient height of an unrestricted integer catalyst. Every feasible
+catalyst is an integral multiple of a diagonal tensor in three unimodular
+bases. The least height is asymptotic to $2^{-1/3}18^m$, whereas the
+positive diagonal minimum is $27^m$. We give the first three minima
+$16,256,5859$ and reduce every later minimum to three positive integers.
+The fractional part of $3\sqrt[3]{2}(3/2)^m$ controls a second term.
+The same analysis gives an exact evaluation using a bounded number of
+integer arithmetic and root operations on integers of $O(m)$ bits.
+\end{abstract}
+\maketitle
+
+\section{The height problem}
+
+An integer tensor can help a conversion even when the same auxiliary
+tensor must be returned in its original coordinates. At minimum width,
+how large must the auxiliary coefficients be? We study the family in
+Proposition~6.2 of Liu and Liu~\cite{spectra}. It already separates
+unrestricted catalysts from diagonal ones. Determining the size of that
+separation requires controlling cancellation in the original coordinates.
+
+Write $\Delta(u,v)=u e_1^{\otimes3}+v e_2^{\otimes3}$ and group
+corresponding sites in the tensor product $\boxtimes$. For an integer
+$m\ge1$ let
+\[
+ A=8^m,\quad B=27^m,\quad D=6^m,\quad
+ X=\Delta(1,(AB)^2),\quad Y=\Delta(B^2,A^2).
+\]
+Thus $D^3=AB$. A catalyst is a nonzero integer tensor
+$K\in\bigotimes_{i=1}^3\Z^{n_i}$ for which three integer maps
+$F_i$ on $\Z^2\otimes\Z^{n_i}$ satisfy
+\begin{equation}\label{eq:return}
+ (F_1\otimes F_2\otimes F_3)(X\boxtimes K)=AB\,(Y\boxtimes K).
+\end{equation}
+The sites have fixed bases. We minimize the largest absolute coefficient
+$\norm K$ subject to $\max_i n_i\le2$, with no bound on the entries of
+the maps. Denote this minimum by $H_m$. This is the one-copy problem
+$C_{\rm all}(2;1,6^m)$ in~\cite[\S6.1]{spectra} for their choice
+$g_1=4^m$, $g_2=9^m$.
+
+Liu and Liu prove that the minimum width is two, the positive diagonal
+minimum is $B$, and $H_m<\min(B,3\cdot18^m)$. They also give a
+witness of height $16$ at $m=1$, leaving optimality undecided.
+The height bounds in their earlier paper~\cite[Theorem~5.1]{galois}
+use determinantal divisibility for a field orbit under concentration
+hypotheses. Here both components split over $\Q$. We will use a
+property of the integral maps. Along the distinguished cycle,
+one block of each map kills one line and takes a primitive generator of
+the other line to a primitive vector.
+
+\begin{theorem}\label{thm:main}
+For every $m\ge1$,
+\[
+    2H_m^3\ge A(B-H_m)^2,\qquad
+    H_m\sim 2^{-1/3}18^m\quad(m\longrightarrow\infty).
+\]
+The first three values are $16,256,5859$. For every $m\ge4$,
+\begin{equation}\label{eq:min}
+ H_m=\min_{a,b,c\in\Z_{>0},\, b\le c}
+  \max\{B-Aabc,\ A(a+1)bc-B,\ A(a+1)c\}.
+\end{equation}
+In fact every minimizer for $m\ge4$, up to signed permutations of
+the coordinates and permutations of the sites, is
+\begin{equation}\label{eq:dense}
+ B\binom11\otimes\binom10\otimes\binom10
+ -
+ A\binom{a}{a+1}\otimes\binom b1\otimes\binom c1
+\end{equation}
+for a minimizing triple in~\eqref{eq:min}.
+\end{theorem}
+
+In particular the ratio of the two minimum heights is asymptotic to
+$2^{1/3}(3/2)^m$. The lower bound uses an arithmetic restriction on
+the leading columns of three integral bases. A simultaneous change
+of two or three coordinates gives a stronger bound than applying
+three separate determinant inequalities.
+
+A second effect appears within the optimal family~\eqref{eq:dense}.
+The best triple has a nearly prescribed sum $2a+1+b+c$. Put
+\begin{equation}\label{eq:secondvars}
+ N=\frac{2B}{A},\qquad x=N^{1/3},\qquad
+ f=3x-\floor{3x},\qquad d=\ceil{3x}-3x .
+\end{equation}
+Here $x=\sqrt[3]{2}(3/2)^m$, so $0<f,d<1$.
+\begin{theorem}\label{thm:second}
+For $W=2H_m/A$ we have, as $m\to\infty$,
+\begin{align}
+ W&=x^2+x\min\{fx,\sqrt{dx/3}\}+O(x),\label{eq:second}\\
+ \frac1{\sqrt{15}}&\le
+ \limsup_{m\to\infty}\frac{W-x^2}{x^{3/2}}
+ \le\frac1{\sqrt3}.\label{eq:sharp}
+\end{align}
+For all sufficiently large $m$, every minimizing triple has
+$2a+1+b+c\in\{\floor{3x},\ceil{3x}\}$. Given $A,B$, one can find
+$H_m$ and a minimizing catalyst using a bounded number of integer
+arithmetic operations, including quotients and integer square and cube
+roots, on $O(m)$-bit integers.
+\end{theorem}
+
+The order $Ax^{3/2}$ of the error in the leading equivalent is therefore
+attained along a subsequence. We need no distribution law for the
+fractional parts. The operation count allows the cost of an individual
+operation to grow with $m$.
+
+\section{A saturated cycle determines the integral bases}
+
+\begin{proposition}\label{prop:orbit}
+Every feasible catalyst of width at most two has all $n_i=2$ and
+can be written
+\begin{equation}\label{eq:orbit}
+ K=e\bigl(B\,\prodv u-A\,\prodv v\bigr),\qquad
+ e\in\Z_{>0},\quad [u_i\ v_i]\in\GL_2(\Z).
+\end{equation}
+Conversely, all tensors in~\eqref{eq:orbit} are feasible.
+\end{proposition}
+
+\begin{proof}
+We recall the part of the proof of~\cite[Lemma~3.1]{spectra} that
+keeps track of the individual site maps. Work over $\Q$ on the
+flattening supports of $K$. The corresponding support of each outer
+sum is two copies of the support at that site. The target support lies
+in the image of the source support, so equality of dimensions makes each
+restriction of $F_i$ an isomorphism.
+
+The center of a tensor on its supports consists of triples of maps
+whose actions at the three separate sites give the same tensor. It is a
+commutative algebra, and its primitive idempotents give a direct sum
+$K=\bigoplus_{z\in Z}K_z$ on disjoint site spaces
+\cite[proof of Lemma~3.1, (3.2)--(3.4)]{spectra}. Each component
+uses at least one dimension at every site, so $1\le |Z|\le2$.
+The primitive projections for the two outer sums are indexed by pairs
+$(j,z)$, $j\in\{1,2\}$. Conjugation by the three restrictions of
+$F_i$ permutes these projections. In particular each site map sends
+the entire space of $(j,z)$ to the space of the same output pair
+$(\ell,z')$ at that site.
+
+Clear all component denominators by one positive integer $M$ and let
+$c_z$ be the positive gcd of the coefficients of $MK_z$. Follow the
+outer input $j=2$. The integral $(\ell,2)$ blocks give
+$(AB)^2c_z\mid AB\,Y_{\ell\ell\ell}c_{z'}$, that is,
+\[
+   \eta_\ell c_z\mid AB\,c_{z'},\qquad
+   \eta_1=A^2,\quad \eta_2=B^2.
+\]
+As in~\cite[Proposition~4.1]{spectra}, following these edges gives
+a cycle in $Z$. Neither $A^2$ nor $B^2$ divides $AB$. Thus $|Z|=2$,
+both supports at each site are lines, and the cycle has length two.
+Multiplication along the cycle precludes two identical output letters.
+The product of the two divisibility quotients is therefore one.
+Each edge is an equality.
+
+Call the components $u$ and $v$ so that $(2,u)$ goes to $(1,v)$
+and $(2,v)$ goes to $(2,u)$. Choose primitive integral generators
+$u_i,v_i$ of their site lines. The component tensors are rational
+multiples of the respective pure tensors. Each pure tensor has content
+one, since the product of three primitive vectors is primitive.
+Consequently the ratio of the absolute values of the two coefficients
+is $c_u/c_v=B/A$. Absorb their signs in the generators to obtain
+\eqref{eq:orbit} for some positive rational $e$, so far without the
+unimodularity assertion.
+
+On the first distinguished edge $F_i$ takes $e_2\otimes u_i$ to
+an integer multiple of $e_1\otimes v_i$, by primitivity. The absolute
+product of the three multiples is one by equality on the edge. Each
+multiple is therefore $\pm1$. On the second edge the image of
+$e_2\otimes v_i$ has outer index $2$. Thus the integral $(1,2)$ block
+sends $u_i$ to $\pm v_i$ and kills $v_i$. Compose with an integral
+row taking $\pm v_i$ to $1$. The resulting row takes $u_i$ to $1$
+and has kernel $\Z v_i$ on $\Z^2$, proving unimodularity.
+Inverting the three integral bases makes $eB,eA$ integers. As
+$\gcd(A,B)=1$, we have $e\in\Z_{>0}$.
+
+For the converse, the diagonal catalyst $\Delta(B,A)$ works
+by~\cite[(4.7)]{spectra}. A sign on one column, the three changes
+of basis and scalar multiplication preserve feasibility by conjugation.
+Concretely, in the bases $u_i,v_i$, exchange the two auxiliary labels,
+transposing the outer labels on input $u_i$ and leaving them fixed on
+input $v_i$. At the first site only, multiply each image by $-1$,
+and on outer input $1$ multiply further by $A^4$ for $u_1$ and
+$B^4$ for $v_1$. The four input coefficients give exactly the four
+terms of~\eqref{eq:return}.
+\end{proof}
+
+\section{Lower bounds from cube corners}
+
+A minimizer has $e=1$ and $H=\norm K<B$ by~\cite[Proposition~6.2]{spectra}.
+Signed permutations of the two rows at each site let us write
+\[
+ u_i=(p_i,q_i)^{\mathsf T},\quad v_i=(r_i,s_i)^{\mathsf T},\qquad
+ p_i\ge q_i\ge0,\quad p_i\ge1,\quad |p_i s_i-q_i r_i|=1.
+\]
+Write $U=\prod_i p_i$, $P=\prod_i r_i$. The first coefficient
+satisfies $|BU-AP|\le H$, so $P>0$. Changing an even number of
+column signs makes all $r_i>0$. If $q_i>0$, the coefficient with
+only site $i$ switched to the second coordinate forces $s_i>0$ as
+well. Call a site \emph{dense} when $p_i=q_i=1$. At a dense site
+swap rows if necessary so that $s_i=r_i+1$. At a \emph{coordinate}
+site, with $(p_i,q_i)=(1,0)$, we may take $s_i=1$ by a row sign.
+These normalizations preserve the height.
+
+\begin{lemma}\label{lem:corner}
+Let $J$ be the set of dense sites and $j=|J|$. Then
+\begin{equation}\label{eq:corner}
+ H^3\ \ge\ A(B-H)^2\left(\frac j2\right)^j
+          \prod_{i\notin J}\frac{p_i^2}{p_i+q_i},
+\end{equation}
+where the power is $1$ for $j=0$. The multiplier is at least $1/2$.
+It is at least $2/3$ unless one site is dense and the other two
+are coordinate sites.
+\end{lemma}
+
+\begin{proof}
+Multiply the coefficient with site $i$ switched by $p_i$ and subtract
+$q_i$ times the first coefficient. The $B$ terms cancel, leaving a
+determinant of absolute value one times $AP/r_i$. Hence
+\begin{equation}\label{eq:single}
+       AP/r_i\le (p_i+q_i)H.
+\end{equation}
+Now switch all dense sites simultaneously. Their first columns stay
+unchanged, so the difference from the first coefficient yields
+\[
+ 2H\ge AP\left(\prod_{i\in J}(1+1/r_i)-1\right)
+     \ge \sum_{i\in J}AP/r_i .
+\]
+For $j>0$, the product of these $j$ positive summands is at most
+$(2H/j)^j$. Combine this with~\eqref{eq:single} on the remaining
+sites. The product of all three quantities $AP/r_i$ is $A^3P^2$.
+Use $AP\ge BU-H\ge (B-H)U$ to obtain~\eqref{eq:corner}.
+
+A nondense site is either a coordinate site or has $p_i\ge2$ and
+$q_i\le p_i-1$. In the latter case $p_i^2/(p_i+q_i)\ge4/3$.
+The four dense multipliers, in increasing order of $j$, are
+$1,1/2,1,27/8$. This proves both assertions.
+\end{proof}
+
+In particular the universal bound of Theorem~\ref{thm:main} holds.
+For the exceptional profile the three second columns have the form
+$(a,a+1)^{\mathsf T},(b,1)^{\mathsf T},(c,1)^{\mathsf T}$. Permute
+the last two sites to make $b\le c$. The eight coefficients give
+exactly the maximum in~\eqref{eq:min}. Every positive triple is
+feasible by Proposition~\ref{prop:orbit}.
+
+\section{When the optimal profile changes}
+
+\subsection{An upper bound separating the profiles}
+Put $t=(3/2)^m$, so $B=At^3$ and $At^2=18^m$.
+For large $t$ choose
+\[
+ a=\floor{2^{-2/3}t},\quad R=\frac{t^3}{a+1/2},\quad
+ S=\ceil{2\sqrt R},\quad z=\frac{S-\sqrt{S^2-4R}}{2}.
+\]
+Take $b$ nearest to $z$, rounding ties down, and $c=S-b$. These
+are positive with $b\le c$. Expanding $b(S-b)$ about $z$ gives
+\[
+ |bc-R|\le\sqrt{\sqrt R+1/4}+1/4,\qquad
+ c\le\sqrt R+1+\sqrt{\sqrt R+1/4}.
+\]
+Indeed $S^2-4R\le4\sqrt R+1$, and the rounding error in $b$
+has absolute value at most $1/2$.
+After division by $A$ the first two costs in~\eqref{eq:min} are
+at most $R/2+(a+1)|bc-R|$, while the third is $(a+1)c$.
+This yields
+\[
+ H_m/A\le 2^{-1/3}t^2+O(t^{3/2}).
+\]
+In particular $H_m/B\to0$. The lower bound of Lemma~\ref{lem:corner}
+gives the matching leading term. The gap between the multipliers
+$1/2$ and $2/3$ forces the exceptional profile eventually, even for
+a sequence of catalysts with heights $(1+o(1))H_m$. For the latter
+assertion a scalar $e\ge2$ is impossible once the ratio is below two.
+
+Here is an explicit cutoff. For $t\ge1000$,
+\[
+ a+1\le0.631t,\quad a+1/2\ge0.629t,\quad R\le1.59t^2,
+ \quad\sqrt R\le1.262t.
+\]
+Consequently $|bc-R|\le0.037t$ and $c\le1.30t$, so the constructed
+height $H'$ is at most $0.83At^2$. Since
+$0.83^3<(2/3)(1-0.83/1000)^2$, this gives
+\begin{equation}\label{eq:strict}
+     3(H')^3<2A(B-H')^2 .
+\end{equation}
+It covers $m\ge18$. For $10\le m\le17$ the same construction
+satisfies~\eqref{eq:strict} by direct integer substitution.
+For reproducibility, take $a=\floor{\sqrt[3]{B/(4A)}}$ and
+write $n=2B$, $l=A(2a+1)$. Then $R=n/l$ and
+\[
+ S=1+\floor{\sqrt{(4n-1)/l}},\qquad
+ b=\floor{\frac{S-\floor{\sqrt{S^2-4n/l}}}{2}} .
+\]
+These formulas implement the stated tie rule. Inequality~\eqref{eq:strict}
+excludes every other profile by Lemma~\ref{lem:corner}.
+
+\subsection{The first minimum by hand}
+Suppose $m=1$ and $H\le15$. We have $8P\ge27U-15$, so $P\ge2$.
+If two sites, say $1,2$, are dense, their joint switch changes the
+coefficient by $8(r_1+r_2+1)r_3\ge32$, which exceeds $2H$.
+Here the last inequality uses that the positive integers $r_i$
+cannot all be one.
+
+By~\eqref{eq:single}, at a dense site $P/r_i\le3$ and at a
+coordinate site $P/r_i\le1$, using integrality. If $p_i\ge2$, then
+\[
+ P/r_i\le15(2p_i-1)/8\le (45/32)p_i^2.
+\]
+Bound one site, the dense one if present, by $3p_i^2$ and the other
+two by $(45/32)p_i^2$. Multiplication yields $1024P^2\le6075U^2$.
+If $U\ge2$, then $16P\ge39U$, whence $1024P^2\ge6084U^2$.
+If $U=1$, at least two sites are coordinate sites, so $P^2\le3$.
+Both cases are impossible. The witness of~\cite[\S6.1]{spectra}
+with second columns $(2,1)^{\mathsf T},(1,1)^{\mathsf T},(1,1)^{\mathsf T}$
+and all first columns $(1,0)^{\mathsf T}$ attains $16$.
+
+\subsection{A finite check for the remaining exponents}
+The following enumeration also recovers $H_1$. Use any feasible
+upper bound $H<B$. Multiplying~\eqref{eq:single} and using
+$p_i+q_i\le 2p_i$ gives $A(BU-H)^2\le8H^3U$.
+Discarding the positive last term in the square gives
+\[
+ U\le\frac{8H^3+2ABH}{AB^2}.
+\]
+List sorted triples of primitive pairs $(p_i,q_i)$ with this product
+bound and $0\le q_i\le p_i$. For each triple set
+\[
+ l=\ceil{\frac{BU-H}{A}},\quad u=\floor{\frac{BU+H}{A}},
+ \quad M_i=\floor{\frac{(p_i+q_i)H}{A}}.
+\]
+We require $0<l\le P\le u$ and $r_j r_k\le M_i$ for distinct
+$i,j,k$. Skip $l>u$ and $l^2>M_1M_2M_3$. Otherwise enumerate
+\[
+  \ceil{l/M_i}\le r_i\le\floor{M_jM_k/l},\qquad l\le r_1r_2r_3\le u.
+\]
+The upper bound follows from $r_i P\le M_jM_k$. At each site
+the remaining coordinate $s_i$ is fixed by normalization or is a
+positive integer of the form $(q_i r_i\pm1)/p_i$. Evaluate all eight
+coefficients, retaining all minimizing profiles.
+
+\begin{table}[ht]
+\centering
+\caption{Exact minima and normalized witnesses. In the first three
+rows all sites are coordinate sites and the tuple lists the $r_i$.
+In the other rows it gives $(a,b,c)$ in~\eqref{eq:dense}. The last
+column counts triples evaluated in the full search.}\label{tab:small}
+\begin{tabular}{@{}rrcr@{}}
+\toprule
+$m$ & $H_m$ & Witness & Trials\\
+\midrule
+1&16&$(1,1,2)$&56\\
+2&256&$(2,2,2)$&80\\
+3&5859&$(3,3,3)$&198\\
+4&98304&$(3,6,6)$&245\\
+5&1769472&$(5,9,9)$&607\\
+6&29360128&$(7,14,14)$&645\\
+7&545259520&$(12,20,20)$&1496\\
+8&9361686528&$(17,31,31)$&2559\\
+9&172872433664&$(27,45,46)$&6366\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:small} gives the results. In each row only the stated
+profile minimizes. For the trial counts the initial bound is the best
+among the construction above with $a$ replaced by $\max(1,a)$ and
+the coordinate witnesses with each $r_i\in\{\floor t,\floor t+1\}$.
+Visit triples of first columns in lexicographic order, updating the
+bound between triples. The accompanying \texttt{check\_height.py}
+performs the enumeration using integers. This completes
+Theorem~\ref{thm:main}. Restricting prematurely to~\eqref{eq:dense}
+would give $19,384,6144$ in the first three rows.
+
+\section{The second term}
+
+For $m\ge4$ put $y=2a+1$. Multiplying~\eqref{eq:min} by $2/A$
+gives
+\begin{equation}\label{eq:cost}
+ W=\min \cost(y,b,c),\qquad
+ \cost(y,b,c)=\max\{bc+|N-ybc|,\ (y+1)c\},
+\end{equation}
+where $y\ge3$ is odd and $1\le b\le c$ are integers. Write
+$s=y+b+c$ and $h=\sqrt{dx/3}$. The interaction between the two
+terms in~\eqref{eq:cost} makes it useful to round the odd factor
+separately.
+
+\subsection{Two upper bounds}
+First take $s=\floor{3x}$. Choose $y$ odd nearest $s/3$, and split
+$s-y$ as evenly as possible between $b$ and $c$. Each of the three
+factors differs from $x$ by $O(1)$, and the deviations sum to $-f$.
+Thus $ybc=x^3-fx^2+O(x)$ and $bc,(y+1)c=x^2+O(x)$. It follows
+that
+\begin{equation}\label{eq:floor}
+ W\le(1+f)x^2+O(x).
+\end{equation}
+
+Next take $s=\ceil{3x}$. Choose $y$ odd nearest
+$x+2h+5d/9$ and again split $s-y$ as evenly as possible. In detail,
+\[
+ y=x+2h+k,\qquad k=5d/9+e,\quad |e|\le1,\qquad
+ b,c=x-h+(d-k)/2\mp\varepsilon,\quad 0\le\varepsilon\le1/2.
+\]
+For all sufficiently large $m$ these choices are admissible. Since
+$h^2=dx/3$ and $d,k,\varepsilon$ are bounded, expansion gives
+\begin{align*}
+ ybc
+ &=x^3+dx^2-3xh^2+2h^3+(d-3k)xh+O(x)\\
+ &=x^3-3exh+O(x),\\
+ bc&=x^2-2xh+O(x),\qquad (y+1)c=x^2+xh+O(x).
+\end{align*}
+The shift $5d/9$ cancels the cubic correction before rounding.
+The resulting product error is at most $3xh+O(x)$, exactly the
+allowance between the two costs to this order. Consequently
+\begin{equation}\label{eq:ceil}
+ W\le x^2+xh+O(x).
+\end{equation}
+
+\subsection{A constraint on the sum}
+For any candidate of cost at most $W_0<N$ we have
+\begin{equation}\label{eq:necessary}
+ bc\le W_0,\quad (y+1)c\le W_0,\quad
+ (y-1)bc\ge N-W_0,\quad (y+1)bc\le N+W_0 .
+\end{equation}
+In particular $y\ge N/W_0$ and $c\ge b\ge N/W_0-1$.
+Take any common lower bound $L>0$ on the three factors. By AM--GM
+on $y-1,b,c$ and expansion in the three nonnegative increments over
+$L$ we have
+\begin{equation}\label{eq:sum}
+ (s-1)^3\ge27(N-W_0),\qquad
+ L^2(s-2L)\le ybc\le N+W_0-L^2 .
+\end{equation}
+
+Apply this with $W_0=W$ and write $w=(W-x^2)/x$.
+Theorem~\ref{thm:main} gives $W^3\ge(N-W)^2$, so
+$W\ge x^2-O(x)$ since $W=O(x^2)$. Thus
+$-O(1)\le w\le h+O(1)$. If $s\le\floor{3x}$,
+\begin{equation}\label{eq:floorlower}
+ W\ge x^3-\bigl(x-(1+f)/3\bigr)^3=(1+f)x^2-O(x).
+\end{equation}
+If $s\ge\ceil{3x}$, take $L=N/W-1=x-w+O(1)$,
+using $w=O(\sqrt x)$. From~\eqref{eq:sum},
+\begin{align}
+ d\le s-3x
+ &\le\frac{(x-L)^2(2L+x)}{L^2}+\frac W{L^2}-1
+   =\frac{3w^2+O(|w|+1)}{x} .\label{eq:expand}
+\end{align}
+Indeed $(2L+x)/L^2=3/x+O((|w|+1)/x^2)$, and
+$(|w|+1)^3/x=O(|w|+1)$. Hence $h^2\le w^2+O(|w|+1)$.
+The lower bound on $w$ gives $w\ge h-O(1)$, including when
+$h$ stays bounded. Together the two cases and~\eqref{eq:floor}--\eqref{eq:ceil}
+prove~\eqref{eq:second}.
+
+If $s\le\floor{3x}-1$, the right side of~\eqref{eq:floorlower}
+increases to at least $2x^2-O(x)$, impossible for large $m$.
+By~\eqref{eq:expand}, $s-3x\le d+O(x^{-1/2})$, which excludes
+$s\ge\ceil{3x}+1$ eventually. This proves the assertion on the
+two nearest sums.
+
+\subsection{Sharpness along the given sequence}
+Write $x_m=x$. Infinitely many $m$ satisfy
+$\operatorname{dist}(3x_m,\Z)\ge1/5$. Otherwise for all large $m$
+the nearest integers $n_m$ would satisfy
+$|2n_{m+1}-3n_m|<1$, since $2x_{m+1}=3x_m$. Equality
+$2n_{m+1}=3n_m$ would force every power of two to divide a fixed
+positive integer. Along the indicated subsequence both $f$ and $d$
+are at least $1/5$. Divide~\eqref{eq:second} by $x^{3/2}$ after
+subtracting $x^2$ to obtain~\eqref{eq:sharp}.
+
+\section{An exact search with boundedly many candidates}
+
+The preceding estimates also give an exact procedure without an
+unspecified starting index for the two nearest sums. We retain
+necessary integer inequalities throughout. The procedure below is
+for $m\ge4$. The first three inputs are covered by Table~\ref{tab:small}.
+
+\subsection{An initial bound from integer roots}
+Use as $W_0$ the best cost from the construction in Section~4 and
+the following finite trials, skipping inadmissible triples. At
+$s=\floor{3x}$ try every odd $y$ within six of $\floor{s/3}$.
+At $s=\ceil{3x}$ compute
+\[
+ u=\floor{\sqrt[3]{27s^3N}},\qquad
+ j=\floor{\sqrt{(s^2-u)/9}},
+\]
+and try every odd $y$ within six of $\floor{s/3}+2j$.
+In both cases split $s-y$ as evenly as possible.
+Since $u=\floor{3sx}$ we have $0\le s^2-u-9h^2<2$.
+Thus $h-1<j\le h+\sqrt2/3$. These windows include both
+constructions of Section~5 for large $m$. In particular, writing
+$v=(W_0-x^2)/x$, we have
+\begin{equation}\label{eq:inc}
+ -O(1)\le v\le\min(fx,h)+O(1).
+\end{equation}
+The first construction in Section~4 gives $W_0<N$ for $m\ge10$,
+and the same strict inequality is checked directly for $4\le m\le9$.
+
+Take $L=\ceil{N/W_0}-1\ge1$. Enumerate integer sums satisfying
+\begin{equation}\label{eq:sumrange}
+ s\ge 3L+1,\qquad (s-1)^3\ge27(N-W_0),\qquad
+ s\le 2L-1+\frac{N+W_0}{L^2}.
+\end{equation}
+These bounds follow from $y\ge L+1$, $b,c\ge L$ and~\eqref{eq:sum}.
+They are implementable by integer roots and quotients. Since
+$L=x-v+O(1)$, the arguments of~\eqref{eq:floorlower}
+and~\eqref{eq:expand} apply to these bounds with $v$ in place
+of $w$. Thus the interval itself eventually contains at most the
+two nearest sums.
+
+\subsection{Two filters for the odd factor}
+For each sum keep $y$ odd with $\max(3,L+1)\le y\le s-2L$
+and apply both filters below. The first is effective near the lower
+sum. Put $S=s-1$ and $z=y-1$. Since
+$N-W_0\le zbc\le z(S-z)^2/4$, the identity
+\[
+ \frac{S^3}{27}-\frac{z(S-z)^2}{4}
+ =\frac{(S-3z)^2(4S-3z)}{108}
+\]
+and $z<S$ imply
+\begin{equation}\label{eq:firstfilter}
+ (S-3z)^2\le\frac{4(S^3-27(N-W_0))}{S}.
+\end{equation}
+For $s=\floor{3x}$ the right side is $O(1)$ by~\eqref{eq:inc}
+and $S=3x-1-f$.
+
+The second filter is effective near the upper sum. Put
+\[
+ T=s-3L,\qquad E=N+W_0-L^2(s-2L+1).
+\]
+We have $T\ge1$ and $E\ge0$. Expand $ybc$ in increments over $L$.
+The increments sum to $T$, and the sum of their pair products is at
+most $E/L$ by~\eqref{eq:sum}. One increment is at least $T/3$,
+so the other two sum to at most $3E/(LT)$. Hence
+\begin{equation}\label{eq:secondfilter}
+  y\le L+\frac{3E}{LT}\qquad\text{or}\qquad
+  y\ge s-2L-\frac{3E}{LT}.
+\end{equation}
+At $s=\ceil{3x}$, expansion as in~\eqref{eq:expand} gives
+\[
+ \frac E{L^2}
+ =\frac{(x-L)^2(2L+x)}{L^2}+\frac{W_0}{L^2}-1-d
+ =\frac{3v^2-3h^2+O(|v|+1)}x .
+\]
+Its nonnegativity and~\eqref{eq:inc} force $v=h+O(1)$.
+It follows that $E/L^2=O((h+1)/x)$ and $T=3h+O(1)$.
+As $T\ge1$, the ratio $E/(LT)$ is bounded uniformly.
+
+Intersect the integer intervals from both filters \emph{before}
+looping over $y$. There are at most two intervals per sum. Their
+total number of integers is bounded independently of $m$ by the two
+estimates above for large $m$ and finiteness for smaller $m$.
+
+\subsection{Finishing at a crossing}
+For a retained $y$ set $R=s-y$. In $1\le b\le\floor{R/2}$ with
+$c=R-b$, the cost is the larger of the decreasing function
+\[
+ \max\{N-(y-1)b(R-b),\ (y+1)(R-b)\}
+\]
+and the increasing function $(y+1)b(R-b)-N$. The latter dominates
+precisely when both
+\[
+ yb(R-b)\ge N,\qquad (y+1)(b-1)(R-b)\ge N
+\]
+hold. For an integer variable $0\le z\le\floor{Q/2}$, the first
+$z$ with $z(Q-z)\ge n/l$ is obtained from
+\[
+  J=Q^2-\ceil{4n/l},\qquad
+  z=\ceil{\frac{Q-\floor{\sqrt J}}{2}}
+\]
+if $J\ge0$ and the displayed answer is in range. This follows
+by squaring $Q-2z$. Use an out-of-range threshold when no such $z$
+exists. Apply this rule first with $(Q,z)=(R,b)$ and then with
+$(Q,z)=(R-1,b-1)$, taking account of the shift and the original
+range. Test the later threshold clipped at $\floor{R/2}$ and its
+predecessor when positive. This includes a minimizer for the fixed
+$s,y$, even when the crossing is outside the interval.
+
+All quantities use $O(m)$ bits, clearing rational denominators before
+comparison. The number of trials and arithmetic and root operations is
+bounded. Computing powers and integer roots by elementary powering and
+bisection gives $O(m)$ arithmetic operations on $O(m)$-bit integers.
+This proves the last claim of Theorem~\ref{thm:second}.
+
+\subsection{Checks and scope}
+For $m=40$ the procedure uses 28 final cost
+evaluations after the initial trials and returns
+\[
+ (a,b,c)=(6967561,13929487,13929488).
+\]
+The proof gives no universal cap of 28. Figure~\ref{fig:round}
+compares the exact minima with the second term.
+The companion \texttt{test\_height.py} checks the filters against
+a direct search through $m=12$ and verifies all 64 coefficients
+of~\eqref{eq:return} for nine exponents including $m=320$.
+The calculations concern a single copy and width at most two.
+Allowing extra states removes the argument forcing a two-cycle
+on all primitive components.
+
+A separate Lean proof checks the inequality $A(B-H)^2\le2H^3$
+for normalized real columns with absolute determinant one,
+$p_i\ge1$, $0\le q_i\le p_i$, $r_i>0$, the eight coefficient
+bounds, and at each site either $p_i+q_i\le p_i^2$ or
+$p_i=q_i=1$, $s_i=r_i+1$. Here $A>0$ and $0\le H<B$.
+The integral orbit, profile classification, finite computations and
+asymptotic results use the arguments in this paper.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9.8pt,y=164pt,font=\footnotesize]
+ \colorlet{actual}{teal!75!black}
+ \colorlet{predict}{orange!65!black}
+ \foreach \v in {0,0.2,0.4,0.6,0.8}{
+   \draw[black!15] (3,\v) -- (41,\v);
+   \node[left] at (3,\v) {$\v$};
+ }
+ \foreach \i in {4,8,12,16,20,24,28,32,36,40}{
+   \draw ( \i,0) -- ++(0,-0.018) node[below] {$\i$};
+ }
+ \draw (3,0.8) -- (3,0) -- (41,0) node[right] {$m$};
+ \foreach \i/\v/\w in {
+    4/0.454203/0.341077,
+    5/0.556282/0.314867,
+    6/0.331828/0.204056,
+    7/0.566599/0.373811,
+    8/0.399643/0.207207,
+    9/0.682287/0.480696,
+    10/0.263801/0.115196,
+    11/0.192795/0.141086,
+    12/0.519370/0.443311,
+    13/0.467332/0.357938,
+    14/0.521327/0.438383,
+    15/0.596823/0.536908,
+    16/0.336282/0.314756,
+    17/0.586486/0.561493,
+    18/0.586333/0.553393,
+    19/0.573836/0.541017,
+    20/0.334789/0.325140,
+    21/0.588724/0.570299,
+    22/0.408562/0.393100,
+    23/0.496145/0.481448,
+    24/0.128163/0.119811,
+    25/0.441055/0.433819,
+    26/0.540146/0.531317,
+    27/0.305243/0.300189,
+    28/0.372315/0.367655,
+    29/0.453494/0.450284,
+    30/0.372996/0.370764,
+    31/0.455161/0.454092,
+    32/0.378870/0.377667,
+    33/0.218536/0.217444,
+    34/0.487981/0.487431,
+    35/0.436580/0.435565,
+    36/0.534096/0.533456,
+    37/0.510574/0.510095,
+    38/0.473145/0.472894,
+    39/0.411259/0.410824,
+    40/0.503687/0.503155}{
+   \draw[black!50] (\i,\w) -- (\i,\v);
+   \draw[predict,very thick] (\i-0.31,\w) -- (\i+0.31,\w);
+   \fill[actual] (\i,\v) circle[radius=1.7pt];
+ }
+\end{tikzpicture}
+\caption{The scaled excess $(W-x^2)/x^{3/2}$ (dots) and
+$\min\{f\sqrt x,\sqrt{d/3}\}$ (bars) for $4\le m\le40$.
+The two symbols approach each other even as the excess oscillates.
+Only the plot uses rounded values.}\label{fig:round}
+\end{figure}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{spectra}
+Chunqing Liu and Chuyu Liu, \emph{Denominator spectra and minimum
+catalyst width in arithmetic tensor geometry}, 2026,
+\href{https://hexagonmath.org/pdf/2612.08714v1}{Hexagon 2612.08714v1}.
+\bibitem{galois}
+Chunqing Liu and Chuyu Liu, \emph{Exact catalysis and Galois orbits
+in arithmetic tensor geometry}, 2026,
+\href{https://hexagonmath.org/pdf/2612.07845v1}{Hexagon 2612.07845v1}.
+\end{thebibliography}
+\end{document}

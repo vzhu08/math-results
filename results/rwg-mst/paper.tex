@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.35in,textheight=9.18in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Spanning tree costs under connectivity conditioning]{Minimum spanning tree costs in a random graph conditioned on connectivity}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the argument,
+drafted the article and carried out finite checks. A separate Codex session
+reviewed the mathematical argument.}
+\date{December 27, 2026}
+\begin{abstract}
+Each edge of a complete graph independently receives an integer cost
+between $1$ and $K$ or is absent, with the same law for every edge.
+We give a finite formula for the expected minimum spanning tree cost
+conditional on connectivity. A triangular inversion recovers the
+connected contribution from the unconditional cost of a spanning forest.
+We also compute the joint generating polynomial of the component counts
+at all thresholds on connected samples. The mean and each evaluation of
+the polynomial take $O(Kn^2)$ arithmetic operations on $n$ vertices.
+\end{abstract}
+\maketitle
+
+\section{The conditional mean}
+
+Zeilberger's question~\cite[Homework 19, problem 3]{Z} asks for a
+closed form for the mean cost of a minimum spanning tree in
+$\mathrm{RWG}(n,p,K)$. Each unordered pair of distinct vertices is
+present independently with probability $p$. Present edges receive
+independent uniform costs in $\{1,\ldots,K\}$. We follow the averaging
+convention of problem 1 in the same assignment and condition on the
+graph being connected. On two vertices this gives $(K+1)/2$ for $p>0$,
+whereas counting disconnected samples at cost zero gives $p(K+1)/2$.
+
+Allow any common law on $\{1,\ldots,K,\infty\}$, independently across
+pairs, where $\infty$ denotes absence. Take $n,K\ge1$. Write $G_t$ for
+the graph retaining edges of cost at most $t$, and set
+\[
+  q_t=\Prob(\text{a given pair has cost greater than }t),
+  \qquad 0\le t\le K.
+\]
+Thus $q_t=1-pt/K$ in the question. Write $C$ for the event that $G_K$
+is connected, and $W$ for the minimum spanning tree cost on $C$.
+Assume $n=1$ or $q_K<1$. Then $\Prob(C)>0$, since even a specified
+spanning tree occurs with probability $(1-q_K)^{n-1}$.
+
+For $1\le j\le i\le n$ define two lower triangular matrices by
+\begin{equation}\label{mat}
+ A(q)_{ij}=\binom{i}{j}q^{j(i-j)},\qquad
+ B(q)_{ij}=\binom{i-1}{j-1}q^{j(i-j)}.
+\end{equation}
+Use $0^0=1$. Both have unit diagonal. For such a matrix $T$ write
+$R(T)=\sum_{r=0}^{n-1}(I-T)^r$, its inverse by strict lower triangularity
+of $I-T$. All vectors below are columns indexed from $1$ to $n$.
+
+\begin{theorem}\label{mean}
+With $\mathbf1$ the all-ones vector, put
+\begin{align}
+ c(t)&=R(B(q_t))\mathbf1,\qquad d(t)=A(q_t)c(t),\label{cd}\\
+ m&=R(A(q_K))\sum_{t=0}^{K-1}\bigl(d(t)-d(K)\bigr).\label{m}
+\end{align}
+Then $\Prob(C)=c_n(K)$ and $\E[W\mid C]=m_n/c_n(K)$.
+Both expressions take $O(Kn^2)$ arithmetic operations to evaluate.
+\end{theorem}
+
+Fill and Steele~\cite[\S1]{FS} express the mean for a fixed connected
+graph with continuous uniform lengths through its Tutte polynomial.
+Gamarnik~\cite[\S\S2--3]{G} uses connected labelled graph counts
+to compute exact means on complete graphs with uniform or exponential
+lengths. Sarikhani and Hartmann~\cite{SH} study the weight distribution
+on connected Erd\H{o}s--R\'enyi samples by large-deviation sampling.
+Here the edges at an intermediate threshold are independent before
+conditioning. Conditioning changes their law. The outer inversion
+in~\eqref{m} allows all intermediate calculations to use the
+independent law.
+
+\section{Extracting the connected contribution}
+
+\begin{proof}[Proof of Theorem~\ref{mean}]
+On $i$ vertices, let $\kappa_t$ count components of $G_t$, including
+isolated vertices. For a fixed $j$-set $S$ to be a component at time
+$t$, its induced graph must be connected and all $j(i-j)$ crossing
+edges must have cost greater than $t$. These conditions are independent.
+If $\gamma_j(t)$ is the connection probability on $j$ vertices, then
+\[
+ \Prob(S\text{ is a component of }G_t)=\gamma_j(t)q_t^{j(i-j)}.
+\]
+Sum over sets containing vertex 1. Exactly one is its component,
+giving $B(q_t)\gamma(t)=\mathbf1$. Thus $\gamma=c$. Summing instead
+over all nonempty sets shows that $\E\kappa_t=d_i(t)$.
+
+Let $F$ be the minimum cost of a forest consisting of one spanning
+tree in each final component. For every outcome,
+\begin{equation}\label{rank}
+ F=\sum_{t=0}^{K-1}(\kappa_t-\kappa_K).
+\end{equation}
+Indeed, a spanning forest uses $i-\kappa_K$ edges. At most
+$i-\kappa_t$ of them can have cost at most $t$, by acyclicity on each
+component of $G_t$. Taking edges in nondecreasing order and keeping
+each edge that joins two different current components attains this
+bound for every $t$. After all edges up to $t$ have been processed,
+the endpoints of each skipped edge are connected by kept edges.
+The kept forest therefore has the same components as $G_t$, regardless
+of the order within ties. Sum the numbers of edges of cost greater
+than $t$ to obtain~\eqref{rank}.
+
+For $j$ vertices let $u_j$ be the expectation of the tree cost counted
+as zero on disconnected samples. Each final component contributes
+its tree cost once to $F$. The event that all edges crossing a given
+$j$-set are absent is independent of the internal weighted graph,
+and the graph on the complementary vertices is unrestricted. Hence
+\[
+ \E F=\sum_{j=1}^i\binom{i}{j}q_K^{j(i-j)}u_j.
+\]
+Comparison with~\eqref{rank} and inversion give $u=m$. Dividing by
+the connection probability proves the formula.
+
+For each $q_t$, tabulate the powers through exponent $n^2$ and use
+a single table of binomial coefficients. Apply each inverse by forward
+substitution in its triangular system. Each threshold needs $O(n^2)$
+operations and the final solve costs another $O(n^2)$.
+\end{proof}
+
+For example, take $n=4$, $p=3/5$, $K=3$. Multiplying each assignment
+probability by $5^6$, an absent edge has weight 2 and each of the
+three costs has weight 1. Equations~\eqref{cd}--\eqref{m} give
+$5^6c_4(3)=11961$ and $5^6m_4=63514$, hence the mean $63514/11961$.
+For $K=1$ every connected sample costs $n-1$.
+
+\section{The joint threshold law}
+
+Write $z_0,\ldots,z_{K-1}$ for commuting indeterminates. To track the
+whole history it suffices to separate the component containing vertex
+1 at the current threshold. No edge from this component to its
+complement could have appeared at an earlier threshold either.
+
+\begin{theorem}\label{joint}
+Set $Z_t=\prod_{s<t}z_s$, $U_0(i)=1$ for $1\le i\le n$ and
+$P_t(0)=1$, $P_t(i)=Z_t U_t(i)$ for $i>0$. For $t=0,\ldots,K$ let
+$b_{ij}=B(q_t)_{ij}$ and compute
+\begin{align}
+ V_t(i)&=U_t(i)-\sum_{j=1}^{i-1} b_{ij} V_t(j)P_t(i-j),\label{v}\\
+ U_{t+1}(i)&=\sum_{j=1}^i b_{ij} V_t(j)P_{t+1}(i-j)
+     \qquad(t<K).\label{u}
+\end{align}
+Each line uses increasing $i$ from $1$ through $n$. Then
+\[
+ V_K(n)=\E\left[\mathbf1_C\prod_{s<K}z_s^{\kappa_s-1}\right].
+\]
+In particular $V_K(n)$ evaluated at all $z_s=z$, divided by $c_n(K)$,
+is the conditional probability generating polynomial of $W$.
+\end{theorem}
+
+\begin{proof}
+On a nonempty vertex set, give a history the weight
+$\prod_{s<t}z_s^{\kappa_s-1}$. We show that $U_t(i)$ is the expected
+weight and $V_t(i)$ the expected weight restricted to samples connected
+at $t$, with no renormalization. Thus $P_t(i)$ uses exponents
+$\kappa_s$ on the entire set, also valid on the empty set.
+
+The assertion for $U_0$ follows from the empty product. Split by
+the vertex set of the component containing vertex 1 at $t$. If it
+has size $j$, the absence of crossing edges up to $t$ ensures that
+the earlier component counts add across the two sets. Charge the
+subtraction of 1 in each exponent to the root side alone. The two
+internal histories and the crossing-edge condition are independent,
+so summing over the root side gives
+\[
+ U_t(i)=\sum_{j=1}^i b_{ij} V_t(j)P_t(i-j).
+\]
+The last term is $V_t(i)$, proving~\eqref{v}. For the weight through
+time $t$ itself, the root side contributes one component at $t$ and
+so has exponent zero there. The complement contributes its full
+history through $t$. This gives~\eqref{u} and completes the induction.
+On $C$, equation~\eqref{rank} identifies the sum of the exponents
+with $W$.
+\end{proof}
+
+The recurrences use $O(Kn^2)$ additions, subtractions and multiplications
+and remain valid when some $z_s=0$. They give an arithmetic circuit,
+with no assertion that listing all monomials has the same cost.
+For instance, substituting $z_s=1+x$ modulo $x^3$ and normalizing by
+$c_n(K)$ gives the mean and the second binomial moment as the coefficients
+of $x$ and $x^2$. These operation counts concern exact arithmetic.
+They give no bound on bit sizes or floating-point cancellation.
+
+\begin{thebibliography}{9}
+\bibitem{FS}
+J.~A. Fill and J.~M. Steele,
+\emph{Exact expectations of minimal spanning trees for graphs with random
+edge weights}, \href{https://www.ams.jhu.edu/~fill/papers/mst.pdf}{author's version}.
+\bibitem{G}
+D. Gamarnik, \emph{The expected value of random minimal length spanning
+tree of a complete graph},
+\href{https://www.mit.edu/~gamarnik/Papers/SODA05_paper_SpanningTrees1.pdf}{author's version}.
+\bibitem{SH}
+M. Sarikhani and A.~K. Hartmann, \emph{Large deviation properties of minimum
+spanning trees for random graphs}, \href{https://arxiv.org/abs/2512.13418}{arXiv:2512.13418} (2025).
+\bibitem{Z}
+D. Zeilberger, \emph{An on-line course in using Maple to study quantum
+computing and algorithmic graph theory}, Rutgers University,
+\href{https://sites.math.rutgers.edu/~zeilberg/qc25.html}{assignment of April 3, 2025},
+problems 1 and 3.
+\end{thebibliography}
+\end{document}

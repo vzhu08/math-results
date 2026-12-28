@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How precision replaces parallel runs in arithmetic wire cost · Vincent Zhu</title>
+<meta name="description" content="Gives the precision-adjusted cost rate for compatible folded tagged equality products.">
+<meta name="author" content="Vincent Zhu">
+<link rel="canonical" href="https://vzhu08.github.io/math-results/results/folded-wire/">
+<meta property="og:title" content="How precision replaces parallel runs in arithmetic wire cost · Vincent Zhu">
+<meta property="og:description" content="Gives the precision-adjusted cost rate for compatible folded tagged equality products.">
+<meta property="og:url" content="https://vzhu08.github.io/math-results/results/folded-wire/">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="/math-results/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math-results/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math-results/katex/katex.min.css">
+<link rel="stylesheet" href="/math-results/style.css">
+<script type="module" src="/math-results/ui.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<a class="brand" href="/math-results/"><img src="/math-results/mark.svg" width="37" height="37" alt="">Vincent Zhu</a>
+<nav aria-label="Main"><a href="/math-results/" aria-current="page">Catalog</a><a href="/math-results/record/">External record</a><a href="/math-results/about/">About</a>
+<a class="github" href="https://github.com/vzhu08/math-results">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="content" class="wrap"><div class="crumb"><a href="/math-results/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All results</a></div><div class="reader ">
+    <div class="page-body"><div class="topic">Optimization · Research project</div><h1 id="how-precision-replaces-parallel-runs-in-arithmetic-wire-cost">How precision replaces parallel runs in arithmetic wire cost</h1>
+    <p class="credit">Research directed by <strong>Vincent Zhu</strong> with AI assistance.</p><div class="actions jump-mobile"><a href="#cite">Cite result</a>
+    <a href="#external-record">External record</a><a href="#catalog-papers">Documents</a></div><aside class="scope" id="catalog-evidence" aria-label="Evidence and prior work">
+    <p>Gives the precision-adjusted cost rate for compatible folded tagged equality products.</p>
+    <dl><dt>Evidence</dt><dd><a href="/math-results/results/folded-wire/paper.pdf">Paper</a> · <a href="/math-results/results/folded-wire/cost-limit/">Conditional Lean step</a></dd><dt>Prior work</dt><dd><a href="/math-results/prior-work/#precision-and-the-folded-wire-cost-rate">Believed novel</a></dd></dl>
+    </aside><section class="papers" id="catalog-papers"><h2>Related documents</h2>
+  <div class="document"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h5"/></svg><div>
+  <a href="/math-results/papers/folded-wire/paper/">How precision replaces parallel runs in arithmetic wire cost</a><div class="sources">
+  <a href="/math-results/results/folded-wire/paper.pdf">Read PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="/math-results/results/folded-wire/paper.tex">LaTeX</a><a href="/math-results/papers/folded-wire/paper/#cite">Cite document</a></div></div></div></section>
+    <article class="prose">
+<p><strong>Vincent Zhu</strong> · Research direction · Version 1 · 27 December 2026</p>
+<p><a href="/math-results/results/folded-wire/paper.pdf">Paper (PDF)</a> · <a href="/math-results/results/folded-wire/paper.tex">LaTeX source</a> · <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/folded-wire/paper-source.zip">Source ZIP</a></p>
+<p>The paper studies the maximum wire cost of a summand in sums of layered weighted automata for compatible folded tagged equality products on a line. The stated model permits multiple wire lengths and labels that skip sites.</p>
+<h2 id="cost-and-arithmetic-precision">Cost and arithmetic precision</h2>
+<p><a href="/math-results/prior-work/#precision-and-the-folded-wire-cost-rate">Prior work</a></p>
+<p>For compatible folded tagged equality products, the cost-rate law uses a divergence-ball maximum of the capped-span price. With grid denominator <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>, divisible corrections of modulus <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> and positive relative error <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span>, the finite precision contribution is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>h</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>m</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>e</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B=\log_2(1+\log h/(\log m+\log(1/e)))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mord">/</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord">1/</span><span class="mord mathnormal">e</span><span class="mclose">)))</span></span></span></span>. The rate uses its limit after normalization by block length. Exact error zero has <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. The construction covers coprime <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo separator="true">,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">h,m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span></span></span></span> and permits unbounded magnitudes. The result assumes the run count tends to infinity or there is a single branch.</p>
+<p><a href="/math-results/results/folded-wire/cost-limit/">Lean verifies</a> the compact-space convergence step from the stated necessary and sufficient estimates.</p>
+<h2 id="retained-squared-mass-and-inverse-cost">Retained squared mass and inverse cost</h2>
+<p><a href="/math-results/prior-work/#folded-wire-retained-mass-and-inverse-cost">Prior work</a></p>
+<p>The written theorem gives a variational exponent for retained squared mass at fixed cost rate, including bounded run counts. For a prescribed positive finite exponent it gives the inverse cost subject to the stated assumptions.</p>
+<p><a href="/math-results/results/folded-wire/mass-limit/">Lean verifies</a> convergence of the normalized negative logarithm under the dense-mesh and exponential estimate hypotheses.</p>
+<h2 id="joint-gaussian-transition">Joint Gaussian transition</h2>
+<p><a href="/math-results/prior-work/#folded-wire-joint-gaussian-transition">Prior work</a></p>
+<p>At positive critical run rate, with precision loss <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo stretchy="false">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">o(\sqrt n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0503em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mopen">(</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="padding-left:0.833em;">n</span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, the optimal score converges to the joint Gaussian probability for the active folded inequalities at the specified continuity points.</p>
+<h2 id="finite-cut-transport">Finite cut transport</h2>
+<p><a href="/math-results/prior-work/#folded-wire-finite-cut-transport">Prior work</a></p>
+<p>Cut inequalities on finitely many levels imply the corresponding weighted span inequality under arbitrary monotone coordinates, with real weights and tied levels allowed.</p>
+<h2 id="capped-fractional-cost">Capped fractional cost</h2>
+<p><a href="/math-results/prior-work/#folded-wire-capped-fractional-duality">Prior work</a></p>
+<p>The finite capped fractional allocation problem attains its dual bound at a threshold equal to zero or one of the listed widths.</p>
+<h2 id="exact-threshold-attainment">Exact threshold attainment</h2>
+<p><a href="/math-results/prior-work/#folded-wire-exact-threshold-attainment">Prior work</a></p>
+<p>With positive weights, capped widths and a zero profile, attaining the threshold dual bound at every budget is equivalent to realizing the required profile at every width.</p>
+<h2 id="simultaneous-integer-powers-for-bounded-digits">Simultaneous integer powers for bounded digits</h2>
+<p><a href="/math-results/prior-work/#folded-wire-simultaneous-integer-powers">Prior work</a></p>
+<p>Under the stated finite digit, base, divisibility and size hypotheses, one set of weights and one numerator give the required pair-dependent correction bound for every bounded digit pair.</p>
+<h2 id="verification">Verification</h2>
+<p>Independent AI reviewers checked the written cost, retained-mass and Gaussian arguments. The <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/folded-wire/wire_examples.py">finite wire tests</a> and <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/folded-wire/precision_examples.py">arithmetic tests</a> reproduce the examples, including the six-copy comparison. Lean verifies the <a href="/math-results/results/folded-wire/greedy/">fractional duality</a>, <a href="/math-results/results/folded-wire/transport/">cut transport</a>, <a href="/math-results/results/folded-wire/simultaneous/">simultaneous powers</a>, <a href="/math-results/results/folded-wire/saturation/">threshold attainment</a> and the two conditional steps described above. The model estimates and Gaussian transition appear as written proofs. The construction allows unbounded numerical magnitudes. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the arguments and formalized the stated finite and conditional results.</p>
+<p>The comparison with <a href="https://doi.org/10.5281/zenodo.25135691">Pullagurla's manuscript</a> uses the accounts in <a href="https://arxiv.org/pdf/2612.36054">Gao</a> and <a href="https://hexagonmath.org/pdf/2612.02380v1">Zhan</a> because the primary text was unavailable.</p>
+</article>
+    <section id="catalog-companions"><h2>Companion results</h2><ul><li><a href="/math-results/results/folded-wire/sections/retained-squared-mass-and-inverse-cost/">Retained squared mass and inverse cost</a></li><li><a href="/math-results/results/folded-wire/sections/joint-gaussian-transition/">Joint Gaussian transition</a></li><li><a href="/math-results/results/folded-wire/sections/finite-cut-transport/">Finite cut transport</a></li><li><a href="/math-results/results/folded-wire/sections/capped-fractional-cost/">Capped fractional cost</a></li><li><a href="/math-results/results/folded-wire/sections/exact-threshold-attainment/">Exact threshold attainment</a></li><li><a href="/math-results/results/folded-wire/sections/simultaneous-integer-powers-for-bounded-digits/">Simultaneous integer powers for bounded digits</a></li></ul></section>
+    <section id="external-record" class="external">
+    <h2>External checks and use</h2>
+    <p>No public evidence has been logged for this result yet. Coverage is incomplete.</p>
+    <div class="actions"><a href="https://github.com/vzhu08/math-results/issues/new?title=External+evidence+or+correction+%E2%80%94+How+precision+replaces+parallel+runs+in+arithmetic+wire+cost&amp;body=Result+and+version%3A+https%3A%2F%2Fgithub.com%2Fvzhu08%2Fmath-results%2Fblob%2F0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23%2Fresults%2Ffolded-wire%2FREADME.md%0A%0AType+%28confirmation%2C+citation%2C+use%2C+correction+or+Lean+replay%29%3A+%0A%0APublic+source%2C+authors+and+date%3A+%0A%0AExact+claim%2C+theorem+or+page%3A+%0A%0AWhat+was+checked%2C+used+or+disputed%3F+Include+any+limitations+and+your+connection+to+the+work.%0A%0A%0A%0AThis+issue+is+public.+Please+omit+private+correspondence+and+unpublished+material." class="button outline">Report evidence <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="/math-results/record/">View full record <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section><section class="cite" id="cite"><div class="cite-head"><h2>Cite this result</h2>
+  <div class="actions"><button type="button" class="button outline" data-copy hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8ZM15 4V3H3v13h1"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+  <a class="button outline" href="/math-results/cite/zhu-results-folded-wire.bib" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> .bib</a></div></div>
+  <pre><code>@misc{zhu-results-folded-wire,
+  author = {Zhu, Vincent},
+  title = {{How precision replaces parallel runs in arithmetic wire cost}},
+  year = {2026},
+  howpublished = {Mathematical results catalog},
+  note = {Research note. Research directed by Vincent Zhu with AI assistance. Catalog snapshot 2026-12-27, revision 0b5ef32f7f9e},
+  url = {https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/folded-wire/README.md}
+}</code></pre>
+  <p class="dim">This citation points to <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/folded-wire/README.md">revision 0b5ef32f7f</a>.
+  See <a href="/math-results/versions/">version history</a> for earlier releases.</p></section>
+    </div><aside class="sidebar"><nav aria-label="Page sections">
+    <div class="jumps"><a href="#catalog-evidence">Evidence &amp; prior work</a><a href="#catalog-papers">Documents</a><a href="#catalog-companions">Companion results</a><a href="#external-record">External record (0)</a><a href="#cite">Cite this result</a></div>
+    <div class="contents"><b>In this note</b><a href="#cost-and-arithmetic-precision">Cost and arithmetic precision</a><a href="#retained-squared-mass-and-inverse-cost">Retained squared mass and inverse cost</a><a href="#joint-gaussian-transition">Joint Gaussian transition</a><a href="#finite-cut-transport">Finite cut transport</a><a href="#capped-fractional-cost">Capped fractional cost</a><a href="#exact-threshold-attainment">Exact threshold attainment</a><a href="#simultaneous-integer-powers-for-bounded-digits">Simultaneous integer powers for bounded digits</a><a href="#verification">Verification</a></div>
+    <a href="https://github.com/vzhu08/math-results/blob/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23/results/folded-wire/README.md" class="source">GitHub source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav></aside></div></main>
+<footer class="wrap"><div class="foot">
+<div><strong>Vincent Zhu</strong><span>Research direction · AI-assisted mathematics</span></div>
+<div><a href="/math-results/verify/">Verification</a> <a href="/math-results/prior-work/">Prior work</a> <a href="/math-results/versions/">Versions</a>
+<a href="/math-results/citations.bib">All BibTeX <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+<div class="revision">Catalog snapshot · 27 Dec 2026 · <a href="https://github.com/vzhu08/math-results/commit/0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23">0b5ef32f7f</a></div>
+</footer></body></html>

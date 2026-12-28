@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\mathcal N}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Maximum commuting families of self-maps]{Maximum commuting families of self-maps\\ of a finite set}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex developed the arguments,
+checked finite cases and drafted the paper. Separate Codex reviewers checked
+the induction, the equality cases and the corollaries.}
+\date{December 27, 2026}
+\begin{abstract}
+For $n\ge7$ the largest pairwise commuting family of self-maps of
+an $n$-point set has size $1+\max_{1\le r\le n}r^{n-r}$.
+We classify all cases of equality, proving a conjecture of Cain,
+Malheiro and Paulista.
+The proof also recovers the small cases and gives the corresponding
+classification for partial maps. An idempotent of intermediate rank
+allows a simultaneous restriction and quotient. In its absence,
+each member is determined within the family by its values on the
+points missed by all singular members. A nontrivial permutation
+then forces the loss of a free coordinate.
+\end{abstract}
+\maketitle
+
+\section{The extremal families}
+
+Write $\TT(X)$ for the monoid of maps $X\to X$, with $fg(x)=f(g(x))$.
+How large can a commutative subsemigroup be, and which ones attain
+the maximum? Ara\'ujo posed this question in Durham in 2015~\cite{A}.
+Cameron et al.~\cite{C} treated null semigroups, in which every product
+of two elements is the same. Cain, Malheiro and Paulista~\cite{CMP}
+settled the commutative nilpotent case and proposed the general
+answer in Conjecture~4.1 of the published article. Paulista~\cite{P} characterized
+the extremizers through degree six and for several special classes,
+including semigroups with a unique idempotent. Her Conjecture~7.5
+specifies the extremizers for all larger degrees.
+
+For $n=|X|\ge1$ put
+\[
+  \xi(n)=\max_{1\le r\le n} r^{n-r},\qquad
+  F(n)=\begin{cases}
+    2^{n-1}& n\le6,\\
+    1+\xi(n)& n\ge7.
+  \end{cases}
+\]
+Here $r$ is integral. For $z\in R\subseteq X$ define
+\begin{align*}
+  S_z&=\{f\in\TT(X):f(x)\in\{x,z\}\text{ for all }x\in X\},\\
+  \NN(R,z)&=\{f\in\TT(X): f(X)\subseteq R,\ f(y)=z\text{ for all }y\in R\}.
+\end{align*}
+
+\begin{theorem}\label{main}
+The largest cardinality of a pairwise commuting family in $\TT(X)$
+is $F(n)$. All families attaining the maximum are as follows.
+\begin{enumerate}
+\item For $1\le n\le6$ they are the families $S_z$, together with
+the full permutation group when $n=2$.
+\item For $n\ge7$ they are the families $\{\id_X\}\cup\NN(R,z)$
+where $z\in R$ and $r=|R|$ attains the maximum in $\xi(n)$.
+\end{enumerate}
+The same statements hold for commutative subsemigroups.
+\end{theorem}
+
+Indeed, $S_z$ has an independent choice at each point except $z$.
+Composition corresponds to taking the union of the sets of points
+moved to $z$. In $\NN(R,z)$ there are $r$ choices at each of the
+$n-r$ points outside $R$, and any two maps compose to the constant
+$c_z$ with value $z$. For $n\ge7$ the maximizing $r$ is strictly
+less than $n$, so the identity adds one element. This proves
+attainment. Every largest commuting family contains the identity and
+is closed under composition, since any missing product would commute
+with every member. It remains to bound and classify these monoids.
+
+\section{Two estimates}
+
+\begin{lemma}\label{bounds}
+For $n\ge3$,
+\begin{equation}\label{unit}
+  \xi(n-1)+2^{n-2}< F(n).
+\end{equation}
+For $k,l\ge2$ with $n=k+l-1$,
+\begin{equation}\label{prod}
+  F(k)F(l)\le F(n),
+\end{equation}
+with strict inequality for $n\ge7$.
+\end{lemma}
+
+\begin{proof}
+The first seven values of $\xi$ are $1,1,2,4,9,27,81$.
+For $m\ge6$, an optimizer satisfies $3\le r<m$ since
+$3^{m-3}>2^{m-2}\ge1$. Keeping this $r$ at $m+1$ gives
+$\xi(m+1)\ge3\xi(m)$. Hence $\xi(n)>2^{n-1}$ for $n\ge7$.
+In that range the left side of~\eqref{unit} is at most
+$\xi(n)/3+2^{n-2}<\xi(n)$. The smaller cases follow from the list.
+
+If both indices are at most six, the product in~\eqref{prod} equals
+$2^{n-1}$. If exactly one is larger, use $F(m+1)>2F(m)$ for $m\ge7$
+repeatedly, starting at that index. If both are larger, take optimizers
+$r,s$ at $k,l$, respectively. Set $a=k-r$, $b=l-s$, $t=r+s-1$.
+Then $a,b\ge1$, $t>\max(r,s)$ and $n-t=a+b$. Consequently
+\[
+  F(k)F(l)=(1+r^a)(1+s^b)\le t^{a+b}\le \xi(n)<F(n).
+  \qedhere
+\]
+\end{proof}
+
+The optimizer in $\xi(n)$ is unique for $n\ge3$. The ratio of
+successive terms is $(1+1/r)^{n-r-1}/r$, strictly decreasing in $r$.
+An equality of adjacent powers of coprime bases would force both
+powers to be one, which requires $r=1$ and $n=2$.
+
+\section{Proof of Theorem~\ref{main}}
+
+We induct on $n$, taking $M$ to be a largest pairwise commuting
+family. Thus $M$ is a monoid and $|M|\ge F(n)$. For $n=1$ the
+claim is immediate. For $n=2$ the two constants and the transposition
+are pairwise noncommuting, giving exactly the three stated possibilities.
+Assume $n\ge3$.
+
+\subsection*{An idempotent of intermediate rank}
+Suppose $e^2=e$ in $M$, with $B=e(X)$ of cardinality $2\le k<n$.
+Since $B$ is the fixed point set of $e$, commutation with $e$ makes
+$B$ invariant under $M$. Each $f\in M$ acts on $B$ by restriction
+and on $Y=(X\setminus B)\cup\{*\}$ by collapsing $B$ to a point $*$.
+Denote the two induced maps by $f_B$ and $\bar f$.
+
+The map $f\mapsto(f_B,\bar f)$ is injective. For $x\notin B$,
+$\bar f(x)$ gives $f(x)$ unless $\bar f(x)=*$. In the latter case
+$f(x)\in B$, so
+\[
+  f(x)=e(f(x))=f_B(e(x)).
+\]
+Both induced families commute. Applying induction and~\eqref{prod}
+gives $|M|\le F(k)F(n-k+1)\le F(n)$. Thus $n\le6$, both induced
+families are extremal, and every pair of their members occurs.
+
+The quotient family fixes $*$, so by induction it is $S_*$ on $Y$.
+Indeed a two-point permutation group has no common fixed point, and
+the only common fixed point of $S_z$ is $z$. Pair each restriction
+with the identity of $Y$. The resulting maps fix every outside point
+$x$, hence also $e(x)$ by commutation. The restriction family therefore
+has a common fixed point. It too is of the form $S_z$, now on $B$,
+and $e(x)=z$ for every $x\notin B$. Reconstruction gives
+$f(x)\in\{x,z\}$ for all $f\in M$ and all $x$. Equality of sizes
+implies $M=S_z$.
+
+\subsection*{No idempotent of intermediate rank}
+It remains to consider the case in which every idempotent is either
+the identity or a constant. Let $U$ consist of the permutations in $M$. They form an abelian
+group since each inverse is a power. If its orbits have sizes
+$b_1,\ldots,b_h$, a member of $U$ is determined by its values on
+orbit representatives. In fact $u(v(x))=v(u(x))$ for $u,v\in U$.
+Thus
+\[
+ |U|\le \prod_i b_i\le 2^{n-h},
+\]
+using $b\le 2^{b-1}$. For $h=1$ the first bound gives
+$|U|\le n<2^{n-1}$. For $h\ge2$ the second gives $|U|\le2^{n-2}$.
+In either case $U$ alone is too small.
+
+The singular maps $N=M\setminus U$ form a nonempty ideal since
+a product has rank at most that of each factor. Each $f\in N$ has
+an idempotent power. Indeed, in its eventually periodic sequence of
+powers take an exponent in the periodic part divisible by the period.
+This idempotent must be constant. Distinct constants do not commute,
+so the constant is the same $c_z$ for every $f$. All of $M$ fixes $z$
+by commutation with $c_z$. In particular $h\ge2$.
+
+\subsection*{Values on the missed points}
+Put
+\[
+ R=\bigcup_{f\in N} f(X), \qquad D=X\setminus R,\qquad r=|R|,\quad d=|D|.
+\]
+Every $x\ne z$ is $g(a)$ for some $a\in D$ and $g\in M$. To see
+this, trace back from $x$ by choosing a predecessor under any element
+of $N$ as long as one exists. No predecessor is $z$. A repeated
+point would give a nonempty product in $N$ fixing that point, although
+a power of the product is $c_z$. Thus the trace stops at a point
+of $D$, and the composite gives $g$, possibly the identity.
+
+In particular $d\ge1$. Every $f\in M$ is determined by its values on
+$D$, since $f(g(a))=g(f(a))$ and $f(z)=z$. This gives an injection
+$N\hookrightarrow R^D$. If $u\in U$ is nonidentity then $uN=N$,
+so $u$ permutes $R$ and $D$. It must move some $a\in D$ by the same
+determination property. For every $f\in N$ the coordinate $u(a)$ is
+redundant, as $f(u(a))=u(f(a))$. Hence
+\[
+ |M|\le 2^{n-2}+r^{d-1}\le 2^{n-2}+\xi(n-1)<F(n)
+\]
+by~\eqref{unit}, a contradiction.
+
+We are left with $U=\{\id_X\}$ and $|M|\le 1+r^d\le1+\xi(n)$.
+This is too small for $3\le n\le6$. For $n\ge7$ we must have
+$r^d=\xi(n)$ and every assignment $D\to R$ occurs in $N$.
+In particular $d\ge2$, since $d=1$ gives $n-1<\xi(n)$.
+
+Fix distinct $a,b\in D$. If $f\in N$ takes $a$ to $z$, it sends
+all of $R$ to $z$. Indeed for $y\in R$ choose $g\in N$ with
+$g(a)=y$ to get $f(y)=g(f(a))=z$. The same holds with $b$ in
+place of $a$. Now for any $y\in R$ choose $g\in N$ with $g(a)=y$
+and $g(b)=z$. This $g$ sends $R$ to $z$, so for \emph{every}
+$f\in N$ we have $f(y)=g(f(a))=z$. Consequently $N=\NN(R,z)$,
+as required. \hfill$\square$
+
+\section{Partial maps and commuting graphs}
+
+Let $\PP(X)$ be the monoid of partial maps on $X$. For a monoid
+$H$ let $G(H)$ have the noncentral elements as vertices, with edges
+between distinct commuting elements. The following consequences
+use the reductions in~\cite[\S\S5--7]{P}.
+
+\begin{corollary}\label{partial}
+The largest commuting family in $\PP(X)$ has size $F(n+1)$.
+For $n\le5$ the unique largest family consists of all partial identities.
+For $n\ge6$ choose $B\subseteq X$ such that $|B|+1$ maximizes
+$r^{n+1-r}$. All largest families are obtained in this way as
+\[
+ \{\id_X\}\ \cup\
+ \{f\in\PP(X):\operatorname{dom} f\subseteq X\setminus B,\
+                         \operatorname{im} f\subseteq B\}.
+\]
+For $n\ge1$ the clique numbers are
+\[
+ \omega(G(\TT(X)))=F(n)-1,\qquad
+ \omega(G(\PP(X)))=F(n+1)-2.
+\]
+In each graph the maximum cliques are exactly the largest commuting
+families with the center deleted.
+\end{corollary}
+
+\begin{proof}
+Adjoin $\infty$ to $X$, send undefined arguments to $\infty$, and fix
+$\infty$. This identifies $\PP(X)$ with the maps fixing $\infty$
+on the enlarged set and respects composition. Theorem~\ref{main}
+gives the bound, attained by taking $z=\infty$. Equality forces
+this choice since the displayed families with a distinguished point
+contain its constant, and the two-point permutation group fixes no
+point in common. The family $S_\infty$ yields the partial identities.
+In the large case take $B=R\setminus\{\infty\}$. The null family
+provides $(|B|+1)^{n-|B|}$ maps, and the identity contributes one more.
+
+Commuting with all constants forces a total map to be the identity.
+In $\PP(X)$ a nonempty map with proper domain fails to commute with
+a total constant landing outside its domain, since only one of the
+two composites is empty. Thus for $n\ge1$ the centers consist of
+the identity in $\TT(X)$ and the identity and empty map in $\PP(X)$.
+One can adjoin the entire center to any clique, and every largest
+commuting family contains it. The assertions follow.
+\end{proof}
+
+On the empty set both monoids are singletons and both graphs are
+empty. For a first example in the large range, $\xi(7)=3^4=81$.
+There are $\binom73\cdot3=105$ largest families on seven labeled
+points. Their image sets $R$ and distinguished points $z$ are
+recovered from the singular members and the unique constant.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+J.~Ara\'ujo, \href{https://www.maths.dur.ac.uk/lms/102/talks/0647arau.pdf}{\emph{Groups and semigroups: from a duet to a chorus}},
+LMS--EPSRC Durham Symposium (2015), slides 63--64.
+\bibitem{C}
+P.~J.~Cameron, J.~East, D.~FitzGerald, J.~D.~Mitchell, L.~Pebody
+and T.~Quinn-Gregson, \emph{Minimum degrees of finite rectangular
+bands, null semigroups, and variants of full transformation semigroups},
+\href{https://doi.org/10.5070/C63362799}{Combin. Theory \textbf{3}} (2023), no.~3.
+\bibitem{CMP}
+A.~J.~Cain, A.~Malheiro and T.~Paulista, \emph{Commutative nilpotent
+transformation semigroups},
+\href{https://doi.org/10.1007/s00233-024-10444-8}{Semigroup Forum \textbf{109}} (2024), 60--75.
+\bibitem{P}
+T.~Paulista, \emph{Characterizing the largest commutative (full and
+partial) transformation semigroups of certain types},
+\href{https://arxiv.org/abs/2511.09495v1}{arXiv:2511.09495v1} (2025).
+\end{thebibliography}
+\end{document}
