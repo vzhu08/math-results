@@ -563,3 +563,7 @@ For [seven-symbol cycle splicing](observations/superperm7/README.md#replay-and-l
 ## Abelian-twisted geodesic lengths
 
 The [written paper](results/abelian-twisted-lengths/twisted.pdf) gives Theorems 1, 6 and 8. Run `python -B results/abelian-twisted-lengths/twisted_check.py` to check the two signed cycle actions and the two determinants, each equal to −2. Run `python -B results/abelian-twisted-lengths/rank_check.py` to check the matrices and their fourteen principal cofactors, all equal to −1. These scripts check the finite computations used in the written geometric proofs.
+
+## Sign uncertainty for general measures
+
+The [written paper](results/sign-uncertainty-measures/paper.pdf) states the exact one-dimensional criterion, gives the value and extremizer classification, and treats the exceptional cases. The [LaTeX source](results/sign-uncertainty-measures/paper.tex) includes exact examples for the formulas. The mathematical argument has written review status.

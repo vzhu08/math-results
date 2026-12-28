@@ -12,6 +12,11 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### Sign uncertainty for general measures
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/sign-uncertainty-measures/README.md)
+
+[Carneiro, Ismoilov and Ramos, §1.4](https://arxiv.org/pdf/2408.01186v1#page=5) ask for the qualitative criterion. Their Theorem 2 gives the sharp value with prescribed Hermite–Biehler data and the integral identity (C4), and Theorem 3 gives zero radius under an exponential-moment condition. The [new paper](results/sign-uncertainty-measures/paper.pdf) gives necessary and sufficient conditions for arbitrary locally finite even measures on the line, including a reproducing-kernel characterization and extremizer classification. It credits the classical approximation tools and compares the separate trigonometric problem.
+
 ### Abelian-twisted geodesic lengths
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/abelian-twisted-lengths/README.md)
 
