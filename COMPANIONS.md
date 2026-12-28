@@ -515,4 +515,4 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 
 | Result | Evidence | Novelty |
 |---|---|---|
-| [Structure at the critical scale](results/primitive-length-spectrum/README.md#structure-at-the-critical-scale) | Written · [Paper](results/primitive-length-spectrum/paper.pdf) | [Believed novel](PRIOR-WORK.md#primitive-length-structure) |
+| [Structure at the critical scale](results/primitive-length-spectrum/README.md#structure-at-the-critical-scale) | Written with partial Lean verification · [Paper](results/primitive-length-spectrum/paper.pdf) | [Believed novel](PRIOR-WORK.md#primitive-length-structure) |

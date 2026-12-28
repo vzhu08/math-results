@@ -18,4 +18,4 @@ For existing surface pairs, the critical upper bound holds exactly when the sign
 
 ## Verification and reproduction
 
-Both theorems have written proofs reviewed in separate AI sessions. The [Python check](critical_field.py) reproduces small prime tests, the discriminant calculation and finite checks of the local telescoping identity. The symbolic proof handles the full ranges. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the arguments.
+Both theorems have written proofs reviewed in separate AI sessions. The [Lean supplement](lean/README.md) proves local finiteness of the primitive class sets and length support. It also proves the sufficient direction of Theorem 2 under the exact ray hypotheses. The necessity direction, sharp lower bound and example remain written. The [Python check](critical_field.py) reproduces small prime tests, the discriminant calculation and finite checks of the local telescoping identity. The symbolic proof handles the full ranges. Vincent Zhu directed the research. OpenAI Codex developed, checked and wrote the arguments.

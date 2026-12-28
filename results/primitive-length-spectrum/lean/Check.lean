@@ -1,0 +1,4 @@
+import AstraLive.Solution
+
+#check SpectralGeometry.primitiveLengthLocalAndSufficient
+#print axioms SpectralGeometry.primitiveLengthLocalAndSufficient
