@@ -2306,3 +2306,8 @@ The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjec
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/quasi-levy-moments/README.md#weight-classification-and-matching-fourier-jets)
 
 [Lindner, Pan and Sato, Theorem 8.10 and Example 6.3](https://arxiv.org/abs/1701.02400) treat integer support and an exponential example outside GRS, respectively. We believe the boundedness classification and the positive interpolation construction for prescribed countable weights are new within the dated comparison.
+
+### Strict positivity in the derived zeta recursion
+**Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/derived-zeta-positivity/README.md)
+
+[Weng, Conjecture 2.1](https://arxiv.org/pdf/2203.11488v1#page=20) asks for coefficient positivity. [Long, §7.2](https://arxiv.org/abs/2612.00486v1) and [Long, Theorem 1.1](https://arxiv.org/abs/2612.00498v1) provide related formulas and results on zeros and constants. [Weng and Zagier](https://doi.org/10.1073/pnas.1912501117) identify the first composition. We believe the coefficient sign theorem after a nonidentity tuple and the real-base iteration invariant are new within the dated comparison.

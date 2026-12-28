@@ -613,3 +613,7 @@ The [written paper](results/graph-divisor-expansion/expansion.pdf) proves the co
 ## Moment counterexamples for quasi-infinitely divisible laws
 
 The [written paper](results/quasi-levy-moments/paper.pdf) proves both Jordan-tail counterexamples and the Fourier interpolation under the stated counting hypotheses. The exact proof appears in the [LaTeX source](results/quasi-levy-moments/paper.tex).
+
+## Strict positivity for Weng’s derived zeta functions
+
+The [written paper](results/derived-zeta-positivity/positivity.pdf) proves coefficient positivity after a nonidentity rank step and the real-base iteration invariant. The [LaTeX source](results/derived-zeta-positivity/positivity.tex) gives the precise recursion and the identity-tuple exceptions.

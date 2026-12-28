@@ -113,6 +113,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Strict positivity for Weng's derived zeta functions](derived-zeta-positivity/README.md) | Coefficient positivity after any nonidentity rank step | Written · [Paper](derived-zeta-positivity/positivity.pdf) | [Believed novel](../PRIOR-WORK.md#strict-positivity-in-the-derived-zeta-recursion) |
 | [Orbit cycles and the width of exact catalysts for abelian p-extensions](orbit-width/README.md) | For a regular elementary abelian group of order $d$, any concentrated prime with positive deficit forces exact catalyst width $(d^2+p)/(p+1)$, also the minimum at each site. | Written · [Paper](orbit-width/paper.pdf) | [Believed novel](../PRIOR-WORK.md#orbit-width-exact-elementary-width) |
 | [The two largest exceptions in Erdős Problem 889](erdos-889/README.md) | Largest start with at most one distinct prime divisor greater than the shift is 330. | Written · [Paper](erdos-889/paper.pdf) | [Believed novel](../PRIOR-WORK.md#889-maximum-330) |
 | [Upper bounds and odd barriers for prime factor counts](erdos-413/README.md) | For either prime factor count, on any interval of $Y$ consecutive positive integers the fraction of barriers is at most $\exp(-L^2/4-(L/2)\log\log L+O(L))$ as $Y$ grows, with $L=\log\log Y$ and a uniform error. | Written · [Paper](erdos-413/paper.pdf) | [Believed novel](../PRIOR-WORK.md#413-interval-count-with-a-secondary-term) |
