@@ -333,3 +333,7 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Minimum-time nonnegative control, version 3, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/88c8ecf77907292ef950c52178c1616b1bd7ed95/results/nonnegative-control-impulses/README.md) adds the full Lean impulse bounds and sharp construction to the existing paper and nonuniqueness proof.
 
 **Strict positivity for Weng’s derived zeta functions, version 1, 28 December 2026.** The [permanent result page](https://github.com/vzhu08/math-results/blob/1d859cad5854e1b9989f121eb7c64f0bb4bbcf5c/results/derived-zeta-positivity/README.md) accompanies reviewed written positivity theorem and iteration invariant.
+
+**Optimal Lebesgue curvature, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/8c881ec7c5019852977dc5cb650b72174c2b786b/results/optimal-lebesgue/README.md) gives the sharp first degree and exact checker.
+
+**Alfeld stresses, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/8c881ec7c5019852977dc5cb650b72174c2b786b/results/alfeld-stress/README.md) gives the written space equality.
