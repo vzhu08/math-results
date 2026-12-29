@@ -1,0 +1,332 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lamb}{\Lambda}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Convexity of the optimal Lebesgue function]{The first convex arcs of the Lebesgue function\\
+for optimal polynomial interpolation}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI GPT-6.3 Astra identified the question,
+developed the argument, wrote and tested the interval computation, and drafted
+the manuscript.}
+\date{December 29, 2026}
+\begin{abstract}
+Bia{\l}as-Cie\.z, De Marchi and Suder asked whether the Lebesgue function
+for optimal interpolation nodes can be convex between adjacent nodes.
+We prove that strict convexity first occurs in degree \(38\).
+For every minimizing set of \(39\) nodes it occurs in exactly two gaps.
+In each, the convex arc occupies between \(0.0130\%\) and \(0.0131\%\)
+of the gap. We enclose the equioscillating nodes by a contraction test
+and certify the curvature on entire gaps using Bernstein coefficients.
+\end{abstract}
+\maketitle
+
+\section{The transition}
+For \(X=(x_0,\ldots,x_n)\) with \(-1\le x_0<\cdots<x_n\le 1\), put
+\[
+ \ell_j(t)=\prod_{k\ne j}\frac{t-x_k}{x_j-x_k},\qquad
+ \lambda_X(t)=\sum_{j=0}^n|\ell_j(t)|,\qquad
+ \Lambda_X=\max_{[-1,1]}\lambda_X .
+\]
+Call \(X\) optimal if it minimizes \(\Lambda_X\) among all such grids.
+On gap \(i\) we use the polynomial
+\[
+ p_i(s)=\lambda_X((1-s)x_i+s x_{i+1}),\qquad 0\le s\le 1.
+\]
+The signs of the cardinal polynomials are fixed on the open gap.
+Thus derivatives at \(0,1\) below refer to the polynomial piece alone.
+
+Brutman \cite{brutman} showed that a gap need not be concave for
+arbitrary interpolation nodes. For several classical Chebyshev grids,
+Eydelzon \cite{eydelzon} describes the occurrence of inflections.
+Bia{\l}as-Cie\.z, De Marchi and Suder \cite[\S4, p.~13]{bds} ask
+whether any convex region can occur for \emph{optimal} nodes. This
+restriction matters because the nodes themselves are only implicitly
+specified. In particular, testing grids with nearly equal peaks requires
+a separate argument to control the error in their curvature.
+
+\begin{theorem}\label{main}
+For every optimal grid of degree \(2\le n\le37\), each \(p_i''\)
+is strictly negative on \([0,1]\). In degree \(38\) every optimal grid
+has the following properties.
+\begin{enumerate}
+\item On gaps \(1,\ldots,36\) the same strict inequality holds.
+\item On gap \(0\) the second derivative is negative before a single zero
+\(r\) and positive after it, where
+\[
+                    0.999869 < r < 0.999870 .
+\]
+On gap \(37\) the picture is reflected, with \(p_{37}(s)=p_0(1-s)\).
+\end{enumerate}
+\end{theorem}
+
+Degree zero has no gap and in degree one the function on the gap is
+constant. Thus \(38\) is the first degree with a strictly convex arc.
+The two arcs approach the first and last interior nodes from the
+outside. They would be missed by sampling only at the interior
+thousandths of each gap.
+
+\section{Recovering the optimal grid}
+
+We call a grid canonical if its extremes are \(-1\) and \(1\).
+We use the Bernstein--Erd\H os theorem of Kilgore \cite{kilgore}
+and de Boor and Pinkus \cite[\S3, Theorem~1 and its corollary]{dbp}.
+There is exactly one canonical grid with equal gap maxima, and it is
+the unique optimal canonical grid. To pass to arbitrary grids, map
+\([x_0,x_n]\) increasingly and affinely onto \([-1,1]\). This preserves
+the polynomials \(p_i\) and cannot increase the maximum, since the
+original supremum was over all of \([-1,1]\). Consequently the optimal
+canonical grid is optimal without the endpoint restriction, and every
+optimal grid has exactly its gap polynomials.
+
+\begin{lemma}\label{peak}
+For \(n\ge2\) and any grid, the polynomial on an open gap has exactly
+one stationary point. It is the maximum on that gap.
+\end{lemma}
+\begin{proof}
+In the original coordinate \(t\), the polynomial on gap \(i\) is
+\(P_i=\sum_j \sigma_{ij}\ell_j\), with
+\[
+ \sigma_{ij}=
+ \begin{cases}
+ (-1)^{i-j} & j\le i,\\
+ (-1)^{j-i-1} & j>i.
+ \end{cases}
+\]
+Indeed these are the signs of the \(\ell_j\) there. On the gap,
+\(P_i>1\) since \(\sum_j\ell_j=1\) and some term is negative.
+At either end \(P_i=1\), so \(P_i'\) is positive just inside the
+left end and negative just inside the right end. Its number of
+interior zeros counted with multiplicity is odd.
+
+The values \(P_i(x_j)=\sigma_{ij}\) alternate up to the left end
+and again from the right end onwards. On the \(i\) preceding gaps,
+the mean value theorem gives samples of \(P_i'\) with alternating
+signs. This forces at least \(\max(i-1,0)\) zeros to the left.
+Similarly at least \(\max(n-i-2,0)\) lie to the right. At most two
+of the \(n-1\) available zeros remain in the chosen gap. The odd
+count is therefore one.
+\end{proof}
+
+We look for a symmetric canonical grid, imposing \(x_{n-j}=-x_j\).
+Let \(m=\lfloor(n-1)/2\rfloor\) and \(b=\lfloor n/2\rfloor\). Use the
+\(n\) variables
+\[
+             z=(x_1,\ldots,x_m,y_0,\ldots,y_{b-1},h).
+\]
+For even \(n\) set \(x_b=0\). The \(y_i\) are required to lie
+strictly in their respective gaps. Our equations \(F(z)=0\) are
+\begin{equation}\label{sys}
+ P_i(y_i)-h=0,\qquad P_i'(y_i)=0\qquad(0\le i<b),
+\end{equation}
+with the extra equation \(P_b(0)-h=0\) for odd \(n\).
+In that case the middle gap is symmetric and its piece is even.
+Lemma~\ref{peak} and reflection show that every ordered solution gives
+the optimal grid.
+
+\section{Certifying stationary values}
+
+All boxes below lie in the region of strict ordering. For each integer
+\(2\le n\le38\), we construct a dyadic center \(c\) and a square
+preconditioner \(M\). Write \(X_c=c+[-\rho,\rho]^n\), where
+\(\rho=2^{-96}\). The two tests are
+\begin{equation}\label{contraction}
+ \|MF(c)\|_\infty<\rho/1024,\qquad
+ \|I-MF'(X_c)\|_\infty<1/1024 .
+\end{equation}
+Here each entry of the Jacobian ranges over an interval and the matrix
+norm uses the maximum absolute row sum, taking the larger absolute
+endpoint of each interval. It follows that \(z\mapsto z-MF(z)\)
+maps \(X_c\) into its interior and is a contraction there. Moreover
+\(MF'(c)\) is invertible, so \(M\) is invertible. The fixed point
+therefore solves \eqref{sys} with the extra central equation when
+required. This also explains why an approximate inverse suffices.
+
+\subsection{Formulas for the Jacobian}
+A useful simplification is that moving a single node changes the
+interpolating polynomial by a multiple of the corresponding cardinal
+polynomial to first order. For independent nodes,
+\begin{equation}\label{partial}
+ \partial_{x_j} P_i(t)=-P_i'(x_j)\ell_j(t).
+\end{equation}
+Indeed, differentiating \(P_i(x_k)=\sigma_{ik}\) gives exactly these
+values at all nodes, and the degree in \(t\) is at most \(n\).
+For a reflected pair we subtract the expression with \(n-j\) from
+that with \(j\). For a stationarity row we differentiate the result
+in \(t\). The derivatives with respect to \(y_i\) in the two rows
+for gap \(i\) are \(P_i'(y_i)\) and \(P_i''(y_i)\).
+
+For reproducibility we specify the evaluation formulas. Put
+\(w_j=\prod_{k\ne j}(x_j-x_k)^{-1}\). Then
+\[
+ P_i'(x_j)=\sum_{k\ne j}\frac{w_k(\sigma_{ik}-\sigma_{ij})}
+                                      {w_j(x_j-x_k)} .
+\]
+This follows by differentiating the cardinal polynomials and using
+\(\sum_k\ell_k'=0\). Away from the nodes put \(a_j=1/(t-x_j)\),
+\(U=\sum_k a_k\), \(V=\sum_k a_k^2\). Direct differentiation gives
+\begin{align*}
+ \ell_j(t)&=w_j a_j\prod_k(t-x_k),&
+ \ell'_j(t)&=\ell_j(t)(U-a_j),\\
+ \ell''_j(t)&=\ell'_j(t)(U-a_j)-\ell_j(t)(V-a_j^2).
+\end{align*}
+
+\subsection{From a node box to a whole gap}
+Write \(u=1-s\), \(v=s\) and set
+\[
+ d_j=|x_i-x_j|u+|x_{i+1}-x_j|v .
+\]
+The absence of nodes inside the gap makes \(d_j\) the exact absolute
+distance from the varying point to node \(j\). Starting with
+\((A,B)=(1,0)\), for \(j=0,\ldots,n\) update simultaneously
+\begin{equation}\label{rec}
+             (A,B)\longleftarrow(d_j A,\ d_j B+|w_j|A).
+\end{equation}
+At the end \(A=\prod_j d_j\) and
+\(B=\sum_j |w_j|\prod_{k\ne j} d_k=p_i(s)\).
+This recurrence uses nonnegative coefficients throughout.
+Divide the coefficient of \(u^{n-k}v^k\) in \(B\) by \(\binom nk\)
+to obtain the Bernstein coefficient \(b_k\). Differentiating twice
+gives
+\begin{equation}\label{bern}
+ p_i''(s)=\sum_{k=0}^{n-2}q_k\binom{n-2}{k}u^{n-2-k}v^k,\qquad
+ q_k=n(n-1)(b_{k+2}-2b_{k+1}+b_k).
+\end{equation}
+Thus upper bounds for the \(q_k\) bound curvature everywhere,
+including near a node where narrow arcs are hard to sample.
+
+\section{Finite verification and proof of Theorem~\ref{main}}
+
+\begin{proposition}\label{cert}
+For \(2\le n\le38\), the boxes constructed below pass the ordering and
+contraction tests. For the gaps \(0\le i<\lceil n/2\rceil\), the
+following strict bounds hold throughout each box.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Degree & Coefficients & Bounds\\
+\midrule
+\(2\) to \(37\)&all&\(q_k<-13/1000\)\\
+\(38\)&gap \(0\), \(k=36\)&\(1991<10^6 q_{36}<1992\)\\
+\(38\)&all others&\(q_k<-2/5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In degree \(38\), one also has
+\[
+ p_0''(999869/10^6)<0<p_0''(999870/10^6).
+\]
+\end{proposition}
+
+\begin{proof}[Proof by interval arithmetic]
+The accompanying file \texttt{verify.py} implements the following
+finite computation. We give the construction and rounding details
+so the inequalities can also be checked independently.
+
+Store each endpoint as an integer multiple of \(1/S\), \(S=2^{256}\).
+For products use the minimum and maximum of the four corner products,
+rounded down and up respectively. For reciprocals exclude zero,
+reverse the endpoints and round outwards. In particular an interval
+with integer numerators \(l,h\) has reciprocal numerators
+\(\lfloor S^2/h\rfloor,\lceil S^2/l\rceil\). Sums and negations are
+exact. A midpoint used in a trial step is rounded down to this lattice.
+
+To generate centers, start with the left interior nodes from
+\[
+ a_j=-\frac{\cos((j+0.35)\pi/(n+0.7))}
+                {\cos(0.35\pi/(n+0.7))}.
+\]
+Round to the lattice, take gap midpoints for the \(y_i\) and set
+\(h=2\). Evaluate \(F,F'\) on the singleton center. Approximate the
+inverse of the midpoint Jacobian by Gauss--Jordan elimination on
+the augmented identity, pivoting by largest absolute entry in the
+current column. Round each normalized pivot row entry down and
+round each elimination product down before subtraction. Use this
+matrix \(M\) to subtract the midpoint of \(MF\) from the current
+center. Stop before a step of norm less than \(2^{-160}\) or after
+15 steps. Only the starting guesses use floating point.
+
+At the resulting \(c\) recompute \(M\) and perform these checks.
+\begin{enumerate}
+\item Enclose all coordinates by adding and subtracting \(2^{160}\)
+in numerator units. Verify strict separation of consecutive node
+intervals and containment of each peak interval strictly between
+its node intervals.
+\item Evaluate \(F(c)\) on singleton intervals and \(F'(X_c)\) using
+\eqref{partial} and the formulas above. With \(M\) fixed, multiply
+the upper bounds on the norms in \eqref{contraction} by \(1024\).
+In numerator units these products must be less than \(2^{160}\)
+and \(2^{256}\), respectively.
+\item For each indicated gap, compute \eqref{rec} by coefficient
+addition and multiplication, using zero for the distance from a
+node to itself. Apply \eqref{bern} and compare interval endpoints
+to the table by integer cross multiplication. At \(n=38,\ i=0\),
+also check the two signs by evaluating
+\[
+       \sum_{k=0}^{36} q_k\binom{36}{k}(10^6-j)^{36-k}j^k
+          \quad(j=999869,999870).
+\]
+\end{enumerate}
+All tests pass for the 37 degrees. The starting guesses and inverse
+calculations only propose dyadic data for the tests. Their accuracy
+is not an assumption of the verification.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{contraction}, Lemma~\ref{peak} and the canonical
+characterization, the boxes contain the optimal canonical grids.
+Reflection supplies the remaining gaps. Whenever all coefficients
+in \eqref{bern} are negative, the derivative of order two is
+strictly negative, since its Bernstein basis is nonnegative and
+sums to one.
+
+In the exceptional gap divide \eqref{bern} by \(s^{36}\) for \(0<s<1\).
+This gives
+\[
+ q_{36}+\sum_{k=0}^{35} q_k\binom{36}{k}
+                         \left(\frac{1-s}{s}\right)^{36-k}.
+\]
+Every summand in the sum is strictly increasing, by the negative
+sign of its coefficient. The opposite signs in Proposition~\ref{cert}
+therefore enclose the only zero. The endpoint signs follow from
+\(q_0,q_{36}\). The affine normalization in Section~2 proves the
+claim for every minimizer.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bds}
+L. Bia{\l}as-Cie\.z, S. De Marchi and M. Suder,
+\emph{Geometric properties of the Lebesgue function},
+\href{https://arxiv.org/abs/2605.23299v2}{arXiv:2605.23299v2} (2026).
+
+\bibitem{brutman}
+L. Brutman, \emph{On the Lebesgue function for polynomial interpolation},
+SIAM J. Numer. Anal. \textbf{15} (1978), 694--704.
+
+\bibitem{dbp}
+C. de Boor and A. Pinkus,
+\emph{Proof of the conjectures of Bernstein and Erd\H os concerning
+the optimal nodes for polynomial interpolation},
+J. Approx. Theory \textbf{24} (1978), 289--303.
+
+\bibitem{eydelzon}
+A. Eydelzon, \emph{Concavity, inflection points, and asymptotic geometry
+of Chebyshev Lebesgue functions},
+\href{https://arxiv.org/abs/2612.40222v1}{arXiv:2612.40222v1} (2026).
+
+\bibitem{kilgore}
+T. A. Kilgore, \emph{A characterization of the Lagrange interpolation
+projections with minimal Tchebycheff norm},
+J. Approx. Theory \textbf{24} (1978), 273--288.
+\end{thebibliography}
+\end{document}

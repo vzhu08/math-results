@@ -1,0 +1,191 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sym}{\mathbb S}
+\newcommand{\HD}{H(\operatorname{div},T;\Sym)}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Traction jumps on an Alfeld split]{Independent traction jumps and the full\\
+symmetric stress space on an Alfeld split}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. GPT-6.3 Astra identified the
+question, developed the argument and drafted the manuscript. Separate
+AI sessions reviewed the argument and prepared a Lean proof of its
+linear algebra step.}
+\date{December 29, 2026}
+\begin{abstract}
+We prove the conjecture in Remark~4.6 of Chen and Huang. On the
+Alfeld split of a simplex of any dimension, their hybridizable stress
+space contains every piecewise polynomial symmetric tensor of the
+prescribed degree with continuous normal traction. The key is to
+prescribe all interior traction jumps simultaneously by extending the
+data to the whole simplex before imposing the trace conditions. We give
+an explicit inverse and a parametrization of the conforming space by
+one symmetric polynomial and a vector polynomial of one degree less
+for each interior facet.
+\end{abstract}
+\maketitle
+
+\section{The space and the conjecture}
+Let $T$ be a nondegenerate $d$-simplex in $\RR^d$, $d\ge2$, with
+vertices $v_0,\ldots,v_d$ and barycenter $c$. Joining $c$ to the
+facets gives the Alfeld split $T^R$. Write $T_i$ for the child opposite
+$v_i$ and $F_{ij}=T_i\cap T_j$ for the interior facet indexed by the
+unordered pair $\{i,j\}$. There are $m=\binom{d+1}{2}$ such facets.
+This is also the dimension of the space $\Sym$ of symmetric real
+$d\times d$ matrices.
+
+Let $\PP_k(D;E)$ denote $E$-valued polynomials of total degree at most
+$k$ on $D$. Put
+\[
+  B_k=\prod_{i=0}^d\PP_k(T_i;\Sym),\qquad
+  K_k=B_k\cap\HD,
+\]
+where divergence acts on rows. Choose a normal $n_{ij}\ne0$ to
+$F_{ij}$ for each $i<j$. The map
+\begin{equation}\label{jump}
+ J_k\colon B_k\longrightarrow\prod_{i<j}\PP_k(F_{ij};\RR^d),
+ \qquad (J_k\sigma)_{ij}
+   =\left.(\sigma_i-\sigma_j)n_{ij}\right|_{F_{ij}}
+\end{equation}
+has kernel $K_k$. Indeed, elementwise integration by parts gives
+the piecewise divergence and face measures with these jump densities,
+up to orientation and normalization. The relative interiors of distinct
+facets are disjoint, so a nonzero jump cannot contribute an $L^2$ density.
+
+Chen and Huang construct a space $\Sigma^{\rm div}_{k,\phi}(T^R;\Sym)$
+by enriching a geometric decomposition of the polynomial stresses.
+We use precisely the space in \cite[(18)]{CH}, with no restrictions on its
+exterior tractions. Their Lemma~4.5 gives inclusion in $K_k$ and the
+dimension formula
+\begin{equation}\label{known}
+ \dim\Sigma^{\rm div}_{k,\phi}(T^R;\Sym)
+   =\frac{d+1}{2}\binom{k+d-1}{k}\bigl((d+1)k+d\bigr).
+\end{equation}
+Counting the scalar conditions in \eqref{jump} predicts the same
+dimension for $K_k$. The issue is whether symmetry forces dependencies
+between conditions on incident facets.
+
+\begin{theorem}\label{result}
+For every $d\ge2$ and every integer $k\ge1$,
+\[
+ \Sigma^{\rm div}_{k,\phi}(T^R;\Sym)=K_k .
+\]
+\end{theorem}
+This proves \cite[Remark~4.6]{CH}. The linear case is
+\cite[Lemma~3.8]{CH}. See also \cite[Theorem~6.8]{GGL} for the
+dimension and degrees of freedom in that case.
+
+\section{Lifting the jumps}
+Extend each $\sigma_i$ uniquely as a polynomial on all of $T$. Define
+$\widetilde J_k$ by the formula for $J_k$ without restriction to
+$F_{ij}$. Thus its values are vector polynomials on $T$.
+
+\begin{proposition}\label{lift}
+For $k\ge0$, the map
+\[
+  \sigma\longmapsto(\sigma_0,\widetilde J_k\sigma)
+  \quad\text{from } B_k \text{ to }
+  \PP_k(T;\Sym)\times\prod_{i<j}\PP_k(T;\RR^d)
+\]
+is an isomorphism. In particular $J_k$ is onto.
+\end{proposition}
+\begin{proof}
+For $k=0$ the vanishing of all jumps implies that the stresses
+are equal by \cite[Lemma~3.1]{CH}. Fixing $\sigma_0=0$ therefore makes
+the constant jump map injective. Its domain and codomain both
+have dimension $dm$, so it is bijective. A common stress may be added
+to all children without changing any jump.
+
+The same constant matrix acts on each coefficient in any fixed basis
+of $\PP_k(T;\RR)$. This proves the isomorphism in every degree. Finally,
+extend each prescribed vector polynomial on $F_{ij}$ independently to
+$T$ by composing its polynomial on the affine hull with an affine
+projection onto that hull. These extensions preserve the degree bound.
+Applying the inverse and then restricting realizes all prescribed jumps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+By Proposition~\ref{lift} and rank--nullity,
+\begin{align*}
+ \dim K_k
+ &= (d+1)m\binom{k+d}{k}-dm\binom{k+d-1}{k}\\
+ &= \frac{d+1}{2}\binom{k+d-1}{k}\bigl((d+1)k+d\bigr).
+\end{align*}
+This agrees with \eqref{known}, so the inclusion is equality.
+\end{proof}
+
+\section{An explicit inverse}
+We give a coordinate formula for Proposition~\ref{lift} that also
+proves the constant case directly. Let $\lambda_i$ be the barycentric
+coordinates of $T$ and $g_i=\nabla\lambda_i$. Since
+$\lambda_i=\lambda_j$ on $F_{ij}$, take $n_{ij}=g_i-g_j$. Other
+choices only rescale the data. The matrix $A$ with columns $g_i-g_0$,
+$1\le i\le d$, is invertible. Indeed,
+\[
+ A=[g_1\ \cdots\ g_d](I+\mathbf1\mathbf1^{\mathsf T})
+\]
+because $\sum_i g_i=0$. Put $e_0=0$ and use the coordinate vectors
+$e_1,\ldots,e_d$. In the variables $X_i=A^{\mathsf T}\sigma_i A$,
+the jumps multiplied by $A^{\mathsf T}$ become
+\[
+ (X_i-X_j)(e_i-e_j).
+\]
+This expression is unchanged on exchanging $i$ and $j$.
+
+After subtracting a common polynomial set $X_0=0$. Write $U_i$ for
+the data on the pair $\{0,i\}$ and $V_{ij}=V_{ji}$ for those on pairs
+with $i,j>0$. Put $V_{ii}=0$ and $Y_{ij}=U_i+U_j-V_{ij}$. For
+$1\le i,r,s\le d$, set
+\begin{equation}\label{inverse}
+ 2(X_i)_{rs}=(Y_{ir})_s+(Y_{is})_r-(Y_{rs})_i .
+\end{equation}
+Symmetry of $Y$ in its two indices makes $X_i$ symmetric. Adding two
+instances of \eqref{inverse} gives $X_i e_j+X_j e_i=Y_{ij}$. Taking
+$i=j$ yields $X_i e_i=U_i$. Hence the remaining jumps are
+$U_i+U_j-Y_{ij}=V_{ij}$, as required. The domain and codomain in
+Proposition~\ref{lift} have the same dimension, so this right inverse
+determines the solution uniquely.
+
+\begin{corollary}\label{coordinates}
+For $k\ge1$ there is a linear isomorphism
+\[
+ K_k\simeq \PP_k(T;\Sym)\times
+             \prod_{i<j}\PP_{k-1}(T;\RR^d).
+\]
+\end{corollary}
+\begin{proof}
+A polynomial on $T$ vanishes on $F_{ij}$ exactly when it is
+divisible by $\lambda_i-\lambda_j$. To see this, use the latter
+as one affine coordinate. The constant coefficient in that coordinate
+vanishes on a relatively open subset of the hyperplane and hence
+vanishes identically. Thus the coordinates in Proposition~\ref{lift}
+for an element of $K_k$ are $\sigma_0$ and the products
+$(\lambda_i-\lambda_j)q_{ij}$ with arbitrary $q_{ij}$ of degree
+at most $k-1$. The quotients are unique.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CH}
+L. Chen and X. Huang, \emph{Hybridizable symmetric stress elements on
+the barycentric refinement in arbitrary dimensions}, Math. Comp.,
+\href{https://doi.org/10.1090/mcom/4180}{doi:10.1090/mcom/4180}.
+Numbering follows \href{https://arxiv.org/abs/2501.02691v3}{arXiv:2501.02691v3}
+(2025).
+\bibitem{GGL}
+J. Gopalakrishnan, J. Guzm\'an and J. J. Lee,
+\emph{The Johnson--K\v{r}\'i\v{z}ek--Mercier elasticity element in any
+dimensions}, \href{https://arxiv.org/abs/2403.13189v4}{arXiv:2403.13189v4}
+(2025).
+\end{thebibliography}
+\end{document}

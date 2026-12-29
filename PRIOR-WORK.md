@@ -2311,3 +2311,13 @@ The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjec
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/derived-zeta-positivity/README.md)
 
 [Weng, Conjecture 2.1](https://arxiv.org/pdf/2203.11488v1#page=20) asks for coefficient positivity. [Long, §7.2](https://arxiv.org/abs/2612.00486v1) and [Long, Theorem 1.1](https://arxiv.org/abs/2612.00498v1) provide related formulas and results on zeros and constants. [Weng and Zagier](https://doi.org/10.1073/pnas.1912501117) identify the first composition. We believe the coefficient sign theorem after a nonidentity tuple and the real-base iteration invariant are new within the dated comparison.
+
+### The first convex arcs on optimal grids
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/optimal-lebesgue/README.md)
+
+[Brutman](https://doi.org/10.1137/0715046) studies arbitrary grids. [Eydelzon](https://arxiv.org/abs/2612.40222v1) studies Chebyshev families. The [classical optimality theorem](https://doi.org/10.1016/0021-9045(78)90014-X) characterizes the minimizer implicitly. We believe the least degree and quantitative inflection bounds are new within the 29 December comparison.
+
+### Full symmetric stresses on Alfeld splits
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/alfeld-stress/README.md)
+
+[Chen and Huang, Lemma 4.5 and Remark 4.6](https://arxiv.org/pdf/2501.02691v3#page=19) give the inclusion and ask about equality. [Johnson, Křížek and Mercier](https://arxiv.org/abs/2403.13189v4) cover a degree-one setting, and the [planar](https://arxiv.org/abs/2604.26701) and [tetrahedral](https://arxiv.org/abs/2607.01933) constructions use fixed dimensions. We believe the equality in the full all-degree and all-dimension scope is new within the dated comparison.

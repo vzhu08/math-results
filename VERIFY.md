@@ -617,3 +617,11 @@ The [written paper](results/quasi-levy-moments/paper.pdf) proves both Jordan-tai
 ## Strict positivity for Weng’s derived zeta functions
 
 The [written paper](results/derived-zeta-positivity/positivity.pdf) proves coefficient positivity after a nonidentity rank step and the real-base iteration invariant. The [LaTeX source](results/derived-zeta-positivity/positivity.tex) gives the precise recursion and the identity-tuple exceptions.
+
+## The first convex arcs of the optimal Lebesgue function
+
+The [paper](results/optimal-lebesgue/paper.pdf) gives the written proof. [LaTeX source](results/optimal-lebesgue/paper.tex).
+
+## The full symmetric stress space on an Alfeld split
+
+The [paper](results/alfeld-stress/paper.pdf) gives the written proof. [LaTeX source](results/alfeld-stress/paper.tex).
