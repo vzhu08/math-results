@@ -603,3 +603,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Stable projections without global regularity](results/alternating-stability/README.md#stable-projections-without-global-regularity) | [Lean](results/alternating-stability/lean/README.md) · [Paper](results/alternating-stability/paper.pdf) | [Believed novel](PRIOR-WORK.md#stable-projections-without-global-regularity) |
+
+## [Gaussian quadrature for Freud and logistic weights](results/gauss-freud-logistic/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Exact bulk constants](results/gauss-freud-logistic/README.md#exact-bulk-constants) | Written · [Paper](results/gauss-freud-logistic/paper.pdf) | [Believed novel](PRIOR-WORK.md#exact-bulk-constants-for-gaussian-quadrature) |
+| [Exact endpoint constants](results/gauss-freud-logistic/README.md#exact-endpoint-constants) | Written · [Paper](results/gauss-freud-logistic/paper.pdf) | [Believed novel](PRIOR-WORK.md#exact-endpoint-constants-for-gaussian-quadrature) |

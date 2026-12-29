@@ -2356,3 +2356,18 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/jacobi-edge/README.md)
 
 [Bai and Li, Theorem 1.1](https://arxiv.org/pdf/2608.30304v1#page=3) prove the upper estimate. Their examples establish necessary scales in particular regimes. [Johnstone](https://arxiv.org/abs/0803.3408v2) and [Didier et al.](https://arxiv.org/abs/2611.00577v1) give Airy estimates under specified growth regimes. We believe the matching lower bound for every triple, the sharp joint equivalent and the normalized Airy limit without relative-growth restrictions are new within the dated comparison.
+
+### Ordinary Gaussian rates for Freud and logistic weights
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-freud-logistic/README.md)
+
+[Suzuki](https://arxiv.org/abs/2611.11545v1) gives the node-based lower bounds in the Hilbert case. [Kazashi, Suzuki and Goda](https://arxiv.org/abs/2202.11420v2) treat the Gaussian density in that case and cite the first-order Hermite estimate in the weighted $L^1$ case. [Curbera, Remark 3](https://doi.org/10.1006/jcom.1997.0464) gives a special odd-Hermite-node information order for Lipschitz functions with a seminorm. [Dũng](https://arxiv.org/abs/2208.09108v3) obtains the faster Freud $L^1$ order for a truncated rule. We believe the full set of sharp orders for the unmodified rule is new within the dated comparison.
+
+### Exact bulk constants for Gaussian quadrature
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-freud-logistic/README.md#exact-bulk-constants)
+
+[Levin and Lubinsky](https://doi.org/10.1007/s00365-008-9020-4) give bulk universality inputs. We believe the limiting full weighted Sobolev operator norm and the even-order cell-mean correction for the ordinary rule are new within the dated comparison.
+
+### Exact endpoint constants for Gaussian quadrature
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-freud-logistic/README.md#exact-endpoint-constants)
+
+[Li and Wong](https://doi.org/10.1007/s003650010009) give Meixner–Pollaczek asymptotics. The paper derives the needed edge limits and uses them in the full weighted Sobolev error. We believe the single-outer-node equivalents and the associated weighted trace constant are new within the dated comparison.

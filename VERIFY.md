@@ -641,3 +641,7 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## The weighted Jacobi maximum and an Airy limit
 
 [Paper](results/jacobi-edge/paper.pdf). The paper gives Theorems 1 and 2 with a written proof of the lower bound, maximum asymptotic and Airy profile. The upper bound is credited to Bai and Li.
+
+## Gaussian quadrature for Freud and logistic weights
+
+[Paper](results/gauss-freud-logistic/paper.pdf). Theorems 1, 7 and 8 give the sharp orders, exact bulk constants and exact endpoint constants for the ordinary full Gaussian rule, with reviewed written proofs.
