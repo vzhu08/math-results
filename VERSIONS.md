@@ -343,3 +343,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Alternating projection stability, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/75ccabd8d9d83aea7aef6dc629031e846adff5b8/results/alternating-stability/README.md) gives the written fair-order theorem and the verified cone and halfspace counterexample.
 
 **Five-cell Euler entropy counterexample, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/75ccabd8d9d83aea7aef6dc629031e846adff5b8/results/euler-muscl-entropy/README.md) gives the written counterexample and the verified finite calculation.
+
+**Weighted Jacobi maximum, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/128c1ce94f4520496c06a8d9050a26d3649a7eaf/results/jacobi-edge/README.md) gives the all-triples lower bound, unrestricted joint asymptotic and normalized Airy profile.
