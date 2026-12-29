@@ -337,3 +337,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Optimal Lebesgue curvature, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/8c881ec7c5019852977dc5cb650b72174c2b786b/results/optimal-lebesgue/README.md) gives the sharp first degree and exact checker.
 
 **Alfeld stresses, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/8c881ec7c5019852977dc5cb650b72174c2b786b/results/alfeld-stress/README.md) gives the written space equality.
+
+**Optimal Lebesgue curvature, version 2, 29 December 2026.** The [unified revision](https://github.com/vzhu08/math-results/blob/20ee08df55da3bb977db5afb1e28fa8ed2693b56/results/optimal-lebesgue/README.md) adds the sharp remainder, node and weight profiles, and the eventual curvature transition. The [immutable version 1 release](https://github.com/vzhu08/math-results/releases/tag/catalog-2026-12-29-27f3bc9) contains the original finite theorem and checker.
