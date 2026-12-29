@@ -589,3 +589,11 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Weight classification and matching Fourier jets](results/quasi-levy-moments/README.md#weight-classification-and-matching-fourier-jets) | Written · [Paper](results/quasi-levy-moments/paper.pdf) | [Believed novel](PRIOR-WORK.md#weight-classification-and-matching-fourier-jets) |
+
+## [Optimal Lebesgue curvature](results/optimal-lebesgue/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Sharp remainder for the minimum Lebesgue constant](results/optimal-lebesgue/README.md#sharp-remainder-for-the-minimum-constant) | Written · [Paper](results/optimal-lebesgue/paper.pdf) | [Believed novel](PRIOR-WORK.md#sharp-remainder-for-the-minimum-lebesgue-constant) |
+| [Minimizing node and weight profiles](results/optimal-lebesgue/README.md#minimizing-node-and-weight-profiles) | Written · [Paper](results/optimal-lebesgue/paper.pdf) | [Believed novel](PRIOR-WORK.md#profiles-of-minimizing-interpolation-nodes) |
+| [Eventual curvature transition](results/optimal-lebesgue/README.md#eventual-curvature-transition) | Written · [Paper](results/optimal-lebesgue/paper.pdf) | [Believed novel](PRIOR-WORK.md#eventual-optimal-grid-curvature-transition) |

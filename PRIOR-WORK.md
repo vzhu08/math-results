@@ -2321,3 +2321,18 @@ The [earlier prime-tail argument](https://github.com/1337isnot1337/solved-conjec
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/alfeld-stress/README.md)
 
 [Chen and Huang, Lemma 4.5 and Remark 4.6](https://arxiv.org/pdf/2501.02691v3#page=19) give the inclusion and ask about equality. [Johnson, Křížek and Mercier](https://arxiv.org/abs/2403.13189v4) cover a degree-one setting, and the [planar](https://arxiv.org/abs/2604.26701) and [tetrahedral](https://arxiv.org/abs/2607.01933) constructions use fixed dimensions. We believe the equality in the full all-degree and all-dimension scope is new within the dated comparison.
+
+### Sharp remainder for the minimum Lebesgue constant
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/optimal-lebesgue/README.md#sharp-remainder-for-the-minimum-constant)
+
+[Brutman, Remark 3](https://ewintang.com/assets/Brutman%2C%20Lebesgue%20functions%20for%20polynomial%20interpolation%2C%20a%20survey.pdf#page=11) expected a remainder of order $N^{-2}$. [Vértesi](https://doi.org/10.1137/0727075) established the leading asymptotic through the constant. We believe the positive logarithmic correction and explicit next constant are new within the dated comparison.
+
+### Profiles of minimizing interpolation nodes
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/optimal-lebesgue/README.md#minimizing-node-and-weight-profiles)
+
+The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) characterizes the optimal grid implicitly. We believe the uniform first corrections for positions and normalized barycentric weights of the optimizing grids are new within the dated comparison.
+
+### Eventual optimal-grid curvature transition
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/optimal-lebesgue/README.md#eventual-curvature-transition)
+
+[Eydelzon, Theorems 4.1–4.2](https://arxiv.org/pdf/2612.40222v1) gives the analogous count for explicit Chebyshev roots. We believe the refined transition for the actual optimizing grids is new within the dated comparison.

@@ -625,3 +625,7 @@ The [paper](results/optimal-lebesgue/paper.pdf) gives the written proof. [LaTeX 
 ## The full symmetric stress space on an Alfeld split
 
 The [paper](results/alfeld-stress/paper.pdf) gives the written proof. [LaTeX source](results/alfeld-stress/paper.tex).
+
+## Optimal Lebesgue curvature, version 2
+
+The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original degree-38 certificate and written proofs of the sharp minimum-height expansion, node and weight profiles, and eventual curvature transition. The [integer checker](results/optimal-lebesgue/verify.py) checks the finite theorem.

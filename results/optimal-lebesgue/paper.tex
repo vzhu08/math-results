@@ -13,25 +13,34 @@
 \displaywidowpenalty=10000
 \raggedbottom
 \begin{document}
-\title[Convexity of the optimal Lebesgue function]{The first convex arcs of the Lebesgue function\\
-for optimal polynomial interpolation}
+\title[The minimum Lebesgue constant]{The minimum Lebesgue constant for polynomial\\
+interpolation and the location of its optimal nodes}
 \author{Vincent Zhu}
 \thanks{Research direction by Vincent Zhu. OpenAI GPT-6.3 Astra identified the question,
-developed the argument, wrote and tested the interval computation, and drafted
-the manuscript.}
+developed and checked the arguments, wrote and tested the interval computation,
+and drafted the manuscript.}
 \date{December 29, 2026}
 \begin{abstract}
-Bia{\l}as-Cie\.z, De Marchi and Suder asked whether the Lebesgue function
-for optimal interpolation nodes can be convex between adjacent nodes.
-We prove that strict convexity first occurs in degree \(38\).
-For every minimizing set of \(39\) nodes it occurs in exactly two gaps.
-In each, the convex arc occupies between \(0.0130\%\) and \(0.0131\%\)
-of the gap. We enclose the equioscillating nodes by a contraction test
-and certify the curvature on entire gaps using Bernstein coefficients.
+For polynomial interpolation at \(N\) arbitrary nodes on an interval,
+the least Lebesgue constant is
+\[
+ \frac2\pi\bigl(\log N+\gamma+\log(4/\pi)\bigr)
+ +\frac{\frac{\pi}{16}\log N+b+O(1/\log N)}{N^2},
+\]
+where we give a convergent series for \(b\). This disproves an
+\(O(N^{-2})\) remainder expected by Brutman. We move the critical
+values of the nodal polynomial so that differences between the gap
+maxima decrease linearly to zero. The differential of the maxima is
+a weighted graph Laplacian. The same deformation gives uniform
+asymptotic formulas for the individual nodes, after affine normalization,
+and for their barycentric weights.
+We also answer a question of Bia{\l}as-Cie\.z, De Marchi and Suder.
+Convex arcs first occur on optimal grids in degree \(38\). For large \(N\)
+exactly \((12/\pi^2)\log N+O(1)\) gaps contain such arcs.
 \end{abstract}
 \maketitle
 
-\section{The transition}
+\section{The minimum and the minimizing grids}
 For \(X=(x_0,\ldots,x_n)\) with \(-1\le x_0<\cdots<x_n\le 1\), put
 \[
  \ell_j(t)=\prod_{k\ne j}\frac{t-x_k}{x_j-x_k},\qquad
@@ -39,6 +48,80 @@ For \(X=(x_0,\ldots,x_n)\) with \(-1\le x_0<\cdots<x_n\le 1\), put
  \Lambda_X=\max_{[-1,1]}\lambda_X .
 \]
 Call \(X\) optimal if it minimizes \(\Lambda_X\) among all such grids.
+We write \(N=n+1\) for the number of nodes, \(L=\log N\),
+\(H=H_N=\min_X\Lambda_X\), and
+\[
+ B_N=\frac2\pi(\log N+\gamma+\log(4/\pi)),
+\]
+where \(\gamma\) is Euler's constant. V\'ertesi \cite[Theorem~3.1]{vertesi}
+proved \(H_N=B_N+o(1)\), see also \cite[\S2.3]{szili}.
+The bounds recorded by Brutman \cite[p.~121, (31)]{survey} and later
+by Ibrahimoglu \cite[\S3.7]{ib} leave a gap between a lower bound of
+order \(N^{-2}\) and an upper bound of order \((\log\log N/\log N)^2\)
+for \(H_N-B_N\). Guided by numerical values, Brutman
+\cite[p.~122, Remark~3, (32)]{survey} expected an \(O(N^{-2})\) remainder.
+His \(\Lambda^*_{N-1}\) is our \(H_N\). The true remainder is larger
+by a logarithmic factor.
+
+Write \(u_j=j+1/2\) and set
+\[
+ S_m=\sum_{j=0}^{m-1}\frac1{u_j},\qquad
+ A_r=\log 2+S_r-S_{2r},\qquad h_r=\frac2{\pi^2}\sum_{j=0}^{r-1}\frac1{u_j^2}.
+\]
+\begin{theorem}\label{least}
+As \(N\to\infty\),
+\begin{align}
+ N^2(H_N-B_N)&=\frac{\pi}{16}\log N+b+O(1/\log N),\label{expansion}\\
+ b&=\frac{\pi}{16}\bigl(\gamma+\log(2/\pi)\bigr)-\frac{\pi}{144}
+       +\frac1{4\pi}\notag\\
+ &\hspace{12mm}{}+\pi\sum_{r=1}^{\infty}\left(2r h_r A_r-\frac1{16r}\right).\label{b}
+\end{align}
+The series converges absolutely.
+\end{theorem}
+
+To see where the logarithm comes from, restrict interpolation at the
+Chebyshev roots to their convex hull. The peak in the \(i\)-th gap
+exceeds \(B_N\) by about \(1/(16\pi i^2)\) for \(1\ll i\ll N\).
+The peak heights must agree at the optimum. We show that equalizing them
+assigns this gap an effective weight of about \(\pi^2 i/(2N^2)\).
+Multiplication gives a harmonic sum at each end. Its bounded correction
+requires the actual gap maxima, including their displacements from the
+critical points of the nodal polynomial.
+
+For an arbitrary optimal grid let \(\widehat x_j=2(x_j-x_0)/(x_n-x_0)-1\).
+Thus we compare grids after mapping each node hull onto \([-1,1]\).
+Put
+\[
+ \alpha=\frac{\pi}{2N},\quad \theta_j=2\alpha u_j,\quad
+ x^*_j=-\frac{\cos\theta_j}{\cos\theta_0},\quad j'=n-j .
+\]
+Here \(x^*\) is the extended grid of Chebyshev roots.
+Let \(\omega_j\) be the absolute barycentric weight
+\(\prod_{k\ne j}|x_j-x_k|^{-1}\) divided by \(\sin\theta_j\)
+and then scaled by a common factor so that
+\(\omega_{\lfloor n/2\rfloor}=1\). Define
+\[
+ G_j=\sum_{r\ge1}\frac{2r^2 A_r}{r^2-u_j^2},\qquad
+ Z_j=\sum_{r\ge1}\frac{4r^2 A_r}{\pi^2(r^2-u_j^2)^2}.
+\]
+
+\begin{theorem}\label{profiles}
+For every optimal grid, uniformly over \(0\le j<N\),
+\begin{align}
+ N^2 L(\widehat x_j-x_j^*)&=G_j-G_{j'}-G_0\cos\theta_j+O(1/L),\label{pos}\\
+ L(\omega_j-1)&=Z_j+Z_{j'}+O(1/L).\label{wei}
+\end{align}
+The two series converge absolutely. We have \(G_0>0\) and
+\(\max_j|\widehat x_j-x_j^*|\asymp 1/(N^2L)\).
+\end{theorem}
+
+In particular all consecutive spacings agree with their extended
+Chebyshev counterparts to relative error \(O(1/L)\), including at the
+two ends where the spacings themselves have order \(N^{-2}\).
+For any fixed \(j\), the first correction to the scaled position is
+\(G_j-G_0\), since \(G_k\to0\) as \(k\to\infty\).
+
+\subsection{Convex arcs}
 On gap \(i\) we use the polynomial
 \[
  p_i(s)=\lambda_X((1-s)x_i+s x_{i+1}),\qquad 0\le s\le 1.
@@ -76,7 +159,31 @@ The two arcs approach the first and last interior nodes from the
 outside. They would be missed by sampling only at the interior
 thousandths of each gap.
 
-\section{Recovering the optimal grid}
+Number the gaps \(1,2,\ldots\) from each end towards the center, so the \(j\)-th on the
+left has piece \(p_{j-1}\).
+
+\begin{theorem}\label{large}
+For every sufficiently large \(n\), the nonconcave gaps of every optimal grid
+are exactly the first \(J_n\) from each end. Each has one inflection, with second derivative
+negative toward the outside of the grid and positive toward the inside. All other gaps
+have strictly negative second derivative in their interiors. Moreover,
+\begin{align}
+ J_n &= \left\lfloor \frac{3H}{\pi}-\frac12-\frac{12\log 2+6}{\pi^2}+o(1)\right\rfloor \label{JL}\\
+     &= \left\lfloor \frac{6}{\pi^2}(\log n+\gamma-\log\pi-1)-\frac12+o(1)\right\rfloor .\label{JN}
+\end{align}
+\end{theorem}
+An \(o(1)\) inside a floor denotes some real sequence tending to zero.
+This leaves a possible ambiguity at one gap per end when the argument approaches
+an integer. We give no explicit starting degree. The second formula follows
+from the first by the classical estimate \(H=B_N+o(1)\).
+The law \eqref{JN} agrees through the constant term with the transition for
+first-kind Chebyshev roots in Eydelzon \cite[Theorems~4.1 and~4.2]{eydelzon}.
+There the nodes and weights have explicit trigonometric formulas. Here even an
+\(o(1)\) relative error in local spacing would leave the sign undecided near the
+transition. We will control directly the change in the reciprocal
+spacing sums that determine the one-sided second derivatives.
+
+\section{The gap maxima}\label{canonical}
 
 We call a grid canonical if its extremes are \(-1\) and \(1\).
 We use the Bernstein--Erd\H os theorem of Kilgore \cite{kilgore}
@@ -118,6 +225,544 @@ of the \(n-1\) available zeros remain in the chosen gap. The odd
 count is therefore one.
 \end{proof}
 
+\subsection{Moving the critical values}
+For the asymptotic argument \(N\) is sufficiently large. We use a scaled
+coordinate \(x\) with nodes \(X_0<\dots<X_{N-1}\), fixing the extreme
+nodes \(A,B\). A gap with index \(i=1,\ldots,N-1\) lies between
+\(X_{i-1}\) and \(X_i\). Let \(P\) be a nonzero multiple of the nodal
+polynomial, \(C_i\) its critical point in gap \(i\), and put
+\[
+ w_j=1/|P'(X_j)|,\quad
+ \rho_i^2=\left(\sum_j(C_i-X_j)^{-2}\right)^{-1}
+          =-\frac{P(C_i)}{P''(C_i)},\quad Q_{ij}=\frac{\rho_i^2}{(X_j-C_i)^2}.
+\]
+The Lebesgue function off the nodes is
+\(\lambda(x)=|P(x)|F(x)\), where \(F(x)=\sum_j w_j/|x-X_j|\).
+Write \(y_i\) for its maximizing point in gap \(i\) and
+\(\Lambda_i=\lambda(y_i)\). Lemma~\ref{peak} gives a simple zero of
+the first derivative, so \(y_i\) and \(\Lambda_i\) vary smoothly.
+
+Given real numbers \(\eta_r\), let \(E\) be the affine interpolant at \(A,B\)
+of the rational function \(V\) below. Use a dot for a time derivative and set
+\begin{equation}\label{vel}
+ V(x)=\sum_r\frac{\eta_r\rho_r^2}{x-C_r},\qquad
+ \dot P=-(V-E)P',\qquad \dot X_j=V(X_j)-E(X_j).
+\end{equation}
+Here and below \(i,r\) run over gaps and \(j,k\) over nodes unless otherwise
+specified. The poles cancel, and evaluation at each root gives the last
+equation. Evaluation at \(C_r\) and differentiation at \(X_j\) give
+\begin{equation}\label{logdiff}
+ \frac{d}{dt}\log |P(C_r)|=\eta_r,\qquad
+ \frac{d}{dt}\log w_j=-\sum_r\eta_r Q_{rj}-E'.
+\end{equation}
+A constant vector \(\eta\) fixes all the nodes by the partial fractions
+\[
+ \frac{P(x)}{P'(x)}=\frac{x-N^{-1}\sum_j X_j}{N}
+                        -\sum_r\frac{\rho_r^2}{x-C_r}.
+\]
+
+\begin{proposition}\label{lap}
+Set \(M_i=|P(y_i)|,\ W_r=\sum_j Q_{rj}w_j\). For \(r\ne i\), let
+\(\tau_{ir}\) be twice the fraction of \(W_r\) from \(j\ge i\) if \(r<i\),
+and from \(j<i\) if \(r>i\). Then
+\begin{equation}\label{rates}
+ \dot\Lambda_i=(J\eta)_i=\sum_{r\ne i} a_{ir}(\eta_i-\eta_r),\qquad
+ a_{ir}=\frac{M_i W_r(1-\tau_{ir})}{|y_i-C_r|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(\eta_r=1\) with all other entries zero. Let \(U\) be the polynomial
+agreeing with \(\lambda\) on gap \(i\). Since its nodal values are locally
+constant, \((x-C_r)(\dot U+(V-E)U')\) vanishes at every node. It has degree
+at most \(N\), so it equals \(\kappa P\), with
+\(\kappa=\rho_r^2 U'(C_r)/P(C_r)\). Now
+\[
+ U(x)=\operatorname{sgn}(P(y_i))P(x)
+     \sum_j\frac{w_j\operatorname{sgn}(y_i-X_j)}{x-X_j}.
+\]
+Use \(P'(C_r)=U'(y_i)=0\). If \(r\ne i\) we get
+\[
+ \dot\Lambda_i=\dot U(y_i)=-\frac{M_i}{y_i-C_r}
+       \sum_j Q_{rj}w_j\operatorname{sgn}(y_i-X_j)=-a_{ir}.
+\]
+The diagonal follows since constant vectors fix all heights.
+\end{proof}
+
+\section{The reference grid and its excess heights}\label{excess}
+Write \(\phi_i=2\alpha i\). Our initial polynomial is
+\(P^*(x)=T_N(1-x/N^2)\), where \(T_N(\cos z)=\cos(Nz)\).
+A star on a quantity denotes its value for this polynomial. Thus
+\[
+ X_j^*=N^2(1-\cos\theta_j),\quad C_i^*=N^2(1-\cos\phi_i),\quad
+ D_j:=w_j^*=N\sin\theta_j,\quad R_i:=\rho_i^*=N\sin\phi_i.
+\]
+Fix \(A=X_0^*, B=X_{N-1}^*\). Put \(d_i=\min(i,N-i)\),
+\(q_j=\min(u_j,N-u_j)\), so \(R_i\asymp d_i,\ D_j\asymp q_j\).
+We first estimate the initial discrepancies \(\delta_i=\Lambda_i^*-B_N\),
+which serve as fixed data for the deformation.
+
+\begin{lemma}\label{initial}
+For \(1\le i\le N/2\), write \(F_i^0=F^*(C_i^*)\). Then uniformly
+\begin{align}
+ F_i^0-B_N&=\frac{\pi}{16R_i^2}-\frac{\pi}{144N^2}+e_i+O(N^{-4}),
+ &e_i&=\frac{2A_i}{\pi}-\frac1{16\pi i^2}=O(i^{-4}),\label{base}\\
+ \Lambda_i^*-F_i^0&=\frac{1}{4\pi^3 i^2 L}
+ +O\left(\frac{i^{-4}+N^{-2}}L+\frac1{i^2 L^2}\right).\label{gain}
+\end{align}
+The other half follows by reflection. In particular \(\delta_i=O(d_i^{-2})\).
+\end{lemma}
+\begin{proof}
+Let \(f(v)=F^*(N^2(1-\cos(2\alpha v)))\).
+The summand for \(u=u_j\) in \(2Nf(v)\) is
+\[
+ \begin{cases}
+ \cot(\alpha(v-u))-\cot(\alpha(v+u)) & u<v,\\
+ \cot(\alpha(u-v))+\cot(\alpha(u+v)) & u>v .
+ \end{cases}
+\]
+With \(\mathcal D_m=(2N)^{-1}\sum_{j<m}\cot(\alpha u_j)\), reflection
+gives \(\mathcal D_{2N-m}=\mathcal D_m\) and
+\(f(i)=2(\mathcal D_i+\mathcal D_{N-i}-\mathcal D_{2i})\).
+For \(m\le N\) apply the midpoint Euler--Maclaurin formula to the
+smooth function \(g(z)=\cot z-1/z\) on \([0,\pi/2]\). This gives
+\[
+ \pi\mathcal D_m=S_m+\log\frac{\sin(m\alpha)}{m\alpha}
+  +\frac{\alpha^2}{24}\bigl(g'(0)-g'(m\alpha)\bigr)+O(N^{-4}).
+\]
+In \(S_m=\log m+\gamma+2\log 2+1/(24m^2)+O(m^{-4})\),
+obtained by subtracting ordinary harmonic sums, the term \(1/(24m^2)\)
+cancels the reciprocal square from \(-g'(m\alpha)\).
+The two harmonic remainders at \(i,2i\), with factor \(2/\pi\),
+give \(e_i\) exactly. Use \(g'(0)=-1/3\),
+\(\sin(i\alpha)\cos(i\alpha)=\sin(2i\alpha)/2\), and
+\(\csc^2(i\alpha)+\sec^2(i\alpha)=4\csc^2(2i\alpha)\) to get \eqref{base}.
+
+Differentiation and cancellation of equal offsets give
+\[
+ f'(i)=\frac{2\alpha^2}{\pi}
+ \left(\sum_{k=i}^{2i-1}\csc^2(\alpha u_k)
+        -\sum_{k=N-i}^{N-1}\csc^2(\alpha u_k)\right)
+ =\frac1{\pi i}+O(i^{-3}+i/N^2),
+\]
+using \(\csc^2 z=z^{-2}+O(1)\) and the midpoint rule for \(v^{-2}\).
+The first three derivatives of \(f\) are bounded on \(|v-i|\le 1/4\)
+by summing inverse powers of the distances to the half-integers.
+The derivative of \(\cos(\pi z)f(i+z)\) is
+\(f'(i)-\pi^2 F_i^0 z+O(|z|+Lz^2)\). Bracketing the maximum first at
+\(|z|\le C/(iL)\) gives \(z=f'(i)/(\pi^2 F_i^0)+O(1/(iL^2))\).
+The gain is \(f'(i)^2/(2\pi^2 F_i^0)+O(1/(i^2L^2))\).
+Since \(F_i^0=(2/\pi)L+O(1)\), this proves \eqref{gain}.
+\end{proof}
+
+\section{Deformation to equal maxima}
+Keep the endpoints fixed. First work inside the closed neighborhood
+\begin{equation}\label{near}
+ \frac{|X_j-X_j^*|}{q_j},\quad \frac{|C_i-C_i^*|}{d_i},\quad
+ |w_j/D_j-1|,\quad \bigl||P(C_i)|-1\bigr|\ \le L^{-1/2}.
+\end{equation}
+All subsequent estimates are uniform. For integer or half-integer
+indices \(v,z\) write \(m(v,z)=\min(v+z,2N-v-z)\).
+This is at least \(\min(v,N-v)+\min(z,N-z)\).
+Factoring a cosine difference shows that the distance between distinct
+reference points with these indices is comparable to \(|v-z|m(v,z)\).
+Thus every such distance changes relatively by \(O(L^{-1/2})\),
+and the same holds for \(\rho_i\).
+
+\begin{lemma}\label{positive}
+Throughout \eqref{near} we have
+\[
+ |y_i-C_i|\ll d_i/L,\qquad
+ W_i\asymp d_i,\quad \tau_{ir}\ll |i-r|^{-1},\quad
+ a_{ir}\asymp\frac{d_r}{|i-r|m(i,r)}\quad(r\ne i).
+\]
+\end{lemma}
+\begin{proof}
+On \(|x-C_i|\le c d_i\), for small fixed \(c>0\), we have
+\(F(x)\asymp L,\ |F'(x)|\ll 1/d_i,\ |F''(x)|\ll 1/d_i^2\).
+Indeed \(w_j\asymp q_j\) and \(|x-X_j|\asymp |i-u_j|m(i,u_j)\).
+For the lower bound sum toward the center over \(\lfloor N/4\rfloor\)
+steps, where \(q_j/m(i,u_j)\) is bounded below.
+Also \(-(\log|P|)''=\sum_j(x-X_j)^{-2}\asymp d_i^{-2}\).
+Hence \((\log\lambda)''\le-c'/d_i^2\) there. The logarithmic derivative
+at \(C_i\) is \(O(1/(Ld_i))\), proving the displacement estimate and
+\(M_i/|P(C_i)|=1+O(L^{-2})\).
+
+For \(K(v)=\csc^2(\alpha v)/(4N^2)\) direct simplification gives
+\begin{equation}\label{csc}
+ Q^*_{rj}D_j/R_r=K(u_j-r)-K(u_j+r).
+\end{equation}
+The first kernel sums to one over \(2N\) consecutive half-integers,
+by logarithmically differentiating the sine product formula twice.
+Its two nearest terms sum to at least \(8/\pi^2\).
+For these two nodes the subtracted terms are each at most \(1/9\),
+since \(m(u_j,r)\ge3/2\) and \(\sin z\ge 2z/\pi\) on \([0,\pi/2]\).
+Both nearest terms count positively in \(W_r(1-\tau_{ir})\) for \(i\ne r\).
+Even assigning a negative sign to every other term leaves a lower bound
+of \(16/\pi^2-2/9-1>0\) in units of \(R_r\). Each mass changes relatively
+by \(O(L^{-1/2})\), preserving a positive lower bound.
+Moreover \(Q_{rj}w_j/R_r\ll |u_j-r|^{-2}\). The opposite-side terms
+start at distance \(|i-r|+1/2\), proving the bound on \(\tau_{ir}\).
+Equation~\eqref{rates} now gives the rate estimate.
+\end{proof}
+
+\subsection{A barrier for the inverse}
+At every instant solve for \(\eta\) and a scalar \(\Delta\) by
+\begin{equation}\label{motion}
+ J\eta=\Delta\mathbf 1-\delta,\qquad
+ \sum_{i\in I}\eta_i=0,\qquad
+ I=\{i:N/4\le i\le 3N/4\}.
+\end{equation}
+The maximum and minimum in the homogeneous system force \(\Delta=0\)
+and \(\eta\) constant, by Lemma~\ref{positive}. Thus the square system
+is invertible and its solution is smooth. Under \eqref{vel} the differences
+of the peaks shrink by a factor \(1-t\) from time zero to time \(t\).
+The key is to keep the motion within \eqref{near}.
+
+\begin{proposition}\label{barrier}
+Starting at \(P^*\), the motion exists through time one. With \(s=6/5\)
+it satisfies
+\begin{align}
+ |\eta_i|&\ll 1/(L d_i^s),& |\Delta|&\ll N^{-5/4},\label{eta}\\
+ |X_j-X_j^*|+|C_i-C_i^*|&\ll 1/L,&
+ |w_j/D_j-1|&\ll 1/(L q_j^s),\label{close}\\
+ \bigl||P(C_i)|-1\bigr|&\ll 1/(L d_i^s).&&\notag
+\end{align}
+At time one the common height is
+\begin{equation}\label{integrate}
+ H_N=B_N+\int_0^1\Delta(t)\,dt.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set \(g_i=d_i^{-3/2}\). The rate bounds give
+\[
+ (Jg)_i\ge g_i(c\log(N/d_i)-C).
+\]
+Indeed for \(i\le N/2\) the terms with \(2i\le r\le N/2\) contribute
+at least \(c g_i/r\) each. Reflect for the right half.
+The negative terms with \(d_r\le d_i/2\) cost at most
+\(C d_i^{-2}\sum_{k\le d_i/2} k^{-1/2}\ll g_i\).
+For \(d_i/2<d_r<d_i\) use \(|g_i-g_r|\ll g_i|i-r|/d_i\),
+\(a_{ir}\ll1/|i-r|\) and count at most \(2d_i\) terms.
+
+For a large absolute constant \(M\), let \(z=Mg/L\).
+Separating \(d_i\le N^{5/6}\) and its complement, the last estimate and
+\(|\delta_i|\ll d_i^{-2}\) give
+\((Jz)_i\ge|\delta_i|-C N^{-5/4}\).
+At a maximum of \(v=\pm\eta-z\),
+\[
+ 0\le (Jv)_i\le\pm\Delta+C N^{-5/4}.
+\]
+Thus \(|\Delta|\ll N^{-5/4}\). Each rate to a distinct index in \(I\)
+is at least \(c/N\), so \((Jv)_i\) bounds from below a positive constant
+times \(\max v\) minus the same constant times its mean on \(I\).
+That mean is nonpositive. Hence
+\(|\eta_i|\ll d_i^{-3/2}/L+N^{-5/4}\), which implies \eqref{eta}.
+
+Now \(|V(X_j)|\ll L^{-1}\sum_r d_r^{1-s}/|u_j-r|\ll 1/L\)
+by H\"older's inequality with exponents \(6,6/5\).
+Thus \(|E|\ll 1/L\) on \([A,B]\), \(|E'|\ll 1/(N^2L)\) and
+\(|\dot X_j|\ll 1/L\). Differentiating \(\sum_j(C_i-X_j)^{-1}=0\)
+gives \(\dot C_i=\sum_j Q_{ij}\dot X_j\), an average.
+Finally \(\sum_r Q_{rj}d_r^{-s}\ll q_j^{-s}\) by
+\(Q_{rj}\ll|u_j-r|^{-2}\), splitting at \(d_r=q_j/2\).
+Integrating \eqref{logdiff} and the velocity bounds gives all the
+claimed estimates as long as \eqref{near} holds.
+
+These bounds are strictly inside \eqref{near} up to time one.
+For fixed \(N\) the roots remain separated and the leading coefficient
+stays bounded away from zero and infinity, since its logarithmic
+derivative is \(NE'\). Smooth continuation therefore reaches time one.
+Equations~\eqref{rates} and \eqref{motion} give
+\(\dot\Lambda_i=\Delta-\delta_i\). Thus the final peaks agree, and
+the canonical characterization gives \eqref{integrate}.
+\end{proof}
+
+\section{The weighted cancellation}\label{cancel}
+The rates in \eqref{rates} are asymmetric. We can still compute the
+common part of the peak motion to high precision by using weights
+\(\mu_i=W_i/M_i\). We will prove that along the path
+\begin{equation}\label{projection}
+ N^2\Delta=\frac{\pi}{2}\sum_i W_i^*\delta_i+O(1/L).
+\end{equation}
+
+\begin{lemma}\label{edge}
+We have \(W_i^*/R_i=h_{d_i}+O(1/N)\). Along the deformation,
+\[
+ |y_i-C_i|\ll 1/L,\quad M_i=1+O(1/(L d_i^s)),\quad
+ W_i/W_i^*=1+O(1/(L d_i)).
+\]
+If \(T(k)=\sum_{j=k}^{N-1}K(u_j)\), then
+\(\tau_{ir}=2T(|i-r|)+O(1/d_r)\).
+\end{lemma}
+\begin{proof}
+In \eqref{csc} the omitted half of the full first-kernel sum equals
+the sum of the subtracted terms by reflection. For \(i\le N/2\),
+\[
+ W_i^*/R_i=1-2\sum_{j=0}^{N-1}K(i+u_j)=h_i+O(1/N),
+\]
+since \(K(v)=1/(\pi^2v^2)+O(N^{-2})\) for \(0<v\le3N/2\)
+and \(\sum_{j\ge0}u_j^{-2}=\pi^2/2\). This also gives \(W_i^*=R_i+O(1)\).
+
+By \eqref{close} each distance at indices \(v,z\) now changes relatively
+by \(O(1/(L m(v,z)))\). In particular \(\rho_i/R_i=1+O(1/(L d_i))\).
+We claim \(|F'(C_i)|\ll d_i^{-2}\). At the reference grid this follows
+from the bound on \(f'(i)\) divided by \(\pi R_i\). For \(q_j\ge d_i/2\)
+each term changes relatively by \(O(1/(L d_i))\) and the absolute sum
+is \(O(1/d_i)\). For \(q_j<d_i/2\) the absolute sum itself is
+\(O(\sum_{q_j<d_i/2}q_j/d_i^4)=O(d_i^{-2})\) on both grids.
+Use the bound on \((\log\lambda)''\) in Lemma~\ref{positive} to obtain
+the sharper displacement. Integrating \((\log |P|)''=O(d_i^{-2})\)
+twice from \(C_i\) then gives the assertion for \(M_i\).
+
+For \(q_j\ge d_i/2\) each mass \(Q_{ij}w_j\) changes relatively
+by \(O(1/(L d_i))\). The remaining terms change relatively by \(O(1/L)\)
+and have total fraction \(O(1/d_i)\) by the inverse-square tails.
+This estimates \(W_i\) and applies also to absolute errors in any
+subsum. For \(\tau_{ir}\), return to the reference masses in \eqref{csc}.
+Omitting the second kernel and replacing \(W_r^*/R_r\) by one costs
+\(O(1/d_r)\). In either direction the first kernel starts at offset
+\(|i-r|+1/2\). Completing the sum up to \(N-1/2\) costs \(O(1/d_r)\),
+as the missing offsets are at least \(d_r\).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{projection}]
+Put \(b_{ir}=\mu_r a_{ri}/\mu_i=M_iW_r(1-\tau_{ri})/|y_r-C_i|\).
+For \(k=|i-r|\), Lemmas~\ref{positive} and~\ref{edge} give
+\[
+ |b_{ir}-a_{ir}|\ll\min\left(\frac1{k^2},
+                  \frac{1/d_i+1/d_r}{k}\right).
+\]
+Indeed the two fractions \(\tau\) are \(O(1/k)\) and differ by
+\(O(1/d_i+1/d_r)\). The denominators have size \(\asymp k m(i,r)\)
+and differ by \(O(1/L)\). Define \(\epsilon_i=\sum_{r\ne i}(b_{ir}-a_{ir})\).
+Splitting at \(k=d_i/2\) gives
+\(|\epsilon_i|\ll\log(2d_i)/d_i\).
+Multiplying \eqref{motion} by \(\mu_i\) and summing now gives
+\[
+ \Delta\sum_i\mu_i
+ =\sum_i\mu_i\delta_i-\sum_i\mu_i\epsilon_i\eta_i
+ =\sum_i W_i^*\delta_i+O(1/L).
+\]
+Indeed \(\mu_i/W_i^*=1+O(1/(Ld_i))\), and both errors together cost
+at most \(C L^{-1}\sum_{k\ge1}(k^{-2}+k^{-s}\log(2k))\) by \eqref{eta}.
+Finally \(\sum_i\mu_i=\sum_i R_i+O(N)=N\cot\alpha+O(N)=2N^2/\pi+O(N)\).
+Since \(\sum_i W_i^*|\delta_i|\ll L\), this proves \eqref{projection}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{least}]
+For the first two explicit terms in \eqref{base} use weights \(R_i\)
+initially. We have
+\[
+ \sum_i R_i^{-1}=\frac2\pi(L+\gamma+\log(2/\pi))+O(1/N).
+\]
+Indeed subtract \(1/(\pi x)+1/(\pi(1-x))\) from \(\csc(\pi x)\)
+on \([0,1]\). The smooth remainder has integral \((2/\pi)\log(2/\pi)\).
+Thus the contribution with factor \(\pi/2\) in \eqref{projection} is
+\(\pi(L+\gamma+\log(2/\pi))/16-\pi/144+O(1/N)\).
+
+On \(i\le N/2\) the weight correction and the term \(e_i\) give
+\begin{align*}
+ &(W_i^*-R_i)\left(\frac{\pi}{16R_i^2}-\frac{\pi}{144N^2}\right)
+       +W_i^*e_i\\
+ &\qquad=\frac{h_i-1}{16i}+\pi i h_i e_i+O(1/(Ni)+N^{-2})\\
+ &\qquad=2i h_i A_i-\frac1{16i}+O(1/(Ni)+N^{-2}),
+\end{align*}
+using Lemma~\ref{edge}, \(R_i=\pi i+O(i^3/N^2)\) and \(h_i-1=O(1/i)\).
+The main summand is \(O(i^{-2})\). Reflection and extension to infinity
+therefore give the series in \eqref{b} with error \(O(L/N)\), counting
+a possible middle index only once. The error \(O(N^{-4})\) in \eqref{base}
+costs \(O(N^{-2})\).
+
+Finally \(\sum_i W_i^*/d_i^2=2\pi L+O(1)\), so the gain \eqref{gain}
+contributes \(1/(4\pi)+O(1/L)\) after multiplication by \(\pi/2\).
+All errors are uniform on the path. Inserting \eqref{projection}
+in \eqref{integrate} proves \eqref{expansion}.
+\end{proof}
+
+\section{The individual nodes and weights}
+\begin{proof}[Proof of Theorem~\ref{profiles}]
+We can extract the first term of the velocity in \eqref{motion}.
+Uniformly on the path,
+\[
+ \sum_{r\ne i}a_{ir}=\frac2\pi L+O(\log(2d_i)),\qquad
+ \sum_{r\ne i}a_{ir}d_r^{-s}\ll\frac{\log(2d_i)}{d_i^s}.
+\]
+For the first estimate it suffices by reflection to take \(i\le N/4\),
+as the crude \(O(L)\) works in the middle. The indices \(r<2i\)
+cost \(O(\log(2i))\), and \(r>N/2\) cost \(O(1)\). For \(2i\le r\le N/2\),
+Lemmas~\ref{positive} and~\ref{edge} give
+\[
+ a_{ir}=\frac{R_r}{C_r^*}\left(1+O(1/L+1/r+i^2/r^2)\right),
+ \qquad \frac{R_r}{C_r^*}=\frac1N\cot(\alpha r)=\frac2{\pi r}+O(r/N^2).
+\]
+The total error in this range is bounded. For the second estimate,
+split at \(d_r=d_i/2,2d_i\). The outer ranges use respectively
+\(a_{ir}\ll d_r/d_i^2\) and \(a_{ir}\ll1/d_r\), and the middle range
+costs a harmonic sum times \(d_i^{-s}\).
+Now \(\delta_i=2A_{d_i}/\pi+O(1/(Ld_i^2)+N^{-2})\) by
+Lemma~\ref{initial}. Thus \eqref{motion} and \eqref{eta} yield
+\begin{equation}\label{leading}
+ |L\eta_i+A_{d_i}|\ll\frac{\log(2d_i)}{Ld_i^s}.
+\end{equation}
+
+In \(LV(X_j)\) and \(L\,d\log w_j/dt\) replace \(L\eta_r\) by
+\(-A_{d_r}\) and use the reference kernels. The error is uniformly
+\(O(1/L)\), since the kernels change relatively by \(O(1/L)\),
+\(L|E'|\ll N^{-2}\), and
+\(\sum_r\log(2d_r)d_r^{1-s}/|u_j-r|\ll1\) by the same H\"older estimate
+as before. The squared kernel costs less.
+For \(r\le N/2\) replace \(R_r^2/(X_j^*-C_r^*)\) and \(Q^*_{rj}\) by
+\[
+ \frac{2r^2}{u_j^2-r^2},\qquad
+ \frac{4r^2}{\pi^2(u_j^2-r^2)^2},
+\]
+respectively. The relative errors are \(O((u_j^2+r^2)/N^2)\)
+by the cosine difference formula
+\[
+ X_j^*-C_r^*=2N^2\sin(\alpha(u_j+r))\sin(\alpha(u_j-r)),
+\]
+since \(\alpha(u_j+r)\le3\pi/4\). After weighting by \(A_r=O(r^{-2})\),
+the cost for the first kernel is bounded by
+\[
+ \frac{C}{N^2}\sum_{r\le N/2}\frac{u_j+r}{|u_j-r|}\ll L/N ,
+\]
+and for the second it is \(O(N^{-2})\) by inverse squares.
+Extending both sums to infinity costs \(O(L/N)\) uniformly even for
+\(u_j>N/2\). Indeed on \(N/2\le r\le2N\) the weighted terms are
+\(O(1/(N|u_j-r|))\) and \(O(1/(N^2|u_j-r|^2))\), with summable
+\(O(r^{-2})\) and \(O(r^{-4})\) tails beyond. Reflect for \(r>N/2\),
+assigning any exact middle index to just one half.
+
+The unsquared kernel changes sign under reflection. Consequently
+\[
+ LV(X_j)=G_j-G_{j'}+O(1/L),\qquad
+ L\,\frac{d}{dt}\log w_j=Z_j+Z_{j'}+O(1/L).
+\]
+Splitting at \(u_j/2,2u_j\) in the defining sums gives absolute bounds
+\(O(\log(2+j)/(1+j))\) and \(O((1+j)^{-2})\) respectively.
+By \eqref{close} the endpoint interpolant satisfies
+\(LE(X_j)=G_0\cos\theta_j+O(1/L)\).
+Integrate and use \(\widehat x_j=(X_j/N^2-1)/\cos\theta_0\)
+at time one. Exponentiating and normalizing the relative weights at the
+middle node changes the scaled log estimate by \(O(1/L)\).
+This proves both formulas. Since \(A_r>0\) by strict midpoint
+underestimation for \(1/x\) on \([r,2r]\), we have \(G_0>0\).
+Taking \(j\to\infty,\ j/N\to0\) gives the claimed lower bound.
+\end{proof}
+
+\section{Curvature on the optimal grid}\label{curvsec}
+To prove Theorem~\ref{large}, we keep the same scaled coordinate
+and use the following quantities at a node.
+\[
+ F_j=\sum_{k\ne j}\frac{w_k}{|X_j-X_k|},\qquad
+ Y_j=\frac{F_j}{w_j},\qquad
+ V_j=\sum_{k\ne j}\frac1{X_j-X_k},\qquad
+ U_j=\sum_{k\ne j}\frac1{(X_j-X_k)^2}.
+\]
+Expansion at a node gives the one-sided values
+\begin{equation}\label{sign}
+ \frac{\lambda''(X_j\pm)}{2Y_j}=
+ \frac{V_j^2-U_j}{2Y_j}\ \pm\bigl(V_j-T_j\bigr),\qquad
+ T_j=\frac1{F_j}\sum_{k\ne j}\frac{w_k\operatorname{sgn}(X_j-X_k)}{|X_j-X_k|^2}.
+\end{equation}
+Indeed the \(j\)-th cardinal polynomial has first two derivatives \(V_j,V_j^2-U_j\) there.
+The remaining sum is \(|P(t)|\sum_{k\ne j}w_k/|t-X_k|\).
+
+The signs at the ends control each whole piece. In Lemma~\ref{peak}, the derivative
+has at least \(n-3\) real zeros outside the closed gap and one simple zero inside.
+All its zeros are therefore real. For the piece \(p\), the ratio \(p''/p'\) is
+strictly decreasing on either side of the maximum by logarithmic differentiation.
+Consequently two negative endpoint curvatures imply strict negativity throughout.
+A negative curvature at the outer end and a positive one at the inner end give
+exactly one inflection. If the inner curvature is zero and the first derivative there
+is nonzero, strict negativity holds in the interior.
+
+\subsection{The node sums along the path}
+Use \(j\le n/2\) and abbreviate \(u=u_j,\ D=D_j\).
+The following bounds hold at time one.
+\begin{align}
+ D V_j&=-\frac{\cos\theta_j}{2D}+O(1/(Lu^s)),\label{curB}\\
+ D^2(U_j-V_j^2)&=\frac13+O(u^{-2}+1/(Lu)),\label{curU}\\
+ F_j&=H-\frac{4\log 2}{\pi}+O(1/u+1/L),\label{curF}\\
+ D F_j T_j&=-\frac1{\pi^2 u}+O(u^{-2}+u/N^2+1/(Lu)).\label{curT}
+\end{align}
+To prove \eqref{curB}, differentiate the reciprocal sum along \eqref{vel}.
+Using \(\sum_k (X_k-C_r)^{-1}=0\) gives
+\[
+ \frac{d}{dt}(w_j V_j)=-w_j\sum_r\frac{\eta_r Q_{rj}}{X_j-C_r}.
+\]
+Indeed, the difference quotient of a pole \(1/(x-C_r)\) at two
+nodes is \(-1/((X_j-C_r)(X_k-C_r))\). Partial fractions give the term
+\(V_j\sum_r\eta_r Q_{rj}+E'V_j\) in \(\dot V_j\), canceled by \(\dot w_j\).
+The displayed derivative is \(O(1/(Lu^s))\) by the estimates used
+in Proposition~\ref{barrier}. Initially \(V_j=P''(X_j)/(2P'(X_j))\).
+The Chebyshev differential equation and its derivative give the exact
+initial values
+\[
+ D V_j=-\frac{\cos\theta_j}{2D},\qquad
+ D^2(U_j-V_j^2)=\frac{1-N^{-2}}3-\frac{\cos^2\theta_j}{D^2},
+\]
+using \(P'''(X_j)/P'(X_j)=3(V_j^2-U_j)\).
+These prove \eqref{curB} and \eqref{curU}, since each distance from
+node \(j\) changes relatively by \(O(1/(Lu))\).
+
+For the initial \(F_j\) put \(C_m^\circ=(2N)^{-1}\sum_{k=1}^m\cot(\alpha k)\).
+The same cotangent summation as for Lemma~\ref{initial}, omitting the
+node itself, gives
+\[
+ F_j^*=2(C_j^\circ+C_{N-1-j}^\circ-C_{2j}^\circ)
+         -\frac{\cot(\alpha(2j+1))}{2N}.
+\]
+Integrating \(\cot z-1/z\) as before gives
+\(\pi C_m^\circ=\log(\sin(\alpha m)/\alpha)+\gamma+O(1/m)\)
+for \(1\le m\le N\). Thus \(F_j^*=B_N-4\log 2/\pi+O(1/u)\),
+also for \(j=0\) by the displayed sum. Similarly the signed sum is
+\[
+ D F_j^* T_j^*=-2\sum_{k=j+1}^{2j}K(k)-K(2j+1)
+                    +\sum_{k=N-j}^{N+j}K(k)
+       =-\frac1{\pi^2u}+O(u^{-2}+u/N^2).
+\]
+The equality follows by differencing the two squared cosecants as in
+\eqref{csc}. The estimate uses \(K(k)=1/(\pi^2 k^2)+O(N^{-2})\)
+in this range.
+
+By \eqref{close}, the respective effects on \(F_j\) of the changes
+in distances and weights are bounded by
+\[
+ \frac{C}{L}\sum_{k\ne j}\frac{1}{|j-k|m(u_j,u_k)}\ll\frac1L,
+ \qquad \frac{C}{L}\sum_{k\ne j}\frac{q_k^{-s}}{|j-k|}\ll\frac1L.
+\]
+Here \(m(u_j,u_k)\ge |j-k|\) and \(s>1\).
+In \(D F_j T_j\) the absolute summands are \(O(|j-k|^{-2})\).
+Those with \(q_k\ge u/2\) change relatively by \(O(1/(Lu))\),
+and the others sum absolutely to \(O(1/u)\) and change relatively
+by \(O(1/L)\). This proves \eqref{curF} and \eqref{curT}.
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+At the left end of the grid and for \(u=o(H)\), the dominant terms in
+\(D\lambda''(X_j\pm)/(2Y_j)\) are \(\mp1/(2\pi u)\), by \eqref{sign}
+and \eqref{curB}--\eqref{curT}. For \(u/H\to\infty\) on the left half
+both signs give \(-(1+o(1))/(6H)\). In the transition range \(u\asymp H\),
+\(DY_j=H-4\log 2/\pi+o(1)\) by \eqref{close}. Now the right-hand
+curvature is strictly negative and the left-hand curvature satisfies
+\[
+ 6Hu\,\frac{D\lambda''(X_j-)}{2Y_j}
+ =\frac{3H}{\pi}-u-\frac{4(\log2)u}{\pi H}-\frac6{\pi^2}+o(1).
+\]
+Here \(s>1\) in \eqref{curB} makes the error vanish even after multiplying
+by \(Hu\). The affine part decreases by \(1+O(1/H)\) per node, so the
+left-hand expression is strictly decreasing across the transition
+for all sufficiently large \(N\). The last positive index is \eqref{JL},
+including the possibility of equality at zero by a vanishing perturbation
+inside the floor. In the equality case \(|V_j|<Y_j\), so the left derivative
+\(V_j-Y_j\) does not vanish. Apply the endpoint criterion above and
+reflect the grid by canonical uniqueness to finish the proof.
+\end{proof}
+
+\section{The finite system}
+We give the independent finite verification used for Theorem~\ref{main}.
+Use the original coordinates and the gap polynomials of
+Section~\ref{canonical}, indexed from zero.
 We look for a symmetric canonical grid, imposing \(x_{n-j}=-x_j\).
 Let \(m=\lfloor(n-1)/2\rfloor\) and \(b=\lfloor n/2\rfloor\). Use the
 \(n\) variables
@@ -299,11 +944,11 @@ This gives
 Every summand in the sum is strictly increasing, by the negative
 sign of its coefficient. The opposite signs in Proposition~\ref{cert}
 therefore enclose the only zero. The endpoint signs follow from
-\(q_0,q_{36}\). The affine normalization in Section~2 proves the
+\(q_0,q_{36}\). The affine normalization in Section~\ref{canonical} proves the
 claim for every minimizer.
 \end{proof}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{bds}
 L. Bia{\l}as-Cie\.z, S. De Marchi and M. Suder,
 \emph{Geometric properties of the Lebesgue function},
@@ -312,6 +957,10 @@ L. Bia{\l}as-Cie\.z, S. De Marchi and M. Suder,
 \bibitem{brutman}
 L. Brutman, \emph{On the Lebesgue function for polynomial interpolation},
 SIAM J. Numer. Anal. \textbf{15} (1978), 694--704.
+
+\bibitem{survey}
+L. Brutman, \emph{Lebesgue functions for polynomial interpolation---a survey},
+Ann. Numer. Math. \textbf{4} (1997), 111--127.
 
 \bibitem{dbp}
 C. de Boor and A. Pinkus,
@@ -324,9 +973,22 @@ A. Eydelzon, \emph{Concavity, inflection points, and asymptotic geometry
 of Chebyshev Lebesgue functions},
 \href{https://arxiv.org/abs/2612.40222v1}{arXiv:2612.40222v1} (2026).
 
+\bibitem{ib}
+B. A. Ibrahimoglu, \emph{Lebesgue functions and Lebesgue constants in polynomial interpolation},
+J. Inequal. Appl. \textbf{2016} (2016),
+\href{https://doi.org/10.1186/s13660-016-1030-3}{Paper No.~93}.
+
 \bibitem{kilgore}
 T. A. Kilgore, \emph{A characterization of the Lagrange interpolation
 projections with minimal Tchebycheff norm},
 J. Approx. Theory \textbf{24} (1978), 273--288.
+
+\bibitem{szili}
+L. Szili and P. V\'ertesi, \emph{On the theorem of G\'eza Gr\"unwald and J\'ozef Marcinkiewicz},
+Banach Center Publ. \textbf{95} (2011), \href{https://www.impan.pl/shop/en/publication/transaction/download/product/86006}{\S2.3, p.~254}.
+
+\bibitem{vertesi}
+P. V\'ertesi, \emph{Optimal Lebesgue constant for Lagrange interpolation},
+SIAM J. Numer. Anal. \textbf{27} (1990), \href{https://doi.org/10.1137/0727075}{1322--1331}.
 \end{thebibliography}
 \end{document}
