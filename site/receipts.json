@@ -621,5 +621,16 @@
     "theorems": [
       "StrongFKG.finite_equality_classification"
     ]
+  },
+  {
+    "id": "045a5b9a2e9b",
+    "date": "2026-12-28",
+    "subdir": "results/graphex-sampling/lean",
+    "commit": "0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23",
+    "title": "One-time convergence for sampling-consistent graph laws",
+    "theorems": [
+      "VertexSample.one_time",
+      "VertexSample.one_time_discrete"
+    ]
   }
 ]
