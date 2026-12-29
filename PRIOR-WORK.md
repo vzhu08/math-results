@@ -2336,3 +2336,18 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/optimal-lebesgue/README.md#eventual-curvature-transition)
 
 [Eydelzon, Theorems 4.1–4.2](https://arxiv.org/pdf/2612.40222v1) gives the analogous count for explicit Chebyshev roots. We believe the refined transition for the actual optimizing grids is new within the dated comparison.
+
+### Stability for fair projection orders
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/alternating-stability/README.md)
+
+[De Bernardi and Miglierina, Theorem 4.2](https://arxiv.org/pdf/1907.13402v2) prove interior sufficiency for pairs. [Battistoni et al., §4](https://doi.org/10.1007/s10107-026-02374-w) ask about order and frequency for several sets. We believe the empty-interior necessity for every fixed fair order, with changes on any prescribed infinite subset of visits to one index, is new within the dated comparison.
+
+### Stable projections without global regularity
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/alternating-stability/README.md#stable-projections-without-global-regularity)
+
+[Battistoni et al., Theorems A and 3.7](https://doi.org/10.1007/s10107-026-02374-w) state the global implication for the unbounded intersecting case as well. [Bauschke and Borwein, Corollary 4.5](https://doi.org/10.1007/BF01027691) gives bounded linear regularity. A search of the publisher record and the source title and DOI found no correction on 29 December 2026. We believe the stable cone and halfspace example separating this stability from global regularity is new within the dated comparison.
+
+### Five periodic cells for the Euler entropy conjecture
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/euler-muscl-entropy/README.md)
+
+[Aguillon et al., Conjecture 1](https://doi.org/10.1051/m2an/2023098) ask about the entropy-coordinate limiter. Their Figure 12 uses pressure, and they report no entropy-coordinate violation in their search. [Berthon](https://doi.org/10.4310/CMS.2005.v3.n2.a3) uses a weighted entropy under different hypotheses. We believe the five-cell counterexample for the stated step conventions is new within the dated comparison.

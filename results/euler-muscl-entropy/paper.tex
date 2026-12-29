@@ -1,0 +1,243 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.2in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\mm}{\operatorname{minmod}}
+\newcommand{\Ent}{\mathcal E}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Five cells and the HLL--MUSCL entropy inequality]{A five-cell counterexample to the HLL--MUSCL entropy conjecture for the Euler equations}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. Codex AI agents identified the
+problem, constructed the example, checked the computations, prepared the
+Lean proof and drafted the manuscript.}
+\date{December 29, 2026}
+\begin{abstract}
+For the one-dimensional ideal-gas Euler equations, a periodic
+five-cell input with constant $p/\rho^\gamma$ gives a strict increase
+in the mathematical entropy after a single RK2 step at CFL $0.1$.
+This disproves Conjecture~1 of Aguillon, Audusse, Desveaux and Salomon
+for HLL with componentwise minmod reconstruction in
+$(\rho,v,p/\rho^\gamma)$. At $\gamma=2$ both stages stay on the
+rightgoing branch of HLL. The update is rational, and a tangent-line
+bound for the logarithm certifies the sign without evaluating any
+transcendental function numerically.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Limiting density, velocity and pressure can violate the inequality
+\cite[Fig.~12]{AADS}. Replacing the pressure in the reconstruction by
+$s=p/\rho^\gamma$ gave a strikingly different numerical picture.
+The search reported on p.~387 found no counterexample in $57\,000$
+random initializations. Conjecture~1 of \cite[pp.~387--388]{AADS}
+asks whether the HLL method with this reconstruction and the specified
+two-stage time integration satisfies a discrete entropy inequality at
+CFL $0.1$.
+
+We use the conserved variables $U=(\rho,m,E)$, where $v=m/\rho$ and
+$p=(\gamma-1)(E-m^2/(2\rho))$. Assume $\rho,p>0$. The mathematical
+entropy in \cite[(24)]{AADS} and its sum over a period are
+\[
+ \eta(U)=-\rho\log s,\qquad \Ent(U)=\sum_j\eta(U_j).
+\]
+Take periodic cells of unit width. For
+an update $X\mapsto W$ the inequality in \cite[Def.~2, (5)]{AADS}
+requires shared interface values $G_{j+1/2}$ such that
+\begin{equation}\label{cell}
+ \eta(W_j)\le\eta(X_j)-\Delta t\,(G_{j+1/2}-G_{j-1/2})
+ \quad\text{for every }j .
+\end{equation}
+Summation requires $\Ent(W)\le\Ent(X)$, independently of the choice
+of the numerical entropy flux.
+
+\begin{theorem}\label{main}
+Let $\gamma=2$, $\alpha=1/10$ and $s_j=1/2$ initially. On five
+periodic cells, indexed from zero, set
+\begin{equation}\label{data}
+\begin{aligned}
+ 80000(\rho_j-1)_{j=0}^4&=(0,16,26,43,48),\\
+ 80000(v_j-1)_{j=0}^4&=(80,64,58,43,32).
+\end{aligned}
+\end{equation}
+For HLL with the ordinary minmod reconstruction of
+\cite[App.~A]{AADS} in $(\rho,v,s)$, the two-stage RK2 update satisfies
+\[
+ \Ent(W)>\Ent(X)+8\cdot10^{-12}.
+\]
+Both forward stages and the final average are admissible. The
+equal-step formula and the capped system update in the same appendix
+give identical results. Consequently \eqref{cell} fails, disproving
+Conjecture~1 of \cite{AADS}.
+\end{theorem}
+
+The data repeat on any multiple of five cells, including grids larger
+than the stencil. The assertion concerns the ordinary minmod slopes, without
+additional restrictions. Berthon's inequalities
+\cite[(2.6), (2.7), (2.10)]{Berthon} use a weighted entropy of
+reconstructed states on the old time level. The example addresses
+the cell entropy in \eqref{cell}. It gives no conclusion about
+convergence.
+
+\section{A rational update}
+
+At $\gamma=2$ write $z=(r,v,s)$ with $r=\rho$. The maps between
+the two sets of variables, and the physical flux evaluated at $z$,
+are
+\begin{align*}
+ P(z)&=(r,rv,r^2s+rv^2/2),\\
+ Q(r,m,E)&=\bigl(r,m/r,(E-m^2/(2r))/r^2\bigr),\\
+ F(z)&=\bigl(rv,rv^2+r^2s,v(2r^2s+rv^2/2)\bigr).
+\end{align*}
+For a conservative array $U$, let $z_j=Q(U_j)$ and set
+\begin{equation}\label{slope}
+ z_j^\pm=z_j\pm\tfrac12\mm(z_j-z_{j-1},z_{j+1}-z_j).
+\end{equation}
+Here $\mm(a,b)=\max(0,\min(a,b))+\min(0,\max(a,b))$ acts on
+each coordinate separately. The unit width in \eqref{slope} implements
+\cite[(A.3)]{AADS} directly. Both stages reconstruct anew.
+
+The sound speed is $c=\sqrt{2rs}$. At each interface HLL uses
+the states $P(z_j^+)$ and $P(z_{j+1}^-)$. For these left and right
+states the left speed in \cite[p.~389]{AADS} is the minimum of
+$v_L-c_L$, $v_R-c_R$ and
+\[
+ \frac{\sqrt{r_L}(v_L-c_L)+\sqrt{r_R}(v_R-c_R)}
+      {\sqrt{r_L}+\sqrt{r_R}} .
+\]
+If both traces satisfy $v>0$ and $v^2>2rs$, all three numbers
+are positive. The HLL flux then equals $F(z_j^+)$. This argument
+works with either the printed minimum or the usual maximum for the
+right speed, since both give a positive right speed here.
+
+For the time rule, put
+\[
+ S=\frac{2001}{1000},\qquad
+ t=\frac{1}{10S}=\frac{100}{2001}.
+\]
+Define a trial stage $B$ using only rational operations,
+\begin{equation}\label{B}
+ B(U)_j=U_j+t\bigl(F(z_{j-1}^+)-F(z_j^+)\bigr),
+ \qquad z_j=Q(U_j).
+\end{equation}
+On the initial array $X=P(z)$ of \eqref{data}, form
+\begin{equation}\label{rec}
+ Y=B(X),\qquad Z=B(Y),\qquad W=(X+Z)/2 .
+\end{equation}
+We verify that these are the required states before using their
+entropy values.
+
+\begin{lemma}\label{rational}
+For $U=X,Y$, every cell has $0<v<S$ and $(S-v)^2\ge 2rs$.
+Both traces at each such cell satisfy $v>0$ and $v^2>2rs$.
+All cells in \eqref{rec} and all reconstructed states have positive
+density and pressure. Writing $(r_j^W,v_j^W,s_j^W)=Q(W_j)$, we have
+\begin{equation}\label{lower}
+ \sum_{j=0}^4 r_j^W(1-2s_j^W)\ge 807\cdot10^{-14}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a short integer certificate define
+$C_j(U)=(S-v_j)^2-2r_js_j$ and let $D_j(U)$ be the smaller of
+$v^2-2rs$ at the two traces of cell $j$. The following are the
+floors of scaled rational numbers computed from
+\eqref{slope}--\eqref{rec}.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cell $j$ &0&1&2&3&4\\
+\midrule
+$\fl{10^8 C_j(X)}$ &0&20004&22507&38771&60036\\
+$\fl{10^8 C_j(Y)}$ &2&20377&23257&38207&59473\\
+$\fl{10^8 D_j(X)}$ &200100&126308&98797&36896&20016\\
+$\fl{10^8 D_j(Y)}$ &200094&126122&98484&37085&20203\\
+$\fl{10^{14}r_j^W(1-2s_j^W)}$ &$-1653$&2556&44&6549&$-6689$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, a direct evaluation uses the integers
+$u_j,w_j$ in the two rows of \eqref{data}. Set
+$X_j=P(1+u_j/80000,1+w_j/80000,1/2)$. In each of two passes first
+store all five triples $Q(U_j)$. For each triple, take half the
+signed smaller consecutive jump in each coordinate, using zero
+when the jumps have opposite signs. Evaluate $D_j$ using the two
+resulting triples and store the flux at the plus triple. Once all
+five fluxes are stored, use \eqref{B} simultaneously in the five
+cells. For the last row apply $Q$ to the componentwise average of
+the initial and twice-advanced conservative triples. At each floor,
+for a scaled value $p/q$ with $q>0$, the entry $k$ is checked by
+$kq\le p<(k+1)q$.
+
+The same substitutions give $r>9/10$, $s>2/5$ and $v>9/10$
+for all cells and traces in the lemma, and $v<1002/1000$
+in the cells of $X,Y$. Thus the signs used with the squared
+comparisons are valid. The last row sums to $807$, giving
+\eqref{lower}.
+\end{proof}
+
+\section{Identification of the step and the entropy increase}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{rational}, all HLL fluxes in both stages are exactly
+the fluxes in \eqref{B}. The initial maximum of $|v|+c$ is at
+most $S$, and cell zero attains it since $c_0=1$ and $v_0=S-1$.
+Write $T(U)=\alpha/\max_j(|v_j|+c_j)$ as in \cite[(3)]{AADS}.
+Then $T(X)=t$ and $T(Y)\ge t$. For clarity, the capped CFL
+choice here is $t_1=T(X)$, $t_2=\min\{t_1,T(Y)\}$, so $t_2=t$.
+The appendix \cite[p.~390]{AADS} specifies the cap $t_2\le t_1$.
+It need not prescribe a minimum rule. Indeed, if the first stage
+respects $t_1\le T(X)$ and \cite[(3)]{AADS} holds for the actual time advanced
+in \cite[(2.12)]{Berthon}, then
+\[
+ t=2t_1t_2/(t_1+t_2)\le t_1\le T(X)=t.
+\]
+Equality forces $t_1=t_2=t$.
+The weight $2t_1t_2/(t_1+t_2)^2$ of $Z$ is then $1/2$,
+giving \eqref{rec} also under the system convention. We make
+no claim for a deliberately shortened step.
+
+Each stage conserves the sum of the densities by periodic
+telescoping. The final average does too. Using $s_j^X=1/2$ and
+$\log x\le x-1$ for $x>0$, we obtain
+\[
+ \Ent(W)-\Ent(X)
+ =-\sum_j r_j^W\log(2s_j^W)
+ \ge\sum_j r_j^W(1-2s_j^W)
+ \ge807\cdot10^{-14}>8\cdot10^{-12}.
+\]
+This contradicts the necessary sum of \eqref{cell}.
+\end{proof}
+
+\subsection*{Formal calculation}
+The accompanying Lean theorem \texttt{EulerMinmod.five\_cells}
+checks the rational recursion, the positivity and squared-speed
+conditions needed for the reduction, the total mass identity and the
+strict real logarithmic entropy gain in Theorem~\ref{main}. It uses
+the weaker strict rational threshold $8\cdot10^{-12}$ directly.
+The identification with the published HLL and time-step conventions
+and the summation of the proposed cell inequalities are the written
+steps above.
+
+\begin{thebibliography}{9}
+\bibitem{AADS}
+N.~Aguillon, E.~Audusse, V.~Desveaux and J.~Salomon,
+\emph{Discrete entropy inequalities via an optimization process},
+ESAIM Math. Model. Numer. Anal. \textbf{58} (2024), 363--391.
+\href{https://doi.org/10.1051/m2an/2023098}{doi:10.1051/m2an/2023098}.
+
+\bibitem{Berthon}
+C.~Berthon,
+\emph{Stability of the MUSCL schemes for the Euler equations},
+Commun. Math. Sci. \textbf{3} (2005), 133--157.
+\href{https://doi.org/10.4310/CMS.2005.v3.n2.a3}{doi:10.4310/CMS.2005.v3.n2.a3}.
+\end{thebibliography}
+\end{document}

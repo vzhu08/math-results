@@ -629,3 +629,11 @@ The [paper](results/alfeld-stress/paper.pdf) gives the written proof. [LaTeX sou
 ## Optimal Lebesgue curvature, version 2
 
 The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original degree-38 certificate and written proofs of the sharp minimum-height expansion, node and weight profiles, and eventual curvature transition. The [integer checker](results/optimal-lebesgue/verify.py) checks the finite theorem.
+
+## Stability of perturbed projections with unbounded intersection
+
+[Paper](results/alternating-stability/paper.pdf). The written paper proves the fair-order criterion. The Lean package checks the explicit cone and halfspace example, with half-unit separation, stability for all admissible perturbations and both subsequences.
+
+## A five-cell Euler entropy counterexample
+
+[Paper](results/euler-muscl-entropy/paper.pdf). The [Lean package](results/euler-muscl-entropy/lean/README.md) verifies the finite calculation. The paper identifies the recursion with the publication's conventions and uses periodic telescoping.

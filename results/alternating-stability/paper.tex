@@ -1,0 +1,368 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9.1in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ball}{\overline{\mathrm B}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\overline{\operatorname{conv}}}
+\newcommand{\intr}{\operatorname{int}}
+\title[Stability of projections with unbounded intersection]{Stability of perturbed projections onto convex sets with unbounded intersection}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+and reviewed the mathematical arguments, checked the source statements
+and drafted the manuscript.}
+\date{December 29, 2026}
+
+\begin{abstract}
+Consider finitely many closed convex sets in a real Hilbert space with
+unbounded common intersection. For any fixed starting point and any
+projection order visiting each set infinitely often, convergence in
+distance to the intersection under all Attouch--Wets perturbations is
+equivalent to nonempty interior of the intersection. When the interior
+is empty, changes to one set at an arbitrarily sparse prescribed
+sequence of its visits suffice for failure. The proof steers the
+iterates toward remote common points and then changes a single
+projection far from the origin. A cone and a halfspace in $\R^3$
+also show that stability need not imply global regularity.
+\end{abstract}
+\maketitle
+
+\section{The criterion}
+
+Let $C_1,\ldots,C_m$ be nonempty closed convex subsets of a real
+Hilbert space $H$, with $m\ge1$. Throughout,
+\[
+ E=\bigcap_{i=1}^m C_i\quad\text{is nonempty and unbounded.}
+\]
+Write $P_C$ for nearest-point projection onto $C$, $d(x,C)$ for
+distance to $C$ and $\ball(c,r)$ for a closed ball. Call an order
+$i\colon\mathbb N\to\{1,\ldots,m\}$ \emph{fair} if every index occurs
+infinitely often. Consecutive visits may be arbitrarily far apart.
+
+For a fixed order we project successively according to
+\begin{equation}\label{eq:orbit}
+  x_{n+1}=P_{U_n}x_n,\qquad n\ge0.
+\end{equation}
+The nonempty closed convex sets $U_n$ are \emph{admissible} if, for
+each $T>0$, both quantities
+\begin{equation}\label{eq:aw}
+ \sup_{x\in C_{i(n)}\cap\ball(0,T)} d(x,U_n),
+ \qquad
+ \sup_{x\in U_n\cap\ball(0,T)} d(x,C_{i(n)})
+\end{equation}
+tend to zero, with empty excess zero. By finiteness, this is exactly
+Attouch--Wets convergence to $C_j$ along the visits to each $j$.
+An exact step has $U_n=C_{i(n)}$.
+
+\begin{theorem}\label{thm:criterion}
+For each fair order and each starting point, the following are equivalent.
+\begin{enumerate}
+\item[(i)] $\intr E\ne\varnothing$.
+\item[(ii)] For every admissible sequence, the orbit converges in norm
+to a point of $E$.
+\item[(iii)] For every admissible sequence, $d(x_n,E)\to0$.
+\end{enumerate}
+If $\intr E=\varnothing$, one can choose an index $j$ depending
+only on the sets with the following property. For every fair order,
+every infinite subset $S$ of the visits to $j$ and every $x_0\in H$,
+there is an admissible sequence that is exact outside $S$ and for
+which $d(x_n,E)$ does not tend to zero.
+\end{theorem}
+
+For two sets in alternating order, (iii) for all starts is precisely
+$d$-stability \cite[Definition~1.1]{BDDM}. Both subsequences must
+approach $E$ in distance.
+
+De Bernardi and Miglierina proved the interior implication for two
+sets \cite[Theorem~4.2]{DM1}.
+Their examples include unbounded perturbed iterates for two identical
+lines \cite[Example 5.1]{DM1} and failure of $d$-stability for a half-plane
+and its containing plane \cite[Example 5.2]{DM2}.
+
+Battistoni, Daniilidis, De Bernardi and Miglierina ask how the order
+and frequency of the projections enter the problem for several sets
+\cite[\S4, final paragraph]{BDDM}. Theorem~\ref{thm:criterion} treats
+the unbounded case for each prescribed fair order. It gives no
+convergence rate uniform in the order.
+
+For two intersecting sets the same authors also consider the relation
+between $d$-stability and global regularity. In Section~\ref{sec:example}
+we construct a stable pair violating global regularity, answering the
+unbounded question posed in \cite[v1, \S4, p.~14]{v1} and giving a
+counterexample to \cite[Theorems A and 3.7]{BDDM} in that regime.
+The bounded problem of \cite[Problem 5.4]{DM2}, the bounded equivalence in
+\cite[Corollary 1.3]{BDDM} and the disjoint case are outside our scope.
+
+\section{Proof of the criterion}
+
+\subsection{Interior and finite length}
+Take $\ball(c,r)\subset E$ with $r>0$. For a step $p=P_{U_n}x_n$
+put $s=x_n-p$. If $s\ne0$, the point $q=c+rs/\norm s$ belongs to
+$C_{i(n)}\cap\ball(0,\norm c+r)$. By the first excess in
+\eqref{eq:aw}, for all sufficiently large $n$ we can choose
+$q'\in U_n$ with $\norm{q'-q}<r/2$. The projection inequality
+$\ip s{q'-p}\le0$ gives
+\[
+ \ip s{p-c}\ge\ip s{q'-c}\ge r\norm s/2,\qquad
+ \norm{x_n-c}^2-\norm{p-c}^2\ge r\norm s .
+\]
+The last inequality holds for $s=0$ as well. Telescoping gives
+$\sum_n\norm{x_{n+1}-x_n}<\infty$, hence norm convergence. For
+each $i$ there are infinitely many outputs of projections at visits
+to $i$. They are bounded, so the second excess and closedness put
+the limit in $C_i$. This proves (i) implies (ii), and (ii) implies
+(iii) directly.
+
+\subsection{Choosing a single index}
+Suppose $\intr E=\varnothing$. Translate a point of $E$ to the
+origin. This preserves \eqref{eq:aw} since a translate of a bounded
+set is bounded. There is an index $j$ with
+\begin{equation}\label{eq:boundary}
+ E\cap\intr C_j=\varnothing .
+\end{equation}
+Indeed, otherwise take $p_i\in E\cap\intr C_i$ and average the
+$m$ points. For each $i$, varying only $p_i$ within a ball of
+$C_i$ gives, by convexity, a ball about the average in $C_i$.
+The smallest of these finitely many radii is positive.
+
+Write $C=C_j$. At every $p\in E$ and for every $t>0$ we have a unit
+vector $f$ with
+\begin{equation}\label{eq:support}
+ \ip f{z-p}\le t\qquad (z\in C).
+\end{equation}
+Choose $u\notin C$ with $\norm{u-p}<t$, possible by
+\eqref{eq:boundary}. Put $v=P_Cu$ and $f=(u-v)/\norm{u-v}$.
+Then $\ip f{z-v}\le0$ and $\norm{v-p}\le\norm{u-p}<t$.
+This approximation avoids any assumption that an exact supporting
+functional exists at $p$.
+
+\subsection{Why arbitrary gaps are allowed}
+Fix the order, the infinite set $S$ in the theorem and the initial
+point. Suppose for a contradiction that \emph{all} admissible sequences
+exact outside $S$ give convergence in distance to $E$ from this point.
+After any finite prefix of permitted changes we may continue with exact
+projections forever. This continuation is admissible, so for any
+$\eta>0$ it reaches a finite time $n\in S$ with
+\begin{equation}\label{eq:wait}
+ d(x_n,E)<\eta .
+\end{equation}
+Stop just before that projection. During this wait the distance to
+any chosen $q\in E$ cannot increase. This observation will apply
+afresh after each finite prefix. If any exact continuation failed to
+approach $E$, it would already give the required counterexample.
+
+\subsection{Steering toward a remote common point}
+Perform stages indexed by integers $R\ge4$. At the start of each stage
+let $w$ be the current iterate. Choose $2q\in E$ with
+$\norm q\ge64R^2$. Then $q\in E$ by convexity. Fix for this stage
+\[
+ M=1+R+2\norm q+\norm{w-q},\qquad
+ \delta=1/R,\qquad \alpha=\frac{\delta}{64M},\qquad
+ \eta=\frac{\alpha}{128}.
+\]
+Wait as in \eqref{eq:wait} and write $x=x_n$. If
+$\norm{x-q}<1/8$, go directly to the final step below. Otherwise
+we construct a change at time $n$ that reduces squared distance
+to $q$ by at least $22\eta^2$, and repeat the wait.
+
+Let $p=P_E x$. Throughout the construction before the final step,
+$\norm{x-q}\le\norm{w-q}$ by induction. Hence both $x$ and $p$ have
+norm at most $M$. Apply \eqref{eq:support} with $t=\eta$ at the
+midpoint $a=(p+q)/2$. Evaluation at $p,q$ gives
+$|\ip f{p-a}|\le\eta$. Since $\norm{x-p}<\eta$,
+\begin{equation}\label{eq:near}
+ \ip f{z-x}\le3\eta\quad(z\in C),\qquad
+ \ip f{x-q}\ge-3\eta .
+\end{equation}
+Tilt this approximate normal by setting
+\[
+ h=f+\alpha\frac{x-q}{\norm{x-q}},\qquad y=x-\eta h .
+\]
+We have $1/2\le\norm h\le2$ and
+$\ip h{x-q}\ge\alpha/8-3\eta=13\eta$.
+
+For $L=C\cap\ball(0,M)$ define
+\begin{equation}\label{eq:steer}
+ U_n=\co\bigl(\{y\}\cup(L-\delta h)\bigr).
+\end{equation}
+Its Hausdorff distance from $L$ is at most $2\delta$.
+Indeed the base moves by at most $2\delta$ and
+$\norm{y-p}\le3\eta$ with $p\in L$. The closed $2\delta$-neighborhood
+of $L$ is convex. For $z\in L$, \eqref{eq:near} gives
+\[
+ \ip h{z-x}\le3\eta+2M\alpha\le\delta/16
+    <(\delta-\eta)\norm h^2.
+\]
+Thus $\ip{x-y}{z-\delta h-y}\le0$. The same projection inequality
+holds throughout the closed convex hull, so $P_{U_n}x=y$.
+Consequently
+\[
+ \norm{x-q}^2-\norm{y-q}^2
+   =2\eta\ip h{x-q}-\eta^2\norm h^2\ge22\eta^2 .
+\]
+After $k$ such steps and all intervening waits, squared distance is
+at most $\norm{w-q}^2-22k\eta^2$. Since $\eta$ was fixed before
+the first wait, the stage reaches its final step in finite time.
+
+\subsection{A final projection away from the intersection}
+At the selected time with $\norm{x-q}<1/8$ use \eqref{eq:support}
+at $q$ with $t=1/16$, now writing $g$ for the unit vector. The
+points $0,2q\in C$ give $|\ip gq|\le1/16$. Put
+\[
+ h=g-\frac{q}{8\norm q},\qquad y=q+h,\qquad
+ U_n=\co\bigl(\{y\}\cup(C\cap\ball(0,R))\bigr).
+\]
+For $z\in C\cap\ball(0,R)$ we have
+\[
+ \ip h{z-y}\ge-\tfrac98R-\tfrac1{16}
+                +\tfrac18\norm q-(\tfrac98)^2>0 .
+\]
+Since $q-y=-h$, this proves $P_{U_n}q=y$. On the other hand,
+\eqref{eq:support} gives $d(y,E)\ge\ip gh-1/16\ge13/16$.
+By nonexpansiveness,
+\begin{equation}\label{eq:far}
+ d(P_{U_n}x,E)>11/16 .
+\end{equation}
+Make this projection and begin the next stage at its output.
+
+\subsection{Admissibility}
+Each stage is finite and adds at least one step. On any fixed ball of
+radius $T$, once $R\ge T$ the two excesses for \eqref{eq:steer}
+are at most $2/R$ since $M\ge R$. The final steps have zero inner
+excess. To bound their outer excess, consider a convex combination
+$v=(1-\lambda)z+\lambda y$ of norm at most $T+1$, with
+$z\in C\cap\ball(0,R)$. Then
+\[
+ \lambda\le\frac{T+1+R}{\norm q-9/8}.
+\]
+Replacing $y$ by $q$ gives a point of $C$ within $9\lambda/8$ of
+$v$. By approximation the same upper bound with the displayed
+fraction in place of $\lambda$ holds on $U_n\cap\ball(0,T)$.
+It tends to zero since $\norm q\ge64R^2$. All remaining steps
+are exact. This proves admissibility. By \eqref{eq:far}, infinitely
+many outputs stay more than $11/16$ from $E$, contrary to the assumed
+convergence in distance. This proves Theorem~\ref{thm:criterion}.
+
+\subsection{Two boundary cases}
+In $\R^3$ the three halfspaces $x\ge0$, $y\ge0$, $x+y\le0$
+have pairwise intersections with interior, while their common
+intersection is the $z$-axis. The single-index conclusion applies.
+In $\ell^2$ take $C_1=\{x:x_1=0\}$ and
+$C_2=\{x:|x_k|\le k\text{ for all }k\ge1\}$. Then $C_1-C_2$
+is the strip $|x_1|\le1$, while $E$ has empty interior.
+It contains $k e_k$ for $k\ge2$ but no ray, since each coordinate
+is bounded. The proof uses a fresh segment at each stage.
+
+\section{Global regularity for a pair}\label{sec:example}
+
+For two sets $A,B$ put $f(x)=\max\{d(x,A),d(x,B)\}$.
+The regularity condition in \cite[Definition 2.6, (2.2)]{BDDM}
+specializes when $E=A\cap B\ne\varnothing$ to
+\begin{equation}\label{eq:global}
+ \forall\varepsilon>0\quad\exists\delta>0\quad\forall x\in H
+ \qquad f(x)\le\delta\ \Longrightarrow\ d(x,E)\le\varepsilon .
+\end{equation}
+Indeed, the displacement vector is zero and both solution sets
+are $E$. For unbounded $E$, Theorem~\ref{thm:criterion} gives the
+following bounded-region conclusion whenever the pair is $d$-stable.
+Take $\ball(c,r)\subset E$ with $r>0$. Then
+\[
+ d(x,E)\le\frac{\norm{x-c}}{r+f(x)}\,f(x).
+\]
+For $f(x)>0$, the point $(rx+f(x)c)/(r+f(x))$ lies in each
+$C\in\{A,B\}$ by taking a convex combination of $P_Cx$ and
+$c+r(x-P_Cx)/f(x)$. The case $f(x)=0$ is immediate.
+Thus the pair has a linear error bound on each bounded set.
+
+\begin{theorem}\label{thm:gap}
+In $\R^3$ let
+\[
+ A=\{(x,y,z): 2ty\le x+t^2z\text{ for all }t\in\R\},
+ \qquad B=\{(x,y,z):z\le1\}.
+\]
+Then $E$ is unbounded and has nonempty interior. Every admissible
+alternating orbit converges in norm to a point of $E$, yet \eqref{eq:global} fails.
+\end{theorem}
+
+\begin{proof}
+Both sets are intersections of closed halfspaces. In fact $A$ is the
+cone $x,z\ge0$, $xz\ge y^2$, by minimizing $x-2ty+t^2z$ in $t$
+and treating $z=0$ separately. The intersection contains the ray
+$\{(s,0,0):s\ge0\}$ and the closed ball of radius $1/4$ centered at
+$c=(1,0,1/2)$. Indeed, on that ball $z\le3/4$ and
+\[
+ x-2ty+t^2z\ge \tfrac34-\tfrac12|t|+\tfrac14 t^2
+ =\tfrac12+\tfrac14(|t|-1)^2.
+\]
+
+For $n\ge1$ put $w_n=(n^2,n+1,1)\in B$.
+Increasing its third coordinate by $2/n+1/n^2$ gives a point of
+$A$. Thus $f(w_n)\to0$. On the other hand, taking $t=n$ shows
+that $2ny-x\le n^2$ throughout $E$. The excess of $w_n$ over this
+supporting plane is $2n$, hence
+\begin{equation}\label{eq:sep}
+ d(w_n,E)\ge\frac{2n}{\sqrt{4n^2+1}}\ge\frac{2n}{2n+1}
+ \ge\frac23 .
+\end{equation}
+In particular the failure of regularity is witnessed at infinity.
+
+The common ball gives convergence by Theorem~\ref{thm:criterion},
+also directly by \cite[Theorem~4.2]{DM1}.
+\end{proof}
+
+In the proof of the claim about the algebraic interior of $A_1-B_1$
+in \cite[v2, p.~15, proof of Theorem~3.7]{v1}, the first step uses
+\cite[Corollary~4.5, p.~200]{BB} to exclude $0\in\operatorname{int}(A-B)$
+from failure of regularity. The corollary gives \emph{bounded linear
+regularity}. By \cite[Definition~3.11, p.~194]{BB}, for every bounded set
+$S$ there is a constant $\kappa_S$ with $d(x,E)\le\kappa_S f(x)$
+for $x\in S$. The global condition in \cite[Definition~3.13, p.~194]{BB}
+has the quantifiers of \eqref{eq:global}. In our example
+$\ball(0,1/4)\subset A-B$ by subtracting $c$, while
+\eqref{eq:sep} rules out \eqref{eq:global}. The dependence on the
+bounded set therefore matters at this precise inference.
+
+\begin{thebibliography}{9}
+\bibitem{v1}
+F. Battistoni, A. Daniilidis, C. A. De Bernardi and E. Miglierina,
+\emph{Characterization of regularity via variational stability of
+alternating projections sequences},
+\href{https://arxiv.org/abs/2511.07953v1}{arXiv:2511.07953v1} (November 11, 2025) and
+\href{https://arxiv.org/abs/2511.07953v2}{v2} (May 4, 2026).
+\bibitem{BDDM}
+F. Battistoni, A. Daniilidis, C. A. De Bernardi and E. Miglierina,
+\emph{Characterization of regularity via variational stability of
+alternating projection sequences},
+\href{https://doi.org/10.1007/s10107-026-02374-w}{Math. Program.}
+(2026), published June 5.
+\bibitem{BB}
+H. H. Bauschke and J. M. Borwein,
+\emph{On the convergence of von Neumann's alternating projection
+algorithm for two sets},
+\href{https://doi.org/10.1007/BF01027691}{Set-Valued Anal.}
+\textbf{1} (1993), 185--212.
+\bibitem{DM1}
+C. A. De Bernardi and E. Miglierina,
+\emph{A variational approach to the alternating projections method},
+\href{https://doi.org/10.1007/s10898-021-01025-y}{J. Global Optim.}
+\textbf{81} (2021), 323--350.
+\bibitem{DM2}
+C. A. De Bernardi and E. Miglierina,
+\emph{Regularity and stability for a convex feasibility problem},
+\href{https://doi.org/10.1007/s11228-021-00602-3}{Set-Valued Var. Anal.}
+\textbf{30} (2022), 521--542.
+\end{thebibliography}
+\end{document}

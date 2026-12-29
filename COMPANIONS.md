@@ -597,3 +597,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Sharp remainder for the minimum Lebesgue constant](results/optimal-lebesgue/README.md#sharp-remainder-for-the-minimum-constant) | Written · [Paper](results/optimal-lebesgue/paper.pdf) | [Believed novel](PRIOR-WORK.md#sharp-remainder-for-the-minimum-lebesgue-constant) |
 | [Minimizing node and weight profiles](results/optimal-lebesgue/README.md#minimizing-node-and-weight-profiles) | Written · [Paper](results/optimal-lebesgue/paper.pdf) | [Believed novel](PRIOR-WORK.md#profiles-of-minimizing-interpolation-nodes) |
 | [Eventual curvature transition](results/optimal-lebesgue/README.md#eventual-curvature-transition) | Written · [Paper](results/optimal-lebesgue/paper.pdf) | [Believed novel](PRIOR-WORK.md#eventual-optimal-grid-curvature-transition) |
+
+## [Stability of perturbed projections with unbounded intersection](results/alternating-stability/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Stable projections without global regularity](results/alternating-stability/README.md#stable-projections-without-global-regularity) | [Lean](results/alternating-stability/lean/README.md) · [Paper](results/alternating-stability/paper.pdf) | [Believed novel](PRIOR-WORK.md#stable-projections-without-global-regularity) |

@@ -1,0 +1,4 @@
+import AstraLive.Solution
+
+#check AlternatingProjectionGap.interior_counterexample
+#print axioms AlternatingProjectionGap.interior_counterexample
