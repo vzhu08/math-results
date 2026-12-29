@@ -1,0 +1,475 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\wt}{\widetilde}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The Jacobi maximum]{The weighted Jacobi maximum and an Airy limit\\
+without restrictions on parameter ratios}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI GPT-6.3 Astra identified the question,
+developed and checked the arguments, and prepared the manuscript.}
+\date{December 29, 2026}
+\begin{abstract}
+We prove a matching lower bound for the degree-dependent Jacobi
+envelope of Bai and Li at every degree and every parameter pair.
+We also determine the maximum up to relative error tending to zero
+whenever the degree and the larger parameter tend to infinity.
+The key is an Airy limit at either turning point requiring only that
+the degree and the parameter at that end diverge. The other parameter
+may stay bounded or grow arbitrarily fast. We normalize the oscillatory
+solution by combining the local three-term recurrence with an energy
+estimate in the variable \(\operatorname{arctanh} x\).
+\end{abstract}
+\maketitle
+
+\section{The maximum}
+
+Let \(a,b\ge-1/2\), \(n\ge0\), and let \(p_n\) be the degree \(n\)
+Jacobi polynomial with positive leading coefficient and unit norm for
+\(w(x)\dd x=(1-x)^a(1+x)^b\dd x\) on \((-1,1)\). Put
+\[
+ q(x)=1-x^2,\qquad u(x)=\sqrt{w(x)}p_n(x),\qquad
+ M_n(a,b)=\max_{-1\le x\le1}\sqrt{q(x)}\,u(x)^2 .
+\]
+At the endpoints use one-sided limits of the whole expression.
+For \(S=a+b+1\) write
+\[
+ \Phi_n(S)=\max\{1,S^{1/3},S^{1/2}(n+1)^{-1/6}\}.
+\]
+
+\begin{theorem}\label{main}
+There are absolute constants \(C_1,C_2>0\) such that
+\[
+ C_1\Phi_n(S)\le M_n(a,b)\le C_2\Phi_n(S).
+\]
+If \(a\ge b\) and \(n,a\to\infty\), then, in the notation below,
+\begin{equation}\label{maxeq}
+ M_n(a,b)\sim 2\Ai(t_*)^2
+ \left(\frac{\lambda\sqrt{q(r)}}{D}\right)^{1/3},
+\end{equation}
+where \(t_*\) is the largest negative zero of \(\Ai'\).
+If \(b>a\), interchange \(a\) and \(b\) by reflection.
+\end{theorem}
+
+The upper bound is due to Bai and Li \cite[Theorem~1.1]{BL}.
+They proved the degree-sensitive conjecture of Krasikov and the
+earlier estimate conjectured by Erd\'elyi, Magnus and Nevai.
+Their Theorem~1.3 gives examples that force the separate scales,
+leaving open the question of optimal order at each triple.
+Our lower bound answers this question and confirms the expectation
+following Theorem~2 in \cite[p.~3 of the preprint]{Kra} for the
+quantity in that theorem. We leave the sharp finite constant in
+\cite[Conjecture~11.1]{BL} open.
+
+For \(n\ge2\), set
+\begin{equation}\label{geometry}
+\begin{aligned}
+ m&=n+\tfrac12,\qquad N=2m+a+b,\qquad \lambda=N/2,
+     \qquad c=(b^2-a^2)/N^2,\\
+ D&=\frac{8\sqrt{m(m+a)(m+b)(m+a+b)}}{N^2},
+     \qquad \ell=c-D/2,\qquad r=c+D/2,\\
+ d(x)&=(x-\ell)(r-x),\qquad
+ h=\left(\frac{q(r)^2}{\lambda^2D}\right)^{1/3}.
+\end{aligned}
+\end{equation}
+We use the right scale \(h\) when \(a>0\).
+No relative growth conditions occur in any of our limits.
+More precisely, they hold along every sequence satisfying the
+displayed hypotheses.
+
+\begin{theorem}\label{airy}
+Suppose that \(n\to\infty\) and \(a\to\infty\).
+For every choice of \(b=b_n\ge-1/2\),
+\begin{equation}\label{profile}
+ U(t):=(Dh)^{1/4}u(r+ht)\ \longrightarrow\ \sqrt2\,\Ai(t)
+ \quad\text{in } C^2_{\mathrm{loc}}(\R).
+\end{equation}
+For the left edge interchange \(a,b\), reflect \(x\), and include
+the sign \((-1)^n\).
+\end{theorem}
+
+The normalization is important here. Krasikov
+\cite[Remark~7]{Kra16} noted the difficulty of determining
+the constants of integration in the transition region.
+Johnstone \cite[(83), (108)--(109)]{John} obtained a local Airy
+approximation with error bounds under
+\(a/n\to A\in(0,\infty)\), \(b/n\to B\in[0,\infty)\).
+Didier, Gkogkou, Lopez Santander and McLaughlin \cite[(1.8)]{Did}
+studied the unbalanced regime \(a=A n^{1+\nu}\), \(b=B n\),
+for fixed \(A,B>0\), \(\nu\ge0\).
+We seek a limit also when the turning points move together,
+or either of them approaches the corresponding endpoint.
+The proof controls the two ends separately and obtains the common
+normalization in the middle.
+
+\section{Scales and mass in the middle}
+
+In \(\ll\) and \(\asymp\) constants are absolute unless a dependence
+is indicated. The formulas for Jacobi polynomials used below can be
+found in \cite[Chapter~18]{DLMF}.
+
+\begin{lemma}\label{scales}
+For \(n\ge2\), \(-1\le\ell<r\le1\), and
+\begin{align}
+ D&\asymp\sqrt{m(m+a)(m+b)/N^3},\qquad ND\gg m,\label{D}\\
+ 1+r&\asymp\frac{m+b}{N},\qquad
+ 1-r\asymp\frac{a^2}{N(m+a)}.\label{r}
+\end{align}
+For \(a>0\) we have
+\begin{equation}\label{small}
+ \frac hD\ll m^{-2/3},\qquad
+ \frac{h}{q(r)}\ll (\min\{a,m\})^{-2/3}.
+\end{equation}
+If \(a\ge\max\{1,b\}\) then
+\begin{equation}\label{peakscale}
+ H:=\sqrt{\frac{q(r)}{Dh}}
+ =\left(\frac{\lambda\sqrt{q(r)}}D\right)^{1/3}
+ \asymp a^{1/3}(1+a/m)^{1/6}\asymp\Phi_n(S).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here \(m+a+b\asymp N\), and \((m+a)(m+b)\gg mN\),
+which gives \eqref{D}. Direct factorization yields
+\[
+ 1+r=\frac{2}{N^2}
+ \left(\sqrt{(m+b)(m+a+b)}+\sqrt{m(m+a)}\right)^2,
+ \qquad (1-r)(1-\ell)=4a^2/N^2 .
+\]
+The second summand inside the square is at most a constant times the
+first. Reflection gives \(1-\ell\asymp(m+a)/N\), proving \eqref{r}
+and the location assertions. Thus
+\[
+ \frac{q(r)}{\lambda D^2}\asymp\frac{a^2}{m(m+a)^2},
+ \qquad \lambda^2Dq(r)\asymp a^2\sqrt{\frac m{m+a}}
+                  \left(\frac{m+b}{N}\right)^{3/2}.
+\]
+For \(a>0\), \((m+b)/N\gg m/(m+a)\), giving the lower bound
+\(\gg\min\{a,m\}^2\) for the last quantity. This proves
+\eqref{small}. Equation \eqref{peakscale} now follows from
+\eqref{D}--\eqref{r} with \(N\asymp m+a\).
+\end{proof}
+
+\begin{lemma}\label{mass}
+As \(n\to\infty\), push forward the probability measure
+\(u(x)^2\dd x\) by \(z=2(x-c)/D\). The resulting measures converge
+weakly to \(\dd z/(\pi\sqrt{1-z^2})\) on \((-1,1)\) for arbitrary
+\(a,b\ge-1/2\) varying with \(n\).
+\end{lemma}
+
+\begin{proof}
+Write \(x p_j=A_{j+1}p_{j+1}+B_jp_j+A_jp_{j-1}\). Away from
+removable singularities,
+\begin{equation}\label{rec}
+ A_j=\frac{2}{2j+a+b}
+ \sqrt{\frac{j(j+a)(j+b)(j+a+b)}{(2j+a+b)^2-1}},
+ \qquad
+ B_j=\frac{b^2-a^2}{(2j+a+b)(2j+a+b+2)}.
+\end{equation}
+For \(j=n+O(1)\), every factor in \(A_j\) may be evaluated
+at \(m\) with relative error \(O(1/n)\), and \(B_j-c=O(1/N)\).
+Hence \(2A_j/D\to 1/2\), \(2(B_j-c)/D\to0\).
+For fixed \(k\) the moment of \(z^k\) is the coefficient of \(p_n\)
+in \(z^kp_n\). It thus tends to the constant term of
+\(((X+X^{-1})/2)^k\), the \(k\)-th moment of the stated law.
+The bounded second moments imply tightness, and higher even moments
+give uniform integrability of each power. The limiting moments
+determine the law since it has compact support.
+\end{proof}
+
+\section{An energy estimate uniform up to the turning scale}
+
+Pass to \(y=\operatorname{arctanh}x\), so \(x_y=q(x)\).
+In this section subscripts denote differentiation in the indicated
+variable. The equation for \(p_n\) in this coordinate is
+\[
+ (p_n)_{yy}+[b-a-(a+b)x](p_n)_y+n(n+a+b+1)q\,p_n=0.
+\]
+The first derivative coefficient equals \((\log w)_y\).
+Conjugating by \(\sqrt w\) gives
+\begin{equation}\label{uy}
+ u_{yy}+\left(\lambda^2d-\frac q4\right)u=0,\qquad
+ \lambda^2d=\lambda^2 q-\tfrac12\{a^2(1+x)+b^2(1-x)\}.
+\end{equation}
+In \(\ell<x<r\) set
+\[
+ s_y=\lambda\sqrt d,\quad s(c)=0,\qquad
+ v=d^{1/4}u,\qquad E=v^2+v_s^2.
+\]
+Here and below \(s\) and \(E\) are also evaluated as functions of
+\(x\). Direct differentiation gives
+\begin{equation}\label{energy}
+ v_{ss}+v=\eta v,\qquad
+ \eta=\frac{1}{\lambda^2d}
+ \left(\frac q4+\frac{d_{yy}}{4d}-\frac{5d_y^2}{16d^2}\right),
+ \qquad |(\log E)_s|\le|\eta|.
+\end{equation}
+Indeed \(E>0\) by uniqueness and \(E_s=2\eta v v_s\).
+
+\begin{lemma}\label{transport}
+For \(0<T\le D/2\),
+\begin{equation}\label{defect}
+ \int_0^{s(r-T)}|\eta|\dd s
+ \ll\frac{1+q(r)/T}{\lambda\sqrt{DT}} .
+\end{equation}
+The same bound on the left uses \(q(\ell)\).
+Moreover, \(E(c)\to 2/\pi\) as \(n\to\infty\), for arbitrary
+sequences of parameters.
+\end{lemma}
+
+\begin{proof}
+Put \(t=r-x\). On this half of the interval
+\(d\asymp Dt\), \(|d_y|\le Dq\), and
+\(|d_{yy}|\le2q^2+2Dq\). Since \(\dd s/\dd x=\lambda\sqrt d/q\)
+and \(q(x)\le q(r)+2t\), the integral is bounded by a constant times
+\[
+ \frac1{\lambda\sqrt D}
+ \int_T^{D/2}\left(t^{-3/2}+q(r)t^{-5/2}\right)\dd t.
+\]
+This proves \eqref{defect}. By reflection it applies on the other
+half as stated.
+
+Fix \(|z|\le1/2\) in the coordinate of Lemma~\ref{mass}.
+On this middle interval the defect integral from \(c\) in either
+direction is \(O(1/n)\), by \eqref{defect}, \eqref{D} and
+\(q(r)/(\lambda D^2)\ll 1/n\) and its reflection.
+Variation of constants in \eqref{energy} thus gives
+\begin{equation}\label{rotation}
+ v(s)=v(0)\cos s+v_s(0)\sin s+O(\sqrt{E(c)}/n).
+\end{equation}
+In this display \(0\) is the value of \(s\). For the error bound
+use \(|v|\le\sqrt E\) and the logarithmic estimate in \eqref{energy}.
+Now
+\[
+ \frac1{s_z}=\frac{4q(x)}{\lambda D^2\sqrt{1-z^2}},
+ \qquad
+ \left|\frac1{s_z}\right|+
+ \left|\left(\frac1{s_z}\right)_z\right|\ll\frac1n ,
+\]
+since \(q(x)\le q(r)+2D\) and \(|q_z|\le D\).
+An integration by parts makes the average of \(e^{2is}\) against
+\(\dd z/\sqrt{1-z^2}\) over this interval \(O(1/n)\).
+Using \(u^2\dd x=v^2\dd z/\sqrt{1-z^2}\), we obtain
+\[
+ \int_{|z|\le1/2}u^2\dd x
+ = E(c)\left(\frac12\int_{-1/2}^{1/2}\frac{\dd z}{\sqrt{1-z^2}}
+             +O(1/n)\right).
+\]
+Lemma~\ref{mass} evaluates the limit on the left and proves the
+assertion.
+\end{proof}
+
+\section{The normalized Airy profile}
+
+\begin{proof}[Proof of Theorem~\ref{airy}]
+By \eqref{small}, \(h/D,h/q(r)\to0\). In particular the rescaled
+interval contains every fixed compact subset of \(\R\) eventually.
+In the variable \(t=(x-r)/h\), \eqref{uy} becomes
+\begin{equation}\label{Uode}
+ U''+\frac{h q'(x)}{q(x)}U'-
+ \left(\frac{q(r)^2}{q(x)^2}\,t(1+ht/D)+\frac{h^2}{4q(x)}\right)U=0.
+\end{equation}
+The coefficients converge locally uniformly to those of the Airy
+equation \(U''=tU\). For fixed \(t<0\), put \(P=-t(1+ht/D)\).
+Then
+\begin{equation}\label{transform}
+ v=P^{1/4}U,\qquad \frac{\dd s}{\dd t}
+       =\sqrt{P}\,\frac{q(r)}{q(x)}.
+\end{equation}
+For fixed \(R\ge1\) and all sufficiently large \(n\), Lemma~\ref{transport}
+implies
+\begin{equation}\label{transportedge}
+ \left|\log\frac{E(r-Rh)}{E(c)}\right|
+ \ll R^{-3/2}+\frac{h}{q(r)\sqrt R},
+\end{equation}
+because \(\lambda\sqrt{Dh}=q(r)/h\). At \(R=1\), this and
+\eqref{transform} bound \(U(-1),U'(-1)\). Each subsequence therefore
+has a further subsequence converging in \(C^2\) on compact intervals
+by continuous dependence for \eqref{Uode}.
+
+The limit is a nonnegative multiple of \(\Ai\). Indeed, \(u\) is
+positive near \(x=1\) and vanishes there for \(a>0\).
+By \eqref{uy}, in \(x\ge r\) it is strictly convex in \(y\)
+wherever positive. Thus it is positive and decreasing throughout
+that interval. Otherwise a preceding zero would force an interior
+positive maximum. The limiting solution on \(t>0\) is consequently
+nonnegative and nonincreasing, excluding the growing Airy solution.
+
+Write the limit as \(A\Ai\). For fixed \(R\) the energy at \(r-Rh\)
+converges by \eqref{transform} to
+\[
+ A^2\left\{R^{1/2}\Ai(-R)^2+
+  \left(R^{-1/4}\Ai'(-R)-\tfrac14R^{-5/4}\Ai(-R)\right)^2\right\}.
+\]
+As \(R\to\infty\) this tends to \(A^2/\pi\), by the sine and
+cosine expansions \cite[\S9.7]{DLMF}. On the other hand,
+\eqref{transportedge} and Lemma~\ref{transport} give \(2/\pi\)
+in the same order of limits. Thus \(A=\sqrt2\) for every subsequential
+limit, as required.
+\end{proof}
+
+We record a bound on the forbidden side. Let \(x_0=r+Rh<1\), \(R>0\),
+\(y_0=\operatorname{arctanh}x_0\) and \(k=\lambda\sqrt{DRh}\).
+For \(y\ge y_0\),
+\begin{equation}\label{decay}
+ 0<u(x)\le u(x_0)e^{-k(y-y_0)},\qquad
+ \frac{\sqrt{q(x)}}{\sqrt{q(x_0)}}\le e^{y-y_0}.
+\end{equation}
+The first bound follows from \(u_{yy}\ge k^2u\) by comparison
+with the exponential. A positive maximum of their difference
+is impossible, and both functions tend to zero at infinity.
+The second follows from \(\sqrt q=\sech y\).
+
+\section{From the local profile to the maximum}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By symmetry take \(a\ge b\). First suppose \(n,a\to\infty\).
+Use \(H\) from \eqref{peakscale} and write \(F^2=\sqrt q\,u^2\).
+On compact intervals of \(t\), Theorem~\ref{airy} gives
+\[
+ F^2(r+ht)/H\ \longrightarrow\ 2\Ai(t)^2.
+\]
+For \(r-x=z\ge Rh\), \(x\ge c\), \(R\ge1\) fixed, the energy
+is bounded by \eqref{defect} and \eqref{transportedge}, so
+\[
+ \frac{F^2(x)}{H}\ll
+ \sqrt{\frac{q(r)+2z}{Dz}}\sqrt{\frac{Dh}{q(r)}}
+ \ll R^{-1/2}+\sqrt{\frac h{q(r)}} .
+\]
+For \(x\ge r+Rh\), \eqref{decay} bounds \(F^2(x)\) by its
+value at \(r+Rh\), since \(k=\sqrt R\,q(r)/h\to\infty\).
+Consequently the maximum over \(x\ge c\), divided by \(H\), tends
+to \(2\max_{\R}\Ai^2=2\Ai(t_*)^2\).
+For the last identity, \(\Ai(-s)^2+\Ai'(-s)^2/s\) decreases
+for \(s>0\) by differentiation, and \(\Ai\) is positive and
+decreasing for \(t>t_*\).
+
+To treat the other half, pass to subsequences on which \(b\to\infty\)
+or \(b\) stays bounded. In the first case the same right-half argument
+after reflection applies with \(q(\ell)\) in place of \(q(r)\).
+It required no ordering of the parameters. Since
+\(q(r)-q(\ell)=-2cD\ge0\) eventually, the reflected leading
+term is at most the right one.
+
+For \(-1/2\le b\le B\), set
+\[
+ \delta=(\lambda^2D)^{-1}\asymp_B 1/(n(n+a)).
+\]
+Here \(D\asymp_B n/(n+a)\), \(\delta/D\to0\), and by
+\eqref{r} after reflection \(1+\ell\ll_B\delta\).
+Lemma~\ref{transport} on the left up to \(T=\delta\) gives
+\(E(x)\ll_B1\) for \(\ell+\delta\le x\le c\).
+There \(q(x)\ll_B x-\ell\), hence \(F^2(x)\ll_B D^{-1/2}\).
+
+On the remaining interval \(1+x\ll_B\delta\), use the terminating
+expansion
+\[
+ \frac{p_n(x)}{p_n(-1)}
+  =\sum_{j=0}^n\frac{(-n)_j(n+a+b+1)_j}{(b+1)_j\,j!}
+                    \left(\frac{1+x}2\right)^j .
+\]
+Its absolute sum is bounded by
+\(\sum_{j\ge0}C_B^j/((1/2)_j j!)<\infty\). The normalization gives
+\[
+ p_n(-1)^2=\frac N{2^{a+b+1}}
+ \frac{\Gamma(n+b+1)\Gamma(n+a+b+1)}
+ {\Gamma(n+1)\Gamma(n+a+1)\Gamma(b+1)^2}.
+\]
+By Stirling's formula uniformly for bounded shifts and
+\(b+1/2\ge0\),
+\[
+ F^2(x)\ll_B N[n(n+a)]^b\delta^{b+1/2}\ll_B D^{-1/2}.
+\]
+Throughout the left half this is \(o(H)\), since
+\(D^{-1/2}/H=\sqrt{h/q(r)}\). This proves \eqref{maxeq}.
+
+It remains to get a lower bound with no growth assumptions.
+Angular mass gives
+\(\int_0^\pi F^2(\cos\theta)\dd\theta=1\), sufficient when
+\(a\) stays bounded. For fixed \(n\) and \(a\to\infty\) take
+\(X\) of density \(u^2\). With \(A_0=0\), \eqref{rec} gives
+\[
+ \E X=B_n\le0,\quad
+ 1+B_n\asymp_n\frac{1+b}{a},\qquad
+ \var X=A_n^2+A_{n+1}^2\ll_n\frac{1+b}{a^2}.
+\]
+Indeed the numerator of \(1+B_n\) over its displayed denominator
+is \(2(a+b)(2n+b+1)+4n(n+1)\).
+These relations hold also at \(n=0\) for \(a\) large.
+With probability at least \(1/2\),
+\(|X-B_n|\ll_n\sqrt{1+b}/a\), hence \(X\le1/2\) for large \(a\).
+On this event
+\[
+ |\arccos X-\arccos B_n|
+ \ll |\sqrt{1+X}-\sqrt{1+B_n}|
+ \le\frac{|X-B_n|}{\sqrt{1+B_n}}\ll_n a^{-1/2}.
+\]
+Thus \(M_n(a,b)\gg_n\sqrt a\).
+If a uniform positive lower constant failed, a sequence with
+\(M_n/\Phi_n\to0\) would have a subsequence with \(a\) bounded,
+with \(a\to\infty\) and \(n\) fixed, or with both tending to
+infinity. Each possibility has been ruled out. The upper bound
+is \cite[Theorem~1.1]{BL}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+Q.-F. Bai and Y.-T. Li,
+\href{https://arxiv.org/abs/2608.30304v1}{The Erd\'elyi--Magnus--Nevai
+and Krasikov conjectures for Jacobi polynomials},
+arXiv:2608.30304v1 (2026).
+
+\bibitem{Did}
+G.~Didier, A.~Gkogkou, J.~Lopez Santander and K.~D.~T.-R. McLaughlin,
+\href{https://arxiv.org/abs/2611.00577v1}{On the asymptotic distribution
+of the largest eigenvalue of unbalanced complex Jacobi ensembles},
+arXiv:2611.00577v1 (2026).
+
+\bibitem{John}
+I.~M. Johnstone,
+\href{https://doi.org/10.1214/08-AOS605}{Multivariate analysis and
+Jacobi ensembles: largest eigenvalue, Tracy--Widom limits and rates
+of convergence}, Ann. Statist. \textbf{36} (2008), 2638--2716.
+See \href{https://arxiv.org/abs/0803.3408v2}{arXiv:0803.3408v2}.
+
+\bibitem{Kra}
+I.~Krasikov,
+\href{https://doi.org/10.1016/j.jat.2007.04.008}{An upper bound on
+Jacobi polynomials}, J. Approx. Theory \textbf{149} (2007), 116--130.
+See \href{https://arxiv.org/abs/math/0610111v1}{arXiv:math/0610111v1}.
+
+\bibitem{Kra16}
+I.~Krasikov,
+\href{https://arxiv.org/abs/1608.08073v1}{On approximation of
+ultraspherical polynomials in the oscillatory region},
+arXiv:1608.08073v1 (2016).
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.7}{\S9.7},
+\href{https://dlmf.nist.gov/9.9}{\S9.9},
+\href{https://dlmf.nist.gov/18.3}{\S18.3},
+\href{https://dlmf.nist.gov/18.5}{\S18.5},
+\href{https://dlmf.nist.gov/18.8}{\S18.8} and
+\href{https://dlmf.nist.gov/18.9}{\S18.9}.
+\end{thebibliography}
+\end{document}

@@ -2351,3 +2351,8 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/euler-muscl-entropy/README.md)
 
 [Aguillon et al., Conjecture 1](https://doi.org/10.1051/m2an/2023098) ask about the entropy-coordinate limiter. Their Figure 12 uses pressure, and they report no entropy-coordinate violation in their search. [Berthon](https://doi.org/10.4310/CMS.2005.v3.n2.a3) uses a weighted entropy under different hypotheses. We believe the five-cell counterexample for the stated step conventions is new within the dated comparison.
+
+### The weighted Jacobi maximum and Airy profile
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/jacobi-edge/README.md)
+
+[Bai and Li, Theorem 1.1](https://arxiv.org/pdf/2608.30304v1#page=3) prove the upper estimate. Their examples establish necessary scales in particular regimes. [Johnstone](https://arxiv.org/abs/0803.3408v2) and [Didier et al.](https://arxiv.org/abs/2611.00577v1) give Airy estimates under specified growth regimes. We believe the matching lower bound for every triple, the sharp joint equivalent and the normalized Airy limit without relative-growth restrictions are new within the dated comparison.

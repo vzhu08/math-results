@@ -637,3 +637,7 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## A five-cell Euler entropy counterexample
 
 [Paper](results/euler-muscl-entropy/paper.pdf). The [Lean package](results/euler-muscl-entropy/lean/README.md) verifies the finite calculation. The paper identifies the recursion with the publication's conventions and uses periodic telescoping.
+
+## The weighted Jacobi maximum and an Airy limit
+
+[Paper](results/jacobi-edge/paper.pdf). The paper gives Theorems 1 and 2 with a written proof of the lower bound, maximum asymptotic and Airy profile. The upper bound is credited to Bai and Li.
