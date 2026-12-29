@@ -1,0 +1,474 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Critical traces of a vibrating string]{Critical traces of a vibrating string\\
+and the cost of uniform approximation}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in Codex,
+identified the problem, developed the proofs and wrote the paper.
+Separate AI sessions reviewed the arguments and their scope.}
+\date{December 28, 2026}
+\begin{abstract}
+Consider the Dirichlet string on $(0,L)$ with a bounded spatial
+potential plus a locally bounded temporal potential, both nonnegative.
+For each real energy observation we characterize the uniform closure
+of its traces on every interval of length $2L$. If the observation
+misses $m<\infty$ spatial modes, the closure has codimension $2m+2$.
+In this finite case the sums are dense on every shorter compact
+interval. When
+a gap of length $\delta$ is removed at one end, the worst uniform
+approximation cost on the full interval grows as
+$\delta^{-(2m+1)}$. We compute the leading constant.
+We also answer a sufficient-condition question of Haraux on strong
+oscillation and prove a converse when the coefficient is additive
+on one interval of length $2L$.
+\end{abstract}
+\maketitle
+
+\section{Observations and strong oscillation}
+For $L>0$ consider the real equation
+\begin{equation}\label{wave}
+ u_{tt}-u_{xx}+a(t,x)u=0,\qquad t\in\R,\quad 0<x<L,
+ \qquad u(t,0)=u(t,L)=0.
+\end{equation}
+Assume $a$ is nonnegative, measurable and essentially bounded on
+each bounded time slab. Equalities of coefficients are almost everywhere.
+We use distributional solutions in
+\[
+ C(\R,H^1_0(0,L))\cap C^1(\R,L^2(0,L)).
+\]
+Existence and uniqueness for arbitrary energy data at any time follow
+by the free Dirichlet evolution and successive approximation, since
+multiplication by $a$ maps $H^1_0$ boundedly into $L^2$ on such slabs.
+
+An observation $z\in H^{-1}(0,L)$ gives the continuous trace
+$h(t)=\langle z,u(t)\rangle$. A number $R>0$ is a strong oscillation
+length for $h$ if either $h=0$ on $\R$ or $h$ takes each sign on a set
+of positive measure in every interval of length at least $R$.
+Call $a$ \emph{additive} on a time interval if there
+\begin{equation}\label{add}
+ a(t,x)=p(x)+q(t)
+\end{equation}
+with $p$ bounded and $q$ bounded on bounded time subintervals.
+By subtracting the essential infimum of $p$ and adding it to $q$,
+we may take both terms nonnegative.
+
+\begin{theorem}\label{sign}
+If $a$ is additive on the line, $2L$ is a common strong oscillation
+length for all solutions and all real observations. Conversely, let
+$R\ge 2L$ and suppose $a$ is additive on one interval of length $R$.
+If $R$ works for all solutions even just for all linear combinations
+of two point values, then $a$ is additive on the line. For a patch
+containing a half-line the converse holds even with a separate finite
+length for each solution and each such observation.
+\end{theorem}
+
+This answers the request for sufficient conditions in
+Haraux \cite[\S4.3(1)]{Har}, who proved the time-dependent case
+\cite[Theorem 3.1]{Har}. Cazenave and Haraux
+\cite[Theorems 2.1.1 and 2.1.3]{CH} proved the boundary derivative
+sign principle and the pointwise result for a spatial potential.
+For the additive case the sufficiency statement is close to their
+proof. Rescaling the $n$th mode by $z(e_n)/e_n'(0)$ converts the
+observation to a boundary derivative, and addition of $q(t)$ preserves
+the modal equations. We give a direct proof together with the exact
+trace space and approximation cost. The converse builds on the
+mechanism of \cite[Example 2.1.6]{CH}. We do not classify general
+nonadditive potentials.
+
+\section{The critical interval}
+Assume \eqref{add} on the line. Center time arbitrarily at zero, translating
+$q$ accordingly. Set $I=[-L,L]$. Let $\lambda_n,e_n$ be the increasing
+Dirichlet eigenvalues and real orthonormal modes of
+$A=-\partial_x^2+p$ on $(0,L)$. The positive form on $H^1_0$
+gives compact resolvent and domain $H^2\cap H^1_0$ by the equation.
+The eigenvalues are simple and $e_n'(0),e_n'(L)$ are nonzero by
+ODE uniqueness. Write $s_n=e_n/e_n'(0)$.
+The invisible indices of $z$ are
+$\Z=\{n:z(e_n)=0\}$. Write $\F$ for the restrictions to $I$ of
+observations of finite modal sums. Equivalently $\F$ consists of
+finite sums of arbitrary solutions of
+\begin{equation}\label{time}
+ y''+(\lambda_n+q(t))y=0,\qquad n\notin\Z.
+\end{equation}
+Indeed the scalar $z(e_n)$ can be absorbed in the initial data.
+All closures below are in the uniform norm.
+
+\begin{theorem}\label{critical}
+There is a bounded linear isomorphism $H$, independent of the observation,
+from $C(I)$ onto
+\[
+ \{(w,d)\in C^1[0,L]\times C[0,L]: w(0)=d(0)=0\}.
+\]
+It sends each solution of \eqref{time}, also for invisible indices,
+to $(y(0)s_n,y'(0)s_n)$. The closure of all observed energy traces
+equals $\overline{\F}$. It consists exactly of $h$ with $Hh=(w,d)$
+satisfying
+\begin{equation}\label{crit}
+ w(L)=d(L)=0,\qquad
+ \int_0^L w e_n=\int_0^L d e_n=0\quad(n\in\Z).
+\end{equation}
+The measure $\Lambda:h\mapsto w(L)$ has bounded density at least $1/2$
+almost everywhere. For $m=\#\Z<\infty$, the annihilator $\A=\F^\perp$
+in real finite signed measures on $I$ has dimension $2m+2$, and the
+positive annihilators span a space of dimension $2m+1$. For infinite
+$\Z$ both dimensions are infinite. In particular the nonzero positive
+annihilators form one ray exactly when all modes are visible.
+\end{theorem}
+
+For a finite invisible set we quantify the transition to shorter
+intervals. Let $0<\delta<2L$, $J=[-L,L-\delta]$ and $G=I\setminus J$.
+For $0<\eps<1$ define
+\begin{equation}\label{costdef}
+ C_\eps(\delta)=
+ \sup_{\substack{g\in C(J)\\\norm{g}_\infty\le1}}
+ \inf_{\substack{h\in\F\\\norm{h-g}_{C(J)}\le\eps}}
+                  \norm{h}_{C(I)} .
+\end{equation}
+This measures amplitude of the trace. It does not bound the wave
+energy or the number of modes. Write $\norm{\mu}_S=|\mu|(S)$ for
+total variation on $S$.
+
+\begin{theorem}\label{cost}
+Suppose $m=\#\Z<\infty$ and put $n=2m$. There is a unique absolutely
+continuous $\ell_n\in\A$ whose density at $L-u$ is
+$u^n+O(u^{n+1})$ for almost every sufficiently small $u>0$. Then
+\begin{align}
+ C_\eps(\delta)&=(1-\eps)
+   \max\left\{1,\sup_{0\ne\mu\in\A}
+                   \frac{\norm{\mu}_J}{\norm{\mu}_G}\right\}<\infty ,
+   \label{ratio}\\
+ \lim_{\delta\downarrow0}\delta^{n+1} C_\eps(\delta)
+    &=(1-\eps)\,4^n\norm{\ell_n}_I. \label{limit}
+\end{align}
+Consequently finite traces of this same observation are dense on
+every compact time interval of length less than $2L$.
+\end{theorem}
+
+By approximating the constant $1$ we get a strictly positive finite
+trace on each shorter interval. Thus $2L$ is sharp even for each
+fixed observation with finitely many invisible modes. Such observations
+exist, for instance an $L^2$ density with all coefficients $2^{-j}$.
+This is stronger than an example with a long interval of zeros
+by finite propagation as in \cite[Remark 2.1.8]{CH}.
+For the free string and no invisible modes, \eqref{ratio} gives
+$(1-\eps)\max\{1,(2L-\delta)/\delta\}$.
+
+\section{Positive shifts and characteristic data}
+For $h\in C(I)$ define $V(x,t)$ on $0\le x\le L$,
+$|t|\le L-x$ by
+\begin{equation}\label{vol}
+ V(x,t)=\frac12\int_{t-x}^{t+x}h(r)\,\dd r+
+ \frac12\int_0^x\int_{t-x+s}^{t+x-s}
+     (p(s)+q(r))V(s,r)\,\dd r\,\dd s .
+\end{equation}
+The first term is $x$ times the average over independent sign shifts
+$\sum_{j\ge1}\pm x/2^j$ by binary expansion. This is the
+positive translation construction of \cite[Lemma 6.7]{OAI}
+with dyadic lengths. We apply a fresh such average on every segment
+of a partition of $x$. The intervening multipliers are nonnegative.
+Thus the free term remains a lower bound on nonnegative inputs,
+even though the time dependence precludes a single Fourier multiplier.
+We give the estimates directly.
+
+Put $B=\norm{p}_\infty+\norm{q}_{L^\infty(I)}$.
+The term with $k$ multipliers in the iterated integral is bounded by
+$B^k x^{2k+1}\norm{h}_\infty/(2k+1)!$, by induction using
+the kernel $B(x-s)$. This gives a unique continuous solution and
+$\Lambda(h)=V(L,0)\ge\frac12\int_I h$ for $h\ge0$.
+The first term is also bounded by $\frac12\int_{t-x}^{t+x}|h|$,
+and all subintervals in the iterates lie in this interval. Thus
+\begin{equation}\label{lone}
+ |V(x,t)|\le \tfrac12\cosh(\sqrt{B}\,x)
+                          \int_{t-x}^{t+x}|h(r)|\,\dd r .
+\end{equation}
+In particular $\Lambda$ has the asserted bounded density.
+For $h=y$ solving \eqref{time}, $V(x,t)=s_n(x)y(t)$.
+Indeed this product has initial data $V(0,t)=0$, $V_x(0,t)=y(t)$
+and solves $V_{xx}-V_{tt}=(p(x)+q(t))V$.
+Integration in characteristic coordinates gives \eqref{vol},
+valid since both factors have locally bounded second derivatives.
+
+Set $w(x)=V(x,0)$ and $d(x)=V_t(x,0)$, with the continuous
+limiting value at $x=L$. Then
+\begin{equation}\label{fold}
+ w'(x)\pm d(x)=h(\pm x)+
+ \int_0^x [p(s)+q(\pm(x-s))]V(s,\pm(x-s))\,\dd s.
+\end{equation}
+To justify differentiation, extend the coefficients boundedly and
+$h$ continuously to a larger interval and solve on the enlarged
+triangle. The two endpoint formulas with $t\pm(x-s)$ in place of
+$\pm(x-s)$ follow in distributions from \eqref{vol}, by Fubini
+and differentiation of the interval indicators. The contribution
+at $s=x$ is zero. Each resulting integral is continuous by uniform
+continuity of $V$, boundedness and continuity of translations in
+$L^1_{\rm loc}$ of $q$. Indeed, on the common integration range the
+change from translating $q$ alone is bounded by $\norm{V}_\infty$
+times the $L^1$ translation error, and varying the upper limit
+contributes $O(|\Delta x|)$. The formula therefore gives continuous
+classical derivatives up to the original apex, independently of
+the extensions.
+
+Identify pairs satisfying the conditions at zero with functions in
+$C(I)$ by folding $w'(x)\pm d(x)$ onto the two halves.
+The identification is invertible by taking a half-sum, integrating
+from zero, and taking a half-difference. By \eqref{fold} and
+\eqref{lone} the map from $h$ to this folded function is $1+K$ with
+$|(Kh)(\pm x)|\le C\int_{-x}^x |h|$. Therefore
+$\norm{K^j}\le (2CL)^j/j!$. The inverse series proves the
+isomorphism asserted in Theorem~\ref{critical}. Also
+\begin{equation}\label{atom}
+ M(h):=d(L)=\tfrac12(h(L)-h(-L))+\int_I b(t)h(t)\,\dd t
+\end{equation}
+with $b\in L^\infty(I)$ by the same estimate and $L^1$ duality.
+
+\section{The uniform closure and the sign conclusion}
+For any energy solution the spatial spectral projections converge
+in $H^1_0$ locally uniformly in time. Indeed they are contractions
+in the equivalent form norm and the image of a compact time interval
+is compact. The projected equation gives \eqref{time} for each
+coefficient $u_j(t)=(u(t),e_j)_{L^2}$. Thus every observation is
+a locally uniform limit of finite traces, and for $Hh=(w,d)$,
+\begin{equation}\label{recover}
+ ((w,e_j),(d,e_j))=\frac{z(e_j)}{e_j'(0)}(u_j(0),u_j'(0)).
+\end{equation}
+Here the scalar products on the left are in $L^2(0,L)$.
+This proves the necessity in \eqref{crit}.
+
+Conversely suppose \eqref{crit} holds. The two components may
+be approximated independently in $C^1$ and $C$, respectively,
+by linear combinations of the visible eigenfunctions. We include
+the details for infinitely many invisible indices. Apply $S(t)=e^{-tA}$
+to each component. For $t>0$ the output lies in the domain of $A$,
+preserves the required orthogonality, and has spectral truncations
+converging in graph norm, hence in $C^1$.
+
+To see convergence to the input as $t\downarrow0$, let $S_0$ be
+the free Dirichlet heat semigroup, obtained by heat convolution
+of the odd $2L$-periodic extension. It converges to the identity
+in the required norms on these inputs, since odd extension
+preserves $C^1$ for functions vanishing at both ends. For bounded
+measurable $g$ the heat kernel gives
+$\norm{\partial_x S_0(t)g}_\infty\le(\pi t)^{-1/2}\norm{g}_\infty$.
+Iterating Duhamel's formula gives
+$\norm{S(t)g}_\infty\le e^{t\norm{p}_\infty}\norm{g}_\infty$.
+In
+\[
+ S(t)g-S_0(t)g=-\int_0^t S_0(t-s)\bigl(pS(s)g\bigr)\,\dd s
+\]
+the bounds give errors $O(t)$ in uniform norm and $O(\sqrt t)$
+in derivative norm. This proves the approximation. Inverting $H$
+now proves \eqref{crit}.
+
+If $h$ has one weak sign on $I$, then $\Lambda(h)=0$
+forces $h=0$ on $I$. Formula \eqref{recover} makes the Cauchy data
+of every visible coefficient zero. By ODE uniqueness and convergence
+of the projections, $h$ is zero on the line. Translating the center
+and using continuity proves the direct part of Theorem~\ref{sign}.
+
+For the converse, start inside the additive patch with data
+$(e_1,0)$ for its spatial operator. The normalized first mode
+$e_1$ is strictly positive in the interior, by the variational
+principle applied to its absolute value and ODE uniqueness.
+On the patch the solution has the form $y(t)e_1(x)$. Fix an
+interior $x_0$. For each interior $x$ the observation
+\[
+ e_1(x_0)u(t,x)-e_1(x)u(t,x_0)
+\]
+is zero on the patch, hence globally by the hypothesis. In the
+half-line case we can use any required finite length.
+It follows that $u(t)=Y(t)e_1$ on the line. Projection gives
+\[
+ Y''+(\lambda_1+Q(t))Y=0,\qquad
+ Q(t)=\int_0^L(a(t,x)-p(x))e_1(x)^2\,\dd x .
+\]
+The nonzero solution $Y$ has isolated zeros, since any accumulation
+would force a double zero. The equation for $u$ now gives
+$(a-p-Q)Y e_1=0$ almost everywhere. This proves global additivity
+and completes Theorem~\ref{sign}.
+
+For $j\in\Z$ let
+$W_j(h)=(e_j,w)$ and $D_j(h)=(e_j,d)$.
+The measures $W_j,D_j$ have bounded densities by \eqref{lone}
+and \eqref{fold}. They are independent together with $\Lambda,M$.
+Indeed in the pair space we can first test on eigenfunctions in
+either component and then prescribe the endpoint values arbitrarily.
+For finite $m$ they give a basis of $\A$ by \eqref{crit}. By
+\eqref{atom} no nonnegative annihilating
+measure can have a nonzero $M$ coefficient. Conversely every bounded
+density in the annihilator can be added to $\Lambda$ with a
+sufficiently small coefficient of either sign while preserving
+positivity. This proves the dimension statements of
+Theorem~\ref{critical}, using arbitrary finite subsets for infinite $\Z$.
+
+\section{The orders at the endpoint}
+The proof of Theorem~\ref{cost} needs a basis with controlled
+behavior near $L$. Take $m<\infty$ from now on.
+
+\begin{lemma}\label{orders}
+There is a basis $M,\ell_0,\dots,\ell_{2m}$ of $\A$ in which
+$\ell_0=2\Lambda$ and each $\ell_j$ has bounded density $\rho_j$ with
+\[
+ \rho_j(L-u)=u^j+O(u^{j+1})\qquad (u\downarrow0)
+\]
+outside a null set.
+\end{lemma}
+\begin{proof}
+Take $h$ supported in $[L-\delta,L]$ with $\delta<L$.
+The traces $w,d$ vanish before that layer. On it,
+\eqref{fold} and \eqref{lone} give
+\begin{equation}\label{pulse}
+ d(x)=\tfrac12 h(x)+O(\norm{h}_1),\qquad
+ w(x)=\tfrac12\int_0^x h(r)\,\dd r+O(\delta\norm{h}_1).
+\end{equation}
+The second estimate proves the assertion for $\ell_0$.
+
+For each $1\le k\le m$ we can choose a real linear combination
+$A_k$ of the invisible modes with
+\[
+ A_k(L-u)=c_k u^{2k-1}+O(u^{2k+1}),\qquad c_k\ne0.
+\]
+Indeed, $f_j(u)=e_j(L-u)/(-e_j'(L))$ satisfies $f_j=u+K_{\lambda_j}f_j$,
+where
+\[
+ K_\lambda g(u)=\int_0^u (u-v)(p(L-v)-\lambda)g(v)\,\dd v .
+\]
+The $r$th iterate on $u$ has degree $r$ in $\lambda$. Its leading
+term and a bound on the absolute value of the whole iterate are
+\[
+ \frac{(-\lambda)^r u^{2r+1}}{(2r+1)!},\qquad
+ \frac{(\norm{p}_\infty+|\lambda|)^r u^{2r+1}}{(2r+1)!},
+\]
+respectively.
+By Vandermonde interpolation choose coefficients on the invisible
+indices with moments in $\lambda_j$ of orders $0,\ldots,k-2$
+zero and moment of order $k-1$ equal to one. Applying this
+combination to the $f_j$ gives the assertion, since the remaining
+iterates of orders $r\ge k$ contribute $O(u^{2k+1})$.
+No higher derivatives of $p$ enter.
+
+Set
+\[
+ \ell_{2k-1}(h)=\frac{2}{c_k}\int_0^L A_k d,\qquad
+ \ell_{2k}(h)=\frac{4k}{c_k}\int_0^L A_k w .
+\]
+The error in \eqref{pulse} contributes at most
+$C\delta^{2k}\norm h_1$ in the first case and
+$C\delta^{2k+1}\norm h_1$ in the second. Fubini gives
+$\frac{2k}{c_k}\int_t^L A_k(x)\,\dd x$ for the leading density
+in the second case. Thus
+$\abs{\ell_j(h)-\int_I(L-t)^j h(t)\,\dd t}
+ \le C\delta^{j+1}\norm h_1$
+for every $j$ in the lemma. By $L^1$ density we have the
+corresponding essential supremum bound on the layer. Taking
+dyadic layers proves the pointwise order almost everywhere.
+The distinct orders and the atom of $M$ give independence and
+hence a basis.
+\end{proof}
+
+In particular $\ell_{2m}$ is unique with its stated normalization.
+No nonzero element of $\A$ vanishes on $G$, since vanishing first
+excludes the endpoint atom and then successively every leading
+power. This also proves uniform density on $J$ directly by extending
+an annihilating measure by zero.
+
+\section{The exact approximation cost}
+Let $K$ denote the maximum in \eqref{ratio} before multiplication
+by $1-\eps$. It is finite by compactness of the unit sphere of
+$\A$ and the endpoint lemma. For a real measure $\nu$ on $J$,
+extend by zero to $\widetilde\nu$ on $I$. By Hahn--Banach the
+supremum of $|\int_J h\,\dd\nu|$ over $h\in\F$ with
+$\norm{h}_{C(I)}\le1$ equals
+$d_\nu=\operatorname{dist}(\widetilde\nu,\A)$ in total variation.
+We claim
+\[
+ K=\sup_{\nu\ne0}\frac{\norm{\nu}_J}{d_\nu}.
+\]
+Indeed, for every $\mu\in\A$,
+\[
+ \norm{\nu}_J\le \norm{\widetilde\nu-\mu}_J+\norm{\mu}_J
+ \le\norm{\widetilde\nu-\mu}_J+K\norm{\mu}_G
+ \le K\norm{\widetilde\nu-\mu}_I.
+\]
+For the reverse bound use $d_\nu\le\norm{\nu}_J$ and then
+$\nu=\mu|_J$ whenever the restriction is nonzero.
+
+By separation the closure in $C(J)$ of restrictions of the unit
+ball of $\F$ contains the ball of radius $1/K$. For $0<\eta<\eps$
+and $\norm{g}_{C(J)}\le1$, approximate $(1-\eps+\eta)g$ to accuracy
+less than $\eta$ with full norm at most $(1-\eps+\eta)K$. Letting
+$\eta\downarrow0$ gives the upper bound. Conversely any approximant
+in \eqref{costdef} satisfies
+\[
+ d_\nu\norm{h}_{C(I)}
+ \ge \abs{\int_J g\,\dd\nu}-\eps\norm{\nu}_J .
+\]
+Taking the infimum over approximants and the supremum over $g$
+gives \eqref{ratio}. No attainment of either optimization is needed.
+
+Write $n=2m$. By homogeneity we may parametrize the measures by
+\[
+ \mu=\delta^{n+1}\beta M+\sum_{j=0}^n\delta^{n-j}c_j\ell_j,
+ \qquad |\beta|+\sum_{j=0}^n |c_j|=1 .
+\]
+Uniformly on this compact parameter set, as $\delta\downarrow0$,
+\[
+ \norm{\mu}_J\longrightarrow |c_n|\norm{\ell_n}_I,\qquad
+ \delta^{-n-1}\norm{\mu}_G\longrightarrow
+ \frac{|\beta|}{2}+\int_0^1\left|\sum_{j=0}^n c_j v^j\right|\,\dd v .
+\]
+Indeed substitute $u=\delta v$ in Lemma~\ref{orders}. The scaled
+integral error is $O(\delta)$ and the endpoint atom in \eqref{atom}
+is singular to the density. The limiting denominator is positive
+everywhere, so the maxima of the scaled quotients converge.
+Taking $\beta=0$ and normalizing by $c_n$ reduces the calculation
+to the least $L^1[0,1]$ norm of a monic polynomial of degree $n$.
+
+This classical minimum is $4^{-n}$, attained by
+$P(v)=4^{-n}U_n(2v-1)$ with
+$U_n(\cos\theta)=\sin((n+1)\theta)/\sin\theta$.
+Indeed substitution gives the stated norm. The sign of $P$
+annihilates lower degrees because $\sin\theta$ times a polynomial of
+degree less than $n$ in $\cos\theta$ is a sum of sines of orders
+$1,\ldots,n$. These are orthogonal on $[0,\pi]$ to
+$\operatorname{sgn}\sin((n+1)\theta)$ by periodicity on
+$[0,2\pi]$ and reflection. Integration against this sign proves
+minimality. This proves \eqref{limit} and completes Theorem~\ref{cost}.
+
+For example take $L=\pi$, $p=q=0$ and only the first mode invisible.
+Here $\ell_2$ has density $2(1+\cos t)$, with integral $4\pi$.
+The leading cost is $64\pi(1-\eps)\delta^{-3}$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CH} T. Cazenave and A. Haraux,
+\emph{Oscillatory phenomena associated to semilinear wave equations in one spatial dimension},
+Trans. Amer. Math. Soc. \textbf{300} (1987), 207--233.
+\href{https://doi.org/10.1090/S0002-9947-1987-0871673-2}{doi:10.1090/S0002-9947-1987-0871673-2}.
+\bibitem{Har} A. Haraux, \emph{On the strong oscillatory behavior of all solutions
+to some second order evolution equations}, Port. Math. \textbf{72} (2015), 193--206.
+\href{https://doi.org/10.4171/PM/1964}{doi:10.4171/PM/1964}.
+\bibitem{OAI} OpenAI, \emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026.
+\end{thebibliography}
+\end{document}

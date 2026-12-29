@@ -1,0 +1,461 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.92in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TM}{T_{\mathrm M}}
+\newcommand{\TU}{T_{\mathrm U}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Counting impulses in nonnegative control]{The number and nonuniqueness of impulses\\
+in minimum-time nonnegative control}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in Codex,
+identified the questions, developed the arguments and drafted the paper.
+Separate AI sessions reviewed the proofs and their scope.}
+\date{December 28, 2026}
+\begin{abstract}
+We answer two questions of Loh\'eac, Tr\'elat and Zuazua for controllable linear systems
+with a scalar nonnegative input. For a fixed system, the maximum number of impulse
+times at a positive minimum time $T$ grows at most linearly. We find the exact
+coefficient, with bounded error whenever growth occurs. Only oscillations with the
+same exponential rate as a real mode contribute, and a periodic flow is exceptional.
+The bound holds for the union of supports of all minimizing measures for the given
+transfer. Uniqueness fails already in dimension three. Even with a one-to-one curve
+of impulse rays, one fixed stable system of dimension five admits optimizer polytopes
+of arbitrarily large dimension between steady states held by positive inputs.
+\end{abstract}
+\maketitle
+
+\section{Two questions about impulses}
+Let $A$ be a real $n\times n$ matrix, $n\ge1$, and $B$ a cyclic column, so that
+$B,AB,\ldots,A^{n-1}B$ span $\R^n$. Put $\gamma(s)=e^{sA}B$. For $\dot y=Ay+Bu$
+with a nonnegative scalar input, we use the endpoint equation in reverse time
+\begin{equation}\label{reach}
+ z_S=y_1-e^{SA}y_0=\int_{[0,S]}\gamma(s)\,\dd\mu(s).
+\end{equation}
+Here $s=S-t$ and $\mu$ is the reflected input, a finite positive measure that may
+charge either endpoint. The infima of feasible $S\ge0$ over such measures and over
+nonnegative bounded densities are denoted by $\TM$ and $\TU$, respectively.
+We impose no state constraint. A positive steady state means one maintained by a
+strictly positive constant input.
+
+When all eigenvalues are real, Loh\'eac, Tr\'elat and Zuazua \cite[Proposition 5.2.5]{LTZ}
+proved uniqueness at $\TM$ and a bound of $\lfloor(n+1)/2\rfloor$ impulses.
+With complex eigenvalues they ask for a bound and for uniqueness whenever a
+minimizer exists \cite[\S4, Open Problems 4 and 5]{LTZ}. We give both a time-dependent
+bound and a criterion for a bound uniform in the endpoints. Throughout, the numbering
+in \cite{LTZ} refers to the linked author manuscript.
+
+Write $\Omega=\max_{\lambda\in\spec A}|\Im\lambda|$ and define
+\[
+ W_0=\max\bigl(\{0\}\cup\{b>0:\ \text{some }a\in\R
+                  \text{ satisfies }a,a+ib\in\spec A\}\bigr).
+\]
+Set $W=W_0$ unless $e^{PA}=I$ for some $P>0$, in which case set $W=0$.
+For fixed $y_0,y_1,T$ write $\Sigma_T$ for the union of the supports of all
+measures in \eqref{reach} at $S=T$.
+\begin{theorem}\label{count}
+If $0<T<\infty$ equals either $\TM$ or $\TU$ and a measure is feasible at $T$, then
+\begin{equation}\label{upper}
+ |\Sigma_T|\le \left\lfloor\frac{n+1+\Omega T/\pi}{2}\right\rfloor,
+ \qquad
+ |\Sigma_T|\le \frac{WT}{2\pi}+C_A ,
+\end{equation}
+with $C_A$ independent of $B$, the endpoints and $T$.
+If $W>0$, for every $T>0$ some transfer has $\TM=\TU=T$ and a measure
+using $m=1+\lfloor WT/(2\pi)\rfloor$ sites. For this transfer $|\Sigma_T|=m$
+and the affine dimension of the set of minimizing measures is at least $m-n$.
+If $A$ is invertible the target can be a positive steady state.
+\end{theorem}
+
+Thus uniform boundedness is equivalent to $W=0$. Even the leading term of the
+first estimate can be attained between positive steady states, as the next theorem
+shows in dimension three.
+\begin{theorem}\label{steady}
+For each integer $d\ge0$ there is a fixed stable normal system with simple
+spectrum in dimension $3+2d$ and a fixed positive steady target such that, for
+each integer $N\ge2d$, a distinct positive steady initial state gives
+\[
+ \TM=\TU=(2N+1)\pi,\qquad |\Sigma_T|=N+1.
+\]
+The minimizing measures form a polytope of affine dimension $N-2d$ whose
+relative interior uses every site. There is no bounded density at $T$.
+For $d\ge1$ the impulse rays $\R_{>0}\gamma(s)$ are pairwise distinct for
+$s\ge0$.
+\end{theorem}
+
+The estimate with $\Omega$ uses the classical zero bound of Voorhoeve
+\cite{V,Zeng}. For the fixed-system estimate we separate terms by real part,
+as in the dominance method of Novikov and Shapiro \cite{NS}. Here several
+frequencies at a single real part must be retained. A positive average of
+translates eliminates groups without real modes. For the others we compare
+complex zeros over a whole strip with a bounded total error. The same positive
+translation method, adapted from \cite[Lemma 6.7]{OAI}, also constructs measures
+in Theorem~\ref{steady}. We give all the arguments for these applications.
+
+\section{The exposed moments}
+For $T>0$ let $K_T$ be the conic hull of $\gamma([0,T])$. This is precisely
+the cone of moments on the right of \eqref{reach}, by normalizing the mass and
+using compactness of the convex hull. On every nonempty open interval the
+columns span $\R^n$ by analyticity and cyclicity. In particular $K_T$ has
+interior, and the moment of Lebesgue measure on any nontrivial subinterval
+is interior. Indeed, a supporting functional at that moment would vanish
+on the whole subinterval. This argument uses separation for convex sets with
+interior and requires no closedness of $K_T$.
+
+Every interior moment is in the interior of a simplex of moments of bounded
+nonnegative densities supported in a compact subset of $(0,T)$. First choose
+a small simplex in the cone about the moment. Express its vertices as finite
+conic combinations. Moving the columns slightly inward and averaging each
+on a small interval preserves strict containment.
+
+Under the upper-bound hypotheses of Theorem~\ref{count}, $z_T$ cannot be interior.
+Otherwise $z_S$ would lie in that simplex for $S<T$ sufficiently close to $T$,
+and all vertex densities would still be usable. Thus there is a nonzero real row
+$p$ with
+\begin{equation}\label{support}
+ f(s)=p\gamma(s)\ge0\quad(0\le s\le T),\qquad pz_T=0 .
+\end{equation}
+The analytic function $f$ is nonzero by cyclicity. Integration shows that
+$\Sigma_T$ lies in its finite zero set. In particular the same $p$ works for
+every minimizing measure.
+
+We will also use the converse test when $Ay_1+B=0$. If \eqref{reach} and
+\eqref{support} hold at $T$, no earlier transfer is possible. Appending input
+$1$ to it would give a feasible measure with an interval of positive density
+at $T$. Conversely, after any additional time $h>0$, waiting at $y_1$ adds
+the interior moment $\int_0^h\gamma(s)\,\dd s$ to the translated measure
+moment $e^{hA}z_T$ in $K_{T+h}$. The simplex argument gives a bounded density
+at $T+h$. Hence $\TM=\TU=T$.
+
+\section{A real zero estimate}
+For completeness we prove the estimate in the form needed, including endpoint
+multiplicities. See Voorhoeve \cite{V}, Zeng \cite[Theorem 3.15 and Lemma 3.16]{Zeng}
+and the account of the index method in \cite[\S2.5]{NY}.
+\begin{lemma}\label{real}
+On an interval of length $\ell$, any nonzero real solution $f$ of the
+characteristic differential equation of $A$ has at most
+$n-1+\Omega\ell/\pi$ real zeros counted with multiplicity.
+\end{lemma}
+\begin{proof}
+For a nonzero complex analytic function $g$ near the interval let
+\[
+ V(g)=\pi Z(g)+\int\left|\Im\frac{g'}g\right|,
+\]
+where $Z$ counts real zeros with multiplicity, including endpoints, and the
+integral omits these zeros. Equivalently, $V$ is the integral over
+$0\le\theta\le\pi$ of $Z(\Re(e^{i\theta}g))$. Here the projections are real
+analytic on the interval and we ignore exceptional angles giving the identically
+zero projection. In fact, factor off the
+real zero polynomial. For almost every angle the removed zeros keep exactly
+their multiplicities. The remaining argument has real analytic derivative
+on the interval and is constant or piecewise strictly monotone with finitely
+many pieces. Change of variables on those pieces gives the integral of its
+absolute derivative, since projection zeros occur at one angle modulo $\pi$.
+Rolle's theorem on the projections now gives $V(g)\le\pi+V(g')$ for
+nonconstant $g$. Also $V(e^{\lambda s}g)\le V(g)+|\Im\lambda|\ell$.
+
+Order the eigenvalues with multiplicities by increasing imaginary part
+$b_j=\Im\lambda_j$. With $D=\dd/\dd s$, put
+\[
+ g_j=e^{-\lambda_j s}\prod_{k<j}(D-\lambda_k)f.
+\]
+Then $g_j'=e^{(\lambda_{j+1}-\lambda_j)s}g_{j+1}$ for $j<n$. Stop at the first
+constant, which is nonzero and occurs by $j=n$. Telescoping gives
+\[
+ \pi Z(f)+\Omega\ell=V(g_1)\le(n-1)\pi+(b_n-b_1)\ell
+                         =(n-1)\pi+2\Omega\ell ,
+\]
+using reality of $f$ and conjugate symmetry of the spectrum.
+\end{proof}
+Cayley--Hamilton applies the lemma to \eqref{support}. Each interior zero
+has multiplicity at least two. Allowing two simple endpoint zeros proves the
+first inequality in \eqref{upper}.
+
+\section{Which frequencies can contribute in the long run?}
+We prove a refinement for a nonzero $f$ as in Lemma~\ref{real}, assuming
+$f\ge0$ on $[0,T]$. All constants below depend only on the characteristic
+polynomial. Write $m_{a,b}$ for the multiplicity of $a+ib$ and group the
+nonzero terms of $f$ by real part,
+\[
+ f=\sum_a f_a,\qquad f_a(s)=e^{as}\sum_b P_{a,b}(s)e^{ibs},
+ \qquad \deg P_{a,b}<m_{a,b}.
+\]
+Each group is real on the real axis. Write $\Omega_a=\max_{m_{a,b}>0}|b|$.
+The coefficient norm of the translate $f_a(t+z)$ in the basis
+$z^j e^{(a+ib)z}$ is
+\[
+ D_a(t)=e^{at}\sqrt{Q_a(t)},\qquad
+ Q_a(t)=\sum_{b,j}\left|P_{a,b}^{(j)}(t)/j!\right|^2 .
+\]
+For a nonzero group $Q_a$ is a strictly positive real polynomial on $\R$.
+Each translated function divided by $D_a(t)$ lies on the compact coefficient
+unit sphere of the corresponding real space of entire functions.
+
+\subsection*{Dominant intervals}
+Fix $L>1$, to be chosen solely from these spaces. Outside a bounded number of
+intervals of bounded total length, one group satisfies $D_a(t)>L D_c(t)$
+for all other groups $c$. Indeed, exclude neighborhoods of radius $R$ of
+the real parts of all complex roots of the polynomials $Q_a$. Elsewhere
+$|Q_a'/Q_a|\le \deg(Q_a)/R$. Choose $R$ large enough that for any distinct
+groups the logarithmic ratio $\log(D_a/D_c)$ has derivative of constant sign
+and magnitude at least $|a-c|/2$ on each complementary interval. The set
+where that ratio lies in $[-\log L,\log L]$ costs at most one interval of
+length $4\log L/|a-c|$ per pair and component. There are boundedly many
+roots and pairs. With just one group there is nothing to exclude.
+The dominant group is fixed on each remaining component, and we may use
+nonstrict dominance on its closure. Lemma~\ref{real} bounds the number of
+zeros on all discarded intervals by a constant.
+
+\subsection*{The sign constraint}
+If $m_{a,0}=0$, every unit function $F$ of group $a$ takes a negative value
+on $[0,H]$, for a common finite $H$. To see this, average translates of
+$e^{-as}F(s)$ using the convolution of the laws
+\[
+ \tfrac12(\delta_0+\delta_{\pi/b})\qquad (b>0,\ m_{a,b}>0),
+\]
+each repeated $m_{a,b}$ times. Each averaging step differences the polynomial
+factor for frequencies $\pm b$, up to a constant. The product annihilates
+the entire sum. Choose $H$ greater by at least one than the largest shift
+in any of these finitely many products. If $F\ge0$ on $[0,H]$, the positive
+mass at shift zero forces $F=0$ on $[0,1]$, which is impossible.
+
+By compactness, the minimum of $F$ on $[0,H]$ is thus at most $-\eta$ for
+some uniform $\eta>0$. All unit functions are uniformly bounded on this
+interval. Consequently, for $L$ sufficiently large, a group without a real
+mode cannot dominate at any $t\in[0,T-H]$. Apply the preceding test to
+$f_a(t+\cdot)/D_a(t)$ and bound every other term by its norm.
+Discarding the final length at most $H$ costs only a bounded number of zeros.
+
+\subsection*{Comparison in a strip}
+For an interval $I=[u,v]$ of dominance by a group with $m_{a,0}>0$, we claim
+\begin{equation}\label{strip}
+ Z_I(f)\le\Omega_a |I|/\pi+O_A(1).
+\end{equation}
+We explain how to avoid paying a fixed error per unit of length.
+
+For each unit function $F$ of the group choose three segments, one vertical
+at real part $r\in(-1/4,1/4)$ between heights $-2$ and $2$, and two horizontal
+at heights in $(1,2)$ and $(-2,-1)$ between real parts $-1/4$ and $5/4$.
+The segments can be chosen free of zeros, by discreteness. On these chosen
+segments $|F|$ has a uniform positive lower bound $c$ with the choice allowed
+to depend on $F$. Indeed each choice works with half its minimum modulus
+on an open neighborhood of $F$, and finitely many neighborhoods suffice.
+All groups have a common upper bound for unit functions on this compact box.
+
+Use these choices for the normalized translates of $f_a$ at centers
+$t_j=u+j$, $0\le j\le\lfloor v-u\rfloor$. Translate the segments back by $t_j$.
+Between successive verticals use the two horizontal levels chosen at the
+left center. Each resulting rectangle has $|f_a|\ge cD_a(t_j)$ on the
+edges chosen at $t_j$, with the right edge using its own center.
+Let $M$ bound all unit functions on the box and $[0,H]$, and take the
+minimum $c$ over the finitely many groups. The sum of the other groups on
+an edge chosen at $t_j$ has modulus at most $n M D_a(t_j)/L$. Thus we may
+fix $L>1$ with $nM/L<\min(c,\eta)$ before forming any dominant intervals,
+omitting a constraint if the corresponding groups are absent.
+Rouch\'e's theorem applies to every rectangle. Their interiors are disjoint. The real zeros between the
+outer verticals are bounded in number by the complex zeros of $f_a$ in the
+whole strip between them, counting multiplicities. Any uncovered end pieces
+cost $O_A(1)$ by Lemma~\ref{real}, as does the whole interval if $|I|<1$.
+
+To count in this strip remove $e^{az}$ and slightly enlarge the strip by
+less than one on each side to avoid all zeros on its two vertical lines.
+For $G(z)=\sum_bP_{a,b}(z)e^{ibz}$, the smallest and largest frequencies
+actually present dominate at imaginary heights $Y$ and $-Y$, respectively,
+as $Y\to\infty$, uniformly over the fixed enlarged width $w$. The polynomial
+factor on each such horizontal segment is its leading term at $\pm iY$
+times $1+o(1)$. Hence the two horizontal sides together contribute at most
+$2\Omega_a w+o(1)$ in absolute net argument change. On a vertical line
+$x+i\R$, $\Re G(x+iy)$ is a real exponential polynomial in $y$ with real
+exponents and total order at most $n$. It is nonzero at $y=0$ since $G(x)$
+is real and nonzero. By Lemma~\ref{real} with real exponents it has at most
+$n-1$ zeros. On each interval of constant sign the argument changes by
+at most $\pi$ in absolute net value. Thus each vertical side contributes
+at most $n\pi$. The argument principle and $w\le |I|+3$ give \eqref{strip}.
+Only the final bound needs to be uniform, so the needed height may depend
+on the strip and on the function.
+
+Since $\Omega_a\le W_0$ in every retained interval, summing gives
+$Z_{[0,T]}(f)\le W_0T/\pi+O_A(1)$. Counting the interior zeros twice
+proves the second estimate of \eqref{upper} for nonperiodic flows.
+If $e^{PA}=I$, at every feasible $S\ge2P$ we may fold $(S-P,S]$ onto
+$(S-2P,S-P]$ by translation in \eqref{reach} and shorten by $P$. This works for
+measures and bounded densities alike. Both finite infima are thus at most
+$2P$, and the first estimate of \eqref{upper} suffices.
+
+\section{Attaining the growth rate}
+Suppose $W>0$ and choose a real eigenvalue $a$ with $a+iW\in\spec A$.
+Because the map $p\mapsto p\gamma$ is injective and the real solution
+space of the characteristic equation has dimension $n$, there exists $p$
+with
+\[
+ q(s)=p\gamma(s)=e^{as}(1-\cos Ws).
+\]
+For any $T>0$ take all $s_j=2\pi j/W$ in $[0,T]$, starting at zero. Set
+\[
+ z=\sum_{j=0}^{m-1}\gamma(s_j),\qquad y_0=e^{-TA}(y_1-z).
+\]
+This gives a feasible measure with unit masses. Since $q\ge0$ and $pz=0$,
+every feasible measure at $T$ is supported on those sites. Perturbing the
+unit weights along the kernel of the matrix of site columns gives the
+dimension bound. If $A$ is invertible take $y_1=-A^{-1}B$ and apply the
+waiting argument of Section~2.
+
+Now suppose $A$ is singular. Choose $0<\eps<T$ small enough that $q$ is
+strictly increasing on $[0,2\eps]$ and that
+\[
+ w=\int_0^\eps(\eps-s)\gamma(s)\,\dd s
+\]
+is cyclic. Indeed the matrix multiplying $B$ commutes with $A$ and becomes
+arbitrarily close to $I$ after scaling by $2/\eps^2$. Set $y_1=-R w$.
+If $T-h$ is feasible for $0<h\le T$, propagation for $h$ with zero input
+forces
+\[
+ z-R(e^{hA}-I)w\ \in\ \operatorname{cone}\gamma([h,T]).
+\]
+For $0<h\le\eps$ and $R>0$, applying $p$ gives a contradiction by strict
+increase of $q$. For $\eps\le h\le T$, $(e^{hA}-I)w$ is bounded away from
+zero. A return of the cyclic vector would imply $e^{hA}=I$. A left
+eigenvector at zero can be normalized to take value one at $B$, by
+cyclicity. Applying it shows that every such representation has mass
+$m$ and hence norm of the moment at most $m\max_{[0,T]}\|\gamma\|$.
+Choosing $R$ large rules out this entire range.
+
+Fix this $R$. For small $h>0$, transport \eqref{reach} at $T+h$ back by
+$e^{-hA}$. The required moment, now on $[-h,T]$, is
+\[
+ z-R(e^{-hA}-I)w
+ =z-Rh\eps B+Rh\int_0^\eps\gamma(s)\,\dd s+O(h^2),
+\]
+by integration by parts in $Aw$. The atom at zero absorbs the subtraction.
+The integral is interior to $K_T$ and after scaling by $Rh$ absorbs the
+quadratic error. Thus the required moment is interior to $K_T$ and is
+realized by a bounded density there. Translation by $h$ gives a bounded
+density at $T+h$. This proves $\TM=\TU=T$ and completes Theorem~\ref{count}.
+
+\section{Nonuniqueness between positive steady states}
+Work on the real space $\R\times\C^{1+d}$ and use the diagonal action
+\[
+ A=(-1,-1+i,-1+i\omega_1,\ldots,-1+i\omega_d),
+ \qquad B=(1,1,\ldots,1).
+\]
+Take distinct $\alpha_j\in(1/4,1/2)$, at least one irrational for $d\ge1$,
+and $\omega_j=K+\alpha_j$ with a sufficiently large positive integer $K$
+fixed independently of $N$. This real normal matrix is stable and has
+simple spectrum. In its complexification $B$ has a nonzero component
+at every eigenvalue, so cyclicity follows from the Vandermonde determinant.
+For proportional impulse columns with positive ratio, division by the real
+coordinate forces the two times to differ by $2\pi k$ from the first
+complex coordinate. When $d\ge1$ the irrational frequency forces $k=0$.
+
+Put $x=-A^{-1}B$. For $N\ge2d$ set
+\[
+ T=(2N+1)\pi,\qquad \rho=3-2\sqrt2,\qquad
+ y_1=x,\qquad y_0=\rho e^T x .
+\]
+These equilibria are maintained by inputs $1$ and $\rho e^T>1$, respectively.
+After weighting $\dd\nu=e^{-s}\dd\mu$, equation \eqref{reach} at $T$
+requires exactly
+\[
+ \int\dd\nu=1-\rho,\qquad
+ \int e^{i\beta s}\,\dd\nu(s)=\frac{1-\rho e^{i\beta T}}{1-i\beta}
+ \quad(\beta=1,\omega_1,\ldots,\omega_d).
+\]
+For $\beta=1$ the right side is $(1-\rho)e^{i\pi/4}$. Thus the integral
+of $1-\cos(s-\pi/4)$ vanishes, forcing all mass onto
+\[
+ s_k=\pi/4+2\pi k,\qquad 0\le k\le N .
+\]
+This also gives \eqref{support} by multiplying the integrand by $e^{-s}$.
+Writing $w_k=\nu(\{s_k\})/(1-\rho)$, we obtain exactly the polytope
+\begin{equation}\label{poly}
+ w_k\ge0,\qquad \sum_k w_k=1,\qquad
+ \sum_k w_k z_j^k=b_j\quad(1\le j\le d),
+\end{equation}
+where
+\[
+ z_j=e^{2\pi i\alpha_j},\qquad
+ b_j=\frac{(1-\rho e^{i\omega_jT})e^{-i\omega_j\pi/4}}
+              {(1-\rho)(1-i\omega_j)},\qquad |b_j|\le\sqrt2/K.
+\]
+The mass of $\mu$ at $s_k$ is $(1-\rho)e^{s_k}w_k$. For $d=0$ the whole
+simplex is available.
+
+To obtain positive weights uniformly in $N$ when $d>0$, consider
+\[
+ P(X)=\prod_{j=1}^d\frac{1-2\Re(z_j)X+X^2}{2-2\Re(z_j)},\qquad
+ H(X)=\frac{P(X)}2\left(1+\frac{\sum_{k=0}^{N-2d}X^k}{N-2d+1}\right).
+\]
+Each factor represents a positive translation average on the site indices.
+Their product kills the prescribed modes. All coefficients of $P$ are
+strictly positive since $\Re z_j<0$. The coefficients of $H$ are positive
+through degree $N$ and each through degree $2d$ is bounded below by half
+the corresponding coefficient of $P$.
+
+Interpolate a polynomial $Q$ of degree at most $2d$ taking value zero at
+$1$ and values $b_j,\overline{b_j}$ at $z_j,\overline{z_j}$, respectively.
+All nodes are distinct. By conjugation $Q$ is real, and the fixed inverse
+Vandermonde matrix bounds every coefficient by $C(\alpha)/K$. Thus for
+large enough $K$ the coefficients of $H+Q$ give a strictly positive solution
+of \eqref{poly} for every $N\ge2d$. The same interpolation on the first
+$2d+1$ coordinates proves real rank $2d+1$ of the equality constraints.
+Strict feasibility gives affine dimension $N-2d$ and identifies the
+relative interior with the positive solutions. Section~2 gives both
+infima and excludes bounded densities at $T$, proving Theorem~\ref{steady}.
+
+For an explicit five-dimensional example take $z_1=(-3+4i)/5$,
+$\alpha_1=\arg(z_1)/(2\pi)$ and $K=100$. The angle ratio is irrational,
+since a root of unity would make $2\Re z_1=-6/5$ an algebraic integer.
+Here $P=(5+6X+5X^2)/16$. With $r=b_1/(z_1-1)$ and $Q=\sum q_jX^j$,
+\[
+ q_2=\Im r/\Im z_1,\qquad q_1=\Re r-(1+\Re z_1)q_2,\qquad
+ q_0=-q_1-q_2.
+\]
+Since $|r|\le\sqrt2/(100|z_1-1|)$, each $|q_j|<1/20<5/32$.
+
+\subsection*{Support versus the full zero set}
+For $d=0$ and $N=1$ either site alone works. The columns at the two
+sites are positively proportional. Every adjoint observation vanishing
+at one therefore vanishes at both, since in reverse time it has the
+form $p\gamma(s)$. Thus the equality of the full zero set with the
+positive support of an individual minimizer in the author version of
+\cite[Corollary 5.2.2]{LTZ} must in general be weakened to containment.
+The common containment in Section~2 suffices for finiteness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{LTZ} J. Loh\'eac, E. Tr\'elat and E. Zuazua,
+\emph{Nonnegative control of finite-dimensional linear systems},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{38} (2021), 301--346.
+\href{https://doi.org/10.1016/j.anihpc.2020.07.004}{doi:10.1016/j.anihpc.2020.07.004}.
+\href{https://cmc.deusto.eus/wp-content/uploads/2019/10/DiscHeat.pdf}{Author manuscript},
+pp.~3--4, 21 and 33--35.
+\bibitem{NS} D. Novikov and B. Shapiro, \emph{On global non-oscillation of linear
+ordinary differential equations with polynomial coefficients},
+\href{https://arxiv.org/abs/1503.04026}{arXiv:1503.04026}.
+\bibitem{NY} D. Novikov and S. Yakovenko, \emph{Rolle models in the real and
+complex world}, \href{https://arxiv.org/abs/2302.03513}{arXiv:2302.03513}.
+\bibitem{OAI} OpenAI, \emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026.
+\bibitem{V} M. Voorhoeve, \emph{On the oscillation of exponential polynomials},
+Math. Z. \textbf{151} (1976), 277--294.
+\href{https://doi.org/10.1007/BF01214940}{doi:10.1007/BF01214940}.
+\bibitem{Zeng} S.-S. Zeng, \emph{Ensemble Observability of Dynamical Systems},
+Ph.D. thesis, Universit\"at Stuttgart, 2016,
+\href{https://www.ist.uni-stuttgart.de/de/forschung/pdfs./thesis_shenzeng.pdf}{pp.~78--79}.
+\end{thebibliography}
+\end{document}

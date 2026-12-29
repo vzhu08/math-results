@@ -1,0 +1,492 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6 in,textheight=8.96 in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[The cost of positive interpolation across gaps]{The sharp exponential cost of positive\\
+Hermite interpolation across gaps}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in
+Codex, identified the problem, developed the proof and prepared the
+manuscript. Separate AI sessions checked the argument and its scope.}
+\date{December 28, 2026}
+
+\begin{abstract}
+We determine the leading exponential cost of positive Fourier interpolation on closed sets containing intervals of
+each length within a prescribed distance of the origin. We express the sharp constant as an attained maximum over
+real exponential polynomials with a bounded number of frequencies, counted with multiplicity. In the first
+nontrivial range of the density parameter we evaluate the maximum explicitly. The cost has jumps as the permitted
+distance increases. A single multiple pair can be strictly cheaper than a system of simple frequencies. The proof
+separates the nodes tending to zero and places positive corrections inside the available intervals. A compactness
+argument for divided differences gives uniform control even when the remaining rescaled frequencies collide or
+escape to infinity.
+\end{abstract}
+\maketitle
+\section{The interpolation problem}
+
+How far must a nonnegative function reach to interpolate a negative Fourier value near zero? For one frequency
+$\delta>0$, negativity of the cosine integral requires mass at distance at least $\pi/(2\delta)$. Exponential decay
+makes this expensive. Gaps in the allowed support can increase the cost further.
+
+Fix $0<a<B$, $C\ge1$ and $D>0$. We use the conventions of \cite[Definitions 6.1--6.3]{OAI}. For a nonempty finite
+set of labels $J$, a real smooth function $f$ on $\R\times J$ has decay $a$ if
+\[
+ \norm f_{a,j}=\max_{h\in J,\ 0\le l\le j}
+ \sup_{x\in\R}e^{a|x|}|\partial_x^l f(x,h)|<\infty
+ \qquad (j=0,1,\ldots).
+\]
+Write $\widehat f(z,h)=\int_{\R} e^{zx}f(x,h)\,\dd x$ in $|\Re z|<a$. Let $\Gamma\subset\R$ be symmetric with
+positive multiplicities $m_\gamma=m_{-\gamma}$ satisfying
+\begin{equation}\label{density}
+ \sum_{\gamma\in\Gamma\cap[u,u+1]}m_\gamma\le D\log(2+|u|)
+ \quad (u\in\R),\qquad |\gamma|\ge\delta\quad(\gamma\ne0).
+\end{equation}
+A closed set $E\subset\R$ has \emph{room} with constant $C$ if
+\begin{equation}\label{room}
+ \text{for every }L\ge1\text{ there is } |u|\le CL
+ \text{ with } [u-L/2,u+L/2]\subset E .
+\end{equation}
+
+Let $\delta>0$. We seek a smooth $P\ge0$ of decay $B$ supported on $E\times J$ such that for each
+$\gamma\in\Gamma$, $0\le l<m_\gamma$ and $h\in J$,
+\begin{equation}\label{jets}
+ \partial_z^l(\widehat P-\widehat f)(i\gamma,h)=
+ \begin{cases}0&\gamma\ne0,\\ c_l&\gamma=0,\end{cases}
+\end{equation}
+where the $c_l$ are real and independent of $h$. Define
+\[
+ K_{j,k}(\delta)=
+ \sup_{E,\Gamma,m,J,f\ne0}\ \inf_P
+ \frac{\norm P_{B,j}}{\norm f_{a,j+k}} .
+\]
+Here $f$ has decay $a$ and all data satisfy the conditions above. One gets the same supremum by centering
+\eqref{room} and the output norm at $T\in\R$ and multiplying the denominator by $e^{a|T|}$. Indeed $f(T+\cdot,h)$
+has norm at most $e^{a|T|}\norm f_{a,j+k}$. Translating back multiplies the transform difference by $e^{Tz}$,
+preserving \eqref{jets}. The reverse inequality uses $T=0$.
+
+Theorem 6.4 and Remark 6.12 of \cite{OAI} give an upper bound exponential in $1/\delta$ and an example requiring
+that scale. Chen \cite[Theorem 1.1]{Chen} determines the sharp order for the line and for either half-line. Put
+\[ M=\left\lfloor\frac{D\log 2}{2}\right\rfloor,\qquad b=C-\tfrac12 . \]
+The leading coefficients in $\delta\log K_{j,k}$ for those three fixed supports are $BM\pi/2$ for the line and
+$BM\pi$ for either half-line. In each case a single multiple pair gives the sharp exponent when $M\ge1$. The last
+paragraph of \cite[\S5]{Chen} leaves open the uniform exponent for general sets satisfying \eqref{room}. We answer
+that question by a finite-dimensional extremum.
+
+For $M\ge1$ let $\cQ_M$ consist of the nonzero functions
+\begin{equation}\label{polys}
+ Q(t)=\Re\sum_{\nu} p_\nu(t)e^{i\rho_\nu t},
+ \qquad \rho_\nu\ge1,\qquad \sum_\nu (1+\deg p_\nu)\le M,
+\end{equation}
+with distinct real frequencies and nonzero complex polynomials. Put $E(Q,r)=\{t:Q(t)\ge0\}\cup\{t:|t|\ge r\}$.
+Define $R_M(C)$ as the supremum of $r>0$ for which some $Q\in\cQ_M$ makes $E(Q,r)$ satisfy \eqref{room} for
+\emph{every} $L>0$. Set $R_0(C)=0$.
+
+For a given $Q$ and $r$ one can check this last condition with finitely many intervals. Analyticity gives finitely
+many zeros on $[-r,r]$. A component of $E(Q,r)$ of length $l$ and distance $d$ from zero serves exactly the
+positive lengths in $[d/b,l]$, allowing $l=\infty$. Indeed an interval in a component on one side can start at the
+point nearest zero. In a component containing zero one can use any length that fits and arrange that the interval
+contains zero. The resulting list must cover $(0,\infty)$.
+\begin{theorem}\label{main}
+For $M\ge1$ the supremum defining $R_M(C)$ is attained. There is $k_0=k_0(a,B,C,D)$ such that for every fixed $k\ge
+k_0$ and $j\ge0$,
+\[ \lim_{\delta\downarrow0}\delta\log K_{j,k}(\delta)= B R_M(C). \]
+For each $R>R_M(C)$ and all sufficiently small $\delta$ one may choose a single $P$ satisfying
+\[
+ \norm P_{B,j}\le A_{R,j}\exp(BR/\delta)\norm f_{a,j+k_0}
+ \qquad(j\ge0).
+\]
+The lower bound for the limit inferior holds for every fixed $k\ge0$.
+\end{theorem}
+\begin{theorem}\label{values}
+Write $A=\{0\}\cup\bigcup_{k\ge1}[2k-1,2k]$. Then
+\[ R_1(C)=\pi\big(1+\max(A\cap[0,b])\big). \]
+For each $M\ge2$,
+\[ \pi\max\{M,bM+1\}\le R_M(C)<\pi(C+1/2)M. \]
+For $M\ge2$ and $b\ge1$, restricting \eqref{polys} to one positive frequency gives the exact maximum $\pi(bM+1)$.
+At $C=5/2$ simple frequencies already give
+\begin{equation}\label{mixed}
+ R_M(5/2)\ge \pi\,\frac{3M(2M+2)}{3M+1}>\pi(2M+1)
+ \qquad (M\ge2).
+\end{equation}
+\end{theorem}
+
+For example $R_1(C)=\pi$ for $1\le C<3/2$, but $R_1(3/2)=2\pi$. At this jump one can take $Q(t)=-\sin t$ and use
+the support $[-\pi,0]\cup[\pi,\infty)$ in the rescaled variable. Room at every length is compatible with omitting
+an entire negative arc.
+\section{Sign intervals and the lower bound}
+
+The symmetric translations in \cite[Lemma 6.7]{OAI} give a useful bound on any interval where $Q$ has one sign. Let
+\[ S=\sum_\nu (1+\deg p_\nu)\pi/\rho_\nu\le M\pi . \]
+For each $\nu$, average translates by $\pm\pi/(2\rho_\nu)$, repeating this operation $1+\deg p_\nu$ times. The
+operators commute. On the corresponding summand in \eqref{polys} each averaging replaces the polynomial by a
+constant times a difference, lowering its degree. Hence the final average vanishes identically. Its shifts are in
+$[-S/2,S/2]$, with positive mass at $S/2$. If $Q$ were nonnegative on an interval longer than $S$, the translate by
+$S/2$ would vanish on an open subinterval, an impossibility. In particular
+\begin{equation}\label{basic}
+ r\le(C+1/2)S
+\end{equation}
+for every witness, since otherwise \eqref{room} at a length just above $S$ would require such an interval in
+$(-r,r)$.
+
+For $M\ge1$ the function
+\begin{equation}\label{model}
+ q(t)=\sin t\prod_{h=1}^{M-1}(h\pi-t)
+\end{equation}
+is nonnegative on $[0,M\pi]$, so $R_M(C)\ge M\pi$ by using $[0,\infty)$. This is the one-sided test of
+\cite[\S4]{Chen}.
+
+Given any witness $Q,r$, take $E=\delta^{-1} E(Q,r)$, one label and nodes $\pm\delta\rho_\nu$ of multiplicities
+$1+\deg p_\nu$. The total count is at most $2M\le D\log 2$, so \eqref{density} holds. If $Q$ first has a nonzero
+derivative at zero in order $p$, choose a fixed nonzero smooth bump $f$ in $(1,2)$ of sign opposite to that
+derivative. For small $\delta$ and some $c>0$, \eqref{jets} implies
+\[
+ \int_\R Q(\delta x)P(x)\,\dd x
+ =\int_\R Q(\delta x)f(x)\,\dd x\le-c\delta^p.
+\]
+The negative part on the left can occur only when $|x|\ge r/\delta$. Writing $|x|=r/\delta+u$ and using polynomial
+growth gives
+\[
+ c\delta^p\le \norm P_{B,0}\int_{|x|\ge r/\delta}
+ |Q(\delta x)|e^{-B|x|}\,\dd x
+ \lesssim_{Q,r,B}\norm P_{B,0}e^{-Br/\delta}.
+\]
+All input norms are fixed. Taking the supremum of the radii gives the lower bound. If $M=0$ use a fixed simple pair
+sufficiently far from zero for \eqref{density} and a bump with nonzero transform there. The bound $|\widehat
+P(i\gamma)|\le 2\norm P_{B,0}/B$ suffices.
+\section{A compactness principle for the small frequencies}
+
+Consider nondecreasing lists $\rho_{1,n},\ldots,\rho_{m,n}$ in $[1,\infty)$, $1\le m\le M$, with repetitions. After
+passage to a subsequence each adjacent difference and the smallest frequency have limits in $[0,\infty]$. Split at
+differences tending to infinity. In a resulting group $g$ write the entries as $\lambda_{g,n}+\beta_{h,n}$, where
+the base $\lambda_{g,n}$ is the first entry and each offset has a finite limit. We suppress the group index on the
+offsets.
+
+For the first $h+1$ entries of this group take the divided difference of $\rho\mapsto e^{i\rho t}$, allowing
+repetitions. It is
+\begin{equation}\label{envelope}
+ e^{i\lambda_{g,n}t}(it)^h
+ \int_{\Delta_h} \exp\!\left(it\sum_{l=0}^h s_l\beta_{l,n}\right)\dd s ,
+\end{equation}
+where $s_l\ge0$, $\sum s_l=1$, and $\dd s=\dd s_1\cdots\dd s_h$ has mass $1/h!$, also for $h=0$. To verify the
+formula, expand the exponential. The simplex integral of $s_0^{k_0}\cdots s_h^{k_h}$ is $\prod k_l!/(h+\sum k_l)!$
+by successive integration. The divided difference of the monomial $x^j$ is the sum of all monomials of degree $j-h$
+in the entries, zero for $j<h$, by the difference recursion. This gives \eqref{envelope}, with equal entries
+obtained by continuity.
+
+Take real and imaginary parts of all these functions as coordinates of a vector $V_n(t)\in\R^{2m}$. They form a
+basis for the real space in \eqref{polys} with this list of frequencies and multiplicities. Indeed within each
+group the complex functions belong to the corresponding span by confluent interpolation and have distinct orders at
+zero. For different groups and their conjugates one uses independence of exponential polynomials at distinct
+frequencies. This follows by applying the constant-coefficient differential operators killing all but one
+frequency, which are invertible on the remaining polynomial factor. The envelopes multiplying $e^{i\lambda_{g,n}t}$
+in \eqref{envelope} converge locally uniformly with their derivatives to the corresponding basis for the limiting
+offsets. Also, uniformly in $n$,
+\begin{equation}\label{der}
+ |V_n(t)|+\frac{|V_n'(t)|}{1+\rho_{m,n}}\lesssim_M(1+|t|)^M .
+\end{equation}
+\begin{lemma}\label{weak}
+Let $U$ be nonempty and open in $\R$. Suppose $v_n\in\R^{2m}$ have unit length and $Q_n=v_n\cdot V_n$ satisfy
+$\liminf_n\inf_I Q_n\ge0$ on every compact interval $I\subset U$. After passage to a subsequence, the group with
+bounded base exists and gives a nonzero limit $Q\in\cQ_M$ nonnegative on $U$.
+\end{lemma}
+\begin{proof}
+Take $v_n$ converging. The group with bounded base, if present, gives a locally uniform limit $Q$. Otherwise put
+$Q=0$. Each other group contributes $\Re(e^{i\lambda_{g,n}t}F_{g,n}(t))$ with $F_{g,n}$ converging locally
+uniformly to $F_g$. For any such $I$,
+\[
+ \int_I Q_n\longrightarrow\int_I Q,\qquad
+ \int_I Q_n^2\longrightarrow\int_I Q^2+
+ \tfrac12\sum_{g:\lambda_{g,n}\to\infty}\int_I |F_g|^2.
+\]
+Indeed all other oscillatory terms vanish by the Riemann--Lebesgue lemma, since distinct bases separate. Thus
+$Q\ge0$ on $U$. Were $Q=0$, the lower bound on $Q_n$ would give $\int_I|Q_n|\to0$, and local boundedness would
+imply $\int_I Q_n^2\to0$. All $F_g$ would vanish identically by analyticity. Independence of the limiting bases
+would then make the limit of $v_n$ zero, a contradiction.
+\end{proof}
+\subsection*{Attainment}
+Choose witnesses $Q_n,r_n$ with $r_n\to R_M(C)>0$. Pass to the subsequence above with fixed list size and normalize
+the coefficient vectors in $V_n$ by positive scaling. For every positive rational $L$ choose a room interval of
+length $L$ in $E(Q_n,r_n)$. Extract diagonally so that all centers converge and denote the limiting intervals by
+$I_L$. Let
+\[ U=(-R_M(C),R_M(C))\cap\bigcup_{L\in\mathbb Q_{>0}}\operatorname{int} I_L. \]
+This is nonempty by taking small $L$. Any compact interval in $U$ is eventually covered by the chosen intervals
+inside $(-r_n,r_n)$, using a finite cover by interiors with a positive margin. Lemma~\ref{weak} gives a nonzero
+$Q\in\cQ_M$ nonnegative on $U$. Each $I_L$ is therefore in $E(Q,R_M(C))$ by closedness. Approximate an arbitrary
+positive length by rational ones and pass to a convergent subsequence of centers. This proves attainment.
+\subsection*{The interior of the moment range}
+Let $\delta_n\downarrow0$ and let $E_n$ satisfy \eqref{room}. For any lists as above and any $R>R_M(C)$, form $I_L$
+by the same procedure in $\delta_n E_n$. Each rational $L>0$ is available for all large $n$. Replace $R_M(C)$ by
+$R$ in the definition of $U$.
+\begin{lemma}\label{ball}
+On the extracted subsequence there is a finite union $W$ of closed intervals in $U$ and numbers $\eps,\sigma>0$
+such that for all large $n$
+\[
+ W+[-\sigma,\sigma]\subset\delta_n E_n,\qquad
+ \conv V_n(W)\supset\{v\in\R^{2m}: |v|\le\eps\}.
+\]
+\end{lemma}
+\begin{proof}
+Exhaust $U$ by increasing finite unions of compact subintervals with interiors covering $U$. The first inclusion
+holds for each such union with some $\sigma>0$ by the finite cover argument. If none has the second property,
+separation of a point of norm at most $1/j$ from the compact convex hull for the $j$th union gives, along an
+increasing subsequence of indices $n_j$, unit vectors $v_{n_j}$ with $v_{n_j}\cdot V_{n_j}\ge-1/j$ throughout that
+union. Lemma~\ref{weak} supplies a nonzero $Q$ nonnegative on $U$. As in the attainment argument this makes $R$
+admissible, contradicting $R>R_M(C)$.
+\end{proof}
+\section{Interpolation away from zero}
+
+We use the following two forms of the construction in \cite[\S\S6.3--6.5]{OAI}. The first also follows by the
+modulation argument of \cite[Lemma 2.1]{Chen}. We give the details to make the dependence on the derivative loss
+explicit.
+\begin{lemma}\label{fixed}
+On a set with room constant $C'$, for frequencies satisfying the count in \eqref{density}, there exists a real
+signed interpolant matching \emph{all} jets exactly, including at zero. Its norms satisfy
+\begin{equation}\label{fixednorm}
+ \norm P_{B,j}\le A_j\norm f_{a,j+k'}\qquad (j\ge0),
+\end{equation}
+where $k'$ depends only on $a,B,C',D$ and $A_j$ only on these parameters and $j$. If all the nodes satisfy
+$|\gamma|\ge\eta>0$, one can require $P\ge0$ with the constants $A_j$ now also depending on $\eta$.
+\end{lemma}
+\begin{proof}
+Put $\beta=B+4+8aC'$. For the positive case alone we first construct $w\ge e^{-\beta|x|}$ of decay $\beta$ with all
+prescribed jets zero. Let $X$ be the sum of independent symmetric shifts $\pm\pi/(2\gamma)$ for $\gamma>0$,
+repeated according to multiplicity. The variances sum to a bounded number in terms of $D,\eta$, so the sum exists
+in $L^2$. For real $s$ the finite products of hyperbolic cosines are bounded by $\exp(s^2\operatorname{Var}(X)/2)$.
+Fatou's lemma along an almost surely converging subsequence gives the same moment bound for $X$. Take $w(x)$ to be
+a constant times $\mathbb E\exp(-\beta\sqrt{1+(x-X)^2})$. Differentiation and the moment bounds give uniform decay
+estimates, and $\mathbb E e^{-\beta(1+|X|)}$ is bounded below by Jensen's inequality. Thus a fixed constant
+suffices. Each group of shifts contributes the factor $\cosh(\pi z/(2\gamma))^{m_\gamma}$ to the transform.
+
+Use the product
+\[
+ U(z)=\prod_{\gamma\in\Gamma}
+ \left(\frac{z-i\gamma}{z-i\gamma+4(\beta+1)}\right)^{m_\gamma}.
+\]
+On $|\Re z|\le\beta+1$ each factor has modulus at most one. Pairing opposite nodes gives locally uniform
+convergence, since each pair before multiplicity differs from one by $O(|\gamma|^{-2})$ on compact sets. The zeros
+have the specified orders. The derivative is bounded on $|\Re z|\le\beta$ by Cauchy's estimate.
+
+Write $r_n=2+|n|$ for $n\in\Z$. Choose heights $h_n\in[n,n+1/2]$ so that on the rectangle boundary $C_n$ with
+vertical sides $\Re z=\pm a/2$ and heights $h_n,h_{n+1}$ one has $|U|^{-1}\lesssim r_n^d$ for a fixed $d$. Indeed,
+for $z=x+iy$ the contribution of one factor to $\log(1/|U|)$ at distance $|y-\gamma|>1$ is
+$O((1+|y-\gamma|^2)^{-1})$. The sum there is $O(\log r_n)$ by \eqref{density}. Nearby factors are bounded
+individually in this logarithmic estimate on the vertical sides. For $y\in[n,n+1/2]$ the $O(\log r_n)$ nearby terms
+each admit the bound $O(1)+\log^+(1/|y-\gamma|)$ uniformly in $x$. Averaging over $y$ gives the required horizontal
+segment.
+
+For a center $u_n$ to be chosen, form, label by label,
+\[
+ V_n^*(z)=\frac{1}{2\pi i}\int_{C_n}
+ e^{-wu_n}\widehat f(w)\,\frac{U(w)-U(z)}{w-z}
+ \frac{e^{(w-z)^2}}{U(w)}\,\dd w .
+\]
+Here the contour is positively oriented. The quotient has a removable singularity. Near each node, splitting the
+numerator and applying Cauchy's formula shows that $e^{zu_n}V_n^*(z)$ matches the required jets inside the contour
+and vanishes to the required orders at all other nodes. Set $M_n=\max_{h\in J,w\in C_n}|\widehat f(w,h)|$.
+Integration by parts gives $M_n\lesssim_l r_n^{-l}\norm f_{a,l}$ for all $l\ge0$. The derivative bound for $U$
+controls the divided difference, so in $|\Re z|\le\beta$ we have
+\[ |V_n^*(z)|\lesssim e^{a|u_n|}r_n^d M_n e^{-(\Im z-n)^2/2}. \]
+Invert $e^{zu_n}V_n^*(z)$ on the imaginary axis and shift to $\Re z=\beta$ for $x\ge u_n$, $-\beta$ otherwise. The
+Gaussian justifies these shifts, Fourier inversion and differentiation. The resulting $v_n$ satisfies
+\[
+ |\partial_x^j v_n(x,h)|\lesssim_j
+ e^{a|u_n|}r_n^{d+j}M_n e^{-\beta|x-u_n|}.
+\]
+Take $p_n=\Re v_n$ in the signed case. In the positive case add a sufficiently large constant times
+$e^{a|u_n|}r_n^d M_n w(x-u_n)$ to $\Re v_n$. In both cases the same estimates hold with adjusted constants.
+
+Choose room intervals of lengths $L_n=A+(d+5)\log r_n$, $A\ge1$, centered at $|u_n|\le C'L_n$. Let $\chi_n$ be
+smooth cutoffs between zero and one supported in them, equal to one on their middle halves with derivatives bounded
+uniformly. Put $P_1=\sum_n\chi_n p_n$, $f_1=\sum_n(1-\chi_n)p_n$. Then
+\begin{align*}
+ \norm{P_1}_{B,j}
+ &\lesssim_j \sum_n e^{(a+B)C'L_n}r_n^{d+j}M_n
+ \lesssim_j e^{(a+B)C'A}\norm f_{a,j+k'},\\
+ \norm{f_1}_{a,j}
+ &\lesssim_j \sum_n e^{-L_n}r_n^{d+j}M_n
+ \lesssim_j e^{-A}\norm f_{a,\max(0,j-1)},
+\end{align*}
+where $k'=\lceil d+2+(a+B)C'(d+5)\rceil$. For the second estimate use $|x-u_n|\ge L_n/4$ on the discarded part,
+hence $e^{a|x|+a|u_n|-\beta|x-u_n|}\le e^{-L_n}$. These estimates give absolute convergence, also for the uncut
+sums in the first line. Thus $P_1+f_1$ matches all jets. Indeed $\sum_n v_n$ does so, taking real parts preserves
+the jets by symmetry, and every added term has vanishing jets.
+
+Fix $A$ large enough that the second estimate contracts the zeroth norm by $1/2$. Iterate on $f_1$ and the
+successive remainders, starting with $f_0=f$. Induction on $j$ gives $\sum_{l\ge0}\norm{f_l}_{a,j}\lesssim_j\norm
+f_{a,j}$. The retained sum satisfies \eqref{fixednorm} and the jets telescope since each jet is continuous in
+$\norm{\cdot}_{a,0}$. The choice of $A$ can depend on $\eta$ in the positive case. The loss $k'$ was fixed before
+that choice.
+\end{proof}
+\section{Positive corrections on the prescribed set}
+
+For $s>0$ write $E^{-s}=\{x:[x-s,x+s]\subset E\}$. This is closed and has room constant $(1+2s)C$, by using
+intervals of length $L+2s$. Lemma~\ref{fixed} gives a signed solution $S$ on $E^{-1}$ with
+\[ \norm S_{B,j}\lesssim_j \norm f_{a,j+k_0} \]
+and all jets correct. It suffices to find a nonnegative $H$ on $\R$ of decay $B$, supported in $E$, satisfying
+\begin{equation}\label{major}
+ H(x)\ge e^{-B|x|}\quad(x\in E^{-1}),\qquad
+ \partial_z^l\widehat H(i\gamma)=0\quad(\gamma\ne0,\ l<m_\gamma)
+\end{equation}
+at the prescribed nodes, with $\norm H_{B,j}\lesssim_{R,j}e^{BR/\delta}$ for any fixed $R>R_M(C)$. Indeed
+$P(x,h)=S(x,h)+\norm S_{B,0}H(x)$ then has all the required properties, including a common change in each jet at
+zero.
+\subsection*{Splitting the frequencies}
+Consider any sequence of data with $\delta_n\downarrow0$. We construct $H$ along a subsequence and then justify
+uniformity. Choose $0<\eta_0<1/2$ so that $D\log(2+\eta_0)<2(M+1)$. Counting both signs in $[-\eta_0,1-\eta_0]$
+bounds the number of positive nodes at most $\eta_0$, with multiplicity, by $M$. Pass to a subsequence with that
+number fixed and the ordered entries converging. The low nodes are the positive entries tending to zero and their
+negatives. The high nodes are all remaining \emph{nonzero} nodes. Their distances to zero have a common positive
+lower bound on this subsequence.
+
+Let $\psi\ge0$ be smooth of integral one supported in $(-1/2,1/2)$. For $E=E_n$ the function
+\[ w(x)=e^{B-B\sqrt{1+x^2}}\big(\mathbf1_{E^{-1/2}}*\psi\big)(x) \]
+is supported in $E$, has uniformly bounded decay-$B$ norms and dominates $e^{-B|x|}$ on $E^{-1}$. Apply the
+positive case of Lemma~\ref{fixed} to $-w$ at the high nodes on $E$ and add its output to $w$. Denote the result by
+$H_0$. It retains the support, norm and majorization bounds and annihilates all high jets. When the high set is
+empty take $H_0=w$. If there are no low nodes we are done on this subsequence.
+\subsection*{Localizing within the available intervals}
+Use the lists of positive low frequencies divided by $\delta_n$ in Lemma~\ref{ball}. A real function of decay $B$
+annihilates the low jets exactly when its vector of integrals against $V_n(\delta_n x)$ vanishes. For $t\in W$ put
+$y=t/\delta_n$. The shifted set $E_n-y$ contains $[-\sigma/\delta_n,\sigma/\delta_n]$ and has room at zero with
+constant $C+R/(2\sigma)$. Indeed one uses the central interval for lengths $L\le2\sigma/\delta_n$. For longer
+intervals translating the original center costs at most $R/\delta_n\le RL/(2\sigma)$.
+
+Take a nonnegative smooth bump of integral one supported in $(-1,1)$, now inside $E_n-y$ for all large $n$. As for
+$H_0$, add a nonnegative interpolant of its negative at all high nodes, this time in $E_n-y$. Divide by the total
+mass, which is at least one. We obtain a probability density $h_t$ with uniformly bounded decay-$B$ norms,
+including all derivatives. Translating back gives $H_t(x)=h_t(x-y)$ supported in $E_n$, still annihilating all high
+jets, with
+\[ \norm{H_t}_{B,j}\lesssim_j e^{BR/\delta_n}. \]
+Here constants can depend on the subsequence, uniformly in $n,t$. Moreover, by \eqref{der},
+\begin{equation}\label{approx}
+ \int_{\R} V_n(\delta_n x)H_t(x)\,\dd x
+ =V_n(t)+O(\delta_n+\max_{\text{low}}|\gamma|)
+ =V_n(t)+o(1).
+\end{equation}
+Indeed $V_n(t+\delta_n u)-V_n(t)$ is bounded in norm by a constant times
+$(\delta_n+\max_{\text{low}}|\gamma|)|u|(1+|u|)^M$. The exponential bounds on $h_t$ make the error uniform.
+
+By Lemma~\ref{ball} the convex hull of a finite selection of the $V_n(t)$ contains the ball of radius $3\eps/4$
+about zero. For example, use a finite $\eps/4$-net of their compact range and compare support functions. For large
+$n$ the same hull formed with \eqref{approx} contains the ball of radius $\eps/2$. The moment vector of $H_0$ is
+bounded by \eqref{der} and exponential decay. Hence a finite nonnegative combination of the $H_t$ with bounded sum
+of coefficients cancels this vector. Adding it to $H_0$ gives \eqref{major} with all required estimates.
+\subsection*{Uniformity}
+For each integer $p\ge C$ let $A_j(p)$ bound the centered norms of $H_0$ and $h_t$ given by Lemma~\ref{fixed} for
+high-node floor $1/p$ and room constant $p$, using the uniform smooth bounds on $w$ and on the fixed bump. Take
+finite maxima to make $A_j(p)$ nondecreasing in $p$. Along the extracted subsequence first fix $p$ covering the
+high-node floor and the room constants. Choose all interpolants with these estimates. Then enlarge $p$ if needed to
+cover the sum of coefficients, keeping the functions just chosen. Thus for all sufficiently large $n$ on this
+subsequence one has a single $H$ with
+\[ \norm H_{B,j}\le (1+p)A_j(p)e^{BR/\delta_n}\qquad(j\ge0). \]
+If no $p$ worked uniformly for all sufficiently small $\delta$, one could choose data with $\delta_n\downarrow0$
+failing the displayed estimate for $p=n$. The subsequence construction and monotonicity contradict this. Only the
+signed solution used the original input $f$, so the loss $k_0$ is independent of $R$. This completes the proof of
+Theorem~\ref{main}.
+\section{Evaluation of the sign radius}
+\begin{proof}[Proof of Theorem~\ref{values}]
+First suppose $M=1$. Replacing $Q(t)$ by $Q(t/\rho)$ for its frequency $\rho\ge1$ multiplies the admissible radius
+by $\rho$. Hence it suffices to use frequency one. The small lengths imply $Q(0)\ge0$. Up to a positive factor
+$Q(t)=\sin(t+\alpha)$ with $0\le\alpha\le\pi$.
+
+Write $z=\max(A\cap[0,b])$. Suppose $r>\pi(1+z)$. Then $r>\pi$ and $r>b\pi$. For lengths $L\downarrow\pi$ from
+above, the room intervals must leave $(-r,r)$. Reflect on a subsequence if needed so they leave on the right,
+renaming $\alpha$ accordingly. Their left endpoints are at most $bL<r$ for large indices and must be positive since
+$r>\pi$. The part up to $r$ lies in a single nonnegative arc $[s,s+\pi]$ with $s\ge r-\pi>0$. Passing to a
+subsequence fixes the arc and gives $s\le b\pi$. But $s=2k\pi-\alpha$ for an integer $k\ge1$, so $s/\pi\in A$. This
+contradicts $r>\pi(1+z)$.
+
+If $z=0$ the lower bound was already proved. Otherwise choose $\alpha$ so that $s=\pi z=2k\pi-\alpha$. At radius
+$s+\pi$ the set $E(Q,s+\pi)$ contains both $[-\alpha,\pi-\alpha]$ and $[s,\infty)$. Lengths through $\pi$ fit in
+the first and longer lengths in the second, since $s\le b\pi$.
+
+Now let $M\ge2$. Translate \eqref{model} to $q(t+\alpha)$ for $0\le\alpha\le M\pi$. Besides
+$[-\alpha,M\pi-\alpha]$, its nonnegative intervals include
+\[ [(M+1+2j)\pi-\alpha,(M+2+2j)\pi-\alpha]\qquad (j\ge0). \]
+The possible left endpoints cover $[\pi,\infty)$ since $M\ge2$. Choose $s=bM\pi$ as such an endpoint. At radius
+$s+\pi$, lengths up to $M\pi$ use the first interval, and larger lengths use the ray starting at $s$. Together with
+$R_M(C)\ge M\pi$ this proves the lower bound.
+
+Equality in the bound obtained from \eqref{basic} at $r=(C+1/2)M\pi$ would require, by attainment, a witness with
+$S=M\pi$. Thus its only frequency is one with multiplicity $M$. Any nonnegative interval $[v,v+M\pi]$ forces the
+polynomial to be a positive multiple of $q(t-v)$. Indeed the symmetric average at its center forces zeros at
+$v+h\pi$ for $h=0,\ldots,M$. In the representation with $\cos(t-v)$ and $\sin(t-v)$ the first coefficient
+polynomial therefore vanishes identically. The second vanishes at the $M-1$ interior points, by nonnegativity
+across the sign changes of the sine. This proves the assertion. In particular there is just one nonnegative
+interval of length $M\pi$ and all other nonnegative components of the polynomial have length at most $\pi$.
+
+For lengths increasing to $M\pi$ from below the room intervals lie in $(-r,r)$, giving such a maximal interval in
+the limit. For lengths decreasing to $M\pi$ from above they must leave $(-r,r)$. Reflecting as before, their left
+endpoints are at most $bL$ and at least $r-M\pi=bM\pi$. Thus the unique maximal interval starts at $bM\pi$. But a
+length $L$ just below $M\pi$ cannot use this interval since $bL<bM\pi$, and all other components are too short.
+This proves strictness.
+
+\smallskip
+\noindent\textit{One positive frequency.}
+Let $Q(t)=\Re(p(t)e^{i\rho t})$ with $\rho\ge1$, $\deg p\le M-1$. If $Q$ is nonnegative on two disjoint closed
+intervals, the sum of their lengths is at most $(M+1)\pi$. To see this, split the interiors at the real roots of
+$p$. On each open piece a continuous argument of $p(t)e^{i\rho t}$ stays in an interval of length $\pi$. Thus
+$\rho$ times the length of the piece is at most $\pi$ plus the variation of the argument of $p$ there. Real factors
+contribute no variation between roots. A nonreal root $z$ costs at most $\int_{\R}|\Im z|\,|t-z|^{-2}\dd t=\pi$
+over \emph{all} pieces. Since the number of pieces is at most two plus the number of real roots, the total length
+is at most $(2+\deg p)\pi/\rho$.
+
+Take an admissible $r>M\pi$. The two rays of $E(Q,r)$ belong to distinct components at positive distance from zero.
+Otherwise $Q$ would be nonnegative on an interval of length $r$. Let $s$ be the smaller of these distances. Lengths
+$L<s/b$ must use bounded components, so at least one of the finitely many bounded components has length at least
+$s/b$. The nearer unbounded component supplies a further interval of length $r-s$ where $Q\ge0$ if $s<r$. Thus
+\[ s/b\le M\pi,\qquad s/b+r-s\le (M+1)\pi . \]
+The second bound also holds if $s=r$. When $b\ge1$ these imply $r\le (M+1)\pi+(1-1/b)s\le (bM+1)\pi$. The
+translated function \eqref{model} already attains this bound for $M\ge2$.
+
+\smallskip
+\noindent\textit{Several simple frequencies.}
+For $C=5/2$ put
+\[ N=3M+1,\qquad d=1-\frac{M-1}{N},\qquad z=M+1+\frac{t}{\pi d}. \]
+Consider the product
+\[ Q(t)=\sin(\pi z)\prod_{j=1}^{M-1}\sin\!\left(\frac{\pi(j-z)}{N}\right). \]
+Expanding gives only simple positive frequencies among $(1+(M-1-2j)/N)/d$, $0\le j\le M-1$, and their negatives.
+The least possible positive frequency is one. The product is nonzero and has period $N$ in $z$ because $N+M-1=4M$
+is even. In $z$ it is nonnegative on $[0,M]$ and $[M+1,M+2]$, by counting the negative factors. Periodicity gives
+the same sign on $[N,N+M]$. Thus in units of $\pi d$ the nonnegative set in $t$ includes
+\[ [-M-1,-1],\qquad [0,1],\qquad [2M,3M]. \]
+At radius $3M\pi d$ the third interval extends to a ray in $E(Q,3M\pi d)$. In the indicated units lengths through
+one use the middle interval, lengths from one to $M$ use the first and larger lengths use the ray, since $b=2$. The
+radius exceeds the one-frequency bound by $\pi(M-1)/(3M+1)$, proving \eqref{mixed}.
+\end{proof}
+
+For example, at $M=2$ the two positive frequencies are $1$ and $4/3$. The three intervals above give radius
+$36\pi/7$ whereas a single multiple pair gives at most $5\pi$. This comparison also holds for the leading costs
+after multiplication by $B$. Indeed, for spectra with just one positive frequency the bounded group in
+Lemma~\ref{weak} can have only that one limiting frequency. The proof of Theorem~\ref{main} therefore works with
+the restricted maximum throughout.
+
+\begin{thebibliography}{9}
+\bibitem{Chen} Chen Jingzhi,
+\emph{Sharp growth of positive Hermite interpolation constants on the line and on a half-line}, preprint, 27
+December 2026.
+\href{https://doi.org/10.5281/zenodo.25683929}{doi:10.5281/zenodo.25683929}.
+\bibitem{OAI} OpenAI,
+\emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026, \S6, pp.~22--28.
+\end{thebibliography}
+\end{document}

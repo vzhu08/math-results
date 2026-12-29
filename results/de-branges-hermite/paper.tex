@@ -1,0 +1,454 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6 in,textheight=8.95 in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hp}{\mathcal H^p}
+\newcommand{\Hone}{\mathcal H^1}
+\newcommand{\Ha}{H^1_{\rm at}(\R)}
+\newcommand{\Ht}{\mathcal H^2}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Hil}{\mathcal K}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[Hermite interpolation in de Branges spaces]{Norm convergence of Hermite interpolation\\ in de Branges spaces}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in Codex, identified
+the question, developed the proofs and wrote the manuscript. Separate AI sessions reviewed the
+arguments and their scope.}
+\date{December 28, 2026}
+\begin{abstract}
+We answer the norm convergence question of Gon\c calves and Littmann for Hermite interpolation
+with a Hermite--Biehler weight. On an infinite node set their series converges unconditionally
+for $1<p<\infty$, at every multiplicity, under a phase derivative lower bound only at the nodes.
+For a finite node set we identify the exact polynomial correction at infinity. At $p=1$ the
+original series converges in weak $L^1$, and every infinite node set admits a function for which
+all sufficiently large symmetric partial sums have infinite norm. We characterize the possible
+data by a real Hardy space condition on the simple residues. A logarithmic cutoff with one
+residue correction then gives bounded finite rank reconstruction in norm.
+\end{abstract}
+\maketitle
+
+\section{The series and the question}
+For $F$ entire write $F^*(z)=\overline{F(\bar z)}$. Let $E=A-iB$ be Hermite--Biehler, so
+$A=A^*$, $B=B^*$ and $|E^*|<|E|$ in the open upper half-plane $\HH$. Throughout,
+\[
+ L=\sup_{\HH}|E'/E|<\infty,\qquad T=\{t\in\R:B(t)=0\}.
+\]
+In particular $E$ has no real zeros. Choose a phase $\varphi$ with $e^{i\varphi(x)}E(x)>0$
+on $\R$. We have $0<\varphi'=-\Im(E'/E)\le L$ there. The strict inequality follows also by
+applying the boundary point lemma to $\log|E^*/E|$ locally. The zeros of $B$ are all real,
+simple, and separated by at least $\pi/L$, since $\varphi(t)\in\pi\mathbb Z$ at those points.
+The condition we shall use is
+\begin{equation}\label{phase}
+ \varphi'(t)\ge d>0\qquad(t\in T).
+\end{equation}
+
+Fix an integer $m\ge1$ and $1\le p<\infty$. The space $\Hp=\Hp(E^m)$ consists of entire $F$
+with $F/E^m,F^*/E^m\in H^p(\HH)$, the Hardy space defined by a uniform $L^p$ bound on
+horizontal lines. Its norm is $\norm F_{E,p}=\norm{F/E^m}_{L^p(\R)}$. Define
+\[
+ JF=\left(\frac{F^{(j)}(t)}{E(t)^m}\right)_{t\in T,\,0\le j<m}.
+\]
+An equivalent local description of the derivatives at $t$ uses the principal part
+\[
+ C_t(z)=\sum_{k=1}^m\frac{c_{tk}}{(z-t)^k}
+ \quad\text{of }\ \frac{F(z)}{B(z)^m}\quad\text{at }t.
+\]
+Write $c(F)=(c_{tk})$. For general arrays $c$ use the same formula for $C_t$ and set
+\begin{equation}\label{recovery}
+ S c(z)=\sum_{t\in T}B(z)^m C_t(z),
+\end{equation}
+with singularities removed. This is the series in \cite[(6.3), (6.5)]{GL}. Each node contributes
+one block, determined by the first $m$ Taylor coefficients at that node.
+
+Gon\c calves and Littmann ask just before \cite[Theorem~15]{GL} whether their interpolation
+series converges to $F$ in norm. Their introduction, item (5), singles out $1<p<\infty$,
+while the compact convergence statement includes $p=1$. The Hilbert space case is treated
+in \cite[Theorems~2 and~3]{GL}. For $m=2$, see also \cite[Theorem~1]{G} and the norm result
+\cite[Proposition~10]{GLmean}, which assumes global comparability of the phase derivative
+with a positive constant as in \cite[(13)]{GLmean}, together with $B^2\notin\mathcal H^p(E^2)$.
+We give an independent argument that includes the finite-dimensional case.
+
+Put $h=-A/B$. The exceptional condition is
+\begin{equation}\label{exception}
+ T\text{ is finite and }\quad a=\lim_{y\to\infty}\frac{\Im h(iy)}y>0.
+\end{equation}
+The limit exists by the Herglotz representation. The condition can occur even with $T$ nonempty.
+
+\begin{theorem}\label{interior}
+Let $1<p<\infty$. The map $J$ from $\Hp$ to $\ell^p$ is bounded.
+It is onto if and only if \eqref{phase} holds. Under \eqref{phase}, $S$ gives a bounded
+right inverse in the coordinates $c$, with unconditional convergence in $\Hp$ and locally
+uniform convergence in $\C$. If \eqref{phase} holds, then for every $F\in\Hp$,
+\[
+ F=S c(F)+B^m P ,
+\]
+where $P=0$ unless \eqref{exception} holds. In the exceptional case all polynomials $P$ of
+degree $<m-1/p$ occur and $B^m P$ gives precisely the kernel.
+The lower bound $\norm F_{E,p}\lesssim\norm{JF}_{\ell^p}$ holds exactly under
+\eqref{phase} and failure of \eqref{exception}.
+\end{theorem}
+
+In particular, on an infinite set satisfying \eqref{phase} the normalized derivatives give an
+isomorphism onto $\ell^p$. The lower bound here uses the displayed normalization of $J$.
+For the exception take $E(z)=(z+i)^2$. Then $B(z)=-2z$, $T=\{0\}$, $\varphi'(0)=2$
+and $a=1/2$. For $mp>1$, $F=B^m$ belongs to $\Hp$ and has zero data. Consequently the
+literal reconstruction in \cite[Theorems~2 and~15]{GL} needs a qualification in this case.
+In the proof of \cite[Corollary~7]{GL}, a positive lower bound for the distances of the
+zeros of $E$ to $\R$ is compatible with finiteness of their sum for a finite zero list.
+
+For the endpoint write $\Hil$ for the Hilbert transform with kernel
+$\pi^{-1}\operatorname{pv}(1/x)$. We use the real-variable Hardy space $\Ha$, allowing
+complex functions. Its norm is equivalent to $\norm g_1+\norm{\Hil g}_1$. Fix
+$0<r<\min(1/8,\pi/(8L))$ sufficiently small, let $I_t=[t-r,t+r]$, and write
+$b_I=\ind_I/|I|$. Set
+\begin{equation}\label{trace}
+ g_c=\sum_{t\in T} c_{t1} b_{I_t}.
+\end{equation}
+
+\begin{theorem}\label{endpoint}
+Assume \eqref{phase} and let $T$ be infinite.
+\begin{enumerate}
+\item For every $F\in\Hone$, \eqref{recovery} with $c=c(F)$ converges to $F$ locally
+uniformly and, after division by $E^m$, unconditionally in weak $L^1(\R)$.
+There exists $F\in\Hone$ for which all sufficiently large sums over $|t|\le R$ have infinite norm.
+\item The range of $F\mapsto c(F)$ on $\Hone$ is exactly
+\[
+ \{c\in\ell^1:g_c\in\Ha\},\qquad
+ \norm F_{E,1}\asymp \norm c_{\ell^1}+\norm{\Hil g_c}_1 .
+\]
+The inverse is $S$. Only the simple residues enter the extra condition.
+\item Fix $t_0\in T$. For $N\ge4$ write
+\[
+ w_N(x)=\min\{1,\max\{0,2-\log(1+|x-t_0|)/\log N\}\}.
+\]
+Replace $c_{tk}$ by $w_N(t)c_{tk}$ and then subtract $\sum_t w_N(t)c_{t1}$ from
+the new coefficient at $(t_0,1)$. Denote the resulting array by $c^{[N]}$.
+The finite rank maps $F\mapsto S c(F)^{[N]}$ are uniformly bounded on $\Hone$ and
+converge strongly to the identity.
+\end{enumerate}
+\end{theorem}
+
+For finite $T$ and $F\in\Hone$ the formula of Theorem~\ref{interior} holds with $p=1$,
+including the degree restriction. Individual summands need not belong to $\Hone$.
+The correction in part 3 of Theorem~\ref{endpoint} changes only the highest derivative
+at the anchor. The lattice case with $m=1$ has a classical discrete Hardy space description
+due to Eoff \cite{Eoff}, see \cite[\S1]{BP}. Bessonov \cite[Theorem~$2'$]{Bes} gives an
+atomic trace theorem for one-component inner functions. Here we test the simple residues
+of a higher order expansion using ordinary intervals in $\R$. No upper bound on the
+gaps between nodes is assumed.
+
+\section{Local estimates and necessity}
+We use standard Hardy boundary values, in particular the Poisson formula and the fact that
+the boundary norm equals the Hardy norm. For real $x$ and complex $w$,
+\begin{equation}\label{growth}
+ |A(w)|, |B(w)|, |E(w)|\le |E(x)|e^{L|w-x|}.
+\end{equation}
+Indeed integrate the logarithmic derivative in the closed upper half-plane and use reflection
+and the Hermite--Biehler inequality. At real centers $x$ the bound on $E$ also holds in
+reverse on the real axis with the negative exponent.
+
+Submean on disks and Cauchy's inequalities give, for each fixed $j\ge0$,
+\begin{equation}\label{disk}
+ \left|\frac{F^{(j)}(x)}{E(x)^m}\right|^p
+ \lesssim \int_{\substack{|z-x|<2r\\ \Im z>0}}
+ \left(\left|\frac F{E^m}(z)\right|^p+
+ \left|\frac{F^*}{E^m}(z)\right|^p\right)\dd\mathcal A(z).
+\end{equation}
+Here $\mathcal A$ is area measure. Apply the disk estimates first to $F/E(x)^m$ with
+constant denominator, use \eqref{growth} above the axis and reflect below.
+Summing over $T$ and integrating by horizontal lines proves boundedness of $J$ for all $p$
+under consideration, without \eqref{phase}. The same disk estimate for values on $|z-x|\le r$
+and the Hardy point estimate for $\Im z\ge r$ give
+\begin{equation}\label{sup}
+ \sup_{\HH} (|F/E^m|+|F^*/E^m|)\lesssim\norm F_{E,p}.
+\end{equation}
+Thus $\Hone\subset\Ht$ continuously. The estimates give local uniform convergence for Cauchy
+sequences in $\Hp$. Completeness follows by identifying the two Hardy limits with the
+quotients of the resulting entire function.
+
+Suppose there are $t_n\in T$ with $\varphi'(t_n)\to0$. For any sequence $\norm{F_n}_{E,p}\le1$,
+\begin{equation}\label{small}
+ F_n^{(j)}(t_n)/E(t_n)^m\longrightarrow0\qquad(0\le j<m).
+\end{equation}
+To prove this, pass on any subsequence to locally uniform limits $D,G$ of
+\[
+ E(t_n+z)/E(t_n),\qquad F_n(t_n+z)/E(t_n)^m.
+\]
+These families are locally bounded by \eqref{growth}, \eqref{sup} and reflection. Since
+$E(t_n)$ is real, $D(0)=1$, $|D^*|\le|D|$ on $\HH$, and $\Im D'(0)=0$.
+Hurwitz's theorem gives no zeros of $D$ in $\HH$ and the real lower bound excludes them
+on $\R$. If $|D^*/D|<1$ inside, the boundary point lemma applied near zero would give
+a nonzero normal derivative of $\log|D^*/D|$ there. Hence $D^*=D$, so $D$ has
+no zeros anywhere. Both $G/D^m$ and $G^*/D^m$ are bounded on $\HH$ and have finite
+Hardy norm by Fatou's lemma. The first is now bounded on all of $\C$ and vanishes by
+Liouville's theorem and integrability. This proves \eqref{small}.
+
+If $J$ were onto, the open mapping theorem applied to unit coordinate vectors would contradict
+\eqref{small}. If $p>1$ and $J$ were bounded below, apply it to the functions
+$B(z)^m/(z-t_n)$ normalized to norm one. They belong to $\Hp$ since $|B/E|\le1$
+on $\HH$, the singularity at $t_n$ is removable and the quotients decay at least as
+$1/|z|$ at infinity. Only the highest derivative at $t_n$ can contribute, again contradicting
+\eqref{small}. This proves both necessities concerning \eqref{phase}.
+
+Henceforth impose \eqref{phase}. At $t\in T$, $B'(t)/E(t)=\varphi'(t)$.
+By \eqref{growth} and Cauchy's estimate, after decreasing $r$ we have
+\begin{equation}\label{local}
+ \left|\frac{B(w)}{(w-t)E(t)}\right|\asymp1\qquad (|w-t|\le 4r).
+\end{equation}
+The Taylor coefficients through order $m-1$ of the displayed analytic quotient raised to
+either power $m$ or $-m$ are uniformly bounded. Multiplication by these truncated expansions
+relates $JF$ and $c(F)$ by mutually inverse, uniformly bounded matrices at each $t$.
+This holds also for formal local data. In particular a change of the simple residue alone
+changes only the derivative of order $m-1$.
+
+\section{An exact contour splitting}
+Put $U=B^m$ and $k(s)=(1-e^{-s^2})/s$, with $k(0)=0$. On the positively oriented circle
+$\Gamma_t=\{|w-t|=r\}$ the identity
+\begin{align}
+ U(z)C_t(z)
+ &=\frac1{2\pi i}\int_{\Gamma_t} C_t(w)
+       \frac{U(w)-U(z)}{w-z}e^{-(w-z)^2}\,\dd w \notag \\
+ &\quad+\frac{U(z)}{2\pi i}\int_{\Gamma_t} C_t(w) k(z-w)\,\dd w \label{split}
+\end{align}
+holds. Indeed for $z$ outside the circle the term with $C_t(w)U(w)$ integrates to zero and
+the remaining kernel is $1/(z-w)$. Use residues and analytic continuation.
+The first integral uses the Gaussian divided difference of \cite[Lemma~6.10]{OAI}
+with the line rotated. The second restores the exact interpolation block and isolates its
+nonintegrable part. We estimate these terms separately on $\R$ only.
+
+Write $|c_t|=\sum_k|c_{tk}|$. For real $x$, division of the first integral by $E(x)^m$
+gives a bound $C|c_t|e^{-(x-t)^2/2}$. In fact \eqref{growth} and Cauchy's estimate control
+$U'$ along the segment from $x$ to $w$ by $C|E(x)|^m e^{mL|x-t|}$.
+The constant absorbs the fixed radius in the Gaussian. The second integral without $U(z)$
+gives $c_{t1} k(x-t)$ up to $O(|c_t|/(1+|x-t|^2))$, by residues and the decay of every
+positive order derivative of $k$ on the real line. Consequently
+\begin{equation}\label{tail}
+ \frac{S c(x)}{E(x)^m}=\left(\frac{B(x)}{E(x)}\right)^m K_c(x)+e_c(x),
+ \quad K_c(x)=\sum_t c_{t1}k(x-t),\quad
+ |e_c(x)|\lesssim\sum_t\frac{|c_t|}{1+|x-t|^2}.
+\end{equation}
+For finite arrays the rightmost expression has $L^p$ norm $O(\norm c_{\ell^p})$
+by separation, integration and H\"older's inequality.
+
+Replacing each $k(x-t)$ in $K_c$ by the average of $k(x-u)$ over $u\in I_t$ costs
+another error of this size by the derivative bound. The result is $k*g_c$. With
+$P_1(x)=1/(\pi(1+x^2))$ we have
+\[
+ k*g_c=\pi\Hil(P_1*g_c)+\left(k-\frac{x}{1+x^2}\right)*g_c.
+\]
+This follows from the conjugate Poisson kernel identity. The last convolution kernel is in
+$L^1$. By disjointness $\norm{g_c}_p\lesssim\norm c_{\ell^p}$. The strong and weak Hilbert
+transform inequalities now give
+\begin{equation}\label{bound}
+ \norm{S c}_{E,p}\lesssim\norm c_{\ell^p}\quad(1<p<\infty),\qquad
+ \norm{S c/E^m}_{1,\infty}\lesssim\norm c_{\ell^1},
+\end{equation}
+where $\norm f_{1,\infty}=\sup_{\lambda>0}\lambda|\{x:|f(x)|>\lambda\}|$.
+
+Each finite block is in $\Hp$ for $p>1$ by the same argument as for the simple pole
+above. Thus \eqref{bound} and completeness extend $S$ to $\ell^p$ with unconditional
+convergence in norm and locally uniformly. Local convergence and removal show that
+$c(S c)=c$. For $c\in\ell^1$ use the extension from $\ell^2$. Fatou's lemma applied to
+superlevel sets yields the weak estimate also for every infinite tail, proving unconditional
+convergence in this quasi-norm.
+
+\section{The kernel and the exceptional case}
+Since $\Theta=E^*/E$ is inner,
+$h=i(1+\Theta)/(1-\Theta)$ maps $\HH$ to itself. It is meromorphic and real on
+$\R\setminus T$. By the Herglotz representation and inversion on the real line,
+\begin{equation}\label{herg}
+ h(z)=az+b+\sum_{t\in T}u_t
+ \left(\frac1{t-z}-\frac{t}{1+t^2}\right),
+ \qquad a\ge0,\ b\in\R,\quad u_t=\frac1{\varphi'(t)}.
+\end{equation}
+Indeed the representing measure has no mass on intervals of real analyticity, and
+the residues give the displayed weights. They are uniformly bounded. Outside the disks
+$|z-t|<r$ we have $h(z)=O(1+|z|)$ on both sides of the axis. Sum directly over
+$|t|\le 2|z|+1$ and estimate the remaining summands by $O((1+|z|)/(1+t^2))$.
+
+If $JF=0$ then $G=F/B^m$ is entire. By \eqref{sup} and $E/B=-h-i$, $G$ has at most
+polynomial growth off those disks, using reflection in the lower half-plane. The maximum
+modulus principle extends the bound into them. Hence $G$ is a polynomial. For $T$ infinite,
+\eqref{local} bounds $|B/E|$ away from zero on each $[t+r,t+2r]$. Integrability forces
+$G=0$. For finite $T$, $h$ is rational. If $a=0$, $|B/E|$ has a positive limit at real infinity,
+again forcing $G=0$. If $a>0$, $|B/E|\asymp |x|^{-1}$ there. Thus $\deg G<m-1/p$ if
+$G\ne0$. Conversely every such polynomial gives a kernel element since both quotients are
+rational, regular on the closed upper half-plane and decay with the prescribed power.
+
+Subtracting $S c(F)$ proves Theorem~\ref{interior}, including the lower bound by
+\eqref{bound} when the kernel is zero. At $p=1$, $F\in\Ht$ and $c(F)\in\ell^1$.
+For infinite $T$ or $a=0$ the $\Ht$ result gives equality with the series. For finite $T$
+and $a>0$ each block belongs to $\Hone$ by the additional decay of $B/E$. Subtraction
+and the kernel argument at $p=1$ give the stated degree bound.
+
+\section{An estimate in the exterior gap}
+We next assume $T$ is infinite. A bound between consecutive nodes will prove failure
+of strong convergence. For the full trace theorem we also need the estimate on a possible
+unbounded gap.
+
+\begin{lemma}\label{gaps}
+There is a constant $\eta>0$ such that $|B(x)/E(x)|\ge\eta$ if $\dist(x,T)\ge r$.
+\end{lemma}
+\begin{proof}
+Near each $t$, \eqref{growth} and \eqref{local} give the uniform expansion
+\begin{equation}\label{pv}
+ h(x)=-u_t/(x-t)+O(1)\qquad (0<|x-t|\le r).
+\end{equation}
+Indeed subtract the value at $t$ of the uniformly bounded analytic function
+$(z-t)h(z)$ and use Cauchy's estimate. Thus $h$ is bounded at $t\pm r$. Since $h$
+is increasing between poles, it is bounded on every intervening truncated gap.
+
+In the remaining case we can replace $h(z)$ by $-h(-z)$ if necessary and assume
+$T$ bounded below and unbounded above. Let $\psi$ be a smooth nonnegative function
+of integral one supported in $(1,2)$, and $\psi_R(x)=R^{-1}\psi(x/R)$. Then
+\[
+ \operatorname{pv}\int_\R h(x)\psi_R(x)\,\dd x=O(1)\qquad(R\to\infty).
+\]
+Indeed the estimate on the gaps and the remainders in \eqref{pv} suffice away from the
+pole terms. Integrate each such term over its full symmetric interval, extending $\psi_R$
+by zero. Subtraction of $\psi_R(t)$ costs $O(\norm{\psi_R'}_\infty)=O(R^{-2})$
+per interval, and only $O(R)$ intervals meet the support.
+
+Pair \eqref{herg} with the same test. For $|t|>4R$ the series on the support is absolutely
+and uniformly convergent with each summand $O(R/t^2)$, hence a bounded total.
+For $|t|\le4R$ the principal value of the unregularized kernel against $\psi_R$ is
+$O(1/R)$ by scaling and boundedness of the Hilbert transform of the fixed smooth test.
+It follows that
+\[
+ aR\int s\psi(s)\,\dd s -\sum_{|t|\le4R}\frac{u_t t}{1+t^2}=O(1).
+\]
+The sum is $O(\log R)$ by separation. Thus $a=0$ and, since there are only finitely many
+negative nodes, $\sum_{t>1}u_t/t<\infty$. Now \eqref{herg} bounds $h$ uniformly sufficiently
+far along the negative ray. This proves the lemma since $|B/E|=(1+h^2)^{-1/2}$ on the
+line off $T$.
+\end{proof}
+
+Every finite sum of blocks with nonzero total simple residue has infinite $\Hone$ norm.
+Indeed the rational factor has size comparable with $1/|x|$ at infinity. The complement
+of the $I_t$ has a fixed positive proportion of every sufficiently long interval, by separation
+and our choice of $r$. Apply Lemma~\ref{gaps} on successive dyadic intervals.
+In contrast the functions
+\[
+ D_n(z)=B(z)^m\left(\frac1{z-t_n}-\frac1{z-t_{n+1}}\right)
+\]
+belong to $\Hone$ for any sequence $t_n\in T$ with $|t_n|$ strictly increasing to infinity.
+After division by $E^m$ they and their reflections have quadratic decay. Put
+$\alpha_n=2^{-n}/(1+\norm{D_n}_{E,1})$ for $n\ge1$.
+For $F=\sum_n\alpha_n D_n\in\Hone$, local convergence gives total simple residue
+$\alpha_n\ne0$ in every truncation $|t_n|\le R<|t_{n+1}|$. This proves part 1 of
+Theorem~\ref{endpoint}.
+
+\section{The endpoint trace}
+Let $c\in\ell^1$. Then $g_c\in L^1\cap L^2$, and
+\begin{equation}\label{hil}
+ \norm{K_c-\pi\Hil g_c}_1+\norm{K_c'}_1\lesssim\norm c_{\ell^1}.
+\end{equation}
+In fact $k-\pi\Hil b_{[-r,r]}$ is integrable, with at most logarithmic singularities locally
+and $O(|x|^{-2})$ decay, and $k'\in L^1$. Apply these bounds first to finite arrays.
+For the limit, both $k$ and $\Hil b_{[-r,r]}$ lie in $L^2$, so the identity of the
+difference passes to the limit in $L^2$ as well as in $L^1$. The series for $K_c$ and
+its derivative converge uniformly.
+
+To remove the weight, on each $I_t$ compare $K_c(x)$ with its values on $[t+r,t+2r]$,
+using the integral of $|K_c'|$ over $2I_t$ for the difference. Averaging, integrating over
+$I_t$ and summing over $t$ gives by Lemma~\ref{gaps}
+\begin{equation}\label{remove}
+ \norm{K_c}_1\lesssim \norm{(B/E)^m K_c}_1+\norm{K_c'}_1 .
+\end{equation}
+By \eqref{tail}, \eqref{hil} and \eqref{remove}, integrability of $S c/E^m$ on the line
+is equivalent to that of $\Hil g_c$. Both analytic quotients of $S c$ are in $H^2(\HH)$,
+and their boundary values have equal modulus. Integrable boundary values put both in
+$H^1(\HH)$ by Poisson extension. Conversely for any $F\in\Hone$ the sampling bound and
+the inverse at $p=2$ give $c=c(F)\in\ell^1$ and $F=S c$. The same estimates give
+the asserted norm equivalence, proving part 2.
+
+\section{Finite recovery in norm}
+We use the classical atomic characterization of $\Ha$ \cite[Ch.~III]{Stein}.
+An atom is supported on a bounded interval $J$ of positive length $\ell$, has integral zero,
+and is bounded in modulus by $1/\ell$. The infimum of the sums of absolute coefficients of
+atomic decompositions gives an equivalent norm. All these statements allow real and imaginary
+parts.
+
+Translate so $t_0=0$. Modify $w_N$ to a continuous function $W_N$ taking the constant value
+$w_N(t)$ on $I_t$, interpolating linearly to the old values at the endpoints of $2I_t$,
+and unchanged elsewhere. Since $r<1/8$ we have
+\[
+ W_N=1\ \ (|x|\le N/2),\qquad W_N=0\ \ (|x|\ge 2N^2),\qquad
+ |W_N'(x)|\lesssim\frac1{(1+|x|)\log N}\quad\text{a.e.}
+\]
+Also $\norm{W_N-w_N}_\infty\lesssim 1/\log N$.
+The change in the simple coefficients sends $g_c$ to
+\[
+ P_Ng_c,\qquad P_Ng=W_Ng-\left(\int W_Ng\right)b_{I_0}.
+\]
+We prove that the $P_N$ are uniformly bounded on $\Ha$.
+
+Let $f$ be an atom on $J$, centered at $y$, and put $\alpha=\int W_N f$.
+Then $W_N f-\alpha b_J$ is at most twice an atom. The remaining term is
+$\alpha(b_J-b_{I_0})$. Doubling each interval about its center up to length comparable
+with $2+|y|+\ell$ gives
+\[
+ \norm{b_J-b_{I_0}}_{\Ha}\lesssim_r
+ 1+\log(2+|y|+\ell)+\log^+(1/\ell).
+\]
+Indeed each successive difference is a bounded multiple of an atom, and the two final
+normalized indicators can be compared on a common interval of comparable size.
+
+We may assume $W_N$ nonconstant on $J$. If $|y|>2\ell$, then
+$N\lesssim |y|\lesssim N^2$ and cancellation gives
+$|\alpha|\lesssim\ell/(|y|\log N)$, which absorbs the logarithms.
+Otherwise $|y|\le2\ell$ and $\ell\gtrsim N$. For $\ell\le N^3$ use
+\[
+ \frac1\ell\int_J\left|\log\frac{1+|x|}{1+\ell}\right|\dd x\lesssim1.
+\]
+This follows by scaling, since $J/\ell\subset[-5/2,5/2]$ and $|\log |x||$ is locally
+integrable. Subtracting $w_N(\ell)$ from $W_N$ therefore gives
+$|\alpha|\lesssim1/\log N$. Finally for $\ell>N^3$ the support bound gives
+$|\alpha|\le 4N^2/\ell$, which again suffices.
+
+This proves uniform boundedness by atomic decomposition, since the formula for $P_N$
+also acts continuously on $L^1$. On each atom $P_N$ is eventually the identity,
+so $P_Ng\to g$ in $\Ha$. Disjointness gives convergence of the simple coefficients in
+$\ell^1$. The other coefficients converge there by dominated convergence. The trace
+norm equivalence proves part 3 of Theorem~\ref{endpoint}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BP} C. Bellavita and M. M. Peloso,
+\emph{Duality, BMO and Hankel operators on Bernstein spaces},
+\href{https://arxiv.org/abs/2308.01818v1}{arXiv:2308.01818v1}.
+\bibitem{Bes} R. V. Bessonov, \emph{Duality theorems for coinvariant subspaces of $H^1$},
+\href{https://arxiv.org/abs/1401.0452}{arXiv:1401.0452}.
+\bibitem{Eoff} C. Eoff, \emph{The discrete nature of the Paley--Wiener spaces},
+Proc. Amer. Math. Soc. \textbf{123} (1995), 505--512.
+\href{https://doi.org/10.1090/S0002-9939-1995-1219724-X}{doi:10.1090/S0002-9939-1995-1219724-X}.
+\bibitem{G} F. Gon\c calves, \emph{Interpolation formulas with derivatives in de Branges spaces},
+\href{https://arxiv.org/abs/1503.05178}{arXiv:1503.05178}.
+\bibitem{GL} F. Gon\c calves and F. Littmann,
+\emph{Interpolation formulas with derivatives in de Branges spaces II},
+\href{https://arxiv.org/abs/1510.08383v2}{arXiv:1510.08383v2}, 9 May 2017.
+\href{https://doi.org/10.1016/j.jmaa.2017.10.014}{doi:10.1016/j.jmaa.2017.10.014}.
+\bibitem{GLmean} F. Gon\c calves and F. Littmann,
+\emph{Mean convergence of entire interpolations in weighted space},
+\href{https://arxiv.org/abs/1809.05744v4}{arXiv:1809.05744v4}.
+\bibitem{OAI} OpenAI, \emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026.
+\bibitem{Stein} E. M. Stein, \emph{Harmonic Analysis: Real-Variable Methods,
+Orthogonality, and Oscillatory Integrals}, Princeton University Press, 1993.
+\end{thebibliography}
+\end{document}

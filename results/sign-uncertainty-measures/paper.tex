@@ -1,0 +1,464 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6 in,textheight=8.95 in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanof}{span}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[Sign uncertainty for general measures]{Sign uncertainty for general measures\\
+and weighted approximation}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra, working in
+Codex, identified the question, developed the proof and prepared the manuscript.
+Separate AI sessions reviewed the argument and its scope.}
+\date{December 28, 2026}
+
+\begin{abstract}
+For an even locally finite positive measure on the real line we characterize when integration against the
+measure forces a positive lower bound on the last sign change of an entire function of prescribed exponential
+type. If zero belongs to the support, the criterion is failure of weighted square approximation by functions of
+half the type. Otherwise it is uniqueness on the support. We give the sharp radius in all cases. When the
+radius exceeds the distance to the support and is finite, it is the first positive zero of an expression in
+the reproducing kernel, and the extremizer is unique up to positive scaling. Two steps let us treat general
+measures. Random choices between conjugate zeros give a factorization of exact half type without a growth
+condition on the real axis. A Cauchy transform argument shows that the weighted square space, when not
+dense, is closed with the original type bound.
+\end{abstract}
+\maketitle
+\section{The radius and the approximation problem}
+
+Let $\mu$ be an even, nonnegative, locally finite Borel measure on $\R$, and fix $\delta\ge0$.
+Write $\T_t$ for the complex entire functions of exponential type at most $t$. Thus
+$|F(z)|\le C_\eps e^{(t+\eps)|z|}$ for each $\eps>0$. An entire function is real if it is real on $\R$.
+We consider the nonzero real functions $F\in\T_\delta$ such that
+\begin{equation}\label{conditions}
+ F\in L^1(\mu),\qquad \int_\R F\,\dd\mu\le0,\qquad F(x)\ge0\quad\text{for all sufficiently large }|x|.
+\end{equation}
+Set
+\[
+ r(F)=\inf\{r>0:F(x)\ge0\text{ whenever }|x|\ge r\},\qquad
+ E(\mu,\delta)=\inf_F r(F),
+\]
+with value $+\infty$ for the empty class. The sign condition holds also at the endpoints by continuity.
+
+Carneiro, Ismoilov and Ramos \cite[\S1.4]{CIR} ask for necessary and sufficient conditions on $\mu$ for
+$E(\mu,\delta)>0$. Their Theorem~3 shows that the radius is zero if the support contains zero and $\mu$ has
+a finite exponential moment. Their Theorem~2 determines the sharp radius and extremizers under hypotheses
+connecting $\mu$ with a specified Hermite--Biehler function. We give a criterion and a formula for the value
+in dimension one of their Extremal Problem~1. No auxiliary measure identity is required.
+
+Put
+\[
+ \tau=\delta/2,\qquad S=\supp\mu,\qquad d=\dist(0,S),\qquad
+ \dd\nu(x)=(1+x^2)\,\dd\mu(x).
+\]
+We say that $S$ is a uniqueness set if the only member of $\T_\tau$ vanishing on $S$ is zero. Define
+\[
+ \A=\T_\tau\cap L^2(\nu),\qquad \B=\T_\tau\cap L^2(\mu).
+\]
+These are spaces of entire functions. Density of $\A$ means density of the restrictions in the complex
+space $L^2(\nu)$. We write $U^*(z)=\overline{U(\bar z)}$.
+
+\begin{theorem}\label{criterion}
+For every $\mu$ and $\delta$ as above,
+\[
+ E(\mu,\delta)>0\quad\Longleftrightarrow\quad
+ \begin{cases}
+ \A\text{ is not dense in }L^2(\nu),&0\in S,\\
+ S\text{ is a uniqueness set for }\T_\tau,&0\notin S .
+ \end{cases}
+\]
+\end{theorem}
+
+The first test concerns linear approximation. In particular it makes sense when $\mu$ has no moments
+or has an atom at the origin. The next theorem refines the criterion.
+\begin{theorem}\label{sharp}
+Write $E=E(\mu,\delta)$.
+\begin{enumerate}
+\item If $S$ is not a uniqueness set, $\A$ is dense and $E=0$. The extremizers are precisely the
+functions $UU^*$ with $0\ne U\in\T_\tau$ vanishing on $S$.
+\item Suppose $S$ is a uniqueness set. If $\A$ is dense, $E=d$ and the infimum is not attained.
+If $\A=\{0\}$, the class in \eqref{conditions} is empty.
+\item Suppose $\A$ is nonzero and not dense. Then $\A$ is closed in $L^2(\nu)$, and its inclusion
+$J$ into $L^2(\mu)$ is compact. We have $d<E<\infty$ and
+\begin{equation}\label{ray}
+ E^2=\min_{0\ne V\in\A}
+ \frac{\int x^2|V(x)|^2\,\dd\mu(x)}{\int |V(x)|^2\,\dd\mu(x)}
+ =\norm J^{-2}-1 .
+\end{equation}
+There is a unique minimizer $U$ normalized by $U(0)=1$. It is real and even, and all its zeros
+are real and simple with modulus greater than $E$. The extremizers in \eqref{conditions} are exactly
+\begin{equation}\label{ext}
+ F(z)=c(z^2-E^2)U(z)^2,\qquad c>0 .
+\end{equation}
+In the norm of $L^2(\mu)$ the space $\B$ is a Hilbert space with continuous point evaluations.
+For real $t$ let $K_t\in\B$ satisfy $\int V\overline{K_t}\,\dd\mu=V(t)$ for $V\in\B$. Then
+\begin{equation}\label{kernel}
+ E=\min\{t>0:K_t(-t)=0\},\qquad U(z)=\frac{E K_E(z)}{(z+E)K_E(0)} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The zero measure belongs to case~1. All cases include $\delta=0$. To use \eqref{kernel}, one needs only the
+Hilbert space defined by the original measure and the type bound. The evaluation at $-t$ appears because a
+zero there permits division by $z+t$, producing a trial function for \eqref{ray}.
+
+\section{Factorization without a real-axis growth condition}
+
+For the reduction to \eqref{ray} it is important to factor every nonnegative function of the given type.
+The factorization in \cite[Lemma~10]{CIR} includes a weighted integrability hypothesis. Here the factor may
+have zeros in both half-planes. We use the independent signs and exponential moment estimate of
+\cite[Lemma~6.7]{OAI} to distribute conjugate zeros while controlling the type.
+
+\begin{lemma}\label{factor}
+If $H\in\T_{2\tau}$ is nonnegative on $\R$, then $H=UU^*$ for some $U\in\T_\tau$.
+\end{lemma}
+\begin{proof}
+Assume $H\ne0$. By Jensen's formula, after removing a possible zero at the origin, the number of zeros of
+modulus at most $R$ is $O(R)$ as $R\to\infty$, counting multiplicities. Their inverse squared moduli are
+summable. With $P(u)=(1-u)e^u$, Hadamard factorization gives
+\[
+ H(z)=c z^{2m}e^{az}\prod_s P(z/s)^2
+ \prod_w P(z/w)P(z/\bar w).
+\]
+Here $s$ runs through the nonzero real zeros with half multiplicity, and $w$ through the zeros in the upper
+half-plane with full multiplicity. Real zeros have even order. Reflection and the first nonzero coefficient
+at zero give $c>0$ and $a\in\R$.
+
+Independently for every occurrence of $w$, choose $w'=w$ or $w'=\bar w$ with equal probabilities. Write
+$\epsilon_w=1$ or $-1$ respectively. Almost surely the following series converges in order of modulus, by
+the convergence theorem for independent mean-zero random variables with summable variances:
+\[
+ b=\sum_w\epsilon_w\Im(1/w).
+\]
+Set
+\[
+ U(z)=\sqrt c\,z^m e^{az/2-ibz}\prod_s P(z/s)\prod_w P(z/w').
+\]
+The canonical products converge locally uniformly, and $H=UU^*$. The phase $e^{-ibz}$ cancels the linear
+terms in the discrepancy. Away from the zeros,
+\begin{equation}\label{signsum}
+ \log|U(z)|-\tfrac12\log|H(z)|=\sum_w\epsilon_w a_w(z),
+ \qquad a_w(z)=\tfrac12\log\left|\frac{w-z}{\bar w-z}\right|.
+\end{equation}
+Indeed this holds for truncated products with the corresponding truncated phase. Subtraction of the
+linear terms leaves a locally absolutely convergent tail.
+
+For every sufficiently large integer $n$ choose $R=R_n\in[n,n+1]$ at distance at least $n^{-2}$ from every
+zero modulus. The zero count leaves room for this choice. On $|z|=R$ we have $|a_w(z)|=O(\log R)$ for
+$|w|\le2R$ and $|a_w(z)|=O(R/|w|)$ otherwise. Dyadic summation gives
+\[
+ \sum_{|w|>2R}|w|^{-2}=O(R^{-1}),\qquad
+ \sum_w a_w(z)^2=O(R\log^2 R).
+\]
+For each fixed $z$ on the circle the inequality $\cosh v\le e^{v^2/2}$ and independence give
+\[
+ \mathbb E\exp\left(u\sum_w\epsilon_w a_w(z)\right)
+ \le\exp\left(\tfrac12u^2\sum_w a_w(z)^2\right)
+ \qquad (u\in\R)
+\]
+by applying Fatou's lemma to the finite sums. Optimize in $u$ on each tail. For some $c_1>0$ this gives
+\[
+ \mathbb P\left(\left|\sum_w\epsilon_w a_w(z)\right|>R^{3/4}\right)
+ \le 2\exp(-c_1\sqrt R/\log^2 R).
+\]
+
+On each circle use a deterministic angular grid of mesh at most $n^{-5}$ with $O(n^5)$ points. The sum over
+all grids of the preceding probabilities is finite. By Borel--Cantelli we can fix the signs so that $b$
+converges and all grid points on all sufficiently large circles obey the bound. To pass between grid points,
+each of the $O(R)$ near terms has angular derivative $O(Rn^2)$. In the tail use
+$\log(1-z/w)=-z/w+O(R^2/|w|^2)$, whose remainder has angular derivative $O(R^2/|w|^2)$ by the power series.
+The remainders thus cost $O(R)$ in total, and the signed linear part costs $O(R)$ by convergence of $b$.
+Consequently the derivative of \eqref{signsum} along the angle is $O(R^4)$. The discrepancy is $o(R)$
+uniformly on the selected circles. The maximum modulus principle and the bounded gaps between their radii
+give $U\in\T_\tau$.
+\end{proof}
+
+\section{Removing the sign constraint}
+
+If $S$ fails uniqueness, every nonzero $U\in\T_\tau$ vanishing on $S$ gives an extremizer $UU^*$ with
+radius zero. Conversely any extremizer of radius zero is nonnegative on $\R$ and vanishes on $S$ by
+\eqref{conditions}. Lemma~\ref{factor} gives exactly the stated description. Also $S$ is contained in a
+discrete zero set. For any one atom $s$, dividing a fixed nonzero vanishing function by the full power of
+$z-s$ at this zero gives a member of $\A$ supported on just that atom upon restriction. Such coordinates
+span a dense subspace of $L^2(\nu)$. This proves case~1.
+
+Assume from now on that $S$ is a uniqueness set. Every nonzero member of $\A$ has positive $L^2(\mu)$
+norm, and no competitor in \eqref{conditions} has radius zero. We recall the reduction of
+\cite[Propositions 11 and 12]{CIR}. The even part of a competitor is nonzero, since an odd function
+nonnegative on both tails must vanish there. It is a competitor by evenness of $\mu$, with radius at most
+that of the original function. Denote it by $F_e$ and its radius by $r>0$.
+
+There are finitely many positive sign changes. Write $y=z^2-r^2$ and
+\[
+ F_e(z)=y\prod_{s<r}(y+r^2-s^2) H_0(z),
+\]
+where $s$ runs through all other positive sign changes, once each. The entire function $H_0$ is nonnegative
+on $\R$, since the removed factors account for all sign changes and are positive on the tails. Split the
+product into $P(y)+yQ(y)$ with $P,Q$ even polynomials with nonnegative coefficients and $P(0)>0$.
+Thus, with $H=P(y)H_0$,
+\begin{equation}\label{reduction}
+ F_e=yH+y^2 Q(y)H_0\ge yH\quad\text{on }\R .
+\end{equation}
+The function $H$ is nonzero, nonnegative and of type at most $\delta$. The inequality on the tails and
+local finiteness give $H\in L^1(\nu)$. Write $H=VV^*$ by Lemma~\ref{factor}. Then $V\in\A$ and
+\[
+ \int (x^2-r^2)|V(x)|^2\,\dd\mu(x)\le0 .
+\]
+Conversely for $0\ne V\in\A$, take $s^2$ equal to its quotient in \eqref{ray}. Then
+$(z^2-s^2)VV^*$ is a competitor of radius $s$. This proves the infimum version of \eqref{ray}. If
+$\A=\{0\}$, there are no competitors.
+
+Every quotient is strictly larger than $d^2$. Otherwise $(z^2-d^2)V$ would vanish on $S$, violating
+uniqueness. When $\A$ is dense in $L^2(\nu)$, use indicators of the sets $\{x:|x|<d+\eps\}$, which have
+positive finite measure. Both quadratic forms in \eqref{ray} are continuous in the $L^2(\nu)$ norm.
+Approximation of these indicators gives $E=d$, with no attainment. This proves case~2.
+
+\section{Closure with the same exponential type}
+
+Suppose $\A$ is nonzero and not dense in $L^2(\nu)$. Uniqueness follows from case~1. The method of passing
+from failure of approximation to continuous point evaluations comes from the theory of Bernstein's problem.
+See Pitt \cite{Pitt}, the formulation in \cite[Theorem~2.3]{BW} and the divided differences in
+\cite[Theorem~2.3]{BS}. We give a direct argument, including the growth estimate that keeps the exact
+bound $\tau$ under passage to the closure.
+
+\subsection*{Point evaluations}
+Choose a nonzero real $h\in L^2(\nu)$ orthogonal to $\A$, using conjugation symmetry. For $F\in L^2(\nu)$ put
+\[
+ T_F(z)=\int_\R\frac{h(x)F(x)}{x-z}\,\dd\nu(x)\qquad (z\notin\R).
+\]
+There is a real $G\in\A$ for which $hG\,\dd\nu$ is a nonzero measure. Indeed start with any nonzero real member
+and divide out the full multiplicity at each one of its real zeros in turn, each time starting from the
+original function. This gives a countable family with no common real zero, including the initial member.
+Division preserves integrability by local finiteness and the estimate at infinity. Thus $T_G$ is nonzero
+as an analytic function in each half-plane, by uniqueness of the Poisson transform of a finite real measure.
+
+For $F,G\in\A$, the function of $x$ given by
+$(F(z)G(x)-G(z)F(x))/(x-z)$ belongs to $\A$, with the singularity removed. Integrating against $h$ gives
+\begin{equation}\label{identity}
+ F(z)T_G(z)=G(z)T_F(z).
+\end{equation}
+With the chosen $G$, for $\norm F_{L^2(\nu)}\le1$ we obtain
+\begin{equation}\label{point}
+ |F(z)|\le\frac{|G(z)|\norm h_{L^2(\nu)}}{|\Im z|\,|T_G(z)|}
+\end{equation}
+off the real axis and the zeros of $T_G$.
+
+Here is a useful normalization. For any real $F\in L^2(\nu)$ on the upper half-plane $\Hh$, let $P,Q$ be
+the Cauchy transforms of the positive and negative parts of $hF\,\dd\nu$, with the same sign convention as
+$T_F$. Write
+\begin{equation}\label{norm}
+ T_F=N D,\qquad D=(1-iP)(1-iQ),\qquad N=(P-Q)/D .
+\end{equation}
+Since $\Im P,\Im Q\ge0$, we have $|D|\ge1$ and $|N|\le2$. The latter follows by bounding $|P|$ by
+$|1-iP|$ and similarly for $Q$.
+
+For any analytic $N\not\equiv0$ with $|N|\le2$ on $\Hh$, the function $\log(2/|N|)$ is integrable over
+each bounded subset of $\Hh$, including those approaching $\R$. To see this, use a M\"obius map onto the
+unit disk sending a point $w$ with $N(w)\ne0$ to the origin. The circular means of the transformed
+nonnegative superharmonic function are bounded above by its value at the origin. Integrate in the disk
+and use the bounded inverse area Jacobian on the image of any bounded set. Applying this fact to
+\eqref{norm} for $G$, and reflecting for the lower half-plane, we see that the positive part of the logarithm
+of the right side of \eqref{point} is locally integrable in area throughout $\C$. The submean inequality for
+$\log|F|$, on disks of radius one for instance, gives uniform bounds on compact sets for the unit ball of $\A$.
+
+\subsection*{The area estimate}
+The following refinement controls the type of limits. Write $\dd A$ for planar area.
+\begin{lemma}\label{area}
+For $N$ as in the preceding paragraph put
+\[
+ a(N)=\inf_{x+iy\in\Hh}\frac{\log(2/|N(x+iy)|)}{y},\qquad
+ u_N(x+iy)=\log(2/|N(x+iy)|)-a(N)y .
+\]
+Then $u_N\ge0$ and
+$\int_{\Hh\cap\{|z|\le R\}}u_N\,\dd A=o(R^3)$.
+\end{lemma}
+\begin{proof}
+Fix $w\in\Hh$ with $v=\Im w$ and $u_N(w)<\infty$. Map to the disk by $\phi(z)=(z-w)/(z-\bar w)$.
+Since $u_N$ is nonnegative and superharmonic, the circular means of $u_N\circ\phi^{-1}$ about zero are at
+most $u_N(w)$. For $R>2|w|$, the half-annulus $R<|z|\le2R$ in $\Hh$ maps into an outer annulus of width
+$O(v/R)$. Indeed
+\[
+ 1-|\phi(z)|^2=\frac{4v\Im z}{|z-\bar w|^2},\qquad
+ |(\phi^{-1})'(\phi(z))|^2=\frac{|z-\bar w|^4}{4v^2}.
+\]
+Using the second identity to return to the half-annulus bounds the integral there by a constant times
+$R^3 u_N(w)/v$, with an absolute constant. Sum over dyadic half-annuli, using local integrability for the
+remaining bounded region. The limit superior of the integral divided by $R^3$ is therefore at most
+$C u_N(w)/v$. The infimum over $w$ is zero by the definition of $a(N)$.
+\end{proof}
+
+\subsection*{Closedness}
+Let real $F_n\in\A$ tend in $L^2(\nu)$ to $f$. The bounds for point evaluations applied to differences give
+locally uniform convergence to an entire $F$ with $F=f$ almost everywhere for $\nu$. We may assume $F\ne0$,
+discard any zero terms and scale so that $\norm h_{L^2(\nu)}\norm{F_n}_{L^2(\nu)}\le1$ for all $n$.
+The measures $hF_n\,\dd\nu$ converge in variation to $hf\,\dd\nu$. Thus \eqref{identity} holds also with
+$F$ in place of the first member, for every $G\in\A$. In particular $T_F$ is not identically zero by our
+initial choice of $G$, and the same holds for $T_{F_n}$.
+
+Write $T_{F_n}=N_nD_n$ and $T_F=ND$ as in \eqref{norm}. Variation convergence holds also for the positive
+and negative parts, so $N_n\to N$ locally uniformly on $\Hh$. Taking the infimum of the pointwise bounds
+gives $\limsup_n a(N_n)\le a(N)$. Fix $\eps>0$ and then fix $n$ with $a(N_n)\le a(N)+\eps$.
+Since $|D|\le(1+1/y)^2$ for $y=\Im z>0$, the identity $FT_{F_n}=F_nT_F$ gives almost everywhere
+\[
+ \log|F(z)|\le \log|F_n(z)|+\eps y+u_{N_n}(z)+2\log(1+1/y).
+\]
+Reflect across $\R$ for the lower half-plane. The last two terms, reflected as well, have integral
+$o(R^3)$ on $|z|\le 2R$ by Lemma~\ref{area} and elementary integration.
+
+For fixed $0<\theta<1$ and any $|z|=R$, average this bound over the disk of radius $\theta R$ centered at
+$z$. Subharmonicity and $F_n\in\T_\tau$ give
+\[
+ \limsup_{R\to\infty}\frac{\log\max_{|z|=R}|F(z)|}{R}
+ \le(\tau+2\eps)(1+\theta).
+\]
+The approximant $F_n$ was fixed before taking the growth limit. Let $\theta,\eps$ tend to zero to obtain
+$F\in\T_\tau$. Complex limits follow by treating the real entire parts $(F_n+F_n^*)/2$ and
+$(F_n-F_n^*)/(2i)$ separately. This proves closedness.
+
+In particular, for any $G\in\A$ with $G(i)\ne0$, density can be tested by asking whether the single function
+$G(x)/(x-i)$ can be approximated in $L^2(\nu)$ by members of $\A$. Indeed in the nondense case such an
+approximation would give an $H\in\A$ with $(z-i)H-G$ vanishing on $S$, contrary to uniqueness and
+$G(i)\ne0$.
+
+\section{The minimum, the kernel and equality}
+
+Local boundedness gives a locally uniformly convergent subsequence in any sequence from the unit ball of
+$\A$, by Montel's theorem. On this ball
+\[
+ \int_{|x|>R}|F(x)|^2\,\dd\mu(x)\le \frac{1}{1+R^2}.
+\]
+Thus $J$ is compact. A nonzero compact operator on a Hilbert space into another Hilbert space attains its
+norm, by weak compactness of the unit ball. Since $\norm V_{L^2(\nu)}^2=\norm V_{L^2(\mu)}^2+
+\norm{xV}_{L^2(\mu)}^2$, this proves \eqref{ray}. The strict inequality for each quotient proved earlier
+now gives $E>d$. Together with cases~1 and 2 this proves Theorem~\ref{criterion}.
+
+\subsection*{Simplicity}
+Put $r=E$ and consider the positive semidefinite Hermitian form
+\[
+ [V,W]=\int_\R (x^2-r^2)V(x)\overline{W(x)}\,\dd\mu(x)\qquad(V,W\in\A).
+\]
+Its nullspace is the minimizing subspace, and a null vector is orthogonal for this form to every member of
+$\A$. If a nonzero minimizer had the form $U=zV$, then $V\in\A$ and
+\[
+ [U,U]=r^2[V,V]+\int(x^2-r^2)^2|V(x)|^2\,\dd\mu(x)>0,
+\]
+since $(z^2-r^2)V$ cannot vanish on $S$. Thus evaluation at zero is injective on the minimizing subspace.
+It is a line, and the normalization $U(0)=1$ implies $U=U^*$ and $U(z)=U(-z)$ by the symmetries of the
+problem.
+
+A nonreal zero $w$ could be replaced by $\bar w$ by multiplication by $(z-\bar w)/(z-w)$ without changing the
+modulus on $\R$, contradicting simplicity of the minimizing line. For a repeated real zero $s$ one has
+\[
+ \left[\frac{U}{z-s},\frac{U}{z-s}\right]
+ =\left[U,\frac{U}{(z-s)^2}\right]=0 ,
+\]
+again impossible. If $0<s\le r$ were a zero, $V=U/(z^2-s^2)$ would be in $\A$ by evenness, and
+\[
+ 0=[U,V]=\int(x^2-r^2)^2|V(x)|^2\,\dd\mu(x)+(r^2-s^2)[V,V]>0.
+\]
+This proves the assertions about zeros.
+
+\subsection*{The kernel}
+Take $G\in\A$ with $G(i)\ne0$, dividing out a zero if necessary. We have a direct sum
+\[
+ \B=\spanof\{G\}\oplus (z-i)\A .
+\]
+Indeed, subtract from any member of $\B$ its value at $i$ times $G/G(i)$, then divide by $z-i$. The second
+summand is closed in $L^2(\mu)$ since multiplication by $z-i$ is isometric from $\A$ in its $L^2(\nu)$ norm.
+Uniqueness makes the sum direct also in $L^2(\mu)$. Thus $\B$ is closed with continuous point evaluations,
+by the topological direct sum and the local bounds on $\A$. No point is a common zero, since we can divide
+out any such zero. This gives a nonzero reproducing kernel $K_t$ at every real $t$.
+
+If $H\in\B$ vanishes at $r$, then $V=H/(z-r)$ lies in $\A$ by local finiteness and the bound at infinity.
+Hence $\int(x+r)U\overline H\,\dd\mu=[U,V]=0$. Therefore $(z+r)U$ is a nonzero multiple of $K_r$.
+In particular $K_r(-r)=0$, and evaluating at zero gives the second formula of \eqref{kernel}. Conversely
+if $K_t(-t)=0$ for $t>0$, take $V=K_t/(z+t)\in\A$. Then
+\[
+ \int(x^2-t^2)|V|^2\,\dd\mu
+ =\int(x-t)V\overline{K_t}\,\dd\mu=0 .
+\]
+Consequently $t\ge r$, as required.
+
+\subsection*{All extremizers}
+Let $F$ be an extremizer. Its even part $F_e$ is also an extremizer. In \eqref{reduction}, writing
+$H=VV^*$, the first term has nonnegative integral by \eqref{ray} and the second is nonnegative everywhere.
+Both integrals must be zero. Lemma~\ref{factor} and uniqueness imply that the second term vanishes identically,
+and $V$ is a minimizer. Rescale $F$ by a positive constant to get $F_e=(z^2-r^2)U^2$.
+
+The odd part $F_o$ satisfies $|F_o|\le F_e$ for $|x|\ge r$, since $F$ is nonnegative on both tails.
+Thus $F_o(\pm r)=0$ and $W=F_o/(z^2-r^2)$ is entire and odd. We have $|W|\le U^2$ on the tails by continuity.
+Since $U$ has no zeros on $[-r,r]$, there is $K\ge1$ with $|W|\le K U^2$ on all of $\R$. Now
+\[
+ U^2+\frac{W}{2K}
+\]
+is nonzero and nonnegative there, belongs to $\T_\delta\cap L^1(\nu)$, and has integral zero against
+$(x^2-r^2)\,\dd\mu$ by parity. Factorization gives the square modulus of another minimizer on $\R$.
+This must be even, so $W=0$. Conversely the functions \eqref{ext} are extremizers by \eqref{ray}.
+This completes the proof of Theorem~\ref{sharp}.
+
+\section{Examples}
+
+\subsection*{A radius without an extremizer}
+For $a\ge0$ take $\dd\mu(x)=\mathbf1_{\{|x|\ge a\}}e^{-x^2}\dd x$. The support is a uniqueness set for
+every $\tau$, and the polynomials are dense in $L^2(\nu)$. Indeed if $h$ is orthogonal to all polynomials,
+$h\,\dd\nu$ has an entire Laplace transform by Cauchy--Schwarz. All its derivatives at zero vanish, so the
+measure is zero. Thus $E(\mu,\delta)=a$ for every $\delta\ge0$, and the infimum is never attained.
+
+\subsection*{A finite matrix at type zero}
+Fix an integer $m\ge1$. Suppose $\mu$ is the sum of a measure with density comparable to
+$(1+x^2)^{-m-1}$ and a finite nonnegative measure of compact support, with the sum even. Take $\delta=0$.
+Then $\B$ consists exactly of the polynomials of degree at most $m$. Indeed subtract the Taylor polynomial
+of degree $m$ at zero and divide the difference by $z^{m+1}$. The result is entire of type zero and square
+integrable for Lebesgue measure, hence zero by the Paley--Wiener theorem. Conversely each such polynomial
+belongs to $\B$. In the same way $\A$ consists of the polynomials of degree at most $m-1$.
+
+With $v(t)=(1,t,\ldots,t^m)^{\mathsf T}$ and $D=\int v(x)v(x)^{\mathsf T}\dd\mu(x)$, the radius is the
+first positive zero of $v(-t)^{\mathsf T}D^{-1}v(t)$ by \eqref{kernel}. For instance
+\[
+ \dd\mu(x)=\frac{\dd x}{(1+x^2)^2}+\alpha\,\dd\delta_0(x),\qquad \alpha\ge0,
+ \quad\Longrightarrow\quad
+ E(\mu,0)=\left(1+\frac{2\alpha}{\pi}\right)^{-1/2}.
+\]
+Here $\delta_0$ denotes unit mass at zero. The extremizers are positive multiples of
+$z^2-E(\mu,0)^2$. In particular an arbitrarily large finite atom at the origin need not destroy the
+positive radius.
+
+\begin{thebibliography}{9}
+\bibitem{BW} A. Baranov and H. Woracek,
+\emph{De Branges' theorem on approximation problems of Bernstein type},
+\href{https://arxiv.org/abs/1207.5126}{arXiv:1207.5126}, 2012.
+\bibitem{BS} A. Borichev and M. Sodin,
+\emph{Weighted exponential approximation and non-classical orthogonal spectral measures},
+\href{https://arxiv.org/abs/1004.1795}{arXiv:1004.1795}, 2010.
+\bibitem{CIR} E. Carneiro, T. Ismoilov and A. P. Ramos,
+\emph{Sign uncertainty and de Branges spaces},
+\href{https://arxiv.org/abs/2408.01186v1}{arXiv:2408.01186v1}, 2024.
+\bibitem{OAI} OpenAI,
+\emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026, \S6.
+\bibitem{Pitt} L. D. Pitt,
+\emph{A general approach to approximation problems of the Bernstein type},
+Adv. in Math. \textbf{49} (1983), 264--299.
+\end{thebibliography}
+\end{document}

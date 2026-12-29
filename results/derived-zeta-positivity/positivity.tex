@@ -1,0 +1,436 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\K}{\mathcal K}
+\newcommand{\comp}{\vDash}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tr}{\operatorname{tr}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Positivity for derived zeta functions]{Strict positivity for Weng's derived zeta functions}
+\author{Vincent Zhu}
+\date{December 28, 2026}
+\thanks{Vincent Zhu directed the research. OpenAI Codex selected the question,
+developed the argument and wrote the paper. Separate Codex sessions checked the proof.}
+\begin{abstract}
+We prove that all the initial Taylor coefficients and the residue in
+Weng's positivity conjecture are strictly positive as soon as one rank
+in the tuple exceeds one. For an identity tuple the coefficients count
+effective divisors and can vanish. The main estimate applies to formal
+real Weil polynomials of genus at least two with nonnegative initial
+coefficients. It shows that the signed composition formula acts by a
+lower triangular matrix with strictly positive entries on and below
+the diagonal. Two bounds on the output suffice to iterate the argument,
+without assuming a Riemann hypothesis for any derived zeta function.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Let $X$ be a smooth projective geometrically connected curve of genus
+$g\ge1$ over $\mathbb F_q$. Write $h=g-1$. For a tuple of positive ranks
+$\mathbf n=(n_0,\ldots,n_e)$, put $Q=q^{\prod_i n_i}$ and
+$T=Q^{-s}$. Weng's completed derived zeta function is $T^{-h}Z(T)$.
+His invariants in \cite[(15), (19)]{W} are
+\[
+ a_j=[T^j]Z(T)\quad(0\le j\le h),\qquad
+ B=\operatorname*{Res}_{T=1} T^{-h}Z(T).
+\]
+They are denoted there by $\alpha_{\mathbf n}(j)$ and $\beta_{\mathbf n}$.
+The variable of the residue matters.
+
+\begin{theorem}\label{curves}
+If some $n_i\ge2$, then $B>0$ and $a_j>0$ for every $0\le j\le h$.
+If all ranks equal one, $B>0$ and $a_j>0$ precisely for the degrees
+$j$ of effective rational divisors.
+\end{theorem}
+
+Thus the genuinely derived case of \cite[Conjecture 2.1]{W} holds in
+every positive genus. Literal inclusion of identity tuples requires
+the qualification in the second assertion. For example, take the
+bihomogeneous closure of
+\[
+ (x^3+x+1)(y^2+y+1)=x^2+x
+\]
+in $\mathbb P^1\times\mathbb P^1$ over $\mathbb F_2$.
+The two forms of degree three in $x$ are coprime. Away from the zeros
+of the first one, the derivative in $y$ gives smoothness. At a zero
+the only point has $y=\infty$, and the first form has a simple zero.
+The generic quadratic is irreducible over
+$\overline{\mathbb F}_2(x)$ since a function $u^2+u$ cannot have a
+simple pole. The bidegree $(3,2)$ gives genus two by adjunction.
+All three rational base points require $y^2+y+1=0$ and none allows
+$y=\infty$. Hence $a_1=0$ at rank one.
+
+The first nonidentity step is the higher-rank composition of
+Weng and Zagier \cite[Theorem 1]{WZ}. Our proof concerns the
+coefficients of the composition itself. We follow the convenient
+ordering of its two sides in \cite[p.~1]{L}. Long's results
+\cite[Corollaries 7.2--7.3]{L1} and \cite[Theorem 1.1]{L} concern
+zero locations, simplicity and masses. They do not give the signs
+of all the intermediate coefficients. We use none of their analytic
+estimates. Instead we prove a first-step bound from the ordinary
+Weil factorization, then control all later steps by a positive
+matrix of interactions between adjacent parts.
+
+\section{The composition and its coefficients}
+
+Use $q$ for the \emph{current} base. Write
+\begin{equation}\label{expansion}
+ Z(T)=\sum_{j=0}^h a_j T^j+
+ \sum_{j<h} a_j q^{h-j}T^{2h-j}
+ +\frac{(q-1)B T^{h+1}}{(1-T)(1-qT)}.
+\end{equation}
+Here and below an index $j<h$ starts at zero. Put $P=(1-T)(1-qT)Z$.
+For a step of rank $n\ge2$, put $m=n-1$ and $Q=q^n$. Define
+\[
+ u_1=B,\qquad u_i=q^{ih}Z(q^{-i})\quad(i\ge2),\qquad
+ V_a=\prod_{i=1}^a u_i.
+\]
+Write $K=(a_1,\ldots,a_p)\comp j$ for an ordered composition with
+last part $d(K)=a_p$. Define
+\[
+ W(K)=\frac{\prod_i V_{a_i}}{\prod_{i<p}(1-q^{a_i+a_{i+1}})},
+ \quad \sigma_j=\sum_{K\comp j}W(K),\qquad
+ C_j(x)=\sum_{K\comp j}\frac{W(K)}{1-q^{d(K)}x}.
+\]
+Use $\sigma_0=C_0=V_0=1$. In each step omit the positive common
+factor $q^{h\binom n2}$ in \cite[Definition 1.1]{W}.
+Reversing the right composition gives
+\begin{equation}\label{compdef}
+ Z^+(T)=\sum_{k=0}^m S_k(T),\qquad
+ S_k(T)=q^{-hk}C_k(q^{-k}/T)Z(q^kT) C_{m-k}(q^{k+1}T).
+\end{equation}
+Multiplication of the input by $c>0$ multiplies $V_i$ by $c^i$
+and the output by $c^n$. All conclusions below are homogeneous.
+
+For clarity we give the algebra behind \cite[(15), (17), (18)]{W},
+using the interior residue calculation of \cite[\S2]{L}.
+The possible poles of each summand off zero are simple, at $q^{-j}$
+for $0\le j\le n$, since for fixed nonempty sides their indices
+$k-d(K),k,k+1,k+1+d(L)$ are distinct. The functions are regular at
+zero. By reciprocity
+$S_{m-k}(T)=Q^hT^{2h} S_k(1/(QT))$.
+For $1\le j\le n$ the value at $T=q^{-j}$ of
+$(1-q^jT)\sum_{k<j}S_k(T)$ is
+\[
+ R_j=q^{-hj}\sum_{k<j} V_{j-k} C_k(q^{j-k}) C_{n-j}(q^{j-k-1}).
+\]
+Indeed for $k<j-1$ the right composition ends in $j-k-1$,
+and $V_{j-k-1}Z(q^{k-j})=q^{-h(j-k)}V_{j-k}$. For $k=j-1$
+the pole comes from $Z$, with coefficient $q^{-h}B$.
+For $j<n$ joining the last part $j-k$ to the left gives
+\[
+ q^{hj}R_j=
+ \sum_{K\comp j,\,L\comp n-j}
+ \frac{W(K)W(L)}{1-q^{d(K)+d(L)-1}}.
+\]
+This is symmetric in $j,n-j$. The other terms give
+$-Q^h q^{-2hj}R_{n-j}$ by reflection, cancelling the pole.
+At $j=n$ we get $Q^hR_n=\sigma_n$. Reciprocity therefore gives
+\eqref{expansion} at base $Q$ with
+\begin{equation}\label{ends}
+ B^+=\sigma_n,\qquad a_0^+=a_0\sigma_m.
+\end{equation}
+Indeed the endpoint term in \eqref{expansion} removes the two poles,
+leaving a reciprocal polynomial of degree at most $2h$, and only
+$k=0$ survives at zero.
+
+\begin{theorem}\label{formal}
+Let $h\ge1$, $q\ge2$ real, and suppose \eqref{expansion} has
+$a_0=1$, $a_j\ge0$, $B>0$, and
+\[
+ P(T)=\prod_{i=1}^{h+1}(1-b_i T+qT^2),\qquad
+ b_i\in\mathbb R,\quad b_i^2\le4q .
+\]
+After any positive number of steps \eqref{compdef} of arbitrary
+ranks at least two, all $a_j$ and $B$ are strictly positive.
+In the current base $q$ the output satisfies
+\begin{equation}\label{inv}
+ B\le3a_0q^{2h},\qquad
+ D:=a_0^{-1}\sum_{j=0}^h a_j q^{-2j}\le8\cdot 2^h .
+\end{equation}
+\end{theorem}
+
+We work with positive $u_i$, automatic from \eqref{expansion} if
+$B,a_0>0$ and $a_j\ge0$. Set
+\[
+ H_i=\frac{1}{V_i}\sum_{K\comp i}|W(K)|,\qquad
+ R(a,b)=\frac{V_a V_b}{V_{a+b}} .
+\]
+Thus $H_0=H_1=1$ and $2-H_i\le\sigma_i/V_i\le H_i$.
+For each fixed array of masses the transformation of the $a_j$
+is triangular. Define
+\begin{equation}\label{err}
+ E_m=\frac{H_m-1}{q}
+ +\sum_{k=1}^{m-1}\frac{R(k,m-k)H_kH_{m-k}q^{-k}}{q^3-1}
+ +\frac{H_m q^{-m}}{q^2-1}.
+\end{equation}
+
+\begin{lemma}\label{tri}
+The diagonal multiplier is $\sigma_m$. For $0\le j<j+r\le h$
+the multiplier of $a_j$ in $a^+_{j+r}$ is between
+$(1-E_m)V_m Q^r$ and $(1+E_m)V_m Q^r$.
+\end{lemma}
+\begin{proof}
+Consider \eqref{compdef} at zero. When $k=0$, the one-part right
+composition contributes $V_mQ^r$ for $r>0$. The others have last
+part at most $m-1$, so cost at most $(H_m-1)/q$ in these units.
+When $k>0$ the left endpoint factor expands as
+$-\sum_{s\ge1} q^{(k-d)s}T^s$, with $d$ the last part.
+This proves the diagonal assertion as well. Let $d'$ be the last
+part on the right, or zero for the empty side, which requires
+$s=r$. The exponent after division by $Q^r$ is
+\[
+ -k(h-j)-(m-k-d')r-(1+d+d')s\le -k-(1+d+d')s .
+\]
+For a nonempty right side $1+d+d'\ge3$, and otherwise it is at
+least two. Summing over $1\le s\le r$ and then over compositions
+gives the last two terms of \eqref{err}.
+\end{proof}
+
+Whenever $H_i<2$ and $E_i<1$ for all $i\ge1$,
+\eqref{ends} and Lemma~\ref{tri} prove strict positivity, since $a_0>0$.
+They also give the two estimates used to continue the induction:
+\begin{align}
+ \frac{B^+}{a_0^+}&\le
+ \frac{H_n}{2-H_m}\frac{u_n}{a_0},\label{betain}\\
+ D^+&\le 1+\frac{1+E_m}{2-H_m}\,D
+ \left((q/Q)^2+\frac{1}{Q-1}\right).\label{moment}
+\end{align}
+Indeed in the weighted sum for $D^+$ the diagonal terms with $j\ge1$
+give at most $(q/Q)^2D$. The remaining off-diagonal powers are
+$Q^{-2j-r}$ for $r\ge1$, whose sum over $r$ is at most $q^{-2j}/(Q-1)$.
+The prefactor in \eqref{moment} is at least one.
+
+\section{The initial step}
+
+Here the ordinary Weil factorization allows us to treat the two
+smallest bases without assumptions on any higher-rank zeros.
+
+\begin{lemma}\label{initial}
+Under the initial hypotheses of Theorem~\ref{formal}, for $i\ge1$
+we have $H_i\le8/5$ and $E_i\le2/3$.
+\end{lemma}
+\begin{proof}
+Write $y=q^{-1}$, $D_1=1-y$ and
+$D_i=(1-y^i)(1-y^{i-1})$ for $i\ge2$. Then
+$u_i=q^{ih} P(y^i)/D_i$ even for $i=1$, by reciprocity.
+For $1\le a\le b$, set $x_i=y^{i-1/2}$. We have
+\begin{equation}\label{max}
+ R(a,b)\le\prod_{i=1}^a
+ \frac{D_{i+b}}{D_i}\,y^{bh}
+ \left(\frac{1+x_i}{1+x_i y^b}\right)^{2h+2}.
+\end{equation}
+In fact the ratio of a quadratic factor at $y^i$ and $y^{i+b}$
+decreases with its trace $b_j$, since $qy^{2i+b}<1$. The maximum
+is at $b_j=-2\sqrt q$. We can take $h=1$ on the right since
+$y^{b/2}(1+x_i)\le1+x_i y^b$.
+
+For $b\ge2$ the bound at $h=1$ increases with $y$ on $(0,1/2]$.
+To see this, put $x=x_i$ and $c=i-1/2$. The logarithmic derivative
+with respect to $\log y$ of the part after $D_{i+b}/D_i$ is
+\[
+ b+\frac{4cx}{1+x}-\frac{4(c+b)xy^b}{1+xy^b}
+ \ \ge\ b+\frac{2x}{1+x}-\frac{(2+4b)x}{2^b+x}
+ \ \ge\ b-\frac32x\ \ge\ \frac12.
+\]
+Here the coefficient of $c$ is positive, and $(2+4b)2^{-b}\le5/2$.
+For $i\ge2$ each quotient $(1-y^{j+b})/(1-y^j)$ increases, as
+$t/(e^t-1)$ decreases for $t>0$. For $i=1$ the factor
+$(1-y^b)/(1-y)$ increases and the logarithmic derivative of
+$1-y^{b+1}$ is at least $-3/7$. This proves the assertion.
+
+The exceptional split is best estimated with its denominator:
+\[
+ H_2-1=\frac{R(1,1)}{q^2-1}
+ \le y^3\left(\frac{1+\sqrt y}{1+y^{3/2}}\right)^4
+ <\frac{19}{60}.
+\]
+The right expression increases up to $y=1/2$ since its logarithmic
+derivative is at least $3-6y^{3/2}/(1+y^{3/2})>0$.
+
+For the remaining small splits the following are upper bounds.
+Each row is indexed by $a=1,\ldots,\lfloor j/2\rfloor$, with $b=j-a$.
+In \eqref{max} set $h=1$, $y=1/2$ and replace $x_i$ by the slightly
+larger $99/(70\cdot 2^i)$ to check the table by rational arithmetic.
+\[
+\begin{array}{c|ccc}
+ j&1\text{st}&2\text{nd}&3\text{rd}\\ \hline
+ 3&1.46&&\\
+ 4&1.25&1.91&\\
+ 5&0.82&1.07&\\
+ 6&0.50&0.50&0.50
+\end{array}
+\]
+In fact $R(a,b)\le1/2$ for $a+b\ge6$. At the extremal parameters
+$q=2,h=1,b_i=-2\sqrt2$, the sequence $u_i$ increases from $i=3$:
+$u_3<u_4$, and $1<u_i/2^i<2$ for $i\ge4$ by its formula.
+For $a+b>6$ the larger part $b$ is at least four, so at these
+parameters $R(a,b)/R(a,b-1)=u_b/u_{a+b}<1$. Reorder and repeat.
+
+For reproducibility let $H_{j,a}$ count only compositions starting
+with $a$, with the same normalization as $H_j$. Then $H_{j,j}=1$ and
+\[
+ H_{j,a}=R(a,j-a)\sum_{b=1}^{j-a}
+ \frac{H_{j-a,b}}{q^{a+b}-1}\qquad (1\le a<j).
+\]
+Use $H_{2,1}\le19/60$ and the table, bounding all denominators from
+below at $q=2$. This recurrence and \eqref{err} give
+\[
+\begin{array}{c|ccccc}
+ j&1&2&3&4&5\\ \hline
+ H_j\ \text{at most}&1&1.317&1.572&1.569&1.319\\
+ E_j\ \text{at most}&1/6&0.348&0.558&0.611&0.396
+\end{array}
+\]
+Here the $k=1$ term in the sum in $E_2$ is bounded by
+$(19/60)(q^2-1)/(q(q^3-1))\le19/240$.
+For $j\ge6$ induction with $H=8/5$ gives
+\[
+ H_j\le1+\frac H2\sum_{a\ge1}\frac1{2^{a+1}-1}
+ \le1+\frac H3<H,\qquad
+ E_j\le\frac{H-1}2+\frac{H^2}{14}+\frac H{192}<\frac23 .
+\]
+This proves the lemma.
+\end{proof}
+
+For the initial input the Weil factors give
+\[
+ D\le Z(q^{-2})\le
+ \frac{(1+q^{-3/2})^{2h+2}}{(1-q^{-2})(1-q^{-1})}
+ \le 5\cdot2^h .
+\]
+Also
+\[
+ \frac{u_n}{Q^{2h}}\le
+ \frac{(1+q^{1/2-n})^{2h+2}}
+ {(1-q^{-n})(1-q^{1-n})Q^h}
+ <\begin{cases}9/4& n=2,\\ 37/100&n\ge3.\end{cases}
+\]
+For the last bounds the worst case is $q=2,h=1$ and the least
+allowed $n$ in each range. For $n=2$, $\sigma_2\le V_2$, so
+$B^+/a_0^+\le u_2$. For $n\ge3$ use \eqref{betain} with
+$H_n/(2-H_m)\le4$. This proves the first part of \eqref{inv}.
+For \eqref{moment}, the factor multiplying $D$ is at most
+\[
+ \frac76\left(\frac14+\frac13\right),\qquad
+ \frac52\left(\frac1{16}+\frac17\right),\qquad
+ \frac{25}6\left(\frac1{64}+\frac1{15}\right)
+\]
+for $n=2$, $n=3$ and $n\ge4$ respectively, using $H_2\le4/3$.
+All are less than one. This establishes \eqref{inv} after the first step.
+
+\section{Iteration by a positive displacement measure}
+
+Assume now $q\ge4$, $h\ge1$, $B,a_0>0$, $a_j\ge0$, and
+\eqref{inv}. For $i\ge2$, \eqref{expansion} gives
+\begin{equation}\label{special}
+ u_i=\sum_{j=0}^h a_j q^{i(h-j)}
+       +\sum_{j<h} a_j q^{-(i-1)(h-j)} + B f_i,\qquad
+ f_i=\frac{(q-1)q^i}{(q^i-1)(q^i-q)}\le f_2\le\frac4{15}.
+\end{equation}
+Each pair $q^{id}+q^{-(i-1)d}$ for $d>0$ increases with $i$.
+For $d=h$ the gain is at least $q^{ih}(3-1/64)$, even after
+discarding the new reciprocal term. The loss from $B f_i$ is at
+most $4a_0q^{2h}/5$. Thus $u_i$ increases for $i\ge2$. In
+$R(a,b)=\prod_{i=1}^a u_i/u_{i+b}$ all but the first ratio are at
+most one and the first is at most $B/u_2\le3$.
+
+The remaining estimate uses the one-sided finite-place displacement
+measure of \cite[\S5.4, Definition 5.9]{SAC}. For $q=p^f$, take its
+negative displacements at $p$, forget the group label, keep
+$-fs\log p$ for $s\ge1$, divide by $\log p$ and index by $s$.
+This gives $\nu_q=\sum_{s\ge1}q^{-s}\delta_s$, which makes sense
+also for real $q>1$. Here the profiles are exponentials in $s$.
+An interaction of adjacent parts is the Gram entry
+\[
+ \K_{ab}=\frac{1}{q^{a+b}-1}
+ =\int q^{-(a-1/2)s}q^{-(b-1/2)s}\,d\nu_q(s).
+\]
+We need only this measure and the following matrix argument.
+
+Truncate the positive integer indices at $N$. By positive
+semidefiniteness and summing geometric series,
+\[
+ \|\K\|\le\tr\K\le\frac{q^2}{(q^2-1)^2},
+ \qquad \mathbf1^{\mathsf T}\K\mathbf1\le
+ \frac{q^2}{(q^2-1)(q-1)^2}.
+\]
+Take $N\ge j$. Splitting a composition one part at a time bounds
+its product of masses divided by $V_j$ by $3^r$ for $r$ adjacencies.
+Dropping the prescribed total $j$ for compositions of length at
+least two gives
+\[
+ H_j\le1+\sum_{r\ge1}3^r\mathbf1^{\mathsf T}\K^r\mathbf1
+ \le1+\frac{3\mathbf1^{\mathsf T}\K\mathbf1}{1-3\tr\K}
+ \le\frac{257}{177}=:M .
+\]
+In the middle inequality use $\K^r\le\|\K\|^{r-1}\K$ as quadratic
+forms. The bound is independent of $N$. Consequently
+\[
+ E_m\le\frac{M-1}{q}+\frac{3M^2}{(q-1)(q^2-1)}<0.26 .
+\]
+Lemma~\ref{tri} and \eqref{ends} now give strict positivity.
+
+The multiplier of $D$ in \eqref{moment} is at most
+$1.26(1/16+1/15)/(2-M)<1/3$. By \eqref{special} the reciprocal
+term paired with a positive exponent costs at most $q^{-3}$ times
+the forward term, so
+\[
+ \frac{u_n}{a_0 Q^h}\le(1+q^{-3})D+3 f_2,\qquad
+ \frac{B^+}{a_0^+ Q^{2h}}\le
+ \frac{257}{97}\frac{(65/64)\,8\cdot2^h+4/5}{16^h}<3 .
+\]
+This reproduces \eqref{inv} and completes the proof of
+Theorem~\ref{formal}.
+
+\begin{proof}[Proof of Theorem~\ref{curves}]
+Rank one acts as the identity \cite[Example 1.2]{W}.
+For the ordinary curve zeta function the Taylor coefficients count
+effective divisors and $B=\#\operatorname{Jac}(X)(\mathbb F_q)/(q-1)>0$.
+The ordinary Weil theorem and reciprocity give the factorization in
+Theorem~\ref{formal}, including paired real boundary roots. This
+proves the result for $g\ge2$.
+
+For $g=1$ only $a_0$ occurs. Divide by $a_0>0$ before each step,
+scaling $B$ accordingly. The genus-one product formula
+\cite[Theorem 3.4]{W}, extending \cite{EZ}, reads
+\[
+ \sum_{j\ge0}\sigma_j t^j=\prod_{i\ge1} Z(q^{-i}t).
+\]
+Here $Z(T)=1+(q-1)BT/((1-T)(1-qT))$ has strictly positive
+coefficients in every degree. The product converges near zero and
+has the same positivity. Equation~\eqref{ends} completes induction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{L1} C.~D.~Long, \emph{The Riemann hypothesis for pure higher-rank
+zeta functions of curves of genus at least three},
+\href{https://hexagonmath.org/pdf/2612.00486v1}{Hexagon 2612.00486v1}.
+\bibitem{L} C.~D.~Long, \emph{An annulus theorem and the canonical half-sum
+for Weng's higher-rank zeta functions},
+\href{https://hexagonmath.org/pdf/2612.00498v1}{Hexagon 2612.00498v1}.
+\bibitem{SAC} OpenAI, \emph{Synthetic arithmetic cohomology I. Construction
+and Riemann--Roch}, December 25, 2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{OpenAI/math, revision 0364b3e}.
+\bibitem{W} L.~Weng, \emph{Derived zeta functions for curves over finite
+fields}, \href{https://arxiv.org/abs/2203.11488v1}{arXiv:2203.11488v1}.
+\bibitem{EZ} L.~Weng and D.~Zagier, \emph{Higher-rank zeta functions
+for elliptic curves}, Proc. Natl. Acad. Sci. USA \textbf{117} (2020),
+\href{https://doi.org/10.1073/pnas.1912023117}{4546--4558}.
+\bibitem{WZ} L.~Weng and D.~Zagier, \emph{Higher-rank zeta functions
+and $\mathrm{SL}_n$-zeta functions for curves},
+Proc. Natl. Acad. Sci. USA \textbf{117} (2020),
+\href{https://doi.org/10.1073/pnas.1912501117}{6398--6408}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,401 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.10in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Dirac rigidity of three-dimensional lens spaces]{Dirac spectral rigidity of three-dimensional\\ lens spaces of every order}
+\author{Vincent Zhu}
+\date{December 28, 2026}
+\thanks{Vincent Zhu directed the research. OpenAI Codex selected the question,
+developed the argument, checked examples and drafted the paper. Separate
+Codex sessions reviewed the proof. The session working on formalization
+suggested the real variable in Section~2 and the gcd argument in Section~4.}
+
+\begin{abstract}
+We prove Boldt's conjecture that the Dirac spectrum of a three-dimensional
+round lens space determines its spin isometry class, with reversal of
+the spectrum corresponding to reversal of orientation. The proof includes
+composite orders and both spin structures at even order. We recover two
+pairs of residues from the poles of real rational functions. The spectrum
+gives all multiplicative translates of a cosecant sum for each pair.
+Some characters of the unit group are invisible to these sums. We show
+that two pairs coming from a spin lens space resolve the resulting
+ambiguities, including the exceptional reduced moduli $15$ and $30$.
+\end{abstract}
+\maketitle
+
+\section{The spin parameter}
+
+A spin lens space here is a quotient of the unit round three-sphere
+by a free cyclic action, with a choice of spin structure. For
+$\eps\in\{1,-1\}$, two such spaces are $\eps$-isospectral if multiplying
+the eigenvalues of the second Dirac operator by $\eps$ gives the spectrum
+of the first, with multiplicities. We use the convention of
+Boldt~\cite{Boldt} for an $\eps$-spin-isometry, which has orientation
+sign $\eps$ and is compatible with the given spin structures.
+
+\begin{theorem}\label{main}
+If two three-dimensional round spin lens spaces are $\eps$-isospectral,
+there is an $\eps$-spin-isometry between them.
+\end{theorem}
+
+This proves Conjecture~4.12 of \cite{Boldt}. Theorem~4.10 there proves
+the prime-order case, Theorem~3.8 and Remark~3.9 treat homogeneous
+spaces, and Remark~4.11 gives computational evidence up to order
+$10^4$. See also \cite[\S7.1]{Survey} for the relation to the
+scalar spectral problem, and \cite{BL} for a lattice description of
+Dirac multiplicities. We use the two generating functions from
+\cite{Boldt} and keep the contributions at all primitive roots
+together. The finite group labels separate by character orthogonality,
+as in the proof of \cite[Corollary 13.13, equation (13.8)]{SAC}.
+Here the group is a unit group and the test function can have zero
+Fourier coefficients. Controlling the lost information is the main
+step. We prove the needed recovery statements below.
+
+Write the normalized lens space as $L(q;1,p)$, with a generator acting
+on the two complex coordinates by multiplication by $\xi$ and $\xi^p$,
+where $\xi=e^{2\pi i/q}$ and $(p,q)=1$. We use parentheses for gcd.
+Every three-dimensional lens space admits this normalization. Encode
+the spin structure by a unit $P$ modulo $2q$ with $P\equiv p\bmod q$.
+For odd $q$ there is one odd lift. For even $q$ use
+\[
+ P=p+q(h+h_q^p)\pmod{2q},
+\]
+where $h=0,1$ is the spin index and $h_q^p$ is the correction in
+\cite[Proposition 2.2]{Boldt}. For representatives $1\le p<q$ and
+$q>1$ the correction is zero. We allow arbitrary representatives.
+
+For equal orders and lifts $P,S$, Corollaries~2.9 and 2.10 and
+Remark~2.7 of \cite{Boldt} give the $\eps$-spin-isometry criterion
+\begin{equation}\label{iso}
+ P\equiv\eps S\pmod{2q}
+ \qquad\text{or}\qquad PS\equiv\eps\pmod{2q}.
+\end{equation}
+Indeed, when $q$ is odd, a congruence modulo $q$ between odd numbers
+already holds modulo $2q$. When $q$ is even, write $P=p+qH$,
+$S=s+qH'$. The respective congruences modulo $q$ require the
+additional parities $(p-\eps s)/q\equiv H+H'$ and
+$(ps-\eps)/q\equiv H+H'$ modulo $2$. These are precisely the
+corrections in Corollary~2.10 since $p,s$ are odd.
+
+For $\sigma=\pm1$ let $F_\sigma(z)$ generate the multiplicities of
+the eigenvalues $\sigma(3/2+j)$, with $j\ge0$ indexing powers of $z$.
+By B\"ar's formula in \cite[Corollary 3.6 and p.~757]{Boldt}, with
+$t_k=\pi k/q$ and $D_a(t,z)=1-2z\cos(2at)+z^2$, we have
+\begin{equation}\label{series}
+ F_\sigma(z)=\frac{2}{q}\sum_{k=0}^{q-1}
+ \frac{\cos((P-\sigma)t_k)-z\cos((P+\sigma)t_k)}
+ {D_1(t_k,z) D_P(t_k,z)} .
+\end{equation}
+For even $q$, the shift by $qH$ incorporates the spin factor $(-1)^{kH}$.
+For odd $q$, each integer $(q+1)(p\pm1)$ has the same residue as
+$P\pm1$ modulo $q$, and both integers are even. This gives
+\eqref{series} in both cases, including the homogeneous ones.
+
+Replacing $S$ by $-S$ interchanges the signs in \eqref{series}.
+It therefore suffices to treat equal signed spectra and prove
+\eqref{iso} with $\eps=1$. Equality of the series is equivalent to
+equality of the two rational functions on $0<z<1$, since all roots of
+the denominators have modulus one. Only $k=0$ contributes a pole
+at $1$, with term $2/(q(1-z)^3)$. Thus the orders agree.
+For $q=1$ the assertion follows immediately.
+
+\section{What the poles determine}
+Let $q\ge2$, choose $R\equiv P^{-1}\bmod 2q$ and put
+\[
+ x=(P-1)/2,\quad y=(R-1)/2\qquad\text{in }\Z/q\Z .
+\]
+We will use both the pair $(x,y)$ and the analogous pair
+$(-x-1,-y-1)$ for $-P$. Write $d_0=(q,x)$ and $d_1=(q,x+1)$.
+
+\begin{lemma}\label{poles}
+The functions $F_+,F_-$ determine $d_0,d_1$. If $P\not\equiv\pm1\bmod q$,
+they also determine for every unit $k\bmod q$ the two sums
+\begin{equation}\label{data}
+ \sum_{a=P,R}\csc((a-1)t_k),\qquad
+ \sum_{a=P,R}\csc((a+1)t_k),
+\end{equation}
+where repeated entries are counted twice.
+\end{lemma}
+
+\begin{proof}
+For $0<z<1$ put $X=(z+1/z)/2$. Since $D_a(t,z)=2z(X-\cos(2at))$,
+the sum and difference in \eqref{series} give
+\begin{align*}
+ C(X)&=\frac{qz^2}{1-z}(F_+(z)+F_-(z))
+  =\sum_{j=0}^{q-1}
+ \frac{\cos(Pt_j)\cos t_j}{(X-\cos(2t_j))(X-\cos(2Pt_j))},\\
+ T(X)&=\frac{qz^2}{1+z}(F_+(z)-F_-(z))
+  =\sum_{j=0}^{q-1}
+ \frac{\sin(Pt_j)\sin t_j}{(X-\cos(2t_j))(X-\cos(2Pt_j))}.
+\end{align*}
+These values determine the rational functions on the right since
+$X$ runs through $(1,\infty)$ and clearing denominators gives polynomial
+identities. Each summand is unchanged under $j\mapsto-j$ or $j\mapsto j+q$.
+
+Fix $k$ with $2k\not\equiv0\bmod q$. Write $t=t_k$, $c=\cos(2t)$.
+Only indices $\pm k,\pm Rk$ can give poles at $c$. A repeated
+denominator factor occurs precisely when $Pk\equiv\delta k\bmod q$
+for some $\delta=\pm1$. In that case only $\pm k$ occur, and with
+$\eta=(-1)^{(P-\delta)k/q}$ the coefficients of $(X-c)^{-2}$ in
+$C,T$ are
+\[
+ 2\eta\cos^2t,\qquad 2\delta\eta\sin^2t.
+\]
+Neither vanishes, so both $\delta$ and $\eta$ are known. In particular
+we know exactly when $k(P-\delta)/2\equiv0\bmod q$ for either choice of
+$\delta$. For even $q$ the index $q/2$ contributes alone at $-1$.
+Its coefficient of $(X+1)^{-2}$ in $T$ equals $(-1)^x$, which tells
+whether $x$ or $x+1$ is even. The index $0$ annihilates both. Counting
+all indices that annihilate $x$ and $x+1$ gives $d_0,d_1$.
+
+Now let $k$ be a unit and $P\not\equiv\pm1\bmod q$. There are four
+distinct indices. The terms at $\pm Rk$ exchange the two denominator
+factors with $P$ replaced by $R$, and the numerators transform in the
+same way since $PR\equiv1\bmod 2q$. Thus, writing $C_c,T_c$ for the
+coefficients of $(X-c)^{-1}$, we obtain
+\[
+ \binom{C_c}{T_c}
+ =\sum_{a=P,R}
+ \frac{1}{\sin((a-1)t)\sin((a+1)t)}
+ \binom{\cos(at)\cos t}{\sin(at)\sin t}.
+\]
+Here we used $\cos(2t)-\cos(2at)=2\sin((a-1)t)\sin((a+1)t)$.
+The difference of the sums in \eqref{data} equals $2\tan(t) C_c$,
+and their sum equals $2\cot(t) T_c$. This recovers both.
+\end{proof}
+
+If $P\equiv\delta\bmod q$ for some $\delta=\pm1$, then
+$(q,(P-\delta)/2)$ is either $q$ or $q/2$. The first possibility gives
+$P\equiv\delta\bmod 2q$, the second $P\equiv\delta+q\bmod 2q$.
+Thus in this case the gcds already identify $P$, including at $q=2$.
+For the rest of the proof assume $P\not\equiv\pm1\bmod q$.
+
+\section{Sums of two translates}
+For $N>2$ write $U_N=(\Z/N\Z)^\times$, and set
+\[
+ f_N(a)=\csc(2\pi a/N),\qquad
+ \Phi_A(k)=\sum_{a\in A} f_N(ka)\quad(k\in U_N)
+\]
+for a multiset $A$ of two units. We use the same letter for its
+multiplicity function. If $4\mid N$, identify each $a$ with
+$N/2-a$. Otherwise make no identifications. Write $[a]$ for the
+resulting class. Negation of classes is well defined and fixed-point
+free. Indeed $a\ne-a$ in $U_N$, and $N/2-a=-a$ is impossible.
+
+\begin{lemma}\label{recover}
+Suppose $N\notin\{15,30\}$. The function $\Phi_A$ determines the two
+classes $[a]$ with multiplicities, unless they are negatives of each
+other. It always detects whether this cancellation occurs.
+\end{lemma}
+
+\begin{proof}
+For a character $\chi$ of $U_N$ we have
+\begin{equation}\label{fourier}
+ \sum_{k\in U_N}\chi(k)\Phi_A(k)=
+ \left(\sum_{b\in U_N}\chi(b) f_N(b)\right)
+ \sum_{a\in A}\overline{\chi(a)}.
+\end{equation}
+If $\chi(-1)=-1$, extend $\chi$ by zero at nonunits. Then
+\begin{equation}\label{cot}
+ \sum_{b\in U_N}\chi(b)\cot(\pi b/N)
+   =\frac{2N}{\pi} L(1,\chi)\ne0 .
+\end{equation}
+Indeed the partial fraction expansion of the cotangent
+\cite[4.22.3]{DLMF} gives the symmetric sum of $N/(\pi(b+jN))$
+over integers $j$. Sum first over the reduced residues $1\le b<N$
+at a common truncation $|j|\le M$. Pairing positive and negative
+integers gives twice the positive sum in the limit, since the unpaired
+end block is $O_N(M^{-1})$. Every odd character is nonprincipal,
+so Dirichlet's nonvanishing theorem applies, also for imprimitive
+characters \cite[Theorem 19.16]{Suth}.
+
+Suppose two multisets $A,B$ give the same function $\Phi$. Write
+$D=A-B$ and $H(a)=D(a)-D(-a)$. First let $N$ be odd. Since
+\[
+ f_N(a)=\cot(\pi a/N)-\cot(2\pi a/N),
+\]
+the first factor on the right in \eqref{fourier} for odd $\chi$ is
+\eqref{cot} multiplied by $1-\overline{\chi(2)}$. It follows that
+$H$ has zero Fourier coefficient at every odd character with
+$\chi(2)\ne1$. Its even coefficients vanish by antisymmetry.
+Thus $H(2a)=H(a)$ by Fourier inversion on the finite group $U_N$.
+
+If $H\ne0$, the sum of its positive values is $2$ or $4$. To see this,
+start with the four entries of $A$ and $-B$ together and cancel
+opposite entries in pairs. The number left equals that positive sum.
+Every positive orbit under doubling has size $\ord_N(2)$, so this
+order divides $4$. Consequently $N\mid 15$. For $N=3$ or $5$,
+$-1$ is a power of $2$, which contradicts antisymmetry of a nonzero
+$H$. The only remaining possibility is $15$.
+
+If $N=2m$ with $m$ odd, reduction gives a bijection $U_N\to U_m$.
+For an odd representative $a$,
+\[
+ f_{2m}(a)=-f_m\bigl((m+1)a/2\bigr).
+\]
+Multiplication by $(m+1)/2$ permutes $U_m$. We again deduce $H=0$
+except possibly when $N=30$.
+
+Finally let $4\mid N$ and put $h=1+N/2\in U_N$. This unit has order
+two and $ha=a+N/2$ for units $a$. The term $\cot(2\pi a/N)$ is
+invariant under multiplication by $h$. Its transform at $\chi$ with
+$\chi(h)=-1$ therefore vanishes. For odd $\chi$ with this property
+the transform of $f_N$ is exactly \eqref{cot}. It follows from
+\eqref{fourier} that $H(a)-H(ha)=0$, since every Fourier coefficient
+of this difference vanishes. This says
+\[
+ D(a)+D(-ha)=D(-a)+D(ha).
+\]
+The left and right sides are the sums on $[a]$ and $[-a]$,
+respectively, with a common factor of two if a class is a singleton.
+This includes $N=4$.
+
+Thus in each nonexceptional case the two multisets have the same
+signed multiplicity on every pair of opposite classes. For a
+two-element multiset, zero signed multiplicities mean that the entries
+cancel. Otherwise both entries can be read off with multiplicity.
+\end{proof}
+
+\section{Resolving the ambiguities}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take two lifts $P,S$ giving the same signed spectra. By
+Lemma~\ref{poles} and the argument following it, we may suppose
+that neither lift is congruent to $1$ or $-1$ modulo their common
+order $q$.
+
+We first work with the pair $x,y$ associated to $P$. The argument
+also applies with $P$ and $S$ both negated, since this interchanges
+the two generating functions for both spaces. We have
+\begin{equation}\label{inverse}
+  x+y+2xy\equiv0\pmod q
+\end{equation}
+by $PR\equiv1\bmod 2q$. In particular $(q,x)=(q,y)=d_0$.
+Indeed $y\equiv-Rx\bmod q$. Put $d=d_0$ and $N=q/d>2$.
+Reduction $U_q\to U_N$ is onto by the Chinese remainder theorem.
+The first sum of \eqref{data} is therefore known for all reduced
+unit arguments, and is precisely $\Phi_A$ for
+\[
+ A=\{x/d,y/d\}\subset U_N
+\]
+with multiplicities. For $-P$ this argument uses the negative of the
+second sum of \eqref{data}, with divisor $d_1$.
+
+Call a pair exceptional if its reduced modulus belongs to $\{15,30\}$.
+For every other pair, Lemma~\ref{recover} gives its entries in
+$\Z/q\Z$ up to order and, when $4\mid N$, the possible reflection
+\begin{equation}\label{reflection}
+ u\longmapsto q/2-u,
+\end{equation}
+unless the classes cancel. If they do cancel, we know that fact,
+and it means exactly that
+\begin{equation}\label{cancel}
+ y=-x\quad\text{or}\quad y=x+q/2\quad\text{in }\Z/q\Z ,
+\end{equation}
+where the second alternative requires $4\mid N$.
+
+\smallskip
+\noindent\emph{A nonexceptional pair without cancellation.}
+By changing both signs we may use $x,y$ for this pair. An entry of
+$\{x,y\}$ shared by the corresponding pair for $S$ determines the
+unordered pair of lifts $\{P,R\}$, since either lift determines its
+inverse. The only other possibility is that both entries are reflected.
+Substituting the two reflected entries in \eqref{inverse} gives
+$-x-y+2xy\equiv0\bmod q$. Hence $2(x+y)\equiv0\bmod q$.
+The case $x+y\equiv0$ would give cancellation, and
+$x+y\equiv q/2$ simply interchanges the entries under reflection.
+This proves \eqref{iso} in this case.
+
+\smallskip
+\noindent\emph{Both pairs cancel.}
+Assume neither pair is exceptional. If $y=-x$ and also $y+1=-(x+1)$
+modulo $q$, then $q\mid2$, which was excluded. Thus one of the pairs
+has the shift in \eqref{cancel}. A shift for one gives a shift for both,
+as it means $R\equiv P+q\bmod 2q$. This conclusion holds for $S$ too,
+since both cancellations were detected.
+
+The shift implies
+\begin{equation}\label{shift}
+ 4x(x+1)=P^2-1\equiv q\pmod{2q}.
+\end{equation}
+In particular $8\mid q$, since $P$ is odd. It also implies
+$4\mid q/d_i$ for $i=0,1$. Indeed $d_0\mid q/2$ because it divides $x$, $y$ and $q$.
+The units $x/d_0,y/d_0$ modulo $q/d_0$ are therefore odd. They differ
+by half the modulus, so that half is even. The same reasoning
+applies to the other pair.
+
+By \eqref{shift}, $x(x+1)$ is an odd multiple of $q/4$. Thus
+\[
+ d_0d_1=(q,x(x+1))=q/4,\qquad (d_0,d_1)=1.
+\]
+Write $x'=(S-1)/2$. The equal gcds at the two spaces imply that
+$x/d_0$ and $x'/d_0$ are odd, as are $(x+1)/d_1$ and $(x'+1)/d_1$.
+Consequently both $2d_0$ and $2d_1$ divide $x-x'$. Their least
+common multiple is $q/2$. Thus $x'$ is $x$ or $y$ modulo $q$.
+
+\smallskip
+\noindent\emph{An exceptional reduced modulus.}
+The two reduced moduli $q/d_0$ and $q/d_1$ have least common multiple
+$q$ because $(d_0,d_1)=1$. If both belong to $\{15,30\}$, then $q$
+divides $30$ and both moduli are divisible by $3$. Neither $x$ nor
+$x+1$ can then be divisible by $3$. This forces $x\equiv1\bmod 3$,
+contrary to $P=2x+1$ being a unit.
+
+If exactly one is exceptional, we may arrange that it is $q/d_0$.
+The other pair must cancel, since otherwise we are in the first case.
+A shift would force both reduced moduli to be divisible by $4$.
+Consequently $y+1\equiv-(x+1)\bmod q$. Applying \eqref{inverse}
+to $-P$ gives $q\mid 2(x+1)^2$. Since $(x,x+1)=1$, we have
+$d_0\mid2$, and therefore $q\mid60$. Now $q/(q,2)$ is squarefree.
+It divides $x+1$, implying $q\mid2(x+1)$ and
+$P\equiv-1\bmod q$. This was excluded, completing the proof.
+\end{proof}
+
+In particular the spectrum of a fixed spin structure is symmetric
+about zero precisely when $P^2\equiv-1\bmod 2q$. Indeed, by
+\eqref{iso} the only alternative is $P\equiv-P\bmod 2q$, which
+requires $q=1$ and then gives the same conclusion. The converse also
+follows from \eqref{series} by swapping the two coordinates. For odd
+$q$ this condition reduces to $p^2\equiv-1\bmod q$. For even $q$ it
+is impossible modulo $4$. These consequences agree with
+\cite[Example 2.11 and Remark 4.13]{Boldt}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Boldt}
+S.~Boldt, \emph{Properties of the Dirac spectrum on three dimensional
+lens spaces}, Osaka J. Math. \textbf{54} (2017), 747--765,
+\href{https://doi.org/10.18910/67012}{doi:10.18910/67012}.
+\bibitem{BL}
+S.~Boldt and E.~A.~Lauret, \emph{An explicit formula for the Dirac
+multiplicities on lens spaces}, J. Geom. Anal. \textbf{27} (2017),
+\href{https://arxiv.org/abs/1412.2599}{arXiv:1412.2599}.
+\bibitem{Survey}
+E.~A.~Lauret, R.~J.~Miatello and J.~P.~Rossetti, \emph{Recent results
+on the spectra of lens spaces}, 2019,
+\href{https://arxiv.org/abs/1904.01146}{arXiv:1904.01146}.
+\bibitem{DLMF}
+National Institute of Standards and Technology, \emph{Digital Library
+of Mathematical Functions},
+\href{https://dlmf.nist.gov/4.22.E3}{equation 4.22.3}.
+\bibitem{SAC}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and
+Riemann--Roch}, December 25, 2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{OpenAI/math, revision 0364b3e}.
+\bibitem{Suth}
+A.~V.~Sutherland, \emph{The analytic class number formula}, MIT 18.785,
+Fall 2021, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes19.pdf}{Lecture 19}, Theorem 19.16.
+\end{thebibliography}
+\end{document}

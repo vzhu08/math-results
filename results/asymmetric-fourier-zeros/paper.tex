@@ -1,0 +1,360 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\La}{\Lambda}
+\newcommand{\la}{\lambda}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[Fourier nonuniqueness at exponential scales]{Fourier nonuniqueness for asymmetric sampling\\
+at exponential and faster scales}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra,
+working in Codex, identified the problem, developed the argument and
+drafted the paper. Separate AI sessions checked the proof and its scope.}
+\date{December 28, 2026}
+
+\begin{abstract}
+We give spacing conditions under which infinitely many linearly
+independent Schwartz functions vanish on one prescribed set and have
+Fourier transforms vanishing on another. For example, gaps bounded
+below at infinity by $A/\log(1+|x|)$ in space and $B e^{-|\xi|}$
+in frequency suffice for any $A>1/2$ and $B>0$. We also treat stretched
+exponentials and a class of faster growth rates. We interpolate the
+spatial samples on a finite window, erase the unwanted Fourier values
+with disjoint smooth bumps, and iterate. The resulting error gains
+one polynomial weight, which gives convergence in Schwartz space
+from a contraction in a single norm.
+\end{abstract}
+\maketitle
+
+\section{A gap between interpolation and uniqueness}
+
+Suppose we know a function $f$ on a set $\La$ and its Fourier transform
+on a set $M$. Do the samples determine $f$? We work on the real line
+with
+\[
+ \widehat f(\xi)=\int_{\R} f(x)e^{-2\pi i x\xi}\,\dd x.
+\]
+Write $\check g$ for the inverse transform. Let
+$\La=(\la_j)_{j\in\Z}$ and $M=(\mu_j)_{j\in\Z}$ be strictly increasing
+real sequences tending to $-\infty$ and $+\infty$ at their respective
+ends. We identify each sequence with its range and write
+$\Delta\la_j=\la_{j+1}-\la_j$ and $\Delta\mu_j=\mu_{j+1}-\mu_j$.
+
+Kulikov, Nazarov and Sodin \cite[Theorem~1 and \S7]{KNS} proved a
+nonuniqueness theorem for spacings governed by conjugate powers.
+Lysen \cite[Theorem~2]{Lysen} obtained uniqueness criteria that allow
+much greater asymmetry. His density comparison
+\cite[pp.~8--11]{Lysen} identifies an obstacle to proving optimality.
+Ruling out a reconstruction formula leaves open whether simultaneous
+vanishing of the samples forces $f=0$. We give a nonuniqueness
+criterion for a family of rapidly increasing scales.
+
+Let $S\colon[0,\infty)\to[0,\infty)$ be continuous, strictly increasing
+and unbounded, with $S(0)=0$ and inverse $h$. Assume that for each
+$0<d<1$ some $\tau=\tau(d)\in(0,1)$ satisfies
+\begin{equation}\label{growth}
+ S(dh(R))=O_d(R^\tau)\qquad(R\to\infty).
+\end{equation}
+
+\begin{theorem}\label{main}
+If \eqref{growth} holds and
+\begin{equation}\label{gaps}
+ \liminf_{|j|\to\infty} h(|\la_j|)\Delta\la_j>\tfrac12,\qquad
+ \liminf_{|j|\to\infty} S(|\mu_j|)\Delta\mu_j>0,
+\end{equation}
+then the complex vector space
+\[
+ \{ f\in\Sc(\R): f|_{\La}=0,\ \widehat f|_M=0\}
+\]
+is infinite-dimensional.
+\end{theorem}
+
+In particular the samples fail to determine a function in the space
+$H=\{f\in L^2(\R): xf,\xi\widehat f\in L^2(\R)\}$ used for uniqueness
+in \cite{Lysen}. The smaller space $H(S)$ used there for interpolation
+has an additional weight on the Fourier side. We make no assertion
+about the kernel in that space.
+
+\subsection*{Examples and the constant}
+For $S(t)=\exp(t^a)-1$ with any $a>0$ the left side of
+\eqref{growth} is $(1+R)^{d^a}-1$. The condition also holds for
+$S(t)=\exp(\exp t-1)-1$, since
+$\log(1+S(dh(R)))=(1+\log(1+R))^d-1$.
+In the case $a=1$ consider
+\[
+ \la_j=\frac{Aj}{\log(2+|j|)},\qquad
+ \mu_j=\operatorname{sgn}(j)\log(1+B|j|),\qquad A,B>0.
+\]
+The two products in \eqref{gaps} tend to $A$ and $B$, respectively,
+by the mean value theorem. No fixed negative power of $|\mu_j|$
+bounds the second spacing from below.
+
+For this example the constant $1/2$ separates two different dimensions
+of the kernel. When $A>1/2$, Theorem~\ref{main} applies for every $B>0$.
+When $A<1/2$, take $2A<\eta<1$ and use $S_\eta(t)=e^{\eta t}-1$.
+It is widely admissible in the sense of \cite[Definition~2]{Lysen},
+since its Taylor coefficients are nonnegative and
+$S_\eta' S_\eta^{\delta-3/2}\to0$ for $0<\delta<1/2$.
+The new products tend to $A/\eta<1/2$ and zero. Thus
+\cite[Corollary~4]{Lysen} gives a finite-dimensional kernel even
+in $H$. This comparison leaves $A=1/2$ undecided.
+
+\subsection*{Method}
+For $L\subset\La$ write $s(L)$ for the sequences on $L$ with all norms
+\[
+ \norm{u}_p=\sup_{x\in L}(1+|x|)^p |u(x)|,\qquad p=0,1,\ldots,
+\]
+finite. We will prove the following interpolation statement.
+
+\begin{proposition}\label{tail}
+Under the hypotheses of Theorem~\ref{main}, for some $R_0$ and
+$L=\{\la\in\La:|\la|\ge R_0\}$ there is a continuous linear map
+$J\colon s(L)\to\Sc(\R)$ with
+\[
+ (Ju)|_L=u,\qquad \widehat{Ju}|_M=0.
+\]
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Adjoin to $M$ the midpoints of the gaps with $\mu_j>1$, obtaining
+$M'$. Each half of such a gap has a left endpoint at least $\mu_j$.
+Its product in \eqref{gaps} is at least half the original product.
+The negative tail is unchanged. Use Proposition~\ref{tail} with $M'$
+to get $L$ and $J$.
+
+For each added point $z$ take $g_z\in C_c^\infty(\R)$ equal to one
+at $z$ and zero on $M'\setminus\{z\}$. This is possible by local
+finiteness. The functions
+\[
+ \check g_z-J(\check g_z|_L)
+\]
+vanish on $L$ and their transforms vanish on $M$. They are independent
+since the transforms take the coordinate values on $M'\setminus M$.
+The remaining evaluations on the finite set $\La\setminus L$ impose
+only finitely many linear equations on their span.
+\end{proof}
+
+Adve \cite[\S2]{Adve} inverts a sample operator using an approximate
+interpolant for two polynomially separated sets. Here the second set
+can be much denser. We adapt the iteration of
+\cite[Lemma~6.11 and (6.8)]{OAI}. We retain the part satisfying the
+Fourier constraints and pass the discarded samples to the next step.
+The error gains one level in the norms of $s(L)$. This lets us use a
+single tail cutoff for convergence in every Schwartz seminorm. The
+argument is linear over $\C$. All estimates used in the iteration
+are proved below.
+
+\section{Finite interpolation and localization}
+
+We first record the growth consequences of \eqref{growth}. There
+is a finite $D$ with
+\begin{equation}\label{polylog}
+ h(R)=O((\log R)^D).
+\end{equation}
+Indeed take $d=1/2$ and set $R=S(y)$ in \eqref{growth}. For some
+$\tau<\theta<1$ and all $y\ge Y$ large enough,
+$\log S(y/2)\le\theta\log S(y)$. Take $S(Y)>1$.
+Iterating down to $[Y,2Y]$ gives
+$\log S(y)\gtrsim y^{\log_2(1/\theta)}$, proving \eqref{polylog}.
+
+We use a finite form of Ingham's inequality \cite{Ingham}, including
+the dependence on the separation.
+
+\begin{lemma}\label{gram}
+Suppose distinct real points of a finite set $E$ are at least
+$\delta>0$ apart and $T\delta>1$. For any $\la\in E$ there is
+$v\in L^2[-T/2,T/2]$ satisfying
+\[
+ \int_{-T/2}^{T/2} v(\xi)e^{2\pi i x\xi}\,\dd\xi
+ =\one_{\{x=\la\}}\quad (x\in E),\qquad
+ \norm{v}_2\le(\kappa T)^{-1/2},
+\]
+where $\kappa>0$ depends only on $T\delta$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ send $v$ to the displayed integrals. To bound $AA^*$ from
+below, insert the weight $\cos(\pi\xi/T)$ on the band in the squared
+norm of $A^*z$. This weight lies between zero and one. Dividing the
+weighted Gram matrix by $T$ gives entries
+\[
+ \int_{-1/2}^{1/2} \cos(\pi t)e^{2\pi i u t}\,\dd t
+ =\frac2\pi\frac{\cos(\pi u)}{1-4u^2},
+ \qquad u=T(x-y),\quad x,y\in E.
+\]
+The diagonal is $2/\pi$. Ordering the other points on each side of
+$x$, the absolute off-diagonal row sum divided by $2/\pi$ is at most
+\[
+ 2\sum_{m\ge1}\frac{1}{4m^2(T\delta)^2-1}
+ <2\sum_{m\ge1}\frac{1}{4m^2-1}=1,
+\]
+where the last sum telescopes. Thus $AA^*\ge\kappa T I$ by diagonal
+dominance. Taking $v=A^*(AA^*)^{-1}e_\la$ gives the desired samples
+and squared norm $\langle(AA^*)^{-1}e_\la,e_\la\rangle$.
+\end{proof}
+
+Fix $\alpha$ strictly between $1/2$ and the first lower limit in
+\eqref{gaps}. Choose constants with
+\[
+ (2\alpha)^{-1}<c<b<d<1.
+\]
+Use \eqref{growth} at $d$ to fix $\tau<1$.
+In the rest of the proof, for each sufficiently large node $\la$
+in absolute value, set $R=|\la|$ and $H_R=h(2R)$. Implicit constants
+are independent of $\la$ and of a sufficiently large lower cutoff $R_0$.
+
+The set $E_R=\La\cap[-2R,2R]$ is separated by $\alpha/H_R$.
+Indeed use \eqref{gaps} at the left endpoint of each gap. The
+finitely many exceptional gaps have fixed positive lengths, and
+$H_R\to\infty$. In particular
+\begin{equation}\label{count}
+ \#\{\la\in\La:r\le|\la|<2r\}\lesssim r h(4r)
+\end{equation}
+for large $r$.
+
+Apply Lemma~\ref{gram} to $E_R$ with $T=2cH_R$. Then
+$T\delta=2c\alpha>1$. Extend the resulting $v_\la$ by zero.
+Cauchy--Schwarz gives $\norm{v_\la}_1\le\kappa^{-1/2}$.
+Fix $\chi\in C_c^\infty(-1,1)$ of integral one and put
+\[
+ W_\la(x)=\check v_\la(x)\check\chi(x-\la),\qquad
+ g_\la=\widehat W_\la.
+\]
+The values on $E_R$ are unchanged. The transform $g_\la$ is the
+convolution of $v_\la$ with $\chi(\xi)e^{-2\pi i\la\xi}$. It is
+uniformly bounded and supported on $[-bH_R,bH_R]$, since
+$cH_R+1\le bH_R$ for large $R$. For integers $k,N\ge0$,
+\begin{equation}\label{W}
+ |W_\la^{(k)}(x)|\lesssim_{k,N} H_R^k(1+|x-\la|)^{-N}.
+\end{equation}
+This follows by differentiating the integral for $\check v_\la$
+and using rapid decay of the derivatives of $\check\chi$.
+
+\section{Imposing the Fourier zeros}
+
+In $[-dH_R,dH_R]$ the second sequence has separation at least
+$\gamma R^{-\tau}$ for a fixed $\gamma>0$. Indeed, for a gap with
+both endpoints there, the left endpoint obeys
+$S(|\mu_j|)\le S(dh(2R))\lesssim R^\tau$. Use the second inequality
+of \eqref{gaps}, absorbing finitely many exceptions. This larger
+interval contains the unit enlargement of $[-bH_R,bH_R]$ for large $R$.
+
+Set $w=\gamma R^{-\tau}/3$ and choose $\psi\in C_c^\infty(-1,1)$
+with $\psi(0)=1$. Define
+\[
+ \widehat D_\la(\xi)=
+ \sum_{\substack{\mu\in M\\|\mu|\le bH_R}}
+ g_\la(\mu)\psi\left(\frac{\xi-\mu}{w}\right),
+ \qquad F_\la=W_\la-D_\la.
+\]
+The bumps are disjoint, and none meets any other node even at the
+ends of the smaller interval. Hence $\widehat F_\la|_M=0$.
+
+There are $O(H_R R^\tau)$ terms. The inverse transform of a bump
+before multiplication by $g_\la(\mu)$ is
+$w e^{2\pi i\mu x}\check\psi(wx)$. Therefore
+\begin{equation}\label{D}
+ |D_\la^{(k)}(x)|\lesssim_{k,N}
+ H_R^{k+1}(1+|x|/R^\tau)^{-N}.
+\end{equation}
+In particular the erased terms contribute on a spatial scale
+$R^\tau$ smaller than $R$. This is where the strict power saving in
+\eqref{growth} enters the proof.
+
+\section{Summing the errors}
+
+Let $L=\{\la\in\La:|\la|\ge R_0\}$ for a lower cutoff to be fixed.
+For $u\in s(L)$ set
+\[
+ F(u)=\sum_{\la\in L}u(\la)F_\la,\qquad
+ Eu=u-F(u)|_L .
+\]
+Use the Schwartz seminorms
+$q_{k,m}(f)=\sup_x (1+|x|)^m |f^{(k)}(x)|$.
+The bounds \eqref{W} and \eqref{D} give
+$q_{k,m}(F_\la)\lesssim_{k,m} H_R^{k+1}R^m$.
+With $r=2^jR_0$ for $j\ge0$ throughout the sums over $r$, we obtain
+from \eqref{count} and \eqref{polylog}
+\begin{equation}\label{F}
+ \sum_{\la\in L}|u(\la)|q_{k,m}(F_\la)
+ \lesssim_{k,m}\norm{u}_{m+2}\sum_r \frac{h(4r)^{k+2}}r
+ \lesssim_{k,m}\norm{u}_{m+2}.
+\end{equation}
+This proves convergence in $\Sc(\R)$ and $\widehat{F(u)}|_M=0$.
+
+On $L$ let $e_\la(x)=\one_{\{x=\la\}}-F_\la(x)$.
+For $|x|\le2R$ we have $e_\la(x)=D_\la(x)$ by the interpolation
+on $E_R$. For $|x|>2R$, use $|x-\la|\ge|x|/2$ in \eqref{W}.
+Together with \eqref{D} these give
+\[
+ \norm{e_\la}_{p+1}\lesssim_p H_R R^{\tau(p+1)}.
+\]
+Since $Eu=\sum u(\la)e_\la$, a second application of \eqref{count}
+now yields
+\begin{equation}\label{E}
+ \norm{Eu}_{p+1}\le C_p\norm{u}_p
+ \sum_r h(4r)^2 r^{1+\tau(p+1)-p}
+\end{equation}
+whenever the series converges.
+
+\begin{proof}[Proof of Proposition~\ref{tail}]
+Choose an integer $p_0>(1+\tau)/(1-\tau)$. For $p\ge p_0$ the
+exponent in \eqref{E} is negative. The series converges by
+\eqref{polylog} and tends to zero as $R_0\to\infty$ for each such
+$p$. Thus $E$ sends $s(L)$ to itself. Fix $R_0$ large enough that
+\[
+ \norm{Eu}_{p_0}\le\norm{Eu}_{p_0+1}\le\tfrac12\norm{u}_{p_0}.
+\]
+For this one choice of $R_0$ we have
+\[
+ \sum_{n\ge0}\norm{E^n u}_p\lesssim_p\norm{u}_{\max(p,p_0)}
+ \qquad(p\ge0).
+\]
+Indeed the assertion holds for $p\le p_0$ by geometric summation.
+For the step from $p$ to $p+1$, separate $n=0$ and apply
+\eqref{E} to $E^{n-1}u$ for each $n\ge1$.
+
+By \eqref{F} the series $Ju=\sum_{n\ge0}F(E^n u)$ converges in every
+Schwartz seminorm and defines a continuous linear map. Its Fourier
+transform vanishes on $M$. The values on $L$ telescope to $u$ since
+$F(E^n u)|_L=E^n u-E^{n+1}u$. This proves the proposition.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Adve} A. Adve,
+\emph{Density criteria for Fourier uniqueness phenomena in $\R^d$},
+\href{https://arxiv.org/abs/2306.07475}{arXiv:2306.07475}, 2023.
+\bibitem{Ingham} A. E. Ingham,
+\emph{Some trigonometrical inequalities with applications to the theory of series},
+Math. Z. \textbf{41} (1936), 367--379.
+\bibitem{KNS} A. Kulikov, F. Nazarov and M. Sodin,
+\emph{Fourier uniqueness and non-uniqueness pairs},
+J. Math. Phys. Anal. Geom. \textbf{21} (2025), 84--130.
+\href{https://doi.org/10.15407/mag21.01.04}{doi:10.15407/mag21.01.04}.
+\bibitem{Lysen} T. K. Lysen,
+\emph{Critical and asymmetric Fourier uniqueness pairs},
+\href{https://arxiv.org/abs/2509.17600v2}{arXiv:2509.17600v2}, 2025.
+\bibitem{OAI} OpenAI,
+\emph{Artin holomorphy and positive interpolation},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{preprint},
+25 December 2026, \S6, Lemma~6.11 and (6.8).
+\end{thebibliography}
+\end{document}

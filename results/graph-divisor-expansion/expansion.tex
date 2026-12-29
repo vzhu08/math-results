@@ -1,0 +1,322 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\In}{\operatorname{in}}
+\newcommand{\Out}{\operatorname{out}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Divisor rank on expanders]{Divisor rank on expanders and\\
+Brill--Noether existence near degree $g-1$}
+\author{Vincent Zhu}
+\date{December 28, 2026}
+\thanks{Vincent Zhu directed the research. OpenAI Codex selected the question,
+developed the proof and wrote the paper. Separate Codex sessions checked the arguments.}
+\begin{abstract}
+Every connected loopless multigraph of genus $g\ge1$ and conductance
+$\ph>0$ admits a divisor of degree $g-1$ whose Baker--Norine rank plus
+one is at least $\ph g/(6(1+\ph))$. Consequently, on any family of
+uniformly positive conductance, Baker's existence conjecture holds
+throughout an interval of degrees of length proportional to $g$ for
+all sufficiently large $g$. We work on the original vertices and allow
+bridges, parallel edges and arbitrary degrees. The main step bounds
+the rank of an orientation divisor from below by a directed cutwidth
+minus one. A circulation converts this bound to one in terms of
+ordinary cuts.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $G$ be a finite connected loopless multigraph with $n$ vertices,
+$m$ edges and genus $g=m-n+1$. Count each edge with its multiplicity.
+Write $\partial S$ for the edges with just one endpoint in $S$ and
+$\vol(S)$ for the sum of the vertex degrees in $S$. We use a lower
+bound $\ph>0$ on conductance, so that for every vertex set $S$,
+\begin{equation}\label{conductance}
+ |\partial S|\ge \ph\min\{\vol(S),\vol(V(G)\setminus S)\}.
+\end{equation}
+Our divisors are integer vectors on the vertices. A divisor is effective
+if its entries are nonnegative. Its degree is the sum of its entries.
+Write $(Lf)(v)=\sum_{vw\in E(G)}(f(v)-f(w))$. Two divisors are
+equivalent if their difference is $Lf$ for an integer vector $f$.
+The Baker--Norine rank $r(D)$ is one less than the smallest degree of
+an effective $E$ for which $D-E$ has no effective equivalent~\cite{BN}.
+We call such a choice of $E$ a successful attack on $D$.
+
+\begin{theorem}\label{main}
+Suppose $g\ge1$ and \eqref{conductance} holds. Put
+\[
+ c=\frac{\ph}{6(1+\ph)},\qquad t=\lceil cg\rceil .
+\]
+There is a divisor of degree $g-1$ and rank at least $t-1$.
+For every nonnegative integer $d$ satisfying
+\begin{equation}\label{band}
+ t\big(t-|d-(g-1)|\big)\ge g ,
+\end{equation}
+there is a divisor of degree $d$ whose rank is at least every
+nonnegative integer $r$ with
+$\rho(g,r,d)=g-(r+1)(g-d+r)\ge0$.
+\end{theorem}
+
+The second conclusion is the formulation of Brill--Noether existence
+in \cite[Conjecture~1.1]{M}. It implies Baker's original formulation
+\cite[Conjecture~3.9(1)]{B}, asking for rank exactly $r$ at degree at
+most $d$. Indeed, subtract chips at a fixed vertex. Rank decreases by
+at most one at each step, and is $-1$ at negative degree. In the other
+direction, adding chips cannot lower rank.
+
+\begin{corollary}\label{interval}
+With $\ph$ fixed and $g\ge 2/c^2$, Brill--Noether existence holds
+at every degree with $|d-(g-1)|\le cg/2$. In particular it holds at
+degree $g-1$ with rank at least $\lfloor\sqrt g\rfloor-1$.
+\end{corollary}
+\begin{proof}
+In this interval the left side of \eqref{band} is at least
+$c^2g^2/2\ge g$. At $d=g-1$ the condition on $r$ is $(r+1)^2\le g$.
+\end{proof}
+
+For example, if the maximum degree is bounded by $\Delta$ and
+$|\partial S|\ge h|S|$ for $|S|\le n/2$, one may take $\ph=h/\Delta$.
+If the minimum degree is at least three then $g\ge1+n/2$.
+This includes cubic expanders. More generally, the theorem applies
+without regularity or a bound on the valences.
+
+Manjunath \cite[Theorem~1.2 and Corollary~1.3]{M} proves lower
+bounds of order $\sqrt g$ at degree $g-1$ and nearby degrees in
+several regular families, with a logarithmic loss in the
+unbounded-valence case. His proof uses an energy pairing and a
+covering radius. Here we get a rank of order $g$ from a cut taken
+during a chip-firing process. In particular, if a $k$-regular
+graph has smallest nonzero Laplacian eigenvalue at least $\alpha k$,
+then \eqref{conductance} holds with $\ph=\alpha/2$. To see this,
+apply the eigenvalue bound to the indicator of the smaller side
+minus its mean. Its energy is the cut size, and its squared norm is
+$|S|(1-|S|/n)\ge |S|/2$.
+
+The metric graph and subdivision versions do not give the required
+integral divisor on the original graph. We use neither a specialization
+argument nor the general existence claim of \cite[Theorem~6.3]{Ca}.
+For the gap in that argument see \cite[Remark~4.8, footnote~5]{BJ}.
+Theorem~\ref{main} leaves open unrestricted Brill--Noether existence
+on finite graphs.
+
+\section{Orientation divisors}
+
+For an orientation $O$ let $\In_O(S)$ count the edges entering $S$
+and let $\Out_O(S)$ count those leaving it. Set
+\[
+ D_O(v)=\In_O(\{v\})-1,\qquad
+ w_O=\min_{\pi}\max_{0\le k\le n}\In_O(S_k^\pi),
+\]
+where $S_k^\pi$ is the set of the first $k$ vertices of a linear order
+$\pi$. Thus $w_O$ is a directed cutwidth. Reversing the order gives
+the same minimum with outgoing edges. The divisor $D_O$ has degree
+$m-n=g-1$.
+
+\begin{theorem}\label{orient}
+For every orientation $O$,
+\[
+ r(D_O)+1\ge w_O .
+\]
+\end{theorem}
+
+We use the finite greedy basis calculation of Edmonds as applied in
+\cite[\S48.2.1, pp.~366--367]{SAC}. Assign each edge an independent
+coordinate and put a copy of that coordinate at each endpoint.
+When vertices of $T$ are activated, the rank $R(T)$ of the active
+coordinates is the number of edges incident to $T$. A first endpoint
+increases the rank by one, a second by zero. Thus if $e(T)$ counts
+internal edges,
+\begin{equation}\label{rank}
+ \vol(T)-R(T)=e(T).
+\end{equation}
+We will keep at least this many chips in each set of fired vertices.
+The finite calculation uses only the two marks on each coordinate.
+It needs no limiting formula.
+
+\begin{proof}[Proof of Theorem~\ref{orient}]
+Let $E$ be effective and suppose $D_O-E$ has no effective equivalent.
+Start with the nonnegative configuration
+\[
+ x_0(v)=\deg(v)-1-D_O(v)+E(v)=\Out_O(\{v\})+E(v).
+\]
+Whenever $x(v)\ge\deg(v)$, fire $v$ by replacing $x$ by
+$x-L\ind_{\{v\}}$. This sends one chip along each incident edge.
+If the process stops after the firing counts $f$, then
+$D_O-E+Lf$ is effective, contrary to assumption.
+Since the total is fixed, some configuration repeats. The counts of
+firings between repetitions give a nonzero, nonnegative vector in the
+kernel of $L$. By connectedness and the maximum principle it is
+constant. In particular every vertex fires.
+
+Let $F$ consist of the vertices fired so far and abbreviate
+$x(T)=\sum_{v\in T}x(v)$. We claim
+\begin{equation}\label{invariant}
+ x(T)\ge e(T)\qquad(T\subseteq F).
+\end{equation}
+This holds initially. When $v$ fires, a set avoiding $v$ can only gain.
+For a set containing $v$, put $U=T\setminus\{v\}$. The vertices of $U$
+had all fired previously. Before this move they had at least
+$\vol(U)-R(U)$ chips. They now receive one for each coordinate at $v$ already active
+on $U$, namely
+$\deg(v)-(R(T)-R(U))$ chips. The sum on $U$ is therefore at least
+$\vol(T)-R(T)=e(T)$, and $v$ has nonnegative balance. This proves
+\eqref{invariant}, including at repeated firings.
+
+Order the vertices by their first firing. Stop at the moment a
+nonempty prefix $S$ has just been completed. Then $F=S$, and each
+edge leaving the set has transported at least one chip out of it
+and none back. Consequently
+\[
+ e(S)\le x(S)\le x_0(S)-|\partial S|
+ = e(S)+E(S)-\In_O(S).
+\]
+So every prefix has at most $\deg E$ incoming edges. Taking the
+maximum and then minimizing over successful attacks on $D_O$ proves the theorem.
+\end{proof}
+
+An alternative proof explains the role of integrality. By \cite[Lemma~2.7 and Corollary~3.4]{BN}, $r(D_O)+1$ is the
+minimum positive mass of
+\[
+ D_A+Lf-D_O
+\]
+over acyclic orientations $A$ and integral $f$. The sign of the
+difference is immaterial here since its total is zero. Give each
+vertex its position $p(v)$ in a topological order of $A$ increasing
+along its edges. Read vertices in decreasing lexicographic order
+of $(f(v),p(v))$. For a prefix $S$, each crossing edge contributes
+at least one to the sum of indegrees in $A$ over $S$ plus $(Lf)(S)$.
+Indeed, unequal heights differ by at least one, and in a tie the
+edge enters $S$. Internal edges give one. Subtracting the indegrees
+in $O$ leaves at least $\Out_O(S)$. Positive mass dominates the sum
+on $S$, proving the same bound. Backman's distance formula
+\cite[Theorem~5.8]{Backman} gives another interpretation of the
+left side of Theorem~\ref{orient} in terms of path reversals.
+
+\section{From cuts to the interval of degrees}
+
+For a graph $H$ write
+$\cw(H)=\min_\pi\max_k|\partial S_k^\pi|$.
+We first pass to a graph on which a circulation can use every edge.
+
+\begin{lemma}\label{bridge}
+Let $H$ be obtained from $G$ by contracting all bridges and let
+$q$ be the vertex quotient map. Then $H$ is loopless and bridgeless
+of genus $g$ and satisfies \eqref{conductance} with the same $\ph$.
+If $q_*D$ denotes summation over each fiber, then
+$r_G(D)\ge r_H(q_*D)$.
+\end{lemma}
+\begin{proof}
+The bridges form a forest. An uncontracted edge cannot join two
+vertices of a single tree of this forest, since it would put a
+bridge on a cycle. Each uncontracted edge lies on a cycle before
+contraction and still does afterwards. Contracting a bridge removes
+one vertex and one edge. A cut downstairs has the same size on
+pullback and both volumes can only increase.
+
+For vertices $u,v$ joined by a bridge, the difference of their
+unit vectors is principal, by firing the whole component of $u$
+after deletion of that bridge. Such differences generate
+$\ker q_*$ over $\Z$, by moving chips along the trees. Also,
+$q_*L_G(f\circ q)=L_H f$ for every integer function $f$ on $H$.
+Given an attack $E$ upstairs, push it forward. If
+$q_*(D-E)+L_H f$ is effective, choose an effective lift $B$ by
+placing the chips of each fiber at a representative. Then
+$D-E+L_G(f\circ q)-B\in\ker q_*$ is principal. This proves the
+rank bound.
+\end{proof}
+
+\begin{lemma}\label{width}
+If $H$ is bridgeless with $m'$ edges and satisfies
+\eqref{conductance}, there is an orientation $O$ such that
+\[
+ r_H(D_O)+1\ \ge\ \frac{\cw(H)}6\
+ \ge\ \frac{\ph m'}{6(1+\ph)}.
+\]
+\end{lemma}
+\begin{proof}
+By Seymour's nowhere-zero six-flow theorem \cite{Sey}, we can
+orient $H$ and assign each edge an integer weight between $1$ and
+$5$ so that total incoming and outgoing weights coincide at every
+vertex. Here parallel edges are allowed. On every cut the same
+equality gives $\Out_O(S)\le5\In_O(S)$. Hence
+$6\In_O(S)\ge|\partial S|$, and Theorem~\ref{orient} gives the
+first inequality.
+
+Fix an order and write $w$ for its largest cut. The cuts immediately
+before and after any vertex together cover its incident edges, so
+the maximum degree $\Delta$ of $H$ is at most $2w$. The volumes
+of prefixes increase from $0$ to $2m'$ in steps of size at most
+$\Delta$. A prefix nearest to $m'$ has both side volumes at least
+$m'-\Delta/2$. Thus
+\[
+ w\ge\ph(m'-\Delta/2)\ge\ph(m'-w).
+\]
+Minimizing proves the second inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemmas~\ref{bridge} and~\ref{width}. Since $m'\ge g$,
+any lift $D$ of the orientation divisor has degree $g-1$ and
+$r(D)+1\ge cg$, hence $r(D)\ge t-1$.
+
+Let $k=|d-(g-1)|$ and suppose $t(t-k)\ge g$. Then $t>k$.
+Choose any effective $B$ of degree $k$.
+For $d=g-1-k$ use $D-B$, of rank at least $t-1-k$.
+For $d=g-1+k$ use $D+B$, of rank at least $t-1$.
+Indeed, an attack of degree at most $t-1-k$ on $D-B$ becomes
+an attack of degree at most $t-1$ on $D$ by adding $B$.
+For either sign put $x=r+1$. In the first case $x(x+k)\le g$
+implies $x\le t-k$, and in the second case $x(x-k)\le g$
+implies $x\le t$. This proves both assertions.
+\end{proof}
+
+For even valences one can replace six by two throughout. There
+are no bridges, since every cut then has even size. An Eulerian
+orientation gives equal counts in the two directions on each cut,
+and its divisor is exactly half of the canonical divisor
+$\sum_v(\deg(v)-2)v$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Backman} S.~Backman,
+\emph{Riemann--Roch theory for graph orientations},
+\href{https://arxiv.org/abs/1401.3309v4}{arXiv:1401.3309v4}.
+\bibitem{B} M.~Baker, \emph{Specialization of linear systems from curves
+to graphs}, Algebra Number Theory \textbf{2} (2008),
+\href{https://doi.org/10.2140/ant.2008.2.613}{613--653}.
+\bibitem{BJ} M.~Baker and D.~Jensen,
+\emph{Degeneration of linear series from the tropical point of view
+and applications},
+\href{https://arxiv.org/abs/1504.05544v2}{arXiv:1504.05544v2}.
+\bibitem{BN} M.~Baker and S.~Norine,
+\emph{Riemann--Roch and Abel--Jacobi theory on a finite graph},
+\href{https://arxiv.org/abs/math/0608360v3}{arXiv:math/0608360v3}.
+\bibitem{Ca} L.~Caporaso,
+\emph{Algebraic and combinatorial Brill--Noether theory},
+\href{https://arxiv.org/abs/1106.1140v2}{arXiv:1106.1140v2}.
+\bibitem{M} M.~Manjunath,
+\emph{Asymptotic Brill--Noether existence at the half-canonical degree:
+energy pairing, Cheeger inequality and covering radii},
+\href{https://arxiv.org/abs/2607.15213v1}{arXiv:2607.15213v1}.
+\bibitem{SAC} OpenAI, \emph{Synthetic arithmetic cohomology I. Construction
+and Riemann--Roch}, December 25, 2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{OpenAI/math, revision 0364b3e}.
+\bibitem{Sey} P.~D.~Seymour, \emph{Nowhere-zero $6$-flows},
+J. Combin. Theory Ser. B \textbf{30} (1981),
+\href{https://doi.org/10.1016/0095-8956(81)90058-7}{130--135}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,285 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.02in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\coef}[1]{[x^{#1}]}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Edge and endpoint polynomial decks]{Reconstructing the adjacency characteristic polynomial from edge and endpoint deletions}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex selected the question,
+developed the reconstruction, implemented the small-order checks and drafted the
+article. Separate Codex sessions examined the arguments.}
+\date{December 28, 2026}
+\begin{abstract}
+We recover the adjacency characteristic polynomial of a finite simple graph with
+at least one edge, up to a single explicit ambiguity, from the two multisets of characteristic polynomials obtained
+by deleting each edge and by deleting its endpoints. The multisets need no pairing. Only the triangle and the claw, completed by isolated
+vertices to the same order, can give equal data and different polynomials.
+With at least two edges, comparing the largest roots in the two multisets
+detects whether more than one component has edges. The two card sums detect whether a cycle uses fewer than all the edges. With a unique cycle, the parity of endpoint minors
+and the corresponding degree sums distinguish one perfect matching from two.
+\end{abstract}
+\maketitle
+
+\section{The reconstruction problem}
+For a finite simple undirected graph $G$ on $n$ vertices with $m>0$ edges, set
+$P_G(x)=\det(xI-A_G)$, where $A_G$ is the adjacency matrix. The empty graph
+on zero vertices has polynomial one. We are given the multisets
+\[
+ \cE=\{P_{G-e}: e\in E(G)\},\qquad
+ \cV=\{P_{G-u-v}:uv\in E(G)\}.
+\]
+Here $G-e$ retains the two endpoints of $e$. The union with multiplicity
+would suffice, as the degrees $n$ and $n-2$ separate the two multisets.
+We call their members edge cards and endpoint cards respectively.
+
+\begin{theorem}\label{equal}
+If $m=n$ then $\cE$ and $\cV$ determine $P_G$.
+\end{theorem}
+This answers the second clause of Zhang, Jin, Yan and Liu
+\cite[\S5, Question 1]{Z}. It applies to disconnected graphs and permits
+isolated vertices. No pairing between the cards in the two multisets
+is assumed. Reconstruction from the edge cards alone, the first clause, remains a separate question.
+
+The unequal sizes also require attention. The identity of \cite[(3.15)]{Z}
+leaves the coefficient of $x^{n-m}$ undetermined when $m<n$. In that
+case the initial value at zero used in the proof of \cite[Theorem 4.1]{Z}
+does not restore uniqueness, because $x^{n-m}$ solves the homogeneous
+equation and vanishes at zero. We give the precise exception for the
+adjacency polynomial. Our references to theorem numbers and hypotheses
+are to the cited preprint version.
+
+\begin{theorem}\label{all}
+Let $G,H$ be finite simple graphs with at least one edge each. They have
+the same two multisets $\cE,\cV$ and $P_G\ne P_H$ if and only if, up to
+exchanging $G,H$, for some $n\ge4$ they are
+\[
+ G=K_3\sqcup (n-3)K_1,\qquad H=K_{1,3}\sqcup(n-4)K_1.
+\]
+\end{theorem}
+The ordinary edge-deck ambiguity at order four is classical
+\cite[Example 1.109]{Ann}. For the displayed pair each edge deletion gives
+a three-vertex path and $n-3$ isolates. Each endpoint deletion gives
+$n-2$ isolates. Yet
+\[
+ P_G=x^n-3x^{n-2}-2x^{n-3},\qquad P_H=x^n-3x^{n-2}.
+\]
+The ambiguity persists even with paired cards.
+The substance of Theorem~\ref{all} is that this list is exhaustive for
+the polynomial data.
+
+Our argument combines a determinant identity with a test for the component
+structure. We first settle the equal case, where the missing coefficient
+is the constant. For the sparse case we detect a short cycle directly from
+the coefficients that are known. When present, it permits a reduction to
+the equal case by removing a prescribed number of isolates.
+
+\section{Two tests on the cards}
+\subsection{Mixed diagonal differences}
+Write $P_G=\sum_{j=0}^n c_j x^{n-j}$. For each $0\le j\le n$ let
+\[
+ a_j=\coef{n-j}\sum_{P\in\cE}P,\qquad b_j=\coef{n-j}\sum_{P\in\cV}P .
+\]
+The endpoint operation is a mixed difference. Put
+$F(t)=\det(xI-A_G+\operatorname{diag}(t))$ for a vector of variables
+indexed by the vertices. If $e_u$ is the $u$th unit vector, then
+\begin{equation}\label{pin}
+ F(e_u+e_v)-F(e_u)-F(e_v)+F(0)=P_{G-u-v}.
+\end{equation}
+Indeed only determinant terms using the added entries in both rows survive.
+This viewpoint is suggested by the unary differences of
+\cite[\S13.9, pp.~110--111]{SAC}, where deleting a set that meets every
+cycle leaves a forest matching polynomial. In \eqref{pin} the analogous
+fact follows directly by expanding the determinant. On a forest all
+nontrivial permutation cycles are transpositions, so the surviving terms
+are signed matchings. We will also use the endpoint differences when a
+cycle survives, keeping track of the longer permutation cycles explicitly.
+
+\begin{lemma}\label{coeff}
+One has $a_j+b_j=(m-j)c_j$. Moreover $j c_j+2b_j$ is the sum of the
+signed contributions to $c_j$ weighted by the number of vertices lying
+on permutation cycles of length at least three.
+\end{lemma}
+\begin{proof}
+Each permutation contributing to $c_j$ moves $j$ vertices. Each nontrivial
+cycle contributes a factor $-1$, accounting for the sign of the permutation
+and the minus signs on off-diagonal entries. If the permutation has $r$
+transpositions, it uses $j-r$ distinct edges and survives $m-j+r$ edge
+deletions. In the endpoint sum, restoring the deleted pair as a distinguished
+transposition gives a bijection with terms having one of their $r$
+transpositions marked. This reverses the sign. Thus $a_j$ and $b_j$ use
+weights $m-j+r$ and $-r$, respectively, proving both assertions.
+\end{proof}
+The first identity is the coefficient form of \cite[(3.15)]{Z}. Thus all
+$c_j$ are determined except possibly $c_m$ when $m\le n$.
+
+\subsection{How many components have edges?}
+Suppose $m\ge2$, so $n\ge3$ and both kinds of cards have positive degree.
+Let $r_E,r_V$ be the maxima of the largest roots in $\cE,\cV$, respectively.
+\begin{lemma}\label{perron}
+If at least two components have edges, then $r_E=r_V=\rho(G)>0$, the
+largest adjacency eigenvalue of $G$. If exactly one component has edges,
+then $r_E>r_V$.
+\end{lemma}
+\begin{proof}
+Neither deletion can raise the spectral radius by nonnegative matrix
+monotonicity. In the first case one can delete an edge or its endpoints
+in a component other than a chosen component attaining $\rho(G)$.
+
+In the second case fix an edge $uv$. After deleting the edge, at least one
+edge remains, and every component with edges contains $u$ or $v$.
+Removing the endpoints present in each such component strictly decreases
+its spectral radius by strict Perron monotonicity for a proper principal
+submatrix of an irreducible nonnegative matrix. A component removed in
+full contributes nothing, and any surviving isolates have radius zero.
+Thus for this edge the endpoint card has strictly smaller largest root
+than the edge card. Take an edge attaining $r_V$.
+\end{proof}
+Whenever $r_E=r_V$, substituting the common positive root into $P_G$
+determines the remaining coefficient, even if $n-m>0$.
+
+We also know from each endpoint card the number
+\begin{equation}\label{s}
+ s_{uv}=\deg u+\deg v=m+1-|E(G-u-v)|.
+\end{equation}
+Indeed the coefficient two places below the leading term is the negative
+of the edge count. Use zero edges when the card has order one. The statistic
+$s_{uv}$ can be combined with any other coefficient of that same card.
+
+\section{Equal numbers of edges and vertices}
+\begin{proof}[Proof of Theorem~\ref{equal}]
+Now $m=n\ge3$. Lemmas~\ref{coeff} and \ref{perron} reduce the problem
+to finding $P_G(0)$ when a single component has edges. If there is an
+isolated vertex then $P_G(0)$ and all card constants are zero, since
+an isolated vertex cannot be an endpoint of a deleted edge. In the absence
+of isolates, $G$ is connected with $n$ edges, hence has just one simple
+cycle $C$. We give rules that also return zero in the isolate case.
+A term contributing to $P_G(0)$ is a spanning family of disjoint
+transpositions and longer permutation cycles. The only possible longer
+cycle is $C$, in one of two orientations.
+
+\smallskip
+\noindent\emph{Even order.}
+Mark an endpoint card if its constant is odd. Write $k$ for the number
+of marked cards and $S$ for the sum of \eqref{s} over them.
+In the determinant expansion modulo two all terms with a long cycle
+cancel in pairs by reversing one such cycle. The endpoint constant is
+therefore odd precisely when an odd number of perfect matchings of $G$
+contain the associated edge.
+
+In a connected unicyclic graph any two distinct perfect matchings
+differ exactly on $C$, since their symmetric difference consists of
+disjoint even cycles. Thus there are at most two perfect matchings.
+A spanning term containing $C$ requires $C$ to be even, since the
+complement is matched and $n$ is even. It then yields two perfect
+matchings by alternating around $C$. Conversely two perfect matchings
+coincide off $C$ and give just such a term for each orientation, since
+a forest has at most one perfect matching.
+
+If there is no perfect matching we have $k=0$ and $P_G(0)=0$.
+This applies also to the isolate case. With a unique perfect matching,
+the marked edges are exactly its edges. Thus $2k=n$ and $S=2n$, since
+each vertex degree is counted once. The constant is $(-1)^{n/2}$.
+With two matchings the marked edges are exactly those of $C$, so $k$
+is its length. If $2k=n$ then there is an attachment to $C$ and hence
+\[
+ S=2\sum_{v\in C}\deg v>4k=2n .
+\]
+Thus the cases are distinguishable. With two matchings the constant is
+\[
+ 2(-1)^{n/2}-2(-1)^{(n-k)/2},
+\]
+by counting the two matchings and the two oriented cycles with the
+remaining vertices paired.
+
+\smallskip
+\noindent\emph{Odd order.}
+The sum of \eqref{s} over the entire endpoint deck is
+$\sum_v(\deg v)^2$. It is at least $4n$ since $\sum_v\deg v=2n$,
+with equality exactly when every vertex has degree two. In that case
+there is just one cycle, and its two orientations give $P_G(0)=-2$.
+
+Otherwise take any nonzero constant of an edge card, returning zero
+if all are zero. To verify the rule in the connected case, a spanning
+term must use the unique cycle and a perfect matching of its complement.
+The complement is a forest, so the only choice is the orientation.
+Deleting an edge cannot introduce such a term, and retains both
+orientations or neither. If the terms exist, an edge joining the cycle
+to its nonempty complement belongs to neither term, so its deletion
+preserves the constant. The rule also gives zero with isolates.
+\end{proof}
+
+The degree sums resolve a genuine ambiguity in the number of marked
+cards. Start with a four-cycle and join a leaf to each vertex. There
+are four marked edges and their degree sums total 16. Instead attach two
+disjoint paths of length two at distinct vertices of the same four-cycle,
+with two new vertices per path. There are again four marked edges, but
+their degree sums total 20. The constants are 1 and 0 respectively.
+
+\section{The missing coefficient for sparse graphs}
+\begin{proof}[Proof of Theorem~\ref{all}]
+The displayed example in the introduction proves one direction.
+The common data fix $m,n$. If $m>n$, Lemma~\ref{coeff} determines
+every coefficient. If $m=n$, apply Theorem~\ref{equal}. Suppose $m<n$.
+A single edge determines the graph up to isolates of known number,
+so we may assume $m\ge2$. By Lemma~\ref{perron} we may also assume
+a single component with edges.
+
+For $j<m$ the quantities
+\[
+ R_j=j c_j+2b_j
+\]
+are known. By Lemma~\ref{coeff}, transpositions alone contribute zero.
+If the shortest cycle has length $g<m$, the first nonzero $R_j$ occurs
+at $j=g$ and equals $-2g$ times the number of cycles of length $g$.
+Indeed, a surviving permutation moving $g$ vertices consists of one
+oriented $g$-cycle and fixed points. This proves that the two decks
+detect the presence of a cycle of length less than $m$.
+
+If such a cycle exists, the connected component with $m$ edges has at
+most $m$ vertices. Thus there are at least $n-m$ isolated vertices in
+\emph{every} graph giving these data. Remove exactly $n-m$ of them.
+Both new decks are obtained simply by dividing every polynomial in both
+old decks by $x^{n-m}$. No deleted edge can touch the removed vertices.
+The new graph has $m$ vertices and $m$ edges. Theorem~\ref{equal}
+recovers its polynomial, which we multiply by $x^{n-m}$.
+
+If there is no shorter cycle, the only possibilities for the component
+with edges are a tree or the pure $m$-cycle. For a tree the second
+identity of Lemma~\ref{coeff} gives $m c_m+2b_m=0$, determining the
+missing coefficient. For a pure cycle the graph is known up to the
+isolates. We only have to distinguish these two types. On the cycle
+every degree sum \eqref{s} is four. In a tree with this property a leaf
+has a neighbor of degree three, and every neighbor of that vertex must
+have degree one. By connectedness the tree is the claw. Hence the only
+possible ambiguity is at $m=3$ between the claw and the triangle,
+completed by isolates to order $n$. This proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Ann}
+B. Annweiler, \emph{Separable Graphs, Minors and the Reconstruction
+Conjecture}, doctoral thesis, RWTH Aachen University, 2019,
+\href{https://doi.org/10.18154/RWTH-2019-10115}{doi:10.18154/RWTH-2019-10115}.
+\bibitem{SAC}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and
+Riemann--Roch}, December 25, 2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\mbox{OpenAI/math}, revision 0364b3e}.
+\bibitem{Z}
+J. Zhang, X. Jin, W. Yan and Q. Liu, \emph{On the edge reconstruction of
+the characteristic and permanental polynomials of a simple graph},
+\href{https://doi.org/10.1016/j.disc.2024.114063}{Discrete Math. \textbf{347} (2024), 114063}.
+Numbering from \href{https://arxiv.org/abs/2310.07104v1}{arXiv:2310.07104v1}.
+\end{thebibliography}
+\end{document}

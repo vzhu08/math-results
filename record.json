@@ -1,5 +1,5 @@
 {
-  "revision": "0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23",
+  "revision": "b8c674af6be7fbe953b4a4f3be2ae83e63e3b7ec",
   "entries": [
     {
       "id": "iis-journal-ac432fa3f5f6",
@@ -196,6 +196,24 @@
       "material": "results/operator-persistence/paper.pdf",
       "source": "https://isitsolved.com/journal/8652c7f9356c",
       "description": "Is It Solved Journal marked version 2 accepted as of 28 December 2026. This is the service's review status for the linked manuscript."
+    },
+    {
+      "id": "045a5b9a2e9b",
+      "date": "2026-12-28",
+      "subdir": "results/graphex-sampling/lean",
+      "commit": "0b5ef32f7f9e0853773d3f81bd71e4c54d0f0f23",
+      "title": "One-time convergence for sampling-consistent graph laws",
+      "theorems": [
+        "VertexSample.one_time",
+        "VertexSample.one_time_discrete"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/graphex-sampling/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/045a5b9a2e9b",
+      "description": "External Lean build requested by the project. The receipt covers only the 2 named declarations at this revision."
     },
     {
       "id": "fe1bff571172",

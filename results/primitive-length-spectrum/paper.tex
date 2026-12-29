@@ -1,0 +1,474 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bbp}{\mathfrak p}
+\newcommand{\bbr}{\mathfrak r}
+\newcommand{\nr}{\operatorname{nrd}}
+\newcommand{\tr}{\operatorname{trd}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\vol}{\operatorname{area}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The sharp threshold for length multiplicities]{The sharp threshold for primitive length multiplicities on closed hyperbolic surfaces}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex identified the
+question, developed the construction and proofs, checked the arithmetic and drafted the article.
+Separate Codex sessions examined the arguments.}
+\date{December 28, 2026}
+\begin{abstract}
+For two closed orientable hyperbolic surfaces, sum the absolute differences of their primitive
+length multiplicities through $T$. If the spectra differ, this sum is at least a constant times
+$e^{T/2}/T$ for every large $T$. We construct two smooth arithmetic surfaces attaining this order.
+A signed count of stable lattices confines the discrepancy to the multiples of a single length and
+bounds its size there. For arbitrary pairs attaining the critical upper bound, we characterize the
+discrepancy by finitely many arithmetic progressions and exponential sums. The exponential of each
+step has a positive power that is a reciprocal quadratic unit or a Salem number.
+\end{abstract}
+\maketitle
+
+\section{The critical scale}
+Let $X,Y$ be connected closed oriented hyperbolic surfaces of curvature $-1$. Write $m_X(\ell)$
+for the number of oriented primitive closed geodesics of length $\ell$, counted as conjugacy
+classes in the surface group. Put
+\[
+ d(\ell)=m_X(\ell)-m_Y(\ell),\qquad
+ D(T)=\sum_{0<\ell\le T}|d(\ell)|.
+\]
+The unoriented convention divides both quantities by two. We use $\N=\{1,2,\ldots\}$ and allow
+implicit constants to depend on the pair.
+
+Kelmer \cite[(0.2), Theorem 2]{Kel} showed that $D(T)\ll e^{\alpha T}$ with $\alpha<1/2$ implies
+equality of the spectra in this setting. He asked about sharpness in the discussion preceding his
+Theorem 5. The following answers the question for surfaces, including the polynomial factor at the
+critical exponent.
+\begin{theorem}\label{sharp}
+If $d\ne0$, then $D(T)\gg e^{T/2}/T$ for all sufficiently large real $T$. There is a pair with
+$d\ne0$ for which $D(T)\ll e^{T/2}/T$.
+\end{theorem}
+In particular, little $o$ at this scale suffices for equality. The example has $D(T)=o(e^T/T)$ for
+a single fixed pair, ruling out a positive asymptotic density threshold even with uniformly
+bounded area as considered in \cite[Remark 0.4]{Kel}.
+
+The proof of the lower bound detects a nonzero frequency on every sufficiently long interval of
+translates. For the upper bound we use two components of an arithmetic quotient. Bartel and Page
+\cite[Theorem C, Remark 5.48]{BP} analyze the related question for \emph{spectral} multiplicities.
+We count conjugacy classes directly. In the count, classes outside one quadratic extension cancel
+in pairs. Inside it we need cancellation at every inert prime to avoid losing even a slowly
+growing factor in the estimate.
+
+There is also a restriction on every pair at the critical scale. A Salem number is a real
+algebraic integer greater than one with its reciprocal among its conjugates and with the remaining
+conjugates nonempty and on the unit circle.
+\begin{theorem}\label{structure}
+The bound $D(T)\ll e^{T/2}/T$ holds if and only if there is a finite, possibly empty, set of
+positive steps $h$ with pairwise irrational ratios satisfying all the following conditions.
+\begin{enumerate}
+\item The support of $d$ is contained in the union of the sets $h\N$.
+\item For each step there are integers $b_j$ and complex numbers $z_j$
+of modulus one, finitely many in all, such that for $n\in\N$
+\begin{equation}\label{formula}
+ \sum_{k\mid n} k\,d(kh)
+ = (e^{nh/2}-e^{-nh/2})\sum_j b_j z_j^n .
+\end{equation}
+\item For each step some positive integral power of $e^h$ is a real
+quadratic unit with reciprocal conjugate or a Salem number.
+\end{enumerate}
+\end{theorem}
+Thus a discrepancy at a single length whose exponential is not an algebraic unit precludes the
+critical bound. The theorem concerns existing surfaces. It leaves open which abstract sequences
+can occur.
+
+\section{Extraction of a spectral coefficient}\label{sec:trace}
+For $s>0$ put
+\begin{equation}\label{atoms}
+ S(s)=\sum_{k\ell=s,\ k\in\N}\ell\,d(\ell),\qquad
+ A(s)=\frac{S(s)}{2\sinh(s/2)},\qquad
+ \nu=\sum_{s>0} A(s)(\delta_s+\delta_{-s}).
+\end{equation}
+All length sums are locally finite. Indeed, a closed geodesic of bounded length has a lift whose
+axis meets a fixed compact fundamental set. The corresponding group element moves a fixed base
+point a bounded distance, so only finitely many representatives are needed.
+
+Parametrize each Laplace eigenvalue by $1/4+r^2$, using $r\ge0$ or $r\in i(0,1/2]$, and write
+$a(r)$ for the difference of multiplicities. For even $g\in C_c^\infty(\R)$ set $\widehat
+g(r)=\int_\R g(t)e^{irt}\,dt$. The difference of the Selberg trace formulas \cite[Theorem 4,
+(182)]{Mar} is
+\begin{equation}\label{sel}
+ \sum_r a(r)\widehat g(r)
+ =\frac{\vol X-\vol Y}{4\pi}
+ \int_\R \widehat g(r)r\tanh(\pi r)\,dr+\sum_{s>0}A(s)g(s).
+\end{equation}
+There are finitely many imaginary parameters. Weyl's law bounds the number of real parameters
+through $R$ with multiplicities by $O(1+R^2)$. If all $a(r)$ vanish, the areas agree by Weyl's law
+and isolated bump tests give $A=0$. Then $d=0$ by considering a first difference.
+
+We adapt the translated autocorrelations used in \cite[Corollary 13.13]{SAC}. Here the trace
+identity is \eqref{sel}, and the following elementary kernel property is all we need from that
+construction. Take a nonnegative smooth compactly supported function $b$ of integral one. With
+$b_v(t)=v^{-1}b(t/v)$ and $\widetilde b_v(t)=b_v(-t)$, put
+\[
+ g=\int_1^2 b_v*\widetilde b_v\,dv,\qquad
+ H(r)=\widehat g(r)=\int_1^2|\widehat b(vr)|^2\,dv\quad(r\in\R).
+\]
+Thus $g$ is even, nonnegative and of mass one, say supported in $[-L,L]$. We have $H(r)>0$ on the
+real axis since $\widehat b$ is entire and $\widehat b(0)=1$. Positivity on the imaginary axis
+follows from $g\ge0$.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{sharp}]
+Apply \eqref{sel} to $(g(t-u)+g(t+u))/2$. The area term tends to zero as $u\to\infty$ by the
+Riemann--Lebesgue lemma. The real spectral terms form the absolutely and uniformly convergent
+series
+\[
+ F(u)=\sum_{r\ge0}a(r)H(r)\cos(ru).
+\]
+If some imaginary coefficient is nonzero, the largest such imaginary part gives a dominant growing
+hyperbolic cosine. The length side then has modulus bounded below for every large $u$.
+
+Otherwise $F$ has a nonzero Fourier coefficient at some $r_0\ge0$. Its averages against
+$e^{-ir_0u}$ on $[x,x+B]$ converge to this coefficient as $B\to\infty$, uniformly in $x$. This
+follows by integrating a finite sum and bounding the tail uniformly. Fixing $B$ sufficiently large
+gives a point in every such interval where $|F|$ exceeds a fixed positive constant. In either
+case, for each large $T$ take such a point in $[T-L-B,T-L]$, using $B=1$ in the case of a dominant
+hyperbolic cosine. Only $k\ell\in[T-2L-B,T]$ contribute. For each $\ell$ there are boundedly many
+such $k$ since both systoles are positive. The modulus of the length side is therefore $\ll T
+e^{-T/2}D(T)$ and is bounded below independently of $T$.
+\end{proof}
+
+\section{A pair of smooth arithmetic surfaces}
+\subsection{The field and the level}
+Let $t$ be the root in $(3,4)$ of
+\[
+ f(X)=(X^2-4)(X-3)-1,\qquad F=\mathbb Q(t),\qquad
+ E=F(u),\quad u^2-tu+1=0 .
+\]
+The other roots lie in $(-2,0)$ and $(0,2)$. The cubic is irreducible modulo 2 and its
+discriminant $697=17\cdot41$ is squarefree, so $\OO_F=\Z[t]$. We distinguish the first real
+embedding, at which $t>3$. The quadratic extension $E$ splits there and becomes complex at the
+other real places. Since $t^2-4$ is a unit, $\OO_E=\OO_F[u]$ and $E/F$ is unramified at every
+finite place.
+
+The ordinary class number is one. The Minkowski bound is $2\sqrt{697}/9<6$, both 2 and 3 are inert
+by reduction of $f$, and the only root modulo 5 is 1, with $f(1)=5$. Thus the only prime ideal of
+norm at most 5 is generated by $t-1$. The units modulo squares have order eight by Dirichlet's
+theorem. The signs of $-1$ and $t-2$ generate four patterns. The totally positive unit $t+2$ is a
+nonsquare modulo $\bbr=(11,t)$, since 2 is a nonsquare modulo 11. Hence the totally positive units
+modulo squares are represented by $1,t+2$ and the narrow class number is two. By class field
+theory $E$ is the narrow Hilbert class field. Write $\chi$ for its quadratic character on the
+finite ideles, trivial on totally positive principal ideles. The prime $\bbr$ is inert since $-4$
+is a nonsquare modulo 11.
+
+Let $B/F$ be the quaternion algebra ramified precisely at the two nondistinguished real places. It
+is a division algebra. The quadratic embedding criterion gives $E\hookrightarrow B$, since neither
+ramified place splits in $E$ \cite[Ch.~14]{Voi}. Fix a maximal order containing $\OO_E$ and choose
+coordinates at each finite place $v$ identifying its completion with $M_2(\OO_v)$, where $\OO_v$
+is the valuation ring of $F_v$. The prime $\bbp=(107,t-51)$ splits in $E$, since $f(51)=0$ modulo
+107 and $51-2=7^2$, $51+2=38^2$ in the residue field. At $\bbp$ choose one of the two residual
+eigenlines of $u$.
+
+Write $G=B^\times$, $G_f=G(\A_{F,f})$ and $G_+=G(F)_+$ for the rational elements of positive
+reduced norm at the distinguished place. Let $U\subset G_f$ be the product of the local maximal
+order unit groups with the additional requirement of preserving the chosen line at $\bbp$. The
+norm of $U$ is the full group of finite integral units, since the line stabilizer allows arbitrary
+unit determinant. Thus reduced norm gives
+\begin{equation}\label{components}
+ G_+\backslash G_f/U \ \simeq\ \cl^+(F).
+\end{equation}
+This is the component description of \cite[\S4, Proposition 4.2]{BP}. Indeed the norm theorem
+gives all totally positive rational norms, and strong approximation for the norm-one group, split
+at the distinguished place, gives injectivity \cite[Ch.~28]{Voi}.
+
+Take representatives $g_1=1$ and $g_2$ trivial except for $\operatorname{diag}(11,1)$ at $\bbr$.
+Their norm characters are $+1,-1$. Let $\Gamma_i=G_+\cap g_iUg_i^{-1}$. Projectively, at the
+distinguished place, these are cocompact arithmetic lattices in $\operatorname{PSL}_2(\R)$ by the
+standard quaternionic construction \cite[\S4]{BP}. Compactness uses that $B$ is division. The
+kernel of each projective map on $\Gamma_i$ is $\OO_F^\times$.
+
+\begin{lemma}\label{smooth}
+The two quotients of the hyperbolic plane are smooth surfaces and their primitive spectra differ.
+\end{lemma}
+\begin{proof}
+Each lift $\gamma$ has integral reduced trace $\tr(\gamma)$ and totally positive unit reduced norm
+$\nr(\gamma)$ as follows from the local maximal order conditions. For a nontrivial finite order
+projective element the ratio $z$ of its eigenvalues is a nontrivial root of unity and
+$z+z^{-1}=\tr(\gamma)^2/\nr(\gamma)-2\in F$. The field $F$ is a non-Galois cubic, so its only
+subfield that is abelian over $\mathbb Q$ is $\mathbb Q$. Consequently $z$ has order $2,3,4$ or
+$6$. Both eigenvalues reduce to nonzero elements of the residue field at $\bbp$ by the invariant
+line. The ratio retains its order in characteristic 107, so only order 2 can divide 106. This
+forces trace zero. The polynomial $X^2+v$, with $v$ a totally positive unit, has no root modulo
+$\bbp$ since $v$ is a square there and $-1$ is not.
+
+The element $u$ belongs to $\Gamma_1$. If $\gamma\in\Gamma_2$ has the same length, then
+$\tr(\gamma)^2/\nr(\gamma)=t^2$, first at the distinguished place and hence in $F$. Dividing
+$\gamma$ by the unit $\tr(\gamma)/t$ gives a root of $X^2-tX+1$. By Skolem--Noether this root is
+$bub^{-1}$ for some $b\in G(F)$. At any inert finite place both $\OO_v^2$ and $b^{-1}g_2\OO_v^2$
+are therefore stable under the full quadratic integer ring. In the one-dimensional $E_v$-space
+these lattices are fractional ideals, so their relative determinant valuation is even. Thus
+$\chi(\nr(b^{-1}g_2))=1$. But $\nr(b)$ is positive at both ramified real places and $E$ splits at
+the remaining real place. Global reciprocity gives $\chi(\nr(b))=1$, a contradiction. The second
+group lacks the length even allowing powers, so equality of primitive spectra is impossible.
+\end{proof}
+
+\section{Signed counts at a fixed length}
+Use $X,Y$ for these two surfaces in the order given.
+\begin{proposition}\label{mass}
+For some $h_0>0$, $S(s)$ in \eqref{atoms} vanishes off $h_0\N$ and $|S(s)|\ll \sinh(s/2)$ for all
+$s>0$.
+\end{proposition}
+Here is how the proposition completes Theorem~\ref{sharp}. Extend $d$ and $S$ by zero below the
+common lower bound on lengths. Ordinary M\"obius inversion gives
+\begin{equation}\label{invert}
+ s\,d(s)=\sum_{k\ge1}\mu(k) S(s/k).
+\end{equation}
+The sum is finite. Thus $d$ is supported on $h_0\N$ and $n h_0 |d(nh_0)|\ll\sum_{j\mid n}
+e^{jh_0/2}\ll e^{nh_0/2}$. Summing separately up to $T/2$ and from $T/2$ to $T$ gives the required
+upper bound by geometric summation. Lemma~\ref{smooth} gives $d\ne0$.
+
+\subsection{Classes and their weights}
+Fix $s$ occurring in either group, allowing powers, and choose one lift $\gamma$ of that length.
+Then $M=F(\gamma)$ is a quadratic field since $B$ is division. Every lift at this length has
+nonzero trace and
+\[
+ \tr(\gamma)^2/\nr(\gamma)=2+2\cosh s
+\]
+at the distinguished place. Hence any two such lifts agree in normalized characteristic polynomial
+after scaling to trace one. The quotient of their traces is a unit since its square is a unit. As
+scalar units belong to both groups, Skolem--Noether shows that every projective class can be
+represented by a conjugate of $\gamma$. The conjugator may be taken in $G_+$ by adjusting its sign
+with an element of $M^\times$, using weak approximation at the two real embeddings over the
+distinguished place.
+
+With $M_+^\times=M^\times\cap G_+$, the disjoint union of the classes of length $s$ in the two
+groups is therefore parametrized by
+\begin{equation}\label{classes}
+ M_+^\times\backslash\{a\in G_f:a^{-1}\gamma a\in U\}/U .
+\end{equation}
+Indeed, write $a=b^{-1}g_i k$ with $b\in G_+$ and $k\in U$ using \eqref{components}. The class is
+that of $b\gamma b^{-1}$ in component $i$. Changing the factorization conjugates by $\Gamma_i$.
+Conversely a projective equality between conjugates of $\gamma$ is an actual equality because the
+nonzero trace fixes the scalar. The centralizer is $M^\times$, proving injectivity.
+
+The sign of the class is $\chi(\nr(a))$ by \eqref{components}. Its weight in $S(s)$ before the
+sign is the length of the underlying primitive geodesic. This equals the least positive absolute
+log ratio of the two distinguished real embeddings on $M_+^\times\cap aUa^{-1}$. Indeed the
+projective centralizer lifts to the ordinary centralizer by the trace argument. Its translations
+on the axis form a discrete cyclic group, and the absolute log ratio is the translation length.
+
+The finite ideles of $M$ act on \eqref{classes} by left multiplication, preserving these weights.
+If $M$ is not $F$-isomorphic to $E$, Chebotarev in the biquadratic compositum gives a finite prime
+split in $M$ and inert in $E$. A uniformizer in just one factor over that prime gives an idele
+whose norm reverses the sign. Hence $S(s)=0$.
+
+We henceforth identify $M$ with $E$ over $F$. The eigenvalue quotient of $\gamma$ is a relative
+norm-one unit, since the eigenvalues are integral and their product is a unit. By the signatures
+$(2,2)$ and $(3,0)$ of $E$ and $F$, the norm-one unit group has rank one. At either real embedding
+over the distinguished place the logarithms of absolute values form a nonzero cyclic group
+$h_0\Z$. Indeed the logarithm of the absolute value at this real embedding has kernel contained in
+$\{1,-1\}$. Thus $s\in h_0\N$.
+
+\subsection{The orbit mass}
+Let $J$ be the finite ideles of $E$, $V$ their maximal compact subgroup, $V_a=J\cap aUa^{-1}$ and
+$H=E_+^\times\cap V$. The group $V_a$ is open compact in $J$, contained in $V$, and contains the
+scalar local units at every place. Each $J$-orbit has constant sign since $\chi$ is trivial on
+norms from $E$. Its cardinality is
+\[
+ [J:E_+^\times V_a]
+ = h_+\frac{[V:V_a]}{[H:H\cap V_a]},\qquad h_+=[J:E_+^\times V].
+\]
+Here $h_+$ is finite by ideal class finiteness and the finite sign index. The signed log ratio on
+$H$ has kernel $\OO_F^\times$, by equality of the two embeddings. Its image is $h_*\Z$ for some
+$h_*>0$ by the unit ranks. Since the kernel is contained in $V_a$, the primitive length is
+$h_*[H:H\cap V_a]$. The index in the denominator cancels exactly. Thus the contribution of the
+orbit to $S(s)$ is
+\begin{equation}\label{massformula}
+ \chi(\nr(a)) h_+ h_*[V:V_a].
+\end{equation}
+Both $h_+$ and $h_*$ depend only on the fixed extension and real places.
+
+To count the orbits it therefore suffices to keep track of local stabilizer indices.
+
+The orbit set is the product over finite places of the corresponding local double cosets, with the
+left action of $E_v^\times$. Indeed we can choose local representatives independently, using the
+standard lattice outside finitely many places. At almost all places $\gamma$ generates the maximal
+order locally and the standard lattice is stable, giving just one orbit as shown below. If two
+choices agree locally up to the two actions, the left multipliers can be chosen integral units at
+almost all places. Thus they assemble to an idele. The index and character in \eqref{massformula}
+factor locally, so the remaining signed sum is a product of local sums.
+
+\subsection{The local cancellation}
+Temporarily omit the residue line at the level prime. Write $O=\OO_v$, let $\pi$ be a uniformizer
+and $q$ the residue cardinality. Identify the two-dimensional vector space with $E_v$ and put
+$W=\OO_{E,v}$. This is either the unramified quadratic integer ring or $O\times O$. Write
+$R_k=O+\pi^k W$ and $O[\gamma]=R_{d_v}$, possible since $W/O$ is free of rank one. The local
+classes are full lattices stable by $\gamma$ up to $E_v^\times$ scaling. Stability by inclusion is
+enough since $\gamma$ has unit determinant.
+
+In the field case scale a lattice by the inverse of an element of minimum valuation. In the split
+case first normalize its two projections to $O$. There is then a vector with both coordinates
+units, since the image modulo $\pi$ cannot be the union of two proper subspaces. Scale by its
+inverse. In either case the lattice lies between $O$ and $W$, hence is some $R_k$. Its multiplier
+ring is $R_k$ itself, so these classes are distinct and precisely $0\le k\le d_v$ are stable.
+
+Let $\chi_v=1$ at split and $-1$ at inert places. Relative to $R_0$ the character of $R_k$ is
+$\chi_v^k$ by the additive index $q^k$. The unit stabilizer index is one for $k=0$. For $k\ge1$
+reduction modulo $\pi^k$ gives
+\[
+ [W^\times:R_k^\times]
+ =\frac{|(W/\pi^kW)^\times|}{|(O/\pi^kO)^\times|}
+ =q^k(1-\chi_v/q).
+\]
+Up to the initial sign the sum therefore telescopes to
+\[
+ 1+\sum_{k=1}^{d_v}\chi_v^k q^k(1-\chi_v/q)=(\chi_v q)^{d_v}.
+\]
+At $\bbp$ a lattice also carries a $\gamma$-stable residue line. For fixed $R_k$ the sum of
+stabilizer indices over line orbits equals the old index times the number of stable lines by
+orbit--stabilizer. This number is at most $108$. Since $\bbp$ splits, all local signs there agree
+and the local absolute bound increases by at most this factor.
+
+We conclude that
+\[
+ |S(s)|\le108h_+h_*\prod_v q_v^{d_v}
+ =108h_+h_*\,\big|N_{F/\mathbb Q}(\tr(\gamma)^2-4\nr(\gamma))\big|^{1/2}.
+\]
+Indeed the product over finite places is the additive index of $\OO_F[\gamma]$ in $\OO_E$, whose
+square is the absolute norm of the order discriminant since $E/F$ is unramified at finite places.
+Dividing the discriminant by the totally positive unit $\nr(\gamma)$ preserves this norm. At the
+distinguished place the square root of its absolute value is $2\sinh(s/2)$. At either other place
+it is at most 2 since the roots there are complex conjugates. This proves Proposition~\ref{mass}
+and completes Theorem~\ref{sharp}.
+
+\section{Rigidity at critical growth}
+\subsection{An integral Fourier--Stieltjes transform}
+Suppose now that $X,Y$ are any pair satisfying $D(T)\ll e^{T/2}/T$. The measure $\nu$ of
+\eqref{atoms} has uniformly bounded total variation on unit intervals. In fact for $x\ge1$ there
+are uniformly boundedly many repeats of each length in $[x,x+1]$, so
+\[
+ |\nu|([x,x+1])\ll (x+1)e^{-x/2}D(x+1)\ll 1 .
+\]
+Use symmetry and local finiteness elsewhere. For $r\in\R$ put $c(r)=a(|r|)$ except that
+$c(0)=2a(0)$, with missing coefficients zero. Let $g_\epsilon(t)=g(t/\epsilon)/\epsilon$ for
+$0<\epsilon\le1$ and $g$ as in Section~\ref{sec:trace}. Apply \eqref{sel} to
+$g_\epsilon(t-u)+g_\epsilon(t+u)$. We get
+\begin{align*}
+ &\sum_{r\in\R} c(r)H(\epsilon r)e^{iru}
+   +2\sum_{\sigma>0}a(i\sigma)H(i\epsilon\sigma)\cosh(\sigma u)\\
+ &\hspace{35mm}=(\nu*g_\epsilon)(u)+o(1)
+ \qquad (|u|\to\infty),
+\end{align*}
+where the error is the area term, for each fixed $\epsilon$. The first sum converges absolutely.
+Translation boundedness bounds the convolution for fixed $\epsilon$, so every imaginary
+coefficient vanishes.
+
+Multiply by any finite trigonometric polynomial $P(u)=\sum p_r e^{-iru}$ and average over
+$[-R,R]$. For $R\to\infty$ the left side tends to $\sum p_r c(r) H(\epsilon r)$. On the right the
+mean absolute convolution is at most $|\nu|([-R-L,R+L])/(2R)$ since $\|g_\epsilon\|_1=1$. Taking
+the limit first in $R$ and then in $\epsilon$ yields
+\[
+ \Big|\sum p_r c(r)\Big|\le C\|P\|_\infty .
+\]
+The characters extend to the Bohr compactification of $\R$ with unchanged supremum norm for their
+finite sums. By Stone--Weierstrass and Riesz representation, $c$ is the Fourier transform of a
+finite measure there, with dual group $\R$ given the discrete topology.
+
+In particular $c$ is bounded and integer valued. Each nonzero level set has indicator polynomial
+in $c$ by interpolation, hence itself the Fourier transform of a finite measure by convolution.
+Cohen's idempotent theorem puts each such set in the coset ring of the discrete reals. These sets
+are locally finite in the usual topology. By Rosenthal's theorem they are finite unions of full
+arithmetic progressions up to finite sets \cite[Theorems 2--3]{Fav}. Intersections of two full
+progressions are empty, singletons or full progressions. Inclusion--exclusion thus writes $c$ as a
+finite integral sum of indicators of $a_j+(2\pi/h_j)\Z$, $h_j>0$, plus a finitely supported
+function.
+
+\subsection{Poisson inversion}
+The total absolute discrepancy of the real spectral parameters through $R$ is now $O(1+R)$, so
+Weyl's law gives equality of areas. By \eqref{sel} and even symmetrization, for every $f\in
+C_c^\infty(\R)$
+\[
+ \sum_{r\in\R}c(r)\widehat f(r)=\int f\,d\nu .
+\]
+Each progression contributes by Poisson summation the measure $h_j\sum_{k\in\Z} e^{ia_j k
+h_j}\delta_{kh_j}$. The finitely supported error contributes an absolutely continuous measure with
+trigonometric polynomial density. This must vanish because all other terms are pure point, so the
+finite error is zero.
+
+Group the $h_j$ by rational ratios. In each group choose $h>0$ with $h_j=d_jh$, $d_j\in\N$.
+Distinct groups overlap only at the origin. If $m_j$ is the integral coefficient of the $j$th
+progression then
+\[
+ A(nh)=h B(n),\qquad
+ B(n)=\sum_{j\ \mathrm{in\ group}}m_j
+ \sum_{\zeta^{d_j}=1}(\zeta e^{ia_j h})^n\qquad(n\in\N).
+\]
+The inner sum vanishes unless $d_j\mid n$, in which case it gives $d_j e^{ia_j nh}$. The support
+assertion follows from \eqref{invert}. Combining repeated phases and dropping zero coefficients
+and empty groups gives \eqref{formula} by \eqref{atoms}.
+
+\subsection{The arithmetic of a step}
+Fix a remaining step, put $q=e^{h/2}$ and write $B(n)=\sum_{z\in Z} b_z z^n$ for its nonempty
+finite set $Z$ of phases. The left side of \eqref{formula} is an integer sequence. Its right side
+is a sum of exponentials with distinct nonzero bases in
+\[
+ \mathcal R=qZ\ \cup\ q^{-1}Z ,
+\]
+all coefficients nonzero integers. The additive group generated by the forward shifts of the
+sequence injects into $\Z^{|\mathcal R|}$ via the first $|\mathcal R|$ coordinates, by Vandermonde
+invertibility. It is free of finite rank as a subgroup of a finitely generated free abelian group.
+The characteristic polynomial of the shift on this group annihilates the sequence, so it vanishes
+on every base. Thus the bases are algebraic integers. Applying a Galois automorphism to the
+sequence and using uniqueness of a representation by distinct nonzero exponentials shows that
+$\mathcal R$ is Galois stable.
+
+Put $x=q^2$. Products with complex conjugates show that $x$ and $1/x$ are algebraic integers. In a
+normal field containing the bases, $\sigma(x)=\sigma(qz)/\sigma(z/q)$ has modulus $x$, $1$ or
+$1/x$. In the first case $\sigma$ must send the entire outer circle of bases to itself and the
+inner one to itself, since the ratio holds for every $z$. Thus multiplication by $\sigma(x)/x$
+permutes $Z$. In the last case the two sets are interchanged and multiplication by $\sigma(x)x$
+permutes $Z$. These multipliers are roots of unity. Taking a common multiple $N>0$ of their
+orders, all conjugates of $y=x^N$ other than $y$ and possibly $1/y$ have modulus one. Since $y>1$
+is a unit, the norm forces $1/y$ to occur. This proves the last condition.
+
+Conversely every exponential sum in \eqref{formula} is bounded. Hence $|S(nh)|\ll e^{nh/2}$ on
+each of the finitely many rays, and $S$ vanishes off them. Inversion and geometric summation as in
+the proof following Proposition~\ref{mass} give the critical upper bound. This completes
+Theorem~\ref{structure}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BP}
+A. Bartel and A. Page, \emph{Vign\'eras orbifolds: isospectrality, regulators, and torsion
+homology}, \href{https://arxiv.org/abs/2407.07240}{arXiv:2407.07240}.
+\bibitem{Fav}
+S. Yu. Favorov, \emph{Some properties of measures with discrete support},
+\href{https://matstud.org.ua/texts/2016/46_2/189-195.pdf}{Mat. Stud. \textbf{46} (2016),
+189--195}.
+\bibitem{Kel}
+D. Kelmer, \emph{A refinement of strong multiplicity one for spectra of hyperbolic manifolds},
+Trans. Amer. Math. Soc. \textbf{366} (2014), 5925--5961. Numbering from
+\href{https://arxiv.org/abs/1108.2977v2}{arXiv:1108.2977v2}.
+\bibitem{Mar}
+J. Marklof, \emph{Selberg's trace formula: an introduction}, in \emph{Hyperbolic Geometry and
+Applications in Quantum Chaos and Cosmology}, 2012, 83--119. Numbering from
+\href{https://arxiv.org/abs/math/0407288}{arXiv:math/0407288}.
+\bibitem{SAC}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}, December 25,
+2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\mbox{OpenAI/math},
+revision 0364b3e}.
+\bibitem{Voi}
+J. Voight, \emph{Quaternion Algebras}, Graduate Texts in Mathematics 288,
+\href{https://doi.org/10.1007/978-3-030-56694-4}{Springer, 2021}.
+\end{thebibliography}
+\end{document}

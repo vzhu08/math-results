@@ -1,0 +1,867 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.24in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\emergencystretch=1.25em
+\begin{document}
+\title[Abelian twists and hyperbolic three-manifolds]{Nonisometric closed hyperbolic three-manifolds with identical geodesic $L$-series for all abelian twists}
+\author{Vincent Zhu}
+\date{December 28, 2026}
+\thanks{Vincent Zhu directed the research. OpenAI Codex selected the question,
+found the covers, developed the proof, performed the finite computations and
+drafted the article. Separate Codex sessions examined the argument.}
+\begin{abstract}
+We give a negative answer to a question of Cornelissen and Peyerimhoff.
+Two closed hyperbolic three-manifolds can have the same
+primitive geodesic lengths with multiplicities in every corresponding
+integral homology class and still fail to be isometric. Their first
+homology groups can have any prescribed rank and torsion of arbitrarily
+large order. We use two seven-sheeted covers
+of a filled knot exterior. An integral calculation shows that one sign
+character accounts for all homology classes invisible on the base.
+We recover this sign for each monodromy cycle from two character traces.
+A count of exceptional axes allows a second Dehn filling that excludes
+isometries while preserving every homology label. We add free homology
+by realizing two integral surgery matrices with a unimodular cofactor
+in each cover.
+\end{abstract}
+\maketitle
+
+\section{The question and the construction}
+For a closed connected oriented Riemannian manifold $M$ of negative
+sectional curvature, put $A_M=H_1(M,\Z)$. Each primitive oriented closed
+geodesic $\gamma$ has length $\ell(\gamma)$ and class $a(\gamma)\in A_M$.
+Write
+\[
+ L_M(\chi,s)=\prod_\gamma
+ \bigl(1-\chi(a(\gamma))e^{-s\ell(\gamma)}\bigr)^{-1}
+\]
+for a character $\chi:A_M\to\C^\times$. Cornelissen and Peyerimhoff ask whether an isomorphism $\psi:A_M\to A_{M'}$
+identifying these functions for all characters forces an isometry
+\cite[Ch.~12, first open problem after Remark 12.2.5]{CP}.
+We will identify the factors themselves. For finite first homology all characters have finite order, giving
+absolute convergence in a right half-plane \cite[\S12.1]{CP}.
+We discuss the general case in Section~7.
+
+\begin{theorem}\label{main}
+For every $N\in\mathbb N$ and every $0<\varepsilon<1$ there exist an
+integer $p>N$ and closed connected oriented Riemannian three-manifolds $M_X,M_Y$
+with sectional curvatures in $(-1-\varepsilon,-1+\varepsilon)$ and
+identifications
+\[
+ A_{M_X}\simeq A_{M_Y}\simeq(\Z/p\Z)\times(\Z/2\Z)
+\]
+such that, in every corresponding class, the multisets of lengths of
+primitive oriented closed geodesics agree. There is no isometry between
+the two manifolds, even allowing orientation reversal.
+\end{theorem}
+
+For each fixed length these multiplicities are finite. Indeed one may
+translate a lift of a geodesic to start in a fixed compact set in the
+universal cover. For bounded length only finitely many deck transformations
+can join this set to its bounded neighborhood, and each nontrivial free
+homotopy class has a unique geodesic representative. Thus the theorem
+gives $L_{M_Y}(\chi,s)=L_{M_X}(\chi\circ\psi,s)$ for every character
+$\chi$ of $A_{M_Y}$.
+
+We use the point and line example in Sunada's method \cite{Sun}. Garoufalidis and Reid
+\cite[\S5]{GR} use degree-seven covers of cusped hyperbolic
+three-manifolds to obtain ordinary isospectrality. The issue for
+abelian twists is that a character upstairs need not come from the base.
+Arapura, Katz, McReynolds and Solapurkar \cite[Theorem 1.1]{AKMS}
+obtain length isospectrality together with compatible isomorphisms of
+integral cohomology. Their compatibility concerns restriction and
+corestriction. Our comparison fixes a single homology isomorphism
+and counts the geodesics in each of its classes separately.
+For the related question about twisted Laplacians on flat manifolds, see \cite[Example 11.3.1]{CP}.
+
+We prove a signed version of the orbit comparison, then find a knot for
+which the sign supplies precisely the extra information. A family of
+Dehn fillings preserves this property. The comparison works over every
+negatively curved metric on the filled base. We choose small conformal
+perturbations to rule out accidental isometries in Theorem~\ref{main}.
+Theorem~\ref{hyper} gives the same conclusion in
+constant curvature $-1$. To prove it, we replace the perturbation by
+a surgery on a knot with a single lift in each cover. Finally
+Theorem~\ref{positive} gives examples with first homology
+$\Z^r\times(\Z/p\Z)\times(\Z/2\Z)$ for any prescribed $r\ge1$ and
+arbitrarily large $p$. In these examples the equality of $L$-series
+holds over positive-dimensional families of characters.
+
+\section{Signed orbits of the two actions}
+Let $V=\F_2^3$, $G=\GL(V)$, $X=V\setminus\{0\}$ and
+$Y=V^*\setminus\{0\}$, with contragredient action on $Y$.
+We use right actions, composing in order of traversal. For either
+set $S$, write $H_s$ for the stabilizer of $s\in S$. It acts on the
+three nonzero vectors in the quotient by $\langle s\rangle$ of the
+corresponding ambient space. Write $\sigma_s:H_s\to\{1,-1\}$
+for the sign of this action. It is onto since every linear map of
+the quotient that is invertible lifts to $H_s$.
+
+The two stabilizers are not conjugate. A point stabilizer fixes no
+nonzero covector. Indeed, invariance under shearing arbitrary complementary
+vectors by the point forces a covector to vanish on the point. Invariance
+under the full linear group on the quotient then forces it to vanish there
+as well.
+
+For a cycle of $g\in G$ on $S$ of length $d$, define its sign to be
+$\sigma_s(g^d)$ at any point of the cycle. The return maps at different
+points are conjugate via the transport along the cycle.
+\begin{lemma}\label{signed}
+For every $g\in G$ the two actions have the same multiset of pairs
+consisting of a cycle length and its sign.
+\end{lemma}
+\begin{proof}
+Define $F_S(g)$ to be the number of fixed points and
+$T_S(g)=\sum_{sg=s}\sigma_s(g)$. These are the characters induced
+from the trivial character and $\sigma_s$, respectively. For $t=\pm1$
+let
+\[
+ W_S(g,t)=(\Ind_{H_s}^G 1)(g)\oplus
+             t(\Ind_{H_s}^G\sigma_s)(g)
+\]
+in orthonormal coset bases. Here $s$ is a fixed representative.
+Translating one test at the identity gives the two quantities
+\begin{equation}\label{translate}
+ \tfrac12\|I+W_S(g,t)\|_{\mathrm{HS}}^2-14
+     = F_S(g)+tT_S(g).
+\end{equation}
+This is the finite group calculation in the translate argument of
+\cite[Corollary 13.13, Eq.~(13.8)]{SAC}. In this setting it follows
+at once by expanding the norm, since the traces are real and $W_S$
+is unitary. Half of \eqref{translate} counts just the fixed points
+of sign $t$. This extra label is the information lost by comparing
+permutation characters alone.
+
+For both actions the table is
+\[
+\begin{array}{c|rrrrr}
+ \text{order of }g &1&2&3&4&7\\ \hline
+ F_S(g)&7&3&1&1&0\\
+ T_S(g)&7&-1&1&-1&0
+\end{array}
+\]
+Indeed, over $\F_2$ a nontrivial unipotent matrix of size three
+is a transvection or has a single block of size three.
+A transvection fixes a plane, and only at the image line of $g-I$
+does it act trivially on the quotient. At the other two points the
+quotient action is a transposition. The block of size three has one
+fixed point and induces a transposition there. An irreducible quadratic
+factor gives order three, one fixed point and a three-cycle on the quotient.
+An irreducible cubic gives order seven and no fixed point. Duality
+preserves these cases.
+
+Apply \eqref{translate} to $g^k$. A cycle of length $d$ and sign $\eta$
+contributes $d$ fixed points of sign $\eta^{k/d}$ when $d\mid k$ and
+nothing otherwise. For $k=1,2,\ldots,7$, subtract the contributions
+already determined for proper divisors of $k$, then divide by $k$.
+This recovers both sign counts at length $k$ and proves the lemma.
+\end{proof}
+
+\section{Making the sign account for the full homology}
+Let $J$ be the two-bridge knot with parameter $29/149$ in the convention
+of Clay and Rolfsen \cite[Example 4.26]{CR}, and let $D$ be its compact
+exterior in $S^3$. The reciprocal fraction
+$149/29=5+1/(7+1/4)$ gives the rational tangle $[0,5,7,4]$ for
+the original fraction. All three positive entries exceed one. Its
+denominator closure has a reduced alternating diagram with three
+twist regions, so the interior of $D$ is complete hyperbolic of
+finite volume \cite[Lemma 10.8, Theorem 10.17 and Corollary 10.20]{Pur}. We will use
+the presentation from \cite[Example 4.26]{CR}
+\begin{equation}\label{knot}
+ \Gamma=\pi_1(D)=\langle a,b\mid aw=wb\rangle,\qquad
+ w=b^{e_1}a^{e_2}\cdots b^{e_{147}}a^{e_{148}},\qquad
+ e_i=(-1)^{\lfloor 29i/149\rfloor}.
+\end{equation}
+The common exponent homomorphism $j:\Gamma\to\Z$, sending both
+generators to $1$, is the abelianization.
+
+Label the vectors by the integers $0,\ldots,7$ using the binary digits
+as coordinates in the ordered basis labeled $1,2,4$. Vector addition
+is bitwise exclusive or. Choose the linear maps
+\[
+ a\longmapsto A:(1,2,4)\mapsto(2,4,3),\qquad
+ b\longmapsto B:(1,2,4)\mapsto(2,7,6).
+\]
+These give a surjection $\rho:\Gamma\to G$.
+For the relation, the images of $aw$ and $wb$ agree on the seven
+points by the calculation below. For surjectivity, $A,AB^{-1}$
+and $ABA^{-1}B^{-1}$ have orders $7,3,4$. Their group has order a
+multiple of $84$, and $|G|=168$. There is no subgroup of index two,
+since $G$ is perfect. Indeed, elementary matrices generate $G$, and
+each elementary transvection $I+E_{ij}$ is the commutator of
+$I+E_{ik}$ and $I+E_{kj}$ with $k$ distinct from $i,j$.
+
+\begin{lemma}\label{int}
+For $S=X,Y$ choose $s\in S$ and put $K_S=\rho^{-1}(H_s)$.
+The map
+\[
+ K_S\longrightarrow \Z\times\{\pm1\},\qquad
+ c\longmapsto\bigl(j(c),\sigma_s(\rho(c))\bigr)
+\]
+induces an isomorphism on abelianizations.
+\end{lemma}
+\begin{proof}
+The image of $[\Gamma,\Gamma]$ under $\rho$ is $G$. It follows that
+$(j,\rho)$ is onto $\Z\times G$, so the displayed map is onto.
+To see that these coordinates suffice, consider the degree-seven
+cover of the presentation complex associated to $K_S$. Its one-skeleton
+has seven vertices and fourteen edges, hence cycle rank eight. There
+are seven lifted relations.
+
+We give the integral calculation. In label order $1,\ldots,7$, the
+permutations used on the two sides, listed by images, are
+\[
+\begin{array}{c|cc}
+ &a&b\\ \hline
+ X&(2,4,6,3,1,7,5)&(2,7,5,6,4,1,3)\\
+ Y&(3,4,7,1,2,5,6)&(6,1,7,5,3,4,2).
+\end{array}
+\]
+For $Y$ the labels refer to the dual basis. Number the positive edges
+$a_1,\ldots,a_7,b_1,\ldots,b_7$ in that order, with subscript the starting
+vertex. For row $i$ start at $i$ and form the signed edge counts for $aw$
+less those for $wb$. For a positive letter add one at the edge of the
+current vertex, then apply its permutation. For a negative letter first
+apply the inverse permutation, then subtract one at the edge of the new
+vertex. The endpoint lists of both paths are $(3,5,6,4,7,1,2)$ for $X$ and
+$(2,3,1,7,5,4,6)$ for $Y$. Thus each row is the chain of the
+lifted relation.
+
+For $X$ keep columns $(1,8,9,10,12,13,14)$ and for $Y$ keep
+$(1,8,10,11,12,13,14)$, with column indices starting at one. The two
+minors are
+\[
+\setlength{\arraycolsep}{3.3pt}
+\begin{pmatrix}
+ 11&-11&13&3&14&1&-11\\
+ -2&2&-5&-12&-11&7&12\\
+ 9&-9&8&-12&1&10&4\\
+ -8&9&-8&9&-4&-8&-2\\
+ -9&8&-9&9&-2&-9&-2\\
+ -1&-1&-1&2&2&-2&0\\
+ 1&1&1&0&-1&0&-2
+\end{pmatrix}
+\quad\text{and}\quad
+\begin{pmatrix}
+ 9&-4&9&-2&-8&9&-8\\
+ 5&-11&2&12&-5&-12&7\\
+ -1&2&-1&0&-1&2&-2\\
+ -13&14&-11&-11&13&3&1\\
+ 8&-2&8&-2&-9&9&-9\\
+ -8&1&-9&4&8&-12&10\\
+ 1&-1&1&-2&1&0&0
+\end{pmatrix}.
+\]
+Each determinant is $-2$. Hence the relations have rank seven, and
+the torsion order of the full edge group modulo their span divides two
+by the determinantal divisor formula. First homology is a subgroup of
+that quotient, with rank $8-7=1$. Since it surjects onto
+$\Z\times\{\pm1\}$, its torsion has order two and the surjection is
+an isomorphism. This calculation applies equally to the covers of
+$D$, since first homology depends only on the fundamental group.
+\end{proof}
+
+\begin{proposition}\label{fill}
+For arbitrarily large $p>0$ there is a closed hyperbolic three-manifold
+$D_p$ obtained by Dehn filling $D$, with an induced surjection onto
+$G$ on fundamental groups. Its two degree-seven covers from $X,Y$
+have first homology $(\Z/p\Z)\times\{\pm1\}$ via the reduction of the
+coordinates in Lemma~\ref{int}.
+\end{proposition}
+\begin{proof}
+We first check the peripheral image without making a choice of words
+for the longitude. The cover of $D$ corresponding to $X$ is connected
+and orientable with torus boundary. Its Euler characteristic is zero,
+and by Lemma~\ref{int} its first Betti number is one. Its second
+Betti number is therefore zero. The exact sequence of the pair shows
+that it has only one boundary component. Indeed, the boundary map
+from the relative fundamental class must generate the entire second
+homology of the boundary.
+
+Thus the peripheral group acts transitively on $X$, since its orbits
+are the components over the boundary torus. Its image in $G$ acts
+faithfully and is abelian, hence acts regularly and is cyclic of order
+seven. Choose the meridian $\mu$ with $j(\mu)=1$ and a preferred
+longitude $\lambda$, so $j(\lambda)=0$. If $\rho(\mu)$ generates this
+cyclic group, take $q=1$ and choose $p$ in the residue class modulo
+seven for which $\rho(\mu^p\lambda)=1$. Otherwise put $q=7$ and let
+$p$ run through the positive integers prime to seven. Either choice gives
+primitive slopes $\mu^p\lambda^q$ in $\ker\rho$ with $p$ unbounded.
+
+By Thurston's hyperbolic Dehn filling theorem
+\cite[Theorem 7.1]{CS} all but finitely many of these fillings give
+closed hyperbolic manifolds. Let $R$ be the normal closure of the
+chosen slope in $\Gamma$. We have $R\subset\ker\rho\subset K_S$ on
+both sides. The covering subgroups in $\Gamma/R$ are $K_S/R$.
+Every $\Gamma$-conjugate of the slope has image $(p,1)$ in the
+coordinates of Lemma~\ref{int}. Thus the image of $R$ is exactly the
+cyclic subgroup generated by $(p,1)$, giving the stated quotient.
+\end{proof}
+
+\section{The prime geodesics in each class}
+Give the base $D_p$ any smooth negatively curved metric and use its
+pullbacks on $M_X,M_Y$, the two coverings in Proposition~\ref{fill}.
+Consider a primitive oriented closed geodesic $\gamma$ on $D_p$ with
+length $l$, class $j_0\in\Z/p\Z$ and monodromy $g\in G$. Choosing a
+path to the initial point specifies $g$ up to conjugacy.
+
+First returns to the starting sheet identify the primitive lifts
+with the cycles of $g$ on $S$. A cycle of length $d$
+gives one primitive geodesic of length $dl$ projecting to $\gamma$
+traversed $d$ times. The $d$ choices of starting sheet on that cycle
+give the same orbit with different starting times. A shorter return
+would project to a multiple of the prime return time downstairs and
+contradict minimality of $d$. Conversely every prime upstairs projects
+to a power of a unique prime orbit and arises this way.
+
+Under the identifications in Proposition~\ref{fill} the class of this
+lift is
+\begin{equation}\label{label}
+ (d j_0,\sigma_s(g^d)),
+\end{equation}
+where $s$ is a sheet in the cycle. Indeed, transport from the reference
+sheet conjugates the return element into its stabilizer and identifies
+the quotient spaces defining the signs. The exponent coordinate
+is unchanged by this conjugation. By Lemma~\ref{signed}, the lists
+of pairs \eqref{label} with their lengths agree for each individual
+base orbit. This proves the desired equality even when distinct
+base orbits of different lengths have lifts of equal length.
+
+\section{Eliminating the extra isometries}
+\begin{lemma}\label{perturb}
+Let $(D,h)$ be any closed hyperbolic three-manifold. There exist smooth
+metrics arbitrarily close to $h$ in $C^\infty$, conformal to $h$, for
+which the full isometry group of the universal cover is exactly the
+group of deck transformations over $D$.
+\end{lemma}
+\begin{proof}
+Write $r$ for the injectivity radius of $(D,h)$. Choose four points in
+a ball of radius $r/10$ such that their lifts in a single lift of the
+ball form a nondegenerate hyperbolic tetrahedron. Around these points
+take disjoint closed balls inside the original ball with distinct positive
+radii $r_1,\ldots,r_4$. On the interior of the $i$th ball put
+\[
+ f(x)=\exp\bigl(-1/(r_i^2-s^2)\bigr),
+\]
+where $s$ is the hyperbolic distance to its center. Extend by zero off
+the four interiors. This is smooth, and analytic on each interior.
+For $\delta>0$ small let $h_\delta=e^{2\delta f}h$.
+
+Each center has scalar curvature strictly greater than $-6$ for
+$h_\delta$. Indeed, using $\Delta=\operatorname{div}\nabla$ the scalar
+curvature is
+\[
+ e^{-2\delta f}
+ \bigl(-6-4\delta\Delta_h f-2\delta^2|\nabla_h f|^2\bigr).
+\]
+At the center $f$ is positive with negative definite Hessian and zero
+gradient. By analyticity no open subset of any one of the interiors
+can have constant curvature $-1$. It follows that the set of points
+upstairs having a neighborhood of constant curvature $-1$ is precisely
+the exterior $\Omega$ of all the closed lifted balls. The set $\Omega$ is connected, since the lifted balls are
+disjoint and locally finite and paths can be detoured around them.
+
+Any isometry of the lifted $h_\delta$ preserves $\Omega$ and restricts
+there to a hyperbolic isometry. Its value and differential at one point
+in $\Omega$ determine a global isometry of the original $\HH^3$.
+This global isometry agrees with the given one on the connected set
+$\Omega$ by uniqueness of local isometries with fixed first-order data.
+It therefore permutes the lifted balls and preserves their hyperbolic
+radii.
+
+Compose with a deck transformation to fix a chosen lift of the first
+center. Each of the other three centers in that neighborhood
+is the unique nearest lift of its own type. Indeed, it is at distance
+less than $r/5$ from the first center, whereas distinct lifts of any
+one center have mutual distance at least $2r$. Thus the hyperbolic
+isometry fixes all four vertices of the tetrahedron and is the identity.
+The adjusted isometry of the perturbed metric agrees with the identity
+on $\Omega$ and hence everywhere.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $p$ as in Proposition~\ref{fill} and apply Lemma~\ref{perturb}
+to the closed hyperbolic base $D_p$. By compactness a sufficiently
+small perturbation has all sectional curvatures within $\varepsilon$
+of $-1$. The prime geodesic comparison applies to this metric.
+An isometry of the two covers would lift to an isometry of the
+universal cover conjugating the two covering subgroups. By
+Lemma~\ref{perturb} this conjugation would take place inside
+$\pi_1(D_p)$. Passing to $G$ would conjugate a point stabilizer to
+a covector stabilizer, a contradiction.
+\end{proof}
+
+\section{Avoiding isometries in constant curvature}
+
+We now dispense with the metric perturbation. The difficulty is that
+even nonconjugate covering groups can be conjugate in the full isometry
+group of hyperbolic space. We will mark the covers by a single knot
+and turn the marking into an intrinsic property of the metric by a
+second Dehn filling.
+
+\begin{theorem}\label{hyper}
+For arbitrarily large integers $p$ there exist two nonisometric closed
+connected oriented hyperbolic three-manifolds of curvature $-1$, with
+first homology groups identified with $(\Z/p\Z)\times(\Z/2\Z)$,
+having identical length multisets of primitive oriented closed geodesics
+in each corresponding class. Isometries of either orientation are excluded.
+\end{theorem}
+
+\begin{lemma}\label{axes}
+Let $\Lambda$ be a torsion-free cocompact lattice in
+$\operatorname{Isom}^+(\HH^3)$. Let $\mathcal S$ be a finite union of
+left cosets of $\Lambda$ in $\operatorname{Isom}(\HH^3)$, invariant
+under multiplication on both sides by $\Lambda$ and disjoint from
+$\Lambda$. Every coset of every finite-index subgroup of $\Lambda$
+contains a nonidentity element whose axis is preserved setwise by no
+member of $\mathcal S$.
+\end{lemma}
+\begin{proof}
+Fix $o\in\HH^3$ and $C>0$ so that the translates of the closed ball
+$B(o,C)$ cover $\HH^3$. Write $\|u\|=d(o,uo)$.
+There are $O(e^{2R})$ elements of $\mathcal S$ with $\|u\|\le R$,
+by packing separated orbit points on each coset. Conversely, any
+specified coset of a finite-index subgroup contains $\gg e^{2R}$ such
+elements for large $R$, since its orbit of $o$ is coarsely dense and
+hyperbolic balls have volume of order $e^{2R}$.
+
+Call a nonidentity element $\gamma\in\Lambda$ exceptional if some
+$s\in\mathcal S$ preserves its axis $A$. Let $L$ be the translation
+length of $\gamma$. We first bound the number of exceptional
+$\Lambda$-conjugacy classes with $L\le T$. We may conjugate the pair
+$(\gamma,s)$ by $\Lambda$ throughout.
+
+Suppose $s$ preserves the orientation of $A$. Multiplication by a
+power of $\gamma$ reduces its shift on $A$ to absolute value at most
+$L/2$. Move $A$ to meet $B(o,C)$. If the resulting shift is nonzero,
+we have $\|s\|\le T/2+2C$ and hence $O(e^T)$ choices. The axis is
+unique, as is seen also by squaring when $s$ reverses ambient
+orientation. Its stabilizer in $\Lambda$ acts faithfully by translations
+on $A$, since a reversal or a nontrivial kernel element would fix a
+point. These translations form a discrete group by properness. Thus
+there are $O(1+T)$ possibilities for $\gamma$ on each axis, uniformly
+by the positive systole of the compact quotient.
+
+If the reduced shift is zero, then $\|s\|\le 2C$, leaving only
+finitely many $s$. Since $s\ne 1$, its fixed set is a line or plane
+containing $A$. Taking $x\in A\cap B(o,C)$, we see that $\gamma o$
+is within $C$ of $\gamma x$ in this fixed set and $\|\gamma\|\le T+2C$.
+There are $O(e^T)$ such orbit points. Indeed, a disk of radius
+$T+O(1)$ in a hyperbolic plane can be covered by $O(e^T)$ unit disks,
+and each enlarged ambient ball contains boundedly many orbit points.
+The same bound holds for a line.
+
+If $s$ reverses $A$, move its fixed point on $A$ into $B(o,C)$.
+Again there are finitely many $s$. Now $\gamma s\in\mathcal S$
+fixes a point on $A$ at distance $L/2$ from the first. Some
+$h\in\Lambda$ moves this second point into $B(o,C)$, so
+$\|h\|\le T/2+2C$. There are $O(e^T)$ choices of $h$ and finitely
+many of $h\gamma s h^{-1}$, which has displacement at most $2C$.
+This bounds the choices of $\gamma$ and completes the class count
+$O((1+T)e^T)$.
+
+For a fixed class of length $L\le R$, write a conjugate as
+$t\gamma t^{-1}$ with $t\in\Lambda$. If its displacement is at most
+$R$ and $r=d(t^{-1}o,A)$, the hyperbolic displacement formula gives
+\[
+ \cosh R\ \ge\ \cosh L+(\cosh L-1)\sinh^2 r .
+\]
+Indeed in cylindrical coordinates the subtracted term in
+$\cosh L\cosh^2 r-\cos\theta\sinh^2 r$ uses the rotation angle
+$\theta$ of $\gamma$. Thus $r\le (R-L)/2+O(1)$ uniformly, since
+$L$ is bounded below by the systole. Replace $t$ by $t\gamma^k$
+so the projection of $t^{-1}o$ lies in a fixed length-$L$ segment of
+$A$. Covering this segment by $O(1+L)$ unit balls and enlarging by
+the bound on $r$ gives $O((1+L)e^{R-L})$ possibilities by packing.
+Summing over unit intervals of lengths, we obtain
+$O((1+R)^3e^R)$ exceptional elements of displacement at most $R$.
+This is smaller than the count in any specified coset for large $R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hyper}]
+Use $D_p$ of Proposition~\ref{fill} with its original hyperbolic metric,
+and denote the two hyperbolic covers by $D_X,D_Y$. Put
+$\Lambda=\pi_1(D_p)$ and write $\Lambda_X,\Lambda_Y$ for the covering
+subgroups. The joint map
+\[
+ (j_p,\rho_p):\Lambda\longrightarrow(\Z/p\Z)\times G
+\]
+is still onto, and $j_p$ gives the full abelianization of $\Lambda$.
+The latter follows by imposing the exponent-$p$ filling relation on
+the original abelianization $\Z$.
+
+For each isometry $D_X\to D_Y$ of either orientation choose a lift
+$u$ to $\HH^3$ and take the union $\mathcal S$ of the double cosets
+$\Lambda u\Lambda$. There are only finitely many such
+isometries since the full isometry group of a closed hyperbolic manifold
+is finite. Each lift
+conjugates $\Lambda_X$ onto $\Lambda_Y$, both of finite index, so
+its double coset is a finite union of left cosets and includes all
+other lifts. No such lift lies in $\Lambda$ by nonconjugacy of the
+stabilizers in $G$. This verifies the hypotheses of Lemma~\ref{axes}.
+
+Choose $\gamma$ as in that lemma with $j_p(\gamma)=0$ and
+$\rho_p(\gamma)$ a specified element of order seven. The prescribed
+fiber is a coset of a finite-index subgroup. By Myers's theorem
+\cite[Theorem 1.1]{My}, in the closed orientable case
+\cite[p.~5]{KR}, the free homotopy class of $\gamma$ is represented
+by a knot $K$ whose exterior $E$ has complete finite-volume hyperbolic
+interior. The preimage $P_S\subset D_S$ is a single knot for each
+$S=X,Y$, since the monodromy acts as a seven-cycle.
+
+There is no homeomorphism of pairs $(D_X,P_X)\to(D_Y,P_Y)$.
+Indeed, it would be homotopic as a map of the closed manifolds to
+an isometry by Mostow rigidity. Each lifted knot represents the
+$\Lambda_S$-conjugacy class of $\gamma^7$, since following $\gamma$
+from the reference sheet makes a full circuit in seven turns. Thus
+a lift $u$ of this isometry would satisfy
+$u\gamma^7u^{-1}=a\gamma^{\pm7}a^{-1}$ for some $a\in\Lambda_Y$.
+Then $a^{-1}u\in\mathcal S$ preserves the axis of $\gamma$, a
+contradiction.
+
+The knot $K$ is null-homologous over $\Z$. Take a meridian $m$
+and a longitude $l$ obtained from a Seifert surface, so that
+$[l]=0$ in $H_1(E,\Z)$. Use $j_p,\rho_p$ also on $\pi_1(E)$ by
+composition with the map to $\Lambda$. The meridian maps trivially
+and the longitude has order seven in the joint image.
+The preimage $E_S$ of $E$ in $D_S$ is a connected one-cusped exterior.
+Its boundary lattice has basis $m_S,l_S$ projecting to $m,7l$.
+The full inverse image of $l$ is connected. Hence its oriented
+class $[l_S]$ is the transfer of $[l]$ and vanishes integrally.
+
+For positive integers $n$ fill $E$ along $m+7nl$. This slope belongs
+to the kernel of the joint map. The surjection survives, with the
+associated covers obtained by filling $E_S$ along $m_S+n l_S$.
+Indeed the latter slopes map with degree one to the filling slope,
+so the torus covers extend over the solid tori. In first homology we
+have imposed precisely the old relation $[m_S]=0$ on each side.
+The isomorphisms of Proposition~\ref{fill} therefore persist, with
+the same formula in terms of $j_p$ and the stabilizer sign. Likewise
+the base still has abelianization $\Z/p\Z$. For all sufficiently
+large $n$ the base is hyperbolic by the Dehn filling theorem. Use
+the lifted metrics on the two covers. Section~4 now gives the full
+classwise length comparison.
+
+It remains to exclude isometries between the two filled covers for
+all sufficiently large $n$. On the fixed cusp of each $E_S$, the
+Euclidean length of $m_S+n l_S$ divided by the square root of the
+cusp torus area tends to infinity. By \cite[Lemma 7.26 and Theorem 7.28]{FPS} the core is then isotopic to the unique shortest
+unoriented geodesic in each hyperbolic filling. Indeed the systole
+of each unfilled manifold is positive, so the required
+lower bound on the normalized length is fixed. In the notation of that
+reference, $\operatorname{sys}_{\min}(L_0)<2\pi/(L_0^2-58)$ for
+$L_0\ge10.1$, which becomes smaller than either systole.
+Here one may work with the hyperbolic metrics of the filling theorem.
+Mostow rigidity makes them isometric to the pullback metrics on the
+respective manifolds.
+
+If infinitely many pairs were isometric, passing to these filling
+metrics and removing the shortest geodesics would give homeomorphisms
+$E_X\to E_Y$ taking filling slope to filling slope. Only finitely many
+matrices on boundary homology can arise. By Mostow--Prasad rigidity
+each such map on the interiors induces the outer isomorphism of an
+isometry, of which there are finitely many. The peripheral action
+is determined by the outer isomorphism because the peripheral subgroup
+is abelian and self-normalizing. Indeed its normalizer must fix its
+unique parabolic fixed point, whose stabilizer is precisely this
+subgroup.
+
+One matrix in $\GL_2(\Z)$ therefore sends $(1,n)$ to $\pm(1,n)$
+for infinitely many $n$ in the displayed bases. Taking two distinct
+$n$ with the same sign shows that the matrix is $\pm I$. Such a map
+identifies the original meridians, hence extends over the original
+solid tori taking core to core. This is the forbidden homeomorphism
+of pairs.
+\end{proof}
+
+\section{An arbitrary positive first Betti number}
+
+The preceding examples have only finitely many characters. We now
+make the character group positive-dimensional. We keep track of
+the torsion classes as well as the free part.
+
+\begin{theorem}\label{positive}
+For each integer $r\ge 1$ and arbitrarily large integers $p>0$, there
+exist two closed connected oriented hyperbolic three-manifolds of
+curvature $-1$ with first homology groups identified with
+\[
+ \Z^r\times(\Z/p\Z)\times(\Z/2\Z)
+\]
+and identical length multisets of primitive oriented geodesics in
+every corresponding class. There is no isometry in either orientation.
+In particular the geodesic $L$-series agree for every complex character,
+including nonunitary characters.
+\end{theorem}
+
+For the last assertion, the log modulus of any character is an
+additive homomorphism on first homology. Integrate a smooth closed
+one-form representing its real cohomology class. The absolute value of
+the integral is bounded by a constant times the length, by compactness.
+Thus absolute convergence of the untwisted product sufficiently far to
+the right gives absolute convergence of each twisted product after a
+further shift. The half-plane may depend on the character.
+
+Let $T$ be a closed connected oriented three-manifold with a surjection
+$\rho_T:\pi_1(T)\to G$. As in Section~2 let $T_S$ denote the two
+covers defined by $S=X,Y$. Consider the condition that for both covers
+the natural map
+\begin{equation}\label{full}
+ A_{T_S}\longrightarrow A_T\times\{\pm1\}
+\end{equation}
+given by projection and stabilizer sign is an isomorphism.
+Here we use the sign of the stabilizer of a chosen reference sheet.
+The orbit argument of Section~4 applies whenever \eqref{full} holds
+and the base is negatively curved. In \eqref{label} simply use
+$j_0\in A_T$.
+
+Bartel and Page \cite[Theorem 3.8]{BP} realize prescribed rational
+group representations in the homology of hyperbolic three-manifolds
+by surgery. We need integral control of the maps \eqref{full} on
+both intermediate covers. Two small surgery matrices will provide it.
+
+\begin{lemma}\label{rank}
+For every $r\ge1$ and every $p$ from Proposition~\ref{fill} there is a
+closed connected oriented $T$ satisfying \eqref{full} with
+$A_T\simeq\Z^r\times(\Z/p\Z)$.
+\end{lemma}
+\begin{proof}
+Work in $D_p$ and its two seven-sheeted covers before any further
+fillings. Begin with an oriented unlink of $r$ components, each a
+small circle in its own ball. On each component we perform three
+crossing changes. In the binary coordinates of Section~3 the maps
+$u,v,w$ for these changes are specified by
+\[
+\begin{array}{c|ccc|r}
+ &1&2&4&\text{change of linking number}\\ \hline
+ u&2&4&3&-1\\
+ v&1&2&5&+1\\
+ w&1&4&2&+1
+\end{array}
+\]
+The last column refers to a crossing between distinct lifts.
+
+Here are details of the construction. Trivialize both covers on the
+ball of a given component using one path from the basepoint. For each
+of the three maps $g$ choose a path between two short strands of this
+component with transport $g$ in that trivialization. This is possible
+by surjectivity. Use different strands for all the moves. General
+position in dimension three allows all these paths to be embedded with
+disjoint thin tubes, meeting the unlink only at the prescribed ends.
+
+Use a thin embedded ribbon along each path, with one short end on
+the first strand. Replace this short end by the two long sides and
+the other short end, rounding corners. Advancing the latter end
+along the ribbon is an isotopy until it reaches the second strand.
+To describe its final motion, use an oriented coordinate ball in
+which the second strand is $(x,0,0)$. Arrange that the tip runs
+along $(0,y,t)$ for $|y|\le\delta$, with $t$ increasing through zero.
+The long sides trail at $y=\pm\delta$ here. The approach is from
+$t<0$ and the tip stops at a small positive value. There is exactly
+one transverse crossing. Either direction along $y$ is available
+for the oriented tip, since a transverse unit vector field on the
+core of a ribbon can be prescribed at both ends and extended along
+the interval. This realizes either sign without changing the path
+class. All moves take place in the tubes and endpoint balls. Each
+component stays null-homotopic, and no two base components cross one
+another.
+
+Each component therefore has seven null-homotopic lifts. In a move
+with label $g$, the finger of lift $i$ crosses the strand on lift
+$ig$. The labels on the untouched short strands are unchanged, since
+the original isotopies along tubes and the local crossing homotopies
+lift. For distinct $i,j$, their integral linking number changes by
+\[
+ e\bigl(\mathbf 1_{ig=j}+\mathbf 1_{jg=i}\bigr),
+\]
+where $e$ is the indicated sign. Indeed these are exactly the lifted
+double points between them. All have the same sign by orientation
+preservation. In particular, for a transposed pair the two crossings
+contribute with the same sign. Exchanging the strands reverses both
+the order of the two tangent vectors and the relative velocity in
+the determinant for a crossing. A self-crossing contributes nothing
+to the pairwise linking.
+Initially all pairwise linking numbers vanish. Those between lifts of
+different base components remain zero.
+
+Perform simultaneous zero surgery along the resulting link, filling on
+the preferred longitudes, to obtain $T$. The maps of both meridians and
+longitudes to $G$ are trivial because the components are null-homotopic
+in $D_p$. Hence the quotient survives and the covers fill along the
+degree-one lifts of the chosen slopes.
+
+On each side, including the base, the map from the homology of the
+link exterior to that of the original manifold is surjective with
+kernel freely generated by the meridians. This follows from the exact
+sequence of the pair by excision, since intersection numbers with
+the null-homologous components vanish on closed surfaces. A filling
+longitude is in this kernel. Its coefficients can be read by intersecting
+with Seifert surfaces of the individual components, as a pushed-off
+curve in the original manifold. In particular, the downstairs slopes
+have zero coefficients, by the preferred framing and the vanishing of
+all pairwise linking numbers. These surface intersections also split off
+the $r$ meridians downstairs. This proves the formula for $A_T$.
+
+Upstairs each off-diagonal coefficient of a lifted longitude is the
+corresponding pairwise linking number. Its coefficients sum to zero in
+its own block of seven, since this slope projects to the downstairs
+longitude and the corresponding meridians project with degree one.
+For $P(g)$ the permutation matrix of $g$ on $S$ put
+$L(g)=2I-P(g)-P(g)^{\mathsf T}$. Thus the matrix of relations on
+meridians consists of $r$ separate blocks
+\[
+ B=L(u)-L(v)-L(w).
+\]
+In the order $X,Y$, deleting the last row and column gives
+\[
+\begin{pmatrix}
+ 2&-1&0&0&-1&0\\
+ -1&0&0&1&0&0\\
+ 0&0&0&-1&2&-1\\
+ 0&1&-1&-2&2&0\\
+ -1&0&2&2&-2&0\\
+ 0&0&-1&0&0&0
+\end{pmatrix}
+\quad\text{and}\quad
+\begin{pmatrix}
+ 0&0&-1&-1&2&0\\
+ 0&0&0&1&-1&0\\
+ -1&0&-2&0&2&0\\
+ -1&1&0&0&0&0\\
+ 2&-1&2&0&-2&-1\\
+ 0&0&0&0&-1&2
+\end{pmatrix}.
+\]
+Each determinant is $-1$. Projection to the first six coordinates
+identifies the sum-zero lattice with $\Z^6$, so the rows of $B$ span
+that whole lattice. The sum of coordinates therefore induces an
+isomorphism of each cokernel with $\Z$.
+
+Finally, in the map \eqref{full} the subgroup generated by all upstairs
+meridians maps isomorphically onto the downstairs meridian subgroup,
+with trivial sign, by this cokernel calculation. Factoring out the
+meridians recovers the original map for $D_p$, an isomorphism by
+Proposition~\ref{fill}, since both maps come from the link exteriors
+with unchanged monodromy. Hence \eqref{full} is an isomorphism.
+\end{proof}
+
+\begin{lemma}\label{fiber}
+In Lemma~\ref{axes} one can prescribe any fiber of a surjection
+$\Lambda\to A\times G$ with $A$ a finitely generated abelian group.
+\end{lemma}
+\begin{proof}
+Let $r$ be the rank of $A$. The displacement ball
+$B_R=\{a\in\Lambda:\|a\|\le R\}$ has order $e^{2R}$ and its image
+has size $O((1+R)^r)$. Indeed, subdividing a geodesic from $o$ to
+$ao$ into unit steps and approximating the vertices by orbit points
+writes $a$ as a product of at most $R+1$ elements of the fixed finite
+set $B_{2C+1}$ of Lemma~\ref{axes}.
+
+By Cauchy--Schwarz there are $\gg e^{4R}/(1+R)^r$ ordered pairs
+$a,b\in B_R$ with equal images. At most $O(e^{3R})$ pairs have
+$\|a^{-1}b\|\le R/2$. Fix a remaining product $z=a^{-1}b$. Then
+$a^{-1}o$ lies within distance $R$ of both $o$ and $zo$. For their
+midpoint $m$ the hyperbolic cosine rule gives
+\[
+ \cosh d(a^{-1}o,m)\cosh(\|z\|/2)
+ =\tfrac12\bigl(\cosh d(a^{-1}o,o)+\cosh d(a^{-1}o,zo)\bigr)
+ \le\cosh R.
+\]
+Consequently $d(a^{-1}o,m)\le3R/4+O(1)$, giving $O(e^{3R/2})$
+choices of $a$ by packing. Each determines $b$. We have found
+$\gg e^{5R/2}/(1+R)^r$ distinct kernel elements of displacement
+at most $2R$. Multiplication by a fixed representative gives as many
+elements in the required fiber of displacement at most $2R+O(1)$.
+The exceptional count in Lemma~\ref{axes} is only
+$O((1+R)^3e^{2R})$ in this ball.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{positive}]
+The manifold $T$ of Lemma~\ref{rank} need not be hyperbolic. We first
+explain how to arrange hyperbolicity while preserving \eqref{full}.
+The map $\pi_1(T)\to A_T\times G$ is onto by perfectness of $G$.
+Choose a null-homologous element with image of order seven in $G$.
+By Myers's theorem in the same form as before, its free homotopy
+class contains a knot with hyperbolic exterior. Again this knot has one
+lift to each cover. Apply the filling along $m+7nl$ in the proof of
+Theorem~\ref{hyper}. The argument using integral transfer requires only
+the vanishing of the longitude in the exterior downstairs and its
+connected inverse image. The maps in \eqref{full} are preserved,
+since both upstairs and downstairs the same meridian relations are
+imposed in homology as for the original manifolds. In particular the
+new base has first homology $A_T$. For sufficiently large $n$ the new
+base is hyperbolic.
+
+We can now apply the entire proof of Theorem~\ref{hyper} to this new
+base, with Lemma~\ref{fiber} in place of Lemma~\ref{axes} for choosing
+the marked knot. The signed orbit comparison uses \eqref{full}, and
+the argument excluding a homeomorphism of the marked pairs and then
+excluding isometries after filling does not require finite first
+homology. This gives the assertion.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AKMS}
+D. Arapura, J. Katz, D.~B. McReynolds and P. Solapurkar,
+\emph{Integral Gassman equivalence of algebraic and hyperbolic manifolds},
+\href{https://arxiv.org/abs/1705.01647}{arXiv:1705.01647}.
+\bibitem{BP}
+A. Bartel and A. Page, \emph{Group representations in the homology
+of $3$-manifolds},
+\href{https://arxiv.org/abs/1605.04866v5}{arXiv:1605.04866v5}.
+\bibitem{CR}
+A. Clay and D. Rolfsen, \emph{Ordered groups and topology},
+\href{https://arxiv.org/abs/1511.05088v1}{arXiv:1511.05088v1} (2015).
+\bibitem{CP}
+G. Cornelissen and N. Peyerimhoff, \emph{Twisted Isospectrality,
+Homological Wideness, and Isometry}, SpringerBriefs in Mathematics,
+Springer, 2023, \href{https://doi.org/10.1007/978-3-031-27704-7_12}{Ch.~12, pp.~99--102}.
+See also \href{https://arxiv.org/abs/2107.00253v1}{arXiv:2107.00253v1},
+Remark 11.2.4.
+\bibitem{CS}
+M. Culler and P.~B. Shalen, \emph{Volume and homology of one-cusped
+hyperbolic $3$-manifolds},
+\href{https://msp.org/agt/2008/8-1/agt-v8-n1-p12-p.pdf}{Algebr. Geom. Topol. \textbf{8} (2008), 343--379}.
+\bibitem{FPS}
+D. Futer, J.~S. Purcell and S. Schleimer,
+\emph{Effective bilipschitz bounds on drilling and filling},
+\href{https://arxiv.org/abs/1907.13502}{arXiv:1907.13502}.
+\bibitem{GR}
+S. Garoufalidis and A.~W. Reid, \emph{Constructing 1-cusped isospectral
+non-isometric hyperbolic 3-manifolds},
+\href{https://arxiv.org/abs/1509.05309}{arXiv:1509.05309}.
+\bibitem{KR}
+M. Kegel, A. Ray, J. Spreer, E. Thompson and S. Tillmann,
+\emph{On a volume invariant of $3$-manifolds},
+\href{https://arxiv.org/abs/2402.04839}{arXiv:2402.04839}.
+\bibitem{My}
+R. Myers, \emph{Excellent $1$-manifolds in compact $3$-manifolds},
+\href{https://doi.org/10.1016/0166-8641(93)90038-F}{Topology Appl.
+\textbf{49} (1993), 115--127}.
+\bibitem{SAC}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and
+Riemann--Roch}, December 25, 2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\mbox{OpenAI/math}, revision 0364b3e}.
+\bibitem{Pur}
+J.~S. Purcell, \emph{Hyperbolic Knot Theory},
+\href{https://arxiv.org/abs/2002.12652v1}{arXiv:2002.12652v1} (2020).
+\bibitem{Sun}
+T. Sunada, \emph{Riemannian coverings and isospectral manifolds},
+\href{https://doi.org/10.2307/1971195}{Ann. of Math. \textbf{121} (1985), 169--186}.
+\end{thebibliography}
+\end{document}
