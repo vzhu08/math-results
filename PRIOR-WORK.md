@@ -2400,4 +2400,4 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 ### The high-smoothness Freud transition
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-sample-radius/README.md#high-smoothness-transition)
 
-The paper analyzes the profile after taking the node limit, building on the same weighted polynomial scales. We believe the large-order threshold displacement, gain window and positive maximizing locations are new within the dated comparison. Literature coverage remains incomplete.
+The paper analyzes the profile after taking the node limit, building on the local scales of [Levin and Lubinsky](https://doi.org/10.1007/s00365-008-9020-4). We believe the large-order threshold displacement, gain window and positive maximizing locations are new within the dated comparison. Literature coverage remains incomplete.
