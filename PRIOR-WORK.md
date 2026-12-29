@@ -2371,3 +2371,13 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-freud-logistic/README.md#exact-endpoint-constants)
 
 [Li and Wong](https://doi.org/10.1007/s003650010009) give Meixner–Pollaczek asymptotics. The paper derives the needed edge limits and uses them in the full weighted Sobolev error. We believe the single-outer-node equivalents and the associated weighted trace constant are new within the dated comparison.
+
+### Higher cone-volume subspace concentration
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/sun-xiong-concentration/README.md)
+
+[Sun and Xiong, Corollary 1.3 and the final open problem](https://doi.org/10.1016/j.aim.2024.109934) give a zonoid estimate and ask for the stated bound for all origin-symmetric bodies. [Weil, equation (1.4)](https://arxiv.org/abs/1706.07651) records Schneider's projection formula for area measures. [Böröczky, Lutwak, Yang and Zhang, Theorem 5.2](https://math.nyu.edu/~yangd/papers/LMP.pdf) gives ordinary cone-volume concentration. We believe the resulting higher-order inequality for all origin-symmetric bodies is new within the dated comparison.
+
+### Sharpness and nonattainment for higher cone-volume measures
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/sun-xiong-concentration/README.md#optimality-and-nonattainment)
+
+[Sun and Xiong](https://doi.org/10.1016/j.aim.2024.109934) ask for the stated inequality. We believe the optimality and strictness at every intermediate order for a fixed subspace are new within the dated comparison.

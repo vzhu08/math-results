@@ -645,3 +645,7 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## Gaussian quadrature for Freud and logistic weights
 
 [Paper](results/gauss-freud-logistic/paper.pdf). Theorems 1, 7 and 8 give the sharp orders, exact bulk constants and exact endpoint constants for the ordinary full Gaussian rule, with reviewed written proofs.
+
+## Sharp subspace concentration for higher cone-volume measures
+
+[Paper](results/sun-xiong-concentration/paper.pdf). The two results are written proofs. The paper proves the Sun–Xiong bound and its optimality and nonattainment for fixed subspaces at intermediate orders.

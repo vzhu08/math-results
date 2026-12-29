@@ -610,3 +610,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Exact bulk constants](results/gauss-freud-logistic/README.md#exact-bulk-constants) | Written · [Paper](results/gauss-freud-logistic/paper.pdf) | [Believed novel](PRIOR-WORK.md#exact-bulk-constants-for-gaussian-quadrature) |
 | [Exact endpoint constants](results/gauss-freud-logistic/README.md#exact-endpoint-constants) | Written · [Paper](results/gauss-freud-logistic/paper.pdf) | [Believed novel](PRIOR-WORK.md#exact-endpoint-constants-for-gaussian-quadrature) |
+
+## [Sharp subspace concentration for higher cone-volume measures](results/sun-xiong-concentration/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Optimality and nonattainment](results/sun-xiong-concentration/README.md#optimality-and-nonattainment) | Written · [Paper](results/sun-xiong-concentration/paper.pdf) | [Believed novel](PRIOR-WORK.md#sharpness-and-nonattainment-for-higher-cone-volume-measures) |
