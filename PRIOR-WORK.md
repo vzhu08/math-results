@@ -2381,3 +2381,23 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/sun-xiong-concentration/README.md#optimality-and-nonattainment)
 
 [Sun and Xiong](https://doi.org/10.1016/j.aim.2024.109934) ask for the stated inequality. We believe the optimality and strictness at every intermediate order for a fixed subspace are new within the dated comparison.
+
+### Sharp integration from prescribed Gaussian samples
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-sample-radius/README.md)
+
+[Suzuki, Theorem 1 and §5](https://arxiv.org/abs/2611.11545v1) gives lower bounds for arbitrary weights in the Hilbert case and asks about ordinary-rule orders. [Curbera, Remark 3](https://doi.org/10.1006/jcom.1997.0464) gives the odd Hermite information order for the Lipschitz seminorm. [Kazashi, Suzuki and Goda](https://arxiv.org/abs/2202.11420v2) establish the Hermite Hilbert order. We believe the general sharp limits and criterion for the given data are new within the dated comparison.
+
+### Exact endpoint radii at Gaussian nodes
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-sample-radius/README.md#exact-endpoint-radii)
+
+[Dũng, Theorem 2.2 and Remark 2.3](https://arxiv.org/abs/2208.09108v3) establishes the Freud endpoint order by truncation. The [ordinary-rule paper](results/gauss-freud-logistic/README.md#exact-endpoint-constants) gives the full-rule errors. We believe the exact fixed-information endpoint radii and the resulting ordinary-rule loss are new within the dated comparison.
+
+### The Freud profile maximizer transition
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-sample-radius/README.md#maximizer-transition)
+
+[Levin and Lubinsky](https://doi.org/10.1007/s00365-008-9020-4) give the local Freud scales used in the analysis. We believe the threshold and coexistence of distinct maximizers in the limiting radius profile are new within the dated comparison.
+
+### The high-smoothness Freud transition
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-sample-radius/README.md#high-smoothness-transition)
+
+The paper analyzes the profile after taking the node limit, building on the same weighted polynomial scales. We believe the large-order threshold displacement, gain window and positive maximizing locations are new within the dated comparison. Literature coverage remains incomplete.

@@ -616,3 +616,11 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Optimality and nonattainment](results/sun-xiong-concentration/README.md#optimality-and-nonattainment) | Written · [Paper](results/sun-xiong-concentration/paper.pdf) | [Believed novel](PRIOR-WORK.md#sharpness-and-nonattainment-for-higher-cone-volume-measures) |
+
+## [Optimal integration from prescribed Gaussian samples](results/gauss-sample-radius/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Exact endpoint radii](results/gauss-sample-radius/README.md#exact-endpoint-radii) | Written · [Paper](results/gauss-sample-radius/paper.pdf) | [Believed novel](PRIOR-WORK.md#exact-endpoint-radii-at-gaussian-nodes) |
+| [Maximizer transition](results/gauss-sample-radius/README.md#maximizer-transition) | Written · [Paper](results/gauss-sample-radius/paper.pdf) | [Believed novel](PRIOR-WORK.md#the-freud-profile-maximizer-transition) |
+| [High-smoothness transition](results/gauss-sample-radius/README.md#high-smoothness-transition) | Written · [Paper](results/gauss-sample-radius/paper.pdf) | [Believed novel](PRIOR-WORK.md#the-high-smoothness-freud-transition) |

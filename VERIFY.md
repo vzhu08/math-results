@@ -649,3 +649,7 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## Sharp subspace concentration for higher cone-volume measures
 
 [Paper](results/sun-xiong-concentration/paper.pdf). The two results are written proofs. The paper proves the Sun–Xiong bound and its optimality and nonattainment for fixed subspaces at intermediate orders.
+
+## Optimal integration from prescribed Gaussian samples
+
+[Paper](results/gauss-sample-radius/paper.pdf). Theorems 1–3 and 6 give the exact fixed-information radii and the two Freud profile transition results. These are reviewed written proofs.

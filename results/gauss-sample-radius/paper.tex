@@ -1,0 +1,934 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Integration from Gaussian samples]{Optimal integration from prescribed Gaussian samples
+for Freud and logistic weights}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex identified the questions, developed and
+checked the arguments and prepared the manuscript.}
+\date{29 December 2026}
+\begin{abstract}
+We determine the asymptotic minimax error for integration from the values at all Gaussian nodes on the real line,
+allowing arbitrary deterministic use of the data. For derivatives in $L^p(\rho\dd x)$, $1<p\le\infty$, a centered
+Bernoulli norm gives the sharp constant. The ordinary Gaussian weights attain the leading constant exactly for odd
+smoothness or $p=2$. At $p=1$ the logistic information radius tends to $1/(r+1)$ for smoothness $r$. For
+$\rho(x)=\exp(-|x|^\beta)$, $\beta>1$, its order is $n^{-r(1-1/\beta)}$ with a leading constant given by periodic
+problems on the scaled node interval. The worst location changes at a critical exponent $\beta_r$. It approaches the
+center continuously at $\beta_1=2$. For every $r\ge2$ the transition occurs strictly above two, with both central and
+noncentral maximizers at the threshold. We obtain a sharp equivalent for the gap $\beta_r-2$, which decays like a power
+times a stretched exponential in $r$.
+\end{abstract}
+\maketitle
+
+\section{The prescribed information}
+
+Let $\mu=\rho\dd x$ on $\R$, of total mass $M$, for either
+\[
+ \rho_\beta(x)=\ee^{-|x|^\beta}\quad(\beta>1),\qquad
+ \rho_L(x)=\frac{\ee^{-x}}{(1+\ee^{-x})^2}.
+\]
+Let $x_1<\cdots<x_n$ be the zeros of the orthogonal polynomial of degree $n$ for $\mu$. For fixed integer $r\ge1$ and
+$1\le p\le\infty$ use the space of real functions with locally absolutely continuous derivatives through order $r-1$ and
+finite norm
+\[
+ \norm{f}_{r,p}=\big\|(\norm{f^{(j)}}_{L^p(\mu)})_{0\le j\le r}\big\|_{\ell^p}.
+\]
+For $p=\infty$ we use ordinary essential suprema. Define
+\[
+ R_{n,r,p}(\rho)=\inf_{\mathcal A:\R^n\to\R}\ \sup_{\norm{f}_{r,p}\le1}
+ \left|\int f\dd\mu-\mathcal A(f(x_1),\ldots,f(x_n))\right|.
+\]
+Allowing all deterministic maps includes the usual signed linear formulas. The sites are fixed before any data are
+observed.
+
+This problem is suggested by Suzuki \cite[Theorem 1 and \S5]{S}, who proved lower bounds for $p=2$ with arbitrary
+weights on these nodes and asked for the behavior of Gaussian quadrature for other $p$ and for matching upper bounds.
+The standard Gaussian weights and the radius of the information need not have the same leading constant or even the same
+order. We compare with the full Gaussian formula in \cite{Z}. Earlier work includes Curbera \cite[Remark 3]{C} on the
+Hermite information for Lipschitz functions with odd node count, Kazashi, Suzuki and Goda \cite{KSG} on the Hilbert case
+for Hermite, and D\~ung \cite[Theorem 2.2]{D} on the optimal order at $p=1$ for Freud weights by truncated Gaussian
+quadrature. The truncation result already explains how the endpoint order can improve upon discarding outer samples.
+
+Use the Bernoulli polynomials with $B_1(s)=s-1/2$, and put
+\[
+ b(s)=\frac{(-1)^{r-1}}{r!}B_r(s),\qquad
+ \kappa_{r,q}=\inf_{c\in\R}\norm{b-c}_{L^q(0,1)}.
+\]
+For Freud write
+\[
+ A=\left(\frac{\pi}{\beta\int_0^1 u^\beta(1-u^2)^{-1/2}\dd u}\right)^{1/\beta},
+ \qquad a_n=A n^{1/\beta},\qquad h=n^{1/\beta-1}.
+\]
+For the logistic density put $h=1/\log n$ for $n>1$. The central spacings are asymptotic to
+\[
+ \ell=\begin{cases}
+ \pi(1-1/\beta)A h & (\rho_\beta),\\
+ \pi^2 h & (\rho_L).
+ \end{cases}
+\]
+
+\begin{theorem}\label{thm:bulk}
+For each $1<p\le\infty$ and $1/p+1/q=1$, and for either density,
+\begin{equation}\label{eq:bulk}
+ \lim_{n\to\infty}\ell^{-r}R_{n,r,p}(\rho)=M^{1/q}\kappa_{r,q}.
+\end{equation}
+Thus the ratio of the error of the full Gaussian rule to the minimax error tends to one if $r$ is odd or $p=2$, and to a
+constant strictly larger than one otherwise.
+\end{theorem}
+
+The comparison in the second sentence uses \cite[Theorem 7]{Z}. The proof of the radius limit itself below is
+independent of that comparison. At the remaining exponent the two densities give different limits.
+
+\subsection{The endpoint and the location question}
+
+For $d>0$, $J>0$ define on $0<s<J$
+\[
+ G_{d,J}(s)=\sum_{j=0}^\infty \ee^{-d(s+jJ)}\frac{(s+jJ)^{r-1}}{(r-1)!}.
+\]
+With one-sided endpoint limits included, put
+\begin{equation}\label{eq:cell}
+ C_r(d,J)=\frac{1}{d^r}
+ \frac{\max G_{d,J}-\min G_{d,J}}{\max G_{d,J}+\min G_{d,J}},
+ \qquad C_r(0,J)=J^r\kappa_{r,\infty}.
+\end{equation}
+For $0\le z<1$ use the functions
+\begin{align}
+ \sigma_\beta(z)
+  &=\frac{\beta}{\pi}\int_z^1\frac{u^{\beta-1}\dd u}{\sqrt{u^2-z^2}},
+ & J(z)&=\frac{A}{\sigma_\beta(z)}, &
+ d(z)&=\beta A^{\beta-1}z^{\beta-1} .\label{eq:spacing}
+\end{align}
+Extend $d$ to $1$. The continuous profile of the endpoint error is
+\[
+ F_{\beta,r}(z)=C_r(d(z),J(z))\quad(0\le z<1),\qquad
+ F_{\beta,r}(1)=d(1)^{-r}.
+\]
+
+\begin{theorem}\label{thm:end}
+For every integer $r\ge1$,
+\begin{equation}\label{eq:end}
+ \lim_{n\to\infty}R_{n,r,1}(\rho_L)=\frac1{r+1},\qquad
+ \lim_{n\to\infty}h^{-r}R_{n,r,1}(\rho_\beta)=\max_{[0,1]}F_{\beta,r}.
+\end{equation}
+The latter maximum is positive and is never attained at $1$. For both densities the full Gaussian rule loses a factor of
+order $n^{1/3}$ at $p=1$.
+\end{theorem}
+
+The last assertion follows on comparison with \cite[Theorem 8]{Z}. For the Freud case write $\mathcal
+Z_{\beta,r}=\arg\max_{[0,1]}F_{\beta,r}$. The variable is $z=|x|/a_n$. A location describes where functions vanishing at
+all sample sites can concentrate their error in the limiting problem.
+
+\begin{theorem}\label{thm:transition}
+For each $r$ there exists a finite $\beta_r\ge2$ such that
+\begin{align*}
+ 1<\beta<\beta_r &\quad\Longrightarrow\quad
+       \mathcal Z_{\beta,r}\subset(0,1),\\
+ \beta>\beta_r &\quad\Longrightarrow\quad
+       \mathcal Z_{\beta,r}=\{0\}.
+\end{align*}
+For $r=1$ we have $\beta_1=2$ and $\mathcal Z_{2,1}=\{0\}$. For any choices $z_\beta\in\mathcal Z_{\beta,1}$ as
+$\beta\uparrow2$,
+\[
+ z_\beta\sim\frac{\pi}{4(\pi^2/3-1/2)}(2-\beta).
+\]
+For every $r\ge2$ we have $\beta_r>2$. At $\beta_r$ both zero and a strictly positive location maximize the profile. As
+$\beta$ increases to $\beta_r$ from below, all maximizers stay bounded away from zero.
+\end{theorem}
+
+These assertions concern the profile obtained after the large $n$ limit for fixed parameters. They require neither
+uniqueness of the noncentral maximizer nor uniformity of the quadrature limits in a varying $\beta$. In
+\S\ref{sec:order} we determine the threshold gap and the position of the noncentral maxima as $r$ tends to infinity
+after the node limit.
+
+\subsection{Eliminating the reconstruction map}
+
+For every $n$ one has
+\begin{equation}\label{eq:radius}
+ R_{n,r,p}(\rho)=
+ \sup\left\{\left|\int f\dd\mu\right|\ \middle|\ \norm f_{r,p}\le1,\quad f(x_j)=0\ (1\le j\le n)\right\}.
+\end{equation}
+Indeed $f$ and $-f$ on the right give identical data. Conversely extend the integral on the null space of the data to a
+linear functional on the full space of the same norm by Hahn--Banach. Its difference from the integral factors through
+the finite data vector and hence gives a linear formula with this error. This classical scalar argument gives no
+prescription for computing weights. We refer to functions satisfying the homogeneous sample conditions as null
+functions.
+
+\section{Node spacings and estimates on null functions}
+
+We give the details needed for the noncompact domain. Write $Q(x)=|x|^\beta$ or $|x|$ so that $\rho\asymp\ee^{-Q}$. All
+limits in this section hold with the density fixed.
+
+\begin{lemma}\label{lem:mesh}
+For each fixed $B>0$, every point of $Q(x)\le B\log(1/h)$ lies within $Ch$ of a node. On fixed compact subsets of $\R$
+the gaps satisfy $x_{j+1}-x_j\sim\ell$ uniformly. For the Freud measure more generally, for each fixed $0<\delta<1$,
+\begin{equation}\label{eq:gaps}
+ x_{j+1}-x_j=h\big(J(|x_j|/a_n)+o(1)\big)
+ \quad\text{uniformly on }\ |x_j|\le (1-\delta)a_n .
+\end{equation}
+This last interval is covered by such cells for large $n$, allowing a slightly smaller $\delta$ at its ends.
+\end{lemma}
+
+\begin{proof}
+Let $\nu_n$ be the ordinary positive Gaussian measure on the nodes. First, for some $c>0$ and every $N$, with Fourier
+phase $\ee^{-i\xi x}$,
+\[
+ \sup_{|\xi|\le c/h}|\widehat{\nu_n-\mu}(\xi)|=O_N(h^N).
+\]
+Here are the moment arguments, also used for the full formula in \cite{Z}. For the Freud measure, Taylor's theorem and
+exactness to degree $2n-1$ give the bound $2|\xi|^{2n}\int x^{2n}\dd\mu/(2n)!\le(C|\xi|h)^{2n}$. Indeed Hermite
+interpolation at the nodes with values and first derivatives underestimates $x^{2n}$ by the remainder formula. To
+estimate the moment, maximize $x^{2n}\ee^{-Q(x)/2}$ and use $(2n)!\ge(2n/\ee)^{2n}$. For the logistic measure the same
+interpolation inequality for $\cosh(bx)$, $0<b<1$, bounds the transform uniformly on $|\Im\xi|<b$. Its zero at the
+origin has multiplicity at least $2n$. Schwarz's lemma after mapping the strip to the disk by $\tanh(\pi\xi/(4b))$ gives
+the bound $C_b\tanh(\pi|\xi|/(4b))^{2n}$ on the real axis. This suffices for $c<2b/\pi$ since $1-\tanh u\ge\ee^{-2u}$
+for $u\ge0$.
+
+Choose a nonzero real Schwartz function $\psi$ with Fourier support in $(-c/2,c/2)$. For $C$ large enough the function
+$P(u)=(1-u^2/C^2)\psi(u)^2$ has positive integral. By Fourier inversion,
+\[
+ \int P((x-y)/h)\dd\nu_n(x)
+ =\int P((x-y)/h)\dd\mu(x)+O_N(h^N)
+ \sim h\rho(y)\int_\R P(u)\dd u
+\]
+uniformly on $Q(y)\le B\log(1/h)$. In fact $\rho(y)\gtrsim h^B$, the relative variation of the density on $|x-y|\le\sqrt
+h$ is $o(1)$ there, and the contribution outside this window is smaller than any power of $h$. Positivity gives the
+asserted nearby node.
+
+For the gap equivalents let $\mathcal K_n(x,y)$ denote the reproducing kernel of polynomials of degree less than $n$ in
+$L^2(\mu)$ multiplied by $\sqrt{\rho(x)\rho(y)}$. With $l_x=hJ(|x|/a_n)$ in the Freud bulk and $l_x=\ell$ on logistic
+compact sets we use
+\begin{equation}\label{eq:sine}
+ l_x\mathcal K_n(x,x+l_x u)\longrightarrow\frac{\sin(\pi u)}{\pi u}
+\end{equation}
+uniformly in the indicated $x$ and bounded real $u$. For clarity we detail the hypotheses and the normalization.
+
+For Freud use Levin and Lubinsky \cite[Theorem 1.2, Lemma 2.2(a) and (2.12)]{UL}. The exponential weight there is
+$W=\sqrt{\rho_\beta}$, with external field $|x|^\beta/2$. It is in their class $\mathcal F(C^2)$ with constant
+logarithmic growth parameter $\beta>1$. The defining integral gives the Mhaskar--Rakhmanov--Saff numbers
+$a_t=At^{1/\beta}$. The comparison density for the diagonal in the symmetric case is exactly
+\[
+ \frac1\pi\int_{(|x|/A)^\beta}^n\frac{\dd v}{\sqrt{A^2v^{2/\beta}-x^2}}
+ =\frac{n}{a_n}\sigma_\beta(|x|/a_n).
+\]
+Their uniform diagonal equivalent and universality give \eqref{eq:sine}. The function $\sigma_\beta$ is positive and
+continuous in the open bulk, as is also seen from
+\[
+ \sigma_\beta(z)=\frac{\beta}{\pi}\int_0^{\sqrt{1-z^2}}
+                    (v^2+z^2)^{(\beta-2)/2}\dd v.
+\]
+At zero $J(0)=\pi(1-1/\beta)A$.
+
+For logistic use \'Swiderski and Trojan \cite[Theorems 1.2 and 1.3]{ST}. The recurrence has zero diagonal and
+coefficient $c_j=\pi(j+1)^2/\sqrt{4(j+1)^2-1}$ between degrees $j$ and $j+1$ by \cite[Lemma 8]{S}. This gives period one
+with reference off-diagonal one. The coefficients diverge, $c_{j-1}/c_j\to1$, and the ratios and reciprocals have
+bounded variation by expansion through order $j^{-1}$ with $O(j^{-2})$ errors. Carleman's sum
+$R_n=\sum_{j=0}^{n-1}1/c_j$ diverges like $(2/\pi)\log n$. The reference transfer trace at zero vanishes and the
+reference equilibrium density for $[-2,2]$ at zero is $1/(2\pi)$. Hence the kernel through degree $n-1$ has the limit
+\eqref{eq:sine} on scale $2\pi/R_n\sim\ell$.
+
+At $x=x_j$ the kernel has zeros precisely at the other nodes, by the cardinal interpolation identity and Gaussian
+exactness on products. The limit is positive on $[0,1-\epsilon]$ and negative at $1+\epsilon$ for $0<\epsilon<1$. This
+gives the next gap uniformly at each such node. Starting with a node near zero and using the estimate in both directions
+gives coverage of the stated intervals.
+\end{proof}
+
+Let $\Omega$ be any of the ranges in Lemma~\ref{lem:mesh}. Uniformly for null functions,
+\begin{equation}\label{eq:null}
+ \norm{f^{(k)}}_{L^p(\Omega,\mu)}
+ \le C h^{r-k}\norm{f^{(r)}}_{L^p(\mu)}\qquad(0\le k<r).
+\end{equation}
+Indeed partition into intervals of length $h$ and enlarge each meeting $\Omega$ by a fixed multiple of $h$ on each side
+to include at least $r$ distinct zeros. For the first range apply the lemma with $B+1$ and use points separated by more
+than $2Ch$. The larger intervals have bounded overlap and the density is comparable to its value at their centers, since
+the log density varies by $O(1)$ there. Repeated Rolle gives a zero of each derivative through $r-1$, and integration
+from these zeros gives the estimates on each enlarged interval. This includes $p=1$ and $p=\infty$.
+
+\section{The radius above the endpoint}
+
+We first prove Theorem~\ref{thm:bulk}. Suppose $p>1$, including $p=\infty$. For $f$ a null function in the unit ball,
+\eqref{eq:null} and H\"older give
+\begin{equation}\label{eq:tail}
+ \int_{|x|>T}|f|\dd\mu
+ \le C h^r\mu\{|x|>T\}^{1/q}+o(h^r).
+\end{equation}
+Indeed use the first range of the lemma with $B>2rq$. On its complement use $\norm f_{L^p(\mu)}\le1$ and $\mu\{Q>v\}\le
+C\ee^{-v/2}$.
+
+On any fixed compact interval we can put the nodes at integers by smooth changes of variable. Fix a smooth increasing
+step $\chi$ on $[0,1]$ with values $0,1$ and all derivatives of positive order zero at the ends. On $[x_j,x_{j+1}]$ set
+\[
+ s_n(x)=\frac{x}{\ell}+e_j+(e_{j+1}-e_j)
+ \chi\left(\frac{x-x_j}{x_{j+1}-x_j}\right),\qquad e_j=j-\frac{x_j}{\ell}.
+\]
+Lemma~\ref{lem:mesh} gives $e_{j+1}-e_j=o(1)$ uniformly there. Thus $s_n(x_j)=j$, $\ell s_n'=1+o(1)$ and $\ell^k
+s_n^{(k)}=o(1)$ for each fixed $k\ge2$. The inverse $x(s)$ has $x'=\ell(1+o(1))$ and $x^{(k)}=o(\ell)$ for $k\ge2$ by
+differentiation. Consequently, for continuous compactly supported $v$ and bounded Riemann integrable one-periodic $P$,
+\begin{equation}\label{eq:average}
+ \int_\R v(x)P(s_n(x))\dd x\longrightarrow
+ \int_\R v(x)\dd x\int_0^1P(u)\dd u.
+\end{equation}
+This follows by replacing $v$ by its endpoint values on each cell and changing variables.
+
+Extend $b$ periodically. If $U$ is compactly supported in $W^{r,1}(\R)$ and vanishes at the integers, then for any
+$c\in\R$,
+\[
+ \int U(s)\dd s=-\int (b(s)-c)U^{(r)}(s)\dd s.
+\]
+This follows by integration by parts on the cells, since $D^rb=(-1)^r(\sum_{j\in\mathbb Z}\delta_j-1)$. For $\phi\in
+C^\infty_c(\R)$ put $u=f\phi$ and take $U(s)=u(x(s))$, extended by zero outside the chart, which is taken on a larger
+compact interval. By \eqref{eq:null} the $L^1(\dd x)$ norms of $u^{(k)}$ are $O(\ell^{r-k})$ through order $r$. Hence
+$\ell\int U\dd s=\int u\dd x+o(\ell^r)$ and
+\begin{equation}\label{eq:lift}
+ \int f\phi\dd x
+ =-\ell^r\int (b(s_n(x))-c)\phi(x)f^{(r)}(x)\dd x+o(\ell^r).
+\end{equation}
+Indeed in $U^{(r)}$ the coefficient of $u^{(k)}$ for $k<r$ is $o(\ell^k)$, as each product has at least one higher
+derivative of $x(s)$. Also $u^{(r)}-\phi f^{(r)}$ has $L^1$ norm $O(\ell)$. All errors are uniform on the null unit ball
+for fixed test function. Uniform approximation with a common compact support extends \eqref{eq:lift} to continuous
+$\phi$, again by \eqref{eq:null} and the bound on $f^{(r)}$.
+
+Take $\phi=\rho\eta_T$, where $0\le\eta_T\le1$ is smooth with compact support and equal to one on $[-T,T]$. By H\"older
+and \eqref{eq:average} the right side of \eqref{eq:lift} divided by $\ell^r$ has absolute limsup at most
+$M^{1/q}\norm{b-c}_q$. Now use \eqref{eq:tail}, let $T\to\infty$, and take the infimum over $c$.
+
+For the converse,
+\begin{equation}\label{eq:periodic}
+ \sup_U\frac{|\int_0^1 U|}{\norm{U^{(r)}}_{L^p(0,1)}}=\kappa_{r,q},
+\end{equation}
+over nonzero smooth one-periodic $U$ with $U(0)=0$. Their derivatives of order $r$ are precisely the smooth mean-zero
+functions. The same integration by parts and the duality of the mean-zero subspace prove the formula for $1<p<\infty$.
+At infinity use the sign of $b-c$ at a median $c$. It has zero mean since level sets have measure zero. Periodic
+mollification preserves the mean and the supremum bound and gives the same supremum. The argument also gives
+\eqref{eq:periodic} at $p=1$, by $L^1$ duality and density.
+
+Lift such $U$ to $f_n(x)=\ell^r\eta_T(x)U(s_n(x))$. These null functions have derivatives through order $r-1$ tending
+uniformly to zero and $f_n^{(r)}=\eta_T U^{(r)}(s_n)+o(1)$ uniformly. By \eqref{eq:average} the limit of $\ell^{-r}\int
+f_n\dd\mu$ is $\int\eta_T\dd\mu\int_0^1 U$, and the limsup of the norm is at most $M^{1/p}\norm{U^{(r)}}_p$, using the
+direct supremum bound for $p=\infty$. Sending $T$ to infinity and using \eqref{eq:periodic} proves the radius limit.
+
+\section{The logistic endpoint}
+
+Take $p=1$ and $\rho=\rho_L$. By \eqref{eq:null} the lower derivatives of a null function in the unit ball have
+uniformly vanishing $L^1$ mass on compact intervals. Choose a smooth function $\chi_T$ equal to zero on $(-\infty,T]$
+and one from $T+1$ onwards, with $0\le\chi_T\le1$. For fixed $T>0$, integration by parts gives, for $0\le j\le r$,
+\[
+ \int \chi_T(x)\ee^{-x}f^{(j)}(x)\dd x
+ =\int \chi_T(x)\ee^{-x}f(x)\dd x+o(1).
+\]
+At each step the derivative on the cutoff multiplies a lower derivative on a compact interval. A further smooth cutoff
+tending to one at infinity is justified for each $f$ by full integrability on this half-line. Apply this also to
+$f(-x)$, with the corresponding signs on derivatives. On either tail $\ee^{-|x|}/\rho_L(x)=1+O(\ee^{-T})$. Thus for each
+$j$,
+\[
+ \left|\int f\dd\mu\right|\le\norm{f^{(j)}}_{L^1(\mu)}+O(\ee^{-T})+o(1).
+\]
+Sum over $j$, let $n\to\infty$ and then $T\to\infty$. For the lower bound take $f(x)=\ee^x\psi((x-b)/T)$ with $\psi\in
+C_c^\infty(0,1)$ nonnegative and nonzero, and $b>x_n$. As $b,T\to\infty$, the integral and each of the $r+1$ derivative
+norms are asymptotic to $T\int\psi$. This proves the first assertion of \eqref{eq:end}.
+
+\section{The Freud endpoint}
+
+\subsection{A periodic norm with drift}
+
+For $J>0$ and $d\ge0$ consider $J$-periodic functions $U$ in $W^{r,1}$ on the circle with $U(0)=0$. With $D$ denoting
+differentiation,
+\begin{equation}\label{eq:drift}
+ \sup_{U\ne0}\frac{|\int_0^J U|}{\int_0^J |(D+d)^r U|}=C_r(d,J).
+\end{equation}
+Smooth functions suffice, by periodic mollification followed by subtraction of the trace at zero. For $d=0$ use scaling
+in \eqref{eq:periodic}. If $d>0$, $G_{d,J}$ extended periodically is the Green function of $(D+d)^r$ on the circle.
+Indeed it periodizes the fundamental solution $\mathbf 1_{s>0}\ee^{-ds}s^{r-1}/(r-1)!$ on the line. The inverse acts by
+convolution with respect to ordinary Lebesgue measure, taking $L^1$ into $W^{r,1}$ by iteration of the first-order
+inverse. Thus $H=(D+d)^rU$ ranges over all of $L^1(0,J)$ satisfying $\int_0^J G_{d,J}(-s)H(s)\dd s=0$, and $\int_0^J
+U=d^{-r}\int_0^J H$. The norm of this last integral on the constrained space of $H$ is the $L^\infty$ distance of
+$d^{-r}$ from the span of $G_{d,J}(-\,\cdot\,)$. Equalizing the extreme errors of approximating a constant by a multiple
+of this positive function gives \eqref{eq:cell}.
+
+For $t\ge0$ write $\varphi_r(t)=C_r(2\pi t,1)$. Then
+\[
+ C_r(d,J)=J^r\varphi_r(dJ/(2\pi)),\qquad
+ \varphi_1(t)=\frac{\tanh(\pi t)}{2\pi t}\quad(t>0).
+\]
+We will need the estimate
+\begin{equation}\label{eq:small}
+ \varphi_r(t)=\kappa_{r,\infty}+O(t^2)\qquad(t\downarrow0).
+\end{equation}
+For $r=1$ this is immediate. For $r\ge2$ the normalized Green function at $\lambda=2\pi t$ has the uniformly convergent
+Fourier expansion on $[0,1]$
+\begin{align}
+ P_\lambda(s)&=\lambda^r G_{\lambda,1}(s)
+ =1+2\Re\sum_{k\ge1}\left(\frac{\lambda}{\lambda+2\pi i k}\right)^r
+                    \ee^{2\pi i k s},\label{eq:fourier}\\
+ &=1+\lambda^r\left(-\frac{B_r(s)}{r!}
+       +\lambda\frac{r B_{r+1}(s)}{(r+1)!}+O(\lambda^2)\right).\notag
+\end{align}
+The second line follows by expanding the coefficients and integrating the Fourier series of the Bernoulli polynomials,
+or directly by repeated integration by parts.
+
+For even $r$ the extreme values of $B_r$ occur at $0,1/2,1$ and the first perturbation vanishes there. For odd $r\ge3$
+the two extrema occur at reflected interior points where the first perturbation has equal values. In both cases the
+range of the expression in parentheses changes by $O(\lambda^2)$. To verify this, the derivative identity
+$B_j'=jB_{j-1}$, reflection and the zero mean give by induction from $B_2$ that even Bernoulli polynomials of positive
+degree are strictly monotone on $[0,1/2]$ with one simple zero there. Each odd polynomial of degree at least three has
+constant strict sign on $(0,1/2)$ and simple zeros at its ends. The extrema in question thus have at least quadratic
+separation in value from nearby points, including the one-sided ends for $r=2$. A perturbation of size $\lambda$ times a
+fixed Lipschitz function can improve on its evaluation at an unperturbed extremum by at most $O(\lambda^2)$ in such
+neighborhoods, by maximizing $-c u^2+C\lambda |u|$. Compactness excludes the remainder. Since the sum of the extremes of
+$P_\lambda$ is $2+O(\lambda^r)$, this proves \eqref{eq:small}.
+
+At the other end, $J(z)\asymp(1-z)^{-1/2}$ as $z\uparrow1$ by \eqref{eq:spacing}. For $d$ near $d(1)>0$ and large $J$,
+comparison of $G_{d,J}(J/2)$ with $G_{d,J}(1)$ gives $\min G_{d,J}/\max G_{d,J}=O(J^{r-1}\ee^{-dJ/2})$. This proves
+continuity of $F_{\beta,r}$ at $1$, and also
+\begin{equation}\label{eq:edge}
+ F_{\beta,r}(z)=d(1)^{-r}\big(1+r(\beta-1)(1-z)+o(1-z)\big).
+\end{equation}
+Consequently $1$ is never a maximizing location. Continuity elsewhere follows from \eqref{eq:small} and uniform
+convergence of the defining series on rescaled compact parameter ranges away from zero.
+
+\subsection{Localizing a null function}
+
+Fix $0<\delta<1/4$ and $R>1$. For a null function $u$ supported on an interval of length at most $2Rh$ inside
+$|x|\le(1-\delta)a_n$ we claim
+\begin{equation}\label{eq:loc}
+ \left|\int u\dd\mu\right|\le h^r
+ \big(F_{\beta,r}(z)+o_{\delta,R}(1)\big)\int |u^{(r)}|\dd\mu,
+\end{equation}
+where $z$ is the absolute value of the midpoint divided by $a_n$ and the error is uniform as $n\to\infty$. Reflect the
+interval if necessary so that its midpoint is nonnegative. Choose a node $x_j$ nearest the midpoint and use
+$s=(x-x_j)/h$, writing $w(s)=u(x_j+hs)$. Uniformly for $s$ in bounded intervals,
+\[
+ \rho(x_j+hs)/\rho(x_j)=\ee^{-d(z)s}(1+o(1)).
+\]
+Indeed $h\partial_x|x|^\beta$ is a continuous function of $x/a_n$ independent of $n$, and $h/a_n\to0$. By
+Lemma~\ref{lem:mesh} the scaled nodes on the support and a fixed margin around it have the form $kJ(z)+o_{\delta,R}(1)$,
+with index $j+k$.
+
+The smooth step construction of \S3 now gives a change $y=\Phi(s)$ taking these nodes to $kJ(z)$ with
+$\Phi-\mathrm{id}=o_{\delta,R}(1)$ in $C^r$. Explicitly interpolate the displacements at consecutive scaled nodes with
+$\chi$ and add the result to $s$. All gaps are bounded below and above for the parameters in use. Write
+$v(y)=w(\Phi^{-1}(y))$, extending by zero outside the chart. On this bounded window all lower $L^1$ derivative norms of
+$w$ are controlled by $\norm{w^{(r)}}_1$ by integration from outside the support. With $d=d(z)$, $J=J(z)$, the change of
+variables and chain rule therefore give
+\begin{align*}
+ \frac{1}{h\rho(x_j)}\int u\dd\mu
+ &=\int_\R \ee^{-dy}v(y)\dd y+o_{\delta,R}(1)\norm{w^{(r)}}_1,\\
+ \frac{h^{r-1}}{\rho(x_j)}\int |u^{(r)}|\dd\mu
+ &=\int_\R \ee^{-dy}|v^{(r)}(y)|\dd y+o_{\delta,R}(1)\norm{w^{(r)}}_1 .
+\end{align*}
+The second left side is comparable to $\norm{w^{(r)}}_1$ for fixed $\delta,R$. Periodize $\ee^{-dy}v(y)$ with period
+$J$. Its trace at zero vanishes, its integral over a period is the signed integral on the first right side, and the
+$L^1$ norm of $(D+d)^r$ of the periodization is at most the integral on the second right side. Apply \eqref{eq:drift} to
+obtain \eqref{eq:loc}.
+
+\subsection{Passing to the whole line}
+
+Choose a smooth cutoff $\eta$ on $x/a_n$, equal to one on $|x|\le(1-2\delta)a_n$ and vanishing for
+$|x|\ge(1-\delta)a_n$, with $0\le\eta\le1$. Multiply $\eta f$ by a smooth nonnegative partition of unity on intervals of
+length $2Rh$, using translates of a fixed cutoff rescaled and divided by their sum. The sums of absolute derivatives of
+order $j$ of this partition are bounded by $C_j(Rh)^{-j}$. Apply \eqref{eq:loc} to the pieces, allowing $\delta/2$ in
+that estimate. The sum of their top derivative norms is at most
+\[
+ \int \eta |f^{(r)}|\dd\mu+O_\delta(R^{-1}+h/a_n)\norm{f^{(r)}}_{L^1(\mu)}.
+\]
+Every term in the product rule with a differentiated cutoff gains the needed power of $h$ from \eqref{eq:null} on the
+enlarged bulk. Derivatives of $\eta$ of order $j$ cost $O_\delta(a_n^{-j})$.
+
+On the positive exterior $x\ge b=(1-2\delta)a_n$ use
+\[
+ \int_b^\infty |g|\dd\mu\le\frac{h}{d(1-2\delta)}
+                 \int_b^\infty |g'|\dd\mu\qquad (g(b)=0).
+\]
+This follows by integrating from $b$, since $\int_y^\infty\rho\le h\rho(y)/d(1-2\delta)$ there by convexity of the
+external field. Apply it $r$ times to $(1-\eta)f$, and reflect for the other side. The top derivative norm here is at
+most $\int (1-\eta)|f^{(r)}|\dd\mu+O_\delta(h/a_n)\norm{f^{(r)}}_{L^1(\mu)}$. Thus the upper limit of $h^{-r}R_{n,r,1}$
+is at most $\max\{\max F_{\beta,r},d(1-2\delta)^{-r}\}+O_\delta(R^{-1})$. Let $R\to\infty$ and then $\delta\downarrow0$.
+
+Conversely fix $0\le z<1$, and take nodes with $x_j/a_n\to z$ using Lemma~\ref{lem:mesh}. For any smooth $J(z)$-periodic
+$U$ with $U(0)=0$ and nonzero nonnegative $\psi\in C_c^\infty(-1,1)$, use the local test
+\[
+ v(y)=\ee^{d(z)y}\psi(y/R)U(y).
+\]
+Pull this back through the same chart centered at $x_j$ for fixed $R$. It gives a null function. The lower derivatives
+have relative cost $O_R(h)$ for a fixed nonzero test by scaling. The displayed changes of variables therefore show that
+the lower limit of $h^{-r}R_{n,r,1}$ is at least
+\[
+ \frac{\left|\int_\R \psi(y/R)U(y)\dd y\right|}
+ {\int_\R |(D+d(z))^r(\psi(y/R)U(y))|\dd y}.
+\]
+As $R\to\infty$ terms differentiating $\psi(y/R)$ have integral $O(1)$ while the leading integrals divided by $R$ tend
+to the period averages times $\int\psi$. This proves the matching bound by \eqref{eq:drift}, and completes
+Theorem~\ref{thm:end}.
+
+\section{Where the largest error occurs}
+
+Write $a=\beta-1$, $y=z^a$ and
+\[
+ S=S(a,y)=\frac{\sigma_\beta(z)}{\sigma_\beta(0)}
+      =\int_y^1\big(1-(y/u)^{2/a}\big)^{-1/2}\dd u,
+\]
+\[
+ K=K(a)=\frac{d(1)J(0)}{2\pi}=\frac{\pi}{2I_{a-1}},
+ \qquad I_b=\int_0^1\frac{v^b\dd v}{\sqrt{1-v^2}}.
+\]
+The last identity uses $I_{a+1}=a I_{a-1}/(a+1)$. The useful coordinate and normalized profile are
+\begin{equation}\label{eq:T}
+ t=\frac{d(z)J(z)}{2\pi}=\frac{Ky}{S},\qquad
+ \frac{F_{\beta,r}(z)}{J(0)^r}=\frac{\varphi_r(t)}{S^r}.
+\end{equation}
+We denote $S$ at fixed $t$ by $S_*(a,t)$. The center corresponds to $t=0$ and has normalized value $\kappa_{r,\infty}$.
+
+\begin{lemma}\label{lem:monotone}
+For every $a>0$ the coordinate $t$ increases strictly from zero to infinity. For each $0<t<\infty$ the function
+$S_*(a,t)$ increases strictly in $a$ and tends to infinity as $a\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Set $f_a(v)=(1-v^{-2/a})^{-1/2}$ on $v>1$ and $f_0^*=f_a(1/y)$. Then $S=y\int_1^{1/y}f_a(v)\dd v$, so $yS_y=S-f_0^*$.
+This proves the first assertion and gives, by differentiating at fixed $t$,
+\[
+ \partial_a S_*=\frac{S}{f_0^*}
+    \left(S_a+(f_0^*-S)\frac{K'}{K}\right).
+\]
+Here $S_a$ is taken at fixed $y$ and is positive. We have $0<aK'/K<1$, since $K'/K$ is the mean of $-\log v$ against the
+density proportional to $v^{a-1}(1-v^2)^{-1/2}$. The increasing factor $(1-v^2)^{-1/2}$ strictly lowers the mean $1/a$
+of this decreasing function, by the covariance inequality. Also $a\partial_a f_a(v)=-v\log v\, f_a'(v)$. By integration
+by parts,
+\begin{align*}
+ aS_a
+ &=-f_0^*\log(1/y)+S+\int_y^1\log(u/y) f_a(u/y)\dd u\\
+ &\ge S-(1-y)f_0^*>S-f_0^* .
+\end{align*}
+Indeed $f_a$ is decreasing, and the factor $\log v$ kills the boundary term at $1$. Differentiation under the integral
+is justified locally in $a$ by a bound $O((v-1)^{-1/2})$ near $1$. Together these inequalities give strict positivity,
+whether or not $S$ exceeds $f_0^*$.
+
+Finally $K\to\infty$ by dominated convergence and $K\le\pi a/2$. If $S$ stayed bounded at fixed $t>0$ then $y=tS/K\to0$,
+and $S\ge1-y$ would imply $\log(1/y)=O(\log a)$. This gives $f_0^*\to\infty$, contradicting $S\ge(1-y)f_0^*$.
+\end{proof}
+
+\subsection{The center and the extremes of the parameter range}
+
+For small $y$ we use
+\begin{equation}\label{eq:density}
+ S=1+y\left(\int_1^{1/y}(f_a(v)-1)\dd v-1\right).
+\end{equation}
+At $a=1$ we have $S=\sqrt{1-y^2}$, $K=1$, so the integral to infinity of $f_1-1$ equals one. Since $f_a(v)$ increases
+strictly with $a$, for $a<1$ the coefficient of $y$ in \eqref{eq:density} tends to a strictly negative number. Hence for
+small positive $y$ the normalized profile in \eqref{eq:T} exceeds its central value by \eqref{eq:small}. For $a>1$
+instead, $S\ge1+c y$ for small $y$ with some $c>0$. This lower bound is uniform for $a$ in a compact subinterval of
+$(1,\infty)$, by truncating the integral at a fixed large value. Consequently for such $a$ the profile is strictly below
+its central value for $0<t<\epsilon$ with $\epsilon$ uniform. Here $y$ and $t$ are comparable near zero, uniformly on
+compact parameter ranges, by continuity of $S$ up to $y=0$.
+
+For large enough $a$ the center is the unique maximizing location. To see this, first fix $a_0>1$ so large that $(2\pi
+K(a_0))^{-r}<\kappa_{r,\infty}$. At $a_0$ all sufficiently large $t$ give a strict loss by the edge limit, and so do all
+sufficiently small positive $t$ by the preceding paragraph. By Lemma~\ref{lem:monotone} these losses persist for all
+$a\ge a_0$. On the remaining compact interval of positive $t$, $S_*(a,t)$ tends uniformly to infinity by monotonicity
+and continuity. This proves the assertion.
+
+\subsection{The first derivative}
+
+At $a=1$ we have $S_*(1,t)=(1+t^2)^{-1/2}$. Thus
+\[
+ \frac{\varphi_1(t)}{S_*(1,t)}
+ =\frac{\sqrt{1+t^2}}{2\pi t}\tanh(\pi t)<\frac12\qquad(t>0).
+\]
+Indeed $\tanh x<x/\sqrt{1+x^2/\,\pi^2}$ follows from $\coth^2 x>1/x^2+1/\pi^2$ for $x>0$. For an elementary
+verification, $\sinh x\le x/\sqrt{1-x^2/3}$ for $0<x<\sqrt3$, by comparing the series for $\sinh^2 x$ with
+$x^2/(1-x^2/3)$. The coefficients after $x^2$ have consecutive ratios at most $1/3$. This gives $\coth^2x\ge 1/x^2+2/3$
+there, and for $x\ge\sqrt3$ the latter inequality follows from $\coth x>1$. This proves the threshold assertion for
+$r=1$ by monotonicity.
+
+As $a\uparrow1$, all maximizing locations tend to zero, by continuity of the profile on the compact $z$ interval,
+jointly for $a$ near one. The preceding center and edge estimates are uniform on such parameter ranges, with
+\eqref{eq:density} giving continuity at zero. To find the speed put $\epsilon=1-a$ and $c(a)=\int_1^\infty(f_a(v)-1)\dd
+v-1$. Then $c(1)=0$ and
+\[
+ c'(1)=\int_1^\infty\frac{v\log v}{(v^2-1)^{3/2}}\dd v
+       =\int_1^\infty\frac{\dd v}{v\sqrt{v^2-1}}=\frac{\pi}{2}.
+\]
+Differentiation is valid by the same bound near $1$ and $O(v^{-2/a}\log v)$ at infinity for $a$ close to $1$. Expanding
+the tail in \eqref{eq:density} gives uniformly
+\[
+ S=1+c(a)y-\frac{a}{2(2-a)}y^{2/a}+O(y^{4/a}).
+\]
+As $\varphi_1(t)=\tfrac12(1-\pi^2t^2/3+O(t^4))$ and $t/y\to1$ in the joint limit,
+\[
+ \frac{2\varphi_1(t)}{S}-1
+ =\left(\frac{\pi}{2}+o(1)\right)\epsilon y
+  +\left(\frac12+o(1)\right)y^{2/a}
+  -\left(\frac{\pi^2}{3}+o(1)\right)y^2 .
+\]
+Since $y^{2/a}\le y^2$, a maximizing $y$ must be $O(\epsilon)$. On setting $y=\epsilon v$ and dividing by $\epsilon^2$
+we obtain the uniform limit on bounded $v\ge0$
+\[
+ \frac{\pi}{2}v-\left(\frac{\pi^2}{3}-\frac12\right)v^2,
+\]
+because $\epsilon^{2/a-2}\to1$. Its unique maximum determines $y/\epsilon$, and $z=y^{1/a}\sim y$ there. This proves the
+claimed equivalent.
+
+\subsection{An off-center improvement for every higher derivative}
+
+We prove that for $a=1$ and $r\ge2$ some $t>0$ gives
+\begin{equation}\label{eq:improve}
+ H_r(t):=(2\pi)^r(1+t^2)^{r/2}\varphi_r(t)>H_r(0)=(2\pi)^r\kappa_{r,\infty}.
+\end{equation}
+Here $H_2(0)=\pi^2/4$. For $r\ge3$ we shall use
+\begin{equation}\label{eq:central}
+ H_r(0)\le 2(1+Z_r),\qquad
+ Z_r=2\cdot4^{-r}+3^{-r}\left(1+\frac{3}{r-1}\right).
+\end{equation}
+For even $r$ use the extrema of $B_r$ at zero and $1/2$. For odd $r$ use reflection. The Bernoulli Fourier series give
+\[
+ H_r(0)=
+ \begin{cases}
+  2\sum_{k\ \mathrm{odd},\ k\ge1} k^{-r} & (r\ \mathrm{even}),\\
+  2\max_v\left|\sum_{k\ge1} k^{-r}\sin(kv)\right| & (r\ \mathrm{odd}).
+ \end{cases}
+\]
+In the second case put $w=|\cos v|$. The first two terms inside the absolute value are bounded together by
+$1-w^2/2+2^{1-r}w\le1+2\cdot4^{-r}$. In either case bound the tail from $3$ by its first term plus the integral.
+
+For $2\le r\le7$ it suffices to compare two explicit values of $P_\lambda$ from \eqref{eq:fourier}. In the table take
+$t=\lambda/(2\pi)$, $s_+=i/100$, $s_-=j/100$. The entries in each row satisfy
+\begin{equation}\label{eq:rows}
+ H_r(t)\ge
+ (1+(2\pi/\lambda)^2)^{r/2}
+ \frac{P_\lambda(s_+)-P_\lambda(s_-)}{P_\lambda(s_+)+P_\lambda(s_-)}
+ > b/100 > H_r(0).
+\end{equation}
+\[
+\begin{array}{c|rrrrrr}
+ r&2&3&4&5&6&7\\ \hline
+ \lambda&2&5&6&7&8&9\\
+ i&34&38&48&55&61&65\\
+ j&0&1&6&12&16&21\\
+ b&250&225&215&210&207&205
+\end{array}
+\]
+Here are rational checks for the strict inequalities, to specify the precision completely. Set
+$T(x)=\sum_{k=0}^{60}x^k/k!$, $E_+(x)=1/T(x)$ and $E_-(x)=1/(T(x)+2x^{61}/61!)$. They bracket $\ee^{-x}$ on $0\le x\le9$
+by a geometric tail. Use
+\[
+ V_\pm(s)=E_\pm(\lambda s)\left(
+ \sum_{k=0}^{16} E_\pm(\lambda)^k(s+k)^{r-1}
+ +\mathbf1_{\{\pm=+\}}\,2 E_+(\lambda)^{17}18^{r-1}\right).
+\]
+These bracket $P_\lambda(s)(r-1)!/\lambda^r$, since the ratio in the omitted tail is at most $\ee^{-2}(19/18)^6<1/2$.
+Substitution of the six columns gives $u=V_-(s_+)>v=V_+(s_-)>0$ and
+\[
+ (1+(6.283/\lambda)^2)^r(u-v)^2>(b/100)^2(u+v)^2.
+\]
+For the final bound use $(22/7)^2/4$ at $r=2$ and \eqref{eq:central} otherwise. These checks use only $3.1415<\pi<22/7$.
+
+For $r\ge8$ choose $t$ by
+\[
+ r\big(2\arctan(1/t)-\arctan(2/t)\big)=\pi,
+ \qquad t(t^2+3)=2\cot(\pi/r).
+\]
+Both equations are equivalent by the tangent addition formula. In particular $x=t^2>1$ and $r\ge(\pi/2)\sqrt x(x+3)\ge
+x+5$. Use $P_\lambda$ with $\lambda=2\pi t$ and compare the two points $2\pi s=r\arctan(1/t)$ and $2\pi s+\pi$, modulo
+the period. The first Fourier mode is maximal at the first point and minimal at the second, while the second mode has
+its minimum at both points. With
+\[
+ h_k=\left(\frac{x}{x+k^2}\right)^{r/2},\quad
+ g_k=h_k/h_1,\quad U=\sum_{\substack{k\ge3\\ k\ {\rm odd}}}g_k,\quad
+ V=\sum_{\substack{k\ge4\\ k\ {\rm even}}}h_k,
+\]
+the difference of the two values is at least $4h_1(1-U)$, and the sum is at most $2(1-2h_2+2V)$. Consequently
+\[
+ H_r(t)\ge\frac{2(1-U)}{1-2h_2+2V}>2(1+Z_r)
+\]
+as soon as $U+2V+Z_r<2h_2$. Indeed the latter gives a positive numerator and $2h_2-2V>0$, and the actual sum is
+positive. The ratio of difference to sum for positive numbers increases with the larger value and decreases with the
+smaller one.
+
+For the remaining bounds, comparison with an integral and $k^2-m^2\ge2m(k-m)$ give
+\[
+ \sum_{j\ge0}\frac{h_{m+2j}}{h_m}\le
+ 1+\frac{x+m^2}{2m(r-2)}.
+\]
+We have $g_3/h_2\le1$ since $(x+1)(x+4)\le x(x+9)$ for $x\ge1$. Also $h_4/h_2\le\exp(-6r/(x+16))\le\exp(-36/17)<1/8$.
+Thus
+\[
+ \frac U{h_2}\le\frac{17}{12},\qquad
+ \frac V{h_2}\le\frac{49}{32}\cdot\frac18,\qquad
+ \frac{Z_r}{h_2}\le2\left(\frac5{16}\right)^4+
+                  \frac{10}{7}\left(\frac59\right)^4<\frac16 .
+\]
+The first bound plus twice the second plus the third is less than two. This proves \eqref{eq:improve} for all $r\ge2$.
+
+\subsection{Completing the threshold proof}
+
+Let $\beta_r$ be the supremum of the $\beta>1$ at which some finite $t>0$ in \eqref{eq:T} strictly improves on the
+center. The set is an open initial interval by continuity and Lemma~\ref{lem:monotone}. The large parameter argument
+makes $\beta_r$ finite. At any $\beta>\beta_r$ strict monotonicity excludes even a tie with a positive $t$, and
+\eqref{eq:edge} excludes the outer endpoint. For $r\ge2$ the strict comparison at $\beta=2$ gives $\beta_r>2$. As
+$\beta\uparrow\beta_r$ the maximizing locations cannot approach zero, by the uniform strict loss near zero for $a>1$ on
+compact parameter ranges. Nor can they approach one, by continuity and \eqref{eq:edge} at $\beta_r$. Any accumulation
+point therefore supplies a positive maximizer tied with the center at $\beta_r$. Together with the preceding
+first-derivative analysis this proves Theorem~\ref{thm:transition}.
+
+\section{The transition at high smoothness}\label{sec:order}
+
+We finally vary $r$ in the limiting profiles. The number of nodes has already gone to infinity at each fixed $r,\beta$.
+Define
+\[
+ Q_{\beta,r}(z)=F_{\beta,r}(z)/F_{\beta,r}(0),\qquad
+ M_{\beta,r}=\max_{0\le z\le1} Q_{\beta,r}(z).
+\]
+We determine the approach of $\beta_r$ to $2$ and locate every positive maximizer through the entire range from
+$\beta=2$ to $\beta=\beta_r$.
+
+\begin{theorem}\label{thm}
+For integers $r\ge2$ put
+\[
+ \alpha=(\pi/4)^{2/3},\qquad u=r^{1/3},\qquad
+ \Delta_r=\frac{3\sqrt{\alpha}}{\ee u}\ee^{-2\alpha u},\qquad
+ B_r^*=\frac{\Delta_r}{r\log2}.
+\]
+Then as $r\to\infty$,
+\begin{align}
+ \beta_r-2&\sim B_r^*,\label{eq:threshold}\\
+ M_{2+bB_r^*,r}&=1+\Delta_r\big((1-b)_++o(1)\big)
+       \qquad (0\le b\le D),\label{eq:crossover}
+\end{align}
+uniformly for each fixed $D>0$, where $x_+=\max(x,0)$. For $2\le\beta\le\beta_r$ and every positive $z\in\mathcal
+Z_{\beta,r}$ we have uniformly
+\begin{equation}\label{eq:location}
+ 1-z=\frac{\alpha}{2r^{2/3}}+\frac1{4r}+o(r^{-1}).
+\end{equation}
+\end{theorem}
+
+\subsection{Normalization}
+
+In the coordinates of \eqref{eq:T} we have
+\begin{equation}\label{eq:profile}
+ Q_{\beta,r}(z)=
+ \frac{H_r(t)}{H_r(0)}
+ \left(\frac{S_*(1,t)}{S_*(a,t)}\right)^r ,
+\end{equation}
+since $S_*(1,t)=(1+t^2)^{-1/2}$. Here $H_r$ is as in \eqref{eq:improve}. We first analyze it at $a=1$ by the Fourier
+series \eqref{eq:fourier}. Throughout this section $P_{2\pi t}$ denotes the periodic function there, whose frequency $k$
+has coefficient $(t/(t+i k))^r$ for $t>0$.
+
+\subsection{The first two modes}
+
+Use the angular coordinate $v=2\pi s-r\arctan(1/t)$ and put
+\[
+ h_k=\left(\frac{t^2}{t^2+k^2}\right)^{r/2},\quad
+ g_k=\frac{h_k}{h_1},\quad
+ \theta_k=r\big(k\arctan(1/t)-\arctan(k/t)\big).
+\]
+Thus $P_{2\pi t}=1+2h_1 U_t$, where
+\begin{equation}\label{eq:modes}
+ U_t(v)=\cos v+\sum_{k\ge2}g_k\cos(kv+\theta_k).
+\end{equation}
+With $U^+=\max U_t$, $U^-=\min U_t$ we have
+\begin{equation}\label{eq:H}
+ H_r(t)=\frac{U^+-U^-}{1+h_1(U^++U^-)}.
+\end{equation}
+
+\smallskip\noindent\textit{Bounded $t$.}\quad For each fixed $T>0$ some $c_T>0$ gives
+\begin{equation}\label{eq:bounded}
+ H_r(0)=2+O(2^{-r}),\qquad
+ \left|\frac{H_r(t)}{H_r(0)}-1\right|\le t\,\ee^{-c_T r}
+ \quad (0\le t\le T)
+\end{equation}
+for all sufficiently large $r$. The first assertion follows by putting $g_k=k^{-r}$, $h_1=0$ in the continuous limit of
+\eqref{eq:H}. For the second, $h_1$ and its first derivative are exponentially small on this interval, by
+differentiating the $r$-th power of $t/\sqrt{1+t^2}$. The logarithmic derivatives of $g_k$ and the derivatives of
+$\theta_k$ cost at most $C_T r k$. Also
+\[
+ \sum_{k\ge2} k g_k\le
+ g_2\sum_{k\ge2} k\left(\frac{T^2+4}{T^2+k^2}\right)^2=O_T(g_2)
+ \quad (r\ge4),
+\]
+where $g_2$ is exponentially small uniformly. Maxima and minima inherit the Lipschitz bound of the family in the uniform
+norm, proving \eqref{eq:bounded}.
+
+\smallskip\noindent\textit{A competing scale.}\quad Consider sequences with $t\to\infty$. Set $w=r/t^2$. If $w\to
+w_0<\infty$, then
+\begin{equation}\label{eq:heat}
+ \limsup H_r(t)<2 .
+\end{equation}
+For $w_0\le5/4$ we have $H_r(t)\le1/h_1\to\exp(w_0/2)<2$ by positivity. For $w_0\ge5/4$, each $\theta_k\to0$ at a fixed
+index by Taylor expansion and $h_k\to\exp(-k^2w_0/2)$. The sum for $P_{2\pi t}$ in the variable $v$ tends uniformly to
+\[
+ 1+2\sum_{k\ge1}\ee^{-k^2w_0/2}\cos(kv).
+\]
+Indeed $w\ge1$ eventually and $h_k\le(1+k^2/4)^{-2}$ for $r\ge4$ by monotonicity of $(1+x/r)^r$. This limit has its
+maximum at zero and minimum at $\pi$. For the latter assertion use $|\cos(kv)-\cos(k\pi)|\le k^2(1+\cos v)$ and
+\[
+ \sum_{k\ge2} k^2\ee^{-(k^2-1)w_0/2}<1.
+\]
+The first term is at most $4\ee^{-15/8}$ and consecutive ratios are at most $(9/4)\ee^{-25/8}$. In \eqref{eq:H} this
+yields
+\[
+ \lim \frac{H_r(t)}2
+ =\frac{1+\sum_{k\ge3,\ k\ {\rm odd}}\ee^{-(k^2-1)w_0/2}}
+        {1+2\sum_{k\ge2,\ k\ {\rm even}}\ee^{-k^2w_0/2}}<1
+\]
+by pairing each odd index with its predecessor. This proves \eqref{eq:heat}.
+
+\smallskip\noindent\textit{Large $t$ and large $w$.}\quad Now suppose that both tend to infinity. For every fixed
+$m\ge2$,
+\[
+ \sum_{k\ge m}g_k\le g_m\left(1+\frac{t^2+m^2}{m(r-2)}\right)
+\]
+by comparison with the integral using $k^2-m^2\ge2m(k-m)$. In particular the sum from $3$ is $O(g_3)$. Write
+\[
+ \theta=\theta_2=r\arctan\frac{2}{t(t^2+3)} .
+\]
+The change in either extreme value of $\cos v+g_2\cos(2v+\theta)$ compared with its value at the corresponding extremum
+of $\cos v$ is $O(g_2^2)$. Indeed the loss in the first term is at least a constant times squared angular distance,
+while the second term can improve by at most $2g_2$ times distance. Thus
+\[
+ U^\pm=\pm1+g_2\cos\theta+O(g_2^2+g_3).
+\]
+This is the cancellation responsible for the scale of the transition. The first change affects the sum of extrema in
+\eqref{eq:H}, while it cancels from the difference. Consequently, setting $A_r(t)=H_r(t)/H_r(0)-1$, we have
+\begin{equation}\label{eq:delta}
+ A_r(t)=-2h_2\cos\theta+O(g_2^2+g_3+h_2^2+2^{-r}).
+\end{equation}
+Here $\log h_2\sim-2w$, $\log g_2^2\sim-3w$, $\log g_3\sim-4w$ and $w=o(r)$. The remainder is therefore
+$O(h_2\ee^{-w/2})$ for sufficiently large indices along these sequences.
+
+\subsection{The maximum of the correction}\label{sec:maximum}
+
+Let $L=w-\alpha u$, where $u=r^{1/3}$. Uniformly for bounded $L$,
+\begin{equation}\label{eq:shape}
+ \frac{A_r(t)}{\Delta_r}=2L\ee^{1-2L}+o(1).
+\end{equation}
+Indeed for $w=O(u)$ tending to infinity,
+\[
+ \log h_2=-2w+O(w^2/r),\qquad
+ \theta=2(w/u)^{3/2}+O(u^{-2}).
+\]
+Since $2\alpha^{3/2}=\pi/2$, for bounded $L$ the phase is $\pi/2+3\sqrt\alpha L/u+O(u^{-2})$. Substitution in
+\eqref{eq:delta} proves \eqref{eq:shape}. The limiting shape has unique maximum one at $L=1/2$.
+
+For sequences with $t\to\infty$, the upper limit of $A_r(t)/\Delta_r$ is at most one. Moreover, if the ratio tends to
+one then $L\to1/2$. We justify these statements by subsequences. Bounded $w$ is covered by \eqref{eq:heat}. For
+$w\to\infty$ take a limit of $w/u$ in $[0,\infty]$. If it is below $\alpha$, the cosine stays positive and bounded away
+from zero. If it exceeds $\alpha$ then $h_2=o(\Delta_r)$ and \eqref{eq:delta} suffices. In the remaining case $L=o(u)$.
+If $|L|\to\infty$, then
+\[
+ \theta-\pi/2=(3\sqrt\alpha+o(1))L/u .
+\]
+For $L\to-\infty$ the main term in \eqref{eq:delta} is negative and dominates the remainder. For $L\to+\infty$ the ratio
+is $O((1+L)\ee^{-2L})=o(1)$, since $\log h_2=-2w+o(1)$. Bounded $L$ is covered by \eqref{eq:shape}, as required.
+
+\subsection{Varying the weight and locating the transition}
+
+We need the cost of changing $a$ at fixed $t$. We use the following two estimates, writing $D(a,t)=\partial_a\log
+S_*(a,t)$.
+\begin{align}
+ D(a,t)&\longrightarrow\log2\qquad(a\to1,\ t\to\infty),\label{eq:Dlarge}\\
+ D(a,t)&\ge c_T t \qquad(0<t\le T,\ 1\le a\le 3/2)\label{eq:Dsmall}
+\end{align}
+for a constant $c_T>0$. To check them set $f(v)=(1-v^{-2/a})^{-1/2}$ and $F=f(1/y)$. From $S=y\int_1^{1/y} f(v)\dd v$ we
+get $yS_y=S-F$. Thus, with $S_a$ taken at fixed $y$,
+\[
+ D(a,t)=\frac1F\left(S_a+(F-S)\frac{K'}K\right).
+\]
+Here $\partial_a f=-v(\log v)\partial_v f/a$ is positive and $O(f)$ uniformly near $a=1$, as follows from the displayed
+formula for $f$. As $t\to\infty$ we have $y\to1$ uniformly for $a$ near one, since $S\ge1-y$. Hence $S_a=O(S)$ and
+$S/F\to0$. Also $K'(1)/K(1)=\log2$, by integrating $-\log(\sin v)$ over $[0,\pi/2]$ and dividing by $\pi/2$, using the
+double-angle identity. This proves \eqref{eq:Dlarge}.
+
+For the other estimate recall the elementary inequalities from Lemma~\ref{lem:monotone},
+\[
+ aS_a\ge S-(1-y)F,\qquad 0<aK'/K<1.
+\]
+Indeed the first follows by integrating $-v\log v\,\partial_v f$ and using $f(v)\ge F$ for $1<v\le1/y$. The second
+follows by weighting the mean of $-\log v$ for density $av^{a-1}$ on $(0,1)$ by the increasing factor $(1-v^2)^{-1/2}$.
+Consequently $D(a,t)\ge(1-aK'/K)S_a/F$. On the range of \eqref{eq:Dsmall} the value $y$ stays uniformly below one, since
+$S=O(\sqrt{1-y})$ near one. Thus $F$ is bounded and $S_a=y\int_1^{1/y}\partial_a f(v)\dd v\ge c_T' y$ by integrating on
+a fixed subinterval. Since $y=tS/K\gtrsim_T t$, this proves \eqref{eq:Dsmall}.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Put $a=1+bB_r^*$ for $0\le b\le D_0$ fixed or varying in this range. For any sequence $t\to\infty$, equations
+\eqref{eq:profile} and \eqref{eq:Dlarge} give
+\begin{equation}\label{eq:total}
+ Q_{\beta,r}(z)=(1+A_r(t))\exp(-b\Delta_r+o(\Delta_r)).
+\end{equation}
+For $0<t\le T$, \eqref{eq:bounded} and \eqref{eq:Dsmall} give instead
+\begin{equation}\label{eq:tiny}
+ \log Q_{\beta,r}(z)\le t(\ee^{-c_T r}-c_T' b\Delta_r)
+\end{equation}
+with possibly changed positive constants. In particular there is strict loss throughout this range when $b$ stays
+bounded below by a positive constant.
+
+Take any fixed $b<1$ with $b\ge0$ and use the trial point $L=1/2$. By \eqref{eq:shape} and \eqref{eq:total} this gives a
+strict improvement over the center for large $r$. For any fixed $b>1$ no positive point can tie or beat the center for
+arbitrarily large $r$. Indeed bounded $t$ is excluded by \eqref{eq:tiny}, and $t\to\infty$ is excluded by
+\eqref{eq:total} and the upper bound in \S\ref{sec:maximum}. The outer endpoint never maximizes. This proves
+\eqref{eq:threshold} by Theorem~\ref{thm:transition}.
+
+The center and the trial point give the uniform lower bound in \eqref{eq:crossover}. For the upper bound take arbitrary
+sequences of $b$ and maximizing locations and pass to a subsequence with $b$ convergent. At bounded $t$ the excess is at
+most $o(\Delta_r)$, including at zero. At $t\to\infty$ the excess is at most $\Delta_r(1-b+o(1))$ by \eqref{eq:total}.
+This proves the uniform expansion \eqref{eq:crossover}.
+
+Finally take a sequence of positive maximizing locations with $2\le\beta\le\beta_r$. By \eqref{eq:threshold}, $0\le
+b\le1+o(1)$. Necessarily $t\to\infty$. In fact \eqref{eq:tiny} excludes any bounded subsequence with $b$ bounded below
+away from zero, and for $b\to0$ the trial point beats every bounded range. Comparison with $L=1/2$ in \eqref{eq:total}
+forces $A_r(t)/\Delta_r\to1$, so $w=\alpha u+1/2+o(1)$. At these $t$ the derivative in \eqref{eq:Dlarge} is bounded, and
+$y=t S_*(a,t)/K(a)$. Therefore $y$ differs from $t/\sqrt{1+t^2}$ by $O(B_r^*)$, and so does $z=y^{1/a}$ since $y\to1$.
+We obtain
+\[
+ 1-z=1-(1+w/r)^{-1/2}+O(B_r^*)
+     =\frac{w}{2r}+O((w/r)^2+B_r^*),
+\]
+which is \eqref{eq:location}. The subsequence argument proves uniformity.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{C} F. Curbera,
+Optimal integration of Lipschitz functions with a Gaussian weight, \emph{J. Complexity} \textbf{14} (1998), 122--149.
+\href{https://doi.org/10.1006/jcom.1997.0464}{doi:10.1006/jcom.1997.0464}.
+
+\bibitem{D} Dinh D\~ung,
+Numerical weighted integration of functions having mixed smoothness, \emph{J. Complexity} \textbf{78} (2023), 101757.
+See \href{https://arxiv.org/abs/2208.09108v3}{arXiv:2208.09108v3}, Theorem 2.2 and Remark 2.3.
+
+\bibitem{KSG} Y. Kazashi, Y. Suzuki and T. Goda,
+Suboptimality of Gauss--Hermite quadrature and optimality of the trapezoidal rule for functions with finite smoothness,
+\emph{SIAM J. Numer. Anal.} \textbf{61} (2023), 1426--1448. Page references are to
+\href{https://arxiv.org/abs/2202.11420v2}{arXiv:2202.11420v2}.
+
+\bibitem{UL} E. Levin and D. S. Lubinsky,
+Universality limits for exponential weights, \emph{Constr. Approx.} \textbf{29} (2009), 247--275. Numbering follows the
+\href{https://lubinsky.math.gatech.edu/Research\%20papers/UniversExponMar07.pdf}{authors' preprint}.
+
+\bibitem{ST} G. \'Swiderski and B. Trojan,
+Asymptotic behaviour of Christoffel--Darboux kernel via three-term recurrence relation I, \emph{Constr. Approx.}
+\textbf{54} (2021), 49--116. Numbering follows \href{https://arxiv.org/abs/1909.09107v2}{arXiv:1909.09107v2}.
+
+\bibitem{S} Y. Suzuki,
+Suboptimality of Gaussian quadrature for Freud and logistic weights in weighted Sobolev spaces,
+\href{https://arxiv.org/abs/2611.11545v1}{arXiv:2611.11545v1}, 8 November 2026.
+
+\bibitem{Z} V. Zhu,
+Sharp Sobolev error asymptotics for Gaussian quadrature with Freud and logistic weights,
+\href{https://github.com/vzhu08/math-results/releases/tag/catalog-2026-12-29-47a4cc0}{preprint}, 29 December 2026.
+
+\end{thebibliography}
+\end{document}
