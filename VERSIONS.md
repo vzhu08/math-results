@@ -347,3 +347,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Weighted Jacobi maximum, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/128c1ce94f4520496c06a8d9050a26d3649a7eaf/results/jacobi-edge/README.md) gives the all-triples lower bound, unrestricted joint asymptotic and normalized Airy profile.
 
 **Freud and logistic Gaussian quadrature, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/48ad7e18a848745919d289e26393a495e279e247/results/gauss-freud-logistic/README.md) gives sharp orders and exact bulk and endpoint constants for the ordinary full Gaussian rule.
+
+**Higher cone-volume concentration, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/511ad46829fb746fdf02feb1c60dedc501e77d0b/results/sun-xiong-concentration/README.md) gives the subspace inequality, optimality and nonattainment.
