@@ -355,3 +355,11 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Invariance and diffusive escape for reversible chains, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/fb7420ebe5ac058aebfabf052913209d5fee295a/results/reversible-clt/README.md) gives the fixed-observable spectral criterion, moving-window detection and conditional Fourier escape.
 
 **Mixed volume concentration in three dimensions, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/c8e473a988d1d9081775a05d6d4900c59d886c20/results/mixed-volume-concentration/README.md) links the independent line and plane papers and records the repeated-body consequence.
+
+**Arbitrarily slow confinement for mixing self-similar processes, version 1, 29 December 2026.** [Permanent result](https://github.com/vzhu08/math-results/blob/9aa57f94f3e396a980419a268f1bd5a7514bd5e9/results/slow-confinement/README.md).
+
+**Sharp finite-exponent Nikolskii asymptotics on the sphere, version 1, 29 December 2026.** [Permanent result](https://github.com/vzhu08/math-results/blob/9aa57f94f3e396a980419a268f1bd5a7514bd5e9/results/sphere-nikolskii/README.md).
+
+**Sharp spectral Nikolskii asymptotics for integer Laplace powers, version 1, 29 December 2026.** [Permanent result](https://github.com/vzhu08/math-results/blob/9aa57f94f3e396a980419a268f1bd5a7514bd5e9/results/spectral-nikolskii/README.md).
+
+**Three sharp regimes for fractional spectral inequalities, version 1, 29 December 2026.** [Permanent result](https://github.com/vzhu08/math-results/blob/9aa57f94f3e396a980419a268f1bd5a7514bd5e9/results/fractional-nikolskii/README.md).
