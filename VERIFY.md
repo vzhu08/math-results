@@ -653,3 +653,7 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## Optimal integration from prescribed Gaussian samples
 
 [Paper](results/gauss-sample-radius/paper.pdf). Theorems 1–3 and 6 give the exact fixed-information radii and the two Freud profile transition results. These are reviewed written proofs.
+
+## An invariance principle and diffusive escape for reversible Markov chains
+
+[Paper](results/reversible-clt/reversible.pdf). Theorems 1–2, Corollaries 3–4 and the cited supporting steps provide reviewed written proofs for the six indexed results.

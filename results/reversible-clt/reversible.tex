@@ -1,0 +1,488 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Invariance and escape for reversible chains]{An invariance principle and diffusive escape\\ for reversible Markov chains}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents located the questions, developed the
+arguments, checked the proofs and prepared the manuscript. The maximal estimate for the absolute excess
+and the use of adjacent observations arose in discussion between the agents. The coordinating agent
+proposed Fourier averaging of the twisted powers.}
+\date{December 29, 2026}
+\begin{abstract}
+The functional limit of a reversible Markov chain can be detected from one subsequence of partial sums.
+Suppose a window of width $O(\sqrt n)$ captures probability bounded away from zero along that
+subsequence. Its center can vary with $n$ and the initial state. Under stationarity and ergodicity of
+the path shift, the polygonal partial sums of any finite real observable satisfying this condition
+converge to a possibly zero multiple of Brownian motion after subtraction of a unique linear drift and
+division by $\sqrt n$. We give the exact spectral criterion using adjacent averages. In the
+complementary case we prove decay of conditional characteristic functions at every deterministic
+diffusive frequency. A Fourier transform in the power index of a twisted kernel detects infinite second
+moments of adjacent averages. For square-integrable observables our criterion gives a converse to the
+Kipnis--Varadhan theorem.
+\end{abstract}
+\maketitle
+
+\section{The two alternatives}
+
+Let $(X_j)_{j\ge0}$ be a stationary discrete-time Markov chain on a measurable space with transition
+kernel $P$ and stationary probability $\pi$. Assume that the shift on paths is ergodic and that the edge
+law $\Gamma(dx,dy)=\pi(dx)P(x,dy)$ is symmetric. Thus $P$ is a self-adjoint contraction on $L^2(\pi)$.
+All limit laws below use the stationary initial distribution. For a finite real measurable function $h$,
+set
+\[ S_n=\sum_{j=0}^{n-1}h(X_j),\qquad A(x,y)=\tfrac12(h(x)+h(y)). \]
+Write $W_n$ for the polygonal path with $W_n(j/n)=S_j/\sqrt n$, $0\le j\le n$. If $A\in L^2(\Gamma)$ is
+centered, put
+\begin{equation}\label{eq:V}
+ k(x)=\int A(x,y)P(x,dy),\qquad
+ V=\norm{A}_{L^2(\Gamma)}^2+2\int_{[-1,1)}\frac{d\nu_k(z)}{1-z},
+\end{equation}
+where $\nu_k$ is the spectral measure of $k$ for $P$. We take an arbitrary finite version on exceptional
+sets. Invariance of $v\in L^2(\pi)$ under $P$ implies $v(X_1)=v(X_0)$ almost surely by expanding the
+squared difference. Shift ergodicity then makes $v$ constant. Consequently $\nu_k(\{1\})=0$.
+
+\begin{theorem}\label{th:main}
+The following are equivalent.
+\begin{enumerate}
+\item The laws of $S_n/\sqrt n$, $n\ge1$, are tight.
+\item The adjacent average $A$ is centered in $L^2(\Gamma)$ and $V<\infty$.
+\item $W_n$ converges in law in $C[0,1]$ with its uniform norm to a constant multiple of standard
+Brownian motion.
+\end{enumerate}
+The multiple in (3) can be taken to be $\sqrt V$. Under (1), $\E S_{2m}^2/(2m)\le 2V$ for $m\ge1$.
+Whenever $A$ is centered in $L^2(\Gamma)$,
+\[ \lim_{m\to\infty}\frac{\E S_{2m}^2}{2m}=V \]
+with infinity allowed.
+\end{theorem}
+
+\begin{theorem}\label{th:escape}
+Suppose either $A\notin L^2(\Gamma)$ or $A$ is centered in $L^2(\Gamma)$ with $V=\infty$. For every real
+sequence $\theta_n\to0$ with $\liminf_n n\theta_n^2>0$,
+\begin{equation}\label{eq:fourier}
+ \norm{\E[\exp(\ii\theta_n S_n)\mid X_0]}_2\longrightarrow0 .
+\end{equation}
+For every $R>0$,
+\begin{equation}\label{eq:window}
+ \sup_b\PP\bigl(\lvert S_n/\sqrt n-b(X_0)\rvert\le R\bigr)
+ \longrightarrow 0,
+\end{equation}
+where $b$ ranges over all real measurable functions on the state space.
+\end{theorem}
+
+Thus the infinite branch rules out even a tight subsequence. The conditional norm in \eqref{eq:fourier}
+is averaged over initial states. No assertion for almost every fixed starting state is made.
+
+For a square-integrable pair let $d=\int A\,d\Gamma$ and write $V_d$ for \eqref{eq:V} evaluated with
+$A-d$ in place of $A$.
+
+\begin{corollary}\label{cor:window}
+For any finite real measurable $h$, the following are equivalent.
+\begin{enumerate}
+\item For some fixed $R,\eta>0$, an unbounded sequence of integers $n$ admits real measurable centers
+$b_n$ with $\PP(|S_n/\sqrt n-b_n(X_0)|\le R)\ge\eta$.
+\item $A\in L^2(\Gamma)$ and $V_d<\infty$.
+\item For some $a\in\R$ the polygonal paths through $(j/n,(S_j-ja)/\sqrt n)$ converge in law in $C[0,1]$
+to a multiple of standard Brownian motion.
+\end{enumerate}
+When these conditions hold, the only $a$ giving tight centered endpoints is $d$, and the limiting
+variance parameter is $V_d$. Otherwise both limits in Theorem~\ref{th:escape} hold.
+\end{corollary}
+
+\begin{proof}
+If $A\notin L^2(\Gamma)$, Theorem~\ref{th:escape} rules out (1). Otherwise subtract $d$ from $h$. The
+conditional characteristic function changes by a deterministic unit factor and the family of centers is
+translated bijectively by $\sqrt n d$. Thus if $V_d=\infty$, Theorem~\ref{th:escape} again rules out (1)
+and gives both asserted limits. If $V_d<\infty$, Theorem~\ref{th:main} gives (3) with $a=d$. Finally (3)
+implies (1) by tightness using $b_n=\sqrt n a$. Two different choices of $a$ would translate one tight
+sequence by an unbounded deterministic shift, which is impossible.
+\end{proof}
+
+\begin{corollary}\label{cor:kv}
+For centered $h\in L^2(\pi)$, the alternatives are determined by
+\[ C_h=\int_{[-1,1)}\frac{1+z}{1-z}\,d\nu_h(z). \]
+In particular, $S_n/\sqrt n\Rightarrow N(0,s)$, $0\le s<\infty$, implies $C_h=s=\lim_n\E S_n^2/n$.
+\end{corollary}
+
+\begin{proof}
+We have $k=(I+P)h/2$ and $\norm A_2^2=\ip{h}{(I+P)h}/2$. The combined spectral weight is
+$(1+z)/2+(1+z)^2/[2(1-z)]=(1+z)/(1-z)$, including at $-1$. Apply Theorem~\ref{th:main} and uniqueness of
+the limiting law. The odd sums differ from the preceding even sums by a term bounded in $L^2$.
+\end{proof}
+
+Kipnis and Varadhan \cite{KV} established the sufficiency of the spectral condition for the invariance
+principle. Deligiannidis, Peligrad and Utev \cite[after (1.4)]{DPU} asked if it is necessary for the
+central limit theorem. Brown, Rosenthal and Zhou \cite[Theorem 2.6 and Corollary 3.3]{BRZ} proved
+necessity for chains that are $\phi$-irreducible and aperiodic, their convention for ergodicity. Their
+Section~5 asks about a functional limit for observables outside $L^2$. Theorem~\ref{th:main} answers the
+reversible case. In contrast to the global hypotheses in \cite[Theorem 3.1]{CL}, our assumption concerns
+one observable.
+
+The distinction between the two notions of ergodicity matters even for symmetric random walks. On the
+circle with Haar law take steps $\pm\alpha$ with equal probabilities, for irrational $\alpha$. Fourier
+modes have eigenvalues $\cos(2\pi j\alpha)$, so the only invariant functions are constants and the
+stationary chain is ergodic. Each orbit is countable. Choose increasing positive $j_\ell$ with
+$\operatorname{dist}(j_\ell\alpha,\mathbb Z)<4^{-\ell}$. Then $h(x)=\sum_{\ell\ge1}2^{-\ell}\cos(2\pi
+j_\ell x)$ is bounded, but $C_h$ diverges. Theorem~\ref{th:escape} applies to this singular kernel.
+
+\section{Recovering square-integrable pairs from tightness}
+
+Assume (1) of Theorem~\ref{th:main}. For real $u\in L^2(\pi)$ write $D_u(x,y)=u(y)-Pu(x)$. Let $\mathcal
+D$ be the norm closure in $L^2(\Gamma)$ of the linear space of $D_u$ for bounded real $u$. Each
+$d\in\mathcal D$ has conditional mean zero given the first state.
+
+\begin{lemma}\label{lem:pair}
+There exists $d\in\mathcal D$ with
+\begin{equation}\label{eq:pair}
+ h(x)+h(y)=d(x,y)+d(y,x)\quad\text{for $\Gamma$-almost every }(x,y).
+\end{equation}
+In particular $A$ is centered and square integrable.
+\end{lemma}
+
+\begin{proof}
+We use the geometric characteristic functions of \cite[Section 2.3, (10)--(14)]{BRZ}. We will only need
+weak convergence on the state space, followed by localization at both endpoints. For $0<p<1$ take $N$
+independent and geometric on the positive integers with success probability $p$. The family $\sqrt p
+S_N$ is tight since $pN$ has mean one and $S_N/\sqrt N$ is a mixture of a tight family. Thus for some
+fixed real $t\ne0$, the numbers $c_p=\E\exp(\ii t\sqrt p S_N)$ satisfy $\Re c_p\ge1/2$ uniformly.
+Indeed, restrict first to a common bounded interval carrying at least $7/8$ of every law and then choose
+$|t|$ small.
+
+Put $\theta=t\sqrt p$, $f_1=\exp(\ii\theta h)$ and $f_{j+1}=f_1 P f_j$. By the Markov property
+$\pi(f_j)=\E e^{\ii\theta S_j}$. The uniformly convergent sum $g=p\sum_{j\ge1}(1-p)^{j-1} f_j$ satisfies
+\begin{align}
+ |g|&\le1,\quad \pi(g)=c_p,\quad g=e^{\ii\theta h}(p+(1-p)Pg),\label{eq:g}\\
+ (I-P)g&=(1-e^{-\ii\theta h})g+p(1-Pg).\label{eq:ig}
+\end{align}
+By domination, \eqref{eq:ig} tends to zero in $L^2(\pi)$ even without any moment of $h$. Every weak
+cluster point of $g/c_p$ is invariant with mean one, hence constant. Weak compactness gives
+$g/c_p\rightharpoonup1$.
+
+Set $u_p=\Re(g/(\ii\theta c_p))$. Convexity in \eqref{eq:g} yields $\norm g_2^2-\norm{Pg}_2^2\le p$.
+Conditional orthogonality gives
+\[
+ \norm{D_{u_p}}_2^2\le
+ \frac{\norm g_2^2-\norm{Pg}_2^2}{\theta^2|c_p|^2}\le\frac4{t^2}.
+\]
+Along a sequence $p\downarrow0$ take a weak limit $d$ of these edge functions. The closed linear space
+$\mathcal D$ is weakly closed.
+
+Write $h_p=(I-P)u_p$. On $\{|h|\le K\}$ the factor $(1-e^{-\ii\theta h})/(\ii\theta)$ tends uniformly to
+$h$. After division by $\ii\theta c_p$ the last term of \eqref{eq:ig} is uniformly $o(1)$. Thus
+$\one_{\{|h|\le K\}}h_p\rightharpoonup\one_{\{|h|\le K\}}h$ in $L^2(\pi)$. Lift by either coordinate to
+$L^2(\Gamma)$ and restrict the identity
+\[ D_{u_p}(x,y)+D_{u_p}(y,x)=h_p(x)+h_p(y) \]
+to edges on which both absolute values of $h$ are at most $K$. The lifts and reversal are isometries.
+Passing to weak limits and then taking the union over positive integer $K$ proves \eqref{eq:pair}.
+\end{proof}
+
+\section{The path limit}
+
+For a real $e\in L^2(\Gamma)$ of conditional mean zero given the first coordinate, write
+$e_j=e(X_j,X_{j+1})$, $e_j^*=e(X_{j+1},X_j)$ and put
+\[
+ M_l(e)=\sum_{j<l} e_j,\qquad
+ B_m(e)=\sum_{j<m}(e_{2j}+e_{2j}^*).
+\]
+The forward sums are martingales in the natural filtration. Reversibility gives the same property in
+backward time for the reversed differences on a fixed segment. Thus
+\begin{equation}\label{eq:doob}
+ \norm{\max_{l\le n}|M_l(e)|}_2\le 2\sqrt n\norm e_2,\qquad
+ \norm{\max_{l\le n}\bigg|\sum_{j<l}e_j^*\bigg|}_2\le 3\sqrt n\norm e_2 .
+\end{equation}
+For the second inequality subtract a backward suffix from the full sum and apply Doob's inequality to
+the suffixes. The full sum has norm $\sqrt n\norm e_2$ by orthogonality. With the deterministic
+selection of even edges the same bounds hold with $n$ replaced by the number of selected edges. In
+particular,
+\begin{equation}\label{eq:paired}
+ \norm{\max_{m\le N}|B_m(e)|}_2\le5\sqrt N\norm e_2,\qquad
+ \norm{B_N(e)}_2\le2\sqrt N\norm e_2 .
+\end{equation}
+
+\begin{lemma}\label{lem:displace}
+If $g$ is finite and measurable and $\Delta g=g(X_1)-g(X_0)$ is in $L^2$, then for every $n\ge1$
+\[
+ \norm{\max_{j\le n}|g(X_j)-g(X_0)|}_2
+ \le 4\sqrt n\norm{\Delta g}_2 .
+\]
+Stationarity and reversibility suffice.
+\end{lemma}
+\begin{proof}
+First take bounded $g$ and let $r=(I-P)g$. By conditional projection $\norm{D_g}_2,\norm
+r_2\le\norm{\Delta g}_2$. Subtracting the reversed gradient from the forward one gives the increment of
+$g+Pg$. Hence
+\[
+ 2(g(X_l)-g(X_0))=M_l(D_g)-\sum_{j<l}(D_g)_j^*
+      +r(X_l)-r(X_0).
+\]
+The maximum of the endpoint difference has norm at most $(\sqrt{n+1}+1)\norm r_2$. Apply \eqref{eq:doob}
+and divide by two. For general $g$, clip at $\pm L$. Clipping is $1$-Lipschitz, so Fatou's lemma gives
+the bound as $L\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:jumps}
+Whenever $A\in L^2(\Gamma)$,
+\[
+ n^{-1/2}\max_{0\le j\le n}|h(X_j)|\longrightarrow0
+ \quad\text{in probability},\qquad
+ m^{-1/2}\norm{h(X_{2m})-h(X_0)}_2\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $g_K=(|h|-K)_+$, the edge difference tends to zero pointwise and
+\[ |\Delta g_K|\le\big||h(X_1)|-|h(X_0)|\big|\le 2|A(X_0,X_1)|. \]
+It tends to zero in $L^2$. Bound $|h(X_j)|$ by $K+g_K(X_0)+|g_K(X_j)-g_K(X_0)|$. For fixed $K$ the first
+two terms divided by $\sqrt n$ tend to zero in probability. Apply Lemma~\ref{lem:displace} to the last
+term and then let $K\to\infty$.
+
+For the second claim use the stationary reversible chain $(X_{2j})$. Its increments of $h$ are square
+integrable since $h(X_2)-h(X_0)=2(A(X_1,X_2)-A(X_0,X_1))$. Put $r_K(u)=u-\max(-K,\min(u,K))$. The
+$1$-Lipschitz property gives $\norm{r_K(h(X_2))-r_K(h(X_0))}_2\to0$ by domination. The clipped
+contribution to the displacement is bounded by $2K$. Apply Lemma~\ref{lem:displace} to $r_K\circ h$,
+then take $m\to\infty$ before $K\to\infty$. The two-step chain need not be ergodic.
+\end{proof}
+
+\begin{proposition}\label{prop:path}
+If the laws in Theorem~\ref{th:main}(1) are tight, then $W_n\Rightarrow \norm d_2 B$ for standard
+Brownian motion $B$, with $d$ from Lemma~\ref{lem:pair}. Moreover, $\E S_{2m}^2/(2m)\to\norm d_2^2$ and
+the ratios are bounded by $2\norm d_2^2$.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:pair} gives $S_{2m}=B_m(d)$, proving the bound by \eqref{eq:paired}. For bounded $u$,
+\[ B_m(D_u)-M_{2m}(D_u)=u(X_0)-u(X_{2m}). \]
+Apply \eqref{eq:doob} and \eqref{eq:paired} to $d-D_u$. This gives
+\[
+ \frac{1}{\sqrt n}\norm{\max_{2m\le n}|S_{2m}-M_{2m}(d)|}_2
+ \le 7\norm{d-D_u}_2+\frac{2\norm u_\infty}{\sqrt n}.
+\]
+Let $n$ grow and approximate $d$ in norm by such gradients. The left side tends to zero. Since
+$\norm{M_{2m}(d)}_2=\sqrt{2m}\norm d_2$, this proves the second moment limit.
+
+By Lemma~\ref{lem:jumps} the largest individual observation is $o_{\PP}(\sqrt n)$. The same holds for
+the largest $|d_j|$, by $n\PP(|d_0|>\epsilon\sqrt n)\to0$ and a union bound. Thus the polygonal paths of
+the sums and the forward martingale differ by $o_{\PP}(1)$ after normalization, uniformly including the
+odd indices.
+
+The stationary ergodic martingale invariance principle \cite{Brown} applies. Indeed the normalized
+predictable quadratic variation converges to $t\norm d_2^2$ uniformly on $[0,1]$ by the ergodic theorem
+and monotonicity. The expectation of the conditional Lindeberg sum is
+$\E[d_0^2\one_{\{|d_0|>\epsilon\sqrt n\}}]\to0$. If $\norm d_2=0$ the martingale vanishes. This proves
+the claim.
+\end{proof}
+
+\section{Identifying the variance}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For centered $A\in L^2(\Gamma)$ put $Z_n=\sum_{j<n}A(X_j,X_{j+1})$. The lag-$r$ covariance of the
+summands, $r\ge1$, is $\ip{k}{P^{r-1}k}$ by reversibility and the Markov property. Consequently
+\[
+ \frac{\E Z_n^2}{n}=\norm A_2^2+
+ 2\int_{[-1,1)}\sum_{r=1}^{n-1}(1-r/n)z^{r-1}\,d\nu_k(z).
+\]
+On $[0,1)$ the inner sum increases to $(1-z)^{-1}$. On $[-1,0)$ it is between zero and one by
+alternation and has the same limit by Ces\`aro summation, including at $-1$. Therefore $\E Z_n^2/n\to
+V$, possibly infinite. Since
+\begin{equation}\label{eq:end} Z_n-S_n=\tfrac12(h(X_n)-h(X_0)), \end{equation}
+Lemma~\ref{lem:jumps} transfers this moment limit at even times by the triangle inequality in $L^2$. All
+even sums are in $L^2$ because they are sums of adjacent pairs.
+
+Under (1), Lemma~\ref{lem:pair} and Proposition~\ref{prop:path} now give (2) and (3), with $V=\norm
+d_2^2$. Under (2) the bounded normalized second moments of $Z_n$ give tightness, and \eqref{eq:end}
+divided by $\sqrt n$ vanishes in probability by stationarity. Thus (1) follows. Finally, evaluating the
+paths at time one gives (1) from (3).
+\end{proof}
+
+\section{Escape at each deterministic time}
+
+\begin{proof}[Proof of Theorem~\ref{th:escape}]
+For any $A$ as in the statement put $Z_n=\sum_{j<n}A(X_j,X_{j+1})$. We first work with these edge sums.
+Write $\theta=\theta_n$ and define the contraction on complex $L^2(\pi)$
+\[ T f(x)=\int e^{\ii\theta A(x,y)} f(y)P(x,dy). \]
+The function $T^n\one$ evaluated at $X_0$ is the conditional characteristic function of $Z_n$.
+
+We first show that failure of decay for $Z_n$ forces $A\in L^2(\Gamma)$. Pass to a subsequence with
+$\norm{T^n\one}_2\ge\delta>0$ and $n\theta^2\ge c>0$. Put $g_j=T^j\one$, $u=e^{\ii\theta A(x,y)}$ and
+$v=e^{\ii\omega}$. Use normalized measure $dm=d\omega/(2\pi)$ on the circle and set
+\[
+ G(x,\omega)=\frac1{\sqrt n}\sum_{j=0}^{n-1}v^{-j}g_j(x),\qquad
+ D(x,y,\omega)=uG(y,\omega)-vG(x,\omega).
+\]
+Since $|g_j|\le1$, Parseval gives $\int|G(x,\omega)|^2dm\le1$, while its average over $\pi$ is at least
+$\delta^2$ by contraction. In $L^2(\Gamma\otimes m)$ we have the exact identity
+\[ \norm D_2^2=2/n . \]
+Indeed the two boundary modes of $\sqrt n D$ have squared norms $1$ and $\norm{g_{n-1}}_2^2$. For $0\le
+j\le n-2$, the coefficient of $v^{-j}$ has squared norm
+$\norm{ug_j(y)-g_{j+1}(x)}_2^2=\norm{g_j}_2^2-\norm{g_{j+1}}_2^2$ by conditional projection. These
+differences telescope.
+
+By symmetry, $(u^2-v^2)G(x,\omega)=uD(y,x,\omega)+vD(x,y,\omega)$. Consequently
+\[ \int\sin^2(\theta A-\omega)|G(x,\omega)|^2\,d\Gamma\,dm\le2/n . \]
+Fix $K$ with $\Gamma(|A|>K)<\delta^2/4$. Under the weight $|G(x,\omega)|^2$ the same exceptional set has
+mass at most $\delta^2/4$, by the pointwise Parseval bound. On its complement
+$|\sin\omega|\le|\sin(\theta A-\omega)|+K|\theta|$. Therefore with $C=K+\sqrt{8/(c\delta^2)}$, at most
+$\delta^2/4$ additional mass lies outside $B=\{\omega:|\sin\omega|\le C|\theta|\}$. We retain both
+neighborhoods, at $0$ and $\pi$. Put $\rho_n(x)=\int_B|G(x,\omega)|^2dm$. Then $0\le\rho_n\le1$,
+$\int\rho_n\,d\pi\ge\delta^2/2$, and
+\[ \int|\rho_n(y)-\rho_n(x)|\,d\Gamma\le2\norm D_2\longrightarrow0 \]
+by Cauchy--Schwarz. Boundedness gives the same convergence in $L^2$. The coordinate lifts to
+$L^2(\Gamma)$ preserve weak convergence. Any weak subsequential limit of $\rho_n$ in $L^2(\pi)$ thus
+agrees at both ends of almost every edge, so is a constant $a\ge\delta^2/2$.
+
+On $B$, $|\sin(\theta A)|\le|\sin(\theta A-\omega)|+C|\theta|$. Hence
+\[
+ \int\left|\frac{\sin(\theta A)}{\theta}\right|^2\rho_n(x)\,d\Gamma
+ \le 4/c+2C^2 .
+\]
+Restrict to $|A|\le L$ for fixed $L$. The squared factor converges uniformly there to $A^2$. Its
+truncated limit averaged given $x$ is a bounded test for the weak limit along a subsequence. Thus
+$a\int_{\{|A|\le L\}} A^2\,d\Gamma\le4/c+2C^2$. Letting $L\to\infty$ proves the required second moment.
+
+It remains to exclude this subsequence when $A$ is centered and $V=\infty$. As $n\to\infty$, $T\to P$
+strongly by domination and conditional projection. Also
+\[ \frac{T\one-\one}{\ii\theta}\longrightarrow k\quad\text{in }L^2(\pi) \]
+by $A\in L^2(\Gamma)$. If $Pv=-v$ then $v(y)=-v(x)$ on almost every edge, by expanding the squared norm
+of their sum. Symmetry of $A$ and $\Gamma$ gives $\ip{k}{v}=0$. The spectral measure of $k$ therefore
+has no atom at either endpoint, and $\norm{P^l k}_2\to0$.
+
+Summing the losses in squared norm from $\lfloor n/2\rfloor$ to $n$ gives an index $\lfloor
+n/2\rfloor\le j<n$ with $g=T^j\one$ satisfying
+\[
+ |g|\le1,\qquad \norm g_2\ge\delta,\qquad
+ \norm g_2^2-\norm{Tg}_2^2\le 2/n.
+\]
+The key point is that at this index the time increment is negligible even after division by $|\theta|$.
+In fact for each fixed $l$ and all sufficiently large $n$, contraction gives
+\begin{equation}\label{eq:derivative}
+ \frac{\norm{Tg-g}_2}{|\theta|}
+ \le\left\|T^l\frac{T\one-\one}{\ii\theta}\right\|_2
+ \longrightarrow \norm{P^l k}_2 .
+\end{equation}
+Take the upper limit in $n$ and then let $l\to\infty$.
+
+By conditional orthogonality,
+\begin{align*}
+ \norm{e^{\ii\theta A(x,y)}g(y)-g(x)}_{L^2(\Gamma)}^2
+ &=\norm g_2^2-\norm{Tg}_2^2+\norm{Tg-g}_2^2
+ =O(\theta^2),
+\end{align*}
+since $n\theta^2$ is bounded below. Removing the phase costs at most $|\theta|\norm A_2$ in norm. Thus
+for $\Delta g=g(y)-g(x)$,
+\begin{equation}\label{eq:energy} \norm{\Delta g}_{L^2(\Gamma)}=O(|\theta|). \end{equation}
+Pass to a further subsequence for which $|g|^2$ has a weak $L^2(\pi)$ limit. The difference of its two
+lifts to the edge space vanishes in norm by \eqref{eq:energy} and $|g|\le1$. The limit is therefore
+constant by ergodicity. Testing against $\one$ shows that this constant $a$ is at least $\delta^2$.
+
+We also have
+\begin{equation}\label{eq:weak} \frac{(I-P)g}{\ii\theta}=kg+o_{L^2(\pi)}(1). \end{equation}
+Indeed, \eqref{eq:derivative} permits replacing $I-P$ by $T-P$ on the left. The quotient $(e^{\ii\theta
+A}-1)/(\ii\theta)$ tends to $A$ in $L^2(\Gamma)$. Multiplication by $g(y)$ preserves the error bound,
+and we can replace $A(x,y)g(y)$ by $A(x,y)g(x)$ since for any $K>0$,
+\[
+ \norm{A\Delta g}_2\le K\norm{\Delta g}_2+
+ 2\norm{A\one_{\{|A|>K\}}}_2 .
+\]
+Projecting onto the first coordinate proves \eqref{eq:weak}.
+
+For a bounded real test function $v$, reversibility gives
+\begin{align*}
+ 2\int v\bar g\,(I-P)g\,d\pi
+ &=\int (v(y)\overline{g(y)}-v(x)\overline{g(x)})\Delta g\,d\Gamma\\
+ &=\int \overline{g(x)}\,\Delta v\,\Delta g\,d\Gamma
+   +\int v(y)|\Delta g|^2\,d\Gamma .
+\end{align*}
+Divide by $\ii\theta$. The left side tends to $2a\ip{v}{k}$ by \eqref{eq:weak} and weak convergence of
+$|g|^2$. The final integral after division tends to zero by \eqref{eq:energy}. Cauchy--Schwarz bounds
+the remaining term in modulus by a constant times $\norm{\Delta v}_2$. Since $a>0$, we have obtained
+\[ |\ip{v}{k}|^2\le C\ip{v}{(I-P)v} \]
+with a constant independent of $v$. By density the bound holds for every real $v\in L^2(\pi)$. Take $v$
+to be the spectral multiplier $\one_{[-1,b]}(z)/(1-z)$ applied to $k$, with $b<1$. Both inner products
+equal $\int_{[-1,b]}(1-z)^{-1}\,d\nu_k(z)$, which is therefore bounded by $C$. Monotone convergence
+contradicts $V=\infty$.
+
+We have proved decay for $Z_n$. By \eqref{eq:end} and stationarity the two phases for $S_n$ and $Z_n$
+differ by $o_{\PP}(1)$, hence by $o_{L^2}(1)$ since their difference is bounded. Conditional projection
+gives \eqref{eq:fourier}. Finally, $\one_{\{|z|\le R\}}\le e^{1/2}\exp(-z^2/(2R^2))$. The last
+exponential is the characteristic function at $z$ of the Gaussian law $\gamma_R=N(0,R^{-2})$.
+Conditional expectation and Fubini bound the left side of \eqref{eq:window} by
+\[ e^{1/2}\int_{\R}\norm{\E[e^{\ii t S_n/\sqrt n}\mid X_0]}_2\,d\gamma_R(t). \]
+Here the conditional functions may be taken jointly measurable using the kernel iterates. The integrand
+tends to zero at every $t\ne0$ and is bounded by one. This proves the result.
+\end{proof}
+
+\section{Scope of the moment assumption}
+
+\begin{example}
+An individual term need not even be integrable in the finite branch. On the nonzero integers take
+$\pi(\{j\})$ proportional to $|j|^{-2}$, put $r(j)=|j|^{-2}$ and let $q$ be proportional to $r\pi$. From
+$j$ move to $-j$ with probability $1-r(j)$ and otherwise refresh from $q$. Both parts of the edge
+measure are symmetric. The chain is irreducible and has a holding probability at $1$. For $h(j)=j$ the
+pair vanishes on flips and is square integrable on refreshes by $\sum j^2q(\{j\})<\infty$. It is
+centered by symmetry. The conditional mean $k(j)=r(j)j/2$ is odd. On odd functions $P$ acts by
+multiplication by $-(1-r)$, so $\nu_k$ is supported in $[-1,0]$ and $V$ is finite.
+\end{example}
+
+Without reversibility there is a classical obstruction from large excursions within a regeneration
+cycle. We give the elementary Markov version of the opposite rewards in Glynn and Whitt \cite[Theorem 1
+and Remark 3.5]{GW}. See also \cite{GW2} and the different stationary mixing construction of \cite{GV}.
+
+\begin{example}
+From a hub a countable chain stays with probability $1/2$ and otherwise chooses a positive integer $J$
+with mass proportional to $j^{-5/2}$. It visits two successive states labeled by $J$ with rewards
+$J,-J$, then returns to the hub. The hub reward is zero. Include an independent fresh symmetric sign in
+the state at each step and add it to the reward. This chain is irreducible, aperiodic and positive
+recurrent. Start it in equilibrium. The reward is integrable with mean zero. The heavy part sums to zero
+over complete cycles, and its end fragments divided by $\sqrt n$ vanish in probability by stationarity.
+Thus the signs give a standard scalar central limit theorem. Yet among the first $n$ steps there are at
+least $\lfloor n/3\rfloor-1$ independent complete cycle choices after reaching the hub. With probability
+tending to one, at least one has $J>2\sqrt n$, since its probability per cycle is of order $n^{-3/4}$.
+The largest normalized step therefore fails to vanish, precluding tightness in $C[0,1]$.
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{Brown}
+B.~M. Brown, Martingale central limit theorems, \emph{Ann. Math. Statist.} \textbf{42} (1971), 59--66.
+\bibitem{BRZ}
+A. Brown, J.~S. Rosenthal and Q. Zhou, Markov chain CLTs: resolving open problems,
+\href{https://arxiv.org/abs/2609.07819v2}{arXiv:2609.07819v2} (2026).
+\bibitem{CL}
+C. Cuny and M. Lin, Global central limit theorems for Markov chains with normal transition operator,
+\href{https://arxiv.org/abs/2610.02282}{arXiv:2610.02282} (2026).
+\bibitem{DPU}
+G. Deligiannidis, M. Peligrad and S. Utev, Asymptotic variance of stationary reversible and normal
+Markov processes, \emph{Electron. J. Probab.} \textbf{20} (2015), no.~20.
+\href{https://doi.org/10.1214/EJP.v20-3183}{doi:10.1214/EJP.v20-3183}.
+\bibitem{GV}
+D. Giraudo and D. Voln\'y, A strictly stationary $\beta$-mixing process satisfying the central limit
+theorem but not the weak invariance principle, \emph{Stochastic Process. Appl.} \textbf{124} (2014),
+3769--3781.
+\bibitem{GW}
+P.~W. Glynn and W. Whitt, Limit theorems for cumulative processes, \emph{Stochastic Process. Appl.}
+\textbf{47} (1993), 299--314.
+\bibitem{GW2}
+P.~W. Glynn and W. Whitt, Necessary conditions in limit theorems for cumulative processes,
+\emph{Stochastic Process. Appl.} \textbf{98} (2002), 199--209.
+\bibitem{KV}
+C. Kipnis and S.~R.~S. Varadhan, Central limit theorem for additive functionals of reversible Markov
+processes and applications to simple exclusions, \emph{Comm. Math. Phys.} \textbf{104} (1986), 1--19.
+\end{thebibliography}
+\end{document}

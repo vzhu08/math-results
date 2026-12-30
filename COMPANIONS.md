@@ -624,3 +624,13 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Exact endpoint radii](results/gauss-sample-radius/README.md#exact-endpoint-radii) | Written · [Paper](results/gauss-sample-radius/paper.pdf) | [Believed novel](PRIOR-WORK.md#exact-endpoint-radii-at-gaussian-nodes) |
 | [Maximizer transition](results/gauss-sample-radius/README.md#maximizer-transition) | Written · [Paper](results/gauss-sample-radius/paper.pdf) | [Believed novel](PRIOR-WORK.md#the-freud-profile-maximizer-transition) |
 | [High-smoothness transition](results/gauss-sample-radius/README.md#high-smoothness-transition) | Written · [Paper](results/gauss-sample-radius/paper.pdf) | [Believed novel](PRIOR-WORK.md#the-high-smoothness-freud-transition) |
+
+## [An invariance principle and diffusive escape for reversible Markov chains](results/reversible-clt/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Moving window criterion](results/reversible-clt/README.md#moving-window-criterion) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#a-moving-window-criterion-for-reversible-chains) |
+| [Spectral necessity](results/reversible-clt/README.md#spectral-necessity) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#spectral-necessity-for-one-reversible-observable) |
+| [Adjacent average reduction](results/reversible-clt/README.md#adjacent-average-reduction) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#adjacent-averages-of-reversible-observables) |
+| [Conditional Fourier escape](results/reversible-clt/README.md#conditional-fourier-escape) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#conditional-diffusive-escape-for-reversible-chains) |
+| [Functional convergence](results/reversible-clt/README.md#functional-convergence) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#functional-convergence-from-adjacent-averages) |

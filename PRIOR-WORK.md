@@ -2401,3 +2401,33 @@ The [de Boor–Pinkus theorem](https://doi.org/10.1016/0021-9045(78)90014-X) cha
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/gauss-sample-radius/README.md#high-smoothness-transition)
 
 The paper analyzes the profile after taking the node limit, building on the local scales of [Levin and Lubinsky](https://doi.org/10.1007/s00365-008-9020-4). We believe the large-order threshold displacement, gain window and positive maximizing locations are new within the dated comparison. Literature coverage remains incomplete.
+
+### A reversible chain spectral dichotomy
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md)
+
+[Kipnis and Varadhan](https://doi.org/10.1007/BF01210768) prove spectral sufficiency for square-integrable observables. [Cuny and Lin, Theorem 3.1](https://arxiv.org/abs/2610.02282) consider a condition across all centered square-integrable functions. We believe the individual pair criterion and its escape alternative are new within the dated comparison.
+
+### A moving window criterion for reversible chains
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md#moving-window-criterion)
+
+[Brown, Rosenthal and Zhou](https://arxiv.org/abs/2609.07819v2) obtain scalar results with integrability and ask about functional limits in §5. We believe the one-window criterion allowing an arbitrary finite observable and singular or periodic reversible kernels is new within the dated comparison.
+
+### Spectral necessity for one reversible observable
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md#spectral-necessity)
+
+[Deligiannidis, Peligrad and Utev](https://doi.org/10.1214/EJP.v20-3183) ask about necessity after (1.4). [Brown, Rosenthal and Zhou, Theorem 2.6 and Corollary 3.3](https://arxiv.org/abs/2609.07819v2) prove it under irreducibility and aperiodicity hypotheses. We believe this extension is new within the dated comparison.
+
+### Adjacent averages of reversible observables
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md#adjacent-average-reduction)
+
+[Brown, Rosenthal and Zhou](https://arxiv.org/abs/2609.07819v2) provide the geometric-resolvent and pairing ideas and assume integrability in their scalar results. We believe the reduction and limit under the stated pair hypotheses are new within the dated comparison.
+
+### Conditional diffusive escape for reversible chains
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md#conditional-fourier-escape)
+
+[Brown, Rosenthal and Zhou](https://arxiv.org/abs/2609.07819v2) use geometric characteristic functions. The paper credits that argument. We believe decay at deterministic frequencies and the resulting uniform moving-window bound are new within the dated comparison.
+
+### Functional convergence from adjacent averages
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md#functional-convergence)
+
+[Brown, Rosenthal and Zhou, §5](https://arxiv.org/abs/2609.07819v2) ask about functional convergence. We believe the reversible result for finite observables under the adjacent-average condition is new within the dated comparison. The nonreversible example is adapted from the classical Glynn–Whitt construction.
