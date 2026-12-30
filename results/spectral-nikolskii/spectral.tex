@@ -1,0 +1,498 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\newcommand{\C}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\B}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sph}{\mathbb S}
+\title[Sharp spectral Nikolskii asymptotics]{Sharp Bernstein--Nikolskii asymptotics and
+concentration on closed Riemannian manifolds}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed and checked
+the argument and prepared this manuscript.}
+\date{29 December 2026}
+\begin{abstract}
+On a closed Riemannian manifold we determine the leading constant in
+the sharp $L^p$ to $L^q$ bound for each power of the Laplacian on the
+full space of frequencies up to $L$, for $0<p<q\le\infty$. With intrinsic
+volume, the constant is that of the Euclidean unit frequency ball.
+Every nearly extremizing sequence concentrates at scale $1/L$ about
+any maximum of the absolute output. In normal coordinates a subsequence
+converges to a Euclidean extremizer without loss of mass. The proof
+uses smooth spectral multipliers on both sides of the sharp cutoff and
+a finite covering of the large values of the output.
+\end{abstract}
+\maketitle
+\section{The limit and its extremizers}
+Let $M$ be a nonempty smooth compact Riemannian manifold without
+boundary of dimension $d\ge2$, with volume $\dd V$.
+Write $A=-\Delta_g$ for the nonnegative Laplace operator. For $L>0$ put
+\[
+ E_L=\operatorname{span}\{\varphi:A\varphi=\lambda^2\varphi,\quad
+                          0\le\lambda\le L\}.
+\]
+Take an integer $N\ge0$ and $0<p<q\le\infty$. On $\R^d$ use Lebesgue
+measure and the Fourier convention
+$\widehat u(\xi)=\int u(X)\ee^{-i X\cdot\xi}\dd X$. Set $D=(-\Delta)^N$ and
+\[
+ \B_p=\{u\in C_b(\R^d)\cap L^p(\R^d):
+                \supp\widehat u\subseteq\overline B(0,1)\}.
+\]
+Here $C_b$ means bounded continuous functions and Fourier support
+is distributional. These functions are smooth by convolution with a
+Schwartz function whose transform is one on a neighborhood of the
+ball. For exponents below one we use the usual integral quasi-norm.
+Let
+\[
+ C_L=\sup_{0\ne f\in E_L}\frac{\|A^N f\|_q}{\|f\|_p},
+ \qquad
+ \LL=\sup_{0\ne u\in\B_p}\frac{\|Du\|_q}{\|u\|_p},
+ \qquad
+ \gamma=2N+d/p-d/q.
+\]
+Either real or complex scalars may be used. Zeroth powers are identities
+and $1/\infty=0$.
+
+\begin{theorem}\label{thm:sharp}
+The real and complex constants coincide on both spaces and
+\[
+              \lim_{L\to\infty} L^{-\gamma}C_L=\LL\in(0,\infty).
+\]
+Suppose $L_j\to\infty$, $f_j\in E_{L_j}$, $\|f_j\|_p=1$ and
+$\|A^N f_j\|_q/C_{L_j}\to1$. Choose any maximizer $a_j$ of $|A^N f_j|$
+and any orthonormal frame there. With $h_j=1/L_j$, put
+$B_j(R)=B_M(a_j,h_j R)$. Then
+\begin{equation}\label{eq:tight}
+ \lim_{R\to\infty}\limsup_{j\to\infty}
+ \left(\|f_j\|_{L^p(M\setminus B_j(R))}
+  + h_j^\gamma\|A^N f_j\|_{L^q(M\setminus B_j(R))}\right)=0 .
+\end{equation}
+Every subsequence has a further subsequence on which, locally
+uniformly in $X\in\R^d$ in the chosen frames,
+\[
+ \begin{aligned}
+ h_j^{d/p} f_j(\exp_{a_j}(h_j X))&\longrightarrow u(X),\\
+ h_j^{d/p+2N}(A^N f_j)(\exp_{a_j}(h_j X))&\longrightarrow Du(X),
+ \end{aligned}
+\]
+where $u\in\B_p$, $\|u\|_p=1$, $\|Du\|_q=\LL$ and
+$|Du(0)|=\|Du\|_\infty$. In particular $\LL$ is attained.
+\end{theorem}
+
+The distinction between an order estimate and the leading constant
+matters already for the identity operator. For background on diffusion
+polynomials and their worst-case and average Nikolskii factors see Ling
+and Wang \cite{LW}. Nursultanov, Ruzhansky and Tikhonov \cite[Theorem~3.1]{NRT}
+obtain a sharp Hilbert endpoint on compact homogeneous spaces.
+For compact rank-one symmetric spaces see Gorbachev \cite{Gorb}
+for explicit bounds giving the sharp limit at $N=0$, $p\ge1$,
+$q=\infty$ in the polynomial degree normalization, and
+\cite[p.~13]{Gsurvey} for Ivanov's order and endpoint results.
+In the Hilbert case $p=2$, $q=\infty$ on a general closed manifold, the
+constant asymptotic also follows directly from the local Weyl law
+and summation by parts.
+
+On the sphere, $E_{\sqrt{n(n+d-1)}}$ consists of spherical polynomials
+of degree at most $n$. For $N=0$, Dai, Gorbachev and Tikhonov
+\cite[Theorem~1.1]{DGT} prove the limit for $q=\infty$ and the lower
+bound for finite $q$. For powers of the Laplacian the spherical
+endpoint with $p\ge1$ goes back to Ganzburg
+\cite[Corollary~4.5]{GII}. We discuss the dimension convention below.
+In \cite[Remark~7.6]{GIV} Ganzburg points out the difficulty of
+identifying the Euclidean class for more general manifolds.
+Theorem~\ref{thm:sharp} gives one answer for full Laplace spectral
+subspaces. It does not concern spectral clusters or individual
+eigenfunctions.
+
+The main issue for finite $q$ is that one local limit can lose mass.
+We first take a limit through a prescribed output maximum. At each
+positive height, a finite set of further rescalings captures all the
+remaining large values. Strict convexity of $t^{q/p}$ then forces the
+first limit to receive all the input mass in the extremal case.
+The derivative in the numerator requires separate control of small
+output values, especially when $q<1$.
+
+\section{The two roles of smooth cutoffs}
+Use the scaled distance $\rho_h=\dist_g/h$ and measure
+$\mu_h=h^{-d}\dd V$, $0<h\le1$. Distances between distinct components
+may be taken infinite, with kernels below vanishing between components.
+All assertions are uniform over the finitely many components. There
+is a uniform bound $\mu_h(B_{\rho_h}(x,R))\le C R^d$, and for
+$0<R\le r_0$ there is a lower bound $cR^d$, with $r_0>0$ smaller
+than the injectivity radius. These follow from compactness and
+normal coordinates. In particular
+\begin{equation}\label{eq:integrable}
+ \sup_{x,h}\int (1+\rho_h(x,y))^{-b}\dd\mu_h(y)<\infty
+ \qquad (b>d)
+\end{equation}
+by dyadic summation. The integral over $\rho_h(x,y)>R$ tends uniformly
+to zero as $R\to\infty$.
+Write $x_h(X)=\exp_a(hX)$ in any orthonormal frame at $a$. On fixed
+bounded sets the scaled measure in these coordinates is
+$(1+o(1))\dd X$, and $\rho_h(x_h(X),x_h(Y))=|X-Y|+o(1)$,
+uniformly in the center and frame. This uniformity follows from smoothness
+in normal neighborhoods and compactness of the orthonormal frame bundle.
+Frames are chosen separately at each point.
+
+For $m\in C^\infty_c([0,\infty))$, write $K_{m,h}$ for the kernel
+of $m(h^2 A)$ relative to $\mu_h$, and
+\[
+ k_m(Z)=(2\pi)^{-d}\int_{\R^d}\ee^{i Z\cdot\xi}m(|\xi|^2)\dd \xi .
+\]
+\begin{lemma}\label{lem:kernel}
+For each $b>0$,
+\begin{equation}\label{eq:decay}
+ |K_{m,h}(x,y)|+h|\nabla_x K_{m,h}(x,y)|
+     \le C_{m,b}(1+\rho_h(x,y))^{-b}.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:limit}
+ K_{m,h}(x_h(X),x_h(Y))\longrightarrow k_m(X-Y)
+\end{equation}
+locally uniformly in $X,Y$, uniformly in the center and frame.
+\end{lemma}
+\begin{proof}
+The estimate \eqref{eq:decay} is the localization theorem of Geller and
+Mayeli \cite[Lemma~4.1 and Remark~4.2]{GM}, after multiplication by
+$h^d$. Use the estimate both with exponent zero and with an integer
+exponent at least $b$. The remark allows $m(0)\ne0$ for $h\le1$.
+Local frames multiplied by smooth cutoffs on a finite cover suffice
+for the gradient.
+The same estimate applies to Schwartz multipliers on the half-line.
+
+For \eqref{eq:limit}, first let $m(t)=\ee^{-kt}$, $k=1,2,\ldots$.
+The local heat kernel expansion \cite[Theorem~1.1]{Lu} gives
+\[
+ K_{m,h}(x_h(X),x_h(Y))\longrightarrow
+ (4\pi k)^{-d/2}\exp(-|X-Y|^2/(4k)).
+\]
+Indeed the pairs remain in a fixed compact neighborhood of the
+diagonal disjoint from the cut locus. The scalar leading coefficient
+on the diagonal is one, also seen by integrating the expansion against
+the constant function using \eqref{eq:decay}. This is precisely $k_m$.
+
+For general $m$ and any $\epsilon>0$, approximate the continuous
+function $s^{-1}m(-\log s)$ on $[0,1]$, extended by zero at $s=0$,
+by a polynomial $P$ with uniform error below $\epsilon$. The remainder
+$r(t)=m(t)-\ee^{-t}P(\ee^{-t})$ satisfies $|r(t)|\le\epsilon\ee^{-t}$.
+Writing $H_h=K_{\exp(-\cdot),h}$, the spectral expansion and
+Cauchy--Schwarz give
+\[
+ |K_{r,h}(x,y)|\le\epsilon\sqrt{H_h(x,x)H_h(y,y)}\le C\epsilon .
+\]
+The Euclidean integral similarly gives $\sup|k_r|\le C\epsilon$.
+This proves \eqref{eq:limit}.
+\end{proof}
+
+For a fixed smooth compactly supported $\chi$ equal to one on a
+neighborhood of $[0,1]$ put $m_N(t)=t^N\chi(t)$. If $u\in E_{1/h}$
+and $v=(h^2 A)^N u$, then
+\begin{equation}\label{eq:outer}
+ u=\chi(h^2 A)u,\qquad v=m_N(h^2 A)u.
+\end{equation}
+On $\R^d$ the corresponding identities for $u\in\B_p$, $v=Du$,
+are $u=k_\chi*u$ and $v=k_{m_N}*u$. These follow in distributions,
+hence pointwise. Denote scaled or Euclidean distance by $\rho$ and the
+corresponding measure by $\mu$.
+
+\begin{lemma}\label{lem:bounds}
+With $\|u\|_{L^p(\mu)}=1$ in either setting,
+\[
+ \|u\|_\infty+\|v\|_\infty+\|v\|_{L^p(\mu)}
+       +\operatorname{Lip}_\rho u+\operatorname{Lip}_\rho v\le C.
+\]
+\end{lemma}
+\begin{proof}
+For $p\ge1$, H\"older and the two integral bounds in
+\eqref{eq:integrable} for the kernels give the assertions. In detail,
+for the $L^p$ estimate apply Jensen to the kernel modulus normalized
+to unit mass in $y$, and integrate in $x$. For $p<1$ we first have
+$\|u\|_\infty\le C\|u\|_\infty^{1-p}\int|u|^p\dd\mu$ by reproduction.
+This bounds the height. The uniform and Lipschitz bounds now follow
+from the integrable kernel and gradient estimates.
+
+To bound the output in $L^p$ when $p<1$ choose $b>d/p$ and set
+\[
+ U(x)=\sup_y\frac{|u(y)|}{(1+\rho(x,y))^b}.
+\]
+For fixed $x$, reproduce $u(y)$ and bound $|u(z)|^{1-p}$ by
+$U(x)^{1-p}(1+\rho(x,z))^{b(1-p)}$ inside the integral. Since
+$1+\rho(x,z)\le(1+\rho(x,y))(1+\rho(y,z))$,
+\[
+ \frac{|u(y)|}{(1+\rho(x,y))^b}
+ \le C U(x)^{1-p}
+         \int\frac{|u(z)|^p}{(1+\rho(x,z))^{bp}}\dd\mu(z).
+\]
+We work on the component of $x$ here. Take the supremum and cancel
+unless $U(x)=0$. Since $|v(x)|\le C U(x)$ by \eqref{eq:decay}
+with exponent greater than $b+d$, integration proves the claim.
+\end{proof}
+
+For finite $q$ we have $\int|v|^q\dd\mu\le
+\|v\|_\infty^{q-p}\int|v|^p\dd\mu$. Thus $\LL$ and $h^\gamma C_{1/h}$
+are uniformly bounded. A nonzero real Schwartz function with transform
+supported inside the unit ball gives $\LL>0$.
+
+\section{Local limits and the matching lower bound}
+
+Let $h\to0$ along a sequence with $u_h\in E_{1/h}$,
+$\|u_h\|_{L^p(\mu_h)}=1$ and $v_h=(h^2 A)^N u_h$.
+The center and frame in $x_h$ may depend on $h$.
+By Lemma~\ref{lem:bounds}, equicontinuity on fixed balls in normal
+coordinates and diagonal extraction give a subsequence such that
+\[
+ u_h(x_h(X))\longrightarrow u(X),\qquad
+ v_h(x_h(X))\longrightarrow v(X)
+\]
+locally uniformly. Both limits are bounded, and $\int |u|^p\le1$
+by convergence on each ball. Pass to the limit in \eqref{eq:outer}
+using Lemma~\ref{lem:kernel} on bounded coordinate balls. The omitted
+tails tend uniformly to zero for bounded $X$ by \eqref{eq:integrable}
+and the height bound. Thus
+\[
+                u=k_\chi*u,\qquad v=k_{m_N}*u.
+\]
+These identities hold for \emph{every} admissible $\chi$ on the
+same subsequence, since the functions being rescaled are independent
+of $\chi$. The identity
+$\widehat u=\chi(|\cdot|^2)\widehat u$ for cutoffs supported arbitrarily
+close to $[0,1]$ forces $\supp\widehat u\subseteq\overline B(0,1)$.
+Consequently $u\in\B_p$ and $v=Du$.
+
+\subsection*{Approximation from inside the unit ball}
+It suffices for $\LL$ to use Schwartz functions with Fourier support
+compact in the open unit ball. Indeed take a real Schwartz function
+$\psi$ with $\psi(0)=1$ and transform supported in the unit ball.
+For $u\in\B_p$ set
+\[
+           g_\delta(X)=u((1-2\delta)X)\psi(\delta X),
+                  \qquad 0<\delta<1/4 .
+\]
+All derivatives of $u$ are bounded by convolution. Hence $g_\delta$
+is Schwartz, and its Fourier support has radius at most $1-\delta$
+by convolution of the contracted distribution with a test function.
+Change variables in the input integral and apply dominated convergence
+to get $\|g_\delta\|_p\to\|u\|_p$. Pointwise convergence of
+$Dg_\delta$ to $Du$ gives
+$\liminf\|Dg_\delta\|_q\ge\|Du\|_q$ by Fatou, or directly when
+$q=\infty$.
+
+For such an interior test $g$, take a smooth real multiplier $\eta$
+supported in $[0,1)$ and equal to one on a neighborhood of
+$\{|\xi|^2:\xi\in\supp\widehat g\}$. Fix $a$ and a frame.
+In its normal ball of radius $r_0$ set
+$G_h(x_h(X))=g(X)\theta(hX)$, with $\theta\in C^\infty_c(B(0,r_0))$
+equal to one near zero. Extend by zero and set
+\[
+        w_h=\eta(h^2 A)G_h\in E_{1/h},\qquad z_h=(h^2 A)^Nw_h .
+\]
+For every $b$ the two functions satisfy
+\[
+ |w_h(x)|+|z_h(x)|\le C_b(1+\rho_h(a,x))^{-b}.
+\]
+Indeed $G_h$ satisfies the same bound, and multiplication by the weight
+costs at most the product of the corresponding weights on both legs of
+the kernel integral. Apply \eqref{eq:decay} with exponent exceeding $b+d$.
+The local kernel limit now gives
+$w_h(x_h(X))\to g(X)$ and $z_h(x_h(X))\to Dg(X)$ locally uniformly,
+using the multipliers $\eta(t)$ and $t^N\eta(t)$. The rapid bounds
+give convergence of the scaled $p$ and $q$ norms to the corresponding
+Euclidean norms, also for the supremum. As
+\[
+ h^\gamma C_{1/h}
+   =\sup_{0\ne w\in E_{1/h}}
+       \frac{\|(h^2 A)^Nw\|_{L^q(\mu_h)}}{\|w\|_{L^p(\mu_h)}},
+\]
+we obtain $\liminf_{h\to0}h^\gamma C_{1/h}\ge\LL$.
+This argument uses an inner cutoff to produce admissible competitors.
+The outer cutoffs used for compactness need no boundedness of the sharp
+spectral projector on $L^p$.
+
+\section{The upper bound and concentration}
+Use $u_h,v_h$ as at the start of the preceding section, and pass to
+a subsequence on which $\|v_h\|_{L^q(\mu_h)}\to B>0$. Choose any
+maximum point $a_h$ of $|v_h|$. For $q<\infty$ the estimate
+\[
+  \|v_h\|_{L^q(\mu_h)}^q\le C\|v_h\|_\infty^{q-p}
+\]
+shows that $\liminf\|v_h\|_\infty>0$. This holds for $q=\infty$
+as well. Extract the first local limit $u^1,Du^1$ at $a_h$ with
+any prescribed frames. In particular
+\[
+  |Du^1(0)|=\|Du^1\|_\infty=\lim_h\|v_h\|_\infty>0,
+  \qquad \alpha=\|u^1\|_p^p\in(0,1].
+\]
+If $q=\infty$ we have $B\le\LL\alpha^{1/p}$.
+For $q<\infty$ we prove
+\begin{equation}\label{eq:split}
+ B^q\le\|Du^1\|_q^q+\LL^q(1-\alpha)^{q/p}.
+\end{equation}
+
+Fix $0<\epsilon<|Du^1(0)|/2$. For small $h$ choose a maximal
+$r$-separated subset of $\{|v_h|\ge\epsilon\}$ in $\rho_h$, starting
+with $a_h$. Here $0<r<r_0$ depends only on $\epsilon$ and the
+Lipschitz constant in Lemma~\ref{lem:bounds}. Choose it so
+$|v_h|\ge\epsilon/2$ throughout each ball of radius $r/2$ about a
+chosen point. Such balls are disjoint and have uniformly positive
+scaled volume. The uniform $p$-integral bound for $v_h$ bounds their
+number.
+
+On a subsequence this number is fixed and all pairwise distances
+converge in $[0,\infty]$. Bounded distance gives an equivalence
+relation. Keep one representative per class, retaining $a_h$ for
+the first one. Balls about these representatives of some fixed
+radius $R_\epsilon$ cover $\{|v_h|\ge\epsilon\}$ for all sufficiently
+small $h$, by maximality. For each fixed radius, the representative
+balls are eventually disjoint. Extract simultaneous local limits
+$u^i,Du^i$, $1\le i\le k$, with $u^1$ unchanged.
+Integrating the input on disjoint balls of arbitrary fixed radius
+and then increasing the radius gives
+\[
+                  \sum_{i=1}^k\|u^i\|_p^p\le1.
+\]
+Outside the covering balls the $q$-integral is at most
+$\epsilon^{q-p}\int|v_h|^p\dd\mu_h\le C\epsilon^{q-p}$. Hence
+\[
+ B^q\le\sum_{i=1}^k\|Du^i\|_q^q+C\epsilon^{q-p}
+ \le\|Du^1\|_q^q
+    +\LL^q\left(\sum_{i=2}^k\|u^i\|_p^p\right)^{q/p}
+    +C\epsilon^{q-p}.
+\]
+Only the first profile and $B$ need to be fixed as $\epsilon$ varies.
+This gives \eqref{eq:split}.
+
+It follows that $B\le\LL$ and equality requires $\alpha=1$ and
+$\|Du^1\|_q=\LL$. Indeed
+$\alpha^{q/p}+(1-\alpha)^{q/p}<1$ for $0<\alpha<1$ when $q<\infty$.
+Apply this bound to maximizers along a subsequence attaining the
+limsup to prove the constant limit. Such maximizers exist by finite
+dimensionality. All statements so far apply separately over either field.
+
+For the sequence in Theorem~\ref{thm:sharp} take
+$u_{h_j}=h_j^{d/p} f_j$. Then $B=\LL$. We have just proved the
+subsequential assertions, with full input mass. The inputs are tight
+about the chosen maxima. Otherwise there is a subsequence with a
+fixed positive amount of input mass outside balls of scaled radii
+tending to infinity. The first profile on a further subsequence would
+have mass strictly below one, by integration over each fixed ball.
+For finite $q$ the same argument applies directly to the output.
+For $q=\infty$, if $|v_h|$ stays bounded away from zero at points
+whose scaled distances from $a_h$ diverge, take another local limit
+there. Its input vanishes identically by the input tightness and local
+convergence. Its output is therefore zero, a contradiction.
+This proves \eqref{eq:tight}.
+
+\subsection*{Scalar fields}
+In both settings denote the operator in the numerator by $T$ and
+the corresponding real constant by $C$. For complex $f$ put
+$f_\theta=\operatorname{Re}(\ee^{i\theta} f)$, still admissible
+because the Euclidean ball is symmetric and the spectral spaces are
+closed under conjugation. The operators commute with this projection.
+Average over uniform $\theta$ and write
+$c_q=\mathbb E|\cos\theta|^q$. For $q<\infty$, Jensen's inequality
+with probability measure $|f|^p\dd\mu/\|f\|_p^p$ gives
+\[
+ c_q\|Tf\|_q^q=\mathbb E\|Tf_\theta\|_q^q
+ \le C^q\mathbb E\|f_\theta\|_p^q
+ \le C^q c_q\|f\|_p^q .
+\]
+In the last step apply convexity of $t^{q/p}$ to the average of
+$|\cos(\theta+\arg f)|^p$ in space before integrating in $\theta$.
+For the supremum choose the phase separately at each output point
+and use $\|f_\theta\|_p\le\|f\|_p$. Thus both constants are unchanged,
+completing the proof.
+
+\section{A normalization check}
+
+In the spherical specialization of \cite[(4.6)]{GII} and
+\cite[(7.25)]{GIV}, the cited preprint versions display $\sph^{m-1}$
+and $\R^m$. The dimension of the Euclidean space should be $m-1$.
+Indeed, in \cite{GII} combine Corollary~3.13 in ambient dimension $m$
+with Theorem~4.3 at $\nu=(m-3)/2$. The weight on the line has exponent
+$2\nu+1=m-2$, and the resulting factor is
+$(2/|\sph^{m-2}|)^{1/p}$. These are exactly the parameters of
+Corollary~3.11 in dimension $m-1$. We credit the spherical endpoint
+in that intrinsic dimension.
+
+For a direct check take $p=2$, $q=\infty$, $N=1$ on $\sph^2$.
+By rotation invariance the squared evaluation norm is independent of
+the point. Integration, using the eigenvalues $k(k+1)$ of multiplicity
+$2k+1$, gives
+\[
+ C_{\sqrt{n(n+1)}}^2=
+ \frac{1}{4\pi}\sum_{k=0}^n(2k+1)k^2(k+1)^2
+ =\frac{n^2(n+1)^2(n+2)^2}{12\pi}.
+\]
+By Plancherel and Cauchy--Schwarz the squared Euclidean constant at
+these exponents is
+\[
+ (2\pi)^{-d}\int_{|\xi|\le1}|\xi|^4\dd\xi
+  =\frac{|\sph^{d-1}|}{(2\pi)^d(d+4)} ,
+\]
+with equality at the origin for the inverse transform of
+$|\xi|^2\mathbf 1_{\{|\xi|\le1\}}$. This gives the required
+$1/(12\pi)$ in dimension two and $1/(14\pi^2)$ in dimension three.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}
+
+\bibitem{DGT} F. Dai, D. Gorbachev and S. Tikhonov,
+\href{https://doi.org/10.1007/s11854-020-0084-9}{Nikolskii constants for polynomials on the unit sphere},
+\emph{J. Anal. Math.} \textbf{140} (2020), 161--185.
+
+\bibitem{GII} M. I. Ganzburg,
+Sharp constants of approximation theory. II. Invariance theorems
+and certain multivariate inequalities of different metrics,
+\href{https://arxiv.org/abs/1901.04458v2}{arXiv:1901.04458v2} (2020).
+
+\bibitem{GIV} M. I. Ganzburg,
+Sharp constants of approximation theory. IV. Asymptotic relations
+in general settings,
+\href{https://arxiv.org/abs/2002.10512v2}{arXiv:2002.10512v2} (2022).
+
+\bibitem{GM} D. Geller and A. Mayeli,
+Continuous wavelets on compact manifolds,
+\href{https://arxiv.org/abs/0811.4440v1}{arXiv:0811.4440v1} (2008).
+
+\bibitem{Gorb} D. V. Gorbachev,
+\href{https://doi.org/10.22405/2226-8383-2021-22-4-100-113}
+{Nikol'skii constants for compact homogeneous spaces},
+\emph{Chebyshevskii Sb.} \textbf{22} (2021), no.~4, 100--113.
+
+\bibitem{Gsurvey} D. V. Gorbachev, Sharp Bernstein--Nikolskii inequalities
+for polynomials and entire functions of exponential type,
+\href{https://arxiv.org/abs/2609.32072v1}{arXiv:2609.32072v1} (2026).
+
+\bibitem{LW} Y. Ling and H. Wang,
+Average Nikolskii factors for random diffusion polynomials on closed
+Riemannian manifolds,
+\href{https://arxiv.org/abs/2507.06505v1}{arXiv:2507.06505v1} (2025).
+
+\bibitem{Lu} M. Ludewig,
+Strong short time asymptotics and convolution approximation of the heat
+kernel,
+\href{https://arxiv.org/abs/1607.05152v3}{arXiv:1607.05152v3} (2018).
+
+\bibitem{NRT} E. Nursultanov, M. Ruzhansky and S. Tikhonov,
+Nikolskii inequality and Besov, Triebel--Lizorkin, Wiener and Beurling
+spaces on compact homogeneous manifolds,
+\href{https://arxiv.org/abs/1403.3430v1}{arXiv:1403.3430v1} (2014).
+
+\end{thebibliography}
+\end{document}

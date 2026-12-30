@@ -2441,3 +2441,23 @@ The paper analyzes the profile after taking the node limit, building on the loca
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/mixed-volume-concentration/README.md#plane-concentration-with-homothetic-projections)
 
 [Sun and Xiong](https://doi.org/10.1016/j.aam.2023.102503) ask for concentration on arbitrary subspaces. [Their subsequent work](https://doi.org/10.1016/j.aim.2024.109934) treats the cited zonoid and zonotope classes. We believe the plane inequality and equality implication under two homothetic projections are new within the dated comparison. This hypothesis allows triples of three nonzonoids.
+
+### Slow confinement for mixing self-similar processes
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/slow-confinement/README.md)
+
+[Mönch, Problem 12](https://arxiv.org/pdf/1911.02483v3#page=15) asks about a coefficient for one-sided persistence. [Baumgarten, Corollary 22](https://arxiv.org/abs/1106.2999v2) already gives an iterated Brownian counterexample to a finite universal coefficient. [Gerhold, Theorem 2.3](https://arxiv.org/abs/2301.05055v1) gives a grey Brownian small-ball asymptotic. We believe the all-exponent causal construction with the stated deterministic bound, both mixing actions and arbitrarily slow absolute confinement is new within the dated comparison. No novelty claim is made for the one-sided counterexample.
+
+### Sharp finite-exponent Nikolskii asymptotics on the sphere
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/sphere-nikolskii/README.md)
+
+[Dai, Gorbachev and Tikhonov, Theorem 1.1](https://doi.org/10.1007/s11854-020-0084-9) prove the supremum equality and the finite-exponent lower limit. [Marzo and Pridhnani, Propositions 3.1 and 3.3](https://arxiv.org/abs/1302.6730v1) supply local Bernstein-space compactness. We believe the matching finite-exponent upper bound and recovery of both masses around arbitrary maxima are new within the dated comparison.
+
+### Sharp Nikolskii limits for integer Laplace powers
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/spectral-nikolskii/README.md)
+
+[Ganzburg IV, Remark 7.6](https://arxiv.org/abs/2002.10512v2) motivates the present spectral formulation. [Dai, Gorbachev and Tikhonov](https://doi.org/10.1007/s11854-020-0084-9) and [Gorbachev](https://doi.org/10.22405/2226-8383-2021-22-4-100-113) provide sphere and compact rank-one endpoints. The Hilbert supremum asymptotic follows from local Weyl estimates. We believe the general sharp limits and localization at every output maximum are new within the dated comparison.
+
+### Sharp profiles for fractional spectral inequalities
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/fractional-nikolskii/README.md)
+
+[Dai and Tikhonov, Theorems 1.1 and 1.2](https://arxiv.org/abs/1307.0207v1) provide preceding spherical order estimates. [Gorbachev’s survey](https://arxiv.org/abs/2609.32072v1) credits Ivanov for rank-one orders and endpoints. Some Hilbert cases follow from local Weyl estimates. We believe the sharp equivalents on arbitrary closed manifolds and the stated output laws are new within the dated comparison.

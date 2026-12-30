@@ -1,0 +1,459 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\newcommand{\C}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\B}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\VV}{\operatorname{vol}}
+\newcommand{\muh}{\mu_h}
+\title[Fractional spectral inequalities]{Sharp fractional Bernstein--Nikolskii asymptotics
+on closed Riemannian manifolds}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex developed and checked
+the argument and prepared this manuscript.}
+\date{29 December 2026}
+\begin{abstract}
+We determine the sharp asymptotic $L^p$ to $L^q$ norm of a fractional Laplace power on full spectral subspaces of a closed manifold.
+For order $s>0$ outside the even integers and $0<p<q\le\infty$, the threshold is $q=d/(d+s)$. Above it the constant is Euclidean.
+Below it the constant involves the entire off-diagonal kernel on the manifold. At equality a logarithm occurs with an explicit coefficient
+times a Euclidean integral extremum. Nearly optimal inputs concentrate in all three regimes. The outputs have respectively a local profile,
+a global limit or a uniform distribution on logarithmic distance scales.
+\end{abstract}
+\maketitle
+
+\section{Three sharp equivalents}
+
+Let $M$ be a smooth nonempty closed Riemannian manifold of dimension $d\ge2$. Use its volume measure $\dd V$ and the nonnegative Laplacian
+$A=-\Delta_g$. Write $E_L$ for the span of all eigenfunctions with eigenvalues at most $L^2$. Fix
+\[
+ s>0,\qquad s\notin 2\mathbb N,\qquad 0<p<q\le\infty,\qquad
+ D=d+s,\quad \tau=d/D,\quad b=d/p-d .
+\]
+Let $C_L$ be the supremum of $\|A^{s/2}f\|_q/\|f\|_p$ over nonzero $f\in E_L$. The multiplier on the eigenvalue $\lambda^2$ is $\lambda^s$
+for $\lambda\ge0$. We use integral quasi-norms below one and $1/\infty=0$.
+
+On $\R^d$, let $\B_p$ consist of bounded continuous $L^p$ functions with distributional Fourier support in the closed unit ball. We use Lebesgue
+measure and $\widehat u(\xi)=\int\ee^{-iX\cdot\xi}u(X)\dd X$. Choose a real $\chi\in C^\infty_c([0,\infty))$ equal to one near $[0,1]$. Define
+\[
+ k_s=\mathcal F^{-1}\big[|\xi|^s\chi(|\xi|^2)\big],
+ \qquad T_s u=k_s*u .
+\]
+The kernel is integrable, as shown below. Two choices differ by a smooth multiplier vanishing near the ball, so $T_s$ is independent of
+$\chi$ on $\B_p$. Set
+\[
+ \LL_{p,q,s}=\sup_{\substack{u\in\B_p\\\|u\|_p=1}}\|T_s u\|_q
+ \quad(q>\tau),\qquad
+ J_p=\sup_{\substack{u\in\B_p\\\|u\|_p=1}}
+                     \left|\int u\right|\quad(0<p<\tau).
+\]
+The second functional uses the signed or complex integral.
+
+Let $H_t(x,y)$ be the kernel of $\ee^{-tA}$ relative to volume. For $x\ne y$ put
+\begin{equation}\label{eq:G}
+ G_s(x,y)=\frac{1}{\Gamma(-s/2)}
+            \int_0^\infty H_t(x,y)\frac{\dd t}{t^{1+s/2}},
+ \qquad c_{d,s}=\frac{2^s\Gamma(D/2)}{\pi^{d/2}\Gamma(-s/2)} .
+\end{equation}
+Values on the diagonal are irrelevant. Denote the area of the Euclidean
+unit sphere by $\omega=|\sph^{d-1}|$. For $q<\tau$ define
+\[
+       B_q=\max_{a\in M}\|G_s(\cdot,a)\|_{L^q(M)}.
+\]
+
+\begin{theorem}\label{thm:rate}
+With either real or complex scalars,
+\begin{equation}\label{eq:rate}
+ C_L\sim
+ \begin{cases}
+ L^{s+d/p-d/q}\LL_{p,q,s},&q>\tau,\\
+ L^b(\log L)^{1/q}\,\omega^{1/q}|c_{d,s}| J_p,&q=\tau,\\
+ L^b B_q J_p,&q<\tau .
+ \end{cases}
+\end{equation}
+Here $\sim$ means that the ratio tends to one. All constants used in these equivalents are finite and positive. The variational constants
+are attained and agree over the two fields, as do the finite-$L$ norms.
+\end{theorem}
+
+\begin{theorem}\label{thm:shape}
+Along any sequence $L\to\infty$, suppose that
+$f_L\in E_L$ has $\|f_L\|_p=1$ and satisfies
+$\|A^{s/2}f_L\|_q/C_L\to1$. Put $h=1/L$. Choose any
+maximum point $a_h$ of $|A^{s/2} f_L|$ if $q>\tau$ and of $|f_L|$ otherwise. Use any orthonormal frames at $a_h$. Then
+\begin{equation}\label{eq:in}
+ \lim_{R\to\infty}\limsup_{h\to0}
+              \|f_L\|_{L^p(M\setminus B(a_h,Rh))}=0 .
+\end{equation}
+Every subsequence has a further subsequence with $a_h\to a$ and, locally uniformly in $X$, writing $x_h(X)=\exp_{a_h}(hX)$,
+\[
+ h^{d/p}f_L(x_h(X))\to u(X),\qquad
+ h^{d/p+s}(A^{s/2}f_L)(x_h(X))\to T_s u(X).
+\]
+Here $u\in\B_p$ has norm one, attaining $\LL_{p,q,s}$ for $q>\tau$ or $J_p$ for $q\le\tau$.
+
+If $q>\tau$, \eqref{eq:in} holds also for the output divided by $C_L$ in $L^q$. If $q<\tau$, on the indicated further subsequence,
+\[
+ \|G_s(\cdot,a)\|_q=B_q,\qquad
+          h^b A^{s/2} f_L\longrightarrow
+             \left(\int u\right)G_s(\cdot,a)\quad\text{in }L^q(M).
+\]
+If $q=\tau$, for every $0\le\alpha<\beta\le1$ along the original sequence,
+\begin{equation}\label{eq:log}
+ \frac{1}{C_L^q}\int_{h^\beta<\dist_g(x,a_h)<h^\alpha}
+                 |A^{s/2}f_L(x)|^q\dd V(x)\longrightarrow\beta-\alpha .
+\end{equation}
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+Dai and Tikhonov \cite[Theorems~1.1 and 2.2]{DT} established three sharp orders for the equal-exponent fractional Bernstein problem on
+the sphere and for the relevant Jacobi kernel estimates. Their $d-1$ is our $d$, and their symbol $\sim$ denotes two-sided bounds up to constants.
+On the sphere the \emph{orders} in \eqref{eq:rate} for finite $q$ can already be recovered.
+Apply their equal-$q$ bound after the ordinary Nikolskii inequality from $p$ to $q$. For the reverse bounds use their Theorem~2.2
+when $q<1$ and a smooth frequency shell test when $q\ge1$. For background on rank-one spaces and Hilbert endpoints see
+Gorbachev \cite[p.~13]{Gorb}. The general Hilbert evaluation asymptotic also follows from the local Weyl law. For the heat kernel description
+of fractional powers of order between zero and two see Caselli, Florit-Simon and Serra \cite{CFS}.
+
+We seek the leading constants for strict $p<q$ and the distribution of both masses on an arbitrary closed manifold. The local argument
+for integer powers in \cite{Comp} applies above the threshold after a change of exponent in the estimate of small values. At and below
+the threshold even a single concentrated input can have a divergent scaled output norm. There the decisive quantity is the integral
+of the local input, and we estimate the remaining output by summing over small cells.
+
+\section{The kernel at the two scales}
+
+Write $r=\dist_g(x,y)$, $\rho_h=r/h$, $\muh=h^{-d}\dd V$. All statements can be applied separately on the finitely many connected
+components, with distance infinite and kernels zero between components. We use the uniform volume bound $\muh(B(a,hR))\le C R^d$ and the
+corresponding lower bound for $R\le r_0$ with a fixed $r_0>0$ below the injectivity radius. In scaled normal coordinates the
+measure tends locally uniformly in density to Lebesgue measure and the distances to Euclidean distances. Uniformity over moving centers
+and frames follows by compactness of the frame bundle.
+
+For a smooth compactly supported multiplier $m$ on the half-line write $K_{m,h}$ for the kernel of $m(h^2 A)$ relative to $\muh$. We use
+\begin{align}
+ |K_{m,h}|+h|\nabla_{x,y}K_{m,h}|&\le C_b(1+r/h)^{-b}
+                     &&(b>0),\label{eq:schwartz}\\
+ K_{m,h}(x_h(X),x_h(Y))&\longrightarrow
+    \mathcal F^{-1}[m(|\cdot|^2)](X-Y)
+                     &&\text{locally uniformly}.\label{eq:scal}
+\end{align}
+Here and below constants in estimates may depend on fixed parameters. The first estimate is Geller--Mayeli \cite[Lemma~4.1 and Remark~4.2]{GM}
+for $0<h\le1$, without a vanishing assumption at zero, also for Schwartz multipliers. For the second see \cite[Lemma~2]{Comp}.
+Briefly, approximate $m(t)$ by $\ee^{-t}P(\ee^{-t})$ with error at most $\epsilon\ee^{-t}$ by polynomial approximation on $[0,1]$.
+Cauchy--Schwarz in the spectral expansion bounds the kernel error by $\epsilon$ times the geometric mean of two scaled diagonal heat
+kernels. Each exponential term has the required limit by the local heat expansion \cite[Theorem~1.1]{Lu}, and the Euclidean error is $O(\epsilon)$.
+
+Use $K_h$ for the kernel of $(h^2A)^{s/2}\chi(h^2 A)$ relative to $\muh$.
+\begin{lemma}\label{lem:k}
+The kernel $K_h$ satisfies the local limit \eqref{eq:scal} with $k_s$ on the right. Uniformly for $0<h\le1$,
+\begin{equation}\label{eq:tail}
+ |K_h|\le C(1+r/h)^{-D},\qquad
+ h|\nabla_{x,y}K_h|\le C(1+r/h)^{-D-1}.
+\end{equation}
+For each $b'>0$ and $r\ge h$,
+\begin{equation}\label{eq:away}
+ \left|h^{-D}K_h(x,y)-G_s(x,y)\right|
+          \le C_{b'} r^{-D}(h/r)^{b'}.
+\end{equation}
+Moreover $G_s$ is continuous off the diagonal and $r^D G_s(x,y)\to c_{d,s}$ uniformly as $r\downarrow0$.
+\end{lemma}
+\begin{proof}
+Put $\nu=s/2$ and $m(t)=t^\nu(\chi(t)-\chi(4t))$, supported away from zero. By telescoping,
+\[
+             K_h=\sum_{j\ge0}2^{-jD} K_{m,2^jh}.
+\]
+For $t=2^jh>1$, the same bound \eqref{eq:schwartz} holds with $h$ replaced by $t$. Indeed the positive spectral gap makes these
+multipliers zero for large $t$, and the remaining range uses a fixed finite spectral space. Summing the bounds with exponent greater than
+$D+1$, splitting at $2^jh=r$, proves \eqref{eq:tail}. For each fixed $j$ use \eqref{eq:scal} with coordinates divided by $2^j$ and pass
+through the uniformly convergent sum. The Euclidean series telescopes in frequency to the multiplier defining $k_s$, with absolute
+summability in frequency $L^1$. In particular $|k_s(X)|+|\nabla k_s(X)|\le C(1+|X|)^{-D}$, also directly by the Euclidean series.
+
+Relative to volume the series $\sum_{j\in\mathbb Z}(2^j h)^{-D}K_{m,2^j h}$ represents $A^\nu$ off the diagonal. In fact the part with $j\ge-J$ is
+$A^\nu\chi((2^{-J}h)^2 A)$ and converges on smooth inputs in $L^2$ by the spectral theorem. The kernel series converges uniformly
+on separated compact sets by \eqref{eq:schwartz}. For $r\ge h$ the terms $j<0$ have total modulus at most $C r^{-D}\sum_{j<0}(2^jh/r)^{b'}$.
+
+To identify this kernel let $\ell=\lfloor\nu\rfloor$. For $\lambda\ge0$ one has
+\[
+ \lambda^\nu=\frac1{\Gamma(-\nu)}
+ \int_0^\infty
+ \left(\ee^{-t\lambda}-\sum_{k=0}^{\ell}
+               \frac{(-t\lambda)^k}{k!}\right)\frac{\dd t}{t^{1+\nu}},
+\]
+by integration by parts. For smooth inputs this formula applies in $L^2$. The remainder there is $O(t^{\ell+1})$ at zero by the Taylor
+bound and $O(1+t^\ell)$ at infinity. Pairing against a smooth test with disjoint support eliminates all differential terms. The resulting
+kernel is \eqref{eq:G}, giving \eqref{eq:away}. Indeed $H_t$ is uniformly bounded for $t\ge1$ by spectral Cauchy--Schwarz and for $0<t\le1$
+it is bounded by $C_B t^{-d/2}(1+r/\sqrt t)^{-B}$ for every $B$ by
+\eqref{eq:schwartz}. This also gives continuity off the diagonal.
+
+Finally set $t=r^2 z$ for the small-time part of \eqref{eq:G}. After multiplication by $r^D$, dominated convergence using the
+preceding bound with $B>D$ and the local heat expansion gives
+\[
+ \frac{(4\pi)^{-d/2}}{\Gamma(-\nu)}
+            \int_0^\infty \ee^{-1/(4z)} z^{-1-D/2}\dd z=c_{d,s}.
+\]
+The large-time part disappears, uniformly in the base point.
+\end{proof}
+
+\section{Rows, cells and profiles}
+
+For $q\le\tau$ define
+\[
+ F_h=\begin{cases}
+ h^{D-d/q},&q<\tau,\\
+ (\log(1/h))^{1/q},&q=\tau ,
+ \end{cases}
+ \qquad
+ B=\begin{cases}
+ B_q,& q<\tau,\\
+ |c_{d,s}|\omega^{1/q},&q=\tau .
+ \end{cases}
+\]
+Take $0<h<1/2$ hereafter. All estimates below for kernel rows are uniform in the center.
+
+\begin{lemma}\label{lem:row}
+For $q<\tau$, $a\mapsto G_s(\cdot,a)$ is continuous into $L^q(M)$ and
+\[
+       \|h^{-D}K_h(\cdot,a)-G_s(\cdot,a)\|_{L^q(M)}\to0 .
+\]
+For $q=\tau$ and $0\le\alpha<\beta\le1$,
+\[
+ F_h^{-q}\int_{h^\beta<\dist_g(x,a)<h^\alpha}
+           |K_h(x,a)|^q\dd\muh(x)\longrightarrow B^q(\beta-\alpha).
+\]
+The normalized full integral tends to $B^q$ at equality. In both cases
+\[
+ \limsup_{h\to0}\sup_a F_h^{-1}\|K_h(\cdot,a)\|_{L^q(\muh)}\le B.
+\]
+For fixed $R>0$,
+\begin{equation}\label{eq:replace}
+ F_h^{-1}\left\|\sup_{\rho_h(y,a)\le R}
+              |K_h(\cdot,y)-K_h(\cdot,a)|\right\|_{L^q(\muh)}\to0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Below the threshold both kernels in the first formula are bounded by $C r^{-D}$, whose $q$-power has integral $O(\delta^{d-Dq})$ on
+$r<\delta$. Away from the diagonal use \eqref{eq:away} and continuity. In particular the maximum $B_q$ exists and is strictly positive by
+the nonzero singularity.
+
+At $q=\tau$ we have $Dq=d$. On $Ah<r<\delta$, for $A$ large and $\delta$ small, the integrand $|K_h|^q\dd\muh$ in geodesic polar coordinates is
+\[
+      (|c_{d,s}|^q+o(1))\,\frac{\dd r}{r}\dd\sigma ,
+\]
+where the error is uniformly small as $A\to\infty$ and $\delta\to0$ by Lemma~\ref{lem:k}. With $A,\delta$ fixed the omitted parts contribute
+$O_{A,\delta}(1)$ by \eqref{eq:tail}. Intersecting with the specified annulus and dividing by $\log(1/h)$ proves the formula.
+
+For \eqref{eq:replace} the supremum is bounded by $C_R(1+\rho_h(x,a))^{-D-1}$ by the gradient bound along a minimizing
+geodesic, using the size bound near $a$. Its $q$-integral is
+\[
+ O_R\left(1+\int_1^{C/h} t^{d-1-q(D+1)}\dd t\right)=o(F_h^q).
+\]
+Here $C$ may exceed the component diameters and the integral bound follows by dyadic summation. This works even when $q(D+1)\le d$.
+\end{proof}
+
+Write $u_h=h^{d/p}f_L$, $v_h=h^{s+d/p}A^{s/2}f_L$. Thus
+\[
+ \|u_h\|_{L^p(\muh)}=1,\quad
+ v_h(x)=\int K_h(x,y)u_h(y)\dd\muh(y),\quad
+ \|v_h\|_{L^q(\muh)}=h^{s+d/p-d/q}\|A^{s/2}f_L\|_q .
+\]
+We record precisely the uniform estimates for this pair. The same local estimates hold in Euclidean space for a unit input
+$u\in\B_p$ and output $T_s u$, with unscaled distance and measure.
+
+First, the inputs have uniformly bounded heights and scaled Lipschitz constants by smooth reproduction with $\chi$, as in \cite[Lemma~3]{Comp}.
+Indeed for $p<1$ use $\|u_h\|_\infty\le C\|u_h\|_\infty^{1-p}$ from
+\eqref{eq:schwartz}, and for $p\ge1$ use H\"older. Derivatives of the kernel are integrable after scaling. The outputs likewise have bounded
+heights and scaled Lipschitz constants by \eqref{eq:tail} since $D>d$.
+
+For $p<1$, partition into measurable cells $E_i$ about the points $y_i$ of a maximal separated net at fixed scaled distance $r_0/2$.
+Assign each point to a nearest center, breaking ties in a fixed order. For $a_i=\sup_{E_i}|u_h|$ we have
+\begin{equation}\label{eq:cells}
+                         \sum_i a_i^p\le C .
+\end{equation}
+Indeed for $b'>d/p$,
+\[
+ \sup_y\frac{|u_h(y)|^p}{(1+\rho_h(x,y))^{b'p}}\le
+ C\int\frac{|u_h(z)|^p}{(1+\rho_h(x,z))^{b'p}}\dd\muh(z).
+\]
+To see this, write $U$ for the $p$th root of the left side and reproduce at $y$ using $\chi$. Bound $|u_h(z)|^{1-p}$ by
+$U^{1-p}(1+\rho_h(x,z))^{b'(1-p)}$. Divide by $(1+\rho_h(x,y))^{b'}$ and use the triangle inequality with
+\eqref{eq:schwartz} to absorb $(1+\rho_h(y,z))^{b'}$. Take the supremum and cancel $U^{1-p}$ if nonzero. Summing at the net points
+proves \eqref{eq:cells}, since disjoint small balls and the volume bounds give uniform summability of the weights.
+
+For $p<z\le1$ and measurable $E$, put $\eta=\sup_E |u_h|$ with value zero on the empty set.
+Cellwise integration using \eqref{eq:tail} and subadditivity gives
+\begin{equation}\label{eq:low}
+ \int\left|\int_E K_h(x,y)u_h(y)\dd\muh(y)\right|^z\dd\muh(x)
+ \le C\eta^{z-p}
+       \left(1+\int_1^{C/h} t^{d-1-Dz}\dd t\right).
+\end{equation}
+Indeed each cell contributes at most a constant times $\min(a_i,\eta)^z(1+\rho_h(x,y_i))^{-Dz}$ to the integrand. The
+parenthesis is $O(F_h^q)$ when $z=q\le\tau$, and bounded when $z>\tau$. In Euclidean space the same argument works for $z>\tau$,
+integrating to infinity.
+
+For $q>\tau$ this gives a uniform output bound at an exponent $z<q$. When $p<1$ take $\max(p,\tau)<z<\min(q,1)$, and when $p\ge1$ take
+$z=p$ by the two integral bounds on \eqref{eq:tail} and Jensen. In particular $\LL_{p,q,s}$ is finite. For $p<\tau$,
+$\int|u|\le\|u\|_\infty^{1-p}$ for a normalized Euclidean input. Smooth interior frequency tests make both variational constants
+positive, using a transform nonzero at the origin for $J_p$.
+
+Finally, for arbitrary moving centers and frames, every sequence admits a subsequence with the local uniform limits
+\begin{equation}\label{eq:pair}
+                  u_h\to u\in\B_p,\qquad v_h\to T_s u
+\end{equation}
+in scaled normal coordinates. Indeed use compactness on fixed balls, then integrate there to see $\|u\|_p\le1$. Pass each smooth reproduction
+identity for the input to the limit by \eqref{eq:schwartz} and
+\eqref{eq:scal}. The same limit is reproduced by every smooth outer cutoff, so its Fourier support lies in the closed unit ball. For the
+output pass to the limit by Lemma~\ref{lem:k}, since the integral of $(1+\rho_h)^{-D}$ outside growing scaled balls tends uniformly to zero.
+
+\section{Lower bounds and upper bounds}
+
+\subsection*{Interior tests}
+For both variational constants we may restrict the lower-bound tests to Schwartz functions $g$ with transform supported inside the unit ball.
+Indeed, for $u\in\B_p$, multiply $u((1-2\delta)X)$ by $\psi(\delta X)$ with $\psi$ a real Schwartz function of unit bandwidth and $\psi(0)=1$.
+Smooth reproduction gives bounded derivatives of $u$, so the product is Schwartz and has bandwidth at most $1-\delta$. The input norm
+converges by changing variables and using dominated convergence, as does the integral for $p<\tau$. The outputs converge pointwise by
+$k_s\in L^1$ and bounded convergence. Fatou, or testing at each point for the supremum, suffices.
+
+Take such a test $g$ normalized in $L^p$. Fix a center $a$ and transplant $g$ into its radius-$r_0$ chart by setting
+$G_h(\exp_a(hX))=g(X)\zeta(hX)$ there, zero elsewhere, for a smooth cutoff $\zeta$ supported in $B(0,r_0)$ and equal to one near zero.
+Apply $\eta(h^2 A)$ with $\eta$ real and smooth, supported in $[0,1)$ and equal to one near the squared frequencies of $g$. The result lies
+in $E_{1/h}$. By \eqref{eq:schwartz} and \eqref{eq:scal} it converges to $g$ in the scaled chart and is bounded by $C_j(1+\rho_h(\cdot,a))^{-j}$
+for every $j$, since $G_h$ has this bound and the kernel absorbs any fixed polynomial weight. Its $L^p(\muh)$ norm tends to one. Normalize
+to obtain $u_h$ and take $f_L=h^{-d/p}u_h$.
+
+For $q>\tau$ the local output limit and Fatou give the lower bound. For $q\le\tau$ we claim
+\begin{equation}\label{eq:point}
+       F_h^{-1}\left\|v_h-\left(\int g\right)
+                       K_h(\cdot,a)\right\|_{L^q(\muh)}\to0 .
+\end{equation}
+On a ball of scaled radius $R$, replace the kernel inside the integral by its row at $a$. The error divided by $F_h$ goes to zero by
+\eqref{eq:replace} and the bounded absolute input integral. The coefficient tends to $\int_{|X|<R}g$. The outside portion is negligible
+as $R$ grows, by \eqref{eq:low} and rapid decay. Use the bounded normalized row norms and subadditivity of $q$th powers to obtain
+\eqref{eq:point}. Taking $a$ maximizing the row norm of $G_s$ below threshold, or any $a$ at equality, proves the lower bounds since
+\[
+              \frac{F_h}{h^{s+d/p-d/q}}=
+     \begin{cases}
+       L^b,&q<\tau,\\
+       L^b(\log L)^{1/q},&q=\tau .
+     \end{cases}
+\]
+
+\subsection*{Peak selection}
+For the upper bounds take any sequence of normalized inputs along which the scaled output norms, divided additionally by $F_h$ for
+$q\le\tau$, have a positive limit $A_*$. Such norms are bounded by
+\eqref{eq:low} for $q\le\tau$, and by the uniform height and smaller exponent bounds for $q>\tau$.
+
+Choose the maximum $a_h$ specified in Theorem~\ref{thm:shape}. For $q\le\tau$, \eqref{eq:low} with $E=M$ shows that the maximum
+input height is bounded below away from zero. For $\tau<q<\infty$, use $\int |v_h|^q\dd\muh\le C\|v_h\|_\infty^{q-z}$ to get the
+corresponding output bound, immediate also at infinity. Take the first limit \eqref{eq:pair} at this maximum, writing $u^1$ for the
+limit input and $m_1=\|u^1\|_p^p>0$. We may assume $a_h\to a$. If $q=\infty$ we have $A_* = |T_s u^1(0)|\le\LL_{p,q,s}m_1^{1/p}$.
+
+Otherwise fix $\epsilon>0$ smaller than the limiting peak height. Select a maximal separated net in the set where the chosen absolute
+input or output is at least $\epsilon$, starting at $a_h$. Use a fixed small scaled separation depending on $\epsilon$. Its size is
+bounded since the chosen functions are uniformly Lipschitz in scaled distance and bounded in $L^p(\muh)$ for the input or $L^z(\muh)$ for
+the output. Indeed disjoint balls of half the separation have a uniform positive lower volume bound and height at least $\epsilon/2$.
+On a subsequence fix the number of centers and make every pairwise scaled distance converge in $[0,\infty]$. Partition by the equivalence
+relation of bounded separation, keeping one point in each class and $a_h$ in its own class. With $a_h^i$ these representatives, the balls
+$B(a_h^i,hR)$ cover the high set for each fixed sufficiently large $R$ and are eventually disjoint. Pass to simultaneous limits
+$u^1,\ldots,u^k$ at the representatives, retaining the initial limit. By integration on these balls followed by $R\to\infty$,
+\[
+                   \sum_i m_i\le1,\qquad m_i=\|u^i\|_p^p .
+\]
+
+If $q>\tau$, output mass outside the covering balls is bounded by $C\epsilon^{q-z}$. Therefore
+\begin{equation}\label{eq:splitone}
+ A_*^q\le\|T_s u^1\|_q^q+\LL_{p,q,s}^q(1-m_1)^{q/p}.
+\end{equation}
+Indeed each additional profile contributes at most $\LL_{p,q,s}^q m_i^{q/p}$. Use $q/p>1$ and then let $\epsilon\to0$ with $u^1,A_*$ fixed.
+
+For $q\le\tau$, split the \emph{input} over the covering balls and their complement. The complement contributes at most $C\epsilon^{q-p}$
+to the normalized output $q$th power by \eqref{eq:low}. For fixed $R$ replace the kernel on each ball by its representative row, with
+normalized error tending to zero as in \eqref{eq:point}. The coefficient of that row tends to $\int_{|X|<R}u^i(X)\dd X$.
+First apply subadditivity to these row contributions and take $h\to0$. Then let $R\to\infty$ for this fixed finite family. The limiting first
+row norm, after normalization, is
+\[
+ B(a)=\begin{cases}
+         \|G_s(\cdot,a)\|_q,&q<\tau,\\
+         B,&q=\tau .
+       \end{cases}
+\]
+The other normalized row norms have limsup at most $B$. Thus
+\[
+ A_*^q\le B(a)^q\left|\int u^1\right|^q+
+       B^q\sum_{i=2}^k\left|\int u^i\right|^q+C\epsilon^{q-p}.
+\]
+This retains all cancellation within each limiting profile. Since $|\int u^i|\le J_p m_i^{1/p}$, we obtain
+\begin{equation}\label{eq:splittwo}
+ A_*^q\le B(a)^q\left|\int u^1\right|^q+
+                         B^q J_p^q(1-m_1)^{q/p}
+\end{equation}
+by letting $\epsilon\to0$. The extra profiles may depend on $\epsilon$.
+
+Equations \eqref{eq:splitone} and \eqref{eq:splittwo} yield the claimed upper bounds by $m_1^{q/p}+(1-m_1)^{q/p}\le1$. For finite $q$, equality
+in the final bound forces $m_1=1$ since $m_1>0$ and $q>p$. This also holds for $q=\infty$ by the direct estimate. Applying these results
+to finite-dimensional maximizers proves \eqref{eq:rate} and attainment of the corresponding Euclidean constants. Equality in the small-$q$
+bound requires $B(a)=B$ and $|\int u^1|=J_p$.
+
+\section{Where the mass goes}
+For near-extremizers, the upper bound is attained in the limit along every subsequence. The unit mass of the first profile gives
+\eqref{eq:in}. Otherwise choose a subsequence losing a fixed amount outside increasing scaled radii. Integration on every fixed ball would
+give the new first profile strictly less than unit mass. The same argument proves output tightness for $\tau<q<\infty$. For $q=\infty$,
+a point at diverging scaled distance with positive limiting output height would yield a nonzero local output in \eqref{eq:pair} despite
+zero input there by \eqref{eq:in}.
+
+For $q\le\tau$, \eqref{eq:in} and the uniform scaled Lipschitz bound make the input uniformly small outside growing scaled balls. A fixed
+positive height would otherwise force positive mass on a small ball. Hence \eqref{eq:point} holds with $g$ replaced by $u^1$ and $a$
+by $a_h$, on the extracted subsequence. For $q<\tau$, after multiplying by $h^{-D}$ in ordinary volume this gives the asserted global convergence
+by Lemma~\ref{lem:row} and $h^{-D}v_h=h^b A^{s/2}f_L$. At equality the same lemma, applied on the specified annuli, proves
+\eqref{eq:log} using $\big||z|^q-|w|^q\big|\le|z-w|^q$. Its right side is independent of the subsequence, so the full sequence has that limit.
+
+The proof works over either field. To compare fields for an operator $T$ in a numerator, average $f_\theta=\operatorname{Re}(\ee^{i\theta}f)$
+over uniform phase. For $q<\infty$, with real norm bound $C$ and $c_q=\mathbb E|\cos\theta|^q$, one has
+\[
+ c_q\|Tf\|_q^q=\mathbb E\|Tf_\theta\|_q^q
+ \le C^q\mathbb E\|f_\theta\|_p^q
+ \le C^q c_q\|f\|_p^q.
+\]
+The last step applies convexity of $t^{q/p}$ to the average of $|\cos(\theta+\arg f)|^p$ in probability measure
+$|f|^p\dd\mu/\|f\|_p^p$, with the relevant underlying measure $\mu$. At the supremum choose a phase for each point, and for $J_p$
+choose a phase for the scalar integral. This completes the proofs.
+
+\begin{thebibliography}{9}
+
+\bibitem{CFS} M. Caselli, E. Florit-Simon and J. Serra,
+\href{https://doi.org/10.1007/s00208-024-02894-w}
+{Fractional Sobolev spaces on Riemannian manifolds},
+\emph{Math. Ann.} \textbf{390} (2024), 6249--6314.
+
+\bibitem{DT} F. Dai and S. Tikhonov,
+\href{https://arxiv.org/abs/1307.0207v1}{Weighted fractional Bernstein's
+inequalities and their applications}, arXiv:1307.0207v1 (2013).
+
+\bibitem{GM} D. Geller and A. Mayeli, Continuous wavelets on compact
+manifolds, \href{https://arxiv.org/abs/0811.4440v1}{arXiv:0811.4440v1} (2008).
+
+\bibitem{Gorb} D. V. Gorbachev, Sharp Bernstein--Nikolskii inequalities
+for polynomials and entire functions of exponential type,
+\href{https://arxiv.org/abs/2609.32072v1}{arXiv:2609.32072v1} (2026).
+
+\bibitem{Lu} M. Ludewig, Strong short time asymptotics and convolution
+approximation of the heat kernel,
+\href{https://arxiv.org/abs/1607.05152v3}{arXiv:1607.05152v3} (2018).
+
+\bibitem{Comp} V. Zhu, Sharp Bernstein--Nikolskii asymptotics and
+concentration on closed Riemannian manifolds, companion preprint (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,322 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sphere}{\mathbb S^d}
+\newcommand{\E}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\title[Nikolskii constants on the sphere]{Sharp finite-exponent Nikolskii asymptotics
+and concentration on the sphere}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex identified the problem,
+developed and checked the proofs and prepared this manuscript.}
+\date{29 December 2026}
+\begin{abstract}
+For $0<p<q<\infty$ the sharp $L^p$ to $L^q$ ratio for real spherical
+polynomials of degree at most $n$ on the $d$-sphere is asymptotic to
+$n^{d(1/p-1/q)}$ times the corresponding constant for entire functions
+of spherical exponential type one. This supplies the upper bound matching
+the lower limit of Dai, Gorbachev and Tikhonov. Every asymptotically
+extremizing sequence concentrates about any point of maximum modulus
+on the scale $1/n$. In normal coordinates one obtains a Euclidean
+extremizer with both masses preserved. A complex great circle gives the
+exact exponential type of a local limit. Keeping one maximum fixed before
+separating the remaining peaks gives a strict bound for split mass.
+\end{abstract}
+\maketitle
+
+\section{The two constants}
+
+Let $d\ge2$, $0<p<q<\infty$ and $n\ge1$. Use surface area $\sigma$ on the unit sphere
+$\sphere\subset\R^{d+1}$ and Lebesgue measure on $\R^d$. For $s>0$ write
+$\|f\|_s=(\int |f|^s)^{1/s}$, including $s<1$. Let $\Pi_n$ be the real
+polynomials of total degree at most $n$ restricted to $\sphere$. Write $\E_p$
+for the entire functions on $\C^d$ which are real on $\R^d$, belong there
+to $L^p$ and satisfy, for each $\epsilon>0$,
+\[
+   |f(z)|\le A_\epsilon \exp((1+\epsilon)|\im z|),\qquad z\in\C^d.
+\]
+The constants are
+\[
+ C_n=\sup_{0\ne P\in\Pi_n}\frac{\|P\|_q}{\|P\|_p},\qquad
+ L=\sup_{0\ne f\in\E_p}\frac{\|f\|_q}{\|f\|_p},\qquad
+ \gamma=d(1/p-1/q).
+\]
+
+Dai, Gorbachev and Tikhonov \cite[Theorem 1.1]{DGT} proved
+$\liminf n^{-\gamma} C_n\ge L$, and equality as a limit for the
+corresponding problem with $q=\infty$. A sharp bound on the height
+of a polynomial leaves open the contribution of peaks far apart when
+$q$ is finite. The sphere also lacks the translation of a period available
+in the trigonometric problem. See \cite[pp.~15--16]{G} for the distinction
+and \cite{Circle} for a recent argument on the circle.
+
+\begin{theorem}\label{th:sphere}
+With the above conventions,
+\begin{equation}\label{eq:asym}
+               \lim_{n\to\infty} n^{-\gamma} C_n=L\in(0,\infty).
+\end{equation}
+Suppose $P_n\in\Pi_n$, $\|P_n\|_p=1$ and $\|P_n\|_q/C_n\to1$.
+Choose any maximum point $a_n$ of $|P_n|$. Write $\rho$ for spherical
+distance, $G_n=n^{-d/p}P_n$ and $\mu_n=n^d\sigma$. Then
+\begin{equation}\label{eq:tight}
+ \lim_{R\to\infty}\limsup_{n\to\infty}
+ \int_{n\rho(x,a_n)>R} (|G_n|^p+|G_n|^q)\dd\mu_n=0 .
+\end{equation}
+For any linear isometries $U_n:\R^d\to T_{a_n}\sphere$, put
+\[
+ F_n(x)=G_n\big(\exp_{a_n}(U_n x/n)\big).
+\]
+Every subsequence admits a further subsequence on which $F_n$,
+extended holomorphically, converges locally uniformly on $\C^d$ to
+$f\in\E_p$ with $\|f\|_p=1$ and $\|f\|_q=L$. On the same subsequence
+$F_n\mathbf1_{\{|x|<\pi n/2\}}$ converges to $f$ in both $L^p(\R^d)$
+and $L^q(\R^d)$.
+\end{theorem}
+
+The order of the limits in \eqref{eq:tight} allows the limiting
+profile to have unbounded support. The cutoff in the last assertion
+keeps a hemisphere, where the volume density is bounded below.
+
+\section{Local limits}
+
+Write $B_n(a,R)=\{x:n\rho(x,a)<R\}$. For every fixed $R>0$,
+the change of variables in the theorem, for $\pi n>R$, gives
+\begin{equation}\label{eq:jac}
+  \dd\mu_n=J_n(x)\dd x,\qquad
+  J_n(x)=\sinc(|x|/n)^{d-1},\qquad \sinc(t)=\frac{\sin t}{t},
+\end{equation}
+on $|x|<R$, with $\sinc(0)=1$. This follows from geodesic polar
+coordinates. In particular $J_n\to1$ locally uniformly.
+
+Marzo and Pridhnani \cite[Propositions 3.1 and 3.3]{MP} show that
+the rescaled exponential pullbacks have spectrum in the unit ball and
+use compactness at a maximum in a sampling problem. We give a short
+great-circle proof of the local limit property used here.
+
+\begin{lemma}\label{lem:charts}
+For $P_n\in\Pi_n$ with $\|P_n\|_p=1$ there are uniform bounds on $\|G_n\|_\infty$
+and on the Lipschitz constant of $G_n$ for $n\rho$. With arbitrary
+centers and frames the $F_n$ form a normal family on $\C^d$. Each
+limit belongs to $\E_p$, and for $s>0$ and fixed $R>0$ one has
+along a convergent subsequence
+\begin{equation}\label{eq:local}
+ \int_{B_n(a_n,R)} |G_n|^s\dd\mu_n
+ \longrightarrow \int_{|x|<R}|f(x)|^s\dd x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For orthonormal real vectors $u,v$, restrict $G_n$ to the circle
+$u\cos w+v\sin w$. The resulting trigonometric polynomial has degree
+at most $n$, so its modulus for complex $w$ is bounded by
+$M_n\exp(n|\im w|)$, where $M_n=\|G_n\|_\infty$. Indeed, in the upper
+half-plane multiply by $\exp(inw)$ and use the maximum principle in
+the disk with variable $\exp(iw)$. Reverse the signs in the lower
+half-plane. Cauchy's estimate at radius $1/n$ bounds the derivative
+on the real line by $\ee n M_n$. Thus $|G_n|\ge M_n/2$ in a ball
+$B_n(a,1/(2\ee))$ at a maximum. Its $\mu_n$-measure is bounded below by
+\eqref{eq:jac}, and $\int |G_n|^p\dd\mu_n=1$. This proves both bounds.
+
+Use the bilinear dot product and set $r^2=z\cdot z$. The complex chart
+\[
+ w_n(z)=a_n\cos(r/n)+n^{-1}U_n z\,\sinc(r/n)
+\]
+is entire by the even power series, with $U_n$ extended complex linearly.
+It satisfies $w_n\cdot w_n=1$. Thus its real and imaginary parts are
+orthogonal and their squared lengths differ by one. Consequently
+\[
+ w_n=u\cosh t+i v\sinh t,\qquad
+ t=\operatorname{arsinh}|\im w_n|,
+\]
+for some orthonormal $u,v$ depending on $n,z$. The circle bound at $it$
+applies to any polynomial representative. The holomorphic pullbacks
+agree on real points and hence everywhere. On every fixed compact set,
+\[
+ n\im w_n(z)=U_n\im z+O(n^{-1}),\qquad
+ n\operatorname{arsinh}|\im w_n(z)|=|\im z|+o(1).
+\]
+Montel's theorem now gives the required compactness and every limit
+satisfies $|f(z)|\le(\sup_n M_n)\exp(|\im z|)$. Formula \eqref{eq:local}
+follows by uniform convergence and \eqref{eq:jac}. Taking $s=p$ and then
+$R\to\infty$ gives $\|f\|_p^p\le1$.
+\end{proof}
+
+\section{Mass seen by a single peak}
+
+For $\|P_n\|_p=1$ set
+\[
+       A_n=\int |G_n|^q\dd\mu_n
+           = n^{-q\gamma}\|P_n\|_q^q\le M_n^{q-p}.
+\]
+In particular $n^{-\gamma}C_n$ is bounded, so the known lower limit
+implies $L<\infty$. For positivity one can take the inverse Fourier
+transform of any nonzero real even smooth function supported inside the
+unit ball. We give a direct proof of the lower limit in the last section.
+
+\begin{lemma}\label{lem:split}
+Suppose along some subsequence $A_n\to A>0$ and $F_n\to f$ locally
+uniformly at chosen maxima, with the notation of Theorem~\ref{th:sphere}.
+If $a=\int_{\R^d}|f|^p$ and $b=q/p$, then $0<a\le1$ and
+\begin{equation}\label{eq:strict}
+ A\le \int_{\R^d}|f|^q+ L^q(1-a)^b
+ \le L^q\big(a^b+(1-a)^b\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $|F_n(0)|=M_n\ge A_n^{1/(q-p)}$, $f$ is nonzero. Keep this
+subsequence and these frames fixed. Choose $0<\epsilon<|f(0)|$.
+For large $n$ take a maximal $1$-separated set in the distance $n\rho$
+in $\{|G_n|\ge\epsilon\}$, starting with $a_n$. Denote its points by
+$a_{n,1}=a_n,\ldots,a_{n,k_n}$. If $D\ge1$ is a common scaled Lipschitz
+bound, the balls of scaled radius $\min(1/3,\epsilon/(2D))$ at these
+points are disjoint and $|G_n|\ge\epsilon/2$ there. By \eqref{eq:jac}
+each ball accounts for a fixed positive amount of $p$-mass depending
+on $\epsilon$. Thus the selection terminates after a bounded number of
+steps and the balls of scaled radius $1$ cover the indicated set.
+
+Pass to a further subsequence with constant cardinality and with every
+pairwise scaled distance convergent in $[0,\infty]$. Finiteness of the
+limit is an equivalence relation by the triangle inequality. Keep one
+representative of each class, retaining $a_n$ in its class. Their mutual
+scaled distances tend to infinity, and balls about them of some fixed
+scaled radius $R_\epsilon$ cover $\{|G_n|\ge\epsilon\}$ for all large
+$n$. Indeed each discarded point is within bounded scaled distance of
+its representative, and there are finitely many points.
+
+Extract local limits $f_j$ at the representatives by
+Lemma~\ref{lem:charts}, with $f_1=f$. For each fixed $R>R_\epsilon$
+the corresponding $R$-balls are eventually disjoint. The $q$-mass outside
+them is at most $\epsilon^{q-p}\int|G_n|^p\dd\mu_n=\epsilon^{q-p}$.
+Taking $n\to\infty$ by \eqref{eq:local} and then $R\to\infty$ gives
+\[
+ \sum_j a_j\le1,\qquad
+ A\le\sum_j\|f_j\|_q^q+\epsilon^{q-p},\qquad a_j=\|f_j\|_p^p.
+\]
+For $j\ge2$ the sum of the contributions is at most
+$L^q\sum_{j\ge2}a_j^b\le L^q(1-a)^b$ since $b>1$. Both $A$ and the
+first profile were fixed before the choice of $\epsilon$. Thus the
+resulting bound holds for every sufficiently small $\epsilon$, regardless
+of the subsequent extractions. Sending $\epsilon$ to zero proves
+\eqref{eq:strict}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sphere}]
+For the upper limit choose maximizers for $C_n$ along a subsequence
+realizing the limsup. They exist by finite dimensionality and continuity
+also for $p<1$. Normalize in $L^p$ and extract a limit at a maximum.
+Since the lower limit is positive, Lemma~\ref{lem:split} applies and
+gives $A\le L^q$. This proves \eqref{eq:asym}.
+
+For the sequence in the theorem $A_n\to L^q$. On every extracted
+subsequence of Lemma~\ref{lem:charts} at the chosen maxima,
+\eqref{eq:strict} forces $a=1$ since $a>0$ and $b>1$.
+Its first inequality gives $\|f\|_q^q=L^q$. Consequently both tails
+in \eqref{eq:tight} vanish in the stated order along this subsequence
+by \eqref{eq:local}. If \eqref{eq:tight} failed for the original sequence,
+there would be increasing $n_j$ and $R_j\to\infty$ with the tail bounded
+below by a positive constant. Extracting once more and comparing with
+each fixed radius gives a contradiction.
+
+On $|x|<\pi n/2$ we have $J_n\ge(2/\pi)^{d-1}$. Hence the tails of
+the truncated $F_n$ with Lebesgue measure are controlled by
+\eqref{eq:tight}. Local uniform convergence and integrability of $|f|^s$
+give the last assertion for $s=p,q$, using
+$|u-v|^s\le\max(1,2^{s-1})(|u|^s+|v|^s)$.
+\end{proof}
+
+\section{A direct proof of the known lower bound}
+
+For completeness we verify the lower estimate of
+\cite[Theorem 1.1(ii)]{DGT} by integrating powers of complex linear
+forms. This also checks the surface normalization.
+
+It suffices to approximate
+\begin{equation}\label{eq:wave}
+ g(x)=\int_{\R^d} h(\xi)\ee^{i x\cdot\xi}\dd\xi,
+ \qquad h\in C^\infty_c(\{|\xi|<1\}),\quad
+ h(-\xi)=\overline{h(\xi)}.
+\end{equation}
+Indeed, let $0\ne f\in\E_p$. Its Fourier transform in the convention
+$\widehat f(\xi)=\int f(x)\ee^{-i x\cdot\xi}\dd x$, interpreted
+distributionally, has support in the closed unit ball by the
+Paley--Wiener theorem \cite[p.~164]{DGT}. Take a real Schwartz function
+$\phi$ with $\phi(0)=1$ and Fourier support in the ball of radius $1/2$.
+For $0<t<1$ the function $g_t(x)=f(tx)\phi((1-t)x)$ has Fourier
+support in the ball of radius $(1+t)/2$. It is Schwartz since $f$ and
+all its derivatives are bounded on $\R^d$ by Cauchy's estimates.
+Thus it has the form \eqref{eq:wave}. For $s=p,q$, changing variables
+to $y=tx$ and using dominated convergence gives
+$\|g_t\|_s\to\|f\|_s$ as $t\uparrow1$. Here $f\in L^q$ follows from
+boundedness and $f\in L^p$.
+
+For $g$ as in \eqref{eq:wave} take $m=\lfloor\sqrt n\rfloor$,
+$k=n-m$. In coordinates $(u,v)\in\R^d\times\R$ use the polynomial
+\[
+ Q_n(u,v)=\left(\frac{1+v}{2}\right)^m
+     \int h(\xi)\big(v+i\xi\cdot u\big)^k\dd\xi .
+\]
+It is real by the symmetry in \eqref{eq:wave} and has degree at most
+$n$. In the chart of the north pole,
+$u=(x/n)\sinc(|x|/n)$ and $v=\cos(|x|/n)$. For fixed $x$ the linear
+form is $1+i\xi\cdot x/n+O_x(n^{-2})$ uniformly on the support of $h$,
+and the prefactor tends to one. This gives pointwise convergence to
+$g(x)$.
+
+On the whole sphere $|v+i\xi\cdot u|\le1$. For $u\ne0$ and any
+positive integer $j$, integration by parts in the direction $u/|u|$
+bounds the integral in $Q_n$ by
+\[
+ \frac{\|\partial_{u/|u|}^j h\|_1}
+ {|u|^j(k+1)\cdots(k+j)} .
+\]
+Indeed differentiating the power $k+j$ gives the integrand power $k$.
+Together with the bound $\|h\|_1$, this gives
+$|Q_n|\le C_j(1+|x|)^{-j}$ in the northern hemisphere since there
+$|u|\ge2|x|/(\pi n)$. On the southern hemisphere
+$|Q_n|\le2^{-m}\|h\|_1$. Thus for $s=p,q$ and $jp>d$,
+\[
+ n^d\|Q_n\|_s^s\longrightarrow\|g\|_s^s
+\]
+by \eqref{eq:jac} and dominated convergence on the northern hemisphere,
+with the other contribution $O(n^d2^{-ms})$. Taking ratios and using
+the approximation above gives $\liminf n^{-\gamma}C_n\ge L$.
+
+\begin{thebibliography}{9}
+
+\bibitem{DGT} F. Dai, D. Gorbachev and S. Tikhonov,
+\href{https://doi.org/10.1007/s11854-020-0084-9}{Nikolskii constants for polynomials on the unit sphere},
+\emph{J. Anal. Math.} \textbf{140} (2020), 161--185.
+
+\bibitem{G} D. V. Gorbachev,
+Sharp Bernstein--Nikolskii inequalities for polynomials and entire functions
+of exponential type, \href{https://arxiv.org/abs/2609.32072v1}{arXiv:2609.32072v1} (2026).
+
+\bibitem{MP} J. Marzo and B. Pridhnani,
+Sufficient conditions for sampling and interpolation on the sphere,
+\href{https://arxiv.org/abs/1302.6730v1}{arXiv:1302.6730v1} (2013).
+
+\bibitem{Circle} DannyExperiments,
+\href{https://github.com/DannyExperiments/finite-q-nikolskii-constants/blob/main/proof/PROOF.md}
+{Finite-$q$ Levin--Lubinsky asymptotics}, online manuscript, accessed 29 December 2026.
+
+\end{thebibliography}
+\end{document}

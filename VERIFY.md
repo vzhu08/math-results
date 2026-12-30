@@ -661,3 +661,19 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## Mixed volume concentration in three dimensions
 
 The [line paper](results/mixed-volume-concentration/mixed.pdf) and [plane paper](results/mixed-volume-concentration/planes.pdf) give separate reviewed written proofs. Both apply to the same fully symmetrized measure. The plane bound assumes two homothetic projections onto the fixed plane.
+
+## Arbitrarily slow confinement for mixing self-similar processes
+
+[Paper](results/slow-confinement/confinement.pdf). Reviewed written proof of the exact indexed claim.
+
+## Sharp finite-exponent Nikolskii asymptotics on the sphere
+
+[Paper](results/sphere-nikolskii/sphere.pdf). Reviewed written proof of the exact indexed claim.
+
+## Sharp spectral Nikolskii asymptotics for integer Laplace powers
+
+[Paper](results/spectral-nikolskii/spectral.pdf). Reviewed written proof of the exact indexed claim.
+
+## Three sharp regimes for fractional spectral inequalities
+
+[Paper](results/fractional-nikolskii/fractional.pdf). Reviewed written proof of the exact indexed claim.
