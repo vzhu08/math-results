@@ -1,0 +1,279 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eq}{\mathcal E}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Plane concentration for mixed volumes]{Plane concentration for mixed volume measures\\
+with two homothetic projections}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex (GPT-6.3 Astra)
+developed the argument and wrote the paper. A separate session independently
+obtained a polyhedral case, and another reviewed the proof.}
+\date{December 29, 2026}
+\begin{abstract}
+For three origin-symmetric convex bodies in three dimensions, suppose two
+of their orthogonal projections onto a fixed plane are homothetic.
+We prove that this plane carries at most two thirds of the mixed volume
+measure. Equality forces the rest of the measure onto a complementary
+line. The proof combines the Alexandrov--Fenchel inequality with a
+comparison of mixed area measures on the equator. In the equality case
+the top faces of two sheared bodies jointly contain the exposed points
+of their common projection.
+\end{abstract}
+\maketitle
+
+\section{The plane condition}
+Write $V$ for mixed volume in $\R^3$, $A$ for mixed area in $\R^2$,
+and $S(K,J,\cdot)$ for mixed surface area measure, with
+\[
+ \int h_K\dd S(J,L)=3V(K,J,L),\quad V(K,K,K)=\vol_3(K),
+ \quad A(P,P)=\vol_2(P).
+\]
+Here $h_K$ denotes the support function. We use the mixed volume
+measure of Sun and Xiong \cite[Definition 1.1]{SX},
+\[
+ \dd M=\tfrac19\sum_{i=1}^3 h_{K_i}\dd S(K_j,K_k),
+ \qquad \{j,k\}=\{1,2,3\}\setminus\{i\}.
+\]
+It has total mass $V(K_1,K_2,K_3)$. The problem following (1.7)
+of \cite{SX} asks whether this measure satisfies the subspace
+concentration condition. In three dimensions, results of Sun
+and Xiong \cite{SX,SX2} cover triples of zonoids and triples
+with two zonotopes under appropriate centering assumptions.
+
+\begin{theorem}\label{main}
+Let $K_1,K_2,K_3$ be origin-symmetric compact convex bodies with
+interior in $\R^3$. Suppose that the orthogonal projections of
+$K_1,K_2$ onto a plane $E$ through the origin are homothetic.
+Then
+\[
+ M(E\cap\sph^2)\le \tfrac23 V(K_1,K_2,K_3).
+\]
+At equality there exists a line $L$ complementary to $E$ such
+that $M$ is carried by $(E\cup L)\cap\sph^2$.
+\end{theorem}
+
+Two copies of any origin-symmetric body meet the projection
+hypothesis for every plane. The bodies need not be zonoids.
+Three identical cubes and a coordinate plane show sharpness.
+We leave open the plane condition without the projection hypothesis
+for general symmetric triples.
+
+Take $E$ horizontal, $\eq=E\cap\sph^2$ and $e$ the upper pole.
+By symmetry and separate homogeneity we may scale $K_1,K_2$ to
+have identical projections $P$. Denote the projection of $K_3$
+by $Q$. Set $S_{jk}=S(K_j,K_k,\cdot)$ and
+\[
+ A_i=\int_{\eq}h_{K_i}\dd S_{jk},\qquad
+ B_i=\int_{\sph^2\setminus\eq}h_{K_i}\dd S_{jk}.
+\]
+Since every $A_i+B_i$ equals $3V(K_1,K_2,K_3)$, the desired bound
+is equivalent to $A_3\le B_1+B_2$.
+
+\section{Comparing two integrals}
+We use standard mixed volume identities \cite[Chs.~5 and 7]{Schneider}.
+If $v$ is a unit vector and $\pi_v$ is orthogonal projection onto
+$v^\perp$, then
+\begin{equation}\label{segment}
+ 3V(K,J,[-v,v])=2A(\pi_v K,\pi_v J).
+\end{equation}
+For $K=J$ this follows by integrating the fiber lengths after adding
+$t[-v,v]$. Polarization gives the general case.
+
+\subsection*{A lower bound off the equator}
+\begin{proof}[Proof of the inequality in Theorem~\ref{main}]
+Let $I=[-e,e]$, $q(X,Y)=V(X,Y,K_3)$ and $C=2A(P,Q)>0$.
+We use $D=K_1-K_2$ as a formal difference in multilinear expressions.
+Then $3q(K_i,I)=C$ for $i=1,2$, so $q(D,I)=0$. We claim that
+\[
+ q(D,D)\le 0.
+\]
+Indeed, let $W=I+\varepsilon\mathbb B$ for the unit ball $\mathbb B$
+and $\varepsilon>0$. Apply Alexandrov--Fenchel to $X=W+tK_1$,
+$Y=W+tK_2$ with $t>0$. The constant and linear terms of
+$q(X,Y)^2-q(X,X)q(Y,Y)$ vanish, so the quadratic coefficient satisfies
+\[
+ q(W,D)^2-q(W,W)q(D,D)\ge 0.
+\]
+Here $q(W,D)=O(\varepsilon)$ and
+$q(W,W)=2\varepsilon q(I,\mathbb B)+O(\varepsilon^2)$, with
+$q(I,\mathbb B)>0$ by \eqref{segment}. Dividing by $\varepsilon$
+and letting it decrease to zero proves the claim.
+
+For $p\in E$ write $g_i(p)=h_{K_i}(p,1)$ and let
+$m=\min_{p\in E}(g_1(p)+g_2(p))$. The minimum exists since each
+body contains a ball centered at zero. Central symmetry gives
+$h_{K_i}(w)=|w_z|g_i(w_{xy}/w_z)$ off the equator.
+Because $h_{K_1}-h_{K_2}$ vanishes on $\eq$, the preceding claim gives
+\begin{align}\label{lower}
+ 2(B_1+B_2)
+ &=\int_{\sph^2\setminus\eq}(h_{K_1}+h_{K_2})\dd(S_{13}+S_{23})
+            -3q(D,D)\notag\\
+ &\ge m\int_{\sph^2}|w_z|\dd(S_{13}+S_{23})=2Cm .
+\end{align}
+The last step uses \eqref{segment}.
+
+\subsection*{An upper bound on the equator}
+For compact convex sets $R\subseteq T$ with $h_R=h_T$ on $\eq$,
+\begin{equation}\label{local}
+ S(R,J)|_{\eq}\le S(T,J)|_{\eq}
+\end{equation}
+for every compact convex $J$. In fact,
+$T_\varepsilon=\conv(T\cup(R+\varepsilon\mathbb B))$ has the
+support function of $R+\varepsilon\mathbb B$ near $\eq$. By locality
+of surface area measure and polarization, $S(T_\varepsilon,J)$
+there agrees with $S(R,J)+\varepsilon S(\mathbb B,J)$.
+Weak continuity as $\varepsilon\downarrow0$ gives \eqref{local}
+on closed subsets of $\eq$ by the closed-set inequality for weak
+limits. Regularity gives the measure comparison.
+
+For any $p$ make the shear $(x,z)\mapsto(x,z+p\cdot x)$.
+This leaves the projections unchanged. The inverse transpose
+fixes $\eq$ pointwise, so each equatorial restriction is unchanged.
+Indeed, under a linear isomorphism $G$ mixed area measures transform
+by $w\mapsto G^{-t}w/|G^{-t}w|$ with weight
+$|\det G|\,|G^{-t}w|$, by testing against support functions.
+
+Use the same names for the sheared bodies. For $i=1,2$ let
+$H_i=g_i(p)$, the new upper height of $K_i$, and
+$Z_i=P\times[-H_i,H_i]$. Then $K_i\subseteq Z_i$, and \eqref{local}
+yields
+\begin{equation}\label{upper}
+ S_{12}|_{\eq}\le S(K_1,Z_2)|_{\eq}
+ \le S(Z_1,Z_2)|_{\eq}=(H_1+H_2)S(P),
+\end{equation}
+where $S(P)$ is the planar length measure. The last identity
+follows by polarizing the lateral area formula for cylinders.
+The same bounds hold with $S(Z_1,K_2)$ in the middle.
+Integrating against $h_Q$ gives $A_3\le C(H_1+H_2)$.
+Choosing a minimizing $p$ and using \eqref{lower} proves the inequality.
+\end{proof}
+
+\section{Complementary support at equality}
+\begin{proof}[Proof of the equality assertion]
+Assume $A_3=B_1+B_2$. In the original coordinates every
+$w\in\supp(S_{13}+S_{23})$ off the equator gives a minimizing
+$p=w_{xy}/w_z$ by equality in \eqref{lower} and continuity.
+Such a $w$ exists since $C>0$. Fix any such $p$ and apply
+its shear. Because $h_Q$ is strictly positive on $\eq$,
+all the equatorial comparisons in \eqref{upper} are equalities,
+also with the indices exchanged.
+
+Let $U_i$ be the horizontal projection of the top face of $K_i$
+at height $H_i$ for $i=1,2$. The key point is
+\begin{equation}\label{top}
+ A(U_1,U_2)=\vol_2(P).
+\end{equation}
+We give the details for arbitrary planar $P$ and possibly
+lower-dimensional $U_i$.
+
+\subsection*{Where the top faces touch}
+Put $P_0=P\times\{0\}$. For $i\ne j$ in $\{1,2\}$,
+subtract the contribution of $H_j I$ in $Z_j=P_0+H_j I$
+from the equality between $S(K_i,Z_j)$ and $S(Z_i,Z_j)$ on $\eq$.
+The segment contributions agree by \eqref{segment} since the
+projections are the same. Thus
+\begin{equation}\label{touch}
+ S(K_i,P_0)|_{\eq}=H_i S(P).
+\end{equation}
+Here $S(P_0,P_0)$ is carried by the poles, and $S(I,P_0)$
+is the planar length measure by \eqref{segment}.
+
+For a horizontal unit vector $u$, let $t(u)$ be its quarter turn
+and let $r_i(u)$ be the vertical range of $K_i$ above the exposed
+face $P^u$. This is the maximum height minus the minimum over that
+face. The planar projection formula for the centrally symmetric
+body $P$ gives
+\[
+ h_P(x)=\tfrac14\int_{\eq}|x\cdot t(u)|\dd S(P,u).
+\]
+Indeed the integral is twice the width along $x$ for $|x|=1$.
+Thus in \eqref{touch} we can integrate the contributions of
+the segments $[-t(u),t(u)]$ with weight $\frac14\dd S(P,u)$.
+For any unit vector $t$, by \eqref{segment} the measure
+$S(K_i,[-t,t])$ is the planar length measure of $\pi_t K_i$
+on the great circle in $t^\perp$. For $t=t(u)$ its equatorial
+part consists of the masses $r_i(u)$ at each of $\pm u$,
+by symmetry. These formulas for measures follow first against
+support functions by multilinearity and then by uniqueness.
+Consequently
+\[
+ H_i S(P)(\eq)=\tfrac12\int_{\eq}r_i(u)\dd S(P,u).
+\]
+As $r_i(u)\le 2H_i$, almost every exposed face with respect to
+$S(P)$ meets $U_i$. Continuity gives
+\begin{equation}\label{supp}
+ h_{U_i}=h_P\ \text{on }\supp S(P),\qquad
+ A(U_i,P)=\vol_2(P).
+\end{equation}
+
+\subsection*{Covering the corners}
+Suppose $P^u$ is an edge of length $a>0$. The atom of $S_{12}$
+at $u$ is the mixed area of the two vertical faces over this
+edge, translated into a common plane. This follows by polarizing
+the area of the exposed face of a Minkowski sum. The two faces
+lie in rectangles of width $a$ and heights $2H_i$, and by equality
+in \eqref{upper} their mixed area equals that of the rectangles.
+
+If both faces missed the same top corner, each would lie in
+its rectangle with a small isosceles right triangle cut off
+at that corner. Take equal leg lengths $\delta>0$ for the cuts.
+Each rectangle loses area $\delta^2/2$ and their sum loses
+at least the triangle of leg $2\delta$, by the common diagonal
+support constraint. The mixed area drops by at least $\delta^2/2$,
+contradicting monotonicity. Thus each endpoint of the edge
+belongs to $U_1$ or $U_2$.
+
+It follows that $\max(h_{U_1},h_{U_2})=h_P$ everywhere.
+Indeed \eqref{supp} gives this on $\supp S(P)$. On a component
+arc of its complement the support function $h_P$ is a linear
+form by the distributional identity $S(P)=h_P''+h_P$ in angle
+coordinates. A single vertex $x$ is exposed throughout the arc.
+At an endpoint normal of the arc its exposed face contains $x$.
+If the face is a singleton, both top projections contain $x$
+by \eqref{supp}. Otherwise $x$ is an endpoint of an edge and
+belongs to at least one of them.
+
+On the open set where $h_{U_1}<h_P$, we now have $h_{U_2}=h_P$,
+so $S(U_2)=S(P)$ there by the same distributional identity,
+valid even for segments. This measure vanishes there by
+\eqref{supp}. Hence $A(U_1,U_2)=A(P,U_2)$, proving \eqref{top}.
+
+\subsection*{One line for all three measures}
+The two pole atoms of $S_{12}$ are each $A(U_1,U_2)$.
+By \eqref{top} they exhaust the integral against $|w_z|$ in
+\eqref{segment}. Thus the part of $S_{12}$ off the equator
+has positive mass and lies on the polar line. Undoing the shear
+places it on the line spanned by $(p,1)$.
+This holds for every slope $p$ obtained from the original
+off-equatorial support of $S_{13}+S_{23}$. Since the part
+of $S_{12}$ in question is nonzero, all these lines must
+coincide. This proves the complementary support assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Schneider} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+Theory}, 2nd expanded ed., Cambridge University Press, 2014.
+\bibitem{SX} Q.~Sun and G.~Xiong, \emph{Subspace concentration of mixed
+volume measures}, Adv. Appl. Math. \textbf{147} (2023), 102503,
+\href{https://doi.org/10.1016/j.aam.2023.102503}{doi:10.1016/j.aam.2023.102503}.
+\bibitem{SX2} Q.~Sun and G.~Xiong, \emph{Subspace concentration of zonoids
+and a sharp Minkowski mixed volume inequality}, Adv. Math.
+\textbf{457} (2024), 109934,
+\href{https://doi.org/10.1016/j.aim.2024.109934}{doi:10.1016/j.aim.2024.109934}.
+\end{thebibliography}
+\end{document}

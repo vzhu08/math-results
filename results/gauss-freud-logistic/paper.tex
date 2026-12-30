@@ -1,0 +1,1057 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Gaussian quadrature for Freud and logistic weights]{Sharp Sobolev
+error asymptotics for Gaussian quadrature with Freud and logistic weights}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex identified
+the questions, developed and checked the arguments, conducted numerical tests and prepared the
+manuscript.}
+\date{29 December 2026}
+\begin{abstract}
+For $n$-point Gaussian quadrature on the line we determine the worst-case error with $r$ derivatives in
+$L^p(\rho\dd x)$. For each $1<p\le\infty$ it has order $n^{-r(1-1/\beta)}$ for $\rho(x)=\exp(-|x|^\beta)$,
+$\beta>1$, and $(\log n)^{-r}$ for the logistic density. A Fourier decomposition of the Peano kernel
+converts moment matching and exponential tail bounds to estimates at the local spacing scale. At $p=1$ the
+extreme weights intervene. The orders become $n^{1/3-r(1-1/\beta)}$ and $n^{1/3}$, respectively. For the
+logistic rule a comparison with Meixner--Pollaczek polynomials controls both the last weight and the mass
+of each unit interval. We obtain leading constants in all cases. For $p>1$ a cell formula
+retains the lower derivatives and yields strict corrections in even order away from the Hilbert case.
+At $p=1$ the constants come from the first Airy zero and a one-dimensional trace problem.
+\end{abstract}
+\maketitle
+
+\section{The full Gaussian rule}
+
+Consider either of the densities
+\[
+ \rho_\beta(x)=\ee^{-|x|^\beta}\quad(\beta>1),\qquad
+ \rho_L(x)=\frac{\ee^{-x}}{(1+\ee^{-x})^2}.
+\]
+Write $\mu=\rho\dd x$. We use the ordinary $n$-node Gauss rule $\nu_n=\sum_{j=1}^n w_j\delta_{x_j}$ for
+$\mu$, with $x_1<\cdots<x_n$. Thus $w_j>0$ and integration is exact through degree $2n-1$. We keep every
+node with its Gaussian weight.
+
+For an integer $r\ge1$ and $1\le p\le\infty$ take functions with locally absolutely continuous derivatives
+through order $r-1$ and finite norm
+\[
+ \norm{f}_{r,p}=\big\|(\norm{f^{(k)}}_{L^p(\mu)})_{k=0}^r\big\|_{\ell^p}.
+\]
+This convention selects the continuous representative of each weighted Sobolev function. For $p=\infty$
+the derivative norms are ordinary essential suprema since $\rho$ is positive everywhere. Put
+\[
+ E_{n,r,p}(\rho)=\sup_{\norm{f}_{r,p}\le1}
+              \left|\int f\dd\nu_n-\int f\dd\mu\right|.
+\]
+The notation $\asymp$ denotes two-sided bounds by positive constants independent of $n$, for all
+sufficiently large $n$. The constants may depend on the density, $p$ and $r$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $r,p$ as above we have
+\begin{equation}\label{eq:rates}
+\begin{array}{c|cc}
+ & 1<p\le\infty & p=1 \\ \hline
+ E_{n,r,p}(\rho_\beta)\ \asymp & n^{-r(1-1/\beta)} & n^{1/3-r(1-1/\beta)} \\[2pt]
+ E_{n,r,p}(\rho_L)\ \asymp & (\log n)^{-r} & n^{1/3}.
+\end{array}
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:bulk} identifies the leading constant for $p>1$. The derivative of highest order may
+oscillate inside each gap. Its cell mean is tied to the lower derivatives through the full norm. For
+$p=2$ the answer reduces to a Bernoulli norm, whereas in even order for $p\ne2$ neither elementary
+Bernoulli bound is sharp. At $p=1$, Theorem~\ref{thm:edge} gives the exact limits. In that case the last
+node alone already gives the leading term, although one must control all the other nodes uniformly.
+
+Suzuki \cite[Theorem 1 and \S5, p.~18]{S} proved the lower bounds for $p=2$ even with arbitrary weights on
+the Gaussian nodes. The second and third questions there ask for the other $p$ and for matching upper
+bounds. In the Hermite case $\beta=2$, Kazashi, Suzuki and Goda \cite{KSG} proved the $p=2$ order, and
+Della Vecchia and Mastroianni \cite{DM} obtained the first-order $p=1$ estimate discussed in
+\cite[pp.~3--4]{KSG}. The latter discussion asks how the loss propagates to higher orders. The answer is
+$n^{-r/2+1/3}$ at $p=1$. A fixed rescaling, for example to the standard normal density, preserves these
+orders.
+
+The factor $n^{1/3}$ in the Freud endpoint is relative to the order achieved by truncating the Gaussian
+rule at a suitable fraction of its range \cite{DM,D}. In particular, the full rule converges in operator
+norm exactly when $r(1-1/\beta)>1/3$ at this endpoint. This also clarifies the translated-bump discussion
+in \cite[Remark 1]{S}. For the logistic weight a fixed bump translated sufficiently far right and
+multiplied by $\ee^R$ at translation $R$ has bounded $\norm{\cdot}_{r,1}$ and nonvanishing integral. For a
+Freud weight and any smooth bump supported in $(R,\infty)$, $R>0$, integration by parts gives
+\[
+ \beta R^{\beta-1}\int |f|\rho_\beta\dd x
+ \le \int |f'|\rho_\beta\dd x.
+\]
+The fixed-width argument therefore does not extend to that norm for Freud weights. At $p=\infty$ our
+convention differs from imposing supremum bounds on $f^{(k)}\rho$.
+
+The two columns of \eqref{eq:rates} call for different arguments. In the first column we can afford an
+arbitrarily small loss in the decay exponent of $\rho$. This permits frequency localization with only a
+rapidly decreasing cutoff. At $p=1$ any such loss would be prohibitive at the last node. There we use the
+exact weight on short intervals and prove matching lower bounds with a single bump.
+
+\section{A weighted Peano kernel bound}
+
+Write $D_n=\nu_n-\mu$ and let $Q(x)=|x|^\beta$ or $|x|$ according to the density. Thus
+$\rho\asymp\ee^{-Q}$ on the line. Put
+\[
+ h=h_n=\begin{cases}
+ n^{1/\beta-1}&(\rho_\beta),\\
+ 1/\log n&(\rho_L).
+ \end{cases}
+\]
+We work with $n$ large, so $h\le1$ and $2n>r$. Use the Fourier transform with phase $\ee^{-i\xi x}$. For
+$G_r(u)=\mathbf1_{\{u>0\}}u^{r-1}/(r-1)!$ define
+\[
+ K_{n,r}(t)=\int G_r(x-t)\dd D_n(x).
+\]
+
+\begin{proposition}\label{prop:peano}
+For every $0<b<1$ there is a constant $C_b$ such that
+\begin{equation}\label{eq:peano}
+ |K_{n,r}(t)|\le C_b h^r\ee^{-bQ(t)}\qquad(t\in\R).
+\end{equation}
+\end{proposition}
+
+We first derive the first column of Theorem~\ref{thm:main}. Taylor's formula at zero with integral
+remainder gives
+\begin{equation}\label{eq:taylor}
+ \int f\dd D_n=\int_\R f^{(r)}(t)K_{n,r}(t)\dd t .
+\end{equation}
+For $t<0$ the kernel arising in this formula is $(-1)^r\int G_r(t-x)\dd D_n(x)$. It agrees with $K_{n,r}$
+by the moment equalities, up to the immaterial choices at nodes for $r=1$. The absolute tail estimates in
+Lemma~\ref{lem:tails} below justify Fubini for $p>1$. Choose $b>1/p$, with $1/\infty=0$. If $p'$ denotes
+the conjugate exponent, \eqref{eq:peano} gives
+\[
+ \norm{K_{n,r}/\rho}_{L^{p'}(\mu)}\le C h^r
+\]
+because $(b-1)p'+1>0$. H\"older's inequality proves the upper bound.
+
+For the converse, the number of nodes in $(0,1)$ is at most $C/h$ by \cite[\S3.7]{S}. Divide this interval
+into $\lceil 2(C+1)/h\rceil$ equal parts of length $\ell\asymp h$. On each part $(a,a+\ell)$ with no
+interior node take $\ell^r\psi((x-a)/\ell)$ for a fixed, nonnegative, nonzero $\psi\in C_c^\infty(0,1)$,
+and sum over such parts. All derivatives through order $r$ are bounded uniformly and the integral is
+bounded below by a positive multiple of $h^r$. The rule gives zero. This proof works with arbitrary
+weights on the same nodes.
+
+\begin{lemma}\label{lem:tails}
+For $0<c<1$ and $t\ge0$,
+\begin{equation}\label{eq:tail}
+ \int G_r(x-t)\dd(\mu+\nu_n)(x)\le C_c\ee^{-cQ(t)}.
+\end{equation}
+The reflected estimate holds on the negative half-line. Moreover, there is $a_0>0$ such that, for every
+$N>0$,
+\begin{equation}\label{eq:low}
+ \sup_{0<|\xi|\le a_0/h}(1+|\xi|^{-r})|\widehat D_n(\xi)|
+ \le C_N h^N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For real $a$ with finite right-hand side,
+\[
+ \int \cosh(ax)\dd\nu_n(x)\le\int\cosh(ax)\dd\mu(x).
+\]
+Indeed the polynomial of degree $\le2n-1$ matching the values and first derivatives at all nodes lies
+below $\cosh(ax)$ by the sign of the Hermite interpolation remainder. Both measures are even, so the same
+inequality holds for $\ee^{ax}$.
+
+For $t\ge1$ the integrand in \eqref{eq:tail} is at most $C\ee^{a(x-t)}$ for $a$ bounded below by a
+positive constant. For the logistic law take $a=c$. For Freud take $a=c\beta t^{\beta-1}$. Convexity gives
+\[
+ a(x-t)-Q(x)\le -c Q(t)-(1-c)Q(x).
+\]
+On $[0,1]$ use a fixed $a\in(0,1)$. Reflection gives the other half-line, including either choice of
+whether to count a possible atom at $t$ for $r=1$.
+
+For the Freud law use the real-variable Taylor remainder of the exponential through degree $2n-1$.
+Applying the same Hermite inequality to $x^{2n}$ gives
+\[
+ |\widehat D_n(\xi)|\le
+ \frac{2|\xi|^{2n}}{(2n)!}\int |x|^{2n}\dd\mu(x)
+ \le (C|\xi|h)^{2n}.
+\]
+For the last step bound $|x|^{2n}\ee^{-Q(x)/2}$ by its maximum and use $(2n)!\ge(2n/\ee)^{2n}$. Taking
+$Ca_0<1$ gives \eqref{eq:low}.
+
+For the logistic law, fix $0<a<1$. The transform is holomorphic on $|\Im \xi|<a$ and uniformly bounded
+there by the exponential moment estimate. Its zero at $0$ has order at least $2n$. The map
+$\xi\mapsto\tanh(\pi\xi/(4a))$ takes this strip conformally to the unit disc. Schwarz's lemma with
+multiplicity gives, on the real axis,
+\[
+ |\widehat D_n(\xi)|\le C_a \tanh(\pi|\xi|/(4a))^{2n}.
+\]
+For $a_0<2a/\pi$ and $|\xi|\le a_0\log n$ the right side is at most $C_a\exp(-2n^{1-\pi a_0/(2a)})$ since
+$1-\tanh u\ge\ee^{-2u}$ for $u\ge0$. In a fixed neighborhood $|\xi|\le\delta<2a/\pi$ one can instead bound
+the hyperbolic tangent by $\pi|\xi|/(4a)$ to absorb $|\xi|^{-r}$. This proves \eqref{eq:low}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:peano}]
+Let $\chi$ be real, even and Schwartz, with $\widehat\chi=1$ near zero and supported in $[-a_0,a_0]$, and
+put $\chi_h(u)=h^{-1}\chi(u/h)$. Write $K=K_{n,r}$. By \eqref{eq:tail} and reflection, $K$ is integrable
+and $|K(t)|\le C_c\ee^{-cQ(t)}$ for any $c<1$ with $c>0$. In distributions $K^{(r)}=(-1)^r D_n$. Thus
+\eqref{eq:low} and Fourier inversion give
+\[
+ \norm{K*\chi_h}_\infty\le C_Nh^N
+\]
+for every $N$, increasing the exponent in \eqref{eq:low} to absorb the length of the frequency interval.
+
+We next show, uniformly in $y$, that
+\begin{equation}\label{eq:cells}
+ (\nu_n+\mu)([y-h,y+h])\le C_c h\ee^{-cQ(y)}+C_N h^N.
+\end{equation}
+Take a nonnegative Schwartz function $B$ at least one on $[-1,1]$, with Fourier transform supported in
+$[-a_0,a_0]$. Squaring a real bandlimited Schwartz function nonzero at zero, then dilating it and
+multiplying by a constant, suffices. By Fourier inversion and \eqref{eq:low}, the integrals of
+$B((x-y)/h)$ against $\mu$ and $\nu_n$ differ by $O_N(h^N)$. In the $\mu$ integral, on $|x-y|\le1$ we have
+$\rho(x)\le C_c\ee^{-cQ(y)}$, and off this interval use rapid decay and the finite mass. This proves
+\eqref{eq:cells}. The same argument gives the right side with $Q(t)$ in place of $Q(y)$ whenever
+$|t-y|\le2$, since the density comparison holds for any bounded shift.
+
+All positive-order moments of $\chi$ vanish. Consequently, for every $M>0$,
+\begin{equation}\label{eq:high}
+ |G_r(u)-(G_r*\chi_h)(u)|
+ \le C_M h^{r-1}(1+|u|/h)^{-M}.
+\end{equation}
+Indeed, scale to $h=1$. At $u>1$ convolution reproduces the entire polynomial $u^{r-1}/(r-1)!$ and the
+missing part costs only a Schwartz tail. For $u<-1$ only that tail enters. The bounded range is immediate,
+also for the step $G_1$.
+
+By evenness of $\chi$ and Fubini, $K-K*\chi_h$ is obtained by integrating the difference in
+\eqref{eq:high} at $u=x-t$ against $D_n(x)$. Cover $|x-t|\le1$ by cells centered at $t+jh$ of radius $h$,
+with $|jh|\le2$, and sum \eqref{eq:cells} with weights $C_M(1+|j|)^{-M}$. Outside this range use total
+mass and \eqref{eq:high}. Taking $M$ arbitrarily large gives
+\[
+ |K(t)|\le C_c h^r\ee^{-cQ(t)}+C_N h^N.
+\]
+Combine this with the bound from \eqref{eq:tail}. The minimum of $h^N$ and $\ee^{-cQ(t)}$ is at most
+$h^r\ee^{-c(1-r/N)Q(t)}$ for $N>r$. Choose $b<c<1$ and then $N$ so large that $c(1-r/N)>b$.
+\end{proof}
+
+\section{The Freud endpoint}
+
+Here $\rho=\rho_\beta$, $h=n^{1/\beta-1}$, and $\norm{g}_1=\int |g|\rho\dd x$. For the trace at Gaussian
+nodes we need the classical estimates
+\begin{align}
+ |x_j|&\le C n^{1/\beta}, & x_{j+1}-x_j&\ge c h,\label{eq:gap}\\
+ \frac{w_j}{\rho(x_j)}&\le C h n^{1/3},
+ &\frac{w_n}{\rho(x_n)}&\ge c h n^{1/3}.\label{eq:weights}
+\end{align}
+We give the specialization to fix the weight convention. In \cite[Definition 1.1 and Lemma
+2.1(a),(c)]{KL}, based on \cite{LL}, take $W=\sqrt\rho=\exp(-V)$ with $V=|x|^\beta/2$. Then
+$xV'/V=\beta>1$ and $V''/|V'|=(\beta-1)/|x|$ away from zero, as required also for $1<\beta<2$. The two
+Mhaskar--Rakhmanov--Saff numbers are $\pm a_n$ with $a_n=a_1n^{1/\beta}$ by homogeneity. Both edge
+parameters in \cite[(2)]{KL} are $\eta_n=(n\beta)^{-2/3}$. The largest zero satisfies
+$1-x_n/a_n\asymp\eta_n$. With the nodes here in increasing order, \cite[(17),(21)]{KL} compare each
+$w_j/W^2(x_j)$ and the adjacent spacings to
+\[
+ \frac{a_{2n}^2-x_j^2}
+ {n\sqrt{(a_n+a_n\eta_n)^2-x_j^2}}
+ \asymp \frac{a_n/n}{\sqrt{1-|x_j|/a_n+\eta_n}}.
+\]
+These estimates give \eqref{eq:gap}--\eqref{eq:weights}.
+
+\begin{lemma}\label{lem:jackson}
+For fixed $r\ge1$, $n$ sufficiently large and $\norm{f}_{r,1}<\infty$ there is a polynomial $P$ of degree
+at most $n$ with
+\begin{equation}\label{eq:jackson}
+ \norm{f-P}_1+h\norm{f'-P'}_1\le C h^r\norm{f^{(r)}}_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Now the weight multiplying the function in the Lebesgue $L^1$ norm is $\rho$ itself. The first-order
+Jackson--Favard and Markov inequalities \cite[Theorems 3.1 and 7.2, Definition 4.6]{L} give
+\[
+ \inf_{\deg R\le n}\norm{g-R}_1\le Ch\norm{g'}_1,\qquad
+ \norm{R'}_1\le Ch^{-1}\norm{R}_1 \quad(\deg R\le n).
+\]
+Indeed the power at infinity is $\beta>1$ and the parameter $xQ''(x)/Q'(x)$ on $(0,\infty)$ is $\beta-1$.
+For locally absolutely continuous $g$ with $g,g'\in L^1(\mu)$, apply the first inequality to smooth
+cutoffs times $g$, then let their radii tend to infinity. The cutoffs can have uniformly bounded
+derivative, so both norm errors vanish. The infimum is attained in a finite-dimensional space.
+
+Writing $e_n(g)$ for the infimum, subtraction of a primitive of a best degree $n-1$ approximant to $g'$
+gives $e_n(g)\le Ch e_{n-1}(g')$. Iteration yields $e_m(f)\le C h_m^r\norm{f^{(r)}}_1$ for $m\ge 2r$.
+
+First suppose $r\ge2$. Take best approximants $P_k$ of degrees at most $m_k=2^kn$, $k\ge0$. Then
+\[
+ \sum_{k\ge0}\norm{P_{k+1}'-P_k'}_1
+ \le C \sum_{k\ge0}h_{m_k}^{r-1}\norm{f^{(r)}}_1
+ \le C' h^{r-1}\norm{f^{(r)}}_1
+\]
+by Markov and the bound for $e_m$. As $P_k\to f$ in $L^1(\mu)$, hence locally in $L^1(\dd x)$, the limit
+of the derivatives is $f'$ by distributional differentiation. Take $P=P_0$.
+
+For $r=1$ the last geometric series would diverge. Smooth toward the origin. On $x\ge0$ set
+\[
+ g(x)=h^{-1}\int_0^h f\big(\max(x-t,0)\big)\dd t
+\]
+and use the reflected construction on $x\le0$. On the right, $g'(x)=(f(x)-f(\max(x-h,0)))/h$, with
+$g'(0)=0$ from either side. Thus $g'$ is locally absolutely continuous. Inward translation of $|f'|$,
+extended by zero past the origin on each half-line, contracts the weighted $L^1$ norm by monotonicity of
+$\rho$. Applying this fact to the integral of $f'$ over each shift and to the derivative of the displayed
+difference gives
+\[
+ \norm{f-g}_1\le h\norm{f'}_1,\qquad
+ \norm{g'}_1\le\norm{f'}_1,\qquad
+ \norm{g''}_1\le 2h^{-1}\norm{f'}_1.
+\]
+Apply the order-two result to $g$ and use the triangle inequality.
+\end{proof}
+
+\begin{proof}[Proof of the Freud endpoint in Theorem~\ref{thm:main}]
+By \eqref{eq:gap} the intervals $I_j$ of radius $\epsilon h$ around $x_j$ are disjoint for a fixed
+sufficiently small $\epsilon>0$. On each, $\rho(x)\asymp\rho(x_j)$ since $|Q'|\le C/h$ throughout their
+union. For $u=f-P$ the fundamental theorem of calculus gives
+\[
+ |u(x_j)|\le |I_j|^{-1}\int_{I_j}|u|\dd x+\int_{I_j}|u'|\dd x .
+\]
+Multiply by $w_j$, sum and use \eqref{eq:weights}. By exactness on $P$ and \eqref{eq:jackson},
+\[
+ \left|\int f\dd D_n\right|
+ \le C n^{1/3}(\norm{u}_1+h\norm{u'}_1)
+ \le C' n^{1/3}h^r\norm{f^{(r)}}_1.
+\]
+Conversely take $f(x)=\psi((x-x_n)/h)$ for a fixed nonnegative $\psi\in C_c^\infty(-1,1)$ with
+$\psi(0)=1$. Its integral is $O(h\rho(x_n))$, while the quadrature is at least $c h n^{1/3}\rho(x_n)$. Its
+norm is $O(h^{1-r}\rho(x_n))$. Division gives the desired lower bound.
+\end{proof}
+
+\section{The logistic endpoint}
+
+Here $\rho=\rho_L$. We will prove
+\begin{equation}\label{eq:log-target}
+ w_n\ge c n^{1/3}\ee^{-x_n},\qquad
+ \nu_n([x,x+1])\le C n^{1/3}\ee^{-x}\quad(x\ge0).
+\end{equation}
+For the upper bound the key is to compare with a different measure at degree roughly $x/\pi$, even when
+$x$ is far inside the range of the $n$ Gaussian nodes.
+
+\begin{lemma}\label{lem:last}
+The largest logistic node satisfies $\pi n-C n^{1/3}\le x_n\le\pi n$.
+\end{lemma}
+\begin{proof}
+The Jacobi matrix of size $n$ has zero diagonal by symmetry. Its off-diagonal entries are given by
+\cite[Lemma 8]{S} and satisfy
+\[
+ \frac{\pi j}2\le a_j=\frac{\pi j^2}{\sqrt{4j^2-1}}
+ \le\frac{\pi(j+1/2)}2,\qquad 1\le j<n.
+\]
+Thus the largest eigenvalue $x_n$ is at most the maximum row sum, which is bounded by $\pi n$. On the last
+$m=\lfloor n^{1/3}\rfloor$ coordinates take the vector with entries $\sin(k\pi/(m+1))$ for $1\le k\le m$
+and set the rest to zero. Comparison with the matrix on this block having constant off-diagonal entries
+$\pi(n-m)/2$ bounds the Rayleigh quotient from below by $\pi(n-m)\cos(\pi/(m+1))$. This proves the lemma.
+\end{proof}
+
+Write $\dd\sigma(x)=\pi^{-1}\sech x\dd x$. Its density is comparable to $\rho$ on all of $\R$. We use the
+Meixner--Pollaczek polynomials given by
+\begin{equation}\label{eq:gen}
+ \sum_{j\ge0}P_j(t)z^j=(1+z^2)^{-1/2}\exp(2t\arctan z),
+ \qquad |z|<1 .
+\end{equation}
+This is \cite[(18.23.7)]{N} at parameters $1/2,\pi/2$. The polynomials $P_j(x/\pi)$ are orthonormal for
+$\sigma$. Indeed the beta integral gives $\int_\R\ee^{ut}\sech(\pi t)\dd t=\sec(u/2)$ for $|u|<\pi$. Thus
+the integral of the product of two generating functions against $\sech(\pi t)\dd t$ is $1/(1-zw)$ for
+small real $z,w$. Differentiation under the integral is justified by the exponential decay. Each $P_j$ has
+degree $j$ by \eqref{eq:gen}.
+
+Uniform asymptotics of these polynomials were developed in \cite{LW}. We include a direct derivation of
+the two estimates needed here, with normalization suitable for comparison of Christoffel functions. Write
+$A_j(t)=\ee^{-\pi t/2}P_j(t)$ for $t>0$.
+
+\begin{lemma}\label{lem:airy}
+Put $m=j+1/2$. For $0<m<t$,
+\begin{equation}\label{eq:off}
+ |A_j(t)|\le C/(t-m).
+\end{equation}
+As $t\to\infty$, uniformly for $d=(t-m)t^{-1/3}$ in a fixed compact set,
+\begin{equation}\label{eq:airy}
+ t^{1/3} A_j(t)=2^{-1/6}\Ai(2^{1/3}d)+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extract the coefficient in \eqref{eq:gen} on the unit circle by taking a radial limit. For fixed $t$ the
+real part of $\arctan z$ has modulus at most $\pi/4$ in the disc, and the other factor has integrable
+square-root singularities at $\pm i$. More explicitly $|1+u^2\ee^{2i\theta}|\ge2u|\cos\theta|$ for
+$1/2<u<1$. On $|\theta|<\pi/2$,
+\[
+ 2\arctan(\ee^{i\theta})=\pi/2+i\operatorname{arctanh}(\sin\theta),
+ \qquad (1+\ee^{2i\theta})^{-1/2}
+       =(2\cos\theta)^{-1/2}\ee^{-i\theta/2}.
+\]
+The opposite semicircle contributes $O(\ee^{-\pi t})$ to $A_j(t)$ by the change $z\mapsto-z$. Set
+$s=\operatorname{arctanh}(\sin\theta)$ and $\theta(s)=\arctan(\sinh s)$, so $\theta'(s)=\sech s$. It
+follows that
+\begin{equation}\label{eq:osc}
+ A_j(t)=\frac1{2\pi\sqrt2}\int_\R(\sech s)^{1/2}
+       \exp\big(i(ts-m\theta(s))\big)\dd s+O(\ee^{-\pi t}).
+\end{equation}
+On either half-line, in the direction away from zero, the phase derivative $t-m\sech s$ increases and the
+amplitude decreases. Thus on either tail $|s|\ge u$ with $t-m\sech u>0$ the integral is $O((t-m\sech
+u)^{-1})$ by integration by parts, using the monotonicity of the amplitude divided by the phase
+derivative. Taking $u=0$ gives \eqref{eq:off}.
+
+If $|d|\le D$, take $u=S t^{-1/3}$ with $S$ sufficiently large depending on $D$. For all sufficiently
+large $t$, $t-m\sech u\ge c S^2 t^{1/3}$. On the remaining interval put $s=y t^{-1/3}$. Since
+$\theta(s)=s-s^3/6+O(s^5)$, the phase equals $dy+y^3/6+o(1)$ uniformly for $|y|\le S$. The scaled tails
+are $O(S^{-2})$, also for the limiting integral. Letting $S\to\infty$ gives \eqref{eq:airy} by
+\cite[(9.5.1)]{N}, after rescaling $y=2^{1/3}v$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:log-target}]
+For a measure $\tau$ let $\lambda_n(\tau;x)$ be the minimum of $\int P^2\dd\tau$ over real polynomials of
+degree at most $n-1$ with $P(x)=1$. Exactness and the cardinal polynomials give $w_j=\lambda_n(\mu;x_j)$.
+Also
+\[
+ \lambda_n(\sigma;x)^{-1}=\sum_{j=0}^{n-1}P_j(x/\pi)^2
+\]
+by Cauchy--Schwarz with equality for a multiple of the reproducing kernel. Take $t=x_n/\pi=n+O(n^{1/3})$
+by Lemma~\ref{lem:last}. For $j+1/2<t-t^{1/3}$, the sum of the squares in \eqref{eq:off} is $O(t^{-1/3})$
+by comparison with an integral. The remaining $O(t^{1/3})$ indices each contribute $O(t^{-2/3})$ to the
+sum of $A_j(t)^2$ by \eqref{eq:airy}. Consequently
+\[
+ \ee^{-x_n}\lambda_n(\sigma;x_n)^{-1}\le C n^{-1/3}.
+\]
+The first part of \eqref{eq:log-target} follows from $\mu\ge c\sigma$.
+
+It suffices for the cell estimate to consider $x\le\pi n$ with $t=x/\pi$ sufficiently large. Form the
+polynomial
+\[
+ R(y)=\sum_{t-2t^{1/3}\le j\le t-t^{1/3}} P_j(y/\pi).
+\]
+Its degree is at most $n-1$ and $\int R^2\dd\sigma\le C t^{1/3}$. For $x\le y\le x+1$ the parameter $d$ in
+\eqref{eq:airy}, with $t$ there replaced by $y/\pi$, belongs to $[1/2,3]$ for every summand. The Airy
+function is strictly positive there and at the rescaled arguments \cite[\S\S9.2, 9.9]{N}. Hence each
+summand is at least $c\ee^{y/2}t^{-1/3}$ uniformly, and there are at least $c t^{1/3}$ summands.
+Positivity, exactness and $\mu\le C\sigma$ give
+\[
+ \ee^x\nu_n([x,x+1])\le C\int R^2\dd\nu_n
+ = C\int R^2\dd\mu \le C' t^{1/3}.
+\]
+For bounded $x\ge0$ use the total mass, and for $x>\pi n$ there are no nodes. This proves
+\eqref{eq:log-target}.
+\end{proof}
+
+\begin{proof}[Proof of the logistic endpoint in Theorem~\ref{thm:main}]
+On each interval $I=[k,k+1]$ with integer $k\ge0$, $\sup_I|f|\le\int_I(|f|+|f'|)\dd x$ and
+$\rho\asymp\ee^{-k}$. Use \eqref{eq:log-target}, sum, and reflect to obtain $\int|f|\dd\nu_n\le C
+n^{1/3}\norm{f}_{1,1}$. For the lower bound use the same bump as in the Freud proof, now of width one
+about $x_n$. Its integral and full $\norm{\cdot}_{r,1}$ norm are $O(\ee^{-x_n})$, while the rule gives at
+least $c n^{1/3}\ee^{-x_n}$. This completes the proof.
+\end{proof}
+
+\section{A cell formula for the leading constant}\label{sec:bulk}
+
+Put $q=p/(p-1)$ for $1<p<\infty$ and $q=1$ for $p=\infty$. Write $M=\mu(\R)$ and
+\begin{equation}\label{eq:scales}
+ A=\left(\frac{\pi}{\beta\int_0^1 t^\beta(1-t^2)^{-1/2}\dd t}\right)^{1/\beta},
+ \qquad L=\begin{cases}
+ \pi(1-1/\beta)A&(\rho_\beta),\\
+ \pi^2&(\rho_L).
+ \end{cases}
+\end{equation}
+Only the Freud case uses $A$. In the notation of \S3, $a_n=A n^{1/\beta}$ by the defining integral for
+the Mhaskar--Rakhmanov--Saff numbers of $\sqrt\rho$. Put $\ell=Lh$. With $B_r$ the Bernoulli polynomial
+($B_1(s)=s-1/2$), set $b(s)=(-1)^{r-1}B_r(s)/r!$ on $0<s<1$. Its values at the endpoints will not matter.
+
+Define $D=D_{r,p}(\mu)$ as the supremum of
+\begin{equation}\label{eq:obj}
+ \int_\R\int_0^1 b(s)g(x,s)\dd s\dd\mu(x)
+\end{equation}
+over pairs $f,g$ with $f$ as in \S1 and measurable $g$ satisfying
+\begin{equation}\label{eq:admissible}
+ f^{(r)}(x)=\int_0^1 g(x,s)\dd s\quad\text{a.e.},\qquad
+ \big\|\big((\norm{f^{(k)}}_{L^p(\mu)})_{k<r},
+              \norm{g}_{L^p(\mu\otimes\dd s)}\big)\big\|_{\ell^p}\le1 .
+\end{equation}
+Here and below $\dd s$ is Lebesgue measure on $(0,1)$ in the cell problem. The constraint on the mean
+retains the lower derivatives even as the spacing tends to zero.
+
+\begin{theorem}\label{thm:bulk}
+For both measures and every $1<p\le\infty$,
+\begin{equation}\label{eq:bulk}
+ \lim_{n\to\infty}\ell^{-r} E_{n,r,p}(\rho)=D,\qquad
+ \inf_{c\in\R}\norm{b-c}_{L^q(0,1)}
+ \le M^{-1/q}D\le \norm{b}_{L^q(0,1)} .
+\end{equation}
+Both inequalities are equalities for $r$ odd or $p=2$. In particular
+$D_{r,2}(\mu)=\sqrt{2M\zeta(2r)}/(2\pi)^r$, where $\zeta$ is the Riemann zeta function.
+For $r$ even and $p\ne2$ both inequalities are strict.
+\end{theorem}
+
+\subsection{The local mesh}
+For a measure $\tau$ write $\mathcal K_n^\tau$ for the reproducing kernel of polynomials of degree
+less than $n$ in $L^2(\tau)$. Put
+$\mathcal K_n(x,y)=\sqrt{\rho(x)\rho(y)}\mathcal K_n^\mu(x,y)$. We use the following limit
+uniformly on compact sets of real $x,u,v$, taking the continuous value at the diagonal.
+\begin{equation}\label{eq:sine}
+ \ell\mathcal K_n(x+\ell u,x+\ell v)\longrightarrow
+        \frac{\sin\pi(u-v)}{\pi(u-v)}.
+\end{equation}
+
+For Freud this follows from \cite[Theorem 1.2, Lemma 2.2(a) and (2.12)]{UL}. As in \S3,
+$W=\sqrt\rho$ belongs to the class in Definition 1.1 there. The diagonal equivalent is
+\[
+ \mathcal K_n(x,x)\sim
+ \frac1\pi\int_{(|x|/A)^\beta}^n\frac{\dd t}{\sqrt{A^2t^{2/\beta}-x^2}}
+ \sim \frac{n^{1-1/\beta}}{\pi A(1-1/\beta)}.
+\]
+Indeed, with $t_0=(|x|/A)^\beta$, the integral over $[t_0,2t_0]$ is
+$O(t_0^{1-1/\beta})$ by scaling when $x\ne0$. Above $2t_0$ the integrand is bounded by
+$Ct^{-1/\beta}$ and is uniformly asymptotic to $A^{-1}t^{-1/\beta}$ at infinity for bounded $x$.
+The diagonal scale in the cited universality limit can therefore be replaced by $\ell$.
+
+For logistic apply \cite[Theorems 1.2 and 1.3]{ST}. In their indexing the coefficient between degrees
+$j$ and $j+1$ is $c_j=\pi(j+1)^2/\sqrt{4(j+1)^2-1}$ by Lemma~\ref{lem:last} and its proof.
+This is a period-one modulation with reference off-diagonal one and diagonal zero. Indeed $c_j\to\infty$,
+$c_{j-1}/c_j\to1$, the diagonal vanishes, and $1/c_j$ and $c_{j-1}/c_j$ have bounded variation by their
+expansions to order $1/j$ with $O(j^{-2})$ remainders. Carleman's condition holds since
+$R_n=\sum_{j=0}^{n-1}1/c_j\sim (2/\pi)\log n$. The reference transfer matrix has trace $x$ at $x$, so
+the absolute trace at zero is below two and the equilibrium density there for $[-2,2]$ is $1/(2\pi)$.
+Their kernel through index $n-1$ thus gives \eqref{eq:sine} on scale $2\pi/R_n\sim\ell$, since their
+$\operatorname{sinc}(t)$ means $\sin(t)/t$.
+
+Uniformly for $x_j$ in a compact set we obtain
+\begin{equation}\label{eq:mesh}
+ w_j\sim \ell\rho(x_j),\qquad x_{j+1}-x_j\sim\ell .
+\end{equation}
+The weight is the reciprocal of the unweighted diagonal. The zeros of
+$\mathcal K_n^\mu(x_j,\cdot)$ are exactly the other $n-1$ nodes by Gaussian exactness applied to
+products with cardinal polynomials. The limit in \eqref{eq:sine} is strictly positive up to
+$1-\epsilon$ on the positive side and negative at $1+\epsilon$, for $0<\epsilon<1$.
+This proves the spacing assertion and ensures there is a next node. Also every compact set is covered by
+such cells for large $n$. Indeed by \eqref{eq:peano} at $r=1$ a node-free interval in a fixed larger
+compact set has $\mu$-mass $O(h)$.
+
+\subsection{The signed kernel inside a cell}
+For $I_j=(x_j,x_{j+1})$ write $\theta_n(t)=(t-x_j)/|I_j|$ on $I_j$. Set
+$b(\theta_n(t))=0$ off these intervals. We claim that
+\begin{equation}\label{eq:profile}
+ \left\|\frac{K_{n,r}}{\rho\ell^r}-b(\theta_n)\right\|_{L^q(\mu)}
+ \longrightarrow0.
+\end{equation}
+The tails are uniformly small outside large compact sets by \eqref{eq:peano} with decay exponent
+greater than $1/p$ and the boundedness of $b$. On a compact set the functions in the difference are
+uniformly bounded. It suffices to prove uniform convergence of the difference where
+$\epsilon\le\theta_n\le1-\epsilon$, since the omitted strips occupy $O(\epsilon)+o(1)$ of the mass
+there.
+
+Decrease $a_0$ if necessary so that $La_0<2\pi$. With $\chi$ as in \S2 write $H=G_r-G_r*\chi$.
+It decays rapidly, and $\int H=0$ since $H^{(r)}=\delta_0-\chi$ has transform zero near zero.
+The estimate on $K*\chi_h$ gives
+\[
+ K_{n,r}(t)=h^{r-1}\int H((x-t)/h)\dd D_n(x)+O_N(h^N).
+\]
+After division by $\rho(t)\ell^r$, the continuous part tends to zero by scaling and $\int H=0$.
+For the discrete part, truncate to nodes within $Ch$ of $t$. The discarded contribution tends to zero
+uniformly as $C\to\infty$ by \eqref{eq:cells} and rapid decay. For each fixed integer $k$, when
+$t\in I_j$ in the indicated strips,
+$(x_{j+k}-t)/h=L(k-\theta_n(t))+o(1)$ uniformly by \eqref{eq:mesh}. This keeps the arguments away from
+the possible jump of $H$. Applying \eqref{eq:mesh} also to the weights, the resulting profile is
+\[
+ L^{1-r}\sum_{k\in\mathbb Z} H(L(k-s)),\qquad s=\theta_n(t).
+\]
+One may truncate by a fixed number of neighboring nodes here, by the local spacing estimate.
+The sum with its prefactor has mean zero and distributional $r$th derivative
+$(-1)^r(\sum_{k\in\mathbb Z}\delta_k-1)$, since the periodization of $L\chi(L\,\cdot)$ is one by
+Fourier support. These properties identify the periodic extension of $b$, using the Bernoulli
+derivative identity and the jump at order one. This proves \eqref{eq:profile}.
+
+\subsection{Passage to the full norm}
+By \eqref{eq:taylor}, \eqref{eq:profile} and symmetry of the unit ball, the scaled error differs by
+$o(1)$ from
+\[
+ \sup_{\norm{f}_{r,p}\le1}\int b(\theta_n(t)) f^{(r)}(t)\dd\mu(t).
+\]
+We give both directions of the limit because prescribing a derivative with nonzero cell mean can
+change the cost.
+
+Choose a sequence $f_n$ approaching the upper limit along a subsequence. For $x\in I_j$ define
+\[
+ U_n v(x,s)=v(x_j+s|I_j|),\qquad 0<s<1 ,
+\]
+using zero outside the cells. On any fixed compact interval the ratio of maximum to minimum density
+on every cell meeting the interval tends uniformly to one. Thus for any $v\in L^p(\mu)$ the norm of
+$U_n v$ there, in $L^p(\dd\mu\dd s)$, is bounded by $1+o(1)$ times the norm of $v$ on the union of the
+meeting cells. This follows by change of variables and holds also for the essential supremum.
+Take a diagonal subsequence on expanding compact intervals with $U_n f_n^{(k)}$ converging weakly
+for $0\le k\le r$, or weakly star for $p=\infty$. Write the limits as $g_k$. Lower semicontinuity,
+followed by exhaustion, bounds the joint $\ell^p$ norm of their $L^p$ norms by one.
+
+For each compactly supported continuous test function $\phi$,
+\[
+ \int\phi(t) f_n^{(k)}(t)\dd t-
+ \int\phi(x)\int_0^1 U_n f_n^{(k)}(x,s)\dd s\dd x\longrightarrow0.
+\]
+Indeed averaging the test function over each cell costs at most its modulus of continuity at $O(h)$
+times a bounded local $L^1$ norm. Thus the means of $g_k$ are successive distributional derivatives
+of $f=\int_0^1 g_0(\cdot,s)\dd s$. Local one-dimensional integration gives the representatives in
+\S1. By Jensen's inequality $(f,g_r)$ satisfies \eqref{eq:admissible}. With the factor
+$b(\theta_n)$ in the first integral and $b(s)$ inside the second, the same averaging argument applies.
+Taking $\phi$ to be $\rho$ times a cutoff and using H\"older's inequality for the tails gives
+\eqref{eq:obj} at $(f,g_r)$ as the subsequential limit. This proves the upper bound.
+
+Conversely fix an admissible pair and $R>1$. On every complete cell $I=I_j\subset[-R,R]$ replace
+$f^{(r)}$ by
+\[
+ v_n(t)=|I|^{-1}\int_I g(y,\theta_n(t))\dd y ,
+\]
+and set $v_n=f^{(r)}$ elsewhere. This is defined almost everywhere by Fubini. Its integral against
+$\dd t$ on $I$ equals that of $f^{(r)}$. Jensen's inequality, change of variables and the density ratio
+give $\norm{v_n}_{L^p(\mu)}\le(1+o_R(1))\norm{g}_{L^p(\mu\otimes\dd s)}$, where $o_R(1)$ tends to zero
+for fixed $R$. On the complete cells, pairing $v_n$ with $b(\theta_n)$ gives the corresponding part
+of \eqref{eq:obj} up to $o_R(1)$ by replacing $\rho(t)$ with $\rho(y)$. The omitted boundary intervals
+have length $O_R(h)$. Both pairings on them and outside $[-R,R]$ cost at most
+$C\mu(\{|x|>R\})^{1/q}+o_R(1)$ in total.
+
+Let $F_n$ be the $r$-fold primitive of $v_n-f^{(r)}$ vanishing to the left of $-R$.
+Its derivative of order $r-1$ is uniformly $O_R(h^{1/q})$, by cancellation on complete cells and
+H\"older's inequality on one cell. The same holds for lower derivatives on $[-R-2,R+2]$.
+With a smooth cutoff $\psi$ supported there and equal to one on $[-R,R]$, $f+\psi F_n$ has lower
+derivatives within $o_R(1)$ of those of $f$ in norm and its last derivative differs from $v_n$ by
+$o_R(1)$ in norm. After division by $1+o_R(1)$ if necessary it is admissible for the original problem.
+First let $n\to\infty$, then $R\to\infty$, and finally take the supremum over pairs. This proves
+the limit in \eqref{eq:bulk}.
+
+\subsection{When do the lower derivatives affect the constant?}
+The upper estimate for $D$ follows from H\"older's inequality. To see the lower estimate, take a
+minimizer $c$ of $\norm{b-c}_q$ on $(0,1)$ and let $u$ be the unit $L^p(0,1)$ norming function of $b-c$.
+It is a positive multiple of $\operatorname{sgn}(b-c)|b-c|^{q-1}$, using the sign alone for $q=1$.
+It has mean zero by minimization, also for $q=1$ since all level sets of $b$ are null.
+Take $f=0$ and $g=M^{-1/p}u$ in \eqref{eq:obj}. For $p=2$ or $r$ odd the norming function of $b$ itself
+has mean zero, by integration or antisymmetry, respectively. This proves equality in both bounds.
+For $p=2$ Parseval gives the stated formula since the nonzero Fourier coefficients of $b$ have
+moduli $(2\pi|k|)^{-r}$ by distributional differentiation.
+
+Now let $r$ be even and $p\ne2$. We may flip the sign of $b$ to have $b(0)>0$. It is symmetric about
+$1/2$ and strictly decreasing on $[0,1/2]$. For completeness, $B_1$ has constant strict sign on
+$(0,1/2)$, so $B_2$ is strictly monotone there. Each even Bernoulli polynomial of positive degree
+that is strictly monotone on this half interval has one interior zero there by symmetry and mean
+zero. The next odd polynomial vanishes at both ends of the half interval and its derivative has
+just this one sign change. Thus it has constant strict sign inside. This proves the assertion by
+induction.
+
+We show that the norming function of $b$ has nonzero mean. By the duplication identity
+\[
+ b(s)+b(1/2-s)=2^{1-r}b(2s),\qquad 0\le s\le1/2 .
+\]
+In particular $b(1/4)<0$, and its first zero $z$ is less than $1/4$. Also $b(0)>-b(1/2)$.
+For $0\le y<b(0)$ let $s\in(0,z]$ satisfy $b(s)=y$. The difference of lengths
+\[
+ \Delta(y)=|\{b>y\}|-|\{b<-y\}|
+\]
+has the sign of $b(1/2-s)+y$ by strict monotonicity on the half interval. By duplication this is
+the sign of $b(2s)$. Thus $\Delta$ changes sign once, from negative to positive, and its integral
+over positive $y$ is zero. For $1<q<\infty$, $q\ne2$, integration against
+$(q-1)y^{q-2}$ gives a strictly nonzero result by subtracting the value of this factor at the
+crossing. This is the signed moment of power $q-1$. For $q=1$ use $\Delta(0)<0$.
+In particular $c\ne0$.
+
+The supremum in \eqref{eq:obj} is attained. The lower derivatives and $g$ range in a weakly compact
+ball, weakly star compact for $p=\infty$, with closed distributional derivative relations. Testing
+these relations on compact sets is continuous in the relevant topology since $\rho$ is continuous
+and positive. Equality in the upper estimate would force $g$ to be the normalized norming function
+of $b$ independent of $x$. Its mean is a nonzero constant. For finite $p$ all lower derivatives
+would have zero norm. For $p=\infty$ a bounded function cannot have a nonzero constant $r$th
+derivative. This proves strictness from above.
+
+For finite $p$ start at $g=M^{-1/p}u$ with $u$ as above. Add $t\operatorname{sgn}c$ to $g$ and take
+$f=t(\operatorname{sgn}c)x^r/r!$. The pairing is unchanged. The derivative at $t=0$ of the $p$th
+power of the new $g$ norm is negative since $|u|^{p-2}u$ is a positive multiple of $b-c$.
+The lower derivatives cost only $O(t^p)$ in the $p$th power, so renormalization improves the pairing
+for small $t>0$.
+
+For $p=\infty$ we have $c=b(1/4)$. For $|m|<1$ take $u_m=1$ on the two end intervals of length
+$(1+m)/4$ and $-1$ elsewhere in $(0,1)$. Its mean is $m$ and
+$\int_0^1 b u_m=\norm{b-c}_1+cm+o(|m|)$ by continuity at the two cut points. Choose
+$\phi\in C_c^\infty(\R)$ with $c\int\phi^{(r)}\dd\mu>0$. Such a choice exists since $\rho$ is not a
+polynomial of degree below $r$. Set $f=t\phi$ and $g(x,s)=u_{t\phi^{(r)}(x)}(s)$. This is admissible and
+improves the pairing for small positive $t$. Both strict inequalities and Theorem~\ref{thm:bulk}
+follow.
+
+\section{Leading constants at the endpoint}\label{sec:edge}
+
+The endpoint limits come from the outermost nodes. Write
+$0>\alpha_1>\alpha_2>\cdots$ for the zeros of $\Ai$ and put
+\[
+ C_k=\Ai'(\alpha_k)^2=\int_{\alpha_k}^\infty\Ai(s)^2\dd s .
+\]
+The identity follows by differentiating $s\Ai(s)^2-\Ai'(s)^2$, and in particular $C_k$ increases
+strictly. We use the classical real Airy function asymptotics in \cite[\S\S9.7, 9.9]{N}. Define
+\[
+ \tau=(2\beta^2)^{1/3},\qquad d=\beta A^{\beta-1},\qquad
+ T_r=\sup_{0\ne g\in C_c^\infty(\R)}
+ \frac{|g(0)|}{\displaystyle\sum_{j=0}^r\int_\R |g^{(j)}(u)|\ee^{-u}\dd u}.
+\]
+Here $\tau$ and $d$ apply only to Freud. The trace constant $T_r$ is finite by the first-order
+estimate on $[-1,1]$ and positive by testing a bump. Its inequality extends to compactly supported
+$W^{r,1}$ functions by mollification and the same trace estimate.
+
+\begin{theorem}\label{thm:edge}
+For $p=1$ we have the following limits. The first uses $h=n^{1/\beta-1}$.
+\begin{align}
+ \lim_{n\to\infty}\frac{E_{n,r,1}(\rho_\beta)}{n^{1/3}h^r}
+ &=\frac{A}{\tau C_1}\sup_{v>0}\frac{v^{r-1}\ee^{-dv}}{(r-1)!},\label{eq:freudconst}\\
+ \lim_{n\to\infty}\frac{E_{n,r,1}(\rho_L)}{n^{1/3}}
+ &=\frac{\pi\,2^{-1/3}}{C_1}T_r.\label{eq:logconst}
+\end{align}
+For $r=1$ the supremum in \eqref{eq:freudconst} is one and $T_1=1/2$.
+\end{theorem}
+
+For the last assertion, the integral of $\ee^{-u}|g'|$ on the left half-line is at least $|g(0)|$.
+On the right the integral of $\ee^{-u}(|g|+|g'|)$ is at least $|g(0)|$ by differentiating
+$\ee^{-u}g$. A smooth function rising monotonically from zero to one on $[-\epsilon,0]$, staying one
+to $R$, then falling monotonically to zero on $[R,R+1]$ gives the reverse bound as $\epsilon\downarrow0$
+and $R\to\infty$.
+
+\subsection{Extreme logistic weights}
+Here the indexing and constants matter. For the related continuous Hahn polynomial zero problem see
+\cite{CLL}. We derive the needed limits from Lemma~\ref{lem:airy} and compare the two measures directly.
+For each fixed $k\ge1$ we claim
+\begin{equation}\label{eq:logedge}
+ \frac{x_{n-k+1}/\pi-n}{2^{-1/3}n^{1/3}}\longrightarrow \alpha_k,\qquad
+ \frac{w_{n-k+1}}{n^{1/3}\rho_L(x_{n-k+1})}\longrightarrow
+ \frac{\pi\,2^{-1/3}}{C_k}.
+\end{equation}
+
+Take $x=\pi(n+2^{-1/3}n^{1/3}s)$ and $y=\pi(n+2^{-1/3}n^{1/3}u)$. Locally uniformly in $s,u$,
+\begin{equation}\label{eq:pollker}
+ n^{1/3}\ee^{-(x+y)/2}\mathcal K_n^\sigma(x,y)
+ \longrightarrow 2^{-2/3}\int_0^\infty\Ai(s+t)\Ai(u+t)\dd t .
+\end{equation}
+Indeed for $j$ with $0<n-j\le Hn^{1/3}$ put $v=(n-j)n^{-1/3}$. The product
+$n^{2/3}A_j(x/\pi)A_j(y/\pi)$ tends, up to a uniform $o(1)$, to
+$2^{-1/3}\Ai(s+2^{1/3}v)\Ai(u+2^{1/3}v)$ by \eqref{eq:airy}. The remaining sum after scaling is
+$O(1/H)$ by \eqref{eq:off} for large fixed $H$. The Riemann sum gives \eqref{eq:pollker}.
+
+The largest zero of $P_n(x/\pi)$ is at most $\pi n$, since differentiation of \eqref{eq:gen} gives
+off-diagonals $\pi j/2$ between degrees $j-1$ and $j$. By \eqref{eq:airy} every bounded limiting
+scaled zero is an Airy zero and every Airy zero attracts a zero by change of sign.
+Two distinct zeros cannot converge in this scaling to the same point, since the off-diagonal kernel
+between them vanishes but the limiting diagonal in \eqref{eq:pollker} is positive.
+This orders the extreme zeros from the right. The logistic Jacobi matrix differs from the one for
+$\sigma$ by bounded operator norm, since the off-diagonals in Lemma~\ref{lem:last} differ from
+$\pi j/2$ by $O(1/j)$. The min--max principle transfers the first limit of \eqref{eq:logedge}.
+
+Next let $P(y)=\mathcal K_n^\sigma(x,y)$ at the same scaled $x$. Its squared $L^2(\sigma)$ norm is
+$P(x)\asymp \ee^x n^{-1/3}$. On any fixed bounded $y$-interval this squared norm contributes only
+$O(\ee^x n^{-2/3})$. Indeed the Christoffel--Darboux formula gives a difference of two products of
+the orthonormal polynomials of degrees $n$ and $n-1$ times $\pi n/(2(x-y))$, a bounded factor.
+At $x$ both polynomials are $O(\ee^{x/2}n^{-1/3})$ by \eqref{eq:airy}. At $y$ use orthonormality.
+Now $a=\dd\mu/\dd\sigma$ and $1/a$ are bounded and $a(y)\to\pi/2$ as $|y|\to\infty$. Consequently
+\[
+ \frac{\int aP^2\dd\sigma}{P(x)}\longrightarrow\frac\pi2,\qquad
+ \frac{\int P^2/a\dd\sigma}{P(x)}\longrightarrow\frac2\pi .
+\]
+Testing with $P/P(x)$ in the Christoffel minimum for $\mu$ gives the upper bound. For the lower bound,
+any competitor $R$ has $1=\int RP\dd\sigma$, so $1\le\int R^2\dd\mu\int P^2/a\dd\sigma$.
+Thus $\lambda_n(\mu;x)P(x)\to\pi/2$. Taking $x=x_{n-k+1}$ in \eqref{eq:pollker} gives the
+second limit of \eqref{eq:logedge}.
+
+\subsection{Uniform removal of the remaining logistic nodes}
+Write $\nu_n^{[K]}$ for the rule with the first and last $K$ atoms deleted. We need
+\begin{equation}\label{eq:rem}
+ \lim_{K\to\infty}\limsup_{n\to\infty}
+ \sup_{x\ge0}n^{-1/3}\ee^x\nu_n^{[K]}([x,x+1])=0 .
+\end{equation}
+Fix $B>2$, take $t=x/\pi$ large and suppose $n-t\ge B t^{1/3}$. In the window
+$|j-t|\le Bt^{1/3}/2$ form
+\[
+ R(y)=\sum_j A_j(t)P_j(y/\pi),\qquad
+ J_B=2^{-1/3}\int_{-B/2}^{B/2}\Ai(2^{1/3}v)^2\dd v .
+\]
+By \eqref{eq:airy}, $t^{1/3}\ee^{-y/2}R(y)\to J_B$ uniformly on $[x,x+1]$, by a Riemann sum
+with $v=(t-j)t^{-1/3}$. Also $t^{1/3}\int R^2\dd\sigma\to J_B$. The degree is below $n$,
+so positivity, exactness and $\mu\le C\sigma$ give
+\[
+ \ee^x\nu_n([x,x+1])\le C t^{1/3}/J_B
+\]
+for all sufficiently large $t$ depending on $B$, with absolute $C$. The numbers $J_B$ tend to infinity
+by the oscillatory Airy asymptotics. For each $B$ take $K$ large enough that
+$-2^{-1/3}\alpha_{K+1}>2B$. For large $n$, if a remaining node occurs in $[x,x+1]$, then
+$t\le x_{n-K}/\pi$ and $n-t\ge Bt^{1/3}$ by \eqref{eq:logedge}. For bounded $t$ use the total mass.
+As $t\le n$, this proves \eqref{eq:rem}.
+
+By the unit interval trace estimate in \S4, the remaining nodes have negligible normalized error
+in the iterated limit \eqref{eq:rem}. The exact integral contributes at most $n^{-1/3}$ on the unit
+ball. For the retained $2K$ outer nodes take smooth cutoffs equal to one on the intervals of radius
+$R$ about each node, supported within radius $2R$, with absolute value at most one and derivatives
+of orders $j\ge1$ bounded by $C_j R^{-j}$ for $R>1$. For fixed $K,R$ their supports are disjoint
+eventually by \eqref{eq:logedge}. The sum of the norms of the cut-off functions times $f$ is at most
+$(1+C_r/R)\norm{f}_{r,1}$ by Leibniz's rule. At each of these nodes, taking $u$ positive outwards,
+the ratio $\rho_L(x_j\pm u)/\rho_L(x_j)$ tends to $\ee^{-u}$ uniformly on $|u|\le2R$, with the
+sign chosen according to the side. Apply the trace inequality defining $T_r$ and
+\eqref{eq:logedge}. Since $C_k\ge C_1$, letting $n$, then $R$, then $K$ tend to infinity gives the
+upper bound in \eqref{eq:logconst}. Translating a fixed compact test function to $x_n$ meets just
+that one node eventually and gives the corresponding lower bound on taking the supremum.
+
+\subsection{Extreme Freud weights}
+For $\rho=\rho_\beta$ we will use
+\begin{equation}\label{eq:fredge}
+ \frac{w_{n-k+1}}{\rho(x_{n-k+1})h n^{1/3}}\longrightarrow\frac{A}{\tau C_k}
+ \qquad(k\ge1\text{ fixed}).
+\end{equation}
+The scale $h=n^{1/\beta-1}$ is used throughout the rest of this section. Strong asymptotics for
+Freud polynomials are classical, see in particular \cite{KM}. To specify the normalization and
+avoid requiring an error rate for the recurrence coefficients, we give a local turning point proof
+of \eqref{eq:fredge}.
+
+Set $z=x/a_n$, $V(z)=A^\beta|z|^\beta$. For this subsection let $p_j$ be the orthonormal polynomials
+with positive leading coefficients for $\ee^{-nV(z)}\dd z$ and $r_j$ the recurrence coefficient between
+degrees $j-1$ and $j$. They depend on $n$. For each fixed integer $i$, $r_{n+i}\to1/2$ by
+\cite[Theorem 2.3, (2.10)]{LMS} applied to $W(x)=\exp(-|x|^\beta/2)$ and scaling by $a_n$.
+Indeed this is a very smooth Freud weight of order $\beta$ in their Definition 2.1, the extra factors
+are one and $a_{n+i}/a_n\to1$.
+
+Put $u=p_n\ee^{-nV/2}$, $v=p_{n-1}\ee^{-nV/2}$. For the arcsine probability
+$\dd\omega(t)=\dd t/(\pi\sqrt{1-t^2})$ on $(-1,1)$ we have
+\[
+ u(t)^2\dd t,\ v(t)^2\dd t\ \longrightarrow\ \dd\omega(t),\qquad
+ u(t)v(t)\dd t\ \longrightarrow\ t\dd\omega(t)
+\]
+against continuous functions of at most polynomial growth. For polynomial tests these are diagonal
+and neighboring entries of polynomials in the tridiagonal recurrence matrix. Their limits are those
+of the two-sided matrix with off-diagonals $1/2$ and zero diagonal, whose Fourier multiplier is
+$\cos\theta$. This gives the displayed measures. Bounded even moments control the tails, including
+the mixed entry by $2|uv|\le u^2+v^2$. Any subsequential weak limits have the indicated moments
+and are supported in $[-1,1]$ by the limiting even moments of the positive measures. This proves
+the assertion by polynomial density.
+
+For $z$ near $1$ set
+\[
+ \Phi(z,t)=\frac{V'(z)-V'(t)}{z-t},\quad
+ B=r_n\int\Phi u^2,\quad D_*=r_n\int\Phi v^2,\quad
+ G=\tfrac12 V'(z)+r_n\int\Phi uv ,
+\]
+where the integrals are in $t$ over the line and the diagonal is filled in by continuity.
+Then
+\begin{equation}\label{eq:ladder}
+ u'=n(Bv-Gu),\qquad v'=n(Gv-D_*u).
+\end{equation}
+Indeed reproduce $p_n'$ and $p_{n-1}'$ with the degree $<n$ kernel and integrate by parts in $t$.
+The differentiated kernel has degree at most $n-2$ in $t$ and vanishes on integration against
+either polynomial with the weight. Split the weight derivative term using
+$V'(t)=V'(z)-(z-t)\Phi(z,t)$. The constant term reproduces zero for $p_n$ and $V'(z)p_{n-1}(z)$
+for the second polynomial, with the common factor $n$. The Christoffel--Darboux numerator for the
+remaining term is $r_n(p_n(z)p_{n-1}(t)-p_{n-1}(z)p_n(t))$. Including the derivative of the half
+weight gives \eqref{eq:ladder}.
+
+On a closed neighborhood of $1$, small enough to avoid zero, $\Phi$ and every fixed number of
+$z$-derivatives are continuous and of uniformly polynomial growth in $t$. The moment limits therefore
+hold uniformly for these tests, by compactness and the tail bounds. We obtain with all fixed
+derivatives
+\[
+ B,D_*\longrightarrow B_0=\tfrac12\int\Phi(z,t)\dd\omega(t)>0,\qquad
+ G\longrightarrow zB_0 ,
+\]
+using the oddness of $V'$. At $1$, symmetrization gives
+\[
+ B_0(1)=\frac{\beta A^\beta}{2}
+ \int\frac{1-|t|^\beta}{1-t^2}\dd\omega(t)=\beta.
+\]
+Indeed integration by parts with $(t/\sqrt{1-t^2})'=(1-t^2)^{-3/2}$ gives
+$\beta\int |t|^\beta\dd\omega(t)$ for the integral, and \eqref{eq:scales} gives the normalization.
+
+Eliminating $v$, the function $y=u/\sqrt B$ solves $y''+n^2 F y=0$ with
+\[
+ F=BD_*-G^2+\frac{G'-B'G/B}{n}
+       +\frac{1}{n^2}\left(\frac{B''}{2B}-\frac{3(B')^2}{4B^2}\right)
+ \longrightarrow F_0=B_0^2(1-z^2).
+\]
+In a fixed small interval about $1$, $F$ has one simple zero $b_n\to1$ and $-F'$ is bounded below
+by a positive constant. Define the increasing coordinate $\xi$ by $\xi(b_n)=0$,
+$\xi(\xi')^2=-F$. Explicitly,
+\[
+ \xi(z)=(z-b_n)\left(\frac32\int_0^1 \sqrt{t\,H_n(b_n+t(z-b_n))}\dd t\right)^{2/3},
+ \qquad H_n(z)=\frac{-F(z)}{z-b_n}.
+\]
+The removable quotient is an average of $-F'$. Thus $\xi$ has bounded derivatives of every fixed
+order, $\xi'$ stays uniformly positive after shrinking the interval and
+$\xi'(b_n)=(-F'(b_n))^{1/3}\to\tau$.
+
+Set $s=n^{2/3}\xi$, $Y(s)=n^{-1/6}\sqrt{\xi'}\,y(z)$. Direct differentiation gives
+\begin{equation}\label{eq:airyode}
+ Y''(s)=(s+O(n^{-4/3}))Y(s)
+\end{equation}
+throughout this interval, since the correction is
+$n^{-4/3}(\xi'''/(2(\xi')^3)-3(\xi'')^2/(4(\xi')^4))$.
+Expand $(Y,Y')$ in the two columns $(\Ai,\Ai')$ and $(\operatorname{Bi},\operatorname{Bi}')$,
+writing $(U_n,V_n)$ for the coefficients at $s=0$ and $N_n^2=U_n^2+V_n^2$.
+On the negative side the derivative of the coefficient vector has norm at most
+$C n^{-4/3}(1+|s|)^{-1/2}$ times its norm. Indeed the Airy Wronskian is $1/\pi$ and variation of
+parameters involves products of two undifferentiated Airy functions, each bounded by
+$C(1+|s|)^{-1/4}$. Integration over length $O(n^{2/3})$ changes the coefficients by $O(N_n/n)$.
+On bounded positive intervals their change is $O(N_n n^{-4/3})$.
+
+On any nondegenerate closed subinterval $I$ of this neighborhood strictly to the left of $1$,
+the oscillatory Airy asymptotics now give
+\[
+ \frac{1}{N_n^2}\int_I u(z)^2\dd z\longrightarrow
+ \int_I\frac{B_0}{2\pi\sqrt{F_0}}\dd z .
+\]
+In detail, after division by $N_n$ the leading term of $u$ is
+$\sqrt{B/\pi}\,F^{-1/4}$ times a sine with a phase shift depending on $n$ and phase derivative
+$-n\sqrt F$. The uniform remainder is $o(1)$, and the square of the sine averages to $1/2$ by one
+integration by parts. The arcsine limit on the left before division gives $N_n^2\to2$.
+Any limit vector with a nonzero $\operatorname{Bi}$ coefficient would give $Y$ and $Y'$ of the same
+strict sign, bounded away from zero, at some large fixed positive $s$. By \eqref{eq:airyode} absolute
+values would then grow at least linearly for $Y$ over length $c n^{2/3}$. This contradicts
+\[
+ 1=\int_\R u^2\dd z\ \ge\ c' n^{-1/3}\int Y^2\dd s ,
+\]
+where the last integral is over the local interval in the $s$ coordinate. Hence up to sign
+$(Y,Y')\to\sqrt2(\Ai,\Ai')$ on compact sets.
+
+It remains to exclude zeros escaping to the right in the $s$ coordinate. At each zero $z_j=x_j/a_n$
+in the neighborhood, the diagonal Christoffel--Darboux identity and \eqref{eq:ladder} give
+\begin{equation}\label{eq:frkernel}
+ \frac{a_n\rho(x_j)}{w_j}
+   =r_n u'(z_j)v(z_j)=\frac{r_n}{n}y'(z_j)^2
+   =r_n n^{2/3}\xi'(z_j)Y'(s_j)^2,\quad s_j=n^{2/3}\xi(z_j).
+\end{equation}
+By \eqref{eq:weights}, $|Y'(s_j)|\ge c>0$. All zeros have $z_j\le1$ for large $n$ by \S3.
+A zero with $s_j\ge1$ would therefore leave length at least $c n^{2/3}$ to its right in the local
+interval. The same growth argument from that zero contradicts the norm bound. Compact convergence
+with one derivative and simplicity of the Airy zeros now give $s_{n-k+1}\to\alpha_k$.
+Equation \eqref{eq:frkernel} proves \eqref{eq:fredge}. It also follows that consecutive gaps for fixed
+outer indices are comparable to $a_n n^{-2/3}$.
+
+\subsection{The outer contribution for Freud}
+For the rest of the proof take $\norm{f}_{r,1}\le1$. First we claim
+\begin{equation}\label{eq:core}
+ \left|\sum_{|x_j|\le a_n/2} w_j f(x_j)-\int f\dd\mu\right|\le C h^r .
+\end{equation}
+Apply Lemma~\ref{lem:jackson} at $m=\lfloor\epsilon n\rfloor$ for small fixed $\epsilon>0$.
+We have $h_m\asymp h$. In the indicated central region $w_j\le Ch\rho(x_j)$ by \S3, so the same
+trace argument as in \S3 bounds the error for $f-P$ by $C_\epsilon h^r$.
+For $P$ it suffices by exactness to bound the omitted sum. On $[-a_n/4,a_n/4]$ we have
+\[
+ \max |P|\le \frac{C(m+1)^2}{a_n}\exp(n(A/4)^\beta)\norm{P}_1 .
+\]
+This follows by rescaling the reproducing kernel of the Legendre polynomials and using their
+usual bound $|P_j^{(0,0)}|\le1$ on $[-1,1]$. Here $\norm{P}_1=O_\epsilon(1)$, and on $[-a_n,a_n]$
+the maximum increases by at most $8^m$ by the Chebyshev extremal inequality. For the omitted nodes
+$\rho(x_j)\le\exp(-n(A/2)^\beta)$, so \eqref{eq:weights} makes the sum exponentially small if
+$\epsilon\log 8<(A/2)^\beta-(A/4)^\beta$. This proves \eqref{eq:core}.
+
+For nodes $x_{n-k+1}>a_n/2$ we also have, uniformly in $k$,
+\begin{equation}\label{eq:dec}
+ \frac{w_{n-k+1}}{h n^{1/3}\rho(x_{n-k+1})}\le C k^{-1/3}.
+\end{equation}
+Indeed $d_k=1-x_{n-k+1}/a_n+n^{-2/3}$ satisfies $d_1\ge n^{-2/3}$ and
+$d_{k+1}-d_k\ge c/(n\sqrt{d_k})$ by the spacing estimate in \S3 whenever both nodes are in this
+region. Thus $d_{k+1}^{3/2}-d_k^{3/2}\ge c'/n$. The weight estimate there yields \eqref{eq:dec}.
+
+Use Taylor's formula at zero on the outer nodes. The initial derivatives of order below $r$ are
+uniformly bounded by the first-order trace on $[-1,1]$, so the polynomial terms cost exponentially
+little. On $t>0$ the remaining functional on $f^{(r)}$ with respect to $\mu$, divided by
+$n^{1/3}h^r$, has nonnegative kernel
+\[
+ H_n^+(t)=\sum_{\substack{x_j>a_n/2\\ x_j>t}}
+ \frac{w_j}{h n^{1/3}\rho(x_j)}
+ \frac{v_j^{r-1}}{(r-1)!}\frac{\rho(x_j)}{\rho(t)},
+ \qquad v_j=\frac{x_j-t}{h}.
+\]
+On $t<0$ use its reflection with sign $(-1)^r$. For $0<t<x_j$,
+$x_j^\beta-t^\beta\ge x_j^{\beta-1}(x_j-t)\ge c v_j$. Hence the terms past the first $K$ positive
+outer indices have sum $O(K^{-1/3})$ uniformly in $t$, by \eqref{eq:dec} and separation of the
+$v_j$ in \eqref{eq:gap}.
+
+For fixed $k$ and $j=n-k+1$, the summand at $t=x_j-hv$ is
+\[
+ \frac{A}{\tau C_k}\frac{v^{r-1}}{(r-1)!}\ee^{-dv}+o(1)
+\]
+uniformly on every $0<v\le R$, by \eqref{eq:fredge} and $h\beta x_j^{\beta-1}\to d$.
+Outside this range its tail for $v>R$ is uniformly exponentially small as $R\to\infty$.
+For fixed $K,R$ the first $K$ such windows are disjoint eventually because the outer gaps divided
+by $h$ tend to infinity. Thus first taking $n\to\infty$, then $R,K\to\infty$, proves the required
+upper estimate for the essential supremum of the kernel. By \eqref{eq:core} and
+$\norm{f^{(r)}}_1\le1$ this gives the upper bound in \eqref{eq:freudconst}.
+
+Finally fix $v>0$ and take $f^{(r)}$ nonnegative, smooth, supported within $h^2$ of $x_n-hv$ and
+of unit $\mu$-integral. Take successive primitives from $-\infty$. For $j<r$,
+$\norm{f^{(j)}}_1=O(h^{r-j})$. Indeed for $t$ in the support and $x\ge t$ we have
+$\rho(x)/\rho(t)\le\exp(-c(x-t)/h)$ by convexity. Integrating this bound against
+$(x-t)^{r-j-1}/(r-j-1)!$ proves the assertion. The norm therefore tends to one.
+The last-node term gives the displayed profile for $k=1$, the other outer terms are nonnegative,
+and \eqref{eq:core} contributes $o(1)$ after scaling. Taking the supremum over $v$ proves
+\eqref{eq:freudconst} and completes the proof of Theorem~\ref{thm:edge}.
+
+\begin{thebibliography}{99}
+
+\bibitem{CLL} L.-H. Cao, Y.-T. Li and Y. Lin,
+Asymptotic approximations of the continuous Hahn polynomials and their zeros,
+\href{https://arxiv.org/abs/1906.03521}{arXiv:1906.03521}.
+
+\bibitem{DM} B. Della Vecchia and G. Mastroianni,
+Gaussian rules on unbounded intervals, \emph{J. Complexity} \textbf{19} (2003), 247--258.
+
+\bibitem{D} Dinh D\~ung,
+Numerical weighted integration of functions having mixed smoothness, \emph{J. Complexity} \textbf{78}
+(2023), 101757. See \href{https://arxiv.org/abs/2208.09108v3}{arXiv:2208.09108v3}, Theorem 2.2 and Remark
+2.3.
+
+\bibitem{KSG} Y. Kazashi, Y. Suzuki and T. Goda,
+Suboptimality of Gauss--Hermite quadrature and optimality of the trapezoidal rule for functions with
+finite smoothness, \emph{SIAM J. Numer. Anal.} \textbf{61} (2023), 1426--1448. Page references are to
+\href{https://arxiv.org/abs/2202.11420v2}{arXiv:2202.11420v2}.
+
+\bibitem{KM} T. Kriecherbauer and K. T.-R. McLaughlin,
+Strong asymptotics of polynomials orthogonal with respect to Freud weights,
+\emph{Int. Math. Res. Not.} \textbf{1999} (1999), 299--333.
+
+\bibitem{KL} D. G. Kubayi and D. S. Lubinsky,
+Quadrature sums and Lagrange interpolation for general exponential weights, \emph{J. Comput. Appl. Math.}
+\textbf{151} (2003), 383--414. Numbering follows the
+\href{https://lubinsky.math.gatech.edu/Research\%20papers/KubayiLubQuadSums.pdf}{authors' preprint}, 22
+January 2002.
+
+\bibitem{LL} E. Levin and D. S. Lubinsky,
+\emph{Orthogonal Polynomials for Exponential Weights}, CMS Books in Mathematics 4, Springer, New York,
+2001.
+
+\bibitem{UL} E. Levin and D. S. Lubinsky,
+Universality limits for exponential weights, \emph{Constr. Approx.} \textbf{29} (2009), 247--275.
+Numbering follows the
+\href{https://lubinsky.math.gatech.edu/Research\%20papers/UniversExponMar07.pdf}{authors' preprint}.
+
+\bibitem{LW} X. Li and R. Wong,
+On the asymptotics of the Meixner--Pollaczek polynomials and their zeros, \emph{Constr. Approx.}
+\textbf{17} (2001), 59--90.
+
+\bibitem{L} D. S. Lubinsky,
+A survey of weighted polynomial approximation with exponential weights, \emph{Surv. Approx. Theory}
+\textbf{3} (2007), 1--105. \href{https://arxiv.org/abs/math/0701099v1}{arXiv:math/0701099v1}.
+
+\bibitem{LMS} D. S. Lubinsky, H. N. Mhaskar and E. B. Saff,
+A proof of Freud's conjecture for exponential weights, \emph{Constr. Approx.} \textbf{4} (1988), 65--83.
+
+\bibitem{N} F. W. J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, Chapters 9 and 18.
+
+\bibitem{ST} G. \'Swiderski and B. Trojan,
+Asymptotic behaviour of Christoffel--Darboux kernel via three-term recurrence relation I,
+\emph{Constr. Approx.} \textbf{54} (2021), 49--116.
+Numbering follows \href{https://arxiv.org/abs/1909.09107v2}{arXiv:1909.09107v2}.
+
+\bibitem{S} Y. Suzuki,
+Suboptimality of Gaussian quadrature for Freud and logistic weights in weighted Sobolev spaces,
+\href{https://arxiv.org/abs/2611.11545v1}{arXiv:2611.11545v1}, 8 November 2026.
+
+\end{thebibliography}
+\end{document}

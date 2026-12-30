@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dd}{\,\mathrm d}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Line concentration for mixed volumes]{Line concentration for mixed volume measures\\
+of symmetric convex bodies in three dimensions}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex (GPT-6.3 Astra)
+developed the reduction to exposed faces and the argument by horizontal
+sections and the equality proof. A separate session supplied the median identity, and separate
+sessions reviewed the inequality and its equality case. Codex drafted the paper.}
+\date{December 29, 2026}
+\begin{abstract}
+For any three origin-symmetric convex bodies in $\R^3$, the two unit
+vectors of a line carry at most one third of the total mass of their
+mixed volume measure. At equality the rest of the measure is carried by
+a complementary plane. We reduce this case of a question of Sun and Xiong
+to convex hulls of opposite planar faces. Integrating their horizontal
+sections gives a deficit formula in which the median of the odd parts
+of three support functions is controlled by the Wirtinger inequality.
+\end{abstract}
+\maketitle
+
+\section{A question about concentration}
+Write $V$ for mixed volume in $\R^3$, $A$ for mixed area in $\R^2$,
+and $S(K,J,\cdot)$ for mixed surface area measure in $\R^3$.
+We use $V(K,K,K)=\vol_3(K)$ and $A(P,P)=\vol_2(P)$.
+For a triple $K_1,K_2,K_3$ the mixed volume measure of
+Sun and Xiong \cite[Definition 1.1]{SX} is
+\[
+ \dd M=\frac19\sum_{i=1}^3 h_{K_i}\dd S(K_j,K_k,\cdot),
+ \qquad \{j,k\}=\{1,2,3\}\setminus\{i\},
+\]
+where $h$ denotes a support function. Each term before multiplication
+by $1/9$ has mass $3V(K_1,K_2,K_3)$. The three bodies enter
+symmetrically.
+
+Sun and Xiong \cite[Problem in the introduction]{SX} ask about the
+subspace concentration condition. In dimension three this bounds the
+fraction of mass carried by a proper subspace by its dimension divided
+by three, and asks for support on the union of two complementary
+subspaces in the case of equality. Theorems 1.1 and 1.2 of \cite{SX2}
+give bounds when two bodies are zonotopes or all three are zonoids.
+
+\begin{theorem}\label{main}
+Let $K_1,K_2,K_3$ be arbitrary origin-symmetric compact convex bodies
+with interior in $\R^3$. For every line $L$ through the origin,
+\[
+ M(L\cap\sph^2)\le \tfrac13 V(K_1,K_2,K_3).
+\]
+If equality holds there is a plane $F$ complementary to $L$ such
+that $M$ is carried by $(L\cup F)\cap\sph^2$.
+\end{theorem}
+
+The constant is attained by three identical cubes with $L$ normal
+to a face. The theorem addresses concentration on lines.
+We leave open the plane bound for general symmetric triples.
+
+Some centering assumption matters in the question. If one allows
+arbitrary bodies containing the origin, already two identical triangles
+with vertices $(\pm2,-1),(0,1/2)$ in the plane give the ordinary
+cone-volume measure. The vertical line carries the cone on the base,
+of area $2$ out of total area $3$. This exceeds $1/2$.
+
+\section{Exposed faces}
+Rotate $L$ to the vertical axis. By separate homogeneity of $M$ and
+$V$ we can scale the bodies to have upper and lower heights $1$ and
+$-1$. Write $P_i$ for the horizontal projection of the face of $K_i$
+at height $1$. Its face at height $-1$ projects to $-P_i$.
+At the north pole the atom of $S(K_j,K_k,\cdot)$ is $A(P_j,P_k)$.
+Indeed the top face of $K_j+tK_k$ projects to $P_j+tP_k$.
+Compare the linear coefficients in its area and the surface area
+atom of the sum, using the standard polarization identities
+\cite[Ch.~5]{Schneider}. The south pole gives the same value, so
+\[
+ M(L\cap\sph^2)=\frac{2}{9}\sum_{j<k}A(P_j,P_k).
+\]
+Put $T(P)=\conv((P\times\{1\})\cup((-P)\times\{-1\}))$.
+Since $T(P_i)\subseteq K_i$, mixed volume monotonicity reduces
+the inequality in Theorem~\ref{main} to the following lemma.
+
+\begin{lemma}\label{slab}
+For nonempty compact convex sets $P_1,P_2,P_3\subset\R^2$,
+\begin{equation}\label{goal}
+ 3V(T(P_1),T(P_2),T(P_3))\ge 2\sum_{j<k}A(P_j,P_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{slab}]
+We may work with planar polygons. Approximating each $P_i$ in the
+Hausdorff metric preserves the limit of both sides of \eqref{goal},
+since $T$ is continuous and mixed volumes are continuous even for
+lower-dimensional arguments. This approximation takes place after
+computing the two atoms exactly.
+
+\subsection*{Slicing the mixed volume}
+Parametrize the unit circle by $u=(\cos\theta,\sin\theta)$.
+Write $h_i=h_{P_i}(u)$, $\bar h_i=h_{P_i}(-u)$ and
+\[
+ e_i=(h_i+\bar h_i)/2,\qquad d_i=(h_i-\bar h_i)/2,
+ \qquad B(f,g)=fg-f'g'.
+\]
+Primes denote almost everywhere angular derivatives. All unspecified
+integrals below are over a full period in $\theta$.
+For a polygon support function $h$, the measure $h''+h$ is
+nonnegative. Between edge normals $h$ is linear in $u$ and at an edge
+normal the jump of $h'$ is the edge length. Thus for Lipschitz $f$,
+\begin{equation}\label{parts}
+ \int B(f,h)\dd\theta=\int f\dd(h''+h).
+\end{equation}
+The signed sum of the areas of the triangles from the origin to
+the edges gives $\vol_2(P)=\frac12\int B(h_P,h_P)\dd\theta$.
+Polarization gives $2A(P_j,P_k)=\int B(h_j,h_k)\dd\theta$.
+
+For $t_1,t_2,t_3>0$ consider the horizontal section at height $z$
+of $\sum_i t_iT(P_i)$. Its support function is
+\begin{equation}\label{section}
+ H_z=\sum_i t_i e_i+
+       \max\left\{\sum_i s_i d_i:\ |s_i|\le t_i,\ \sum_i s_i=z\right\}.
+\end{equation}
+In fact the section of $t_iT(P_i)$ at height $s_i$ is
+$\frac12(t_i+s_i)P_i+\frac12(t_i-s_i)(-P_i)$.
+Starting at $z=-\sum t_i$, maximize in \eqref{section} by raising
+the $s_i$ from $-t_i$ to $t_i$ in decreasing order of $d_i$.
+Transferring any available increment to a larger $d_i$ can only
+increase the value.
+
+At each angle sort $d_\ell=a\le d_p=b\le d_r=c$.
+A finite partition into angular intervals fixes this ordering and the
+linear pieces of the six support functions, independently of $t_i$
+and $z$. Indeed on each initial linear piece the difference of two
+$d_i$ is linear in $u$, so it vanishes identically or has finitely
+many zeros. Persistent ties have equal derivatives and can be
+resolved in either order.
+
+During the stage in which $s_i$ varies,
+\[
+ H_z=t_j F_j+t_k F_k+t_i e_i+s_i d_i,
+\]
+where $F_j=h_j$ for a completed stage and $F_j=\bar h_j$ for a stage
+yet to begin, and likewise for $k$. The stage endpoints in $z$ are
+constant on the angular interval. For fixed $t_i$ the support functions
+and their angular derivatives are bounded uniformly in $z$, by the
+piecewise formula. We may integrate $\frac12 B(H_z,H_z)$ first in
+$z$ and then in $\theta$. With $\dd z=\dd s_i$ the integral over
+this stage equals
+\[
+ t_i B(D,D)+\tfrac13 t_i^3 B(d_i,d_i),
+ \qquad D=t_j F_j+t_k F_k+t_i e_i.
+\]
+Its $t_1t_2t_3$ coefficient is $2B(F_j,F_k)$. The corresponding
+coefficient in the volume polynomial is $6V$, where $V$ now abbreviates
+the mixed volume in \eqref{goal}. Summing the three stages gives
+\begin{equation}\label{sorted}
+ 3V=\int\big[B(h_p,h_r)+B(\bar h_\ell,h_r)+
+                   B(\bar h_\ell,\bar h_p)\big]\dd\theta .
+\end{equation}
+The indices in this integrand refer to the order at the given angle.
+
+\subsection*{The median identity}
+Define globally Lipschitz, nonnegative functions
+\[
+ \alpha_i=\min(d_i,b)-a,\qquad \beta_i=c-\max(d_i,b).
+\]
+We claim the following exact expression for the deficit in Lemma~\ref{slab}.
+\begin{align}\label{identity}
+ 3V-2\sum_{j<k}A(P_j,P_k)
+ &=\sum_i\int [B(\alpha_i,h_i)+B(\beta_i,\bar h_i)]\dd\theta\notag\\
+ &\quad+2\int ((b')^2-b^2)\dd\theta .
+\end{align}
+Indeed by parity the integral of $B(e_i,d_j)$ is zero for each fixed
+pair. Subtracting the mixed areas from \eqref{sorted} thus leaves
+the integral of
+\[
+ B(e_\ell,c-b)+B(e_p,c-a)+B(e_r,b-a)-2B(a,c).
+\]
+In sorted order the values of the two triples $\alpha,\beta$ are
+$(0,b-a,b-a)$ and $(c-b,c-b,0)$. Expand the right side of
+\eqref{identity} and use
+\[
+ B(b-a,b+c)-B(c-b,a+b)=2B(b,b)-2B(a,c)
+\]
+to get exactly the same integrand.
+
+Every summand in the first line of \eqref{identity} is nonnegative
+by \eqref{parts}. Using the globally defined functions in this
+step accounts for the boundaries where the ordering changes.
+Finally, taking antipodes negates all three $d_i$ and therefore
+also their median $b$. In particular $b$ has mean zero. The periodic
+Wirtinger inequality gives $\int b^2\dd\theta\le\int(b')^2\dd\theta$
+by the Fourier series of $b$, since each nonzero frequency has absolute
+value at least one. This proves Lemma~\ref{slab} and the inequality in
+Theorem~\ref{main}.
+
+\end{proof}
+
+\section{Equality for a line}
+We complete the proof of Theorem~\ref{main}. Assume equality, so
+\eqref{goal} is also an equality. Write $T_i=T(P_i)$. Replacing any
+subset of the $T_i$ by the corresponding $K_i$ preserves mixed volume,
+since the results are bounded between the same two values by monotonicity.
+
+\subsection*{Removing a common shear}
+For arbitrary compact convex $P_i$, both \eqref{sorted} and
+\eqref{identity} follow by polygonal approximation. Here are details
+of the passage to the limit. The supports converge uniformly and
+their derivatives converge almost everywhere. Indeed, at any direction
+where the limiting and all approximating supports are differentiable,
+the supporting points are unique and converge by compactness. The
+angular derivative is the scalar product of the supporting point
+with the unit tangent. A common circumradius about the origin bounds
+all these derivatives.
+
+For Lipschitz functions that coincide on a set, their derivatives
+coincide almost everywhere on that set, by differentiability at
+accumulation points. Thus, outside a null set, any two tied $d_i$
+also agree in derivative. The ordered functions and their derivatives
+therefore converge almost everywhere, as do the minima and maxima in
+$\alpha_i,\beta_i$. For the integrand in \eqref{sorted}, exchanging
+two tied stages preserves the sum. Indeed, for the two stages
+exchanged, the change up to sign is $2B(d_i-d_j,F_k)$, where $F_k$
+is unchanged. Every ordering along a subsequence that stabilizes
+is admissible in the limit. Dominated convergence now gives both
+identities, and also the planar mixed area formula. The first line
+on the right of \eqref{identity} remains nonnegative by approximation.
+
+Consequently the median attains equality in Wirtinger's inequality.
+Only first harmonics can occur, so $b(u)=v\cdot u$ for some $v\in\R^2$.
+Apply the shear $(x,z)\mapsto(x-zv,z)$. It replaces $P_i$ by $P_i-v$
+and $d_i$ by $d_i-b$. It preserves all the mixed volumes above and
+the mixed areas of the faces. The inverse transpose fixes the vertical
+axis, and carries complementary subspaces to complementary subspaces.
+Indeed under an invertible linear map $G$ the mixed area measure is
+transported by $w\mapsto G^{-t}w/|G^{-t}w|$ with the positive weight
+$|\det G|\,|G^{-t}w|$, by testing against support functions in the
+mixed volume formula. Thus we can assume $b=0$.
+
+Let $Q_i=\conv(P_i\cup(-P_i))$ and $R_i$ be the horizontal projections
+of $T_i$ and $K_i$, respectively. Then $h_{Q_i}=e_i+|d_i|$. Since
+$a\le b=0\le c$, the functions in \eqref{sorted} are exactly the
+corresponding supports of $Q_i$, including derivatives almost
+everywhere. On $\{d_i=0\}$ we use $d_i'=0$ almost everywhere. Hence
+\[
+ 3V(T_1,T_2,T_3)=2\sum_{j<k} A(Q_j,Q_k)
+               =2\sum_{j<k} A(P_j,P_k).
+\]
+By inclusion, $A(Q_j,Q_k)=A(P_j,P_k)$ for every distinct pair.
+
+\subsection*{Reading support from projections}
+Write $S(U)$ for the planar length measure $h_U''+h_U$ on the
+circle, also for lower-dimensional sets. For a unit vector $v$,
+write $\pi_v$ for projection onto $v^\perp$. For compact convex
+$C,D\subset\R^3$ we have
+\begin{equation}\label{proj}
+ \int_{\sph^2}|w\cdot v|\dd S(C,D,w)=2A(\pi_v C,\pi_v D).
+\end{equation}
+For $C=D$ this follows by adding $t[-v,v]$ and comparing volume
+coefficients using parallel fibers. Polarization gives the formula.
+
+Each $C_i$ below is either $T_i$ or $K_i$ and $U_i$ denotes its
+horizontal projection. Whenever
+\begin{equation}\label{key}
+ A(U_i,U_j)=A(P_i,P_j),
+\end{equation}
+$S(C_i,C_j,\cdot)$ is carried by the poles and the equator.
+In fact, for $v$ vertical the two atoms already supply the entire
+integral in \eqref{proj}.
+
+Let $Z(U)=U\times[-1,1]$. If \eqref{key} holds and the projected
+mixed areas in every vertical plane agree with those of the cylinders
+$Z(U_i),Z(U_j)$, then the equatorial part of $S(C_i,C_j,\cdot)$ is
+\begin{equation}\label{cyl}
+ S(U_i)+S(U_j).
+\end{equation}
+Indeed this is the equatorial part for the cylinders by polarization
+of the lateral area formula for prisms, extended by continuity.
+Horizontal $v$ in \eqref{proj} then give the same integrals against
+$|\cos(\theta-\phi)|$ for the two even equatorial measures, for
+every $\phi$. These tests determine an even measure since the Fourier
+coefficients of $|\cos|$ are nonzero at every even frequency, as
+direct integration shows.
+
+For $T_i,T_j$, condition \eqref{key} already holds. In the vertical
+plane with horizontal unit direction $u$, the projection of $T_i$
+is the sum of the symmetric segments with endpoints
+$\pm(e_i,0)$ and $\pm(d_i,1)$. Two symmetric segments generated
+by vectors $x,y$ have mixed area $2|\det(x,y)|$. Thus the projected
+mixed area for this pair is
+\[
+ 2(e_i+e_j+|d_i-d_j|)=2(h_{Q_i}+h_{Q_j}),
+\]
+because $d_i d_j\le0$. This is the cylinder value. Apply
+\eqref{cyl} to $T_j,T_k$. Since replacing $T_i$ by $K_i$ preserves
+mixed volume and pole heights, the nonnegative difference
+$h_{R_i}-h_{Q_i}$ integrates to zero against $S(Q_j)+S(Q_k)$.
+In particular, for all $i\ne j$,
+\begin{equation}\label{replace}
+ A(R_i,Q_j)=A(Q_i,Q_j)=A(P_i,P_j),\qquad
+ h_{R_i}=h_{Q_i}\quad\text{on }\operatorname{supp}S(Q_j).
+\end{equation}
+
+\subsection*{Replacing the second body}
+We show that \eqref{cyl} applies also to $K_i,T_j$. Equation
+\eqref{replace} gives \eqref{key}. If $d_j(u)=0$, the projection
+of $T_j$ in the vertical plane is a rectangle. Its mixed area
+with the projection of $K_i$ depends only on the horizontal and
+vertical widths of that projection, by decomposition into segments.
+These agree with the widths for $Z(R_i)$.
+
+For $d_j(u)\ne0$, we claim that $h_{R_i}(u)=h_{Q_i}(u)$.
+For $U=R_i$ or $Q_i$, monotonicity and \eqref{replace} give
+\[
+ A(U,Q_j)=A(U,P_j)=A(U,-P_j),
+\]
+using also $U=-U$. Therefore $S(U)$ vanishes on $\{d_j\ne0\}$,
+where at least one of the two face supports is strictly below
+$h_{Q_j}$. It suffices to consider $u$ outside
+$\operatorname{supp}S(Q_j)$. On the open component arc containing
+$u$, $h_{Q_j}$ is a linear form, since $h_{Q_j}''+h_{Q_j}=0$
+there. This form comes from a single exposed point. If $d_j$ were
+zero anywhere on the arc, both $P_j$ and $-P_j$ would contain that
+point, forcing $d_j$ to vanish on the entire arc. The case
+$Q_j=\{0\}$ already has $d_j=0$ everywhere.
+
+Thus $h_{R_i}$ and $h_{Q_i}$ are both linear forms on this arc.
+Its length is strictly less than $\pi$, since $h_{R_i}$ is positive
+even at the endpoints. Their common endpoint values from
+\eqref{replace} determine the same linear form. This proves the
+claim, including the case of degenerate faces. Now
+$T_i\subseteq K_i\subseteq Z(R_i)$ and $T_j\subseteq Z(Q_j)$
+bound the projected mixed area between the value for $T_i,T_j$
+and the cylinder value. The claim makes these equal.
+
+Finally $S(K_i,T_j,\cdot)$ has equatorial part $S(R_i)+S(Q_j)$.
+Replacing $T_k$ by $K_k$ in the triple with this pair preserves
+mixed volume, so $h_{R_k}-h_{Q_k}$ integrates to zero against
+$S(R_i)$. Thus $A(R_k,R_i)=A(Q_k,R_i)=A(P_k,P_i)$ for each
+distinct pair. By \eqref{key} all three full mixed area measures
+are carried by the poles and equator. Undoing the shear gives the
+asserted common complementary plane. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{Schneider} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+Theory}, 2nd expanded ed., Cambridge University Press, 2014.
+\bibitem{SX} Q.~Sun and G.~Xiong, \emph{Subspace concentration of mixed
+volume measures}, Adv. Appl. Math. \textbf{147} (2023), 102503,
+\href{https://doi.org/10.1016/j.aam.2023.102503}{doi:10.1016/j.aam.2023.102503}.
+\bibitem{SX2} Q.~Sun and G.~Xiong, \emph{Subspace concentration of zonoids
+and a sharp Minkowski mixed volume inequality}, Adv. Math.
+\textbf{457} (2024), 109934,
+\href{https://doi.org/10.1016/j.aim.2024.109934}{doi:10.1016/j.aim.2024.109934}.
+\end{thebibliography}
+\end{document}

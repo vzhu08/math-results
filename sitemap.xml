@@ -4,6 +4,8 @@
 <url><loc>https://vzhu08.github.io/math-results/record/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/about/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/abelian-twisted-lengths/twisted/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/alfeld-stress/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/alternating-stability/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/amrr-constant-term/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/anti-gauss/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/asymmetric-fourier-zeros/paper/</loc></url>
@@ -33,6 +35,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/erdos-695/localseed/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/erdos-695/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/erdos-889/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/euler-muscl-entropy/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/eulerian-orientations/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/evolution-variation/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/external-bisections/paper/</loc></url>
@@ -40,6 +43,8 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/fgm-three/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/fibonacci-density/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/folded-wire/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/gauss-freud-logistic/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/gauss-sample-radius/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/graph-divisor-expansion/expansion/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/graphex-sampling/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/green3d/paper/</loc></url>
@@ -52,6 +57,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/hybrid-diffusion/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/hyperpfaffian-duality/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/inexact-steps/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/jacobi-edge/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/joint-log-quadrature/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/joint_similarity/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/kfold-risk/paper/</loc></url>
@@ -60,6 +66,8 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/life-with-three-step-memory/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/local-monotone-decomposition/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/marcinkiewicz-weights/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/mixed-volume-concentration/mixed/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/mixed-volume-concentration/planes/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/monochromatic-poisson/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/monomial-envelopes/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/nonnegative-control-impulses/paper/</loc></url>
@@ -67,6 +75,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/odd-core-size-limit/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/odd_cubature/odd/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/operator-persistence/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/optimal-lebesgue/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/orbit-width/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/p-adic-four-cubes/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/peg-solitaire-scores/paper/</loc></url>
@@ -84,6 +93,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/rare-patterns/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/relu-plane/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/representation-range/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/reversible-clt/reversible/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/rfem/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/rigid-trominoes/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/rwg-mst/paper/</loc></url>
@@ -106,6 +116,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/subdiagonal-radius/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/subtree-polynomials/inflections/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/sulanke-two-marks/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/sun-xiong-concentration/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/sup-norm-periods/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/suzuki-transversals/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/sylvester-lipschitz/paper/</loc></url>
@@ -153,6 +164,10 @@
 <url><loc>https://vzhu08.github.io/math-results/results/additive-basis/projections/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/additive-basis/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/additive-basis/verification/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/alfeld-stress/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/alternating-stability/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/alternating-stability/sections/stable-projections-without-global-regularity/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/alternating-stability/lean/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/amrr-constant-term/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/amrr-constant-term/sections/literal-reversed-exponents/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/amrr-constant-term/sections/triangular-coefficient-identity/</loc></url>
@@ -253,6 +268,8 @@
 <url><loc>https://vzhu08.github.io/math-results/results/erdos-889/sections/finite-prime-support-certificate/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/erdos-889/sections/lean-reduction-for-the-bound-at-330/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/erdos-889/lean/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/euler-muscl-entropy/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/euler-muscl-entropy/lean/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/colors/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/conjecture-a/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/eulerian-orientations/greedy/</loc></url>
@@ -284,6 +301,13 @@
 <url><loc>https://vzhu08.github.io/math-results/results/folded-wire/saturation/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/folded-wire/simultaneous/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/folded-wire/transport/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-freud-logistic/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-freud-logistic/sections/exact-bulk-constants/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-freud-logistic/sections/exact-endpoint-constants/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-sample-radius/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-sample-radius/sections/exact-endpoint-radii/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-sample-radius/sections/maximizer-transition/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/gauss-sample-radius/sections/high-smoothness-transition/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/gauss-sampling/higher/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/gauss-sampling/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/gauss-sampling/verification/</loc></url>
@@ -336,6 +360,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/independent-set-counts/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/independent-set-counts/verification/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/inexact-steps/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/jacobi-edge/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/joint-log-quadrature/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/joint-log-quadrature/sections/two-small-spread-regimes/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/joint-log-quadrature/sections/two-reciprocal-moments/</loc></url>
@@ -380,6 +405,8 @@
 <url><loc>https://vzhu08.github.io/math-results/results/lucas-values/tail/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/marcinkiewicz-weights/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/middle-levels/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/mixed-volume-concentration/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/mixed-volume-concentration/sections/plane-concentration-with-homothetic-projections/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/sections/two-passes-when-means-escape/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/monochromatic-poisson/sections/sharp-error-for-graphs/</loc></url>
@@ -411,6 +438,10 @@
 <url><loc>https://vzhu08.github.io/math-results/results/odd-core-size-limit/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/odd_cubature/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/operator-persistence/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/optimal-lebesgue/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/optimal-lebesgue/sections/sharp-remainder-for-the-minimum-constant/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/optimal-lebesgue/sections/minimizing-node-and-weight-profiles/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/optimal-lebesgue/sections/eventual-curvature-transition/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/orbit-width/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/orbit-width/sections/exact-width-at-a-tight-prime/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/orbit-width/sections/one-heavy-orbit-cycle/</loc></url>
@@ -500,6 +531,12 @@
 <url><loc>https://vzhu08.github.io/math-results/results/residue-orbits/seventh/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/residue-orbits/shifts/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/residue-orbits/sieve/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/reversible-clt/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/reversible-clt/sections/moving-window-criterion/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/reversible-clt/sections/spectral-necessity/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/reversible-clt/sections/adjacent-average-reduction/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/reversible-clt/sections/conditional-fourier-escape/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/reversible-clt/sections/functional-convergence/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rfem/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rigid-trominoes/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/rigid-trominoes/sections/fifty/</loc></url>
@@ -564,6 +601,8 @@
 <url><loc>https://vzhu08.github.io/math-results/results/sun-products/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sun-products/verification/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sun-series/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sun-xiong-concentration/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sun-xiong-concentration/sections/optimality-and-nonattainment/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sup-norm-periods/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sup-norm-periods/lean/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/suzuki-transversals/</loc></url>

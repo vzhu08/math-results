@@ -1,0 +1,234 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\G}{\mathrm{Gr}}
+\newcommand{\dd}{\,\mathrm d}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Sharp subspace concentration]{Sharp subspace concentration for the\\
+higher cone-volume measures}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex (GPT-6.3 Astra)
+identified the problem, developed the proofs and drafted the paper.
+Separate sessions of the same model checked the arguments.}
+\date{December 29, 2026}
+\begin{abstract}
+We prove the subspace concentration conjecture of Sun and Xiong.
+For an origin-symmetric convex body in $\R^n$, a $d$-plane carries at
+most $(d-i)/(n-i)$ of the $i$th cone-volume measure when $0\le i\le d<n$.
+For $0<i<d$ the bound is strict for each body and is approached by
+elongating a ball in the directions perpendicular to the plane.
+The inequality follows by applying ordinary cone-volume concentration
+in projections. Strictness follows from the incompatible equality
+conditions obtained as the projecting planes approach a common limit.
+\end{abstract}
+\maketitle
+
+\section{The inequality}
+Let $K$ be a compact convex set with nonempty interior in $\R^n$, $n\ge2$,
+and suppose $K=-K$. Write $B$ for the Euclidean unit ball, $h_K$ for
+the support function and $V$ for mixed volume. Brackets denote repetitions.
+For $0\le i<n$ put $m=n-i$ and write
+\[
+ W_i(K)=V(K[m],B[i]),\qquad
+ \dd W_{i;K}(u)=\frac{h_K(u)}{n}\dd S_{m-1}(K,u).
+\]
+Here $S_{m-1}(K,\cdot)$ is the mixed area measure of $m-1$ copies of
+$K$ and $i$ copies of $B$. Thus $W_{i;K}$ has total mass $W_i(K)$.
+We write the mass of the unit vectors in a linear subspace $E$ simply
+as $W_{i;K}(E)$.
+
+Sun and Xiong \cite[Corollary 1.3]{SX} bounded the fraction of mass
+in a $d$-plane by $d/(n-i)$ for zonoids. In their concluding open problem
+they asked for the stronger estimate below for all origin-symmetric
+bodies. We also determine its optimality and attainment at intermediate
+orders.
+
+\begin{theorem}\label{main}
+For every linear subspace $E\subset\R^n$ of dimension $d<n$ and
+each integer $0\le i\le d$,
+\begin{equation}\label{eq:bound}
+ \frac{W_{i;K}(E)}{W_i(K)}\le\frac{d-i}{n-i}.
+\end{equation}
+If $0<i<d$, the inequality is strict, and for each fixed $E$ the
+right-hand side is the supremum over all such $K$.
+\end{theorem}
+
+When $i=0$ this is the ordinary cone-volume inequality of
+B\"or\"oczky, Lutwak, Yang and Zhang \cite[Theorem 5.2]{BLYZ}.
+An origin-centered cube with $E$ spanned by coordinate axes gives
+equality, since all $2n$ facet normals carry equal masses. At the other
+endpoint, $i=d$, the mass on $E$ vanishes.
+
+\section{Projection and localization}
+Write $P_F$ for orthogonal projection onto $F\in\G(n,m)$, and use the
+rotation-invariant probability measure $\dd F$. Let $C_F$ be the ordinary
+cone-volume measure of $P_F K$ within $F$. In particular its total mass
+is $v(F)=\vol_m(P_F K)$. For a subspace $L\subset F$, write
+$w(F,L)=C_F(L\cap\sph^{n-1})$. Put $c=\kappa_n/\kappa_m$, where $\kappa_r$
+is the volume of the unit ball in $\R^r$.
+
+The projection formula for area measures is due to Schneider
+\cite{S75}, see also \cite[(1.4)]{Weil}. For $1<m<n$ its specialization
+to area measures of order $m-1$, weighted by the support function,
+gives the identity below. We include a derivation to fix the constant
+and to control singular mass when the subspaces move.
+
+\begin{lemma}\label{proj}
+For every linear subspace $E$,
+\begin{equation}\label{avg}
+ W_{i;K}(E)= c\int_{\G(n,m)} w(F,E\cap F)\dd F,\qquad
+ W_i(K)=c\int_{\G(n,m)}v(F)\dd F.
+\end{equation}
+For fixed dimensions the function $w$ is upper semicontinuous on
+the space of pairs $(F,L)$ with $L\subset F$.
+\end{lemma}
+
+\begin{proof}
+For any nonempty compact convex set $M$ define
+\[
+ T(M)=V(K[m-1],B[i],M),\qquad
+ T_F(M)=V^F((P_F K)[m-1],P_F M),
+\]
+where $V^F$ is mixed volume in $F$. The second identity in \eqref{avg}
+is the Cauchy--Kubota formula. Apply this formula to $K+tM$ for $t\ge0$.
+Comparison of linear coefficients and division by $m$ give
+\begin{equation}\label{mixed}
+ T(M)=c\int_{\G(n,m)} T_F(M)\dd F.
+\end{equation}
+Indeed both sides before comparison are polynomials of degree at most
+$m$. Their linear coefficients are fixed linear combinations of the values
+at $0,1,\dots,m$. Projected volumes at these arguments vary continuously
+with $F$, as seen in local orthonormal frames. These formulas allow
+lower-dimensional test sets $M$ by continuity. We use the standard
+mixed-volume and area-measure identities of \cite[Ch.~5]{Schneider}.
+
+Set $D_E=B\cap E^\perp$ and $M_j=\conv(K\cup jD_E)$. For unit $u$,
+\[
+ h_{M_j}(u)-h_{jD_E}(u)
+ =\max\{h_K(u)-j\lVert P_{E^\perp}u\rVert,0\}
+ \ \downarrow\ h_K(u)\mathbf1_E(u).
+\]
+Since $nT(M)=\int h_M\dd S_{m-1}(K)$, the difference
+$T(M_j)-T(jD_E)$ decreases to $W_{i;K}(E)$. In $F$, the support of
+$P_F M$ in direction $u\in F$ is $h_M(u)$. The same calculation
+with ordinary surface area in $F$ therefore gives
+\[
+ 0\le T_F(M_j)-T_F(jD_E)\le v(F),\qquad
+ T_F(M_j)-T_F(jD_E)\ \downarrow\ w(F,E\cap F).
+\]
+For $m=1$ the surface area measure counts the two unit directions,
+as follows from the length of an interval. Dominated convergence in
+\eqref{mixed} proves the first identity in \eqref{avg}.
+
+Finally use $L$ in place of $E$ in the projected calculation.
+Each difference is continuous jointly in $(F,L)$, since $D_L$ varies
+continuously in the Hausdorff metric, as do the hulls and their
+projections in local frames. The decreasing limit is upper semicontinuous.
+\end{proof}
+
+\section{The bound and strictness}
+Put $k=d-i$, $q=n-d$, so $m=k+q$. For almost every $F$,
+$\dim(E\cap F)=k$. Indeed $P_{E^\perp}|_F$ has rank $q$ except on
+the proper determinantal subset of the Grassmannian on which all
+maximal minors vanish. Equivalently, one may span $F$ by the columns
+of a standard Gaussian $n\times m$ matrix in coordinates adapted to
+$E$. Its last $q$ rows have rank $q$ almost surely, and the distribution
+of the span is rotation invariant.
+
+If $k=0$, the generic intersection has no unit directions. Otherwise
+$0<k<m$, and $P_F K$ is an origin-symmetric convex body in $F$.
+By \cite[Theorem 5.2]{BLYZ},
+\begin{equation}\label{slice}
+ w(F,E\cap F)\le (k/m)v(F)
+\end{equation}
+whenever $\dim(E\cap F)=k$. Integration using Lemma~\ref{proj}
+proves \eqref{eq:bound}.
+
+Suppose now $0<i<d$ and equality holds in \eqref{eq:bound}.
+Then equality holds in \eqref{slice} on a full-measure set of planes
+with $\dim(E\cap F)=k$. This set is dense, since every nonempty open
+set has positive invariant measure. On the open set where the
+intersection has dimension $k$, the map $F\mapsto E\cap F$ is
+continuous. Indeed any subsequential limit of the intersections is
+a $k$-plane contained in the limiting intersection. As $v$ is
+continuous, upper semicontinuity in Lemma~\ref{proj} gives
+\begin{equation}\label{closed}
+ w(F,L)\ge (k/m)v(F)
+\end{equation}
+on the closure of the graph of this map.
+
+Choose a $(k+1)$-plane $U\subset E$, possible since $i>0$.
+Choose a $(q-1)$-plane $Q\subset E^\perp$ and a unit vector
+$v_0\in E^\perp\cap Q^\perp$. Fix $F_0=U\oplus Q$.
+For \emph{every} $k$-plane $L\subset U$, choose a unit
+$u\in U\cap L^\perp$. The planes
+\[
+ F_s=L\oplus Q\oplus\R(u+s v_0),\qquad s>0,
+\]
+meet $E$ exactly in $L$ and converge to the same $F_0$. Thus
+\eqref{closed} gives $w(F_0,L)\ge(k/m)v(F_0)>0$ for all these $L$.
+Yet each unit vector of $F_0$ lies in a set of invariant measure zero
+of the hyperplanes of $U$. Integrating the incidence indicator first
+over those hyperplanes and then against the finite measure $C_{F_0}$
+shows by Tonelli's theorem that the average of $w(F_0,L)$ is zero.
+This contradiction proves strictness.
+
+\section{Sharpness}
+Keep $0<i<d$ and take $D=B\cap E^\perp$, $K_t=B+tD$ for $t>0$.
+A mixed volume with more than $q$ copies of $D$ vanishes. Indeed
+adding $tD$ to any fixed compact convex set gives volume
+$O(t^q)$ by enclosure in a product of balls. Apply this observation
+to the sum of the remaining arguments and use nonnegativity of the
+mixed coefficients. Also $b=V(D[q],B[n-q])>0$, since $B+tD$
+contains $(B\cap E)+tD$ of volume $\kappa_d\kappa_q t^q$.
+Consequently
+\[
+ W_i(K_t)=\binom{m}{q}b\,t^q+O(t^{q-1}).
+\]
+
+Use the cutoff from Lemma~\ref{proj} with $M_j=\conv(K_t\cup jD)$.
+In the difference
+\[
+ V(K_t[m-1],B[i],M_j)-V(K_t[m-1],B[i],jD)
+\]
+expand only the $m-1$ copies of $K_t$. Every resulting difference
+is nonnegative by monotonicity. Retain the terms with $q$ copies
+of $tD$, possible because $k\ge1$. The negative term then vanishes
+and $M_j$ contains $B$. The resulting lower bound is independent of
+$j$, so passage to the limit gives
+\[
+ W_{i;K_t}(E)\ge \binom{m-1}{q} b\,t^q.
+\]
+The ratio of the two binomial coefficients is $(m-q)/m=k/m$.
+Together with \eqref{eq:bound} this proves that the mass fractions
+converge to the asserted supremum.
+
+\begin{thebibliography}{9}
+\bibitem{BLYZ} K.~J. B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang,
+\emph{The logarithmic Minkowski problem}, J. Amer. Math. Soc.
+\textbf{26} (2013), 831--852.
+\bibitem{S75} R.~Schneider, \emph{Kinematische Ber\"uhrma\ss e f\"ur
+konvexe K\"orper und Integralrelationen f\"ur Oberfl\"achenma\ss e},
+Math. Ann. \textbf{218} (1975), 253--267.
+\bibitem{Schneider} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+Theory}, 2nd expanded ed., Cambridge University Press, 2014.
+\bibitem{SX} Q.~Sun and G.~Xiong, \emph{Subspace concentration of zonoids
+and a sharp Minkowski mixed volume inequality}, Adv. Math.
+\textbf{457} (2024), 109934,
+\href{https://doi.org/10.1016/j.aim.2024.109934}{doi:10.1016/j.aim.2024.109934}.
+\bibitem{Weil} W.~Weil, \emph{Grassmann measures of convex bodies},
+\href{https://arxiv.org/abs/1706.07651}{arXiv:1706.07651} (2017).
+\end{thebibliography}
+\end{document}
