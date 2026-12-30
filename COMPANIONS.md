@@ -634,3 +634,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | [Adjacent average reduction](results/reversible-clt/README.md#adjacent-average-reduction) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#adjacent-averages-of-reversible-observables) |
 | [Conditional Fourier escape](results/reversible-clt/README.md#conditional-fourier-escape) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#conditional-diffusive-escape-for-reversible-chains) |
 | [Functional convergence](results/reversible-clt/README.md#functional-convergence) | Written · [Paper](results/reversible-clt/reversible.pdf) | [Believed novel](PRIOR-WORK.md#functional-convergence-from-adjacent-averages) |
+
+## [Mixed volume concentration in three dimensions](results/mixed-volume-concentration/README.md)
+
+| Result | Evidence | Novelty |
+|---|---|---|
+| [Plane concentration with homothetic projections](results/mixed-volume-concentration/README.md#plane-concentration-with-homothetic-projections) | Written · [Plane paper](results/mixed-volume-concentration/planes.pdf) | [Believed novel](PRIOR-WORK.md#plane-concentration-for-matched-projections) |

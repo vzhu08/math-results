@@ -2431,3 +2431,13 @@ The paper analyzes the profile after taking the node limit, building on the loca
 **Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/reversible-clt/README.md#functional-convergence)
 
 [Brown, Rosenthal and Zhou, §5](https://arxiv.org/abs/2609.07819v2) ask about functional convergence. We believe the reversible result for finite observables under the adjacent-average condition is new within the dated comparison. The nonreversible example is adapted from the classical Glynn–Whitt construction.
+
+### Line concentration for three-body mixed volumes
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/mixed-volume-concentration/README.md)
+
+[Sun and Xiong, Theorem 1.1 and the question after (1.7)](https://doi.org/10.1016/j.aam.2023.102503) treat zonotopes and pose the general problem. [Their later Theorems 1.1 and 1.2](https://doi.org/10.1016/j.aim.2024.109934) cover two zonotopes and an arbitrary body in dimension three, or all zonoids. We believe the line inequality and equality implication for three arbitrary origin-symmetric bodies with interior in dimension three are new within the dated comparison.
+
+### Plane concentration for matched projections
+**Believed novel** · 2026-12-29 · Moderate confidence · [Result](results/mixed-volume-concentration/README.md#plane-concentration-with-homothetic-projections)
+
+[Sun and Xiong](https://doi.org/10.1016/j.aam.2023.102503) ask for concentration on arbitrary subspaces. [Their subsequent work](https://doi.org/10.1016/j.aim.2024.109934) treats the cited zonoid and zonotope classes. We believe the plane inequality and equality implication under two homothetic projections are new within the dated comparison. This hypothesis allows triples of three nonzonoids.

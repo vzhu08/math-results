@@ -657,3 +657,7 @@ The [unified paper](results/optimal-lebesgue/paper.pdf) contains the original de
 ## An invariance principle and diffusive escape for reversible Markov chains
 
 [Paper](results/reversible-clt/reversible.pdf). Theorems 1–2, Corollaries 3–4 and the cited supporting steps provide reviewed written proofs for the six indexed results.
+
+## Mixed volume concentration in three dimensions
+
+The [line paper](results/mixed-volume-concentration/mixed.pdf) and [plane paper](results/mixed-volume-concentration/planes.pdf) give separate reviewed written proofs. Both apply to the same fully symmetrized measure. The plane bound assumes two homothetic projections onto the fixed plane.
