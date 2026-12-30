@@ -351,3 +351,5 @@ For a stable citation, use the note title, Vincent Zhu (research direction), ver
 **Higher cone-volume concentration, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/511ad46829fb746fdf02feb1c60dedc501e77d0b/results/sun-xiong-concentration/README.md) gives the subspace inequality, optimality and nonattainment.
 
 **Optimal integration from prescribed Gaussian samples, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/286b2d6443c3fec3f4e8512c2c5faaa465c08aeb/results/gauss-sample-radius/README.md) gives the exact fixed-information radii and the limiting Freud maximizer transitions.
+
+**Invariance and diffusive escape for reversible chains, version 1, 29 December 2026.** The [permanent result](https://github.com/vzhu08/math-results/blob/fb7420ebe5ac058aebfabf052913209d5fee295a/results/reversible-clt/README.md) gives the fixed-observable spectral criterion, moving-window detection and conditional Fourier escape.
