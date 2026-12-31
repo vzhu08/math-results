@@ -1,5 +1,7 @@
 # Versions and citation
 
+- 31 December 2026 · [Separation and failure counts for Jacobi NAG nodes, version 1](https://github.com/vzhu08/math-results/blob/4a47fea7f52a9e5f3e13f6aa029a803d7bdc8949/results/nag-jacobi/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/4a47fea7f52a9e5f3e13f6aa029a803d7bdc8949/results/nag-jacobi/paper.tex) · [Current note](results/nag-jacobi/README.md).
+
 - 31 December 2026 · [Weighted stability on overlapping diffusion grids, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/overlapping-diffusion/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/overlapping-diffusion/paper.tex) · [Current note](results/overlapping-diffusion/README.md).
 
 - 31 December 2026 · [Direct elements on convex polyhedra, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/direct-serendipity/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/direct-serendipity/paper.tex) · [Current note](results/direct-serendipity/README.md).
