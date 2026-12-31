@@ -1,5 +1,9 @@
 # Versions and citation
 
+- 31 December 2026 · [Sharpness of metric regularity in Banach spaces, version 1](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/metric-regularity/regularity.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/metric-regularity/regularity.tex) · [Current note](results/metric-regularity/README.md).
+
+- 31 December 2026 · [A common gap in the one-quarter class, version 1](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/chihara-gap/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/chihara-gap/paper.tex) · [Current note](results/chihara-gap/README.md).
+
 - 27 December 2026 · [Placing competing wire networks in arithmetic tensor geometry, version 1](https://github.com/vzhu08/math-results/blob/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/wire-placement/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/wire-placement/paper.tex) · [Current note](results/wire-placement/README.md).
 
 - 27 December 2026 · [Suzuki explicit-action Lean supplement](https://github.com/vzhu08/math-results/tree/2143ed1d76e64918c8d0efdb9385b3f35e3b2bb0/results/suzuki-transversals/lean).
