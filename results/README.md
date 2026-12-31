@@ -139,6 +139,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [A common gap in the one-quarter class](chihara-gap/README.md) | The zeros of every degree omit a common interval in a one-quarter example. | [Partial Lean](chihara-gap/lean/README.md) | [Believed novel](../PRIOR-WORK.md#chihara-gap) |
 | [Three sharp regimes for fractional spectral inequalities](fractional-nikolskii/README.md) | Sharp fractional spectral equivalents and near-extremizer profiles have local, logarithmic and global regimes on closed manifolds. | Written · [Paper](fractional-nikolskii/fractional.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-profiles-for-fractional-spectral-inequalities) |
 | [Sharp spectral Nikolskii asymptotics for integer Laplace powers](spectral-nikolskii/README.md) | Integer Laplace powers on closed manifolds have sharp Euclidean spectral limits and localize both masses at output maxima. | Written · [Paper](spectral-nikolskii/spectral.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-nikolskii-limits-for-integer-laplace-powers) |
 | [Sharp finite-exponent Nikolskii asymptotics on the sphere](sphere-nikolskii/README.md) | The normalized sharp finite-exponent ratio converges to its Euclidean counterpart, with concentration around every chosen maximum. | Written · [Paper](sphere-nikolskii/sphere.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-finite-exponent-nikolskii-asymptotics-on-the-sphere) |
@@ -198,6 +199,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Sharpness of metric regularity in Banach spaces](metric-regularity/README.md) | A single Lipschitz direction realizes every loss of a positive finite surjection rate. | [Lean](metric-regularity/lean/README.md) | [Believed novel](../PRIOR-WORK.md#metric-regularity) |
 | [Stability of perturbed projections with unbounded intersection](alternating-stability/README.md) | Interior characterizes perturbation stability for each fair order and every fixed start, with an unbounded common intersection. | Written · [Paper](alternating-stability/paper.pdf) | [Believed novel](../PRIOR-WORK.md#stability-for-fair-projection-orders) |
 | [Impulse counts and nonuniqueness in minimum-time nonnegative control](nonnegative-control-impulses/README.md) | Bounds the union of optimal impulse sites and determines the sharp fixed-system growth coefficient. | [Lean](nonnegative-control-impulses/lean/README.md) · [Paper](nonnegative-control-impulses/paper.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-impulse-counts-in-nonnegative-control) |
 | [Minimal-time nonnegative controls at both ends of a heated interval](heat-boundary-impulses/README.md) | Every attaining pair is purely atomic at both ends, with a sharp terminal mass law for each input. | [Lean](heat-boundary-impulses/lean/README.md) · [Paper](heat-boundary-impulses/paper.pdf) | [Believed novel](../PRIOR-WORK.md#atomicity-of-two-ended-heat-controls) |

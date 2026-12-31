@@ -1,5 +1,13 @@
 # Checking the results
 
+## Sharpness of metric regularity in Banach spaces
+
+The [Lean package](results/metric-regularity/lean/README.md) checks positive finite sharpness in the strict lifting formulation. See the [result page](results/metric-regularity/README.md) for the written scope.
+
+## A common gap in the one-quarter class
+
+The [Lean package](results/chihara-gap/lean/README.md) checks the conditional finite-section gap. See the [result page](results/chihara-gap/README.md) for the written scope.
+
 ## Placing competing wire networks in arithmetic tensor geometry
 
 The [two-hub criterion](results/wire-placement/two-hubs/README.md) and the [conditional finite entropy implication](results/wire-placement/entropy-floor/README.md) have exact Lean checks. See the [paper](results/wire-placement/paper.pdf) for the written terminal-flow dual, sharp planar gaps and arithmetic application.

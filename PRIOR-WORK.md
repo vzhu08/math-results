@@ -12,6 +12,16 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 ## Claims we believe are new
 
+### chihara-gap
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/chihara-gap/README.md)
+
+[Chihara (1991)](https://doi.org/10.1216/rmjm/1181072999) and [Swiderski, section 5.2](https://arxiv.org/pdf/1501.03420#page=12) give density under a finite lower spectral edge. This example has escaping extreme zeros and a common gap. Full spectrum and classification remain separate questions.
+
+### metric-regularity
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/metric-regularity/README.md)
+
+[Gfrerer and Kruger](https://arxiv.org/pdf/2210.13790v2) prove sharpness in Asplund spaces and give an upper bound in general. [Ioffe](https://geodesic.mathdoc.fr/item/CC_2003_32_3_a7/) treats finite dimensions and continuous single-valued maps. The new scope is simultaneous sharpness for general set-valued maps between real Banach spaces. The exact DOI lookup in Zenodo was unavailable.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 
