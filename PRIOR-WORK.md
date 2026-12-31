@@ -92,6 +92,16 @@ The [direct element question](https://doi.org/10.1007/s00211-022-01274-3) and ea
 
 [Duncan and Qiu](https://doi.org/10.1093/imanum/drl022) checked widths through 50. The [graph comparison](https://arxiv.org/pdf/1408.2187) is credited. [Ogbonna and Duncan](https://doi.org/10.1016/j.jcp.2011.09.002) treat decoupled problems.
 
+### nag-jacobi
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/nag-jacobi/README.md)
+
+The [2025 survey](https://doi.org/10.3390/math13193145) conjectures odd-node separation after Table 2. The 2024 construction was available in preview; the matching matrix was checked in the later complete sources.
+
+### nag-jacobi-failure-counts
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/nag-jacobi/README.md#failure-counts)
+
+The [2025 survey](https://doi.org/10.3390/math13193145) poses the separation problem. Credit Driver, Jordaan and Mbuyi, Theorem 2.6, for the sufficient side; the classification and bounded counting errors are the stated advance.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 

@@ -139,6 +139,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Separation and failure counts for Jacobi NAG nodes](nag-jacobi/README.md) | A five-node counterexample. | [Partial Lean](nag-jacobi/lean/README.md) | [Believed novel](../PRIOR-WORK.md#nag-jacobi) |
 | [Weighted stability on overlapping diffusion grids](overlapping-diffusion/README.md) | Weighted dissipation for the signed quadratic stencil. | [Partial Lean](overlapping-diffusion/lean/README.md) | [Screened](../PRIOR-WORK.md#overlapping-diffusion) |
 | [Direct elements on convex polyhedra](direct-serendipity/README.md) | Corrected lifting and trace extension. | [Partial Lean](direct-serendipity/lean/README.md) | [Screened](../PRIOR-WORK.md#direct-serendipity) |
 | [Starting values for BDF-ADI on the periodic heat equation](bdf-adi-heat/README.md) | Mesh-uniform arbitrary histories. | [Partial Lean](bdf-adi-heat/lean/README.md) | [Screened](../PRIOR-WORK.md#bdf-adi-heat) |

@@ -1,5 +1,9 @@
 # Checking the results
 
+## Separation and failure counts for Jacobi NAG nodes
+
+The [Lean package](results/nag-jacobi/lean/README.md) checks the two ordered polynomial root lists and their reversal. The [paper](results/nag-jacobi/paper.pdf) gives the written argument.
+
 ## Weighted stability on overlapping diffusion grids
 
 The [Lean package](results/overlapping-diffusion/lean/README.md) checks the balance identity, finite comparison and complete one-grid bound. The [paper](results/overlapping-diffusion/paper.pdf) gives the written argument.

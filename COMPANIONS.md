@@ -660,3 +660,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 |---|---|---|
 | [Greedy factor in the upper stability bound](results/direct-serendipity/README.md#greedy-bound) | Written | [Screened](PRIOR-WORK.md#direct-serendipity-greedy-bound) |
 | [Interior measurement budget and lower bound](results/direct-serendipity/README.md#interior-obstruction) | Written | [Screened](PRIOR-WORK.md#direct-serendipity-interior-obstruction) |
+
+## [Separation and failure counts for Jacobi NAG nodes](results/nag-jacobi/README.md)
+
+| Note | Evidence | Novelty |
+|---|---|---|
+| [All-order classification and failure counts](results/nag-jacobi/README.md#failure-counts) | Written | [Believed novel](PRIOR-WORK.md#nag-jacobi-failure-counts) |
