@@ -1,5 +1,13 @@
 # Checking the results
 
+## Gradient correction in generalized NAG-C
+
+The [Lean package](results/nag-threshold/lean/README.md) checks the two sequence-level upper bounds at half correction. The [paper](results/nag-threshold/threshold.pdf) gives the written argument.
+
+## The sharp Bernstein constant for self-reciprocal cubics
+
+The [Lean package](results/bernstein-cubic/lean/README.md) checks the sharp cubic constant and its attainment. The [paper](results/bernstein-cubic/paper.pdf) gives the written argument.
+
 ## Separation and failure counts for Jacobi NAG nodes
 
 The [Lean package](results/nag-jacobi/lean/README.md) checks the two ordered polynomial root lists and their reversal. The [paper](results/nag-jacobi/paper.pdf) gives the written argument.

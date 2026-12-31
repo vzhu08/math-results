@@ -139,6 +139,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [The sharp Bernstein constant for self-reciprocal cubics](bernstein-cubic/README.md) | Sharp constant with attainment. | [Lean](bernstein-cubic/lean/README.md) | [Believed novel](../PRIOR-WORK.md#bernstein-cubic) |
 | [Separation and failure counts for Jacobi NAG nodes](nag-jacobi/README.md) | A five-node counterexample. | [Partial Lean](nag-jacobi/lean/README.md) | [Believed novel](../PRIOR-WORK.md#nag-jacobi) |
 | [Weighted stability on overlapping diffusion grids](overlapping-diffusion/README.md) | Weighted dissipation for the signed quadratic stencil. | [Partial Lean](overlapping-diffusion/lean/README.md) | [Screened](../PRIOR-WORK.md#overlapping-diffusion) |
 | [Direct elements on convex polyhedra](direct-serendipity/README.md) | Corrected lifting and trace extension. | [Partial Lean](direct-serendipity/lean/README.md) | [Screened](../PRIOR-WORK.md#direct-serendipity) |
@@ -206,6 +207,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Gradient correction in generalized NAG-C](nag-threshold/README.md) | Endpoint rates and the obstruction below half correction. | [Partial Lean](nag-threshold/lean/README.md) | [Believed novel](../PRIOR-WORK.md#nag-threshold) |
 | [Input-to-state stabilization of switched linear systems](switched-iss/README.md) | Switched stabilization with unknown disturbance bounds. | [Partial Lean](switched-iss/lean/README.md) | [Screened](../PRIOR-WORK.md#switched-iss) |
 | [An obstruction to single-square certificates for gradient descent](gradient-square/README.md) | No fixed step works in the specified single-square certificate for all sufficiently long non-balanced horizons. | [Partial Lean](gradient-square/lean/README.md) | [Believed novel](../PRIOR-WORK.md#gradient-square) |
 | [Sharpness of metric regularity in Banach spaces](metric-regularity/README.md) | A single Lipschitz direction realizes every loss of a positive finite surjection rate. | [Lean](metric-regularity/lean/README.md) | [Believed novel](../PRIOR-WORK.md#metric-regularity) |

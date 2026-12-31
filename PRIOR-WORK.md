@@ -102,6 +102,16 @@ The [2025 survey](https://doi.org/10.3390/math13193145) conjectures odd-node sep
 
 The [2025 survey](https://doi.org/10.3390/math13193145) poses the separation problem. Credit Driver, Jordaan and Mbuyi, Theorem 2.6, for the sufficient side; the classification and bounded counting errors are the stated advance.
 
+### bernstein-cubic
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/bernstein-cubic/README.md)
+
+[Rahman and Tariq, Section 5](https://doi.org/10.1016/j.jmaa.2009.05.035) ask for the constant from degree three onward. Their sharp example for a mean-square constraint does not settle the uniform norm. [Dalal and Govil](https://doi.org/10.1016/j.jat.2026.106333) repeat the cubic question. Finite-p and degree-uniform results concern different scopes.
+
+### nag-threshold
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/nag-threshold/README.md)
+
+[Shi, Du, Jordan and Su, Theorem 7](https://link.springer.com/article/10.1007/s10107-021-01681-8) treat correction above half and ask about necessity. [Pasechnyuk-Vilensky and Takac](https://arxiv.org/abs/2611.13584) give earlier stationary-tuning obstructions, rotating trajectories and frequency mixtures. The result here concerns the time-varying coefficients and the sharp dimension-independent rate at equality. A preprint citation query was rate-limited and supplemented by the DOI and OpenAlex checks.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 

@@ -1,0 +1,208 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\nm}[1]{\lVert #1\rVert_\infty}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The Bernstein constant for self-reciprocal cubics]{The sharp Bernstein constant\\
+for self-reciprocal cubics}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the argument, checked it in separate reviews and drafted the manuscript.}
+\date{December 31, 2026}
+\begin{abstract}
+For complex cubics satisfying $p(z)=z^3p(1/z)$, the largest ratio
+of the uniform norms of $p'$ and $p$ on the unit circle is
+$\sqrt{(59+11\sqrt{33})/24}$. This answers the degree-three case of
+a question of Rahman and Tariq. We determine all the extremizers.
+The proof replaces the squared uniform norm by a weighted mean square
+at two points and chooses the points so that both are maxima of an
+extremizer's modulus.
+\end{abstract}
+\maketitle
+
+\section{The cubic constant}
+
+Write $\nm f=\max_{z\in\T}|f(z)|$, where $\T=\{z\in\C:|z|=1\}$.
+Rahman and Tariq \cite[\S5, question 1]{RT} ask for the sharp constant
+$\kappa_n$ in $\nm{p'}\leq\kappa_n\nm p$ for complex polynomials of
+degree $n$ satisfying $p(z)=z^np(1/z)$. This symmetry reverses the
+coefficients without conjugating them. Govil \cite[problem 122*]{G}
+attributes the question to Rahman. Dalal and Govil
+\cite[Introduction, before Theorem 1.4]{DG} single out the open case
+$n=3$. Their estimates require the zeros to lie in one half-plane.
+We allow arbitrary zeros.
+
+For $n=3$ write
+\begin{equation}\label{p}
+ p_{a,b}(z)=a(1+z)^3+4bz(1+z),\qquad a,b\in\C .
+\end{equation}
+The four coefficients are $a,3a+4b,3a+4b,a$, so $a\ne0$ gives
+exactly the cubics in question.
+
+\begin{theorem}\label{main}
+The sharp constant is
+\[
+ \kappa_3=\sqrt{\frac{59+11\sqrt{33}}{24}}=2.2563815899\ldots .
+\]
+Put $y=(\sqrt{33}-3)/8$ and $u=\sqrt{y-1/4}$. All extremizers are
+nonzero complex multiples of
+\[
+ p_{1,b_\pm}, \qquad b_\pm=-y-\tfrac12\pm i u .
+\]
+For each sign, the derivative attains its maximum at just one point,
+$2X-1\pm4iXu$, where $X=1/(4y)$.
+\end{theorem}
+
+Rahman and Tariq \cite[(5.2)--(5.7)]{RT} obtained the bound
+$3\sqrt3/2$ by controlling the mean square at the three cube roots
+of unity. Their example is sharp under that sampling condition.
+We retain the mean-square approach and vary the location and weight
+of one sample. This yields a discrete estimate sharp for the uniform
+norm as well. For a different question involving finite $L^p$ norms,
+Khrulev \cite[Corollary 1.1]{K} gives a constant uniform in the degree.
+
+\section{A two-point estimate}
+
+As $p(z)=z^3p(\bar z)$ on $\T$, conjugate points give the same
+modulus even for complex coefficients. Thus the three cube roots
+of unity give two distinct sample locations up to conjugation,
+$1$ and $e^{2\pi i/3}$. We keep the first and move the second
+along the upper semicircle towards $i$. For $1/4<t<1/2$ set
+\[
+ m=3-4t^2,\qquad X_t=\frac1{4t},\qquad
+ \zeta_t=2t-1+2i\sqrt{t(1-t)} .
+\]
+At $t=1/4$ the formula for $\zeta_t$ gives $e^{2\pi i/3}$.
+We will choose $t$ so that the two samples give the uniform norm
+of the same extremizer.
+
+\begin{lemma}\label{sample}
+For $p=p_{a,b}$, including $a=0$, we have
+\begin{equation}\label{ineq}
+ \nm{p'}^2 \le S(t)\,
+ \frac{mt|p(1)|^2+|p(\zeta_t)|^2}{1+mt},
+ \qquad S(t)=\frac{3(2t+1)^4}{16t^2(3-4t^2)}.
+\end{equation}
+For each $t$ the factor $S(t)$ is best possible for this mean square.
+\end{lemma}
+
+\begin{proof}
+For $z=2x-1+iv\in\T$ with $x,v$ real, we have $0\le x\le1$ and
+$v^2=4x(1-x)$. Since $(1+z)^2=4xz$,
+\begin{equation}\label{circle}
+ |p(z)|^2=64x|xa+b|^2,\qquad p'(z)=4zL,\qquad
+ L=3xa+db,\quad d=1+2x-iv .
+\end{equation}
+Put $F=a+b$ and $G=ta+b$. The two samples in \eqref{ineq} have
+squared moduli $64|F|^2$ and $64t|G|^2$. Interpolation gives
+\[
+ (1-t)L=CF+DG,\qquad C=3x-td,\qquad D=d-3x .
+\]
+We keep the remainder in the weighted Cauchy inequality.
+Expanding both sides gives
+\begin{equation}\label{cauchy}
+ m(1-t)^2|L|^2+|\overline C G-m\overline D F|^2
+ =\bigl(|C|^2+m|D|^2\bigr)\bigl(m|F|^2+|G|^2\bigr).
+\end{equation}
+The weight $m$ places the maximum of the first factor at $X_t$.
+In fact, the derivative of $|C|^2+\lambda|D|^2$ with respect to $x$
+at $X_t$ is $(2-6X_t)(\lambda-m)$, as one sees from
+\begin{align*}
+ |C|^2&=t^2+(8t^2-6t)x+(9-12t)x^2,\\
+ |D|^2&=(1-x)(1+3x),\\
+ |C|^2+m|D|^2
+ &=3(1-t)(1+t+2x-4tx^2)\\
+ &=\frac{3(1-t)(2t+1)^2}{4t}-12t(1-t)(x-X_t)^2 .
+\end{align*}
+Writing $Q=3(1-t)(2t+1)^2/(4t)$ and dropping both squared
+remainders now gives
+\[
+ |p'(z)|^2\le
+ \frac{Q}{4mt(1-t)^2}\bigl(mt|p(1)|^2+|p(\zeta_t)|^2\bigr).
+\]
+Since $1+mt=(1-t)(2t+1)^2$, we obtain \eqref{ineq}. To attain equality,
+take $x=X_t$ and choose $(F,G)=(\overline C,m\overline D)$.
+This pair is nonzero, and the map $(a,b)\mapsto(F,G)$ is invertible.
+\end{proof}
+
+\section{Matching the uniform norm}
+
+The weighted mean in \eqref{ineq} is at most $\nm p^2$, so
+$\kappa_3^2\le S(t)$. The logarithmic derivative
+\[
+ \frac{S'(t)}{S(t)}=\frac{2(8t^2+6t-3)}{t(2t+1)(3-4t^2)}
+\]
+changes sign from negative to positive at $y\in(1/4,1/2)$.
+Substitution of $8y^2+6y=3$ gives
+$S(y)=(22y+23)/6=(59+11\sqrt{33})/24$.
+We now show that the samples at $t=y$ capture the full norm of
+an extremizer.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First consider necessary conditions for equality. Divide by $a$ to
+normalize the cubic so that $a=1$. Both weights in \eqref{ineq} are
+positive, so $h(x)=x|x+b|^2$ must attain its maximum at both $1$
+and $y$. As $h'(y)=0$ and $h$ is monic of degree three, this forces
+\begin{equation}\label{defect}
+ h(1)-h(x)=(1-x)(x-y)^2 .
+\end{equation}
+Comparison of coefficients yields $\Re b=-y-1/2$ and
+$(\Im b)^2=y-1/4$. Conversely, each $b_\pm$ satisfies \eqref{defect}
+with $h(1)=y^2$. In particular the two sampled squared moduli are both
+$\nm p^2=64y^2$.
+
+For $b=b_+$ take $x=X$ and $v=4Xu$. These give a point on $\T$
+since $4Xy=1$. To see why the Cauchy remainder also vanishes, make the
+same substitution with $y$ replaced by $t$. Thus $x=X_t$,
+$v=4X_t\sqrt{t-1/4}$ and $b=-t-1/2+i\sqrt{t-1/4}$. Using
+$F=1+b$ and $G=t+b$ in \eqref{cauchy} gives
+\[
+ \overline C G-m\overline D F
+   =\frac{(1-t)(2t+1)}{4t}\,(8t^2+6t-3).
+\]
+At $t=y$ this is zero. Hence \eqref{ineq} is an equality for $b_+$.
+Conjugation gives the other sign.
+
+Finally, equality requires $x=X$ by the strictly negative quadratic
+term in the proof of Lemma~\ref{sample}. The two possible signs of
+$v$ give distinct derivative magnitudes, since for $a=1$,
+\[
+ |L(x,v)|^2-|L(x,-v)|^2=12xv\Im b .
+\]
+This proves the asserted uniqueness for each cubic.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{DG}
+A.~Dalal and N.~K.~Govil,
+\emph{Bernstein-type inequalities for self-reciprocal polynomials},
+\href{https://doi.org/10.1016/j.jat.2026.106333}{J. Approx. Theory
+\textbf{320} (2026), 106333}.
+
+\bibitem{G}
+N.~K.~Govil, \emph{Problem 122*}, Problem Corner,
+\href{https://ems.press/content/serial-issue-files/13716?nt=1\#page=67}{Newsletter
+of the European Mathematical Society \textbf{89} (September 2013)}.
+
+\bibitem{K}
+O.~Khrulev, \emph{Sharp Bernstein-type constants for self-reciprocal
+polynomials and symmetric entire functions: a proof of Dostani\'c's conjecture},
+\href{https://doi.org/10.5281/zenodo.25250197}{Zenodo preprint, December 15, 2026}.
+
+\bibitem{RT}
+Q.~I.~Rahman and Q.~M.~Tariq,
+\emph{On Bernstein's inequality for entire functions of exponential type},
+\href{https://doi.org/10.1016/j.jmaa.2009.05.035}{J. Math. Anal. Appl.
+\textbf{359} (2009), 168--180}.
+\end{thebibliography}
+\end{document}
