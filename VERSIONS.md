@@ -1,5 +1,13 @@
 # Versions and citation
 
+- 31 December 2026 · [Endpoint duality on a periodic spline grid, version 1](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/feec-duality/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/feec-duality/paper.tex) · [Current note](results/feec-duality/README.md).
+
+- 31 December 2026 · [Persistent negative weights on the sphere, version 1](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/sphere-spline-weights/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/sphere-spline-weights/paper.tex) · [Current note](results/sphere-spline-weights/README.md).
+
+- 31 December 2026 · [An obstruction to single-square certificates for gradient descent, version 1](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/gradient-square/constant.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/gradient-square/constant.tex) · [Current note](results/gradient-square/README.md).
+
+- 31 December 2026 · [The sharp binary factor for disk Leja interpolation, version 1](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/leja-quadratic/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/leja-quadratic/paper.tex) · [Current note](results/leja-quadratic/README.md).
+
 - 31 December 2026 · [Sharpness of metric regularity in Banach spaces, version 1](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/metric-regularity/regularity.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/metric-regularity/regularity.tex) · [Current note](results/metric-regularity/README.md).
 
 - 31 December 2026 · [A common gap in the one-quarter class, version 1](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/chihara-gap/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/b1f5c6a0147377598e09dd2e2657eb1ae1eac48d/results/chihara-gap/paper.tex) · [Current note](results/chihara-gap/README.md).
