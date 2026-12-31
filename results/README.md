@@ -139,8 +139,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
-| [Physical kernel expansion](feec-duality/README.md#physical-kernel) | Sharp log N plus constant expansion at each fixed degree. | [Partial Lean](feec-duality/lean/README.md) | [Screened](../PRIOR-WORK.md#feec-duality-physical-kernel) |
-| [Endpoint duality obstruction](feec-duality/README.md#endpoint-duality) | Direct logarithmic lower bound on both endpoint constants. | [Partial Lean](feec-duality/lean/README.md) | [Screened](../PRIOR-WORK.md#feec-duality-endpoint-duality) |
+| [Endpoint duality obstruction](feec-duality/README.md) | Direct logarithmic lower bound on both endpoint constants. | [Partial Lean](feec-duality/lean/README.md) | [Screened](../PRIOR-WORK.md#feec-duality-endpoint-duality) |
 | [Persistent negative weights on the sphere](sphere-spline-weights/README.md) | A fixed fraction of restricted thin-plate quadrature weights can remain negative on nested quasi-uniform sets. | [Partial Lean](sphere-spline-weights/lean/README.md) | [Believed novel](../PRIOR-WORK.md#sphere-spline-weights) |
 | [The sharp binary factor for disk Leja interpolation](leja-quadratic/README.md) | Sharp universal factor for the squared quadratic Lebesgue function, normalized by the binary digit count. | [Partial Lean](leja-quadratic/lean/README.md) | [Believed novel](../PRIOR-WORK.md#leja-quadratic) |
 | [A common gap in the one-quarter class](chihara-gap/README.md) | The zeros of every degree omit a common interval in a one-quarter example. | [Partial Lean](chihara-gap/lean/README.md) | [Believed novel](../PRIOR-WORK.md#chihara-gap) |

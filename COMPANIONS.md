@@ -640,3 +640,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Result | Evidence | Novelty |
 |---|---|---|
 | [Plane concentration with homothetic projections](results/mixed-volume-concentration/README.md#plane-concentration-with-homothetic-projections) | Written · [Plane paper](results/mixed-volume-concentration/planes.pdf) | [Believed novel](PRIOR-WORK.md#plane-concentration-for-matched-projections) |
+
+## [Endpoint duality on a periodic spline grid](results/feec-duality/README.md)
+
+| Note | Evidence | Novelty |
+|---|---|---|
+| [Physical kernel expansion](results/feec-duality/README.md#physical-kernel) | Written with [a Lean norm lemma](results/feec-duality/lean/README.md) | [Screened](PRIOR-WORK.md#feec-duality-physical-kernel) |

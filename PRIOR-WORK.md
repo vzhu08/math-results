@@ -30,7 +30,7 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 ### gradient-square
 **Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/gradient-square/README.md)
 
-Bok and Altschuler ask about the reach of their proof structure in Section 7. The result concerns one specified certificate for non-balanced constant steps. Balanced cases and more general positive semidefinite certificates are distinct. The full Taylor 2024 chapter was unavailable.
+[Bok and Altschuler](https://doi.org/10.1007/s10107-026-02377-7) ask about the reach of their proof structure in Section 7. The result concerns one specified certificate for non-balanced constant steps. Balanced cases and more general positive semidefinite certificates are distinct. The full Taylor 2024 chapter was unavailable.
 
 ### sphere-spline-weights
 **Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/sphere-spline-weights/README.md)
@@ -38,14 +38,14 @@ Bok and Altschuler ask about the reach of their proof structure in Section 7. Th
 [Fuselier et al.](https://arxiv.org/pdf/1211.5171v1) ask when weights are positive and give a magnitude bound. This counterexample addresses the stated restricted spline, with quantitative negative weights. It leaves the general classification and the sharp mesh-ratio threshold open.
 
 ### feec-duality-endpoint-duality
-**Screened** · 2026-12-31 · [Result](results/feec-duality/README.md#endpoint-duality)
+**Screened** · 2026-12-31 · [Result](results/feec-duality/README.md)
 
 [Gartland and Ostrovskii](https://arxiv.org/abs/2602.14852) already imply the logarithmic order through a coefficient norm comparison. The paper gives a direct bounded-input obstruction on the specified spline grid.
 
 ### feec-duality-physical-kernel
 **Screened** · 2026-12-31 · [Result](results/feec-duality/README.md#physical-kernel)
 
-The earlier transportation estimate gives the order lower bound. The paper establishes the physical Euclidean leading coefficient, constant and error. Priority in the broader projection literature remains unconfirmed.
+The [earlier transportation estimate](https://arxiv.org/abs/2602.14852) gives the order lower bound. The paper establishes the physical Euclidean leading coefficient, constant and error. Priority in the broader projection literature remains unconfirmed.
 
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
