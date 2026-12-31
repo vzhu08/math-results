@@ -22,6 +22,31 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 [Gfrerer and Kruger](https://arxiv.org/pdf/2210.13790v2) prove sharpness in Asplund spaces and give an upper bound in general. [Ioffe](https://geodesic.mathdoc.fr/item/CC_2003_32_3_a7/) treats finite dimensions and continuous single-valued maps. The new scope is simultaneous sharpness for general set-valued maps between real Banach spaces. The exact DOI lookup in Zenodo was unavailable.
 
+### leja-quadratic
+**Believed novel** · 2026-12-31 · [Result](results/leja-quadratic/README.md)
+
+[Chkifa](https://arxiv.org/pdf/1503.01731v2) gives the binary normalization and an upper factor nine for the squared quantity. [Ounaies](https://doi.org/10.1016/j.jat.2016.10.004) treats the ordinary Lebesgue constant as well. The sharp universal factor here concerns the quadratic quantity.
+
+### gradient-square
+**Believed novel** · 2026-12-31 · [Result](results/gradient-square/README.md)
+
+Bok and Altschuler ask about the reach of their proof structure in Section 7. The result concerns one specified certificate for non-balanced constant steps. Balanced cases and more general positive semidefinite certificates are distinct. The full Taylor 2024 chapter was unavailable.
+
+### sphere-spline-weights
+**Believed novel** · 2026-12-31 · [Result](results/sphere-spline-weights/README.md)
+
+[Fuselier et al.](https://arxiv.org/pdf/1211.5171v1) ask when weights are positive and give a magnitude bound. This counterexample addresses the stated restricted spline, with quantitative negative weights. It leaves the general classification and the sharp mesh-ratio threshold open.
+
+### feec-duality-endpoint-duality
+**Screened** · 2026-12-31 · [Result](results/feec-duality/README.md#endpoint-duality)
+
+[Gartland and Ostrovskii](https://arxiv.org/abs/2602.14852) already imply the logarithmic order through a coefficient norm comparison. The paper gives a direct bounded-input obstruction on the specified spline grid.
+
+### feec-duality-physical-kernel
+**Screened** · 2026-12-31 · [Result](results/feec-duality/README.md#physical-kernel)
+
+The earlier transportation estimate gives the order lower bound. The paper establishes the physical Euclidean leading coefficient, constant and error. Priority in the broader projection literature remains unconfirmed.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 

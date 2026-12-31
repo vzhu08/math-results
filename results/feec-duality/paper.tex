@@ -1,0 +1,463 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\dive}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rot}{\nabla^\perp}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Endpoint duality for solenoidal splines]{The cost of endpoint duality for\\
+divergence-free periodic splines}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the mathematical arguments, performed numerical checks, drafted the
+paper and independently reviewed the proofs.}
+\date{December 31, 2026}
+\begin{abstract}
+A discrete duality estimate in the analysis of a midpoint scheme for
+incompressible flow asks for a mesh-independent constant on the
+divergence-free velocity space. On a periodic square with $N$ cells
+per side we show that the two optimal endpoint constants for the
+conforming tensor splines of fixed degree are both
+$\log N+b_p+O_p(N^{-1})$, with Euclidean vector norms.
+A compactly supported construction already disproves uniformity.
+For the expansion we separate the physical projection kernel into a
+lattice term and a smooth correction from the torus. The coefficient
+of the logarithm comes from a planar reflection, while the additive
+constant also records the position in a mesh cell.
+\end{abstract}
+\maketitle
+
+\section{The discrete duality question}
+In their analysis of Picard iteration for a midpoint discretization of
+the Navier--Stokes equations, Carlier, Campos Pinto and Fambri
+\cite[Section 4.3]{CCF} use two endpoint bounds on a discrete space $V$.
+In the notation of their Assumption 13, just after (4.9), these are
+\begin{equation}\label{eq:pair}
+ \norm{v}_a\le \gamma_a(V)
+ \sup_{w\in V,\ \norm{w}_{a'}\le 1}\pair vw ,
+ \qquad v\in V,\quad (a,a')\in\{(\infty,1),(1,\infty)\}.
+\end{equation}
+Here $\pair vw=\int v\cdot w$ and we take the least constants.
+The authors conjectured uniform bounds for regular spline or polynomial
+finite elements on quasi-uniform meshes. They specifically identified
+the divergence-free subspace as requiring an adaptation of projection
+stability results such as those of Crouzeix and Thom\'ee \cite{CT}.
+That subspace behaves differently.
+
+Work on the square torus $\TT_N^2=(\RR/N\ZZ)^2$ with unit mesh.
+A change of length scale leaves \eqref{eq:pair} unchanged, so this
+includes a fixed square with mesh size proportional to $1/N$.
+Let $S_k$ consist of periodic splines of degree at most $k$ and
+continuity $C^{k-1}$ on the integer grid. For a fixed integer $p\ge 1$, set
+\begin{align}
+ W &= (S_{p+1}\otimes S_p)\times(S_p\otimes S_{p+1}),\notag\\
+ V &= \{v\in W:\dive v=0\}.\label{eq:space}
+\end{align}
+These are the conforming velocity space in \cite[(6.1)]{CCF}
+and its kernel in \cite[(4.7)]{CCF}, on the periodic geometry used
+in Section 6.1 there. We keep both constant fields. The norm inside
+each integral or essential supremum is Euclidean.
+
+\begin{theorem}\label{thm:main}
+For the space \eqref{eq:space}, there is a real number $b_p$ such that
+\begin{equation}\label{eq:main}
+ \gamma_\infty(V)=\gamma_1(V)=\log N+b_p+O_p(N^{-1})
+ \qquad (N\longrightarrow\infty).
+\end{equation}
+The logarithm is natural. Formula \eqref{eq:beta} below describes $b_p$
+by a convergent series and an integral.
+\end{theorem}
+
+In particular, even a uniform grid fails the proposed joint hypothesis.
+A proof of the failure alone occupies Section~\ref{sec:construction}.
+The constant for $V$ enters the bound in (4.15) in \cite{CCF}.
+The result concerns that hypothesis. It leaves open whether the
+iteration admits a better argument that uses special properties of its
+right hand sides. It does not refute the conditional contraction result
+or concern a loss of stability of the other two spaces in Assumption 13.
+
+\section{A direct obstruction}\label{sec:construction}
+Let $P$ be the orthogonal projection onto $V$ for the integral pairing.
+Since $V$ is finite dimensional and consists of bounded functions,
+$P$ acts also on $L^1$ and $L^\infty$.
+
+\begin{lemma}\label{lem:dual}
+For either endpoint $a$, $\gamma_a(V)=\norm{P}_{L^a\to L^a}$.
+The two norms are equal.
+\end{lemma}
+\begin{proof}
+For a bounded $f$, use $v=Pf$ in \eqref{eq:pair}. The right hand
+side is at most $\gamma_a(V)\norm f_a$ by self-adjointness and
+H\"older's inequality. Bounded functions are dense in $L^1$.
+Conversely, if $P$ has norm at most $K$ at endpoint $a'$, test the
+ambient $L^a$ norm of $v\in V$ against bounded functions $g$ in the
+unit ball of $L^{a'}$. Replacing $g$ by $Pg$ leaves the pairing
+unchanged and costs at most $K$ in that ball. Bounded tests suffice
+at both endpoints. Together these inequalities give
+$\norm{P}_a\le \gamma_a(V)\le\norm{P}_{a'}$ in both directions.
+\end{proof}
+
+\begin{proposition}\label{prop:witness}
+If $n\ge 1$ and $N\ge 4p\,2^n$, both constants are at least $n/\sqrt5$.
+\end{proposition}
+\begin{proof}
+For positive integral $r$ let $\chi_r$ and $g_r$ be $1$ and $t$,
+respectively, on $[-r,r]$. Extend each linearly to zero at $\pm 2r$
+and by zero beyond. In the centred period square put
+\[
+ \psi_r(x,y)=\chi_r(x)g_r(y),\qquad
+ \phi_r(x,y)=g_r(x)\chi_r(y),\qquad
+ \rot=(\partial_y,-\partial_x).
+\]
+Both $\rot\psi_r$ and $\nabla\phi_r$ equal $(1,0)$ on the inner square.
+Their difference is supported on $r\le\max(|x|,|y|)\le 2r$.
+Its components have absolute values at most $2,1$ when just one
+variable lies in the outer interval $r<|t|<2r$. When both lie there,
+the first component is $\chi_r(y)-\chi_r(x)$ and the second is
+$\operatorname{sgn}(xy)(\chi_r(y)+\chi_r(x))$. This gives the
+bound $\sqrt5$ almost everywhere in all cases.
+
+Sum $\psi_r$ and $\phi_r$ to get $\psi,\phi$ for
+$r=p,2p,\ldots,2^{n-1}p$. The supports lie in a single period and
+the square annuli have disjoint interiors. Thus
+$\norm{\rot\psi-\nabla\phi}_\infty\le\sqrt5$.
+Write $Bf(x)=\int_{[0,1]^2} f(x-z)\dd z$ using periodic extension.
+In one dimension, differentiation of the moving average gives a
+backward difference, so each averaging raises degree and smoothness
+by one on the same grid. Both $B^p\psi$ and $B^p\phi$ belong to
+$S_{p+1}\otimes S_{p+1}$. Hence
+\[
+  v=\rot B^p\psi\in V,\qquad
+  P\big(v-\nabla B^p\phi\big)=v
+\]
+by periodic integration by parts. The input has norm at most $\sqrt5$
+and the output has value $(n,0)$ at zero because the averaging samples
+only the common inner square. Apply Lemma~\ref{lem:dual}.
+\end{proof}
+
+\subsection*{What follows from earlier lower bounds}
+There is an indirect reason to expect logarithmic growth. We detail it
+to distinguish the order lower bound from the physical norm expansion.
+In the cardinal bases used below, differentiation on the grid is a
+backward difference. The coefficient vectors for $V$ are therefore
+the cycle space of the periodic square grid. At fixed degree, the
+$L^1$ norm in $W$ is uniformly equivalent to the sum of the absolute
+values of the coefficients. Indeed, on each cell the active univariate
+splines restrict to a polynomial basis. For independence, differentiate
+a vanishing combination and use independence one degree lower to see
+that its coefficients are equal, then use the partition of unity.
+The induction starts with degree zero. Tensoring, applying finite
+dimensional norm equivalence and summing proves the assertion for
+$N>p+2$.
+
+Thus the restriction of $P$ to $W$ gives a projection $R$ onto the
+cycle space in edge $\ell^1$ with norm at most $C_p\gamma_1(V)$.
+The complementary map $I-R$ embeds the quotient by cycles into
+$\ell^1$ with distortion at most $1+\norm{R}$. This quotient is the
+transportation cost space with graph distance, by minimizing the
+$\ell^1$ cost of a flow with prescribed divergence
+\cite[Section 1.3, item (1), Proposition 8 and Section 2.4]{DKO}.
+A square grid of side $\lfloor N/2\rfloor$ embeds isometrically in the
+torus grid. Its transportation cost norm is unchanged since distances
+between its vertices are unchanged. The planar theorem of Gartland and
+Ostrovskii \cite[Theorem 1.1]{GO} now gives
+$\gamma_1(V)\gtrsim_p\log N$. See also the attribution in \cite[Section 1.2]{GORY}. The norm comparisons discard the leading
+coefficient. We next calculate the norm using the spline functions
+throughout.
+
+\section{The physical projection kernel}
+Let $B_k=\mathbf 1_{[0,1]}^{*(k+1)}$ on the line, with arbitrary
+endpoint values in degree zero. Its integer translates sum to one
+almost everywhere and $B_{k+1}'=B_k-B_k(\,\cdot-1)$.
+The $N$ periodized translates form a basis of $S_k$ for $N>k+1$.
+Independence follows from the cell argument above, and the dimension
+is $N$ by induction, since differentiation maps onto the mean-zero
+space one degree lower with constant kernel.
+
+Write $C=[0,1]^2$, $J_N=\ZZ^2\cap[-N/2,N/2)^2$ and
+$\Theta_N=(2\pi/N)J_N$. For $t\in C$ and $\theta\in[-\pi,\pi]^2$
+use the one-variable functions and diagonal matrix
+\begin{align*}
+ f_k(u,\xi)&=\sum_{l\in\ZZ} B_k(u-l)e^{il\xi},\\
+ F(t,\theta)&=\diag\big(f_{p+1}(t_1,\theta_1)f_p(t_2,\theta_2),
+                f_p(t_1,\theta_1)f_{p+1}(t_2,\theta_2)\big).
+\end{align*}
+A coefficient mode $e^{ij\cdot\theta}a$ on the grid gives the field
+$e^{ij\cdot\theta}F(t,\theta)a$ at $j+t$. The condition on $a$ is $Da=0$,
+where the row $D$ and mass matrix $M$ are
+\[
+ D=(1-e^{-i\theta_1},1-e^{-i\theta_2}),\qquad
+ M=\int_C F(t,\theta)^*F(t,\theta)\dd t .
+\]
+The star denotes conjugate transpose. Cell independence gives $M>0$
+at every real frequency, with a uniform bound for its inverse by
+compactness. Both $M(0)$ and $F(t,0)$ are the identity.
+
+Put $A(t,s,\theta)=F(t,\theta)H(\theta)F(s,\theta)^*$ with
+\begin{equation}\label{eq:H}
+ H=M^{-1}-M^{-1}D^*(DM^{-1}D^*)^{-1}DM^{-1}\quad(\theta\ne0),
+ \qquad H(0)=I .
+\end{equation}
+Indeed, for right hand side $b$ the vector $a=Hb$ solves
+$Da=0$ with $Ma-b$ orthogonal to $\ker D$. At zero there is no
+constraint. Orthogonality of distinct grid modes therefore gives
+\begin{align}
+ Pf(t)&=\sum_{j\in J_N}\int_C K_N(t,j+s)f(j+s)\dd s,\notag\\
+ K_N(t,j+s)&=\frac1{N^2}\sum_{\theta\in\Theta_N}
+                 e^{-ij\cdot\theta}A(t,s,\theta).\label{eq:kernel}
+\end{align}
+The factor $N^{-2}$ divides out the number of cells. The kernel is
+real by conjugate symmetry. Since $P$ commutes with integer shifts
+and its range is continuous, Lemma~\ref{lem:dual} gives
+\begin{equation}\label{eq:max}
+ \gamma_\infty(V)=\max_{t\in C,\ |e|=1}
+ \sum_{j\in J_N}\int_C\abs{K_N(t,j+s)^T e}\dd s .
+\end{equation}
+For fixed $t,e$ one attains this integral by taking the unit vector
+along $K_N(t,j+s)^T e$, with value zero at its zeros.
+
+\section{Separating the two scales}\label{sec:scales}
+Define the homogeneous multiplier and the matrix away from the origin
+\[
+ \Pi(\xi)=I-\frac{\xi\xi^T}{|\xi|^2},\qquad
+ L(x)=\frac{2xx^T/|x|^2-I}{2\pi|x|^2}.
+\]
+Set $\Pi(0)=I$ and $L(0)=0$ when using point values.
+On the unit torus let $G$ be the mean-zero Green function with
+$-\Delta G=\delta_0-1$. The periodic distribution
+$Q=I\delta_0+\nabla^2G$ has Fourier coefficients $\Pi(2\pi k)$.
+Away from zero in $C_0=[-\tfrac12,\tfrac12]^2$ write
+\[
+ Q(x)=L(x)+U(x).
+\]
+Here $U$ extends smoothly to a neighbourhood of $C_0$. Indeed, subtract
+a smooth cutoff of $-(2\pi)^{-1}\log|x|$ near zero from $G$.
+The resulting Poisson equation has smooth right hand side, so the
+remainder is smooth by its Fourier series. The same decomposition
+away from zero also follows directly by differentiating the logarithm.
+
+Define the cell correction on the infinite lattice by
+\begin{equation}\label{eq:local}
+ T(t,s,j)=\frac1{(2\pi)^2}\int_{[-\pi,\pi]^2}
+ e^{-ij\cdot\theta} A(t,s,\theta)\dd\theta -L(j).
+\end{equation}
+
+\begin{lemma}\label{lem:split}
+Uniformly for $t,s\in C$ one has
+$\abs{T(t,s,j)}\le C_p(1+|j|)^{-3}$, using matrix operator norms.
+For $j\in J_N$,
+\begin{equation}\label{eq:split}
+ K_N(t,j+s)=L(j)+T(t,s,j)+N^{-2}U(j/N)+E_N(t,s,j),
+\end{equation}
+where $E_N=O_p(N^{-3})$ for $j\ne0$ and $E_N=O_p(N^{-2})$
+for $j=0$.
+\end{lemma}
+\begin{proof}
+Choose a smooth radial cutoff $\chi$ supported in $|\theta|<\pi$
+and equal to one near zero. Separate $A=\chi\Pi+R$ with $R(0)=0$.
+The smooth factors in \eqref{eq:H} and
+$D(\theta)=i\theta^T+O(|\theta|^2)$ give
+\[
+  |\partial^\alpha R(\theta)|\le C_{p,\alpha}|\theta|^{1-|\alpha|}
+  \quad (0<|\theta|<1).
+\]
+To see this, write $\theta=r\omega$ and cancel $r$ in each $D$ by
+using $D/r$ in \eqref{eq:H}. The denominator stays positive at $r=0$.
+The resulting smooth function of $r,\omega$ equals $\Pi(\omega)$
+at zero, uniformly in the cell variables with all frequency derivatives
+in these coordinates.
+
+The torus Fourier coefficients $\widehat R(j)$ are $O_p((1+|j|)^{-3})$.
+Indeed, localize around zero by a smooth dyadic partition. On a shell
+of radius $\rho$ the coefficient is bounded by
+$C_p\rho^3(1+\rho|j|)^{-4}$ by scaling and four integrations by parts.
+Sum below and above $\rho=(1+|j|)^{-1}$ and use smoothness elsewhere.
+The absolute convergence now justifies grid sampling. Its contribution
+is $\sum_{m\in\ZZ^2}\widehat R(j+Nm)=\widehat R(j)+O_p(N^{-3})$.
+
+For the remaining multiplier use the inverse transform
+$\widehat a(x)=(2\pi)^{-2}\int_{\RR^2}e^{-ix\cdot\xi}a(\xi)\dd\xi$
+with forward transform $\mathcal Ff(\xi)=\int_{\RR^2}e^{ix\cdot\xi}f(x)\dd x$.
+Put $g=(1-\chi)\Pi$ on $\RR^2$. For $x\ne0$,
+\begin{equation}\label{eq:high}
+ \widehat g(x)=L(x)-\widehat{\chi\Pi}(x),\qquad
+ |\widehat g(x)|\le C_m|x|^{-m}\quad(m\ge3).
+\end{equation}
+For the first identity, the inverse transform of the full multiplier
+away from zero is the Hessian of the planar fundamental solution.
+Indeed, subtract $\mathcal F(I\delta_0+\nabla^2\Gamma)$ from $\Pi$,
+where $\Gamma(x)=-(2\pi)^{-1}\log|x|$. The difference is supported at zero by the Poisson equation
+and must vanish since it is homogeneous of degree zero, whereas
+point masses and their derivatives have degrees at most $-2$.
+All multipliers here are even. The decay estimate follows by
+differentiating $g$ $m$ times, which gives integrable derivatives.
+Together with the estimate for $R$ this proves the asserted decay of $T$.
+
+For precision about sampling this nonintegrable $g$, multiply it by
+$\eta(\xi/B)$, where $\eta$ is a smooth even compactly supported
+function equal to one near zero, and write $g_B$ for the product.
+For every $m\ge3$ the derivatives of order $m$ of $g_B$ converge in
+$L^1$ to those of $g$ as $B\to\infty$. The tail and cutoff terms have
+norm $O_m(B^{2-m})$. Thus $\widehat g_B$ converges pointwise off zero
+with the uniform majorant in \eqref{eq:high}. For $0\ne j\in J_N$,
+Poisson summation gives
+\[
+ \sum_{l\in\ZZ^2}\widehat g_B(j+Nl)=
+ N^{-2}\sum_{k\in\ZZ^2}e^{-2\pi i j\cdot k/N}g_B(2\pi k/N).
+\]
+The limit on the left is $\widehat g(j)+O_m(N^{-m})$ by
+$|j+Nl|\ge N|l|/2$ for $l\ne0$.
+On the right, the term from the full $\Pi$ tends to $N^{-2}Q(j/N)$.
+Indeed, the smooth cutoff in Fourier space is a periodic approximate
+identity, and $Q$ is even and smooth near $j/N$. Away from that point
+the kernels and every fixed derivative tend rapidly to zero by
+periodizing a Schwartz function. The term subtracted on the right is
+exactly the grid sum for $\chi\Pi$ once $B$ is large. Subtracting
+\eqref{eq:high} and using $N^{-2}L(j/N)=L(j)$ proves
+\eqref{eq:split} off zero.
+
+For $j=0$, average $\chi\Pi$ over rotations through multiples of
+$\pi/2$. Away from zero this gives $\chi I/2$ both on the grid and
+under the integral. The grid origin contributes an extra $I/(2N^2)$.
+The smooth scalar quadrature error is $O_m(N^{-m})$ by Fourier decay.
+Since $U(0)$ is bounded this gives the stated estimate.
+\end{proof}
+
+\section{The constant term}
+For a unit vector $e$ define
+\[
+ Z_e(x)=|(L(x)+U(x))^T e|-|L(x)^T e|,\qquad x\in C_0.
+\]
+This bounded function need not have a limit at zero. For every
+$x\ne0$ the numerator of $L(x)$ is an orthogonal reflection, so
+\begin{equation}\label{eq:reflection}
+ |L(x)^T e|=\frac1{2\pi|x|^2}=:h(x).
+\end{equation}
+Put $h(0)=0$. Define
+\begin{align*}
+ c_\square&=\sum_{j\in\ZZ^2\setminus\{0\}}
+   \left(h(j)-\int_{j+C_0} h(x)\dd x\right),\\
+ d_p(t,e)&=\sum_{j\in\ZZ^2}
+ \left(\int_C |(L(j)+T(t,s,j))^T e|\dd s-h(j)\right).
+\end{align*}
+Both series converge absolutely with tails $O_p(R^{-1})$ beyond
+radius $R\ge1$. The first uses $|\nabla h(x)|=O(|x|^{-3})$,
+the second Lemma~\ref{lem:split}. Our formula is
+\begin{equation}\label{eq:beta}
+ b_p=c_\square+\max_{t\in C,\ |e|=1}
+ \left(d_p(t,e)+\int_{C_0} Z_e(x)\dd x\right).
+\end{equation}
+Both terms inside the maximum are continuous in their parameters by
+dominated convergence and the uniform tail bound.
+
+\begin{lemma}\label{lem:mixed}
+In a real inner product space,
+\[
+ |a|\,\big|\,|a+u+v|-|a+u|-|a+v|+|a|\,\big|\le 4|u||v|.
+\]
+\end{lemma}
+\begin{proof}
+Write $A=|a|$, $B=|a+u|$, $C=|a+v|$ and $D=|a+u+v|$. Then
+\[
+ (C+A)(D-B-C+A)=2\pair uv-(D+B-C-A)(D-B).
+\]
+Indeed, the difference of the squared increments
+$D^2-B^2-C^2+A^2$ is $2\pair uv$. The factors of the product on the right
+are bounded in absolute value by $2|u|$ and $|v|$ respectively.
+Use Cauchy--Schwarz and $A\le C+A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First,
+\begin{equation}\label{eq:lattice}
+ \sum_{j\in J_N} h(j)=\log N+c_\square+O(N^{-1}).
+\end{equation}
+In polar coordinates the integral of $h$ over $NC_0\setminus C_0$
+is exactly $\log N$, since every radial interval has ratio $N$.
+Replacing the outer square by the union of cells $j+C_0$ for
+$j\in J_N$ affects only a strip of bounded width at distance
+comparable to $N$. This costs $O(N^{-1})$, including for even $N$.
+The series for $c_\square$ now gives \eqref{eq:lattice}.
+
+Next, uniformly in $e$,
+\begin{equation}\label{eq:riemann}
+ N^{-2}\sum_{j\in J_N} Z_e(j/N)
+ =\int_{C_0}Z_e(x)\dd x+O(N^{-1}).
+\end{equation}
+For $x,y$ with $0<|x|$ and $|x-y|\le |x|/2$,
+apply Lemma~\ref{lem:mixed} to $a=L(x)^Te$,
+$u=(L(y)-L(x))^Te$ and $v=U(x)^Te$. Changing $U(x)$ to $U(y)$
+costs at most $O(|x-y|)$. Using \eqref{eq:reflection} and the bound
+$|\nabla L|\le C|x|^{-3}$ along the segment gives
+$|Z_e(x)-Z_e(y)|\le C|x-y|/|x|$.
+Cells within distance $2/N$ of zero contribute $O(N^{-2})$ by
+boundedness. In each remaining grid cell the oscillation is
+$O(1/(N|x|))$, which sums with the cell areas to $O(N^{-1})$.
+The boundary strip can again be included at cost $O(N^{-1})$.
+
+Finally fix $t,s,e$. Write $a=L(j)^Te$, $u=T(t,s,j)^Te$ and
+$v=N^{-2}U(j/N)^Te$. For $j\ne0$, the same lemma gives
+\[
+ D_j=|a+u+v|-|a+u|-|a+v|+|a|,\qquad
+ |D_j|\le C_pN^{-2}/|j|
+\]
+by \eqref{eq:reflection} and Lemma~\ref{lem:split}.
+For $j=0$ use $|D_0|\le2|v|$.
+As a shell of unit width and radius $r$ has $O(1+r)$ lattice points,
+\[
+ \sum_{j\in J_N}|D_j|=O_p(N^{-1}).
+\]
+The error matrices in \eqref{eq:split} have the same total bound.
+
+Integrate in $s$ and sum. The terms $|a+u|-|a|$ give
+$d_p(t,e)+O_p(N^{-1})$. The terms $|a+v|-|a|$ give the left
+side of \eqref{eq:riemann} since $L$ is homogeneous away from zero
+and $L(0)=0$. The remaining $|a|$ sum is \eqref{eq:lattice}.
+All errors are uniform in the two parameters in \eqref{eq:max}.
+Taking the maximum proves \eqref{eq:main}.
+\end{proof}
+
+The reflection in \eqref{eq:reflection} explains why the leading term
+does not depend on the spline degree. The series $d_p$ retains the
+short-distance part of the physical kernel, including the effect of
+the mass matrix. No assertion is made about uniformity as $p$ grows.
+
+\begin{thebibliography}{9}
+\bibitem{CCF} V. Carlier, M. Campos Pinto and F. Fambri,
+\emph{Mass, momentum and energy preserving FEEC and broken-FEEC schemes
+for the incompressible Navier--Stokes equations},
+IMA J. Numer. Anal. \textbf{45} (2025), 1868--1904.
+\href{https://doi.org/10.1093/imanum/drae047}{doi:10.1093/imanum/drae047}.
+\bibitem{CT} M. Crouzeix and V. Thom\'ee,
+\emph{The stability in $L_p$ and $W^1_p$ of the $L_2$-projection onto
+finite element function spaces}, Math. Comp. \textbf{48} (1987), 521--532.
+\href{https://doi.org/10.2307/2007825}{doi:10.2307/2007825}.
+\bibitem{DKO} S. J. Dilworth, D. Kutzarova and M. I. Ostrovskii,
+\emph{Cycle spaces: invariant projections and applications to
+transportation cost} (2023).
+\href{https://arxiv.org/abs/2305.12582}{arXiv:2305.12582}.
+\bibitem{GO} C. Gartland and M. I. Ostrovskii,
+\emph{Lower estimates for $L_1$-distortion of transportation cost spaces}
+(2026). \href{https://arxiv.org/abs/2602.14852}{arXiv:2602.14852}.
+\bibitem{GORY} C. Gartland, M. Ostrovskii, Y. Rabani and R. Young,
+\emph{$L_1$-distortion of earth mover distances and transportation cost
+spaces on high dimensional grids} (2026).
+\href{https://arxiv.org/abs/2602.19434v2}{arXiv:2602.19434v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,332 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\overline{\mathbb D}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Quadratic Lebesgue constants of Leja sections]{The sharp binary bound for quadratic Lebesgue
+constants of Leja sections in the disk}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents proposed
+the question, developed the proof, checked the estimates in a separate
+review, and drafted the manuscript.}
+\date{December 31, 2026}
+\begin{abstract}
+We determine the least constant multiplying $2^r-1$ in the squared
+quadratic Lebesgue bound for a disk Leja section starting on the boundary,
+where $r$ counts the ones in its length written in binary. The constant is approximately $1.018328$. Lengths
+$2^j+1$ approach it, whereas $1.018$ suffices when $r\ge3$.
+Interpolation on a block of roots of unity gives an exact recurrence
+with a signed cross term. Its poles are disjoint across the binary
+scales. At the third step, a joint estimate for the two preceding scales
+separates the two-bit extremum from every case with $r\ge3$.
+\end{abstract}
+\maketitle
+
+\section{The sharp factor}
+Write $\D=\{z\in\mathbb C:|z|\le1\}$. A Leja section
+$E_k=(e_0,\ldots,e_{k-1})$ in $\D$ starts here at $|e_0|=1$ and satisfies
+\[
+ \prod_{i<j}|e_j-e_i|=\max_{z\in\D}\prod_{i<j}|z-e_i|
+ \qquad (1\le j<k).
+\]
+All maximizing choices are allowed. For a finite set $X$ of distinct
+points write
+\[
+ L_{x,X}(z)=\prod_{y\in X\setminus\{x\}}\frac{z-y}{x-y},
+ \qquad F_X(z)=\sum_{x\in X}|L_{x,X}(z)|^2,
+ \qquad \Lambda_{X,2}^2=\max_{z\in\D} F_X(z).
+\]
+Thus $\Lambda_{X,2}$ measures the largest amplification of data of
+Euclidean norm one under interpolation on $X$.
+
+Let $r=r(k)$ count the ones in the binary expansion of $k$ and put
+$D_r=2^r-1$. For example, $r(17)=2$ and $D_2=3$. Chkifa
+\cite[(2.4), (2.16)]{C} proved
+\[
+ \sqrt{D_r}\le\Lambda_{E_k,2}\le 3\sqrt{D_r}.
+\]
+The lower bound is the value of the quadratic Lebesgue function at
+the next Leja point. Ouna\"ies \cite[(6), Proposition~1]{O} also gives
+a bound for $\Lambda_{E_k,2}^2$ in terms of the odd part of $k$ and a
+correction depending on its binary digits. That estimate proves the
+Calvi--Phung conjecture for the ordinary Lebesgue constant
+\cite[Theorem~1]{O}. We ask how close the quadratic function at the
+next point always is to its maximum.
+
+\begin{theorem}\label{main}
+For every $k\ge1$ and every such section,
+\[
+ \frac{\Lambda_{E_k,2}^2}{D_{r(k)}}< C_*,
+ \qquad
+ C_* = 1+\frac13\max_{0\le v\le\pi}
+ \left(\cos v-1+\frac{2\sin v}{2\pi-v}\right).
+\]
+The ratio tends to $C_*$ along $k=2^j+1$ as $j\to\infty$.
+If $r(k)\ge3$ the ratio is at most $509/500$.
+\end{theorem}
+
+Denote the expression maximized in the theorem by $B_1(v)$ and its
+maximum by $M$. For orientation, $C_*\simeq1.018327811$. The maximizer
+is the unique root in $(0,\pi/2)$ of
+\[
+ \tan v=\frac{2(2\pi-v)}{(2\pi-v)^2-2}.
+\]
+Indeed, the right side has derivative
+$2(x^2+2)/(x^2-2)^2<1$ for $x=2\pi-v\ge3\pi/2$, while $\tan v$
+has derivative at least one. The derivative of $B_1$ is negative on
+$[\pi/2,\pi]$. For the proof we only need
+\begin{equation}\label{separation}
+ M\ge B_1(1/3)\ge\frac{367}{6750}>3\cdot0.018,
+\end{equation}
+by $\cos v\ge1-v^2/2$, $\sin v\ge v-v^3/6$ and $\pi<22/7$.
+
+\section{An exact block recurrence}
+
+For a power of two $n$, let $Z_n=\{z:z^n=-1\}$. The sets $Z_n$ are
+pairwise disjoint. We use the following form of the dyadic structure
+of disk Leja sections \cite[Theorems~2.1 and 2.2]{C}.
+
+\begin{lemma}\label{rotation}
+If $k=n_1+\cdots+n_r$ with $n_1<\cdots<n_r$ distinct powers of two,
+then $E_k/e_k$ as a set equals $\bigcup_{j=1}^r Z_{n_j}$ for any
+choice of the next Leja point $e_k$.
+\end{lemma}
+
+\begin{proof}
+A section always extends by compactness. The maximum at each step is
+positive, and after the first point it occurs only on the circle by
+the maximum modulus principle. Normalize $e_0=1$ by rotation.
+We recall the doubling argument to account for all ties.
+
+Suppose every normalized section of dyadic length $N$ is the set of
+$N$th roots of unity, as holds for $N=1$. The next point $\rho=e_N$
+satisfies $\rho^N=-1$ by maximizing $|z^N-1|$. The subsequent block
+divided by $\rho$ is itself a normalized Leja section up to length $N$.
+Indeed, assume this for a residual prefix of length $s$ with
+$1\le s<N$. A maximizing next point of the divided prefix belongs
+to the $N$th roots by extension to length $N$ and the induction
+hypothesis. Multiplying this point by $\rho$ therefore maximizes
+both $|z^N-1|$ and the product for the undivided residual prefix.
+Every maximizer of their product has to maximize both factors.
+This proves the assertion by induction on $s$ and proves the
+doubling step, since the two blocks together give the $2N$th roots.
+
+Now take $N\le k=N+s<2N$. Division by $e_k$ takes the first block to
+$Z_N$ because $e_k^N=-1$. When $s>0$ the remaining block is the
+normalized residual section of length $s$ divided by its own next
+point. Induction on the number of bits finishes the proof.
+\end{proof}
+
+Rotation preserves $\Lambda_{X,2}$. Since $F_X$ is subharmonic, we
+may also restrict evaluation to $z=\ee^{\ii t}$. We first omit the
+nodes themselves, where $F_X=1$.
+
+\begin{lemma}\label{recurrence}
+Let $X=\bigcup_{n\in I}Z_n$, where $I$ is a finite set of powers of
+two smaller than a power of two $N$. Then off the nodes,
+\begin{equation}\label{rec}
+ F_{X\cup Z_N}(z)
+ =1+(1+\cos Nt)F_X(z)+\frac{\sin Nt}{N}S_I(t),
+ \qquad S_I(t)=\sum_{n\in I}n\tan(nt/2).
+\end{equation}
+In particular $F_{Z_N}(z)=1$ on the circle.
+\end{lemma}
+
+\begin{proof}
+Put $Q(z)=1+z^N$ and let $q(z)$ be the row of cardinal values for
+$Z_N$. Its entry at $\eta\in Z_N$ is
+$N^{-1}\sum_{j=0}^{N-1}(z/\eta)^j$, by evaluation at the nodes.
+For unit $w,z$, Fourier orthogonality gives
+\[
+ \langle q(w),q(z)\rangle=\frac1N\sum_{j=0}^{N-1}(w/z)^j,
+\]
+with the inner product linear in its first argument.
+In particular $\|q(z)\|=1$. Each $x\in X$ satisfies $x^N=1$, so the
+rows $q(x)$ are orthonormal.
+
+Interpolate first on $Z_N$, then interpolate the residual on $X$ and
+multiply that correction by $Q/2$, which is one on $X$ and zero
+on $Z_N$. The degree remains below $|X|+N$. Writing $L_x=L_{x,X}$,
+the two parts of the resulting row are
+\[
+ \frac{Q(z)}2 (L_x(z))_{x\in X},
+ \qquad q(z)-\frac{Q(z)}2\sum_{x\in X}L_x(z)q(x).
+\]
+Each of the two terms involving $L_x$ contributes
+$|Q(z)|^2 F_X(z)/4$ to the sum of squared norms. For the cross
+term we use $\langle q(x),q(z)\rangle=(1-z^{-N})/(N(1-x/z))$.
+The total is
+\begin{equation}\label{cross}
+ 1+\frac{|Q(z)|^2}{2}F_X(z)
+ -\frac1N\Rea\left(Q(z)(1-z^{-N})
+                \sum_{x\in X}\frac{L_x(z)}{1-x/z}\right).
+\end{equation}
+For $P(z)=\prod_{n\in I}(1+z^n)$, differentiation of the partial
+fraction expansion $1/P(z)=\sum_x 1/(P'(x)(z-x))$ when $X$ is
+nonempty gives
+\[
+ \sum_{x\in X}\frac{L_x(z)}{1-x/z}
+ =\frac{zP'(z)}{P(z)}
+ =\sum_{n\in I}\frac{nz^n}{1+z^n}
+ =\frac{|X|+\ii S_I(t)}2.
+\]
+This also holds for $X=\varnothing$ by empty sums. Using
+$Q(z)(1-z^{-N})=2\ii\sin Nt$ in \eqref{cross} proves \eqref{rec}.
+\end{proof}
+
+\section{Counting poles and locating the extremum}
+
+Write $R_r=F_X(z)-D_r$ for the excess of the current $r$ blocks,
+and $R_{r+1}$ for the excess after adjoining $Z_N$. Reflection in the
+real axis preserves both squared norms. For a given step we may
+therefore take $Nt\equiv v\pmod{2\pi}$ with $0\le v\le\pi$.
+
+For a block with $\tan(nt/2)>0$ let $\delta_n\in(0,\pi)$ be the
+distance from $nt$ to the next odd multiple of $\pi$. Since $N/n$
+is even there is an integer $j_n\ge1$ such that
+\[
+ \frac Nn\delta_n=2\pi j_n-v,
+ \qquad
+ \frac nN\tan(nt/2)=\frac nN\cot(\delta_n/2)
+ <\frac{2}{2\pi j_n-v}.
+\]
+Equal indices would give the same pole
+$\exp(\ii(t+\delta_n/n))$ for distinct blocks, which is impossible.
+We can discard nonpositive terms because $\sin v\ge0$. Ordering the
+remaining indices and using $D_{r+1}=1+2D_r$ in \eqref{rec} yields
+\begin{align}
+ R_{r+1}&\le 2\max(R_r,0)+B_r(v), \label{envelope}\\
+ B_r(v)&=-D_r(1-\cos v)+\sin v\sum_{j=1}^r\frac{2}{2\pi j-v}.
+ \label{Br}
+\end{align}
+
+\subsection*{Two bits}
+For $r=1$ the excess is zero. Thus $R_2\le B_1(v)\le M$, and
+the first inequality is strict whenever $R_2>0$ by the strict
+cotangent estimate. This proves the desired strict bound for two bits.
+
+In fact, let $k=N+n$ and $q=N/n\ge2$. The largest tangent at fixed
+$v$ comes from $j_n=1$, since the cotangent decreases and
+$(2\pi-v)/q\le\pi$. As $q$ is even, the choice
+$t=(\pi-(2\pi-v)/q)/n$ has $Nt\equiv v\pmod{2\pi}$
+and realizes that value, with the endpoints understood by continuity. Hence
+\begin{equation}\label{finite}
+ \Lambda_{E_k,2}^2-3=\max_{0\le v\le\pi}
+ \left(\cos v-1+\frac{\sin v}{q}\cot\frac{2\pi-v}{2q}\right).
+\end{equation}
+Taking $n=1$ and letting $N$ tend to infinity through powers of two
+at a maximizer of $B_1$ gives the limiting excess $M$.
+
+\subsection*{The remaining increments}
+Set $H_r=\sum_{j=1}^r 1/j$. Subtracting $1/(\pi j)$ from the
+$j$th fraction in \eqref{Br} leaves at most $v/(\pi^2j^2)$.
+Since $\sum_{j\ge1} j^{-2}\le2$ and $v\sin v\le2(1-\cos v)$,
+\[
+ B_r(v)\le -(D_r-1/2)(1-\cos v)+\frac{H_r}{\pi}\sin v
+ \le \frac{H_r^2}{\pi^2(2D_r-1)}=:\beta_r .
+\]
+Here $4/\pi^2<1/2$, and the last step uses
+$\sqrt{A^2+B^2}-A\le B^2/(2A)$ for $A>0$.
+Using $\pi>3.14$ gives
+\begin{equation}\label{tail}
+ \beta_2<0.046,\qquad\beta_3<0.027,\qquad\beta_4<0.016.
+\end{equation}
+The sequence decreases for $r\ge2$ since $H_{r+1}/H_r\le4/3$
+and $2D_{r+1}-1>2(2D_r-1)$.
+
+\section{The third block}
+
+The bound $2M+\beta_2$ from \eqref{envelope} is too large for our
+purpose. A positive two-bit excess, however, restricts both terms in
+the tangent sum at the next step.
+
+\begin{lemma}\label{coupled}
+For any three blocks, $R_3\le 0.1215$.
+\end{lemma}
+
+\begin{proof}
+If $R_2\le0$ we are done by \eqref{envelope} and \eqref{tail}.
+Suppose $R_2>0$. For the two smaller blocks of sizes $\ell<m$, put
+\[
+ a=\tan(mt/2),\qquad b=\frac{\ell}{m}\tan(\ell t/2).
+\]
+Equation \eqref{rec} gives $R_2=2a(b-a)/(1+a^2)$. Reflecting both
+angles together if necessary, we can take $0<a<b$. We no longer
+require $\sin Nt$ to be positive for the third block.
+
+Apply the single-pole bound at the step with largest size $m$,
+so $v=2\arctan a$. With $p=3.14$ this gives
+\[
+ b\le \frac1{\pi-\arctan a}\le\frac2\pi,\qquad
+ b<\frac1{p-a}.
+\]
+Thus $a(p-a)<1$ and $a<0.36$, since $x(p-x)$ increases on $[0,2/\pi]$
+and $0.36(p-0.36)>1$.
+
+At the next step $N\ge2m$, so $|S_I(t)/N|\le(a+b)/2$. Maximizing
+the cosine and sine terms in \eqref{rec} together, with
+$F=3+R_2\ge3$, yields
+\begin{align*}
+ R_3&\le 2R_2+\sqrt{F^2+(S_I(t)/N)^2}-F\\
+    &\le \frac{4a(b-a)}{1+a^2}+\frac{(a+b)^2}{24}.
+\end{align*}
+The right side increases with $b$ in the range $b>a>0$. To bound it by $c=0.1215$,
+substitute $b=1/(p-a)$ and multiply the difference by the positive
+quantity $24(1+a^2)(p-a)^2$. We must check that
+\[
+ 24c(1+a^2)(p-a)^2-96a\bigl(1-a(p-a)\bigr)(p-a)
+ -(1+a(p-a))^2(1+a^2)
+\]
+is nonnegative. With $u=a-0.18$ it equals
+\begin{align*}
+ &0.054289332224-0.7614309376u+747.74212176u^2\\
+ &\hspace{2em}{}-554.433792u^3+95.2224u^4+5.2u^5-u^6 .
+\end{align*}
+All decimals in this calculation are exact. For $|u|\le0.18$ the
+last three terms have nonnegative sum, and the quadratic and cubic
+terms together are at least $640u^2$. The polynomial is therefore
+larger than $0.05-|u|+640u^2>0$.
+\end{proof}
+
+\goodbreak
+\begin{proof}[Proof of Theorem~\ref{main}]
+The one-block case follows from Lemma~\ref{recurrence}, and the
+two-block case, including sharpness, from \eqref{finite} and the
+strict pole bound. For $r=3$, Lemma~\ref{coupled} gives
+$R_3\le0.1215<0.018 D_3$. Equations \eqref{envelope} and
+\eqref{tail} now imply
+\[
+ R_4\le 2\cdot0.1215+0.027=0.270=0.018 D_4.
+\]
+For $r\ge4$ the increment $\beta_r$ is smaller than $0.018$.
+Induction using $D_{r+1}=2D_r+1$ gives $R_r\le0.018D_r$ for
+every $r\ge3$. By \eqref{separation} this separates all these ratios
+from $C_*$. At the nodes the squared norm is one. The result on the
+whole disk follows by compactness and the boundary maximum principle.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{C}
+A.~Chkifa, \emph{New bounds on the Lebesgue constants of Leja sequences
+on the unit disc and on $\mathfrak R$-Leja sequences}, in
+\emph{Curves and Surfaces}, Lecture Notes in Computer Science
+\textbf{9213}, Springer, 2015, 109--128.
+\href{https://doi.org/10.1007/978-3-319-22804-4_9}{doi:10.1007/978-3-319-22804-4\_9}.
+Numbering follows \href{https://arxiv.org/abs/1503.01731v2}{arXiv:1503.01731v2}.
+\bibitem{O}
+M.~Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja
+points in the unit disk}, J.~Approx. Theory \textbf{213} (2017), 70--77.
+\href{https://doi.org/10.1016/j.jat.2016.10.004}{doi:10.1016/j.jat.2016.10.004}.
+\end{thebibliography}
+\end{document}

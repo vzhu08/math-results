@@ -139,6 +139,10 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Physical kernel expansion](feec-duality/README.md#physical-kernel) | Sharp log N plus constant expansion at each fixed degree. | [Partial Lean](feec-duality/lean/README.md) | [Screened](../PRIOR-WORK.md#feec-duality-physical-kernel) |
+| [Endpoint duality obstruction](feec-duality/README.md#endpoint-duality) | Direct logarithmic lower bound on both endpoint constants. | [Partial Lean](feec-duality/lean/README.md) | [Screened](../PRIOR-WORK.md#feec-duality-endpoint-duality) |
+| [Persistent negative weights on the sphere](sphere-spline-weights/README.md) | A fixed fraction of restricted thin-plate quadrature weights can remain negative on nested quasi-uniform sets. | [Partial Lean](sphere-spline-weights/lean/README.md) | [Believed novel](../PRIOR-WORK.md#sphere-spline-weights) |
+| [The sharp binary factor for disk Leja interpolation](leja-quadratic/README.md) | Sharp universal factor for the squared quadratic Lebesgue function, normalized by the binary digit count. | [Partial Lean](leja-quadratic/lean/README.md) | [Believed novel](../PRIOR-WORK.md#leja-quadratic) |
 | [A common gap in the one-quarter class](chihara-gap/README.md) | The zeros of every degree omit a common interval in a one-quarter example. | [Partial Lean](chihara-gap/lean/README.md) | [Believed novel](../PRIOR-WORK.md#chihara-gap) |
 | [Three sharp regimes for fractional spectral inequalities](fractional-nikolskii/README.md) | Sharp fractional spectral equivalents and near-extremizer profiles have local, logarithmic and global regimes on closed manifolds. | Written · [Paper](fractional-nikolskii/fractional.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-profiles-for-fractional-spectral-inequalities) |
 | [Sharp spectral Nikolskii asymptotics for integer Laplace powers](spectral-nikolskii/README.md) | Integer Laplace powers on closed manifolds have sharp Euclidean spectral limits and localize both masses at output maxima. | Written · [Paper](spectral-nikolskii/spectral.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-nikolskii-limits-for-integer-laplace-powers) |
@@ -199,6 +203,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [An obstruction to single-square certificates for gradient descent](gradient-square/README.md) | No fixed step works in the specified single-square certificate for all sufficiently long non-balanced horizons. | [Partial Lean](gradient-square/lean/README.md) | [Believed novel](../PRIOR-WORK.md#gradient-square) |
 | [Sharpness of metric regularity in Banach spaces](metric-regularity/README.md) | A single Lipschitz direction realizes every loss of a positive finite surjection rate. | [Lean](metric-regularity/lean/README.md) | [Believed novel](../PRIOR-WORK.md#metric-regularity) |
 | [Stability of perturbed projections with unbounded intersection](alternating-stability/README.md) | Interior characterizes perturbation stability for each fair order and every fixed start, with an unbounded common intersection. | Written · [Paper](alternating-stability/paper.pdf) | [Believed novel](../PRIOR-WORK.md#stability-for-fair-projection-orders) |
 | [Impulse counts and nonuniqueness in minimum-time nonnegative control](nonnegative-control-impulses/README.md) | Bounds the union of optimal impulse sites and determines the sharp fixed-system growth coefficient. | [Lean](nonnegative-control-impulses/lean/README.md) · [Paper](nonnegative-control-impulses/paper.pdf) | [Believed novel](../PRIOR-WORK.md#sharp-impulse-counts-in-nonnegative-control) |

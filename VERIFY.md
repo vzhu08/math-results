@@ -1,5 +1,21 @@
 # Checking the results
 
+## Endpoint duality on a periodic spline grid
+
+The [Lean package](results/feec-duality/lean/README.md) checks the fixed-constant duality equivalence and mixed norm lemma. The [paper](results/feec-duality/paper.pdf) gives the written argument.
+
+## Persistent negative weights on the sphere
+
+The [Lean package](results/sphere-spline-weights/lean/README.md) checks the conditional three-row sign implication. The [paper](results/sphere-spline-weights/paper.pdf) gives the written argument.
+
+## An obstruction to single-square certificates for gradient descent
+
+The [Lean package](results/gradient-square/lean/README.md) checks the fixed-step obstruction. The [paper](results/gradient-square/constant.pdf) gives the written argument.
+
+## The sharp binary factor for disk Leja interpolation
+
+The [Lean package](results/leja-quadratic/lean/README.md) checks the positive third-bit bound. The [paper](results/leja-quadratic/paper.pdf) gives the written argument.
+
 ## Sharpness of metric regularity in Banach spaces
 
 The [Lean package](results/metric-regularity/lean/README.md) checks positive finite sharpness in the strict lifting formulation. See the [result page](results/metric-regularity/README.md) for the written scope.
