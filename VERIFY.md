@@ -1,5 +1,21 @@
 # Checking the results
 
+## Diagonal tests for finite second order asymptotic functions
+
+The [Lean package](results/asymptotic-mixed/lean/README.md) checks the real-scale scalar equivalence under convergence of the diagonal combination. The [paper](results/asymptotic-mixed/mixed.pdf) gives the written argument.
+
+## Degree dependence of the isogeometric Taylor-Hood stability constant
+
+The [Lean package](results/spline-corner/lean/README.md) checks the corner pairing, two-cell numerical inequality and coefficient estimate. The [paper](results/spline-corner/paper.pdf) gives the written argument.
+
+## Sharp open-loop Frank-Wolfe rates for Huber loss on a nuclear norm ball
+
+The [Lean package](results/fw-huber/lean/README.md) checks the scalar critical-step harmonic obstruction. The [paper](results/fw-huber/huber.pdf) gives the written argument.
+
+## A sharp weighted Bernstein inequality on norm balls
+
+The [Lean package](results/bernstein-norm-balls/lean/README.md) checks the optimized integer-weight upper bound and its scalar maximum. The [paper](results/bernstein-norm-balls/paper.pdf) gives the written argument.
+
 ## Gradient correction in generalized NAG-C
 
 The [Lean package](results/nag-threshold/lean/README.md) checks the two sequence-level upper bounds at half correction. The [paper](results/nag-threshold/threshold.pdf) gives the written argument.

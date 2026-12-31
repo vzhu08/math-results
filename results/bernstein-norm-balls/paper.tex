@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\nm}[1]{\lVert #1\rVert_K}
+\newcommand{\D}{D_v}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Weighted Bernstein inequalities on norm balls]{A sharp weighted Bernstein inequality\\
+on norm balls}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the proof, checked the argument independently and drafted the manuscript.}
+\date{December 31, 2026}
+\begin{abstract}
+Let $q$ be any norm on $\R^N$ and $w=(1-q^2)^{1/2}$ on its unit ball.
+For polynomials of degree at most $n$ and real $k\ge1$, we bound the
+uniform norm of $w^k D_vP$ by $C_k n q(v)$ times that of $w^{k-1}P$.
+We determine the least constant valid for all degrees. This answers
+a question of Baran and Sroka. The proof chooses the size of an
+inscribed ellipse according to the power of the weight.
+\end{abstract}
+\maketitle
+
+\section{The inequality}
+
+Let $K=\{x\in\R^N:q(x)\le1\}$, write $\nm f=\max_{x\in K}|f(x)|$,
+and put $w(x)=\sqrt{1-q(x)^2}$. We take $w^0=1$ on all of $K$.
+Write $\D P(x)=\frac{d}{dt}P(x+tv)|_{t=0}$ and $D_j=D_{e_j}$.
+
+Baran and Sroka \cite[Example 3.8]{BS} ask whether, for positive
+integers $k$, one has
+\begin{equation}\label{question}
+ \nm{w^k D_jP}\le b_k(n+k)\nm{w^{k-1}P},\qquad \deg P\le n.
+\end{equation}
+Their subsequent argument for $k=2$ on a Euclidean ball uses a
+Markov estimate with the same weight on both sides. We retain the
+different powers in \eqref{question} and obtain a bound linear in $n$.
+
+\begin{theorem}\label{main}
+For real $k\ge1$, let
+\[
+ C_1=1,\qquad C_k=\left(\frac{k^k}{(k-1)^{k-1}}\right)^{1/2}
+ \quad(k>1).
+\]
+Every real or complex polynomial of total degree at most $n$ satisfies
+\begin{equation}\label{result}
+ \nm{w^k\D P}\le C_k\, n\, q(v)\,\nm{w^{k-1}P}.
+\end{equation}
+For each fixed norm and each $v\ne0$, the constant $C_k$ is best
+possible uniformly over $n\ge1$. A linear polynomial gives equality.
+\end{theorem}
+
+For a fixed $q$ this gives \eqref{question} with
+$b_k=C_k\max_j q(e_j)$. In directions of unit $q$-norm, $C_k$ depends
+only on $k$. The distinction matters if one rescales the ball. We
+discuss it after the proof.
+
+\section{Choosing the ellipse}
+
+We use the inscribed ellipse argument of Sarantopoulos \cite{S}.
+At an interior point $x$ we can take $w(x)/q(v)$ as the radius in
+direction $v\ne0$. A shorter radius leaves a positive lower bound
+on the weight along the whole ellipse.
+
+\begin{lemma}\label{ellipse}
+For $x\in K$ and $0<s\le1$,
+\begin{equation}\label{free}
+ s(1-s^2)^{(k-1)/2} w(x)^k |\D P(x)|
+ \le n q(v)\nm{w^{k-1}P}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may take $v\ne0$, $q(x)<1$ and $n\ge1$, since the other cases
+are immediate. Put $y=s w(x)v/q(v)$ and $u(t)=x\cos t+y\sin t$.
+By the triangle inequality and Cauchy--Schwarz,
+\[
+ q(u(t))\le q(x)|\cos t|+s w(x)|\sin t|
+ \le \sqrt{q(x)^2+s^2 w(x)^2}.
+\]
+Thus $u(t)\in K$ and $w(u(t))\ge\sqrt{1-s^2}\,w(x)$. For the
+trigonometric polynomial $g(t)=P(u(t))$ of degree at most $n$,
+\[
+ \big(\sqrt{1-s^2}\,w(x)\big)^{k-1}\max_t|g(t)|
+ \le\nm{w^{k-1}P}.
+\]
+Now $g'(0)=s w(x)\D P(x)/q(v)$. Applying the trigonometric
+Bernstein inequality $|g'(0)|\le n\max_t|g(t)|$ gives \eqref{free}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $0\le r\le1$ put $f_k(r)=r(1-r^2)^{(k-1)/2}$.
+When $k>1$ its derivative on $(0,1)$ has the sign of $1-kr^2$.
+For $k=1$ we have $f_1(r)=r$. In both cases
+\[
+ \max_{0\le r\le1} f_k(r)=f_k(1/\sqrt{k})=1/C_k .
+\]
+Choosing $s=1/\sqrt{k}$ in Lemma~\ref{ellipse} proves \eqref{result}.
+
+For sharpness, take a real linear functional $\ell$ of dual norm one
+with $\ell(v)=q(v)$, which exists by Hahn--Banach. Then
+$w(x)^{k-1}|\ell(x)|\le f_k(q(x))$, with equality along $x=rv/q(v)$.
+Consequently $\nm{w^{k-1}\ell}=1/C_k$, whereas
+$\nm{w^k\D\ell}=q(v)$ by evaluation at the origin.
+This is equality in \eqref{result} for $n=1$.
+\end{proof}
+
+Sharpness here concerns the coefficient of $n$ in \eqref{result}.
+For the factor $n+k$ the same example explains the normalization.
+On the line with $q(t)=A|t|$, $A>0$, take $P(t)=t$ and the ordinary
+derivative. Then \eqref{question} forces $b_k\ge A C_k/(1+k)$.
+Thus no constant depending only on $k$ works for the original
+coordinate derivatives simultaneously over all rescalings.
+
+\section{A finite formula for the derivative}
+
+For completeness, we give the sampling argument behind the
+trigonometric step. It is a form of Riesz's interpolation
+formula \cite{R}. Let $h=2n>0$, let $Z$ be the $h$ roots of
+$z^h=-1$, and set $T(z)=1+z+\cdots+z^{h-1}$. Write
+$g(t)=z^{-n}F(z)$ for $z=e^{it}$, where $\deg F\le h$.
+Define $A_j=\sum_{z\in Z}|T(z)|^2 z^j$. Orthogonality on $Z$ gives
+$A_0=h^2$. Since $(1-z)T(z)=2$ on $Z$, we also have
+\[
+ A_j-A_{j+1}
+   =2\sum_{z\in Z}z^j\overline{T(z)}
+   =2h,\qquad 0\le j<h.
+\]
+Indeed, $\sum_{z\in Z} z^{j-r}$ vanishes for distinct
+$j,r\in\{0,\ldots,h-1\}$ and equals $h$ when $j=r$.
+Hence $A_j=2h(n-j)$ for $0\le j\le h$. Applying this to each
+coefficient of $F$ yields
+\[
+ \sum_{z\in Z}|T(z)|^2 F(z)=2h\big(nF(1)-F'(1)\big).
+\]
+The weights on the left are nonnegative with sum $h^2$, and
+$g'(0)=i(F'(1)-nF(1))$. The triangle inequality therefore gives
+$|g'(0)|\le n\max_t|g(t)|$ also for complex coefficients.
+
+\begin{thebibliography}{9}
+\bibitem{BS}
+M.~Baran and G.~Sroka,
+\emph{On extremal functions and V. Markov type polynomial inequality
+for certain subsets of $\R^N$},
+\href{https://doi.org/10.1007/s00365-023-09653-1}{Constr. Approx.
+\textbf{60} (2024), 135--163}.
+
+\bibitem{R}
+M.~Riesz,
+\emph{Formule d'interpolation pour la d\'eriv\'ee d'un polyn\^ome
+trigonom\'etrique}, C. R. Acad. Sci. Paris \textbf{158} (1914), 1152--1154.
+
+\bibitem{S}
+Y.~Sarantopoulos,
+\emph{Bounds on the derivatives of polynomials on Banach spaces},
+\href{https://doi.org/10.1017/S0305004100070389}{Math. Proc. Cambridge
+Philos. Soc. \textbf{110} (1991), 307--312}.
+\end{thebibliography}
+\end{document}

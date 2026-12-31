@@ -139,6 +139,8 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Degree dependence of the isogeometric Taylor-Hood stability constant](spline-corner/README.md) | Failure of degree-uniform stability at one interior knot. | [Partial Lean](spline-corner/lean/README.md) | [Screened](../PRIOR-WORK.md#spline-corner) |
+| [A sharp weighted Bernstein inequality on norm balls](bernstein-norm-balls/README.md) | Sharp weighted directional bound. | [Partial Lean](bernstein-norm-balls/lean/README.md) | [Believed novel](../PRIOR-WORK.md#bernstein-norm-balls) |
 | [The sharp Bernstein constant for self-reciprocal cubics](bernstein-cubic/README.md) | Sharp constant with attainment. | [Lean](bernstein-cubic/lean/README.md) | [Believed novel](../PRIOR-WORK.md#bernstein-cubic) |
 | [Separation and failure counts for Jacobi NAG nodes](nag-jacobi/README.md) | A five-node counterexample. | [Partial Lean](nag-jacobi/lean/README.md) | [Believed novel](../PRIOR-WORK.md#nag-jacobi) |
 | [Weighted stability on overlapping diffusion grids](overlapping-diffusion/README.md) | Weighted dissipation for the signed quadratic stencil. | [Partial Lean](overlapping-diffusion/lean/README.md) | [Screened](../PRIOR-WORK.md#overlapping-diffusion) |
@@ -207,6 +209,8 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Diagonal tests for finite second order asymptotic functions](asymptotic-mixed/README.md) | Base-point independence of finite mixed limits. | [Partial Lean](asymptotic-mixed/lean/README.md) | [Believed novel](../PRIOR-WORK.md#asymptotic-mixed) |
+| [Sharp open-loop Frank-Wolfe rates for Huber loss on a nuclear norm ball](fw-huber/README.md) | Sharp conditional rates for Huber observations. | [Partial Lean](fw-huber/lean/README.md) | [Believed novel](../PRIOR-WORK.md#fw-huber) |
 | [Gradient correction in generalized NAG-C](nag-threshold/README.md) | Endpoint rates and the obstruction below half correction. | [Partial Lean](nag-threshold/lean/README.md) | [Believed novel](../PRIOR-WORK.md#nag-threshold) |
 | [Input-to-state stabilization of switched linear systems](switched-iss/README.md) | Switched stabilization with unknown disturbance bounds. | [Partial Lean](switched-iss/lean/README.md) | [Screened](../PRIOR-WORK.md#switched-iss) |
 | [An obstruction to single-square certificates for gradient descent](gradient-square/README.md) | No fixed step works in the specified single-square certificate for all sufficiently long non-balanced horizons. | [Partial Lean](gradient-square/lean/README.md) | [Believed novel](../PRIOR-WORK.md#gradient-square) |

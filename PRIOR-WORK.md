@@ -112,6 +112,31 @@ The [2025 survey](https://doi.org/10.3390/math13193145) poses the separation pro
 
 [Shi, Du, Jordan and Su, Theorem 7](https://link.springer.com/article/10.1007/s10107-021-01681-8) treat correction above half and ask about necessity. [Pasechnyuk-Vilensky and Takac](https://arxiv.org/abs/2611.13584) give earlier stationary-tuning obstructions, rotating trajectories and frequency mixtures. The result here concerns the time-varying coefficients and the sharp dimension-independent rate at equality. A preprint citation query was rate-limited and supplemented by the DOI and OpenAlex checks.
 
+### bernstein-norm-balls
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/bernstein-norm-balls/README.md)
+
+[Baran and Sroka, Example 3.8](https://doi.org/10.1007/s00365-023-09653-1) ask the weighted question. The classical unweighted norm-ball estimate is credited to [Sarantopoulos](https://doi.org/10.1017/S0305004100070389). The optimized weighted factor and the precise norm dependence are the advance.
+
+### fw-huber
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/fw-huber/README.md)
+
+[Wirth, Pena and Pokutta](https://doi.org/10.1007/s10107-024-02180-2) ask about the Huber example. The [nonstationary open-loop comparison](https://lemmata.iol.berlin/nonstationary-open-loop-frank-wolfe) supplies earlier context. The higher-rank partial answer and flat-face lower example use the stated relative-interior assumption.
+
+### spline-corner
+**Screened** · 2026-12-31 · [Result](results/spline-corner/README.md)
+
+[Sogn and Takacs, Remarks 3.6 and 3.11](https://doi.org/10.1051/m2an/2023011) give the local question. Credit [Toselli](https://www.sam.math.ethz.ch/sam_reports/reports_final/reports2002/2002-02_fp.pdf#page=15) for earlier numerical decay. Fixed-degree mesh stability remains valid; no priority claim.
+
+### spline-corner-refined-grids
+**Screened** · 2026-12-31 · [Result](results/spline-corner/README.md#refined-grids)
+
+The published [Sogn and Takacs comparison](https://doi.org/10.1051/m2an/2023011) concerns the local constant. Earlier [macroelement experiments](https://www.ag.jku.at/pubs/2018bj.pdf) used additional velocity boundary constraints. The written refinement result concerns the full zero-trace velocity space.
+
+### asymptotic-mixed
+**Believed novel** · 2026-12-31 · Moderate confidence · [Result](results/asymptotic-mixed/README.md)
+
+[Iusem and Lara, Remark 3.3(a)](https://journalofconvexanalysis.com/articles/jca25016/jca25016.pdf#page=8) ask about base-point independence. Their Lipschitz and quadratic cases and identities for already existing limits are prior work. The criterion concerns finite limits along all sufficiently large real scales.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 

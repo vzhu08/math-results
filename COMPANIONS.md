@@ -666,3 +666,9 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Note | Evidence | Novelty |
 |---|---|---|
 | [All-order classification and failure counts](results/nag-jacobi/README.md#failure-counts) | Written | [Believed novel](PRIOR-WORK.md#nag-jacobi-failure-counts) |
+
+## [Degree dependence of the isogeometric Taylor-Hood stability constant](results/spline-corner/README.md)
+
+| Note | Evidence | Novelty |
+|---|---|---|
+| [Refining grids at maximal common smoothness](results/spline-corner/README.md#refined-grids) | Written | [Screened](PRIOR-WORK.md#spline-corner-refined-grids) |

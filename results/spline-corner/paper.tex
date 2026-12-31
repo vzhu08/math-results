@@ -1,0 +1,404 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\spline}{\mathcal S}
+\newcommand{\poly}{\mathcal P}
+\newcommand{\knots}{\mathcal A}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Degree dependence of isogeometric Taylor--Hood stability]
+{Loss of degree-uniform stability for\\ isogeometric Taylor--Hood elements}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed the
+proofs, performed exact checks, drafted the paper and independently
+reviewed the mathematical arguments.}
+\date{December 31, 2026}
+\begin{abstract}
+For the isogeometric Taylor--Hood pair on a square patch we prove that
+the local Stokes inf-sup constant is at most $\sqrt{8/p}$ on a uniform
+two-by-two grid, where $p$ is the pressure degree. The estimate holds for
+every common smoothness from $C^0$ through $C^{p-1}$. At fixed smoothness
+the same order holds on arbitrarily fine grids. At maximal common
+smoothness we also exhibit refining grids on which the constant tends to
+zero. These bounds answer a question of Sogn and Takacs. A mean-corrected corner evaluation kernel pairs weakly
+with both diagonal velocity derivatives. A bound for spline endpoint evaluation in terms of
+knot positions quantifies this effect on growing grids.
+\end{abstract}
+\maketitle
+
+\section{The local stability question}
+
+Let $I=[-1,1]$ and $\Omega=(-1,1)^2$. Choose a finite set $\knots$
+of distinct breakpoints in the interior of $I$. Write $\spline_d^s$ for
+the full space of piecewise polynomials of degree at most $d$ which
+are $C^s$ across $\knots$, with free endpoints. Use the same partition
+in both directions. For integers $p\ge1$ and $0\le s<p$ set
+\[
+ Q=(\spline_p^s\otimes\spline_p^s)\cap L^2_0(\Omega),\qquad
+ V=\big[(\spline_{p+1}^s\otimes\spline_{p+1}^s)\cap H^1_0(\Omega)\big]^2.
+\]
+Here pressure has zero mean and both velocity components vanish on
+every edge. In particular $s=p-1$ gives simple interior knots for
+pressure and double ones for velocity. We study
+\[
+ \beta=\inf_{0\ne q\in Q}\ \sup_{0\ne v\in V}
+ \frac{\ip{q}{\diver v}}{\norm{q}\,\norm{\nabla v}} ,
+\]
+with Lebesgue $L^2$ pairings and norms. Under uniform dilation the pairing
+and the pressure norm scale by the same length factor while the velocity
+seminorm is invariant. Thus the unit reference patch gives the same $\beta$.
+
+In \cite[Eq.~(8), Remarks 3.6 and 3.11]{ST}, Sogn and Takacs ask whether
+the local inf-sup bound can be independent of $p$ when each direction
+has at least one interior knot. Stability under mesh refinement at fixed
+degree \cite{BS} allows the constant to depend on $p$. The following
+estimates show why the distinction matters.
+
+\begin{theorem}\label{main}
+On two equal intervals in each direction, for every $0\le s<p$,
+\begin{equation}\label{two}
+ \beta^2\le \frac{8}{p}.
+\end{equation}
+On any partition, with $\sigma=\sum_{a\in\knots}(1+a)/(1-a)$,
+\begin{align}
+ \beta^2&\le\frac{32}{15}\cdot\frac{2p+3+(s+1)^2}{(p+2)^2},\label{last}\\
+ \beta^2&\le\frac{32}{15}\cdot
+ \frac{2p+3+2(p+2)(p+1-s)\sigma}{(p+2)^2}.\label{growing}
+\end{align}
+\end{theorem}
+
+Thus one interior knot per direction does not ensure a positive lower
+bound uniform in degree. For fixed $s$, \eqref{last} gives
+$\beta=O_s(p^{-1/2})$ even if the mesh must be finer than a threshold
+depending on $p$. The estimate also gives $\beta\to0$ for $s=o(p)$.
+
+For $N\ge2$ equal intervals, the sum in \eqref{growing} is
+\[
+ \sigma=\sum_{j=1}^{N-1}\frac{j}{N-j}
+       =N\sum_{j=1}^{N-1}\frac1j-(N-1).
+\]
+Consequently at $s=p-1$ the constant tends to zero whenever
+$N\log N=o(p)$. Taking $N=\lfloor\sqrt p\rfloor$ for $p\ge4$
+gives a refining sequence with $\beta=O(p^{-1/4}\sqrt{\log p})$.
+A degree-dependent requirement of faster refinement at maximal common
+smoothness remains a separate question.
+
+Earlier computations provide useful comparisons. Toselli
+\cite[Fig.~3, right]{Tos} reported decay consistent with $p^{-1/2}$
+for a continuous polynomial pair on a three-by-three grid.
+Bressan and J\"uttler \cite[Sec.~4.1, Table~1]{BJ} found small constants
+in tests on a macroelement with additional boundary derivative
+conditions. Restricting the velocity space can only decrease the
+supremum for a given pressure. Our estimates use the full zero-trace
+velocity space and make no assertion about matching lower bounds.
+
+\section{A pressure concentrated at a corner}
+
+For a fixed partition and smoothness let $K_d\in\spline_d^s$ be the
+$L^2(I)$ representer of evaluation at $1$. Write
+$D_d=K_d(1)=\norm{K_d}^2$. The global polynomials $\poly_d$ of degree
+at most $d$ are a subspace. The Legendre polynomials $P_j$, normalized
+by $P_j(1)=1$, have squared norms $1/(j+1/2)$. Consequently
+\begin{equation}\label{poly}
+ D_d\ge\sum_{j=0}^d(j+1/2)=(d+1)^2/2 .
+\end{equation}
+
+\begin{lemma}\label{corner}
+Set $A=D_p$ and $B=D_{p+1}$. Then
+\begin{equation}\label{ratio}
+ \beta^2\le \frac{2(1-A/B)}{1-1/(4A^2)}
+           \le\frac{32}{15}(1-A/B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The tensor $r=K_p\otimes K_p$ has integral one since $K_p$ reproduces
+constants. Thus $q=r-1/4$ belongs to $Q$ and
+$\norm{q}^2=A^2-1/4>0$ by \eqref{poly}. The constant correction
+pairs to zero with $\diver v$ for every $v\in V$.
+
+Write $u=\partial_x v_1$ and $w=\partial_y v_2$. For almost every $x$,
+the function $u(x,\cdot)$ belongs to $\spline_{p+1}^s$ and vanishes
+at $1$ because it differentiates the zero trace on the top edge along
+that edge. Similarly $w(1,y)=0$ for almost every $y$. Hence
+\[
+ f=K_p\otimes K_{p+1},\quad g=K_{p+1}\otimes K_p,\qquad
+ \ip{f}{u}=\ip{g}{w}=0 .
+\]
+The degree spaces are nested since their smoothness agrees. Hence $\ip{K_p}{K_{p+1}}=K_p(1)=A$. Both $f$ and $g$
+therefore have squared norm $AB$ and pairing $A^2$ with $r$. It follows
+that
+\[
+ \norm{r-(A/B)f}^2=\norm{r-(A/B)g}^2=A^2(1-A/B).
+\]
+By Cauchy--Schwarz in the direct sum of two copies of $L^2(\Omega)$,
+\begin{align*}
+ |\ip{q}{\diver v}|^2
+ &=|\ip{r-(A/B)f}{u}+\ip{r-(A/B)g}{w}|^2\\
+ &\le 2A^2(1-A/B)\big(\norm{u}^2+\norm{w}^2\big)\\
+ &\le 2A^2(1-A/B)\norm{\nabla v}^2 .
+\end{align*}
+Divide by the squared norms and use $A\ge2$.
+\end{proof}
+
+\section{Two cells and the last interval}
+
+We use a special case of the endpoint formula for M\"untz spaces
+\cite{BEZ}. If $J$ is a finite nonempty set of distinct nonnegative
+integers, the squared norm of evaluation at $1$ on
+$\operatorname{span}\{t^j:j\in J\}$ in $L^2([0,1],c\dd t)$, $c>0$,
+is
+\begin{equation}\label{muntz}
+ \frac1c\sum_{j\in J}(2j+1).
+\end{equation}
+Indeed, let $\sum_{j\in J}b_jt^j$ represent evaluation. The rational
+function on the left below vanishes at every $z\in J$. Its numerator
+over the common denominator is monic of degree $|J|$, so
+\[
+ 1-\sum_{j\in J}\frac{cb_j}{z+j+1}
+   =\prod_{j\in J}\frac{z-j}{z+j+1}.
+\]
+Comparing coefficients of $z^{-1}$ at infinity gives \eqref{muntz}
+since the squared norm equals $\sum b_j$.
+
+\begin{proof}[Proof of \eqref{two}]
+For $\knots=\{0\}$ the even and odd subspaces are orthogonal. On
+$[0,1]$, each carries measure $2\dd t$. In the even subspace the
+odd coefficients through order $s$ must vanish to ensure $C^s$
+matching. The odd subspace has the opposite rule. Thus each exponent
+from $0$ to $s$ occurs once across the two spaces and those from $s+1$
+to $d$ occur twice. Adding \eqref{muntz} over the two spaces gives
+\[
+ D_d=(d+1)^2-(s+1)^2/2,\qquad B-A=2p+3 .
+\]
+To apply \eqref{ratio}, observe that
+\begin{align*}
+ 8B(A^2-1/4)-2p A^2(B-A)
+ &= (8A-4p^2+10p+24)A^2-2A-4p-6\\
+ &\ge (10p+22)A^2-4p-6>0 ,
+\end{align*}
+using $A\ge p^2/2$ and $A\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{last}]
+Map the last interval of length $\Delta$ affinely to $[0,1]$ with
+coordinate $t$ increasing to the right. The powers $t^j$ for
+$s+1\le j\le p$, extended by zero, belong to the pressure factor
+$\spline_p^s$. Conversely, discarding the rest of the interval can
+only reduce the squared norm of a velocity factor. By \eqref{muntz},
+\[
+ A\ge\frac{(p+1)^2-(s+1)^2}{\Delta},\qquad
+ B\le\frac{(p+2)^2}{\Delta}.
+\]
+Substitution into \eqref{ratio} proves the bound.
+\end{proof}
+
+\section{A bound that retains the knot positions}
+
+For high smoothness, using only functions supported on the last
+interval loses much of the pressure space. We instead bound how much
+each knot can add to the squared norm of endpoint evaluation on global
+polynomials.
+
+\begin{proposition}\label{endpoint}
+For $0\le s<d$ and $m=d-s$,
+\begin{equation}\label{bound}
+ \frac{(d+1)^2}{2}\ \le D_d\le\
+ \frac{(d+1)^2}{2}+(d+1)m\sum_{a\in\knots}\frac{1+a}{1-a}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of \eqref{growing}]
+Apply \eqref{bound} to $B$ with $d=p+1$ and use \eqref{poly} for $A$.
+Then
+\[
+ B-A\le(2p+3)/2+(p+2)(p+1-s)\sigma,\qquad B\ge(p+2)^2/2.
+\]
+The claim follows from \eqref{ratio}.
+\end{proof}
+
+To prove the proposition we construct a vector representing evaluation by pairing
+against the orthogonal complement of $\poly_d$ in $\spline_d^s$.
+The key step converts interpolation in the knot variable to inner
+products in the physical variable.
+
+\subsection{Truncated powers}
+Let $\Pi_d$ denote orthogonal projection onto $\poly_d$. For
+$-1<a<1$ set
+\[
+ f_a(x)=(x-a)_+^d,\qquad C_d(a)=\frac{(1-a^2)^{d+1}}{2^{d+1}(d+1)},
+ \qquad g_a=\frac{(1-\Pi_d)f_a}{C_d(a)} .
+\]
+As $a$ ranges over $\knots$, the vectors
+$\partial_a^j g_a$, $0\le j<m$, span
+$W=\spline_d^s\ominus\poly_d$. Indeed, adjacent polynomial pieces
+differ by a multiple of $(x-a)^{s+1}$. Summing these differences from
+left to right shows that the truncated powers of orders $s+1$ through
+$d$ at each knot, together with $\poly_d$, generate the splines.
+Differentiating $f_a$ in $a$ supplies these powers up to nonzero factors.
+The derivatives through order $d-1$ exist in $L^2$ by dominated
+convergence and also pointwise at $x=1$. Division by $C_d$ induces an
+invertible triangular change of the derivative vectors at each knot.
+
+Put $\alpha=d+1$. For $n\ge0$, define
+\begin{equation}\label{jacobi}
+ J_n(a)=\frac{(-1)^n\alpha!}{2^n(n+\alpha)!}
+  (1-a^2)^{-\alpha}\frac{\mathrm d^n}{\mathrm da^n}(1-a^2)^{n+\alpha}.
+\end{equation}
+We claim that
+\begin{equation}\label{data}
+ \ip{g_a}{P_{d+1+n}}=J_n(a),\qquad g_a(1)=\frac{d+1}{1-a}.
+\end{equation}
+For the first identity use Rodrigues' formula with $k=d+1+n$.
+Integrating by parts $d+1$ times on $[a,1]$ gives
+\[
+ \ip{f_a}{P_k}=\frac{(-1)^{d+1}d!}{2^k k!}
+          \frac{\mathrm d^n}{\mathrm da^n}(a^2-1)^k .
+\]
+At $1$ all boundary terms vanish and at $a$ only the final term
+survives. Division by $C_d(a)$ yields \eqref{jacobi}.
+
+For the second identity the representer on $\poly_d$ is
+$(P'_{d+1}+P'_d)/2$. Indeed, integration by parts against any element
+of $\poly_d$ leaves only the endpoint value at $1$ by orthogonality
+and parity. Thus
+\[
+ f_a(1)-(\Pi_d f_a)(1)
+ =\tfrac12\ip{\partial_x f_a}{P_{d+1}+P_d}
+ =\tfrac{d}{2} C_{d-1}(a)(1+a).
+\]
+Here the preceding moment calculation with degree $d-1$ gives
+$J_0(a)=1$ and $J_1(a)=a$ for that degree. At $d=1$ the zeroth
+truncated power means $\mathbf 1_{\{x>a\}}$. Dividing again by
+$C_d(a)$ proves \eqref{data}.
+
+\subsection{Lifting a polynomial}
+For a real polynomial $H(z)=\sum_{\ell=0}^L h_\ell z^\ell$ use
+the coefficient norm $\norm{H}_{c}^2=\sum_\ell h_\ell^2$. Expand
+$H=\sum_{n=0}^L b_nJ_n$ and define
+\[
+ TH=\sum_{n=0}^L b_nP_{d+1+n}.
+\]
+By \eqref{data}, $\ip{g_a}{TH}=H(a)$. We need the bound
+\begin{equation}\label{lift}
+ (d+1)\norm{TH}^2\le\norm{H}_c^2.
+\end{equation}
+
+To prove it put $\lambda=\alpha+1/2$. The normalized Jacobi
+polynomials \eqref{jacobi} satisfy
+\[
+ zJ_n(z)=\frac{n+2\lambda}{2(n+\lambda)}J_{n+1}(z)
+         +\frac{n}{2(n+\lambda)}J_{n-1}(z),
+\]
+where the second term is absent at $n=0$. Indeed, the product rule
+in \eqref{jacobi} gives a polynomial of parity $n$ with $J_n(1)=1$.
+Integration by parts gives orthogonality for weight $(1-z^2)^\alpha$
+on $I$. Thus only degrees $n+1$ and $n-1$ can occur. The ratio of
+successive leading coefficients, given by
+\[
+ [z^n]J_n=\frac{\alpha!(2n+2\alpha)!}
+                  {2^n(n+\alpha)!(n+2\alpha)!},
+\]
+gives the upward coefficient. Evaluation at $1$ gives the other one.
+
+Let $M$ be the nonnegative matrix indexed by $n\ge0$ with these two
+coefficients in row $n$ and columns $n+1,n-1$, respectively. In
+$z^\ell=\sum_n t_{\ell n}J_n(z)$ the row $t_{\ell\cdot}=e_0 M^\ell$
+has sum one. To control the columns, set
+$G_n=(n+\lambda)/(d+1)$. Direct substitution gives $G=e_0+GM$,
+since $(GM)_0=1/(2(d+1))$ and $(GM)_n=G_n$ for $n\ge1$.
+Each column has at most two incoming terms. Iterating yields
+$\sum_{\ell=0}^L t_{\ell n}\le G_n$. Hence
+\[
+ b_n^2=\left(\sum_{\ell=0}^L t_{\ell n}h_\ell\right)^2
+ \le G_n\sum_{\ell=0}^L t_{\ell n}h_\ell^2 .
+\]
+Divide by $n+\lambda$ and sum in $n$. Row sums equal one and
+$\norm{P_{d+1+n}}^2=1/(n+\lambda)$, proving \eqref{lift}.
+
+\subsection{Interpolation at the knots}
+We seek polynomials $H$ matching $1/(1-z)$ through derivative order
+$m-1$ at every $a\in\knots$. List each knot $m$ times as
+$a_1,\ldots,a_r$, and set
+\[
+ B_a(z)=\frac{z-a}{1-az},\qquad
+ H_0(z)=\frac{1-\prod_{i=1}^r B_{a_i}(z)}{1-z}
+       =\sum_{i=1}^r\left(\prod_{j<i}B_{a_j}(z)\right)
+         \frac{1+a_i}{1-a_i z}.
+\]
+The last equality follows by telescoping. The finite sum is analytic
+on a neighborhood of the closed unit disk, and the product formula
+gives the desired interpolation data.
+
+Extend the coefficient norm to these power series. By Parseval,
+multiplication by $B_a$ is isometric since $|B_a|=1$ on the unit
+circle. The summands are orthogonal. Indeed, in the inner product of
+terms $i<k$ cancel their common prefix. Pairing the remaining part
+of term $k$ with $1/(1-a_i z)$ evaluates it at $a_i$, where it vanishes
+because of its factor $B_{a_i}$. Consequently
+\[
+ \norm{H_0}_c^2=\sum_{i=1}^r\frac{(1+a_i)^2}{1-a_i^2}=m\sigma.
+\]
+Taylor polynomials converge to $H_0$ in coefficient norm and in all
+the required derivative values. Correct each polynomial by Hermite
+interpolation of the residual data on this fixed, finite knot set.
+The correction tends to zero in coefficient norm since it is a linear
+combination of fixed interpolation polynomials with coefficients
+tending to zero. This gives exact polynomial interpolants $H$ with
+$\norm{H}_c^2\to m\sigma$.
+
+\begin{proof}[Proof of Proposition~\ref{endpoint}]
+For every such interpolant, \eqref{data} yields
+\[
+ \ip{\partial_a^j g_a}{(d+1)TH}
+   =(d+1)H^{(j)}(a)=\partial_a^j g_a(1)
+   \qquad (a\in\knots,\ 0\le j<m).
+\]
+Thus the orthogonal projection of $(d+1)TH$ onto $W$ represents
+evaluation there. By \eqref{lift} its squared norm is at most
+$(d+1)\norm{H}_c^2$. Passing to the limit and adding the contribution
+of $\poly_d$ in \eqref{poly} proves \eqref{bound}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BEZ}
+P. Borwein, T. Erd\'elyi and J. Zhang,
+\href{https://doi.org/10.1090/S0002-9947-1994-1227091-4}{M\"untz systems
+and orthogonal M\"untz--Legendre polynomials},
+Trans. Amer. Math. Soc. \textbf{342} (1994), 523--542.
+\bibitem{BJ}
+A. Bressan and B. J\"uttler,
+\href{https://doi.org/10.1093/imanum/drx031}{Inf-sup stability of
+isogeometric Taylor--Hood and Sub-Grid methods for the Stokes problem
+with hierarchical splines},
+IMA J. Numer. Anal. \textbf{38} (2018), 955--975.
+\bibitem{BS}
+A. Bressan and G. Sangalli,
+\href{https://doi.org/10.1093/imanum/drr056}{Isogeometric discretizations
+of the Stokes problem: stability analysis by the macroelement technique},
+IMA J. Numer. Anal. \textbf{33} (2013), 629--651.
+\bibitem{ST}
+J. Sogn and S. Takacs,
+\href{https://doi.org/10.1051/m2an/2023011}{Stable discretizations
+and IETI-DP solvers for the Stokes system in multi-patch IgA},
+ESAIM Math. Model. Numer. Anal. \textbf{57} (2023), 921--952.
+\bibitem{Tos}
+A. Toselli,
+\href{https://www.sam.math.ethz.ch/sam_reports/reports_final/reports2002/2002-02_fp.pdf}{%
+$hp$ discontinuous Galerkin approximations for the Stokes problem},
+Research Report 2002-02, Seminar for Applied Mathematics, ETH Z\"urich,
+2002.
+\end{thebibliography}
+\end{document}
