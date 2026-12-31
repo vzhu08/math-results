@@ -6,4 +6,6 @@ Disk Leja sections with $r$ ones in the binary length have squared quadratic Leb
 
 The [Lean package](lean/README.md) checks the positive third-bit bound.
 
+[Dated comparison](../../PRIOR-WORK.md#leja-quadratic)
+
 Vincent Zhu directed the research. OpenAI Codex developed and reviewed the argument, drafted the paper and formalized the stated Lean scope.

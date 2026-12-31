@@ -6,4 +6,6 @@ For every fixed positive normalized step, the particular polynomial identity of 
 
 The [Lean package](lean/README.md) checks the fixed-step obstruction.
 
+[Dated comparison](../../PRIOR-WORK.md#gradient-square)
+
 Vincent Zhu directed the research. OpenAI Codex developed and reviewed the argument, drafted the paper and formalized the stated Lean scope.

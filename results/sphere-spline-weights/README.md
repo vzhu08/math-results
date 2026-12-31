@@ -6,4 +6,6 @@ For every sufficiently large mesh-ratio bound $R$ there are nested affinely unis
 
 The [Lean package](lean/README.md) checks the conditional three-row sign implication.
 
+[Dated comparison](../../PRIOR-WORK.md#sphere-spline-weights)
+
 Vincent Zhu directed the research. OpenAI Codex developed and reviewed the argument, drafted the paper and formalized the stated Lean scope.

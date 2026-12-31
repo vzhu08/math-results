@@ -12,4 +12,6 @@ For each fixed lower degree $p$, both constants equal $\log N+b_p+O_p(1/N)$, wit
 
 The [Lean package](lean/README.md) checks the fixed-constant duality equivalence and mixed norm lemma.
 
+[Endpoint comparison](../../PRIOR-WORK.md#feec-duality-endpoint-duality) | [Expansion comparison](../../PRIOR-WORK.md#feec-duality-physical-kernel)
+
 Vincent Zhu directed the research. OpenAI Codex developed and reviewed the argument, drafted the paper and formalized the stated Lean scope.
