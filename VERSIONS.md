@@ -1,5 +1,15 @@
 # Versions and citation
 
+- 31 December 2026 · [Weighted stability on overlapping diffusion grids, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/overlapping-diffusion/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/overlapping-diffusion/paper.tex) · [Current note](results/overlapping-diffusion/README.md).
+
+- 31 December 2026 · [Direct elements on convex polyhedra, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/direct-serendipity/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/direct-serendipity/paper.tex) · [Current note](results/direct-serendipity/README.md).
+
+- 31 December 2026 · [Starting values for BDF-ADI on the periodic heat equation, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/bdf-adi-heat/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/bdf-adi-heat/paper.tex) · [Current note](results/bdf-adi-heat/README.md).
+
+- 31 December 2026 · [Sharp common normal bounds for two convex cones, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/cone-margin/cones.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/cone-margin/cones.tex) · [Current note](results/cone-margin/README.md).
+
+- 31 December 2026 · [Input-to-state stabilization of switched linear systems, version 1](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/switched-iss/switched.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/1d84e658fa83523a415042d877019a0d25c8af18/results/switched-iss/switched.tex) · [Current note](results/switched-iss/README.md).
+
 - 31 December 2026 · [Endpoint duality on a periodic spline grid, version 1](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/feec-duality/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/feec-duality/paper.tex) · [Current note](results/feec-duality/README.md).
 
 - 31 December 2026 · [Persistent negative weights on the sphere, version 1](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/sphere-spline-weights/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/15666f2fc6e398f8b934054be846e49e22939446/results/sphere-spline-weights/paper.tex) · [Current note](results/sphere-spline-weights/README.md).
