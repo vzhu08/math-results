@@ -43,6 +43,7 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/fgm-three/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/fibonacci-density/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/folded-wire/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/fractional-nikolskii/fractional/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/gauss-freud-logistic/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/gauss-sample-radius/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/graph-divisor-expansion/expansion/</loc></url>
@@ -103,6 +104,9 @@
 <url><loc>https://vzhu08.github.io/math-results/papers/sign-uncertainty-measures/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/signed-local-limit/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/sldg-entropy/paper/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/slow-confinement/confinement/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/spectral-nikolskii/spectral/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/papers/sphere-nikolskii/sphere/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/spin-lens-rigidity/lens/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/spline-spectral-gaps/paper/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/papers/square-stacks/paper/</loc></url>
@@ -301,6 +305,7 @@
 <url><loc>https://vzhu08.github.io/math-results/results/folded-wire/saturation/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/folded-wire/simultaneous/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/folded-wire/transport/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/fractional-nikolskii/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/gauss-freud-logistic/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/gauss-freud-logistic/sections/exact-bulk-constants/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/gauss-freud-logistic/sections/exact-endpoint-constants/</loc></url>
@@ -564,10 +569,13 @@
 <url><loc>https://vzhu08.github.io/math-results/results/sliding-windows/spectrum/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sliding-windows/stopped/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/sliding-windows/universal/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/slow-confinement/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/soifer/checks/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/soifer/polygons/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/soifer/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/solid-tableaux/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/spectral-nikolskii/</loc></url>
+<url><loc>https://vzhu08.github.io/math-results/results/sphere-nikolskii/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/spin-lens-rigidity/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/spin-lens-rigidity/lean/</loc></url>
 <url><loc>https://vzhu08.github.io/math-results/results/spline-spectral-gaps/</loc></url>

@@ -1,0 +1,291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Paths}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\begin{document}
+\title[Slow confinement of self-similar processes]{Arbitrarily slow confinement decay for mixing
+self-similar processes with stationary increments}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified the question, developed
+the construction, checked the proofs and prepared the manuscript.}
+\date{December 29, 2026}
+\begin{abstract}
+For each $0<H<1$ we construct continuous symmetric $H$-self-similar processes with stationary
+increments for which the probability of staying in $[-1,1]$ up to time $T$ tends to zero
+arbitrarily slowly. Each process has unit variance at time one and a deterministic global
+$H$-H\"older bound depending only on $H$. Its law is mixing both under increment shifts and
+under normalized dilations. A single two-sided Brownian motion drives the process, and the
+remote past of the increments is trivial. We use a bounded field of signs of Brownian
+increments. Rare events defined by long weighted Brownian integrals suppress the field
+over prescribed ranges of locations and scales while leaving a uniform lower bound on the
+variance.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Write $\Paths$ for the real continuous paths on $\R$ vanishing at zero, equipped with the
+compact-open topology and its Borel sets. For $a\in\R$, $c>0$ and $q>0$ put
+\[
+ (U^q_{a,c}w)(t)=c^{-q}\big(w(a+ct)-w(a)\big).
+\]
+For a path $Z$ define its increment past at time $t$ by
+$\F^Z_t=\sigma(Z(v)-Z(u):u\le v\le t)$. On canonical path space we write $\F_t$ for the
+same $\sigma$-field with $Z$ the coordinate path. We say that a stationary action $T_b$
+on a probability space of law $\nu$ is mixing if
+\[
+ \nu(A\cap T_b^{-1}B)\longrightarrow\nu(A)\nu(B)
+\]
+for all fixed measurable $A,B$ as $b\to\infty$. We use $b=a$ for translations
+and $b=\log c$ for dilations. This definition requires no uniform bound over pairs of
+events.
+
+\begin{theorem}\label{th:slow}
+For each $0<H<1$ there is a finite $C_H$ with the following property.
+Let $r:[1,\infty)\to(0,\infty)$ be nonincreasing with $r(T)\to0$.
+There exists an odd Borel map $\Phi:\Paths\to\Paths$ such that for every input $w$,
+all $a\in\R$, $c>0$ and $u,v\in\R$,
+\begin{equation}\label{eq:transform}
+ \Phi(U^{1/2}_{a,c}w)=U^H_{a,c}\Phi(w),\qquad
+ |\Phi(w)(u)-\Phi(w)(v)|\le C_H|u-v|^H .
+\end{equation}
+For $u\le v\le t$, the output increment from $u$ to $v$ is $\F_t$-measurable.
+If $W$ is a two-sided standard Brownian motion and $X=\Phi(W)$, then $\E X(1)^2=1$ and
+\begin{equation}\label{eq:slow}
+ p(T):=\PP\left(\sup_{0\le t\le T}|X(t)|\le1\right)\longrightarrow0,\qquad
+ p(T)\ge r(T)\quad\text{for all sufficiently large }T.
+\end{equation}
+The law of $X$ is symmetric, invariant under all $U^H_{a,c}$ and mixing separately under
+$U^H_{a,1}$ and $U^H_{0,c}$. The remote past $\bigcap_t\F^X_t$ is trivial.
+\end{theorem}
+
+The increment condition is important at negative times. An absolute coordinate $X(t)$
+there is anchored at the later time zero. We claim causality for the increments.
+The H\"older bound is simultaneous for all times and gives every moment of the supremum
+on $[0,1]$. The covariance is the same as for normalized fractional Brownian motion,
+since $\E(X(t)-X(s))^2=|t-s|^{2H}$.
+
+\section{Comparison}
+
+M\"onch \cite[Problem 12]{M} asks about a limiting coefficient for one-sided persistence
+after multiplication by $T^{1-H}$. Already Baumgarten's iterated Brownian example
+\cite[Corollary 22]{B} has order $T^{-1/2}$ at $H=1/4$. Our question is how slowly
+even \emph{absolute} confinement can decay when both actions mix. By self-similarity,
+$p(T)$ is the uniform small-ball probability on $[0,1]$ at radius $T^{-H}$.
+
+Without mixing a global random multiplier can make small deviations arbitrarily likely.
+For example, multiply fractional Brownian motion by a bounded independent positive
+variable with sufficiently much mass near zero. For any $K$ with positive probability of
+unit supremum at most $K$, the small-ball probability at radius $\varepsilon$ is bounded
+below by that probability times the chance that the multiplier is at most $\varepsilon/K$.
+For a specific family see Gerhold \cite[(1.1), Theorem 2.3]{G}, where generalized grey
+Brownian motion has a quadratic small-ball asymptotic in the non-Gaussian case.
+Such a nonconstant multiplier prevents mixing. Conditional on the multiplier, the
+event $|X(1)|\le1$ and its translate become independent in the limit because the covariance
+of separated unit fractional Brownian increments tends to zero. The same holds under
+dilations since $c^{-H}(1+c^{2H}-(c-1)^{2H})\to0$. The limiting joint probability is
+therefore the second moment of a nonconstant conditional probability.
+
+The persistence theorem for local time in \cite[Theorem 1]{LT} concerns small
+\emph{local time at zero}. It requires absolutely continuous occupation measures and
+a nonzero atomless local time with nowhere dense support. We do not establish these
+properties. In fact, choosing $r(T)=1/\log(e+T)$ gives
+\[
+ \frac1{2\varepsilon}\E\int_0^1
+ \one_{\{|X(t)|\le\varepsilon\}}\,dt
+ \ \ge\ \frac{p(\varepsilon^{-1/H})}{2\varepsilon}\longrightarrow\infty .
+\]
+This precludes a bounded expected occupation density near zero but does not decide
+almost sure absolute continuity.
+
+\section{A transformation of Brownian paths}
+
+Let $N$ be standard normal. Fix $a_k>0$, $k\ge1$, with
+$\sum_k\PP(|N|>a_k)\le1/2$. For now let $L_k>0$ be arbitrary deterministic numbers.
+For $x\in\R$, $s,L>0$ set $D_xw(u)=w(x)-w(x-u)$ and
+\[
+ Y_L(w;x,s)=\frac1{\sqrt L}\int_{2s}^{2s e^L} u^{-1/2}\,dD_xw(u).
+\]
+For every path we define the integral from $l$ to $h$ by
+\[
+ h^{-1/2}D_xw(h)-l^{-1/2}D_xw(l)+\tfrac12\int_l^h u^{-3/2}D_xw(u)\,du .
+\]
+It is jointly continuous in $w,x,s,L$ with positive $s,L$. For Brownian input at each
+fixed $x,s,L$ it agrees almost surely with the Wiener integral against two-sided white noise $dW(z)$ of
+\begin{equation}\label{eq:kernel}
+ K_{x,s,L}(z)=
+ \begin{cases}
+ (L(x-z))^{-1/2}, & x-2se^L\le z\le x-2s,\\
+ 0, & \text{otherwise}.
+ \end{cases}
+\end{equation} Indeed, the deterministic step sums for $D_xW$ reverse the order of the
+spatial intervals and preserve the increment signs. Integration by parts gives the
+same limit. In particular $Y_L$ is standard normal since $\norm{K_{x,s,L}}_2=1$.
+
+Suppress the input from the notation. Use $\operatorname{sgn}(0)=0$ and define
+\[
+ F(x,s)=\operatorname{sgn}(D_xw(s))\,
+ \one_{\{|Y_{L_k}(x,s)|\le a_k\ \text{for all }k\}} .
+\]
+This is a jointly Borel bounded field. Define $Q(w)(t)$ by the absolutely convergent
+integral
+\begin{equation}\label{eq:sliding}
+ \int_0^\infty s^{H-2}\int_\R F(x,s)
+ \big(\one_{[t-s,t]}(x)-\one_{[-s,0]}(x)\big)\,dx\,ds .
+\end{equation}
+Indeed, the length of the symmetric difference for windows ending at $t$ and $v$
+is $2\min(s,|t-v|)$. Keeping the difference inside the integral yields
+\begin{equation}\label{eq:regular}
+ |Q(w)(t)-Q(w)(v)|\le\int_0^\infty 2s^{H-2}\min(s,|t-v|)\,ds
+ =\frac{2|t-v|^H}{H(1-H)} .
+\end{equation}
+Joint measurability and the fact that rational evaluations generate the Borel sets of
+$\Paths$ give a Borel path map. It is odd. For $x\le t$ all the inputs used by $F(x,s)$
+are increments ending by $t$. More explicitly, on that domain $D_xw(u)$ for $u\ge0$
+is jointly measurable in the parameters and $\F_t$, by continuous dependence on $x,u$
+and approximation by a countable dense set. Thus the difference of the two sliding
+integrals for times at most $t$ is $\F_t$-measurable.
+
+Input transformation by $U^{1/2}_{a,c}$ replaces $D_xw(u)$ by $c^{-1/2}D_{a+cx}w(cu)$.
+Substitution gives $Y_L(U^{1/2}_{a,c}w;x,s)=Y_L(w;a+cx,cs)$ and the corresponding
+identity for $F$. In \eqref{eq:sliding} use $x'=a+cx$ and $s'=cs$. The two new windows
+end at $a+ct$ and $a$ and the remaining factor is $c^{-H}$. This proves equivariance
+simultaneously on all paths.
+
+\section{A uniform variance bound}
+
+Set $Q=Q(W)$. Let $q$ be the probability of passing all the thresholds at one
+$(x,s)$. It is independent of the location and scale by Brownian invariance, and
+$q\ge1/2$ by the union bound. No independence among the tests is required.
+
+Split $W(1)$ into the white noise integrals over $[0,1]\cap[x-s,x]$ and the
+remainder of $[0,1]$. All the threshold tests use noise to the left of $x-s$.
+The sign is therefore independent of the tests jointly with the remainder.
+The contribution from the remainder is zero. Regressing the first integral on the
+increment over $[x-s,x]$ gives
+\[
+ \E[F(x,s) W(1)]=q\sqrt{2/\pi}\,\frac{|[0,1]\cap[x-s,x]|}{\sqrt s}.
+\]
+In the window $[-s,0]$ the overlap length is zero. In $[1-s,1]$ it is nonnegative,
+and for $s\ge1$ its integral over $x$ equals $\int_0^1 x\,dx=1/2$.
+Fubini is justified by \eqref{eq:regular} applied to the absolute integrand with the
+window difference intact and by integrability of $W(1)$. Consequently
+\begin{equation}\label{eq:sigma}
+ \sigma:=\norm{Q(1)}_2\ \ge\ \E[Q(1)W(1)]
+ \ \ge\ b_H:=\frac{\sqrt{2/\pi}}4\int_1^2 s^{H-5/2}\,ds>0 .
+\end{equation}
+The bound is independent of every $L_k$. Take $\Phi=Q/\sigma$ as a path map.
+Oddness and \eqref{eq:regular} give centering and the deterministic constant
+$C_H=2/(H(1-H)b_H)$ in \eqref{eq:transform}.
+
+\section{Choosing the lengths}
+
+Set $p_k=\PP(|N|>a_k+1)>0$. Choose a strictly increasing sequence $T_k\to\infty$,
+$T_1\ge1$, with $r(T_k)\le p_k/2$. For a fixed $k$ let $T=T_{k+1}$ and choose
+$0<\delta<1<R$ with
+\[
+ \frac{2\delta^H}{H}+\frac{2T R^{H-1}}{1-H}\le b_H/2 .
+\]
+For every $t\in[0,T]$ this bounds the discarded scales $s\notin[\delta,R]$
+in \eqref{eq:sliding}. Both retained windows lie in $[-R,T]$.
+For a trial length $L$ let
+\[
+ E_L=\{|Y_L(0,1)|>a_k+1\},\qquad
+ V_L=\int_\delta^R s^{H-2}\int_{-R}^T
+ \one_{\{|Y_L(x,s)|\le a_k\}}\,dx\,ds .
+\]
+
+Put $B=\max(R,T)$, $M=4(B+1)$ and take $\delta e^L\ge M$.
+For $(x,s)$ in this rectangle the two kernels in \eqref{eq:kernel} for $(x,s)$ and
+$(0,1)$ overlap at $-z$ for $M\le z\le\delta e^L$. Indeed $2s\le x+z\le 2se^L$
+and $2\le z\le2e^L$. Their product there is at least $1/(L(z+B))$ and is
+nonnegative elsewhere. Hence
+\[
+ \E[Y_L(x,s)Y_L(0,1)]\ge\frac1L\log\frac{\delta e^L+B}{M+B}
+ \ge1-\frac1L\log\frac{M+B}{\delta}.
+\]
+On $E_L$ a passing threshold at $(x,s)$ forces the two variables to differ by more
+than one. Bounding the joint probability by their expected squared difference gives
+\begin{equation}\label{eq:leak}
+ \E[\one_{E_L}V_L]\le\frac{2(T+R)}L
+ \log\frac{M+B}{\delta}\int_\delta^R s^{H-2}\,ds .
+\end{equation}
+Choose $L_k$ large enough that the right side is at most $b_H p_k/4$.
+Every quantity used to make this choice is already fixed, independently of
+the other lengths.
+
+By Markov's inequality the event $E_{L_k}\cap\{V_{L_k}\le b_H/2\}$ has probability
+at least $p_k/2$. On this event the retained scales in \eqref{eq:sliding} cost
+at most $V_{L_k}$ simultaneously for every $t\in[0,T]$, since passing all the
+tests implies passing the $k$th. With the discarded scales added back, we have
+$\sup_{0\le t\le T}|Q(t)|\le b_H\le\sigma$. Thus
+\[
+ p(T')\ge p(T_{k+1})\ge p_k/2\ge r(T_k)\ge r(T')
+ \qquad (T_k\le T'\le T_{k+1}).
+\]
+This proves the eventual lower bound with one deterministic sequence of lengths.
+
+\section{Mixing and decay}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:slow}]
+Use the map normalized in \eqref{eq:sigma} with the lengths just chosen.
+We have proved \eqref{eq:transform}, the increment condition, and the lower bound in
+\eqref{eq:slow}. Symmetry follows from oddness and the symmetry of the driving law.
+
+Two-sided Brownian law is invariant under the input transformations. To see mixing,
+consider finite lists of coordinates before and after one transformation. They have
+a joint Gaussian law. For translations tending to infinity, the two lists use
+disjoint increment intervals eventually. For dilations $c\to\infty$ the absolute
+cross covariance at times $u,v$ is bounded by $|u|/\sqrt c$ by intersecting the
+intervals from zero to $u$ and to $cv$. In both cases the blocks converge jointly
+to independent copies. Bounded continuous cylinder functions are dense in $L^2$ by
+approximation using finitely many rational coordinates and regularity of the
+finite-dimensional laws. Invariance and Cauchy--Schwarz therefore extend mixing
+to all Borel events. Inverses give the opposite time directions. By equivariance
+these properties pass to $X$. Also $\F^X_t\subseteq\F^W_t$ for every $t$.
+Any event in the remote past is independent of each finite list of driving
+increments, by choosing $t$ earlier than all of them. It is therefore independent
+of the full driving path and in particular of itself.
+
+Finally $p(T)$ tends to the probability that $X$ vanishes on $[0,1]$, by scaling
+and continuity of probability from above. That event and its inverse image under
+$U^H_{0,c}$ for $c>1$ are nested and have equal probability. Mixing makes this
+probability equal to its square. It is less than one by \eqref{eq:sigma} and
+normalization, hence zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B}
+C. Baumgarten, Survival probabilities of some iterated processes,
+\href{https://arxiv.org/abs/1106.2999v2}{arXiv:1106.2999v2} (2011).
+\bibitem{G}
+S. Gerhold, Small ball probabilities and large deviations for grey Brownian motion,
+\href{https://arxiv.org/abs/2301.05055v1}{arXiv:2301.05055v1} (2023).
+\bibitem{LT}
+C. M\"onch, Universality for persistence exponents of local times of self-similar processes
+with stationary increments, \emph{J. Theoret. Probab.},
+\href{https://doi.org/10.1007/s10959-021-01102-8}{doi:10.1007/s10959-021-01102-8} (2021).
+\bibitem{M}
+C. M\"onch, Self-similar co-ascent processes and Palm calculus,
+\href{https://arxiv.org/abs/1911.02483v3}{arXiv:1911.02483v3} (2026).
+\end{thebibliography}
+\end{document}
