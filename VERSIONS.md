@@ -1,5 +1,13 @@
 # Versions and citation
 
+- 31 December 2026 · [Diagonal tests for finite second order asymptotic functions, version 1](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/asymptotic-mixed/mixed.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/asymptotic-mixed/mixed.tex) · [Current note](results/asymptotic-mixed/README.md).
+
+- 31 December 2026 · [Degree dependence of the isogeometric Taylor-Hood stability constant, version 1](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/spline-corner/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/spline-corner/paper.tex) · [Current note](results/spline-corner/README.md).
+
+- 31 December 2026 · [Sharp open-loop Frank-Wolfe rates for Huber loss on a nuclear norm ball, version 1](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/fw-huber/huber.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/fw-huber/huber.tex) · [Current note](results/fw-huber/README.md).
+
+- 31 December 2026 · [A sharp weighted Bernstein inequality on norm balls, version 1](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/bernstein-norm-balls/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/54fb8073370d8af53f2cc897bcd3110473efc7b1/results/bernstein-norm-balls/paper.tex) · [Current note](results/bernstein-norm-balls/README.md).
+
 - 31 December 2026 · [Gradient correction in generalized NAG-C, version 1](https://github.com/vzhu08/math-results/blob/7e57411188b5695d7ff8bd42b286207169c01a4f/results/nag-threshold/threshold.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/7e57411188b5695d7ff8bd42b286207169c01a4f/results/nag-threshold/threshold.tex) · [Current note](results/nag-threshold/README.md).
 
 - 31 December 2026 · [The sharp Bernstein constant for self-reciprocal cubics, version 1](https://github.com/vzhu08/math-results/blob/7e57411188b5695d7ff8bd42b286207169c01a4f/results/bernstein-cubic/paper.pdf) · [LaTeX](https://github.com/vzhu08/math-results/blob/7e57411188b5695d7ff8bd42b286207169c01a4f/results/bernstein-cubic/paper.tex) · [Current note](results/bernstein-cubic/README.md).
