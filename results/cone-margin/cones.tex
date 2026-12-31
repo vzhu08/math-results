@@ -1,0 +1,371 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Common normals for two convex cones]{Sharp common normal bounds for two convex cones}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI GPT-6.3 Astra
+identified the question, developed the arguments and drafted the paper.
+Independent sessions reviewed the proofs and their scope.}
+\date{December 31, 2026}
+\begin{abstract}
+Suppose that the sum of any two unit vectors in the union of two
+closed convex cones in $\R^n$ has norm at least $d>0$. We prove
+that the convex hull of the union has a unit normal in the interior
+of its negative polar, answering a question of Moldovan and Pintea.
+We determine the best guaranteed distance of such a normal from the
+complement of the polar when at least one cone is nonzero.
+For $0<d\le\sqrt2$ and $n\ge3$ it is a finite minimum over partitions
+of $n$ into two parts and has order $d^2/\sqrt n$, with absolute
+constants. We attain it using two regular spherical simplices
+with orthogonal transverse spaces.
+\end{abstract}
+\maketitle
+
+\section{The spherical question}
+
+Let $K,L$ be closed convex cones containing the origin in $\R^n$,
+$n\ge1$. Use the Euclidean norm and put
+\[
+ S=S^{n-1},\qquad U=(K\cup L)\cap S,\qquad C=\co(K\cup L)=K+L .
+\]
+Indeed $K+L$ is convex and contains the union, while $k+l$ is
+the midpoint of $2k$ and $2l$. Assume
+\begin{equation}\label{sep}
+ \norm{u+v}\ge d>0\qquad(u,v\in U).
+\end{equation}
+In particular, $u$ and $v$ may belong to the same cone.
+Moldovan and Pintea \cite[Remark 3.5, p.~1151]{MP} ask whether the
+Gauss range of $C$ then has nonempty interior relative to $S$, and
+hence whether the two individual ranges have a common interior point.
+With only cross pairs the conclusion fails for complementary nonzero
+orthogonal subspaces, as they observe.
+
+For a convex cone $D$, write
+$D^\circ=\{y:\ip yx\le0\ \text{for all }x\in D\}$.
+Every normal at a point $x\in D$ is orthogonal to $x$ by testing
+the normal inequality at $0$ and $2x$. The union of all normal cones
+is therefore $D^\circ$, already attained at zero. Its intersection
+with $S$ is the Gauss range in \cite[Definition 2.3]{MP}.
+Under \eqref{sep} the sum is closed by \cite[Theorem 3.1]{MP}.
+For completeness, if $k_i+l_i$ converges but
+$\norm{k_i}+\norm{l_i}$ is unbounded, pass to a subsequence along
+which the latter tends to infinity and divide both summands by it.
+A further subsequence converges to opposite vectors whose norms sum
+to one, contradicting \eqref{sep}. Bounded summands give closedness
+by another subsequence.
+
+\begin{theorem}\label{qual}
+Under \eqref{sep} there are $p\in S$ and $r>0$ such that
+$B(p,r)\subset C^\circ=K^\circ\cap L^\circ$.
+If $U$ is nonempty the largest such open-ball radius equals
+\begin{equation}\label{margin}
+ \gamma=\max_{p\in S}\min_{u\in U}(-\ip pu)=\dist(0,\co U).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $U$ is empty, both cones are zero. Otherwise $U$ and $\co U$ are
+compact. A convex combination of directions in $U$ cannot vanish.
+Indeed assign each direction to one cone and group the terms. Nonzero
+opposite group sums would normalize to an antipodal pair. If both sums
+vanished, isolating any positive term in its group would again give
+an antipodal pair in that cone.
+
+Let $z$ minimize norm in $\co U$. Then $z\ne0$ and
+$\ip zu\ge\norm z^2$ for $u\in U$ by differentiating the squared
+norm on the segment from $z$ to $u$. Thus $p=-z/\norm z$ has margin
+at least $\norm z$. No unit vector has greater margin, by averaging
+at $z$ and using Cauchy's inequality. Since $C^\circ$ is the intersection
+of the half-spaces $\ip yu\le0$ for $u\in U$, the margin gives exactly
+the ball radius.
+\end{proof}
+
+It follows that $B(p,r)\cap S$ answers both questions. In dimension
+$n\ge2$ the corresponding optimal angular radius is $\arcsin\gamma$,
+by radial projection of the open ball of radius $\gamma$ about $p$.
+In dimension one the sphere is discrete. When $U\ne\varnothing$ we
+have $d\le2$ by setting $v=u$.
+
+\section{The sharp margin}
+
+We determine the minimum $\Gamma_n(d)$ of $\gamma$ over pairs satisfying
+\eqref{sep} with $U\ne\varnothing$. Write
+\[
+ t=d/2,\qquad c=2t^2-1,
+\]
+so that the hypothesis reads $\ip uv\ge c$. The one-cone constants
+below are the spherical simplex bounds of Santal\'o
+\cite[Theorem 1, (3.1)--(3.3)]{S}, in terms of the cosine of the
+circumradius. We give a proof by averaging Gram matrices. For the
+indices of pointedness defined by the convex hull of the unit trace
+and by pairs of unit vectors, see \cite[Section 4]{IS}.
+
+When $-1<c\le0$ put $q=-c$ and $r_1=1$. For integers $m\ge2$ set
+$k=\lfloor m/2\rfloor$, $\ell=m-k$. Define $z_m\in[0,1/m)$ and
+$r_m>0$ by
+\begin{equation}\label{regular}
+ (1-q^2)k\ell z_m^2=q^2(1-m z_m),\qquad
+ r_m^2=\frac{1-m z_m}{m(1-z_m)}.
+\end{equation}
+The first equation has a unique root in the indicated interval by
+monotonicity. In particular $z_m=0$ for $q=0$.
+
+\begin{theorem}\label{quant}
+For dimension one, $\Gamma_1(d)=1$. For $n\ge2$ and $0<d\le2$,
+\begin{align}
+ \Gamma_n(d)&=\sqrt{c+(1-c)/n} &&(0\le c\le1),\label{acute}\\
+ \Gamma_n(d)&=\min_{\substack{a+b=n\\a,b\ge1}}
+ \frac{\sqrt{1-q^2}}{\sqrt{r_a^{-2}+r_b^{-2}+2q/(r_a r_b)}}
+ &&(-1<c\le0).\label{obtuse}
+\end{align}
+Every term of the second minimum is the exact margin of a pair of
+cones in $\R^n$.
+\end{theorem}
+
+\subsection*{A single group}
+The number of directions controls the spherical bound even in a
+higher-dimensional ambient space.
+
+\begin{lemma}\label{piece}
+Let $-1<c\le0$. In a cone satisfying \eqref{sep} on its own unit trace,
+every convex combination of $m$ unit vectors has norm at least $r_m$.
+Equality is attained for a full-dimensional simplicial cone in $\R^m$.
+\end{lemma}
+
+\begin{proof}
+Take unit vectors $u_i$ and weights $\alpha_i\ge0$ of sum one.
+Let $G$ be the Gram matrix of $\alpha_i u_i$ and put
+\[
+ T=\operatorname{tr}G=\sum_i\alpha_i^2\ge1/m,\qquad
+ P=\one^\top G\one=\Big\|\sum_i\alpha_i u_i\Big\|^2 .
+\]
+Here $\one$ has all entries one. By Theorem~\ref{qual}, $P>0$.
+The cases $m=1$ and $P\ge T$ are immediate. For $x,y\ge0$
+coordinatewise, the corresponding two sums lie in the cone, so
+\begin{equation}\label{gram}
+ x^\top G y \ge -q\sqrt{(x^\top G x)(y^\top G y)} .
+\end{equation}
+This includes zero sums. Every simultaneous permutation of rows and
+columns satisfies the same inequality. So does their average, by the
+Cauchy--Schwarz inequality applied to the two lists of square roots
+and by $q\ge0$.
+
+The averaged matrix has diagonal $T/m$ and off-diagonal
+$(P-T)/(m(m-1))$. It is a positive multiple of $I-z\one\one^\top$,
+where $z=(T-P)/(mT-P)$ lies in $(0,1/m)$. Use in \eqref{gram}
+the indicators of complementary blocks of sizes $k,\ell$ from
+\eqref{regular}. After squaring we obtain
+\[
+ k\ell z^2\le q^2(1-kz)(1-\ell z),\qquad
+ (1-q^2)k\ell z^2\le q^2(1-mz).
+\]
+Thus $z\le z_m$. Inverting the formula for $z$ gives
+\[
+ P=T\,\frac{1-mz}{1-z}\ \ge\ \frac{1-mz_m}{m(1-z_m)}=r_m^2 .
+\]
+
+For equality use a ray when $m=1$. For $m\ge2$ take $m$ unit
+generators with Gram matrix
+\begin{equation}\label{example}
+ G_m=(I-z_m\one\one^\top)/(1-z_m).
+\end{equation}
+It is positive definite. The nonnegative span is closed by linear
+independence. The centroid has length $r_m$ and its unit direction
+$e$ satisfies $\ip eu=r_m$ at every generator $u$.
+To check \eqref{sep} on the entire trace, we may suppose
+$z=z_m>0$, since orthogonal generators pose no difficulty.
+
+Choose unit vectors $v,w$ in the cone minimizing their inner
+product $\rho$. Compactness gives a minimum, and $-1<\rho<0$ by
+independence and the negative inner product of distinct generators.
+Suppose some generator $g$ occurs with a positive coefficient in
+both vectors. Varying $v$ to $(v+s g)/\norm{v+s g}$ for small $s$
+of either sign and differentiating at zero gives
+$\ip gw=\rho\ip gv$. Similarly $\ip gv=\rho\ip gw$. Both vanish.
+But normalizing $v+s g$ and $w-s g$ then gives inner product
+$(\rho-s^2)/(1+s^2)<\rho$ for small $s\ne0$, a contradiction.
+
+Thus the two supports are disjoint. Let their sizes be $i,j$.
+Scale each coefficient vector to have sum one. Its squared Euclidean
+norm is at least $1/i$ or $1/j$, respectively. Equation~\eqref{example}
+now gives
+\[
+ -\rho\le z\sqrt{\frac{ij}{(1-iz)(1-jz)}} .
+\]
+The right side increases on enlarging either block. When $i+j=m$,
+the denominator inside the square root is $1-mz+ijz^2$, so the
+fraction increases with $ij$. The largest value occurs for the balanced
+sizes $k,\ell$, where \eqref{regular} makes the entire right side $q$.
+Uniform coefficients on those blocks realize equality. This verifies
+the hypothesis for the whole cone.
+\end{proof}
+
+\section{Combining two groups}
+
+\begin{proof}[Proof of Theorem~\ref{quant}]
+In dimension one $U$ consists of a single point. Otherwise take the
+nearest point $z$ in Theorem~\ref{qual}. In any representation as
+a convex combination, each direction with positive weight satisfies
+$\ip zu=\norm z^2$. By Carath\'eodory's theorem on this hyperplane,
+at most $n$ directions suffice. Pad with zero weights to make $n$.
+
+For $c\ge0$ the squared norm of this combination is at least
+$c+(1-c)\sum_i\alpha_i^2\ge c+(1-c)/n$. Take $K=L$ generated by
+$n$ unit vectors of common off-diagonal inner product $c$. They exist
+by positive definiteness for $c<1$, and for $c=1$ take a single ray.
+Nonnegative combinations preserve the lower inner product bound upon
+normalization by the triangle inequality and $c\ge0$. The centroid
+gives equality.
+
+Suppose $c=-q\le0$. Assign each direction to one of the two cones.
+If all directions are in one cone, split that list into any two nonempty
+groups. Otherwise use the two assigned groups. Write $a,b$ for their
+sizes and $\lambda,1-\lambda$ for their total weights. Their vector
+sums $A,B$ belong to the union, and by Lemma~\ref{piece} their norms
+$x,y$ satisfy $x\ge\lambda r_a$ and $y\ge(1-\lambda)r_b$. Set
+\[
+ M=\begin{pmatrix}1&-q\\-q&1\end{pmatrix},\qquad
+ v=\binom{1/r_a}{1/r_b},\qquad w=\binom{x}{y},\qquad
+ H=v^\top M^{-1}v .
+\]
+The matrix $M$ is positive definite. The angular bound, including
+the case of a zero group sum, and Cauchy's inequality give
+\begin{equation}\label{comb}
+ \gamma^2=\norm{A+B}^2\ge w^\top M w
+ \ge (v^\top w)^2/H\ge 1/H.
+\end{equation}
+This is the required lower bound since
+$H=(r_a^{-2}+r_b^{-2}+2q/(r_a r_b))/(1-q^2)$.
+
+To attain each term choose unit axes $e,f$ with $\ip ef=-q$.
+Decompose the orthogonal complement of their plane into mutually
+orthogonal spaces $V,W$ of dimensions $a-1,b-1$. Place the regular
+cones of Lemma~\ref{piece} in $\R e+V$ and $\R f+W$, with their
+centroid directions $e,f$. A unit vector $u$ of the first cone
+satisfies $r_a\le\ip eu\le1$ by the triangle inequality on its
+coefficients. Similarly $r_b\le\ip fv'\le1$ for a unit vector $v'$
+of the other. Then
+$\ip u{v'}=-q\ip eu\ip f{v'}\ge-q$, as required.
+
+Now take $w=M^{-1}v/H$. Both entries are positive and $v^\top w=1$,
+so $z_*=xe+yf$ is a convex combination of the centroids $r_a e,r_b f$.
+It has squared norm $1/H$. For every first-cone unit direction $u$,
+\[
+ \ip{z_*}u=(x-qy)\ip eu=\frac{\ip eu}{H r_a}\ge\frac1H .
+\]
+The second cone gives the same inequality. Hence $z_*$ is the nearest
+point of the combined hull, proving exact attainment.
+\end{proof}
+
+\section{Size of the bound and the role of convexity}
+
+\begin{corollary}\label{scale}
+For $0<d\le\sqrt2$ one has $\Gamma_2(d)=t=d/2$ and
+\[
+ \frac{t^2}{\sqrt n}\le\Gamma_n(d)\le\frac{4t^2}{\sqrt n}
+ \qquad(n\ge3).
+\]
+\end{corollary}
+
+\begin{proof}
+For any $X,Y$ in the union the angular assumption gives
+\begin{equation}\label{norm}
+ \norm{X+Y}\ge t(\norm X+\norm Y).
+\end{equation}
+Indeed the difference of the squares is at least
+$(1-t^2)(\norm X-\norm Y)^2$.
+For a weighted sum $\sum_i \alpha_i u_i$ within one cone, split
+the terms by independent uniform signs $\varepsilon_i$. Let $X,Y$
+be the sums of the two groups, with their original nonnegative
+weights. Equation~\eqref{norm} and the triangle inequality imply
+\[
+ \Big\|\sum_i\alpha_i u_i\Big\|^2
+ \ge t^2\,\mathbb E\Big\|\sum_i\varepsilon_i\alpha_i u_i\Big\|^2
+ =t^2\sum_i\alpha_i^2.
+\]
+Apply this within both groups in the proof of Theorem~\ref{quant},
+then apply \eqref{norm} to their sums. The result is at least
+$t^2(\sum_i\alpha_i^2)^{1/2}\ge t^2/\sqrt n$ for the norm.
+
+For even $m$, solving \eqref{regular} gives
+$r_m^2=t^2/((m-1)(1-t^2)+t^2)$. If $n\ge4$ use the construction with
+two groups of size $m=2\lfloor n/4\rfloor$, embedded in $\R^n$.
+The average of their centroids has norm $t r_m$. Since $m\ge n/4$,
+$m-1\ge m/2$ and $1-t^2\ge1/2$, this is at most $4t^2/\sqrt n$.
+For $n=3$ the split $2,1$ has squared margin
+$(1-q^2)t^2/(1+t^2+2qt)\le4t^4$. In dimension two the sole split
+$1,1$ gives $t$.
+\end{proof}
+
+The lower bound has two factors of $t$. One controls cancellation
+within each cone and one controls cancellation between the two sums.
+The extremizers allow both losses by separating the transverse spaces.
+
+\subsection*{The choice of split}
+The two group sizes need not be as equal as possible. For example,
+take $n=8$, $d=1$, so $q=1/2$. The squared denominator in
+\eqref{obtuse} equals $30$ for the split $4,4$. For $3,5$,
+\[
+ r_3^{-2}=(9+\sqrt{33})/2>7.35,\qquad
+ r_5^{-2}=(70+5\sqrt{97})/9>13.2 .
+\]
+Thus $r_3^{-2}+r_5^{-2}+1/(r_3r_5)>30$, giving a smaller margin.
+
+\subsection*{Comparison with the spherical diameter bound}
+To see the connection with \cite[Theorem 1]{S}, consider one regular
+cone of dimension $m\ge2$ in Lemma~\ref{piece}. Its spherical trace
+has circumradius $R$ with $\cos R=r_m$. Its diameter $D$ satisfies
+$\cos D=-q$ by the complementary-block calculation. Eliminating $z_m$
+from \eqref{regular} gives
+\[
+ \cos D=
+ \frac{(m r_m^2-1)\sqrt{k\ell}}
+ {\sqrt{(\ell+m(k-1)r_m^2)(k+m(\ell-1)r_m^2)}} .
+\]
+The even and odd values of $m$ give the two formulas on the right
+of \cite[(3.2)--(3.3)]{S} in spherical dimension $m-1$.
+
+The distinction between the diameter of $U$ and that of its spherical
+convex hull is essential. Santal\'o's Theorem 1 is worded for a set
+in a hemisphere. The step preceding it on p.~455 uses a spherical
+simplex on contact points whose entire diameter is bounded by that
+of the set. Convexity ensures this step. For the ordinary pairwise
+diameter it can fail on a union of two convex pieces. For example,
+at $n=4,d=1$ the split $2,2$ gives margin $t^2=1/4$, below
+the single-cone value $r_4=1/\sqrt{10}$. Both pieces together fit
+in an open hemisphere by Theorem~\ref{qual}. Hence the one-piece
+inequality cannot apply directly to the union. The group step in
+\eqref{comb} accounts for precisely this loss.
+
+\begin{thebibliography}{9}
+\bibitem{IS} A.~Iusem and A.~Seeger,
+Axiomatization of the index of pointedness for closed convex cones,
+\emph{Comput. Appl. Math.} \textbf{24} (2005), 245--283.
+\href{https://www.scielo.br/pdf/cam/v24n2/a06v24n2.pdf}{Article}.
+\bibitem{MP} B.~D.~Moldovan and C.~Pintea,
+Conditions for the preservation of Motzkin decomposability and the Pareto
+bordered property under addition,
+\emph{J. Convex Anal.} \textbf{32} (2025), 1145--1157.
+\href{https://doi.org/10.68381/jca32061}{doi:10.68381/jca32061}.
+\bibitem{S} L.~A.~Santal\'o,
+Convex regions on the $n$-dimensional spherical surface,
+\emph{Ann. of Math.} (2) \textbf{47} (1946), 448--459.
+\href{https://doi.org/10.2307/1969084}{doi:10.2307/1969084}.
+\end{thebibliography}
+\end{document}

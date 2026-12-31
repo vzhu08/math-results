@@ -1,0 +1,322 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Quantized feedback for switched systems]{Input-to-state stabilization of switched linear systems\\
+with one overflow symbol}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI GPT-6.3 Astra identified
+the question, developed the strategy and proof, and drafted this manuscript.
+An independent session checked the argument and its scope.}
+\date{December 31, 2026}
+\begin{abstract}
+For a switched linear system with stabilizable modes, we obtain
+input-to-state stability at the origin under the sampling and data-rate
+conditions of Yang and Liberzon, for sufficiently large average dwell time.
+Neither the initial state nor the disturbance needs a known bound.
+A margin in the predicted quantization radius forces every loss of
+a previously captured state to occur at a state size controlled by the
+disturbance. Resetting the radius to one then costs no fixed error in the
+stability estimate. We prove this by combining two bounds on each interval
+between losses, one decaying in time and one vanishing with the physical
+state and disturbance.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Consider the plant
+\begin{equation}\label{eq:plant}
+  \dot x=A_{\sigma(t)}x+B_{\sigma(t)}u+D_{\sigma(t)}d,\qquad x(0)=x_0\in\R^n .
+\end{equation}
+The matrices are known and have compatible finite dimensions.
+The unknown right-continuous piecewise constant signal $\sigma$ takes
+values in a finite set $\mathcal P$. Let $S(t,s)$ count its jumps in
+$(s,t]$. For $t>s\ge0$ assume
+\begin{equation}\label{eq:adt}
+ S(t,s)\le1\ \text{if }t-s\le\tau_d,\qquad
+ S(t,s)\le N_0+(t-s)/\tau_a ,
+\end{equation}
+where $\tau_a>\tau_d>0$ and $N_0\ge1$. Use the infinity norm and its
+induced matrix norm. The disturbance is measurable and locally essentially
+bounded. Write $W_t=\operatorname*{ess\,sup}_{0\le s\le t}\norm{d(s)}$
+with $W_0=0$. States are absolutely continuous on compact time intervals.
+
+At $t_k=kh$ the sensor observes $x_k=x(t_k)$ and $p_k=\sigma(t_k)$.
+It sends $p_k$ and one of $N^n+1$ state symbols to the controller
+without delay. There is no other information from the plant. Assume
+\begin{equation}\label{eq:rate}
+ 0<h\le\tau_d,\qquad N\ge 1\ \text{odd},\qquad
+ a:=\max_{p\in\mathcal P}\norm{e^{A_p h}}/N<1 .
+\end{equation}
+Each pair $(A_p,B_p)$ is stabilizable.
+
+In this setting Yang and Liberzon \cite[Theorem~1]{YL} obtained
+exponential decay with gains that are positive at zero. They conjectured
+that a modified strategy could achieve input-to-state stability (ISS)
+at the origin \cite[Sections VII--VIII, p.~2118]{YL}. They pointed out
+that reducing the disturbance estimate could cause arbitrarily many
+losses of the state. Zamani and Yang \cite[Theorem~1 and Section~8]{ZY}
+proved ISS for one mode with $N^n+2$ symbols, allowing even $N$, and
+identified switching as a further question. Event-triggered ISS
+results such as \cite[Sections 2--3, (9)]{C} use different information,
+including a disturbance bound in the trigger.
+
+\begin{theorem}\label{th:iss}
+Under the assumptions above there is a causal strategy, independent of
+bounds on $x_0$ and $d$, and a threshold $\tau_*$ such that for
+$\tau_a\ge\tau_*$ there are $\lambda>0$ and continuous, strictly
+increasing unbounded functions $G,D$ on $[0,\infty)$ vanishing at zero
+with
+\begin{equation}\label{eq:iss}
+ \norm{x(t)}\le e^{-\lambda t}G(\norm{x_0})+D(W_t)
+ \qquad(t\ge0).
+\end{equation}
+The gains are uniform for fixed plant data, sampling and alphabet
+parameters, and chatter bound $N_0$. For every bounded disturbance,
+\begin{equation}\label{eq:tail}
+ \limsup_{t\to\infty}\norm{x(t)}
+ \le D\bigl(\operatorname*{ess\,limsup}_{t\to\infty}\norm{d(t)}\bigr).
+\end{equation}
+\end{theorem}
+
+This answers the modified-strategy question. The threshold below is
+sufficient. We do not address the minimum data rate or convergence
+of any prescribed disturbance-estimate schedule. The state in
+\eqref{eq:iss} is the plant state. The internal quantizer radius may jump.
+
+\section{Shared prediction and feedback}
+
+Choose $K_p$ so $T_p=A_p+B_pK_p$ is Hurwitz and set $F_p=e^{T_p h}$.
+Choose $f<1$ strictly above every spectral radius of $F_p$. The norms
+\[
+ \abs{v}_p=\sup_{\ell\in\mathbb Z_{\ge0}}f^{-\ell}\norm{F_p^\ell v}
+\]
+satisfy $\norm{v}\le\abs{v}_p\le c_*\norm{v}$ and
+$\abs{F_pv}_p\le f\abs{v}_p$. Indeed each rescaled matrix $F_p/f$
+has powers tending to zero, and there are finitely many modes.
+In fact, for any positive integer $d_p$ with $\norm{(F_p/f)^{d_p}}<1$,
+writing $\ell$ as a multiple of $d_p$ plus a remainder shows that only
+$0\le\ell<d_p$ is needed in the maximum.
+
+The two ends share a center $c_k$ and radius $E_k>0$. Start with
+$c_0=0$, $E_0=1$. Write $p=p_k$, $c=c_k$, $E=E_k$. A sample is
+a success when $\norm{x_k-c}\le E$. Divide the cube into $N$ equal
+parts per coordinate, resolving ties by the lower index. Send the index
+of the cell containing $x_k$ and reconstruct its center $y_k$. Then
+\begin{equation}\label{eq:grid}
+ \norm{x_k-y_k}\le E/N,\qquad
+ \norm{y_k-c}\le E,\qquad
+ \norm{y_k-c}\le 2\norm{x_k-c}.
+\end{equation}
+Indeed, in each coordinate the center of the middle cell is zero
+relative to $c$. Any other cell has input magnitude at least $E/N$
+in that coordinate, at least the possible rounding error. This also
+covers $N=1$. On failure send the remaining symbol and set $y_k=0$.
+In either case use
+\begin{equation}\label{eq:feedback}
+ u(t_k+s)=K_p e^{T_p s}y_k,\quad 0\le s<h.
+\end{equation}
+
+For the proof first take $W=\norm{d}_{L^\infty}<\infty$.
+The bounds below use $W$ only in the analysis. On any interval,
+including one with a switch, variation of constants gives
+\begin{equation}\label{eq:flow}
+ \norm{x(t_k+s)}\le P\norm{x_k}+U\norm{y_k}+C W,\quad 0\le s\le h.
+\end{equation}
+One may take $P=\exp(h\max_p\norm{A_p})$,
+$U=hP\max_p\norm{B_p}\max_{p,\,0\le s\le h}\norm{K_p e^{T_p s}}$
+and $C=1+hP\max_p\norm{D_p}$. Each transition matrix over at most
+one period has norm at most $P$, by multiplying exponential bounds
+for its subintervals. Put $H=P+U$ and choose
+\[
+ M=2+P+3(U+\max_p\norm{F_p})+C .
+\]
+
+Write $V_k=\abs{c_k}_{p_k}+LE_k$. Choose $a<b<1$, then $L\ge1$
+large and $\mu>0$ small so that
+\begin{equation}\label{eq:q}
+ q=\max\{f+L\mu,\ b+fc_*/L\}<1.
+\end{equation}
+After a success, use the next sampled mode to update as follows.
+\begin{equation}\label{eq:update}
+ (c_{k+1},E_{k+1})=
+ \begin{cases}
+ (F_p y_k,\, b E+\mu\abs{c}_p), &p_{k+1}=p,\\
+ (0,\,(H+1)V_k), &p_{k+1}\ne p .
+ \end{cases}
+\end{equation}
+After a failure set $c_{k+1}=0$. Set $E_{k+1}=1$ if $k=0$ or
+the preceding sample succeeded, and $E_{k+1}=M^2 E_k$ otherwise.
+These updates keep the radii positive. At $t_{k+1}$ the sensor
+already knows $p_{k+1}$. The decoder reads that mode from the
+same packet before interpreting the state index. All remaining
+update data are shared from earlier packets. Thus one overflow symbol
+suffices, even at a switch. The equations determine the solution
+successively on every sampling interval.
+
+\section{A loss localizes the state}
+
+\begin{lemma}\label{lem:loss}
+Put $J=L(H+1)$ and
+$\delta=\min\{1,\mu,(b-a)/L\}>0$. After a successful sample $k$,
+\[
+ V_{k+1}\le
+ \begin{cases}
+ qV_k,& p_{k+1}=p_k,\\
+ JV_k,& p_{k+1}\ne p_k .
+ \end{cases}
+\]
+Moreover, if $k+1$ fails, then
+\begin{equation}\label{eq:loss}
+ \delta V_k<CW,\qquad
+ \norm{x_{k+1}}+W\le R W,\qquad R=1+C+HC/\delta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a success $\norm{x_k},\norm{y_k}\le V_k$, so
+\eqref{eq:flow} bounds the state throughout the period by $HV_k+CW$.
+If the mode changes, \eqref{eq:update} gives $V_{k+1}=JV_k$, and a
+failure requires $CW>V_k$. This covers a switch exactly at $t_{k+1}$.
+
+Equal endpoint modes imply no switch in $(t_k,t_{k+1}]$ by
+\eqref{eq:adt} and \eqref{eq:rate}. Relative to the nominal solution
+$e^{T_p s}y_k$ the error evolves with matrix $A_p$ and input $D_pd$.
+Hence $\norm{x_{k+1}-F_p y_k}\le a E+CW$ by \eqref{eq:grid}.
+A failure requires $CW>(b-a)E+\mu\abs{c}_p\ge\delta V_k$.
+Also
+\[
+ V_{k+1}\le (f+L\mu)\abs{c}_p+(fc_*+Lb)E\le qV_k .
+\]
+The state bound in \eqref{eq:loss} follows in both cases.
+\end{proof}
+
+Fix $q<\rho<1$ and take
+$\tau_*=h\log(J/q)/\log(\rho/q)$. On any run of $j$ successes
+starting at $l$, the number of sampled changes is at most
+$N_0+jh/\tau_a$, by \eqref{eq:adt}. For $\tau_a\ge\tau_*$,
+\begin{equation}\label{eq:decay}
+ V_{l+j}\le A\rho^j V_l,\qquad A=(J/q)^{N_0}.
+\end{equation}
+This estimate only needs successes up to $l+j-1$. Its constant
+is independent of $l$, which will matter after a late disturbance.
+
+\section{Two estimates between losses}
+
+Fix $k$ and $t\in[t_k,t_{k+1}]$. Let $i$ be the last index at most $k$
+that is either zero or a failure immediately following a success.
+Write $r=\norm{x_i}+W$. By construction the samples from $i$ through
+$k$ consist of failures followed by successes, either block possibly
+empty. Let $m$ count the initial failures \emph{strictly before} $k$,
+and set $j=k-i-m$. Thus if $k$ itself fails, $m=k-i$ and $j=0$.
+Put $Y=M^3(1+r)$ and $K=\max\{1,HAL\}$.
+
+\begin{lemma}\label{lem:two}
+With $z=\norm{x(t)}$ one has
+\begin{equation}\label{eq:pair}
+ 2^m\le M^m\le Y,\qquad
+ z\le M^{j+1}Yr,\qquad
+ z\le K\rho^jY^2+CW.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each sample index $u$ put $b_u=\norm{c_u}$ on success and
+$b_u=0$ on failure. Thus $b_i=0$, even if the lost prediction has
+a nonzero center. By \eqref{eq:grid} and the failure rule,
+$\norm{y_u}\le 2\norm{x_u}+3b_u$. Also
+$b_{u+1}\le\max_p\norm{F_p}\norm{y_u}$. By \eqref{eq:flow},
+\[
+ \norm{x(t_u+s)}+b_{u+1}+W
+ \le M(\norm{x_u}+b_u+W)\quad (0\le s\le h).
+\]
+In particular $\norm{x_{i+v}}+W\le M^v r$ for $v\ge0$ and
+$z\le M^{m+j+1}r$.
+
+For $m\ge2$ the last of the $m$ preceding failures is at
+$i+m-1$, with zero center and radius $M^{2(m-2)}$. Hence
+\[
+ M^{2(m-2)}<\norm{x_{i+m-1}}\le M^{m-1}r .
+\]
+This gives $M^m<M^3r$. For $m=0,1$ the bound $M^m\le Y$ is immediate.
+This argument also bounds any truncated search, without assuming
+recapture. It proves the first two bounds in \eqref{eq:pair}.
+
+If $k$ fails then $j=0$ and $z\le MYr\le Y^2$.
+Otherwise the first success is at $i+m$, with zero center and radius
+at most $M^{2m}$. Indeed for $m=0$ it is the initial sample at zero
+time, and for $m\ge1$ its radius is $M^{2(m-1)}$. By \eqref{eq:decay},
+$V_k\le A\rho^j L M^{2m}$. Now use \eqref{eq:flow} at success.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:iss}]
+Take an integer $p\ge2$ so large that $2M\rho^{p-1}\le1$.
+Apply the physical estimate in \eqref{eq:pair} to one factor of
+$w=(z-CW)_+$ and the decaying estimate to the other $p-1$ factors.
+Then
+\begin{align*}
+ 2^{m+j} w^p
+ &\le 2^m M K^{p-1}(2M\rho^{p-1})^j rY^{2p-1}\\
+ &\le M K^{p-1}rY^{2p}.
+\end{align*}
+Consequently
+\begin{equation}\label{eq:epoch}
+ z\le CW+2^{-(k-i)/p}g(r),\qquad
+ g(v)=M^6(MK^{p-1})^{1/p}v^{1/p}(1+v)^2 .
+\end{equation}
+The unit reset has left no constant term. For $i=0$ use
+$g(\norm{x_0}+W)\le g(2\norm{x_0})+g(2W)$. For every $i>0$,
+\eqref{eq:loss} instead gives $r\le RW$, independently of all
+earlier failures. No sum over losses is needed.
+
+Take $\lambda=(\log 2)/(ph)$, $G(v)=2^{1/p}g(2v)$ and
+$D(v)=Cv+g((2+R)v)$. Since $t\le(k+1)h$, \eqref{eq:epoch} gives
+\eqref{eq:iss} with $W$ in place of $W_t$. All three functions
+$g,G,D$ are continuous, strictly increasing and unbounded, and all
+vanish at zero. For each $t$, extend the disturbance by zero after $t$.
+The causal construction preserves the trajectory through $t$ and
+the extended disturbance has norm $W_t$. This proves \eqref{eq:iss}
+also for locally essentially bounded disturbances.
+
+For \eqref{eq:tail}, fix $T\ge0$ and write
+$W^T=\operatorname*{ess\,sup}_{s\ge T}\norm{d(s)}$.
+There is a successful sample after $T$. Otherwise \eqref{eq:pair}
+would bound $M^m$ uniformly along an infinite string of failures.
+If all samples after that success also succeed, \eqref{eq:decay}
+and \eqref{eq:flow} give a limit superior at most $CW^T$.
+If there is another loss, each subsequent interval starting at a loss
+uses only disturbances after $T$, including the period just before
+that loss. Hence \eqref{eq:loss} and \eqref{eq:epoch} with $W^T$
+bound the state from the first such loss onward by $CW^T+g(RW^T)$.
+Either bound is at most $D(W^T)$. Let $T\to\infty$ and use continuity.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{C} R.~Chen, Q.~Ling, J.~Fang, X.~Fei and D.~Wang,
+A bit rate condition for feedback stabilization of uncertain switched
+systems with external disturbances based on event triggering,
+\emph{IET Control Theory Appl.} (2024).
+\href{https://doi.org/10.1049/cth2.12647}{doi:10.1049/cth2.12647}.
+\bibitem{YL} G.~Yang and D.~Liberzon,
+Feedback stabilization of switched linear systems with unknown
+disturbances under data-rate constraints,
+\emph{IEEE Trans. Automat. Control} \textbf{63} (2018), 2107--2122.
+\href{https://doi.org/10.1109/TAC.2017.2767822}{doi:10.1109/TAC.2017.2767822}.
+\bibitem{ZY} M.~Zamani and G.~Yang,
+Input-to-state stabilization of linear systems under data-rate constraints,
+preprint (2026).
+\href{https://arxiv.org/abs/2603.28016v3}{arXiv:2603.28016v3}.
+\end{thebibliography}
+\end{document}

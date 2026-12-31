@@ -1,5 +1,25 @@
 # Checking the results
 
+## Weighted stability on overlapping diffusion grids
+
+The [Lean package](results/overlapping-diffusion/lean/README.md) checks the balance identity, finite comparison and complete one-grid bound. The [paper](results/overlapping-diffusion/paper.pdf) gives the written argument.
+
+## Direct elements on convex polyhedra
+
+The [Lean package](results/direct-serendipity/lean/README.md) checks the abstract lifting identity, greedy recurrence and dimension obstruction. The [paper](results/direct-serendipity/paper.pdf) gives the written argument.
+
+## Starting values for BDF-ADI on the periodic heat equation
+
+The [Lean package](results/bdf-adi-heat/lean/README.md) checks the scalar arbitrary-history obstruction. The [paper](results/bdf-adi-heat/paper.pdf) gives the written argument.
+
+## Sharp common normal bounds for two convex cones
+
+The [Lean package](results/cone-margin/lean/README.md) checks the common polar-ball certificate under whole-union separation. The [paper](results/cone-margin/cones.pdf) gives the written argument.
+
+## Input-to-state stabilization of switched linear systems
+
+The [Lean package](results/switched-iss/lean/README.md) checks the scalar loss estimate. The [paper](results/switched-iss/switched.pdf) gives the written argument.
+
 ## Endpoint duality on a periodic spline grid
 
 The [Lean package](results/feec-duality/lean/README.md) checks the fixed-constant duality equivalence and mixed norm lemma. The [paper](results/feec-duality/paper.pdf) gives the written argument.

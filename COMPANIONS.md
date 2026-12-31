@@ -646,3 +646,17 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Note | Evidence | Novelty |
 |---|---|---|
 | [Physical kernel expansion](results/feec-duality/README.md#physical-kernel) | Written with [a Lean norm lemma](results/feec-duality/lean/README.md) | [Screened](PRIOR-WORK.md#feec-duality-physical-kernel) |
+
+## [Starting values for BDF-ADI on the periodic heat equation](results/bdf-adi-heat/README.md)
+
+| Note | Evidence | Novelty |
+|---|---|---|
+| [Third-order transient and starting values](results/bdf-adi-heat/README.md#third-window) | Written | [Screened](PRIOR-WORK.md#bdf-adi-heat-third-window) |
+| [Diagonal growth at orders four through six](results/bdf-adi-heat/README.md#diagonal-growth) | Written | [Screened](PRIOR-WORK.md#bdf-adi-heat-diagonal-growth) |
+
+## [Direct elements on convex polyhedra](results/direct-serendipity/README.md)
+
+| Note | Evidence | Novelty |
+|---|---|---|
+| [Greedy factor in the upper stability bound](results/direct-serendipity/README.md#greedy-bound) | Written | [Screened](PRIOR-WORK.md#direct-serendipity-greedy-bound) |
+| [Interior measurement budget and lower bound](results/direct-serendipity/README.md#interior-obstruction) | Written | [Screened](PRIOR-WORK.md#direct-serendipity-interior-obstruction) |

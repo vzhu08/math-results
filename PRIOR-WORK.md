@@ -47,6 +47,51 @@ The 13 December 2026 review covered papers, source repositories, formal proofs a
 
 The [earlier transportation estimate](https://arxiv.org/abs/2602.14852) gives the order lower bound. The paper establishes the physical Euclidean leading coefficient, constant and error. Priority in the broader projection literature remains unconfirmed.
 
+### switched-iss
+**Screened** · 2026-12-31 · [Result](results/switched-iss/README.md)
+
+[Yang and Liberzon](https://guosong-yang.github.io/resources/YL-TAC2018.pdf) pose the modified-strategy question. [Zamani and Yang](https://arxiv.org/pdf/2603.28016v3) handle a single mode. The [2026 dropout paper](https://doi.org/10.1002/rnc.70757) was compared from its abstract only. Priority is unconfirmed.
+
+### cone-margin
+**Screened** · 2026-12-31 · [Result](results/cone-margin/README.md)
+
+[Moldovan and Pintea, Remark 3.5](https://journalofconvexanalysis.com/articles/jca32061/jca32061.pdf#page=7) ask about the common normal. [Santalo](https://doi.org/10.2307/1969084) gives the one-cone comparison. Priority for the two-cone quantitative result remains unconfirmed.
+
+### bdf-adi-heat
+**Screened** · 2026-12-31 · [Result](results/bdf-adi-heat/README.md)
+
+[Bruno and Cubillos](https://arxiv.org/pdf/1509.09213v1) give the reference scheme. The [dos Reis thesis abstract](https://doi.org/10.25781/KAUST-7HJ1T) reports absolute stability results for orders three and four. Full thesis access was unavailable; no priority is asserted.
+
+### bdf-adi-heat-third-window
+**Screened** · 2026-12-31 · [Result](results/bdf-adi-heat/README.md#third-window)
+
+The [dos Reis abstract](https://doi.org/10.25781/KAUST-7HJ1T) reports order-three stability. Its treatment of starts and transients could not be checked in the full thesis.
+
+### bdf-adi-heat-diagonal-growth
+**Screened** · 2026-12-31 · [Result](results/bdf-adi-heat/README.md#diagonal-growth)
+
+The [dos Reis abstract](https://doi.org/10.25781/KAUST-7HJ1T) reports order-four stability; coverage of analytic starts in the full thesis is unresolved. See the paper for the precise mode and starting hypotheses.
+
+### direct-serendipity
+**Screened** · 2026-12-31 · [Result](results/direct-serendipity/README.md)
+
+[Arbogast, Tao and Wang](https://doi.org/10.1007/s00211-022-01274-3) ask about the convex scalar case. Earlier [quadratic polyhedral elements](https://arxiv.org/abs/1809.02192v1), polygonal and cuboidal elements and virtual element counts remain credited.
+
+### direct-serendipity-greedy-bound
+**Screened** · 2026-12-31 · [Result](results/direct-serendipity/README.md#greedy-bound)
+
+The [direct element question](https://doi.org/10.1007/s00211-022-01274-3) and earlier [cuboidal constructions](https://doi.org/10.1016/j.cma.2024.117500) are the comparison. The shape assumptions and the prescribed data are part of the estimate.
+
+### direct-serendipity-interior-obstruction
+**Screened** · 2026-12-31 · [Result](results/direct-serendipity/README.md#interior-obstruction)
+
+[Arbogast, Tao and Wang](https://doi.org/10.1007/s00211-022-01274-3) and [virtual element spaces](https://arxiv.org/abs/1510.08477) supply the comparison. The paper gives the stated measurement-budget obstruction under its shape assumptions.
+
+### overlapping-diffusion
+**Screened** · 2026-12-31 · [Result](results/overlapping-diffusion/README.md)
+
+[Duncan and Qiu](https://doi.org/10.1093/imanum/drl022) checked widths through 50. The [graph comparison](https://arxiv.org/pdf/1408.2187) is credited. [Ogbonna and Duncan](https://doi.org/10.1016/j.jcp.2011.09.002) treat decoupled problems.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 

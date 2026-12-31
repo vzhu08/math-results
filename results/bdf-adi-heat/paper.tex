@@ -1,0 +1,449 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Starting values and BDF--ADI stability]{Starting values and uniform stability of higher-order BDF--ADI schemes for the periodic heat equation}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified
+the question, developed the arguments, checked the calculations, and drafted
+the text. A separate Codex agent reviewed the mathematical arguments.}
+\date{December 31, 2026}
+\begin{abstract}
+We study the Douglas--Gunn factorization of backward differentiation
+formulas with extrapolation of order $s-1$ in the splitting correction.
+For the two-dimensional heat equation, orders three through six all fail a
+mesh-uniform finite-time estimate for arbitrary starting histories.
+At order three every fixed mode satisfies the root condition. We determine
+the amplification of its starting data up to absolute constants, obtaining
+a necessary and sufficient condition on bounded starting multipliers.
+Exact starts satisfy it. At orders four through six, large equal diffusion
+symbols produce an unstable root. Irreducibility rules out its systematic
+cancellation by rational starting procedures. Even exact heat samples of
+one fixed real analytic initial function give unbounded numerical solutions.
+\end{abstract}
+\maketitle
+
+\section{The question and the scheme}
+
+A multistep scheme can damp every nonconstant Fourier mode in the long
+run and still amplify starting errors without bound as the grid is refined.
+We quantify this effect for an alternating direction implicit (ADI) scheme
+and show how the answer changes when the starting data come from a
+single initial value.
+
+Consider $U_t=U_{xx}+U_{yy}$ on $(\R/2\pi\mathbb Z)^2$. Use Fourier
+collocation on an $M\times M$ grid with $M$ odd, mesh width $h=2\pi/M$, time
+step $\tau>0$, and no filtering. Write $U^n$ for the numerical grid
+function and $\norm{U^n}_h$ for its root mean square. Following
+\cite[(9), Definition~1]{BCpre}, we ask whether there exist $h_*,\tau_*>0$
+and a fixed integer $J\ge0$ such that for each $T>0$ there is a constant
+$C_T$ with
+\begin{equation}\label{rect}
+ \norm{U^n}_h\le C_T\sum_{j=0}^J\norm{U^j}_h
+ \qquad(n\tau\le T,\ h<h_*,\ \tau<\tau_*).
+\end{equation}
+In the published article Bruno and Cubillos define
+\emph{quasi-unconditional stability} via uniform bounds on the powers
+of the multistep evolution operator on such a rectangle
+\cite[(9), Definitions~3.1--3.2]{BC}. In the product norm on the
+$s$ consecutive grid functions this implies \eqref{rect} for arbitrary
+histories with $J=s-1$. We also study the weaker question with a
+prescribed start. The authors prove a weak form of unconditional stability for
+second-order splitting and treat higher unsplit orders. They identify
+the missing higher-order split analysis in \cite[\S5.1]{BC}.
+
+For $3\le s\le6$, put
+\[
+ b=\Big(\sum_{j=1}^s j^{-1}\Big)^{-1},\qquad
+ a_j=(-1)^{j-1}\frac bj\binom{s}{j},\qquad
+ e_j=(-1)^{j-1}\binom{s-1}{j},\quad 1\le j\le s .
+\]
+In particular $e_s=0$. For a resolved frequency $(k,l)$ let $u_n$
+denote the Fourier coefficient of $U^n$ and set
+\[
+ X=b\tau k^2,\quad Y=b\tau l^2,\quad
+ D=(1+X)(1+Y),\quad r=D^{-1},\quad q=XY/D.
+\]
+The recurrence under consideration is
+\begin{equation}\label{rec}
+ u_n=\sum_{j=1}^s(r a_j+q e_j)u_{n-j},\qquad n\ge s .
+\end{equation}
+Indeed, the backward differentiation formula (BDF) has generating
+polynomial $b\sum_{i=1}^s(1-z)^i/i=1-\sum_j a_jz^j$ in the backward
+shift. Its unsplit heat step has implicit multiplier $1+X+Y$.
+Factoring the two directional solves adds $XY$ to that multiplier.
+The Douglas--Gunn correction adds $XY\sum_j e_j u_{n-j}$ on the right,
+using the extrapolant through the latest $s-1$ values. This gives
+\eqref{rec} with the positive diffusion factors dictated by the heat
+generator. See \cite[(6), Remark~2.1 and (32)]{BC} and
+\cite[Table~1 and (12)]{BCfirst}. Our results concern this scalar
+specialization. The nonlinear equations and spectral filters used in
+other computations are outside its scope.
+
+\begin{theorem}\label{main}
+For \eqref{rec} the following conclusions hold.
+\begin{enumerate}
+\item With arbitrary histories $U^0,\ldots,U^{s-1}$, the estimate
+\eqref{rect} fails at each order $3\le s\le6$, for every fixed $J$.
+\item At $s=3$, exact starts for the semidiscrete heat flow give
+$\norm{U^n}_h\le C\norm{U^0}_h$ uniformly in $h,\tau,n$. The same
+holds for fixed Richardson combinations of split backward Euler
+substeps as specified in Corollary~\ref{starters}.
+\item At $4\le s\le6$, estimate \eqref{rect} fails even if the first $s$
+values are samples of the exact heat solution with initial function
+\begin{equation}\label{datum}
+ f(x,y)=\sum_{m=1}^\infty e^{-m}\cos(m(x+y)).
+\end{equation}
+No linear modal initialization with rational starting multipliers on
+$X=Y=d$ and multiplier one at time zero gives \eqref{rect} uniformly
+over all input data.
+\end{enumerate}
+\end{theorem}
+
+The distinction between pointwise and uniform stability matters for the
+comparison with previous results. The abstract of dos Reis~\cite{Reis}
+reports unconditional absolute stability at order three for pure diffusion
+and conditional absolute stability at order four. Only the abstract
+was available to us. We could not compare the thesis's treatment of
+starting values or its uniformity in the diffusion symbols with the
+estimates proved here.
+
+Hundsdorfer and in 't Hout~\cite[(3.14)--(3.19)]{HH}
+formulate a bound independent of stiffness for arbitrary starting errors
+and study the root condition for scalar recursions. Their numerical
+Schur tests in \cite[\S4, p.~16]{HH} favor the lower-order extrapolation
+at order three for pure diffusion without a mixed derivative.
+For two implicit directions and no explicit term, their scheme
+\cite[(1.10), (2.5)]{HH} gives \eqref{rec} at $s=3$.
+Theorem~\ref{window} below confirms the pointwise root property and
+exhibits the precise obstruction to a uniform starting-error bound.
+Diagonalizing the spatial operators leaves a multistep companion matrix
+on each mode.
+
+\section{An obstruction for arbitrary histories}
+
+\begin{proof}[Proof of Theorem~\ref{main}(1)]
+Set $T=1$, take $\tau=1/N$, and fix an integer $N>\max(J,s)$.
+Let $k=l$ tend to infinity on grids $M=2k+1$. Choose a real cosine
+mode of grid norm one and multiply it by $j$ at each starting time
+$0\le j<s$. Denote the resulting scalar amplitudes by $u_j$.
+Since $r\to0$ and $q\to1$, the limiting recurrence extrapolates from
+$s-1$ points. It reproduces the linear function $n\mapsto n$ because
+$s-1\ge2$. Induction on $n$ gives $u_n\to n$ for every fixed
+$n\le N$, including the terms on the right of \eqref{rect}.
+If the estimate held, taking the spatial limit would give
+\[
+ N\le C_1 J(J+1)/2
+\]
+for every sufficiently large $N$. This is impossible. In the published formulation, start the companion
+iteration at $(U^{s-1},\ldots,U^0)$. Its first component after
+$N-s+1$ iterations is $U^N$, with $(N-s+1)\tau\le1$.
+Thus even the case $J=s-1$ rules out uniform companion powers.
+The argument uses only fixed coefficients $a_j$ and $b>0$.
+\end{proof}
+
+\section{A sharp finite-time estimate at order three}
+
+Set $s=3$ and define
+\[
+ B=q+9r/11,\qquad c=2r/11,\qquad
+ t=(X+Y)/D,\qquad \delta=1-B=t+c .
+\]
+Here $q+r+t=1$ and $t^2\ge4qr$. In particular $\delta>0$ for finite
+$X,Y\ge0$. The recurrence becomes
+\begin{equation}\label{cubic}
+ u_{n+3}=2Bu_{n+2}-Bu_{n+1}+cu_n .
+\end{equation}
+
+\begin{theorem}\label{window}
+For all finite $X,Y\ge0$ the characteristic polynomial of \eqref{cubic}
+satisfies the root condition. For every complex starting triple and
+integer $N\ge2$,
+\begin{equation}\label{sharp}
+ \max_{0\le n\le N}|u_n|\asymp
+ H+\min\{N-1,\delta^{-1/2}\}|u_2-u_1|,
+ \qquad H=\max_{0\le i\le2}|u_i|.
+\end{equation}
+Both comparison constants are absolute.
+\end{theorem}
+
+\begin{proof}
+The polynomial $P(z)=z^3-2Bz^2+Bz-c$ has $P(1)=t$ and $P(-1)<0$.
+If it had nonreal unit roots, they would be conjugates and the third
+root would be $c$. Comparing the sum and pairwise products of the
+roots would give $B=1+c(2B-c)$, impossible since $B<1$ and $2B\ge c$.
+When $t>0$ we can connect $(q,r)$ to $(0,0)$ by scalar contraction,
+preserving $t>0$ and the inequalities just used. The roots therefore
+stay strictly inside the unit disk. At $X=Y=0$, the polynomial is
+$(z-1)(z^2-7z/11+2/11)$, with a simple unit root and the other two
+roots strictly inside.
+
+For $\delta\ge1/11$, the admissible parameters lie in a compact set
+after taking the closure. At $t=0$ the inequality $t^2\ge4qr$ leaves
+only $(q,r)=(0,1)$ in this set. Thus the companion powers are
+uniformly bounded there. Indeed, around each strictly stable matrix
+a circle of radius less than one encloses its spectrum and the
+resolvent on this circle stays bounded locally. Near $(0,1)$ the
+same argument applies after separating the simple root near one
+by a second contour. Its spectral projection stays bounded and its
+powers have modulus at most one. A finite cover suffices. Since
+$\delta^{-1/2}$ is bounded in this region and the left side of
+\eqref{sharp} dominates $H$, the estimate follows here.
+
+Now suppose $\delta<1/11$. Since $B\le (9+2q)/11$, we have
+$q>1/2$ and hence $c=2r/11\le\delta^2/11$.
+Put $\cos\theta=\sqrt B$ with $0<\theta<\pi/2$, so
+$\sin\theta=\sqrt\delta$. The fundamental solution of the quadratic
+part of \eqref{cubic} is
+\[
+ G_m=B^{m/2}\frac{\sin((m+1)\theta)}{\sin\theta},\qquad m\ge0 .
+\]
+The roots of that part are $\sqrt B\,e^{\pm i\theta}$.
+Solving with the last term in \eqref{cubic} as a forcing gives
+\begin{equation}\label{convolution}
+ u_{m+2}=B^{m/2}\cos(m\theta)u_1
+       +G_m(u_2-u_1)+c\sum_{i=0}^{m-1}G_{m-1-i}u_i .
+\end{equation}
+This also follows by substitution, starting with $m=0,1$.
+The bounds
+\[
+ |G_m|\le\min\{m+1,\delta^{-1/2}\},\qquad
+ c\sum_{m\ge0}|G_m|\le\frac{c}{\sqrt\delta(1-\sqrt B)}
+ \le\frac{2\sqrt\delta}{11}<\frac12
+\]
+allow us to absorb the convolution into the maximum on the left
+of \eqref{sharp}. This proves the upper bound.
+
+For the lower bound choose
+\[
+ m+1=\min\{N-1,\lfloor\pi/(2\theta)\rfloor\}.
+\]
+Then $\sin((m+1)\theta)\ge 2(m+1)\theta/\pi$ and
+$\lfloor\pi/(2\theta)\rfloor\ge1/(2\sqrt\delta)$, since
+$\theta\le(\pi/2)\sin\theta$. Also
+$B^{m/2}\ge B^m\ge1-m\delta\ge 1-\pi\sqrt\delta/2>1/2$.
+Thus $|G_m|$ is bounded below by an absolute constant times
+$\min\{N-1,\delta^{-1/2}\}$. Moving the other terms in
+\eqref{convolution} to the left proves the desired estimate.
+\end{proof}
+
+For example, the starting triple $(0,0,1)$ produces a maximum of order
+$\min\{N-1,\sqrt d\}$ on $X=Y=d\ge1$. Its growth at fixed $N$ tends
+to the extrapolation limit $u_N=N-1$ as $d\to\infty$.
+
+\begin{corollary}\label{starters}
+Let $u_j=F_j(X,Y)u_0$ for $j=1,2$, with $F_1,F_2$ bounded functions
+of the two symbols alone. Then \eqref{rect} holds for all initial
+grid data if and only if
+\begin{equation}\label{criterion}
+ \sup_{X,Y}\frac{|F_2(X,Y)-F_1(X,Y)|}{\sqrt\delta}<\infty ,
+\end{equation}
+where the supremum is over pairs realized by Fourier modes and positive
+steps. Under this condition the bound holds with $J=0$ for all
+$h,\tau,n$ with a constant independent of time.
+\end{corollary}
+
+\begin{proof}
+Sufficiency follows mode by mode from \eqref{sharp} and Parseval's
+identity. Conversely, take a single mode, normalized at time zero.
+The first $J+1$ amplitudes are bounded uniformly for each fixed $J$
+by the starter bounds and \eqref{cubic}. For any fixed realized pair
+and any $N$, scale $(k,l)$ by an integer $p$, replace $\tau$ by
+$\tau/p^2$, and refine the grid to resolve the scaled mode. For large
+$p$ this puts the mode inside the rectangle and gives $N\tau/p^2\le1$
+without changing the recurrence or the starting multipliers.
+Apply \eqref{rect} with $T=1$ and the lower bound in \eqref{sharp},
+then let $N$ grow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(2)]
+For the exact semidiscrete start, $F_j=\exp(-j(X+Y)/b)$.
+For a split backward Euler initialization, take any fixed finite
+linear combination, for each $j=1,2$, of the multipliers
+\[
+ \big[(1+jX/(mb))(1+jY/(mb))\big]^{-m},\qquad m=1,2,\ldots .
+\]
+These use $m$ equal substeps to time $j\tau$ and include a concrete
+Richardson realization of the initialization idea in
+\cite[\S5, p.~17]{BCfirst}. In both cases $|F_j|\le C/D$ for
+$j=1,2$. Since $\delta\ge 2/(11D)$, condition \eqref{criterion}
+follows.
+\end{proof}
+
+\section{Unstable modes from prescribed starts at orders four through six}
+
+Take $X=Y=d$ and write $A(z)=\sum_{j=1}^s a_j z^{s-j}$.
+The characteristic polynomial multiplied by $(1+d)^2$ is
+\begin{equation}\label{poly}
+ P(d,z)=d^2 z(z-1)^{s-1}+2d z^s+z^s-A(z).
+\end{equation}
+The factor $(z-1)^{s-1}$ comes from the extrapolation error.
+Its splitting under perturbation has different consequences from
+the double root encountered at order three.
+
+\begin{lemma}\label{roots}
+For $4\le s\le6$ and all sufficiently large $d>0$, the roots of
+\eqref{poly} are distinct and one has modulus greater than one.
+The polynomial is irreducible over $\C(d)$ as a polynomial in $z$.
+\end{lemma}
+
+\begin{proof}
+Put $w=d^{-1/(s-1)}$ and $z=1+w\xi$. Dividing \eqref{poly} by $d$
+gives the equation
+\[
+ (1+w\xi)\xi^{s-1}+2(1+w\xi)^s
+ +w^{s-1}\big((1+w\xi)^s-A(1+w\xi)\big)=0 .
+\]
+At $w=0$ the $s-1$ roots of $\xi^{s-1}=-2$ are simple. One has
+argument $\pi/(s-1)<\pi/2$. By the implicit function theorem these
+roots continue to distinct branches for small $w$, and the indicated
+branch gives $|1+w\xi|>1$ for small positive $w$. The remaining
+root tends to zero, by the simple zero of $z(z-1)^{s-1}$ there
+after division of \eqref{poly} by $d^2$.
+
+For irreducibility view \eqref{poly} as a quadratic in $d$. One
+quarter of its discriminant is
+\[
+ z^{2s}-z(z-1)^{s-1}(z^s-A(z)).
+\]
+It has a simple zero at $z=0$, since $A(0)=a_s\ne0$. It cannot be
+a square in $\C(z)$. The three coefficients in $\C[z]$ are coprime,
+as any common divisor would divide $z^s$ and $z^s-A(z)$.
+Gauss's lemma gives irreducibility in $\C[z,d]$ and hence in
+$\C(d)[z]$, using the constant coefficient $-a_s$ in $z$.
+\end{proof}
+
+\begin{theorem}\label{growth}
+Let $4\le s\le6$. Consider a starting vector $v(d)$ with $v_0=1$.
+Suppose that either $v_j=\exp(-2jd/b)$ for $0\le j<s$ or each
+$v_j$ is rational in $d$ with complex coefficients.
+For every sufficiently large $d$, there are $\rho>1$, $c_0>0$,
+and $\varepsilon>0$ such that whenever the initial entries of
+\eqref{rec} on $X=Y=d$ satisfy
+$\max_{j<s}|u_j-v_j|<\varepsilon$, we have
+\begin{equation}\label{grow}
+ \max_{0\le j<s}|u_{n+j}|\ge c_0\rho^n \qquad(n\ge0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For large $d$ write the solution with initial vector $v$ in the
+basis $z_i^n$ of characteristic solutions. We first show that every
+coefficient is nonzero. For the exact start put $\sigma=e^{-2d/b}$.
+Lagrange interpolation of the monomials of degrees $0,\ldots,s-1$
+shows that the coefficient at $z_i$ is
+\[
+ \frac{P(d,\sigma)}{(\sigma-z_i)\partial_z P(d,z_i)} .
+\]
+This is well defined and nonzero for large $d$ since
+$P(d,\sigma)\to-a_s\ne0$.
+
+For a rational start the generating function has denominator
+$Q(x)=x^s P(d,1/x)/(1+d)^2$ and numerator $L(x)$ of degree at
+most $s-1$, obtained by retaining degrees below $s$ in
+$Q(x)\sum_{j<s}v_j x^j$. Both have constant term one.
+Lemma~\ref{roots} shows that $Q$ is irreducible over $\C(d)$,
+since taking reciprocals preserves irreducibility for polynomials
+with nonzero constant term. Thus $L,Q$ are coprime over $\C(d)$.
+A B\'ezout identity remains valid after specialization outside the
+finite set of poles of its coefficients and those of $L,Q$.
+For sufficiently large $d$ every $1/z_i$ is therefore a pole.
+Indeed, if $u_n=\sum_i\alpha_i z_i^n$, the generating function is
+$\sum_i\alpha_i/(1-z_i x)$, so every $\alpha_i$ is nonzero.
+
+Choose one root $z_i$ with $\rho=|z_i|>1$ and let $\ell$ be the
+corresponding row of the inverse Vandermonde matrix for the nodes
+$z_i$, with powers indexing rows of the original matrix. Then
+$\ell v\ne0$. For any starting vector $u$ within
+$\varepsilon=|\ell v|/(2\norm{\ell}_1)$ of $v$ in maximum norm,
+the absolute value of this projection on the window starting at
+$n$ is $\rho^n|\ell u|\ge\rho^n|\ell v|/2$.
+This proves \eqref{grow} with $c_0=\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(3)]
+Fix $d$ as in Theorem~\ref{growth}, let $M=4k+1$ and set
+$\tau=d/(bk^2)$. The mode $(k,k)$ has symbols $(d,d)$.
+For rational starters apply \eqref{grow} to this single mode with
+initial amplitude one. All terms through any fixed $J$ are independent
+of $k$, whereas the maximum on the last $s$ steps up to time one
+diverges. This also applies to exact semidiscrete starts.
+
+We now fix the initial function \eqref{datum}, which is real analytic by
+absolute convergence in a complex strip. Sample its exact heat evolution
+at times $j\tau$, $0\le j<s$. With the discrete Fourier transform
+normalized by $M^{-2}$, the coefficient at $(k,k)$ is
+\begin{equation}\label{alias}
+ \frac{e^{-k}}{2}\left(e^{-2jd/b}+O(e^{-2k})\right).
+\end{equation}
+Indeed the positive indices of the cosines contributing to this
+coefficient are $k+pM$ and $M-k+pM$, $p\ge0$. After $k$ they are at
+least $3k+1$, and heat evolution multiplies their coefficients by
+numbers in $[0,1]$. Summing the two geometric tails proves
+\eqref{alias} uniformly in $j$.
+
+Normalize these starting entries by $e^{-k}/2$ and apply
+Theorem~\ref{growth} with the exact starting vector. For
+$N=\lfloor1/\tau\rfloor$, Parseval's identity gives
+\[
+ \max_{N-s+1\le n\le N}\norm{U^n}_h
+ \ \ge\ \tfrac12 c_0 e^{-k}\rho^{N-s+1}
+ \ \longrightarrow\ \infty ,
+\]
+since $N$ grows quadratically in $k$. The first $s$ grid norms
+are bounded by $\sum_{m\ge1}e^{-m}$. Since all the recurrence
+coefficients are bounded independently of the mode, Parseval and a
+fixed number of iterations give bounded norms through each fixed $J$.
+This contradicts \eqref{rect} at $T=1$.
+\end{proof}
+
+At order three, controlling the difference of two adjacent starts
+suffices to control the transient in \eqref{sharp}. At orders four
+through six the growth in \eqref{grow} persists under small changes
+of the entire starting vector at a fixed large diagonal symbol. The
+conclusion concerns a maximum over a window of $s$ levels and allows
+oscillation within that window.
+
+\begin{thebibliography}{9}
+\bibitem{BCpre}
+O.~P. Bruno and M.~Cubillos,
+\emph{On the quasi-unconditional stability of BDF--ADI solvers for
+the compressible Navier--Stokes equations},
+\href{https://arxiv.org/abs/1509.09213v1}{arXiv:1509.09213v1} (2015).
+\bibitem{BC}
+O.~P. Bruno and M.~Cubillos,
+\emph{On the quasi-unconditional stability of BDF--ADI solvers for
+the compressible Navier--Stokes equations and related linear problems},
+\href{https://doi.org/10.1137/15M1042279}{SIAM J. Numer. Anal.
+\textbf{55} (2017), 892--922}.
+\bibitem{BCfirst}
+O.~P. Bruno and M.~Cubillos,
+\emph{Higher-order in time \textquotedblleft quasi-unconditionally stable\textquotedblright{} ADI solvers
+for the compressible Navier--Stokes equations in 2D and 3D curvilinear domains},
+\href{https://arxiv.org/abs/1509.09262}{arXiv:1509.09262} (2015).
+\bibitem{HH}
+W.~Hundsdorfer and K.~J. in 't Hout,
+\emph{On multistep stabilizing correction splitting methods with
+applications to the Heston model},
+\href{https://arxiv.org/abs/1709.00622v1}{arXiv:1709.00622v1} (2017).
+\bibitem{Reis}
+J.~M.~F. dos Reis,
+\emph{Stability of BDF--ADI discretizations},
+M.S. thesis, King Abdullah University of Science and Technology (2017),
+\href{https://doi.org/10.25781/KAUST-7HJ1T}{doi:10.25781/KAUST-7HJ1T}
+(abstract).
+\end{thebibliography}
+\end{document}

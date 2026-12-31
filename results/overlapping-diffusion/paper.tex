@@ -1,0 +1,229 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\wt}[1]{\lVert #1\rVert_{h,w}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Weighted stability on overlapping grids]{Weighted stability of quadratic interpolation\\
+on two overlapping diffusion grids}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the argument, performed exact matrix checks, drafted the manuscript
+and independently reviewed the proof.}
+\date{December 31, 2026}
+\begin{abstract}
+Duncan and Qiu studied a semidiscrete diffusion equation on two
+overlapping grids. For quadratic interpolation they verified a
+weighted stability condition by computer algebra for the first fifty values of the
+integer overlap parameter. We prove the condition for every width and
+every allowed displacement. The symmetric part of the weighted
+operator has only constants in its kernel. A quantitative estimate
+compares its dissipation with the sum of the absolute directed
+contributions. Each unfavorable contribution is controlled by a
+second interpolation term and one adjacent interval on the donor grid.
+\end{abstract}
+\maketitle
+
+\section{The stability condition}
+An interpolation formula of order three for function values can have
+a negative coefficient even when the evaluation point is inside the
+stencil. This happens in the quadratic coupling of two uniform grids
+in the one-dimensional diffusion scheme of Duncan and Qiu
+\cite[(2.17)--(2.18)]{DQ}. For nonnegative coefficients their
+Lemma~3.10 gives a weighted stability estimate. In the paragraph
+following that lemma they report a symbolic verification for the
+quadratic formula for $1\le p\le50$ and suggest the result holds for
+larger $p$ as well. We prove this for the entire family.
+
+Let the common mesh spacing be $h>0$, and write the overlap as $dh$,
+where $d=p+\varepsilon$, $p\ge1$ is an integer and
+$0\le\varepsilon\le2$. Set
+\begin{equation}\label{eq:coeff}
+ c_1=\tfrac12(1-\varepsilon)(2-\varepsilon),\qquad
+ c_2=\varepsilon(2-\varepsilon),\qquad
+ c_3=\tfrac12\varepsilon(\varepsilon-1).
+\end{equation}
+Here $c_1+c_2+c_3=1$ and $c_2+2c_3=\varepsilon$.
+For a grid $r\in\{1,2\}$ let $s=3-r$ denote the other grid. We number
+both grids from the eliminated artificial boundary out to the physical
+Neumann boundary. Thus our $u_{1,j}$ and $u_{2,j}$ correspond to
+$u^{\mathrm i}_{N_1-j}$ and $u^{\mathrm{ii}}_j$ of \cite{DQ}.
+Grid $r$ has $N_r\ge p+2$ unknowns. Put
+\[
+ u_{r,0}=\sum_{\ell=1}^3 c_\ell u_{s,p+\ell-1}.
+\]
+For the homogeneous part $B$ of the semidiscrete equation, $L=h^2B$
+acts by
+\begin{equation}\label{eq:mat}
+ (Lu)_{r,j}=
+ \begin{cases}
+ u_{r,j-1}-2u_{r,j}+u_{r,j+1}, &1\le j<N_r,\\
+ 2(u_{r,N_r-1}-u_{r,N_r}),&j=N_r.
+ \end{cases}
+\end{equation}
+The two copies of a node remain distinct unknowns even at perfect
+alignment. We include the three displacements $0,1,2$ where the
+formula reduces to a single donor.
+
+Define
+\begin{equation}\label{eq:T}
+ T_j=\sum_{\ell=1}^3 c_\ell\min\{j,p+\ell-1\},\qquad
+ V_{r,j}=
+ \begin{cases}
+ T_j,&j<N_r,\\
+ d/2,&j=N_r .
+ \end{cases}
+\end{equation}
+Write $w=V/d$, $W=\diag(w)$ and $M=(WB+B^\top W)/2$, with the
+normalization of \cite[Lemma~3.3 and (3.23)]{DQ}. For node indices
+$\alpha,\beta$ running over the disjoint union of the two grids, let
+\[
+ \E(u)=-2dh^2 u^\top M u,\qquad
+ \A(u)=\sum_{\alpha,\beta} V_\alpha |L_{\alpha\beta}|
+                 (u_\alpha-u_\beta)^2.
+\]
+In $\A$ we take absolute values before combining contributions from
+opposite directions.
+
+\begin{theorem}\label{th:main}
+For every pair of grids as above and every real vector $u$,
+\[
+ \tfrac{11}{21}\A(u)\ \le\ \E(u)\ \le\ \A(u).
+\]
+In particular $M$ is negative semidefinite and
+$\ker M=\R\mathbf 1$.
+\end{theorem}
+
+The estimate is uniform in the overlap and in both grid sizes.
+We do not claim the factor $11/21$ is optimal.
+
+\section{A balanced form}
+We first check the weights explicitly, including the case in which
+a donor is a physical endpoint.
+\begin{lemma}\label{lem:balance}
+The vector $V$ is strictly positive, $V^\top L=0$, and
+\begin{equation}\label{eq:energy}
+ \E(u)=\sum_{\alpha,\beta}V_\alpha L_{\alpha\beta}
+                    (u_\alpha-u_\beta)^2 .
+\end{equation}
+For each interval $(j,j+1)$ within one grid, the combined coefficient
+of the corresponding squared difference in \eqref{eq:energy} is
+$T_j+T_{j+1}\ge2$.
+\end{lemma}
+\begin{proof}
+The identities following \eqref{eq:coeff} give
+\[
+ T_j=\begin{cases}
+ j,&0\le j\le p,\\
+ d-c_3=p+\varepsilon(3-\varepsilon)/2,& j=p+1,\\
+ d,&j\ge p+2 .
+ \end{cases}
+\]
+In particular $T_1=1$ and $T_j\ge1$ for $j\ge1$. Each interval
+receives a contribution from each end. At the last interval the
+factor $2$ in \eqref{eq:mat} doubles $V_{r,N_r}$ to $T_{N_r}=d$,
+which proves the coefficient formula.
+
+For $1\le j\le N_r$ we have
+\begin{equation}\label{eq:second}
+ 2T_j-T_{j-1}-T_{j+1}
+ =\sum_{\ell=1}^3 c_\ell\,\mathbf 1_{\{j=p+\ell-1\}}
+\end{equation}
+by taking second differences of the three truncated linear functions
+in \eqref{eq:T}. The left side is the negative of the contribution
+from rows on grid $r$ to column $(r,j)$ of $V^\top L$.
+At $j=1$ this uses $T_0=0$, and at $j=N_r$ it uses
+$T_{N_r+1}=T_{N_r}=2V_{r,N_r}$. The right side is the incoming
+contribution from row $(s,1)$ since $V_{s,1}=1$. This proves
+$V^\top L=0$ even if $N_r=p+2$.
+
+Also $L\mathbf 1=0$. On expanding the right side of
+\eqref{eq:energy}, both pure square sums therefore vanish. The
+remaining expression is $-2u^\top\diag(V)Lu=\E(u)$.
+\end{proof}
+
+\section{Controlling the negative coefficient}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The upper bound follows from \eqref{eq:energy}. If all $c_\ell$
+are nonnegative the two forms agree. Otherwise put
+$t=\min\{\varepsilon,2-\varepsilon\}\in(0,1)$. There is one negative
+coefficient $-n$ in each interpolation row. It occurs at $k=p+2$
+for $\varepsilon<1$ and at $k=p$ for $\varepsilon>1$. In both cases
+\[
+ n=\tfrac12 t(1-t)\le\tfrac18,\qquad
+ m=c_2=t(2-t)\ge4n.
+\]
+For the row $(r,1)$ take
+\[
+ x=u_{r,1}-u_{s,p+1},\qquad
+ y=u_{s,p+1}-u_{s,k}.
+\]
+The term with coefficient $-n$ is $-n(x+y)^2$. Combine it with the middle
+interpolation term and the whole interval between $p+1$ and $k$ on
+grid $s$. By Lemma~\ref{lem:balance} the interval coefficient $a$
+satisfies $a\ge2\ge16n$. Writing $P=mx^2+ay^2$ and $Q=n(x+y)^2$,
+the contribution to $\E$ is $P-Q$ and that to $\A$ is $P+Q$. Now
+\[
+ 5P-16Q
+ = 5(m-4n)x^2+5(a-16n)y^2+4n(x-4y)^2\ge0.
+\]
+It follows that $21(P-Q)\ge11(P+Q)$.
+
+The two interpolation rows use intervals on different donor grids.
+Their directed cross terms are distinct even for $p=1$, when two
+arrows can join the same pair of nodes. All remaining contributions
+are nonnegative and identical in the two forms. Summing proves the
+lower bound.
+
+If $\E(u)=0$ then $\A(u)=0$. The positive interval coefficients
+force $u$ to be constant on each grid. Since the interpolation
+coefficients sum to one, some cross term has positive absolute weight
+and the two constants agree. Conversely $M\mathbf 1=0$ by the two
+balance identities. This proves the kernel assertion.
+\end{proof}
+
+The local estimate also has an effective resistance interpretation.
+For one negative edge the criterion of Zelazo and B\"urger
+\cite[Theorem~III.3]{ZB} compares its magnitude with the conductance
+between its endpoints in the positive subgraph. Apply this to the
+three nodes in a single group above, with positive edge weights
+$m,a$ and negative weight $-16n/5$. Indeed,
+$n(1/m+1/a)\le 1/4+1/16=5/16$.
+The disjoint choice of positive terms allows us to add the two
+estimates without placing a condition on the other paths in the
+full graph.
+
+For two solutions with the same forcing, their difference $v$ solves
+$\dot v=Bv$. Thus, with $\wt v^2=h v^\top Wv$,
+\[
+ \frac{d}{dt}\wt v^2
+ =2h v^\top M v
+ \le -\frac{11}{21dh}\A(v).
+\]
+This supplies the stability hypothesis in \cite[Theorem~3.11]{DQ}
+for quadratic interpolation with all the other hypotheses unchanged.
+The separate maximum-norm condition in \cite[(3.20)]{DQ} is outside
+the scope of this argument.
+
+\begin{thebibliography}{1}
+\bibitem{DQ} D. B. Duncan and Y. Qiu,
+\emph{Overlapping grids for the diffusion equation},
+IMA J. Numer. Anal. \textbf{27} (2007), 550--575.
+\href{https://doi.org/10.1093/imanum/drl022}{doi:10.1093/imanum/drl022}.
+\bibitem{ZB} D. Zelazo and M. B\"urger,
+\href{https://doi.org/10.1109/CDC.2014.7039834}{\emph{On the definiteness
+of the weighted Laplacian and its connection to effective resistance}},
+Proc. 53rd IEEE Conf. Decision and Control (2014), 2895--2900.
+\end{thebibliography}
+\end{document}

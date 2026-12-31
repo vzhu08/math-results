@@ -139,6 +139,9 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Weighted stability on overlapping diffusion grids](overlapping-diffusion/README.md) | Weighted dissipation for the signed quadratic stencil. | [Partial Lean](overlapping-diffusion/lean/README.md) | [Screened](../PRIOR-WORK.md#overlapping-diffusion) |
+| [Direct elements on convex polyhedra](direct-serendipity/README.md) | Corrected lifting and trace extension. | [Partial Lean](direct-serendipity/lean/README.md) | [Screened](../PRIOR-WORK.md#direct-serendipity) |
+| [Starting values for BDF-ADI on the periodic heat equation](bdf-adi-heat/README.md) | Mesh-uniform arbitrary histories. | [Partial Lean](bdf-adi-heat/lean/README.md) | [Screened](../PRIOR-WORK.md#bdf-adi-heat) |
 | [Endpoint duality obstruction](feec-duality/README.md) | Direct logarithmic lower bound on both endpoint constants. | [Partial Lean](feec-duality/lean/README.md) | [Screened](../PRIOR-WORK.md#feec-duality-endpoint-duality) |
 | [Persistent negative weights on the sphere](sphere-spline-weights/README.md) | A fixed fraction of restricted thin-plate quadrature weights can remain negative on nested quasi-uniform sets. | [Partial Lean](sphere-spline-weights/lean/README.md) | [Believed novel](../PRIOR-WORK.md#sphere-spline-weights) |
 | [The sharp binary factor for disk Leja interpolation](leja-quadratic/README.md) | Sharp universal factor for the squared quadratic Lebesgue function, normalized by the binary digit count. | [Partial Lean](leja-quadratic/lean/README.md) | [Believed novel](../PRIOR-WORK.md#leja-quadratic) |
@@ -202,6 +205,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Input-to-state stabilization of switched linear systems](switched-iss/README.md) | Switched stabilization with unknown disturbance bounds. | [Partial Lean](switched-iss/lean/README.md) | [Screened](../PRIOR-WORK.md#switched-iss) |
 | [An obstruction to single-square certificates for gradient descent](gradient-square/README.md) | No fixed step works in the specified single-square certificate for all sufficiently long non-balanced horizons. | [Partial Lean](gradient-square/lean/README.md) | [Believed novel](../PRIOR-WORK.md#gradient-square) |
 | [Sharpness of metric regularity in Banach spaces](metric-regularity/README.md) | A single Lipschitz direction realizes every loss of a positive finite surjection rate. | [Lean](metric-regularity/lean/README.md) | [Believed novel](../PRIOR-WORK.md#metric-regularity) |
 | [Stability of perturbed projections with unbounded intersection](alternating-stability/README.md) | Interior characterizes perturbation stability for each fair order and every fixed start, with an unbounded common intersection. | Written · [Paper](alternating-stability/paper.pdf) | [Believed novel](../PRIOR-WORK.md#stability-for-fair-projection-orders) |
@@ -225,6 +229,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Sharp common normal bounds for two convex cones](cone-margin/README.md) | Common polar ball and sharp margin. | [Partial Lean](cone-margin/lean/README.md) | [Screened](../PRIOR-WORK.md#cone-margin) |
 | [Mixed volume concentration in three dimensions](mixed-volume-concentration/README.md) | The sharp line bound for all origin-symmetric triples and the sharp plane bound with two homothetic projections. | Written · [Line paper](mixed-volume-concentration/mixed.pdf) · [Plane paper](mixed-volume-concentration/planes.pdf) | [Believed novel](../PRIOR-WORK.md#line-concentration-for-three-body-mixed-volumes) |
 | [Sharp subspace concentration for higher cone-volume measures](sun-xiong-concentration/README.md) | The Sun–Xiong subspace bound for every origin-symmetric convex body, with sharpness and nonattainment at intermediate orders. | Written · [Paper](sun-xiong-concentration/paper.pdf) | [Believed novel](../PRIOR-WORK.md#higher-cone-volume-subspace-concentration) |
 | [Stretching finite abelian orbits](sup-norm-periods/README.md) | A uniform stretch gives the sharp $2^n$ period bound for real sup-norm nonexpansive maps. | Written · [Paper](sup-norm-periods/paper.pdf) | [Believed novel](../PRIOR-WORK.md#stretching-finite-abelian-orbits) |
