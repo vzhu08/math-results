@@ -175,7 +175,7 @@ The [Guermond–Shen Section 5.2 pairs](https://doi.org/10.1016/j.jcp.2003.07.00
 ### order-gap
 **Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/order-gap/README.md)
 
-Earlier limit theory of Barakat covers qualitative separated intermediate ranks. The cited Li–Wang–Zhao comparison was limited to the abstract. The new contribution we identify is the uniform expansion and explicit error over copulas.
+[Falk and Wisheckel](https://doi.org/10.1016/j.spl.2017.01.020) ask which ranks force independence in the limit. [Barakat](https://www.ism.ac.jp/editsec/aism/pdf/053_3_0487.pdf#page=6) already covers qualitative separation at intermediate ranks. The cited Li–Wang–Zhao comparison was limited to the abstract. The new contribution we identify is the uniform expansion and explicit error over copulas.
 
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
