@@ -632,5 +632,65 @@
       "VertexSample.one_time",
       "VertexSample.one_time_discrete"
     ]
+  },
+  {
+    "id": "3819350308d1",
+    "date": "2026-12-31",
+    "subdir": "results/occupancy/finite-disk",
+    "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+    "title": "A zero-free polydisc for finite vacancy polynomials",
+    "theorems": [
+      "Vacancy.zero_free"
+    ]
+  },
+  {
+    "id": "5b6a67662bc5",
+    "date": "2026-12-31",
+    "subdir": "results/monochromatic-poisson/labelled",
+    "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+    "title": "A labelled Poisson upper bound for monochromatic hyperedges",
+    "theorems": [
+      "Colour.labelled"
+    ]
+  },
+  {
+    "id": "686d1bfa0c88",
+    "date": "2026-12-31",
+    "subdir": "results/rare-patterns/truncation",
+    "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+    "title": "A Poisson criterion for marked counts with bounded hit mean",
+    "theorems": [
+      "SparseHits.truncation_real"
+    ]
+  },
+  {
+    "id": "93da5470e9ee",
+    "date": "2026-12-31",
+    "subdir": "results/heat-boundary-impulses/lean",
+    "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+    "title": "Atomicity of minimum-time boundary controls for the heat equation",
+    "theorems": [
+      "HeatBoundary.every_minimizer_atomic"
+    ]
+  },
+  {
+    "id": "b086e793f8d6",
+    "date": "2026-12-31",
+    "subdir": "results/nonnegative-control-impulses/lean",
+    "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+    "title": "Sharp common-support bounds for minimum-time controls",
+    "theorems": [
+      "NonnegativeControl.impulse_bounds"
+    ]
+  },
+  {
+    "id": "caa13e8ff46f",
+    "date": "2026-12-31",
+    "subdir": "results/eulerian-orientations/packing",
+    "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+    "title": "A uniform weighted cycle-packing bound for Eulerian orientations",
+    "theorems": [
+      "PortField.uniform_packing"
+    ]
   }
 ]
