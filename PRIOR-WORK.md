@@ -137,6 +137,46 @@ The published [Sogn and Takacs comparison](https://doi.org/10.1051/m2an/2023011)
 
 [Iusem and Lara, Remark 3.3(a)](https://journalofconvexanalysis.com/articles/jca25016/jca25016.pdf#page=8) ask about base-point independence. Their Lipschitz and quadratic cases and identities for already existing limits are prior work. The criterion concerns finite limits along all sufficiently large real scales.
 
+### newton-spectrum
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/newton-spectrum/README.md)
+
+[Vinet and Zhedanov, Section 3.4](https://doi.org/10.3842/SIGMA.2016.048) pose the infinite spectral question. The [generalized Bochner theorem](https://arxiv.org/abs/0712.0069) uses a two-neighbour elimination under a distinct-eigenvalue condition. The new necessity argument works even when all Newton knots coincide and uses degree bounds through degree eight.
+
+### admm-two-blocks
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/admm-two-blocks/README.md)
+
+[Zamani, Abbaszadehpeivasti and de Klerk, after Example 3](https://doi.org/10.1007/s10107-023-02037-0) conjectured both formulas and gave numerical evidence. Their Theorems 3 and 4 give estimates without the positive correction $h$. [Liu and Hu](https://arxiv.org/abs/2612.01305) give the sharp Douglas–Rachford objective bound for one smooth term. The proofs and separate equality constructions are the advances.
+
+### consistent-splitting
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/consistent-splitting/README.md)
+
+[Guermond and Shen, after equation (4.10)](https://doi.org/10.1016/j.jcp.2003.07.009) discuss dispensing with Stokes compatibility. The examples concern steady uniqueness under conformity for the direct formulation. The specific Section 5.2 pairs remain open. [Liu, Liu and Pego](https://sites.math.duke.edu/~jliu/pdf/Liu_Liu_Pego_CPAM_2007.pdf) use a different velocity equation and tests.
+
+### consistent-splitting-prescribe
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/consistent-splitting/README.md#prescribe)
+
+The construction is for the boundary response in the direct [Guermond–Shen formulation](https://doi.org/10.1016/j.jcp.2003.07.009). [Creff and Guermond](https://doi.org/10.1016/j.cma.2025.118333) analyze a different nonconforming approximation.
+
+### consistent-splitting-nested
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/consistent-splitting/README.md#nested)
+
+The [Guermond–Shen Section 5.2 pairs](https://doi.org/10.1016/j.jcp.2003.07.009) are outside this result. The example separates uniform Stokes stability from steady uniqueness for these unrestricted conforming spaces.
+
+### polygamma-shifts
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/polygamma-shifts/README.md)
+
+[Liang, Zheng and Wan, Section 5](https://doi.org/10.1186/s13660-021-02744-2) pose the question. The proof credits Batir’s bound, their Corollary 4, [Elezović, Giordano and Pečarić](https://files.ele-math.com/articles/mia-03-26.pdf) and [Tian and Yang](https://doi.org/10.1007/s13398-021-01084-6). The stated resolution and sharp common shift are short deductions from earlier results. The Tian–Yang full text and formula-level access to Yang (2017) were unavailable.
+
+### monotone-interpolation
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/monotone-interpolation/README.md)
+
+[Charatonik, Question 5.4(a)](https://topology.nipissingu.ca/tp/reprints/v24/tp24105.pdf#page=27) asks about monotone maps alone. The simultaneous monotone-open theorem uses both assumptions. Van Mill and Pol use a weaker map condition and do not require surjections with connected fibers.
+
+### order-gap
+**Believed novel** · 2027-01-01 · Moderate confidence · [Result](results/order-gap/README.md)
+
+Earlier limit theory of Barakat covers qualitative separated intermediate ranks. The cited Li–Wang–Zhao comparison was limited to the abstract. The new contribution we identify is the uniform expansion and explicit error over copulas.
+
 ### All-orders Kohn rigidity for CR lens spaces
 **Believed novel** · 2026-12-28 · Moderate confidence · [Result](results/kohn-spectrum/README.md)
 

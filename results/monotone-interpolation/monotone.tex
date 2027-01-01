@@ -1,0 +1,278 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Finite interpolation by monotone maps]{A nonlocally connected continuum with finite
+interpolation by monotone maps}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. GPT-6.3 Astra assisted with
+the literature search, construction, proofs and writing. Separate AI
+sessions checked the argument and compared it with the original question.}
+\date{January 1, 2027}
+\begin{abstract}
+We construct a path-connected metric continuum which fails to be locally
+connected, yet every map from a finite subset into the continuum extends
+to a continuous surjection with path-connected fibers. This answers
+Charatonik's Question~5.4(a) negatively. We attach squares along curves
+to build families of surjections having a common section. The section
+allows us to vary a parameter in a countable product without disconnecting
+any fiber.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+A metric continuum is a nonempty compact connected metric space. A
+continuous surjection is \emph{monotone} if each point inverse is
+connected. In the terminology of Charatonik~\cite[pp.~65, 77--78]{C},
+a continuum $W$ is \emph{monotone-$2$-homogeneous} if, given two
+two-element subsets $A,B$ of $W$, some monotone surjection of $W$
+onto itself carries $A$ onto $B$.
+
+For homeomorphisms the ability to move pairs has strong local
+consequences. Whittington~\cite{W} proved local connectedness for a
+homogeneous metric continuum in which homeomorphisms can take any
+pair into connected sets of arbitrarily small diameter. For surjections
+which are both monotone and open, transfer of two-element sets still
+forces local connectedness~\cite[Corollary~5.3]{C}, \cite{CC}.
+Charatonik asks in Question~5.4(a) of~\cite{C} whether monotonicity
+alone suffices. Our example allows arbitrary finite prescriptions.
+
+\begin{theorem}\label{main}
+There exists a path-connected metric continuum $W$ which is not locally
+connected and has the following property. For every finite subset
+$S\subset W$ and every function $b:S\to W$ there exists a continuous
+surjection $G:W\to W$ with $G|_S=b$ such that $G^{-1}(z)$ is path
+connected for every $z\in W$.
+\end{theorem}
+
+\begin{corollary}
+A monotone-$2$-homogeneous metric continuum need not be locally connected.
+\end{corollary}
+\begin{proof}
+Choose either bijection from $A$ to $B$ and extend it by the theorem.
+\end{proof}
+
+The theorem permits coincident target values even when the inputs are
+distinct. We make no assertion about open surjections in
+Question~5.4(b).
+
+To see the difficulty with prescribing values, suppose one tries to move
+a point along a curve in a space $X$ by attaching an interval at one
+end and keeping $X$ fixed. A value reached in the interior of the
+interval already has a preimage in $X$. These two preimages can lie in
+different components of the fiber. We attach a square instead, with its
+entire bottom edge mapped along the curve. Paths in the square
+then connect all new preimages to the old ones. Using several copies
+allows us to choose the copy of $X$ that stays fixed after the input
+points have been specified.
+
+\section{A parameter shared by many coordinates}
+
+Write $I=[0,1]$. Our space will be a product. A few coordinates will
+specify a parameter, while each output coordinate will also have its own
+input coordinate. The following observation explains why the parameter
+need not have connected level sets.
+
+\begin{lemma}\label{product}
+Let $W=\prod_{n\in\N}X_n$ be a product of nonempty path-connected
+spaces. Let $k:\N\to\N$ be injective and let $\tau:W\to T$ be a
+continuous map to a space $T$. Suppose $\tau$ takes the same value
+on points agreeing outside $k(\N)$. For every $i$ let
+$f_i:T\times X_{k(i)}\to X_i$ be continuous. Suppose that for each
+$q\in X_i$ there is an $a\in X_{k(i)}$ such that $f_i(t,a)=q$ for
+all $t\in T$, and that $\{u:f_i(t,u)=q\}$ is path connected for
+each $t$. Then
+\begin{equation}\label{formula}
+ G(w)_i=f_i\bigl(\tau(w),w_{k(i)}\bigr)
+\end{equation}
+defines a continuous surjection $G:W\to W$ with path-connected fibers.
+\end{lemma}
+
+\begin{proof}
+Continuity holds coordinatewise. Given $z\in W$, choose $a_i$ as in
+the hypothesis for $q=z_i$. The set
+\[
+ D_z=\{v\in W:v_{k(i)}=a_i\ \text{for all }i\}
+\]
+is a nonempty path-connected product contained in $G^{-1}(z)$.
+For $w\in G^{-1}(z)$, fix $t=\tau(w)$. In each coordinate $k(i)$
+join $w_{k(i)}$ to $a_i$ by a path along which $f_i(t,\cdot)$ equals
+$z_i$. Run all these paths simultaneously and keep the remaining
+coordinates fixed. The resulting path is continuous in the product
+topology. The parameter stays equal to $t$, so the whole path lies in
+$G^{-1}(z)$ and ends in $D_z$. This proves both claims.
+\end{proof}
+
+\section{Attaching squares along a curve}
+
+We use compact metrizable path-connected spaces $X$ equipped with a
+sequence of continuous maps $e_n:I\to X$ such that
+\begin{equation}\label{cover}
+ e_n(I)\subseteq e_{n+1}(I),\qquad X=\bigcup_{n\in\N} e_n(I).
+\end{equation}
+In particular, one curve in the sequence visits any prescribed finite
+subset. The next construction provides the maps for Lemma~\ref{product}.
+
+\begin{lemma}\label{block}
+Fix $X$ as in~\eqref{cover}, a curve $e=e_n$ and an integer $m\ge1$.
+There is another space $Y=Y(X,e,m)$ of the same kind with the following
+property. Given at most $m$ points of $Y$, there is a continuous map
+$H:I\times Y\to X$ satisfying
+\begin{enumerate}
+\item $H(t,y)=e(t)$ for each prescribed $y$ and every $t$,
+\item a single embedding $\iota:X\to Y$ satisfies $H(t,\iota(q))=q$
+for all $t,q$,
+\item the fibers of $H(t,\cdot)$ are path connected for each $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take $m+1$ disjoint copies of $X\sqcup I^2$. In each copy identify
+$(u,0)$ with $e(u)$ in its own $X$. Identify all top edges
+$I\times\{1\}$ to a single point $*$. Call the image of each copy
+a block. Distinct blocks meet exactly at $*$.
+
+The equivalence relation is closed. On each bottom edge together with
+its copy of $X$ the identifications are the equality relation on the
+values of the map given by $e$ and the identity. Add to these closed
+relations the diagonal and the square of the union of the top edges.
+The quotient $Y$ is therefore compact Hausdorff. For the quotient
+map $\pi$, the sets
+\[
+ Y\setminus\pi\bigl(\operatorname{dom}(\pi)\setminus U\bigr)
+\]
+with $U$ ranging over finite unions of members of a countable base
+form a countable base. Indeed, $\pi$ is closed and every fiber inside
+the inverse image of an open set is compact, so can be covered by
+such a $U$ inside that inverse image. Hence $Y$ is metrizable. Each
+copy of $X$ embeds in $Y$ by compactness and injectivity.
+
+Every block is path connected and contains $*$. For $r\ge n$, take
+the images in $Y$ of all the squares together with the copies of
+$e_r(I)$. These sets increase to $Y$. Each is the image of one curve.
+In fact a square is a continuous image of $I$ by Peano's
+theorem~\cite{P}. All the square images meet at $*$ and each copy
+of $e_r(I)$ meets its square along $e(I)$. Two curve images with
+a common point can be traced by a single curve by traversing each
+from that point to both ends and back, then concatenating. Repeating
+this gives~\eqref{cover} for $Y$.
+
+Choose a block containing none of the prescribed points away from
+$*$. This is possible since there are $m+1$ blocks. Use its copy
+of $X$ for $\iota$. On this block prescribe
+\begin{equation}\label{square}
+ H(t,\iota(q))=q,\qquad
+ H(t,\pi(u,s))=e\bigl((1-s)u+st\bigr).
+\end{equation}
+On all other blocks set $H(t,y)=e(t)$. The formulas agree at the
+bottom identifications and at $*$. They give a jointly continuous
+map since $\mathrm{id}_I\times\pi$ is a continuous surjection from
+a compact space onto a Hausdorff space, hence a quotient map.
+
+Fix $t$ and $q$. Consider a point $\pi(u,s)$ of the chosen square
+over $q$ with $s<1$. Put $v=(1-s)u+st$. As $r$ decreases from
+$s$ to $0$, use the path
+\begin{equation}\label{fiber}
+ r\longmapsto\pi\left(\frac{v-rt}{1-r},r\right).
+\end{equation}
+Its first coordinate before passage to the quotient is a convex
+combination of $u$ and $t$ with coefficients $(1-s)/(1-r)$ and
+$(s-r)/(1-r)$. By~\eqref{square} the value stays equal to $e(v)=q$.
+The endpoint is $\pi(v,0)=\iota(q)$. Thus even when $e$ takes the
+value $q$ many times, the paths end at the same point.
+
+The common top $*$ belongs to this fiber exactly when $q=e(t)$.
+In that case the vertical segment at $u=t$ joins $*$ to
+$\iota(q)$ within the fiber, and every other block lies in the fiber
+and meets it at $*$. This accounts for every point of the fiber.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+Let $D=\{0\}\cup\{1/n:n\ge1\}$ and start with the plane fan
+\[
+ F=\{(rt,r):t\in D,\ r\in I\}.
+\]
+It is compact as the continuous image of $D\times I$ and path connected
+via the origin. Finite subfans obtained by taking the arm of
+parameter $0$ and the first $n$ other arms give~\eqref{cover}. In the
+open band $r>1/2$ the ratio of the first coordinate to the second
+takes values in the totally disconnected set $D$. It is constant on
+each connected subset there. Every neighborhood of $(0,1)$ meets arms
+with nonzero parameter, so there is no connected neighborhood of that
+point inside the band.
+
+Starting from $F$, at each stage keep the previous spaces and adjoin
+$Y(X,e_n,m)$ from Lemma~\ref{block} for every previous $X$, every
+$n$ and every $m\ge1$. Fix a sequence as in~\eqref{cover} for each
+new space when it is introduced. The union over the finite stages is
+a countable family. Form a product $W=\prod_{i\in\N}X_i$ in which
+every member occurs infinitely often. It is compact, metrizable and
+path connected. Projection onto a copy of $F$ is continuous, open
+and onto. If $W$ were locally connected, projecting small connected
+open neighborhoods inside the inverse image of the band would give a
+connected neighborhood of $(0,1)$ in the band.
+
+It remains to extend a given map $b:S\to W$. For $S=\varnothing$
+use the identity. Otherwise write $S=\{x^1,\ldots,x^m\}$ with the
+$x^\ell$ distinct. Choose a finite nonempty set $J$ of coordinates
+separating these points by taking a distinguishing coordinate for
+each pair, or any one coordinate if $m=1$. There is a continuous
+$\tau:W\to I$ depending only on $J$ with
+$\tau(x^\ell)=c_\ell=\ell/(m+1)$. Indeed, in a compatible metric $d$ on the
+finite product let $u_\ell=x^\ell|_J$ and choose $\delta>0$ so the open
+balls of radius $\delta$ about the $u_\ell$ are disjoint. Take
+\[
+ \tau(w)=\sum_{\ell=1}^m c_\ell
+ \max\{0,1-d(w|_J,u_\ell)/\delta\}.
+\]
+At most one summand is positive.
+
+For each output index $i$, choose one curve $E_i:I\to X_i$ from its
+sequence which visits every $b(x^\ell)_i$. Choose $v_{i,\ell}\in I$ with
+$E_i(v_{i,\ell})=b(x^\ell)_i$ and a continuous piecewise linear $p_i:I\to I$
+with $p_i(c_\ell)=v_{i,\ell}$, constant outside $[c_1,c_m]$. Choose an unused
+index $k(i)\notin J$ with $X_{k(i)}=Y(X_i,E_i,m)$. Taking the indices
+in turn makes $k$ injective since each required space occurs infinitely
+often. Apply Lemma~\ref{block} to the points $x^\ell_{k(i)}$ of that
+factor and denote the resulting map by $H_i$. Now put
+\[
+ f_i(t,y)=H_i(p_i(t),y).
+\]
+These maps satisfy all hypotheses of Lemma~\ref{product}. In particular,
+changing the coordinates in $k(\N)$ leaves the parameter fixed. For
+the resulting surjection~\eqref{formula} we obtain
+\[
+ G(x^\ell)_i=H_i(v_{i,\ell},x^\ell_{k(i)})=E_i(v_{i,\ell})=b(x^\ell)_i.
+\]
+This holds in every coordinate and completes the proof.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{C} J.~J. Charatonik,
+\href{https://topology.nipissingu.ca/tp/reprints/v24/tp24105.pdf}{Variations of homogeneity},
+\emph{Topology Proc.} \textbf{24} (1999), Spring, 53--85.
+\bibitem{CC} J.~J. Charatonik and W.~J. Charatonik,
+\href{https://doi.org/10.1007/BF02844432}{Every monotone open
+$2$-homogeneous metric continuum is locally connected},
+\emph{Rend. Circ. Mat. Palermo} (2) \textbf{50} (2001), 569--578.
+\bibitem{P} G.~Peano,
+\href{https://doi.org/10.1007/BF01199438}{Sur une courbe, qui remplit toute une aire plane},
+\emph{Math. Ann.} \textbf{36} (1890), 157--160.
+\bibitem{W} K.~Whittington,
+\href{https://doi.org/10.1090/S0002-9939-98-04988-0}{A generalization of
+$2$-homogeneous continua being locally connected},
+\emph{Proc. Amer. Math. Soc.} \textbf{126} (1998), 3131--3132.
+\end{thebibliography}
+\end{document}

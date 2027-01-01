@@ -1,5 +1,29 @@
 # Checking the results
 
+## A uniform expansion for the dependence of bivariate order statistics
+
+The [Lean package](results/order-gap/lean/README.md) checks a scalar envelope under the stated deterministic hypotheses. The [paper](results/order-gap/paper.pdf) gives the written argument.
+
+## A nonlocally connected continuum with finite interpolation by monotone maps
+
+The [Lean package](results/monotone-interpolation/lean/README.md) checks a conditional interpolation lemma for products. The [paper](results/monotone-interpolation/monotone.pdf) gives the written argument.
+
+## The half-shift conjecture for polygamma divided differences
+
+The [Lean package](results/polygamma-shifts/lean/README.md) checks the explicit gamma counterexample and the abstract secant implication. The [paper](results/polygamma-shifts/paper.pdf) gives the written argument.
+
+## Steady singularity of the consistent splitting equations
+
+The [Lean package](results/consistent-splitting/lean/README.md) checks the separated derivative and integral tests for the critical rectangle. The [paper](results/consistent-splitting/paper.pdf) gives the written argument.
+
+## Sharp last-iterate bounds for ADMM with two strongly convex blocks
+
+The [Lean package](results/admm-two-blocks/lean/README.md) checks the conditional energy induction and two terminal estimates. The [paper](results/admm-two-blocks/paper.pdf) gives the written argument.
+
+## The spectrum of an infinite Newtonian system
+
+The [Lean package](results/newton-spectrum/lean/README.md) checks the affine recurrence from normalized coefficient identities. The [paper](results/newton-spectrum/spectrum.pdf) gives the written argument.
+
 ## Diagonal tests for finite second order asymptotic functions
 
 The [Lean package](results/asymptotic-mixed/lean/README.md) checks the real-scale scalar equivalence under convergence of the diagonal combination. The [paper](results/asymptotic-mixed/mixed.pdf) gives the written argument.

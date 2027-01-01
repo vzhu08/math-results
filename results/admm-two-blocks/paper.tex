@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sq}[1]{\lVert #1\rVert^2}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Sharp last-iterate bounds for ADMM]{Sharp last-iterate bounds for ADMM with two relatively strongly convex blocks}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI's GPT-6.3 Astra agents
+identified the problem, developed the proof and examples, independently checked
+the finite calculation, and drafted this article.}
+\date{January 1, 2027}
+\begin{abstract}
+We prove the conjectured sharp bounds of Zamani, Abbaszadehpeivasti and
+de Klerk for the dual objective gap and the primal residual of two-block
+ADMM. With relative strong convexity moduli $c_1,c_2>0$, the denominators
+are $4Nt+2h$ and $Nt+h$, where $h=c_1c_2/(c_1+c_2)$, $N\ge4$ and
+$0<t\le c_1$. A single energy controls both quantities. A four-iterate
+quadratic inequality starts the induction for arbitrary initial data.
+One-dimensional finite-valued functions attain each bound.
+\end{abstract}
+\maketitle
+
+\section{The two conjectures}
+Consider the problem of minimizing $f(X)+g(Z)$ subject to $AX+BZ=b_0$
+in finite-dimensional Euclidean spaces. Let $f,g$ be proper closed convex
+functions, possibly extended-valued. Suppose
+\[
+ f-\tfrac{c_1}{2}\sq{A\,\cdot}\quad\text{and}\quad
+ g-\tfrac{c_2}{2}\sq{B\,\cdot}
+\]
+are convex for $c_1,c_2>0$. Write
+$L(X,Z,\lambda)=f(X)+g(Z)+\ip{\lambda}{AX+BZ-b_0}$,
+$D(\lambda)=\inf_{X,Z}L(X,Z,\lambda)$ and
+$L_t=L+\tfrac t2\sq{AX+BZ-b_0}$. Fix any saddle point
+$(X^*,Z^*,\lambda^*)$ of $L$. From arbitrary $Z^0,\lambda^0$ use
+\begin{align*}
+ X^i&\in\arg\min_X L_t(X,Z^{i-1},\lambda^{i-1}),\\
+ Z^i&\in\arg\min_Z L_t(X^i,Z,\lambda^{i-1}),\\
+ \lambda^i&=\lambda^{i-1}+t(AX^i+BZ^i-b_0).
+\end{align*}
+In the first minimization omit the constant $g(Z^{i-1})$, even if it is
+infinite. Assume the subproblems attain finite minima.
+
+Zamani, Abbaszadehpeivasti and de Klerk proved sharp estimates when
+only the first block has a positive modulus \cite[Theorems 3 and 4]{Z}.
+Their numerical performance estimation at the end of \cite[Section 3]{Z}
+suggested two improvements when the second modulus is positive. We prove
+both conjectures, including the constants.
+
+\begin{theorem}\label{main}
+Let $N\ge4$, $0<t\le c_1$, $h=c_1c_2/(c_1+c_2)$, and
+$E_0=\sq{\lambda^0-\lambda^*}+t^2\sq{B(Z^0-Z^*)}$. Then
+\begin{equation}\label{bounds}
+ D(\lambda^*)-D(\lambda^N)\le \frac{E_0}{4Nt+2h},
+ \qquad
+ \lVert AX^N+BZ^N-b_0\rVert\le\frac{\sqrt{E_0}}{Nt+h}.
+\end{equation}
+For every allowed choice of $N,t,c_1,c_2$ each bound is attained separately.
+\end{theorem}
+
+The correction $h$ is the cost of splitting a fixed residual between
+two quadratic penalties. Retaining this cost in a descent estimate leads
+to an energy involving the change in the second block. Its first value is special because $Z^0$ need not
+satisfy a subgradient condition. A comparison between steps one and four
+handles this initialization. All subsequent comparisons are consecutive.
+
+\section{Normalization and terminal estimates}
+Write $a=c_1/t\ge1$, $b=c_2/t>0$, $\eta=h/t=ab/(a+b)$ and
+$\beta=b/(a+b)$. Put
+\[
+ x_i=A(X^i-X^*),\quad z_i=B(Z^i-Z^*),\quad
+ y_i=(\lambda^*-\lambda^i)/t,\quad E=E_0/t^2.
+\]
+Thus $r_i=x_i+z_i=y_{i-1}-y_i$. Set $d_i=z_i-z_{i-1}$,
+$u_i=y_i+d_i$, and define
+\[
+ F_i=\frac{f(X^i)-f(X^*)+\ip{\lambda^*}{x_i}}{t},
+ \qquad
+ G_i=\frac{g(Z^i)-g(Z^*)+\ip{\lambda^*}{z_i}}{t}.
+\]
+Use the same notation with index $*$ for the optimum, with zero centered
+values and vectors. The first-order conditions of the two minimizations
+and relative strong convexity give, for $i,j\ge1$,
+\begin{align}
+ F_j&\ge F_i+\ip{u_i}{x_j-x_i}+\tfrac a2\sq{x_j-x_i},\label{tx}\\
+ G_j&\ge G_i+\ip{y_i}{z_j-z_i}+\tfrac b2\sq{z_j-z_i}.\label{tz}
+\end{align}
+Indeed the subgradient of $f$ from the first update is
+$A^\top(-\lambda^i+td_i)$ and that of $g$ is $-B^\top\lambda^i$.
+The inequalities hold for any comparison point $j$, including $*$.
+They also hold with $i=*$ by the saddle property.
+
+Define
+\[
+ H_i=a\sq{x_i}+b\sq{z_i},\qquad
+ P_i=\ip{y_i}{r_i}-F_i-G_i,\qquad W_i=i(i+\eta).
+\]
+In particular
+\begin{equation}\label{harmonic}
+ H_i-\eta\sq{r_i}=(a+b)\sq{x_i-\beta r_i}.
+\end{equation}
+The two directions of comparison with $*$ give
+\begin{align}
+ \tfrac12H_i-\ip{d_i}{x_i}\le P_i
+      &\le\ip{y_i}{r_i}-\tfrac12H_i,\label{sand}\\
+ \ip{y_i}{r_i}&\ge H_i-\ip{d_i}{x_i}.\nonumber
+\end{align}
+Moreover, writing $J_i=(D(\lambda^*)-D(\lambda^i))/t$, we have
+\begin{equation}\label{gap}
+ J_i\le P_i+\frac{\sq{d_i}}{2a}.
+\end{equation}
+Indeed, subtract the pairing with $y_i$ in the two tangent inequalities
+and take the infimum over comparison points. The extra linear term
+$\ip{d_i}{x_j-x_i}$ can lower the quadratic by at most $\sq{d_i}/(2a)$.
+
+\begin{lemma}\label{energy}
+For every $n\ge4$ along the trajectory,
+\[
+ V_n:=E-\sq{y_n}-2nP_n-W_n\sq{r_n}
+ \ \ge\ \tfrac12 W_n\sq{d_n}.
+\]
+\end{lemma}
+
+\begin{proof}[Proof of the bounds assuming Lemma~\ref{energy}]
+Drop subscripts at $n=N$ and put $C=W_N/2\ge2(N+\eta)$.
+By the upper bound in \eqref{sand} and \eqref{harmonic},
+\[
+ E-(4N+2\eta)P\ge \sq{y-(N+\eta)r}+C\sq d.
+\]
+Since $C\ge(2N+\eta)/a$, \eqref{gap} proves the dual estimate.
+For the second estimate use $\sq y\ge2\eta\ip yr-\eta^2\sq r$
+and both lower bounds in \eqref{sand}. We get
+\[
+ E-(N+\eta)^2\sq r\ge
+ (N+2\eta)(H-\eta\sq r)-2(N+\eta)\ip dx+C\sq d.
+\]
+Adding \eqref{tz} for the two orders of the last pair gives
+$\ip dr\le-b\sq d$. Hence we may replace $x$ on the right by
+$x-\beta r$. The resulting form is nonnegative by \eqref{harmonic} and
+$C(N+2\eta)(a+b)\ge(N+\eta)^2$. Restoring the scale yields \eqref{bounds}.
+\end{proof}
+
+\section{Propagation of the energy}
+For $1\le i<j$ abbreviate $\xi=x_j-x_i$, $\zeta=z_j-z_i$ and set
+\begin{align*}
+ L^x_{ij}&=2\ip{y_i-y_j}{x_j}+2\ip{d_i}{\xi}+a\sq{\xi},
+ & M^x_{ij}&=\ip{u_j-u_i}{\xi}-a\sq{\xi},\\
+ L^z_{ij}&=2\ip{y_i-y_j}{z_j}+b\sq{\zeta},
+ & M^z_{ij}&=\ip{y_j-y_i}{\zeta}-b\sq{\zeta}.
+\end{align*}
+Both $M$ terms are nonnegative by adding the two directions of the
+corresponding tangent inequality. With $p_i=\ip{y_i}{x_i}-F_i$ and
+$q_i=\ip{y_i}{z_i}-G_i$ the forward inequalities give
+\begin{equation}\label{flow}
+ 2(p_i-p_j)\ge L^x_{ij},\qquad 2(q_i-q_j)\ge L^z_{ij}.
+\end{equation}
+We shall also use
+\begin{equation}\label{balance}
+ \sq{y_{i-1}}-\sq{y_i}=2P_i+2(F_i+G_i)+\sq{r_i}
+ \ge 2P_i+H_i+\sq{r_i}.
+\end{equation}
+
+\begin{proof}[Induction step of Lemma~\ref{energy}]
+Assume the result at $k\ge4$. Write $j=k+1$, $W=W_k$,
+$\xi=x_j-x_k$, so $r_k=r_j-\xi-d_j$.
+By \eqref{balance}, \eqref{flow} and $W_j-W=2k+1+\eta$,
+\begin{align*}
+ V_j-V_k\ge{}&H_j-\eta\sq{r_j}
+ +W(\sq{r_k}-\sq{r_j})+k(L^x_{kj}+L^z_{kj}-2\sq{r_j}).
+\end{align*}
+Drop the first difference by \eqref{harmonic} and subtract the nonnegative
+$2W(M^x_{kj}+M^z_{kj})$. Expanding with $y_j-y_k=-r_j$ cancels both
+pairings involving $r_j$ and the pairing of $\xi$ with $d_j$. Thus
+\begin{align*}
+ V_j-V_k\ge{}& [(1+2a)W+ka]\sq{\xi}
+       +2(W+k)\ip{d_k}{\xi}\\
+       &+[(1+2b)W+kb]\sq{d_j}.
+\end{align*}
+For $s=k+\eta\ge4$ we have $2(s+1)^2\le s(3s+1)$, whence
+$(W+k)^2\le (W/2)(3W+k)$. The first two terms are bounded below by
+$-(W/2)\sq{d_k}$ since $a\ge1$. Consequently $V_j\ge W\sq{d_j}$,
+which suffices since $2W\ge W_j$.
+\end{proof}
+
+\section{The first four steps}
+Summing \eqref{balance} leaves the two sums of $p_i-p_4$ and $q_i-q_4$.
+For $q$ compare along the chain $1,2,3,4$. For $p$ send the first
+comparison directly to step four. This permits a separate weight on
+$M^x_{14}$ to account for $d_1$. Put $v=b/a$ and
+$\sigma=(a+1)v/(4+3v)$. As $P_i=p_i+q_i$, \eqref{flow} gives
+$V_4-\tfrac12 W_4\sq{d_4}\ge Q$, where
+\begin{align}
+ Q={}&\sq{z_0}+\sum_{i=1}^4(H_i+\sq{r_i})
+       -W_4\sq{r_4}-\tfrac12W_4\sq{d_4} \notag\\
+ &+L^x_{14}-2\sigma M^x_{14}
+   +\sum_{k=1}^3\big((k-1)L^x_{k,k+1}+kL^z_{k,k+1}\big)\notag\\
+ &-2\sum_{k=1}^3\big((k-1)(k+\eta)M^x_{k,k+1}
+                        +W_k M^z_{k,k+1}\big).\label{base}
+\end{align}
+Here all subtracted $M$ terms have nonnegative multipliers. We give the
+finite calculation proving $Q\ge0$ in detail.
+
+\begin{proof}[Base case of Lemma~\ref{energy}]
+The form splits over Euclidean coordinates, so use scalars. Eliminate
+$y_i-y_j=\sum_{\ell=i+1}^j r_\ell$ throughout. The terms involving
+$z_0$ are $z_0^2-2(1+\sigma)z_0(x_4-x_1)$. Substitute
+$z_0=(1+\sigma)(x_4-x_1)$ to minimize. Denote the resulting form times
+$(1+v)(4+3v)^2$ by $T$, in the variables
+$(x_1,z_1,\ldots,x_4,z_4)$. Its matrix is polynomial in $u=a-1,v$
+of bidegree at most $(2,4)$ by \eqref{base}, since $b=av$ and
+$\eta=av/(1+v)$.
+
+The vector $w=(v,1,v,1,v,1,v,1)$ belongs to the kernel of this matrix.
+One can see how the choice of $\sigma$ arises by translating all the
+$x_i,z_i$ in this direction. The coefficient of the translation parameter
+in the minimized $Q$ reduces to
+\[
+ 2\big((4+3v)\sigma-(a+1)v\big)(x_4-x_1).
+\]
+Equivalently, the kernel check below verifies the cancellation directly.
+Since the translation changes $x_1+z_1$ by $1+v$ per unit, restrict to
+$x_1+z_1=0$. In the ordered basis $e_1-e_2,e_3,\ldots,e_8$ write the
+matrix of the restriction as $\sum_{i=0}^2\sum_{j=0}^4 u^iv^j A_{ij}$.
+
+The following table gives the counts of positive pivots in ordinary
+symmetric elimination. All other pivots have zero remaining rows.
+\[
+\begin{array}{c|rrrrr}
+ \toprule
+ i\backslash j&0&1&2&3&4\\ \midrule
+ 0&7&7&7&7&4\\
+ 1&4&7&7&7&4\\
+ 2&0&3&6&6&3\\ \bottomrule
+\end{array}
+\]
+Here are full reproduction instructions for the finite arithmetic.
+They require only rational operations on matrices of order at most eight.
+\begin{enumerate}
+\item For $u=0,1,2$ and $v=0,\ldots,5$, evaluate $T$ as above.
+Check $T(w)=0$ and $T(e_m+w)=T(e_m)$ for $1\le m\le8$.
+These checks certify the kernel identity since the matrix times $w$
+has bidegree at most $(2,5)$.
+\item For each pair $b_p,b_q$ of the seven basis vectors form the entry
+$(T(b_p+b_q)-T(b_p)-T(b_q))/2$. Interpolate each entry on the grid
+$0\le u\le2$, $0\le v\le4$. Explicitly, with forward differences
+$\Delta_1,\Delta_2$, expand
+\[
+ \sum_{l=0}^2\sum_{m=0}^4
+ \binom{u}{l}\binom{v}{m}\Delta_1^l\Delta_2^m A(0,0)
+\]
+in ordinary powers, where $A$ denotes the sampled matrix.
+\item For each coefficient matrix $M=A_{ij}$, successively take
+$p=M_{11}$, $w'$ the first column below $p$ and $B'$ the remaining
+principal block. If $p=0$, check $w'=0$ and replace $M$ by $B'$.
+Otherwise check $p>0$ and replace $M$ by $B'-w'(w')^\top/p$.
+Continue to the empty matrix. For instance the successive leading
+minors for $A_{00}$ are $48,4352,303104,43122688,908066816$,
+$22246588416$ and $81604378624$.
+\end{enumerate}
+Each elimination is a completion of squares, so the coefficient matrices
+are positive semidefinite. As $u,v\ge0$, this proves $T\ge0$, hence
+$Q\ge0$. This establishes the base case and completes the induction.
+\end{proof}
+
+\section{Attainment}
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+Use the scalar constraint $X+Z=0$. Choose either $R=1/(N+\eta)$ or
+$R=1/(2N+\eta)$ and put $U=\eta R/a$, $V=\eta R/b$, so $U+V=R$.
+Take
+\[
+ f(X)=t\big(aX^2/2+\max\{0,X-U\}\big),\qquad
+ g(Z)=t\big(bZ^2/2+\max\{0,Z-V\}\big).
+\]
+The origin is a saddle point with multiplier zero. Start from
+$Z^0=0,\lambda^0=-t$. At every step $i=1,\ldots,N$ the outputs are
+$X^i=U$, $Z^i=V$ and $y_i=1-iR$. Indeed, the normalized subgradients
+at both corners range from $\eta R$ to $\eta R+1$. These intervals
+contain $y_i$ and $y_i+d_i$, since $d_1=V$, $d_i=0$ thereafter,
+and $\eta R\le y_N\le y_1\le1-V$. This verifies both subproblems.
+The same corner points minimize the ordinary Lagrangian at $\lambda^N$,
+so $J_N=R-(N+\eta/2)R^2$ and $E=1$. The first choice of $R$ attains
+the residual estimate and the second attains the dual estimate.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Z}
+M. Zamani, H. Abbaszadehpeivasti and E. de Klerk,
+\emph{The exact worst-case convergence rate of the alternating direction
+method of multipliers}, Math. Program. \textbf{208} (2024), 243--276.
+\href{https://doi.org/10.1007/s10107-023-02037-0}{doi:10.1007/s10107-023-02037-0}.
+\end{thebibliography}
+\end{document}

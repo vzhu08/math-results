@@ -1,0 +1,314 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.08in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Dependence of bivariate order statistics]{A uniform expansion for the dependence\\
+of bivariate order statistics}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. AI assistants in Codex identified the
+question, developed and checked the argument, and drafted the manuscript.}
+\date{January 1, 2027}
+\begin{abstract}
+For iid pairs with continuous margins, we measure the dependence
+of two componentwise order statistics by the largest error in factoring their
+joint distribution function. Taking the worst case over all copulas, we give
+an explicit first term and a uniform quadratic error bound in a parameter
+determined by the distances of the ranks to the ends of the sample. The
+formula includes fixed ranks. Replacing one row at a time
+reduces the problem to two pairs of uniform order statistics. The first
+two coefficients in their orthogonal polynomial expansion then control
+the maximum over thresholds.
+\end{abstract}
+\maketitle
+
+\section{Statement and context}
+Take $n$ independent copies of a pair $(U,V)$ with uniform margins on
+$[0,1]$ and copula $C$. Write $U_{i:n}$ and $V_{j:n}$ for the $i$th and
+$j$th smallest values in the respective columns. Define
+\[
+ D_C(i,j)=\sup_{x,y}\bigl|\cov(\ind_{\{U_{i:n}\le x\}},
+                                    \ind_{\{V_{j:n}\le y\}})\bigr|,
+ \qquad D(i,j)=\sup_C D_C(i,j).
+\]
+The sample size is implicit. These quantities apply to arbitrary continuous
+margins. Indeed, applying marginal quantiles to $U,V$ preserves order and
+replaces each threshold by its marginal probability. Continuity gives all
+probabilities in $(0,1)$, which suffice for both suprema.
+
+Falk and Wisheckel \cite[p.~2 and Theorem~3.1]{FW} ask which sequences
+of ranks ensure asymptotic independence without assumptions on $C$.
+For two upper intermediate ranks $n+1-j$ and $n+1-k$ their part~(v)
+assumes $j=o(\sqrt{k})$. Barakat's earlier limit theory
+\cite[Theorem~2.3, part~3]{B} already gives independence when $j=o(k)$
+by bounding the joint exceedance probability by the smaller marginal
+probability. We seek the size of the dependence error itself, uniformly
+in the sample size, the ranks and the copula.
+
+Put $N=n+1$, and write $d\le e$ for the two numbers
+$\min(i,N-i)$ and $\min(j,N-j)$ in increasing order. Set
+\begin{equation}\label{def}
+ R=\sqrt{\frac{d(N-e)}{e(N-d)}},\qquad
+ A_t=\frac{\sqrt{(N+1)t(N-t)}}{N}\binom Nt
+       \left(\frac tN\right)^t\left(1-\frac tN\right)^{N-t}.
+\end{equation}
+The distinction between rank and distance to the nearer end is essential.
+For instance, taking $V=1-U$ makes the smallest observation in the first
+column determine the largest in the second.
+
+\begin{theorem}\label{main}
+For every $n\ge1$ and $1\le i,j\le n$, put $M=A_iA_j$. Then
+\begin{align}
+ \left|D(i,j)-RM\right|
+    &\le \min\{R,2R^2\}\left(\tfrac14-M\right)
+      \le \tfrac{31}{132}R^2,\label{expansion}\\
+ \tfrac1{66}R&\le D(i,j)\le \tfrac14 R.\label{rates}
+\end{align}
+The supremum over $C$ equals the larger of the errors for $V=U$ and
+$V=1-U$.
+\end{theorem}
+
+For a single column, Falk and Reiss \cite[Theorem~1.3]{FR} give an upper
+bound for the error in factoring order statistic probabilities.
+The maximal correlation formula of Sz\'ekely and M\'ori \cite{SM} also
+gives such an upper bound. A lower bound raises a different problem.
+Maximal correlation uses linear functions, whereas the distribution
+function uses indicators. We evaluate the linear coefficients of the indicators
+at the marginal means, where both coefficients attain their maxima.
+Even at coincident ranks, these coefficients are large enough to dominate
+the possible cancellation from all higher degrees.
+
+\section{Reduction to two pairs of ranks}
+For uniforms from one column define
+\[
+ G_{uv}(x,y)=
+ \cov(\ind_{\{U_{u:n}\le x\}},\ind_{\{U_{v:n}\le y\}}).
+\]
+\begin{lemma}\label{reduction}
+Each $G_{uv}$ is nonnegative, and
+\[
+ D(i,j)=\max\left\{\sup_{x,y}G_{ij}(x,y),
+                      \sup_{x,y}G_{i,N-j}(x,y)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+For fixed thresholds $x,y$ in $[0,1]$, replace each row by its two
+success indicators for $U\le x$ and $V\le y$. The joint order event
+requires at least $i$ and $j$ successes in the two columns. Increase the
+joint success probability in one row by $\delta\ge0$, keeping both
+marginals fixed and preserving independence across rows. The change in
+the probability of the joint order event is
+\[
+ \delta\,\Prob\{\text{the other rows have exactly }i-1
+                       \text{ and }j-1\text{ successes}\}.
+\]
+Indeed, unless both counts are one short, the event depends on at most one
+entry of the remaining row. The marginal order probabilities stay fixed.
+
+Thus replacing rows successively gives the largest joint probability for
+joint success probability $\min(x,y)$ and the smallest for
+$\max(0,x+y-1)$. These choices work simultaneously at all thresholds
+by taking $V=U$ and $V=1-U$, respectively. The independent coupling
+gives zero covariance between the two events. At the lower endpoint,
+$V_{j:n}=1-U_{N-j:n}$, so continuity makes the covariance
+$-G_{i,N-j}(x,1-y)$. This proves the lemma.
+\end{proof}
+
+This comparison is related to the preservation of positive quadrant
+dependence proved by Huang et al.\ \cite{H}. The row calculation also
+allows singular copulas and coincident thresholds.
+
+\section{The first two polynomial coefficients}
+For either pair from Lemma~\ref{reduction}, interchange the columns and
+thresholds if necessary to put $u\le v$. Define
+\[
+ X=U_{u:n},\qquad Y=U_{v:n},\qquad
+ r=\sqrt{\frac{u(N-v)}{v(N-u)}}.
+\]
+Writing $q(t)=t/(N-t)$, we have $q(N-t)=1/q(t)$. The two choices of
+ranks therefore give squared values of $r$ equal, in some order, to
+$q(d)/q(e)$ and $q(d)q(e)$. As $q(e)\le1$, the larger $r$ equals $R$.
+
+For $1\le t\le n$ let $\sigma_t=\sqrt{t(N-t)/(N+1)}/N$ and set
+\[
+ a_t(x)=\frac{x^t(1-x)^{N-t}}{N\,\mathrm B(t,N-t)\sigma_t}
+ \quad(0\le x\le1),
+\]
+where $\mathrm B$ denotes the beta function.
+
+\begin{lemma}\label{spectral}
+Write $a=a_u(x)$ and $b=a_v(y)$. For $x,y\in[0,1]$,
+\[
+ |G_{uv}(x,y)-rab|
+ \le \min\{r,2r^2\}\sqrt{(\tfrac14-a^2)(\tfrac14-b^2)}.
+\]
+Moreover $0\le a_t(x)\le a_t(t/N)=A_t\le 1/2$.
+\end{lemma}
+\begin{proof}
+We give the polynomial argument for the maximal correlation formula
+\cite[Sections 2--3]{PX}, following \cite{SM}, retaining the second coefficient. The marginal law at
+rank $t$ is $\mathrm{Beta}(t,N-t)$ with mean $t/N$ and standard deviation
+$\sigma_t$. Take orthonormal polynomials $P_m$ for $X$ and $Q_m$ for
+$Y$, of degree $m$ with positive leading coefficients. Each system is
+complete in the corresponding $L^2$ by polynomial approximation of
+continuous functions on $[0,1]$.
+
+Suppose first that $u<v$. Conditional on $Y=y$, the smaller $v-1$
+observations are distributed as the ordered values of independent
+uniforms on $[0,y]$. Consequently $X$ has the conditional law of $y$
+times a $\mathrm{Beta}(u,v-u)$ variable. Likewise, given $X=x$, the
+conditional law of $1-Y$ is that of $1-x$ times a
+$\mathrm{Beta}(N-v,v-u)$ variable. Thus conditional expectation takes a
+polynomial of degree $m$ to one of the same degree, multiplying its
+leading coefficient in the respective directions by
+\[
+ \frac{(u)_m}{(v)_m},\qquad
+ \frac{(N-v)_m}{(N-u)_m},
+ \qquad (z)_m=z(z+1)\cdots(z+m-1).
+\]
+Here $(z)_0=1$. If $m\ne\ell$, conditioning the polynomial of lower
+degree on the other variable gives $\E[P_m(X)Q_\ell(Y)]=0$. When
+$m=\ell$, both ways of conditioning give the same positive expectation
+$\lambda_m$. Multiply the expressions to cancel the ratios of leading
+coefficients. We obtain
+\[
+ \lambda_m^2=\frac{(u)_m(N-v)_m}{(v)_m(N-u)_m}.
+\]
+For $u=v$ the systems coincide and the formula gives $\lambda_m=1$.
+In both cases $\lambda_1=r$ and for $m\ge2$,
+\[
+ \lambda_m\le\lambda_2
+ =r^2\sqrt{\frac{(1+1/u)(1+1/(N-v))}
+                  {(1+1/v)(1+1/(N-u))}}\le 2r^2.
+\]
+Also $\lambda_2\le r$, by the product formula.
+
+The degree-one coefficient of the centered left indicator at rank $t$
+and threshold $x$ is
+\[
+ \frac{1}{\mathrm B(t,N-t)\sigma_t}
+   \int_0^x (s-t/N)s^{t-1}(1-s)^{N-t-1}\,ds=-a_t(x).
+\]
+This follows by differentiating $s^t(1-s)^{N-t}$. Its absolute value
+is maximal at $x=t/N$, giving \eqref{def}, and is at most $1/2$ by
+Cauchy--Schwarz. Subtract the constant and linear terms of both
+indicators. The squared norms left over are at most $1/4-a^2$ and
+$1/4-b^2$, since the variance of each indicator is at most $1/4$.
+The diagonal expansion and Cauchy--Schwarz bound their covariance by
+$\lambda_2$ times the product of these norms in absolute value.
+Passage from polynomial sums to the indicators follows by $L^2$
+convergence.
+\end{proof}
+
+\section{Maximization and the uniform lower bound}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $A_t=A_{N-t}$, both pairs have the same maximum product $M$ of
+the first coefficients. Put $L=\min\{R,2R^2\}$. By
+Lemma~\ref{spectral} and the identity
+\[
+ (\tfrac14-ab)^2-(\tfrac14-a^2)(\tfrac14-b^2)=(a-b)^2/4,
+\]
+each covariance is bounded above by
+\[
+ R ab+L(\tfrac14-ab)\le RM+L(\tfrac14-M),
+\]
+using $L\le R$ and $ab\le M$. In the pair with $r=R$, choose the two
+marginal means as thresholds. Then $ab=M$, so the covariance is at
+least $RM-L(\tfrac14-M)$. Lemma~\ref{reduction} gives the first
+inequality of \eqref{expansion}, and $D(i,j)\le R/4$ follows.
+
+For a uniform lower bound we need $M$ bounded away from $1/8$.
+Apply the factorial inequalities of Robbins \cite{R} to \eqref{def},
+keeping the square root factor. This gives
+\[
+ A_t\ge\frac{\sqrt{1+1/N}}{\sqrt{2\pi}}
+       \exp\left(-\frac{1}{12t}-\frac{1}{12(N-t)}\right)
+       \ge\frac{\exp(-1/12)}{\sqrt{2\pi}}.
+\]
+Indeed, $1/t+1/(N-t)\le 1+1/(N-1)$ and
+$\log(1+1/N)\ge 1/(N+1)\ge 1/(6(N-1))$ for $N\ge2$.
+Thus $M\ge \exp(-1/6)/(2\pi)\ge 35/264$ by
+$\exp(-1/6)\ge5/6$ and $\pi<22/7$. Now $L\le R$ gives the lower bound
+$D(i,j)\ge R(2M-1/4)\ge R/66$, while $L\le2R^2$ gives the final
+error bound in \eqref{expansion}.
+\end{proof}
+
+\section{Consequences for varying ranks}
+\begin{corollary}
+Let $i,j$ vary with $n$. Consider the following three conditions.
+\begin{enumerate}
+\item $D_C(i,j)\to0$ for every fixed copula $C$.
+\item $D(i,j)\to0$.
+\item $d/e\to0$.
+\end{enumerate}
+They are equivalent. When they hold and $d\to\infty$, we have $D(i,j)\sim R/(2\pi)$.
+If instead $d$ is fixed at $k$, then
+\[
+ \frac{D(i,j)}R\longrightarrow
+ \frac{k^{k+1/2}\exp(-k)}{k!\sqrt{2\pi}}.
+\]
+\end{corollary}
+\begin{proof}
+The maximum for each sample size uses the same two fixed copulas.
+This proves the equivalence of the first two conditions even when the
+larger of the two errors alternates. The last equivalence follows from
+\eqref{rates} and $d/(2e)\le R^2\le d/e$. Under these conditions
+$e\to\infty$ and $D(i,j)/R=A_dA_e+O(R)$. Stirling's formula gives
+$A_t\to 1/\sqrt{2\pi}$ whenever both $t$ and $N-t$ diverge.
+For $t=k$ fixed, the binomial mass in \eqref{def} tends to
+$k^k\exp(-k)/k!$ and the prefactor tends to $\sqrt k$.
+\end{proof}
+
+In particular, consider $N-k$ and $N-j$ with $j,k\to\infty$, $k=o(n)$
+and $j=o(k)$. The worst error is asymptotic to $\sqrt{j/k}/(2\pi)$.
+For example $j=\lfloor k^{3/4}\rfloor$ gives decay of order $k^{-1/8}$.
+The same error bounds hold under separate positive affine rescalings.
+For either $h=j$ or $k$, the standardized uniform order statistic
+\[
+ \frac{n}{\sqrt h}\left(U_{N-h:n}-\frac{N-h}{N}\right)
+\]
+has a standard normal limit. Indeed, at the threshold
+$1-h/N+x\sqrt h/n$ the exceedance count is binomial with mean
+$nh/N-x\sqrt h$ and variance asymptotic to $h$. The order event requires
+at most $h-1$ exceedances, so the binomial central limit theorem applies.
+Together these facts yield the independent normal limits in this range.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+H.~M. Barakat, The asymptotic distribution theory of bivariate order
+statistics, \emph{Ann. Inst. Statist. Math.} \textbf{53} (2001), 487--497.
+\bibitem{FR}
+M. Falk and R.-D. Reiss, Independence of order statistics,
+\emph{Ann. Probab.} \textbf{16} (1988), 854--862.
+\bibitem{FW}
+M. Falk and F. Wisheckel, Asymptotic independence of bivariate order
+statistics, \emph{Statist. Probab. Lett.} \textbf{125} (2017), 91--98,
+\href{https://arxiv.org/abs/1701.09108v1}{arXiv:1701.09108v1}.
+\bibitem{H}
+J.~S. Huang, X. Dou, S. Kuriki and G.~D. Lin, Dependence structure of
+bivariate order statistics with applications to Bayramoglu's distributions,
+\emph{J. Multivariate Anal.} \textbf{114} (2013), 201--208.
+\bibitem{PX}
+N. Papadatos and T. Xifara, A simple method for obtaining the maximal
+correlation coefficient and related characterizations,
+\href{https://arxiv.org/abs/1204.1632v3}{arXiv:1204.1632v3} (2013).
+\bibitem{R}
+H. Robbins, A remark on Stirling's formula, \emph{Amer. Math. Monthly}
+\textbf{62} (1955), 26--29.
+\bibitem{SM}
+G.~J. Sz\'ekely and T.~F. M\'ori, An extremal property of rectangular
+distributions, \emph{Statist. Probab. Lett.} \textbf{3} (1985), 107--109.
+\end{thebibliography}
+\end{document}

@@ -672,3 +672,10 @@ Each [novelty assessment](PRIOR-WORK.md) applies only to the claim described in 
 | Note | Evidence | Novelty |
 |---|---|---|
 | [Refining grids at maximal common smoothness](results/spline-corner/README.md#refined-grids) | Written | [Screened](PRIOR-WORK.md#spline-corner-refined-grids) |
+
+## [Steady singularity of the consistent splitting equations](results/consistent-splitting/README.md)
+
+| Note | Evidence | Novelty |
+|---|---|---|
+| [Boundary-load prescription](results/consistent-splitting/README.md#prescribe) | Written | [Believed novel](PRIOR-WORK.md#consistent-splitting-prescribe) |
+| [Nested dense spaces with singular steady systems](results/consistent-splitting/README.md#nested) | Written | [Believed novel](PRIOR-WORK.md#consistent-splitting-nested) |

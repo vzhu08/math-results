@@ -1,0 +1,330 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cc}{\operatorname{curl}\operatorname{curl}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Steady uniqueness in consistent splitting]{Steady uniqueness in consistent splitting\\
+is independent of the Stokes inf-sup condition}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI Codex agents located the question,
+developed the examples and proofs, checked the calculations in a separate review
+and prepared the manuscript.}
+\date{January 1, 2027}
+\begin{abstract}
+For the pressure Poisson discretization of Guermond and Shen we give
+a polynomial velocity mode that produces a singular steady system with
+or without the Stokes inf-sup condition. A single forcing pulse excites
+a growing mode on longer rectangles. On the unit square we show that
+arbitrarily small changes to a polynomial velocity space in the energy
+norm can prescribe the pressure load on all nonconstant boundary
+traces. Spaces with identical velocity stiffness, divergence and pressure
+stiffness matrices can therefore give a positive or singular
+reduced system or one with a negative direction. We also construct
+nested pairs dense in the velocity $H^2$ and pressure $H^1$ norms,
+uniformly Stokes-stable and singular at every level.
+\end{abstract}
+\maketitle
+
+\section{The steady question}
+Guermond and Shen \cite[\S4.2]{GS} asked whether consistent splitting
+needs the usual Stokes inf-sup condition. Their evidence included two
+Legendre approximations and a comparison of the associated steady
+systems. We study precisely their equation (4.10). Within the conforming
+class specified there, the Stokes condition is dispensable for some
+pairs and insufficient for others. The examples below leave the
+behavior of the particular Legendre families in \cite[\S5.2]{GS} open.
+
+On a rectangle $\Omega$, write $\av{f}=|\Omega|^{-1}\int_\Omega f$
+and use the associated normalized inner products $(\cdot,\cdot)$.
+Let $X\subset H^2(\Omega)^2\cap H^1_0(\Omega)^2$ and
+$Q\subset H^1(\Omega)\cap L^2_0(\Omega)$ be nonzero finite-dimensional
+spaces, with the pressure mean fixed to zero. Put
+\[
+\begin{array}{ll}
+ A(u,v)=(\nabla u,\nabla v), & B(v,q)=(v,\nabla q)=-(\nabla\cdot v,q),\\
+ G(p,q)=(\nabla p,\nabla q), & C(u,q)=(\cc u,\nabla q),
+\end{array}
+\]
+where $\cc u=\nabla(\nabla\cdot u)-\Delta u$. With viscosity $\nu>0$
+and load $g$, the system for $(u,p)\in X\times Q$ reads
+\begin{equation}\label{eq:steady}
+\begin{aligned}
+ \nu A(u,v)+B(v,p)&=(g,v) &&(v\in X),\\
+ G(p,q)+\nu C(u,q)&=(g,\nabla q) &&(q\in Q).
+\end{aligned}
+\end{equation}
+Write $\norm{v}_A^2=A(v,v)$. The Stokes constant is
+\[
+ \beta(X,Q)=\inf_{q\ne0}\sup_{v\ne0}
+ \frac{B(v,q)}{\norm{v}_A\norm{q}_{L^2}},
+\]
+with the same normalization. In finite dimensions it is positive
+exactly when $B(\cdot,q)=0$ forces $q=0$. For \eqref{eq:steady},
+define $R:X\to Q$ by $G(Ru,q)=C(u,q)$. At zero load $p=-\nu Ru$,
+so uniqueness is equivalent to invertibility of the reduced form
+\begin{equation}\label{eq:S}
+ S(u,v)=A(u,v)-B(v,Ru).
+\end{equation}
+Our first result gives an exact change of sign. Our second shows why
+even all three matrices $A,B,G$ together cannot decide invertibility.
+
+\begin{theorem}\label{th:rect}
+Take $\Omega=(-L,L)\times(-1,1)$, $L>0$, and
+\[
+ V=( (1-x^2/L^2)(1-y^4),0),\qquad X=\operatorname{span}\{V\}.
+\]
+Take $Q=\operatorname{span}\{x\}$ or $Q=\operatorname{span}\{x,y\}$.
+Only the first pair has positive Stokes constant. For both,
+\[
+ S(V,V)=\frac{128}{135}\left(\frac{1}{L^2}-\frac{3}{14}\right).
+\]
+At $L^2=14/3$, $(V,-8\nu x/3)$ solves the homogeneous system and the
+smooth load $g=(1-3y^2,0)$ admits no solution. At every other aspect
+ratio the steady solution exists uniquely for every load in $L^2(\Omega)^2$.
+\end{theorem}
+
+\begin{proof}
+Write $F(t)=1-t^2$, $H(t)=1-t^4$ and use an overbar for the mean
+on $[-1,1]$. Both factors vanish at the endpoints. From
+$\overline{t^{2k}}=1/(2k+1)$ we get
+\[
+\begin{array}{c|cccc}
+ J&\overline J&\overline{J^2}&\overline{(J')^2}&\overline{J''}\\\hline
+ F&2/3&8/15&4/3&-2\\
+ H&4/5&32/45&16/7&-4
+\end{array}
+\]
+In the variables $(x/L,y)$ we have $\cc V=(-FH'',F'H'/L)$.
+Thus $G$ is the identity in the indicated basis and
+\[
+ A(V,V)=\frac{128}{135L^2}+\frac{128}{105},\qquad
+ B(V,x)=\frac{8}{15},\qquad C(V,x)=\frac83 .
+\]
+Both pairings against $y$ vanish, so $RV=8x/3$. Substitution yields
+the formula. The stated load is orthogonal to $\nabla Q$, whereas
+$(g,V)=(2/3)(4/5-1+3/7)=16/105$.
+Hence the reduced scalar equation is inconsistent at the critical length.
+\end{proof}
+
+\paragraph{Time stepping.}
+Consider the linear first-order update with step $\tau>0$, velocity
+difference $(u^{n+1}-u^n)/\tau$, implicit viscosity and lagged $p^n$ in
+the first line of \eqref{eq:steady}, followed by its second line at
+$n+1$. This fixes the pressure test space in \cite[(4.9)]{GS} to be
+$Q$, as in (4.10), and uses the same divergence pairing.
+Start at zero, use the displayed load only at step one, then switch it off.
+Writing $u^n=z_n V$ and $m=(V,V)=256/675$, we get
+\[
+ z_1=\frac{16\tau/105}{m+\tau\nu A(V,V)},\qquad
+ z_{n+1}=\frac{m+\tau\nu\,64/45}{m+\tau\nu A(V,V)}z_n\quad(n\ge1).
+\]
+Indeed the pressure is $-\nu z_n RV$ even at step one. For $L^2>14/3$
+the factor exceeds one for every step size. This is growth over unbounded
+time on a fixed space. Each individual step has a unique solution.
+
+\section{Changing the pressure load while preserving the Stokes pairings}
+From here on let $\Omega=(0,1)^2$ and take polynomial spaces $X,Q$
+with the preceding boundary and mean conditions. Define
+\[
+ K=\{q\in Q:q|_{\partial\Omega}\text{ is constant}\}.
+\]
+Integration by parts gives $C(u,q)=0$ for $q\in K$. In fact this is
+the only restriction on the pressure load under the following changes
+of velocity space.
+
+\begin{theorem}\label{th:prescribe}
+Let $D:X\times Q\to\mathbb R$ be bilinear and vanish on $X\times K$.
+For every $\delta>0$ there is a linear injection $T$ into zero-trace
+polynomial vector fields such that for all $u,v\in X$ and $q\in Q$,
+\begin{align*}
+ \norm{Tu-u}_A&=\delta\norm{u}_A,& A(Tu,Tv)&=(1+\delta^2)A(u,v),\\
+ B(Tu,q)&=B(u,q),& C(Tu,q)&=D(u,q).
+\end{align*}
+\end{theorem}
+
+\begin{lemma}\label{lem:lift}
+For every linear functional $\ell$ on $Q$ vanishing on $K$, there are
+zero-trace polynomial vector fields $d$ of arbitrarily small energy norm
+with $C(d,\cdot)=\ell$. They may also be required to satisfy
+$(d,f)=0$ for all $f$ in any fixed finite-dimensional polynomial vector
+space $E$.
+\end{lemma}
+
+\begin{proof}
+Put $\omega=\partial_x d_2-\partial_y d_1$. Since
+$\cc d=(\partial_y\omega,-\partial_x\omega)$,
+\[
+ C(d,q)=\int_{\partial\Omega}\omega(n_y\partial_x q-n_x\partial_y q)\,ds .
+\]
+For any polynomial $h$ set $a(x)=x(1-x)h(x)$ and
+$d_N=(a(x)y(1-y)^N,0)$, $N\ge2$. Only the bottom edge contributes,
+giving $\int_0^1 a(x)\partial_x q(x,0)\,dx$. The energy tends to zero.
+Indeed the square integral of $(1-y)^N$ is $1/(2N+1)$ and that of
+$Ny(1-y)^{N-1}$ is $2N^2/((2N-1)2N(2N+1))$.
+Rotations give the other three edges. A pressure killed by all such
+functionals has zero tangential derivative on each edge, by taking
+$h$ equal to that derivative. The constants agree at the corners.
+Thus the common kernel is $K$, and finite-dimensional duality expresses
+$\ell$ as a fixed finite linear combination of these functionals.
+The same combination of lifts has the required small norm.
+
+Set $b=x(1-x)y(1-y)$. Subtract $b^2 e_N$ from the combined lift $d_N$,
+where $e_N\in E$ solves $(b^2 e_N,f)=(d_N,f)$ for $f\in E$.
+The matrix is fixed and positive definite. The right side tends to
+zero by Poincar\'e's inequality, so the correction tends to zero in
+energy as well. Its first derivatives vanish on the boundary, leaving
+$C$ unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:prescribe}]
+Choose an $A$-orthonormal basis $e_i$ of $X$. Inductively lift
+$D(e_i,\cdot)-C(e_i,\cdot)$ to $d_i$ of norm below $\delta$ using
+Lemma~\ref{lem:lift}. Impose orthogonality in $L^2$ to $\nabla Q$,
+$\Delta X$ and all $\Delta d_j$ with $j<i$. Integration by parts
+then gives energy orthogonality to $X$ and the preceding corrections.
+Increase the norm to exactly $\delta$ by adding a multiple of a
+nonzero field $b^2 f$ satisfying the same moment constraints and
+energy orthogonal to $d_i$. Such a polynomial exists because there
+are only finitely many linear constraints on an infinite-dimensional
+space. This last addition also has zero curl load. Set $Te_i=e_i+d_i$.
+The claimed identities follow by orthogonality and linearity.
+\end{proof}
+
+\begin{corollary}\label{cor:rank}
+Suppose $q_0=x-1/2\in Q$ and $A(w,v)=B(v,q_0)$ defines a nonzero
+$w\in X$. Fix $\delta>0$. For each $\rho\in\mathbb R$ there is a
+space as in Theorem~\ref{th:prescribe} for which the reduced form satisfies
+\[
+ S(Tu,Tv)=(1+\delta^2)
+ \left(A(u,v)-\rho\,\frac{A(u,w)A(w,v)}{A(w,w)}\right).
+\]
+Thus, in transported bases, identical matrices $A,B,G$ allow positive
+definiteness, a one-dimensional kernel, or a negative direction.
+\end{corollary}
+\begin{proof}
+For $q\in K$, integration in $x$ gives $G(q_0,q)=0$. Prescribe
+\[
+ D(u,q)=(1+\delta^2)\rho\,B(u,q_0)G(q_0,q)/A(w,w).
+\]
+Then $R(Tu)$ is the corresponding multiple of $q_0$.
+Use \eqref{eq:S} and split $X$ into the line through $w$ and its
+energy orthogonal complement.
+\end{proof}
+
+For $\rho>1$ the homogeneous first-order update with consistent pressure
+has an eigenvalue above one. In transported coordinates the update is
+$I-\tau\nu(M+\tau\nu A_T)^{-1}S_T$, with $M$ the new mass matrix.
+The matrix $(M+\tau\nu A_T)^{-1}S_T$ has a negative eigenvalue
+by the generalized Rayleigh quotient at $w$. More precisely, the
+largest amplification factor is at least
+\[
+ 1+\frac{\tau\nu(\rho-1)}{C_P^2+\tau\nu},
+\]
+since $\norm{Tw}_{L^2}\le C_P\norm{Tw}_A$ by Poincar\'e's inequality.
+Even for a prescribed step size the gain can be arbitrarily large.
+The mass matrix may depend on $\rho$.
+
+\paragraph{Approximation along a family.}
+The Stokes constant changes by the factor $(1+\delta^2)^{-1/2}$, and
+\[
+ \inf_{v\in X}\norm{u-Tv}_A
+ \le (1+\delta)\inf_{v\in X}\norm{u-v}_A+\delta\norm{u}_A .
+\]
+Hence any uniformly Stokes-stable polynomial family containing $q_0$
+in its pressures can be changed level by level to give singular systems
+while retaining uniform Stokes stability and energy approximation,
+by taking $\rho=1$ and $\delta\to0$. The numbers $\delta$ can be
+chosen below any prescribed positive sequence. Pressure spaces are
+unchanged. This transfer gives no control over degrees, inverse
+estimates, nestedness or approximation in $H^2$. We next preserve
+nestedness and strong approximation by moving only one direction.
+
+\begin{theorem}\label{th:nested}
+On the unit square there are nested pairs of polynomial spaces
+$(X_n,Q_n)$ with a uniform positive Stokes constant for which every
+steady system is singular. Their unions are dense in $H^2\cap H^1_0$
+for velocity and in mean-zero $H^1$ for pressure, in the respective
+strong norms.
+\end{theorem}
+
+\begin{proof}
+At level $n$ let $U$ contain the preceding velocity space and all
+zero-trace vector polynomials of degree at most $n$. Choose a nonzero
+mean-zero harmonic polynomial $q_*$ with $B(U,q_*)=0$. This imposes
+only finitely many constraints on the span of the real parts of
+$(x+iy)^k$, $k\ge1$. Let $Q_n$ contain the preceding pressures, $q_*$
+and all mean-zero polynomials of degree at most $n$. Take finite
+polynomial spans in both choices and let $K$ correspond to $Q_n$. Green's identity gives $G(q_*,K)=0$
+since $q_*$ is harmonic and the other trace is constant.
+
+First enlarge $U$ to a zero-trace polynomial space $Y$ so that
+$\beta(Y,Q_n)\ge\beta_0/2$, where $\beta_0>0$ is the continuous Stokes
+constant \cite[\S2]{CD}. Indeed zero-trace polynomials are dense in
+$H^1_0$ and one can approximate the continuous energy Riesz representatives
+of $B(\cdot,q)$ uniformly on the unit sphere of the finite-dimensional
+$Q_n$ by approximating a basis. Let $w\in Y$ represent $B(\cdot,q_*)$
+in the energy product on $Y$. Then $w\ne0$ and $w\perp_A U$.
+
+Change only $w$, fixing its energy orthogonal complement in $Y$.
+Use Lemma~\ref{lem:lift} and the norm adjustment in
+Theorem~\ref{th:prescribe} to take $d\perp_A Y$ with
+$\norm d_A=\norm w_A$, $B(d,Q_n)=0$ and
+\[
+ C(d,\cdot)=2G(q_*,\cdot)-C(w,\cdot).
+\]
+Write $Tw=w+d$ and $X_n=TY$. Since $T$ preserves $B$ and increases
+energy norms by at most $\sqrt2$, the new constant is at least
+$\beta_0/(2\sqrt2)$. Moreover $X_n$ contains $U$, and
+$A(Tw,Tv)=2B(Tv,q_*)$ for every $v\in Y$. Hence $(Tw,-2\nu q_*)$
+is a nonzero homogeneous solution.
+
+For completeness, zero-trace polynomials are dense even in the stated
+$H^2$ space. Expand $-\Delta u$ componentwise in the double sine basis
+and divide the coefficients by the Dirichlet eigenvalues. Finite sums
+converge in $H^2$ by orthogonality of the differentiated modes for each
+partial derivative of order at most two. Their limit equals $u$ by
+Dirichlet uniqueness. Approximate each sine factor in $C^2$ by Taylor
+polynomials, subtracting the linear interpolant of the endpoint errors.
+Products give the required zero-trace polynomials. Ordinary polynomial
+density in $H^1$ on the square, followed by centering, gives pressure
+density.
+\end{proof}
+
+\paragraph{Scope of the obstruction.}
+The distinction between momentum tests matters. Liu, Liu and Pego
+\cite[(6.3)--(6.4)]{LLP} test with a Laplacian in the velocity step.
+Li and Shen \cite[\S2]{LS} use a discontinuous Galerkin treatment of
+derivatives with $C^0$ elements. Creff and Guermond \cite[\S3]{CG}
+study a nonconforming approximation. The construction here concerns
+the direct conforming test in \eqref{eq:steady}. Its mechanism is that
+energy convergence permits large changes in tangential velocity
+derivatives taken in the normal direction on the boundary.
+
+\begin{thebibliography}{9}
+\bibitem{CD} M. Costabel and M. Dauge, On the inequalities of
+Babu\v{s}ka--Aziz, Friedrichs and Horgan--Payne, \href{https://arxiv.org/abs/1303.6141}{arXiv:1303.6141} (2013).
+\bibitem{CG} M. Creff and J.-L. Guermond, Consistent pressure formulation
+of the Stokes problem and approximation thereof, Comput. Methods Appl.
+Mech. Engrg. \textbf{447} (2025), 118333.
+\bibitem{GS} J.-L. Guermond and J. Shen, A new class of truly consistent
+splitting schemes for incompressible flows, J. Comput. Phys.
+\textbf{192} (2003), 262--276.
+\bibitem{LS} X. Li and J. Shen, Unconditionally stable consistent splitting
+schemes for the Navier--Stokes equations with $C^0$ finite elements,
+Math. Comp. \textbf{95} (2026), 2669--2694.
+\bibitem{LLP} J.-G. Liu, J. Liu and R. L. Pego, Stability and convergence
+of efficient Navier--Stokes solvers via a commutator estimate, Comm. Pure
+Appl. Math. \textbf{60} (2007), 1443--1487.
+\end{thebibliography}
+\end{document}

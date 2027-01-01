@@ -68,6 +68,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [A uniform expansion for the dependence of bivariate order statistics](order-gap/README.md) | Uniform dependence expansion over copulas. | [Partial Lean](order-gap/lean/README.md) | [Believed novel](../PRIOR-WORK.md#order-gap) |
 | [Arbitrarily slow confinement for mixing self-similar processes](slow-confinement/README.md) | A single Brownian path gives a causal, mixing self-similar process whose absolute confinement decays arbitrarily slowly for every Hurst exponent strictly between zero and one. | Written · [Paper](slow-confinement/confinement.pdf) | [Believed novel](../PRIOR-WORK.md#slow-confinement-for-mixing-self-similar-processes) |
 | [An invariance principle and diffusive escape for reversible Markov chains](reversible-clt/README.md) | A spectral criterion and moving-window test for stationary functional convergence, with conditional Fourier decay in the escape branch. | Written · [Paper](reversible-clt/reversible.pdf) | [Believed novel](../PRIOR-WORK.md#a-reversible-chain-spectral-dichotomy) |
 | [Moment counterexamples for quasi-infinitely divisible laws](quasi-levy-moments/README.md) | Absolutely continuous laws with divergent weighted Jordan tails | Written · [Paper](quasi-levy-moments/paper.pdf) | [Believed novel](../PRIOR-WORK.md#finite-first-moment-and-divergent-quasi-levy-tails) |
@@ -139,6 +140,9 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [The half-shift conjecture for polygamma divided differences](polygamma-shifts/README.md) | Sharp common shift for the polygamma inequality. | [Partial Lean](polygamma-shifts/lean/README.md) | [Believed novel](../PRIOR-WORK.md#polygamma-shifts) |
+| [Steady singularity of the consistent splitting equations](consistent-splitting/README.md) | Steady singularity on a conforming rectangle. | [Partial Lean](consistent-splitting/lean/README.md) | [Believed novel](../PRIOR-WORK.md#consistent-splitting) |
+| [The spectrum of an infinite Newtonian system](newton-spectrum/README.md) | Necessary eigenvalue grids with repeated knots. | [Partial Lean](newton-spectrum/lean/README.md) | [Believed novel](../PRIOR-WORK.md#newton-spectrum) |
 | [Degree dependence of the isogeometric Taylor-Hood stability constant](spline-corner/README.md) | Failure of degree-uniform stability at one interior knot. | [Partial Lean](spline-corner/lean/README.md) | [Screened](../PRIOR-WORK.md#spline-corner) |
 | [A sharp weighted Bernstein inequality on norm balls](bernstein-norm-balls/README.md) | Sharp weighted directional bound. | [Partial Lean](bernstein-norm-balls/lean/README.md) | [Believed novel](../PRIOR-WORK.md#bernstein-norm-balls) |
 | [The sharp Bernstein constant for self-reciprocal cubics](bernstein-cubic/README.md) | Sharp constant with attainment. | [Lean](bernstein-cubic/lean/README.md) | [Believed novel](../PRIOR-WORK.md#bernstein-cubic) |
@@ -209,6 +213,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [Sharp last-iterate bounds for ADMM with two strongly convex blocks](admm-two-blocks/README.md) | Sharp dual objective and primal feasibility bounds. | [Partial Lean](admm-two-blocks/lean/README.md) | [Believed novel](../PRIOR-WORK.md#admm-two-blocks) |
 | [Diagonal tests for finite second order asymptotic functions](asymptotic-mixed/README.md) | Base-point independence of finite mixed limits. | [Partial Lean](asymptotic-mixed/lean/README.md) | [Believed novel](../PRIOR-WORK.md#asymptotic-mixed) |
 | [Sharp open-loop Frank-Wolfe rates for Huber loss on a nuclear norm ball](fw-huber/README.md) | Sharp conditional rates for Huber observations. | [Partial Lean](fw-huber/lean/README.md) | [Believed novel](../PRIOR-WORK.md#fw-huber) |
 | [Gradient correction in generalized NAG-C](nag-threshold/README.md) | Endpoint rates and the obstruction below half correction. | [Partial Lean](nag-threshold/lean/README.md) | [Believed novel](../PRIOR-WORK.md#nag-threshold) |
@@ -247,6 +252,7 @@ Each [novelty assessment](../PRIOR-WORK.md) applies only to the claim described 
 
 | Note | Contribution | Evidence | Novelty |
 |---|---|---|---|
+| [A nonlocally connected continuum with finite interpolation by monotone maps](monotone-interpolation/README.md) | Finite interpolation in a nonlocally connected continuum. | [Partial Lean](monotone-interpolation/lean/README.md) | [Believed novel](../PRIOR-WORK.md#monotone-interpolation) |
 | [Positive Kohn spectrum rigidity for CR lens spaces](kohn-spectrum/README.md) | Determines the order and slope up to inversion for standard three-dimensional CR lens spaces at every order. | [Lean congruence model](kohn-spectrum/lean/README.md) · [Paper](kohn-spectrum/kohn.pdf) | [Believed novel](../PRIOR-WORK.md#all-orders-kohn-rigidity-for-cr-lens-spaces) |
 | [Signed Dirac spectrum rigidity for round spin lens spaces](spin-lens-rigidity/README.md) | The signed Dirac spectrum determines the corresponding spin isometry for all orders in dimension three. | [Lean formula theorem](spin-lens-rigidity/lean/README.md) · [Paper](spin-lens-rigidity/lens.pdf) | [Believed novel](../PRIOR-WORK.md#signed-dirac-rigidity-for-round-spin-lens-spaces) |
 | [Abelian-twisted geodesic lengths near curvature −1](abelian-twisted-lengths/README.md) | Nonisometric three-manifolds have equal primitive oriented geodesic length multisets in each corresponding integral homology class. | Written · [Paper](abelian-twisted-lengths/twisted.pdf) | [Believed novel](../PRIOR-WORK.md#abelian-twisted-geodesic-lengths) |
