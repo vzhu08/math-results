@@ -1,0 +1,383 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wt}[2]{w_{#1,#2}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Odd nodes in averaged Gauss quadrature]{When do odd nodes separate the Gauss nodes\\
+in two-measure Jacobi quadrature?}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents
+developed the arguments, checked them in separate reviews
+and drafted the manuscript.}
+\date{December 31, 2026}
+\begin{abstract}
+A conjecture of Djuki\'c, Mutavd\v zi\'c Djuki\'c, Reichel and
+Spalevi\'c concerns the odd nodes of a new averaged Gauss rule
+with a Chebyshev auxiliary measure of the second kind.
+For the Jacobi weight $(1-x)^s(1+x)^t$, $s,t>-1$, we prove that
+these nodes separate the Gauss nodes at every order precisely when
+$\max(s,t)\le 5/2$. Outside this range a positive proportion of the
+inequalities fail, and we count the failures up to bounded error.
+An example of order two disproves the unrestricted conjecture even
+when every node is internal. Deleting the central coordinate of
+the quadrature matrix reduces the question to a comparison of
+two sets of classical zeros.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}
+
+Let $x_1<\dots<x_n$ be the Gauss nodes for the measure
+\[
+ \wt{s}{t}(x)\,\dd x=(1-x)^s(1+x)^t\,\dd x,
+ \qquad -1<x<1,\qquad s,t>-1.
+\]
+Write $y_1<\dots<y_{2n+1}$ for the nodes of the new averaged
+Gauss (NAG) rule of Pej\v cev, Reichel, Spalevi\'c and Spalevi\'c
+\cite{P}, with auxiliary measure $\sqrt{1-x^2}\,\dd x$.
+In the paragraph following Table~2 of \cite[p.~14]{S}, the authors
+conjecture for Jacobi-type measures that
+\begin{equation}\label{eq:odd}
+ y_{2j-1}<x_j<y_{2j+1}\qquad (1\le j\le n).
+\end{equation}
+The choice of auxiliary measure is part of the conjecture.
+The Jacobi family above is the one in \cite[eq.~(11)]{S}.
+In particular, a counterexample within this family answers the
+question for the wider class as well.
+
+Count the upper and lower failures separately by
+\[
+ F_n^+=\#\{j:x_j\ge y_{2j+1}\},\qquad
+ F_n^-=\#\{j:x_j\le y_{2j-1}\}.
+\]
+Define, for $a,b>-1$,
+\[
+ H(a,b)=
+ \begin{cases}
+ 0,& a\le 5/2,\\[2pt]
+ \dfrac{a-5/2}{a+b-1},&a>5/2.
+ \end{cases}
+\]
+In the second case $a+b-1>a-5/2>0$.
+
+\begin{theorem}\label{th:main}
+For each fixed $s,t>-1$ we have
+\begin{equation}\label{eq:count}
+ F_n^+=nH(t,s)+O_{s,t}(1),\qquad
+ F_n^-=nH(s,t)+O_{s,t}(1).
+\end{equation}
+If $t\le5/2$, then $F_n^+=0$ for every $n\ge1$.
+If $s\le5/2$, then $F_n^-=0$ for every $n\ge1$.
+Consequently \eqref{eq:odd} holds at every order exactly when
+$s,t\le5/2$. Otherwise it fails at every sufficiently large order.
+\end{theorem}
+
+The two failure sets are disjoint. For example, at $(s,t)=(0,16)$
+the proportion of indices that fail \eqref{eq:odd} tends to $9/10$.
+At order $n=2$ one can already see a strict reversal of the upper
+inequality at the first Gauss node. This example separates the
+question of node order from that of internality studied in \cite{E}.
+The latter asks whether the nodes stay in the interval of integration.
+
+\section{A five-node counterexample}
+
+Let $p_k$ be the monic orthogonal polynomials for $\wt{s}{t}$.
+Use $p_0=1$, $p_1=x-\alpha_0$ and
+\[
+ p_{k+1}=(x-\alpha_k)p_k-\beta_kp_{k-1}\qquad (k\ge1).
+\]
+Let $U_k$ be the \emph{monic} second-kind Chebyshev polynomials,
+so $U_0=1$, $U_1=x$ and $U_{k+1}=xU_k-U_{k-1}/4$.
+In the two-measure construction \cite[eqs.~(2.3)--(2.5)]{E},
+the node polynomial is
+\begin{equation}\label{eq:T}
+ T_{2n+1}=p_{n+1}U_n-\beta_{n+1}p_n U_{n-1}.
+\end{equation}
+The coefficient $\beta_{n+1}$ comes from the integration measure.
+
+\begin{proposition}\label{prop:five}
+For $(s,t)=(0,16)$ and $n=2$, all seven nodes of the two rules
+lie in $(-1,1)$ and $y_3<3/5<x_1$.
+\end{proposition}
+\begin{proof}
+The substitution $z=(1+x)/2$ gives the normalized moments
+\[
+ M_k=\sum_{i=0}^k\binom{k}{i}2^i(-1)^{k-i}\frac{17}{17+i}.
+\]
+Orthogonalizing the monomials gives
+\[
+ \begin{aligned}
+ p_1&=x-8/9,& p_2&=x^2-\tfrac85 x+\tfrac{59}{95},\\
+ p_3&=x^3-\tfrac{24}{11}x^2+\tfrac{117}{77}x-\tfrac{128}{385},
+ &\beta_3&=\frac{\|p_3\|^2}{\|p_2\|^2}=\frac{1083}{19481}.
+ \end{aligned}
+\]
+By \eqref{eq:T}, $T_5=(x^2-1/4)p_3-\beta_3 xp_2$.
+Direct evaluation gives the following signs.
+\[
+\begin{array}{c|rrrrrrr}
+ x&-1&-1/2&1/2&3/5&7/10&9/10&1\\ \hline
+ p_2&&&&+&-&&+\\
+ T_5&-&+&-&+&&-&+
+\end{array}
+\]
+Reading each row from left to right and skipping the blank positions
+gives as many disjoint open intervals with a sign change as the degree.
+The third root of $T_5$ lies between $1/2$ and $3/5$, and the first
+root of $p_2$ lies between $3/5$ and $7/10$.
+\end{proof}
+
+\section{Deleting the central coordinate}
+
+Write
+\[
+ u_j=-\cos\frac{j\pi}{n+1}\qquad (1\le j\le n)
+\]
+for the increasing zeros of $U_n$, and set $u_0=-\infty$,
+$u_{n+1}=+\infty$. The following test also applies to an arbitrary
+positive integration measure with the indicated recurrence and
+positive $\beta_1,\ldots,\beta_{n+1}$.
+
+\begin{lemma}\label{lem:rank}
+For each $1\le j\le n$,
+\[
+ \begin{aligned}
+ x_j<y_{2j+1}&\iff x_j<u_{j+1},\\
+ y_{2j-1}<x_j&\iff u_{j-1}<x_j .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+The symmetric tridiagonal matrix with characteristic polynomial
+\eqref{eq:T} has main diagonal
+$\alpha_0,\ldots,\alpha_n,0,\ldots,0$ with $n$ appended zeros.
+Its subdiagonal begins with
+$\sqrt{\beta_1},\ldots,\sqrt{\beta_{n+1}}$ and ends with $n-1$
+copies of $1/2$. Expansion across the link $\sqrt{\beta_{n+1}}$
+gives \eqref{eq:T}. Each eigenvector is determined by its first
+entry, so all eigenvalues are simple.
+
+Delete row and column $n+1$. The two remaining blocks have spectra
+$\{x_j\}$ and $\{u_i\}$. Let $z_1\le\dots\le z_{2n}$ be their
+merged list, retaining multiplicities. Cauchy interlacing gives
+\[
+ y_k\le z_k\le y_{k+1}.
+\]
+If $x_j$ is distinct from every $u_i$, then
+\[
+ T_{2n+1}(x_j)=-\beta_n p_{n-1}(x_j)U_n(x_j)\ne0
+\]
+by the three-term recurrence. Thus $y_k<x_j<y_{k+1}$ at
+$k=j+\#\{i:u_i<x_j\}$.
+The upper inequality in \eqref{eq:odd} requires $k\le 2j$,
+and the lower one requires $k\ge 2j-1$. These are precisely
+the indicated comparisons.
+
+If $x_j=u_i$, the two equal entries are $z_{j+i-1}$ and $z_{j+i}$,
+so $x_j=y_{j+i}$. The upper inequality is equivalent to $i\le j$
+and the lower one to $i\ge j$. This also gives both comparisons
+in the case of a tie.
+\end{proof}
+
+\section{Two compressions}
+
+Write $X_j^{(k)}(a,b)$ for the $j$-th increasing zero of the
+degree $k$ Jacobi polynomial with parameters $(a,b)$. Thus
+$x_j=X_j^{(n)}(s,t)$ and $u_j=X_j^{(n)}(1/2,1/2)$.
+
+\begin{lemma}\label{lem:compare}
+For $n\ge2$ and $1\le j<n$,
+\begin{equation}\label{eq:compress}
+ x_j\le X_j^{(n-1)}(s+2,t),\qquad
+ X_j^{(n-1)}(1/2,5/2)\le u_{j+1}.
+\end{equation}
+If $t\le5/2$, then $x_j<u_{j+1}$ for all $j<n$.
+\end{lemma}
+\begin{proof}
+On the real polynomials of degree below $n$, consider the quotient
+\[
+ R_{a,b}(q)=
+ \frac{\int_{-1}^{1} xq(x)^2\wt{a}{b}(x)\,\dd x}
+      {\int_{-1}^{1} q(x)^2\wt{a}{b}(x)\,\dd x}.
+\]
+This is the Rayleigh quotient of multiplication by $x$ compressed
+to that space. In the orthonormal polynomial basis its matrix
+is the Jacobi matrix, with eigenvalues $X_j^{(n)}(a,b)$.
+
+Restrict $R_{s,t}$ to polynomials of the form $(1-x)q(x)$,
+where $\deg q<n-1$. This replaces the quotient by $R_{s+2,t}(q)$.
+Restricting $R_{1/2,1/2}$ to $(1+x)q(x)$ gives $R_{1/2,5/2}(q)$.
+Both restrictions have codimension one, so eigenvalue interlacing
+gives \eqref{eq:compress}.
+
+For $t\le 5/2$ the ratio of the restricted weights
+\[
+ L(x)=\frac{\wt{1/2}{5/2}(x)}{\wt{s+2}{t}(x)}
+ =(1-x)^{-s-3/2}(1+x)^{5/2-t}
+\]
+is strictly increasing, including when $t=5/2$.
+For a fixed nonzero $q$ let $X,X'$ be independent with common
+probability density proportional to $q^2\wt{s+2}{t}$. Then
+\[
+ R_{1/2,5/2}(q)-R_{s+2,t}(q)
+ =\frac{\mathbb E[(X-X')(L(X)-L(X'))]}{2\mathbb E L(X)}>0.
+\]
+Both weights are integrable. The difference has a positive minimum
+on the unit sphere in any fixed coefficient norm. Applying the
+min-max principle over the same polynomial subspaces gives
+$X_j^{(n-1)}(s+2,t)<X_j^{(n-1)}(1/2,5/2)$.
+Now use \eqref{eq:compress}.
+\end{proof}
+
+This last inequality between $x_j$ and $u_{j+1}$ also follows from
+the classical parameter-shift results of Driver, Jordaan and Mbuyi
+\cite{D}. In fact, their simultaneous shift $(-2,+2)$ starting at
+$(s+2,1/2)$ gives
+\[
+ X_j^{(n)}(s,5/2)<X_{j+1}^{(n)}(s+2,1/2).
+\]
+Monotonicity in each exponent completes the comparison.
+We included the compression argument because its first bound in
+\eqref{eq:compress} also controls the far end of the spectrum
+when $t>5/2$.
+
+Lemmas~\ref{lem:rank} and~\ref{lem:compare} give $F_n^+=0$
+if $t\le5/2$. The case $n=1$ follows from the infinite endpoints.
+Reflecting $x\mapsto -x$ exchanges $s,t$ and reverses the indices
+of both the Jacobi and Chebyshev zeros. Thus $F_n^-=0$ if $s\le5/2$.
+
+\section{Counting the failures}
+
+We record the part of the classical angular zero expansion needed
+here. For fixed $a>0$, $b>-1$, write $\theta_{k,m}^{(a,b)}$ for
+the $m$-th zero in increasing angle, $0<\theta<\pi$, of
+$P_k^{(a,b)}(\cos\theta)$. For any fixed $0<c<1$ we have
+\begin{equation}\label{eq:angle}
+ \frac{\rho}{\pi}\theta_{k,m}^{(a,b)}
+ = m+\frac{a}{2}-\frac14+O_{a,b,c}(1/m+1/k),
+ \qquad \rho=k+\frac{a+b+1}{2},\qquad 1\le m\le ck .
+\end{equation}
+Indeed, let $b_{a,m}$ denote the $m$-th positive zero of $J_a$.
+McMahon's expansion \cite[eq.~(10.21.19)]{N} gives
+$b_{a,m}=(m+a/2-1/4)\pi+O_a(1/m)$.
+Consequently $\varphi=b_{a,m}/\rho$ stays a fixed distance below
+$\pi$ in this range for large $k$. The uniform Jacobi expansion
+\cite[eq.~(18.16.8)]{N} gives
+$\theta_{k,m}^{(a,b)}=\varphi+O_{a,b,c}(\rho^{-2})$.
+Its correction involves $(1-\varphi\cot\varphi)/\varphi$ and
+$\tan(\varphi/2)$, both bounded here even as $\varphi\to0$.
+The restrictions $a>-1/2$ and $b\ge-1-a$ there hold in each
+application below. This proves \eqref{eq:angle}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+It remains to count the upper failures when $t>5/2$. The lower count
+will follow by reflection. Set
+\[
+ A=\frac{s+t-1}{2},\qquad N=n+1+A,\qquad
+ h=H(t,s),\qquad d=\frac{1+h}{2}.
+\]
+We have $A>0$ and $0<h<d<1$. By Lemma~\ref{lem:rank} an upper
+failure occurs for $j<n$ just when
+\begin{equation}\label{eq:threshold}
+ \theta_j:=\arccos(-x_j)\ \ge\ \frac{(j+1)\pi}{n+1}.
+\end{equation}
+There is no failure at $j=n$.
+
+\smallskip\noindent
+\emph{Indices $j\le dn$.}
+Reflection gives $\theta_j=\theta_{n,j}^{(t,s)}$. By
+\eqref{eq:angle},
+\begin{align}
+ \frac{N\theta_j}{\pi}-\frac{N(j+1)}{n+1}
+ &=\frac{t}{2}-\frac54-A\frac{j+1}{n+1}+O_{s,t}(1/j+1/n)
+ \notag\\
+ &= A\left(h-\frac{j+1}{n+1}\right)+O_{s,t}(1/j+1/n).
+ \label{eq:bulk}
+\end{align}
+For $j\le hn/2$ the main term is at least $Ah/3$ for all large $n$.
+Thus \eqref{eq:threshold} holds throughout that range apart from
+at most a bounded number of initial indices. For $hn/2\le j\le dn$
+the error in \eqref{eq:bulk} is $O_{s,t}(1/n)$. After multiplication
+by $(n+1)/A$ the expression is $hn-j+O_{s,t}(1)$. Its sign is
+therefore the sign of $hn-j$ except within a bounded number of
+indices of $hn$. This gives $hn+O_{s,t}(1)$ upper failures so far.
+
+\smallskip\noindent
+\emph{Indices $dn<j<n$.}
+Here $s$ can lie in $(-1,-1/2]$, so we use the
+compressed polynomial instead of applying \eqref{eq:angle} directly
+at the opposite end. Put $m=n-j$ and $r_j=X_j^{(n-1)}(s+2,t)$.
+By \eqref{eq:compress}, $x_j\le r_j$. Now
+$\arccos r_j=\theta_{n-1,m}^{(s+2,t)}$. The exponent $s+2$ exceeds
+one, and the frequency is unchanged since
+\[
+ (n-1)+\frac{s+2+t+1}{2}=N.
+\]
+As $m<(1-d)n$, we can use \eqref{eq:angle} with a fixed
+$c\in(1-d,1)$ for all large $n$. It gives
+\begin{align*}
+ \frac{N\arccos r_j}{\pi}-\frac{Nm}{n+1}
+ &=\frac{s}{2}+\frac34-A\frac{m}{n+1}+O_{s,t}(1/m+1/n)\\
+ &=A\left(1-h-\frac{m}{n+1}\right)+O_{s,t}(1/m+1/n).
+\end{align*}
+The main term exceeds $A(d-h)>0$. Except for bounded $m$, it follows
+that
+\[
+ x_j\le r_j<\cos\frac{m\pi}{n+1}=u_{j+1}.
+\]
+Hence this range contributes only $O_{s,t}(1)$ further failures.
+This proves \eqref{eq:count}. The assertions about all orders follow
+from the vanishing results of Section~4 and the positivity
+of $H(a,b)$ for $a>5/2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{E}
+D.~Lj.~Djuki\'c, R.~M.~Mutavd\v zi\'c Djuki\'c, A.~V.~Pej\v cev,
+L.~Reichel, M.~M.~Spalevi\'c and S.~M.~Spalevi\'c,
+\emph{Internality of two-measure-based generalized Gauss quadrature
+rules for modified Chebyshev measures},
+Electron. Trans. Numer. Anal. \textbf{61} (2024), 157--172.
+\href{https://doi.org/10.1553/etna_vol61s157}{doi:10.1553/etna\_vol61s157}.
+
+\bibitem{S}
+D.~L.~Djuki\'c, R.~M.~Mutavd\v zi\'c Djuki\'c,
+L.~Reichel and M.~M.~Spalevi\'c,
+\emph{Generalized averaged Gauss quadrature rules: A survey},
+Mathematics \textbf{13} (2025), article 3145.
+\href{https://doi.org/10.3390/math13193145}{doi:10.3390/math13193145}.
+
+\bibitem{D}
+K.~A.~Driver, K.~Jordaan and N.~Mbuyi,
+\emph{Interlacing of the zeros of Jacobi polynomials with different
+parameters}, Numer. Algorithms \textbf{49} (2008), 143--152.
+\href{https://doi.org/10.1007/s11075-008-9162-2}{doi:10.1007/s11075-008-9162-2}.
+
+\bibitem{N}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/10.21.E19}{(10.21.19)},
+\href{https://dlmf.nist.gov/18.15.E5}{(18.15.5)} and
+\href{https://dlmf.nist.gov/18.16.E8}{(18.16.8)}.
+Accessed December 31, 2026.
+
+\bibitem{P}
+A.~V.~Pej\v cev, L.~Reichel, M.~M.~Spalevi\'c and S.~M.~Spalevi\'c,
+\emph{A new class of quadrature rules for estimating the error
+in Gauss quadrature}, Appl. Numer. Math. \textbf{204} (2024), 206--221.
+\href{https://doi.org/10.1016/j.apnum.2024.06.011}{doi:10.1016/j.apnum.2024.06.011}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,171 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\G}{G_d}
+\newcommand{\B}{B_{n,d}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The half-shift conjecture]{The half-shift conjecture for\\
+polygamma divided differences}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents found
+the argument, reviewed the proof independently and drafted the paper.}
+\date{December 31, 2026}
+
+\begin{abstract}
+Liang, Zheng and Wan conjectured a lower bound for a product of a
+shifted gamma ratio and a polygamma divided difference, with a reversal
+when the gap exceeds one. We prove that the lower bound holds strictly
+for every gap. For each gap $d$ the least nonnegative shift that
+gives the weak lower bound for all orders and arguments is
+$\max\{0,(1-d)/2\}$.
+\end{abstract}
+\maketitle
+
+\section{The half shift}
+
+Write $\psi=(\log\Gamma)'$, $P_0=-\psi$ and
+$P_n=(-1)^{n-1}\psi^{(n)}$ for integers $n\ge1$.
+For $y>0$ and $d>0$, define
+\[
+ \G(y)=\left(\frac{\Gamma(y+d)}{\Gamma(y)}\right)^{1/d},
+ \qquad
+ \B(y)=\frac{P_{n-1}(y)-P_{n-1}(y+d)}{d(n-1)!}.
+\]
+At $d=0$ put $G_0(y)=e^{\psi(y)}$ and $B_{n,0}(y)=P_n(y)/(n-1)!$.
+Given $s,t\in\mathbb R$ and $x>-\min(s,t)$, let
+$d=|t-s|$ and $y=x+\min(s,t)$. In the notation of
+Liang, Zheng and Wan \cite[(4.3)--(4.4)]{LZW},
+\[
+ \frac{\Psi(x+a;1/n,s,t)\,\phi_n(x)}{(n-1)!}
+       = \G(y+a)^n\B(y) \qquad (a\ge0).
+\]
+In Section~5 of \cite{LZW} the authors ask whether this product
+at $a=1/2$ exceeds one for $d<1$ and is less than one for $d>1$.
+
+\begin{theorem}\label{half}
+For all $d\ge0$, $y>0$ and integers $n\ge1$,
+\[
+ \G(y+1/2)^n\B(y)>1.
+\]
+\end{theorem}
+
+\begin{proof}
+For $d>0$ let $\av f=d^{-1}\int_y^{y+d}f(u)\dd u$.
+For $d=0$ let $\av f=f(y)$. Since $P_{n-1}'=-P_n$,
+\[
+ \B(y)=\av\left(\frac{P_n}{(n-1)!}\right),
+ \qquad
+ \log\G(y+1/2)=\av\big(\psi(\,\cdot+1/2)\big).
+\]
+Apply the scalar inequality of Batir \cite[Theorem~2.1]{Batir},
+as quoted in \cite[(4.2)]{LZW}, and then Jensen's inequality.
+This gives
+\[
+ \B(y)>\av\big(e^{-n\psi(\,\cdot+1/2)}\big)
+ \ge \exp\big(-n\av(\psi(\,\cdot+1/2))\big)=\G(y+1/2)^{-n}.
+\]
+\end{proof}
+
+For an explicit counterexample to the proposed reversal, take
+$x=n=1$, $s=0$, $t=2$. The gamma and digamma recurrences give
+$G_2(3/2)^2=15/4$ and $B_{1,2}(1)=3/4$. The product has square
+$135/64$. In fact, for $d>1$ even the unshifted product exceeds
+one by \cite[Corollary~4]{LZW}, and $\G$ is strictly increasing.
+
+\section{The least common shift}
+
+\begin{theorem}\label{best}
+Fix $d\ge0$. A number $a\ge0$ satisfies
+\begin{equation}\label{weak}
+ \G(y+a)^n\B(y)\ge1
+ \quad\text{for every } y>0 \text{ and every integer } n\ge1
+\end{equation}
+if and only if $a\ge\max\{0,(1-d)/2\}$. For these admissible shifts,
+equality occurs only when $d=1$ and $a=0$, in which case it holds
+for all $y,n$.
+\end{theorem}
+
+For $0<d<1$ the two separate comparisons behind this result are
+known. Elezovi\'c, Giordano and Pe\v{c}ari\'c \cite[Theorems 1
+and 2]{EGP} bound $\G(y)-y$ from below by its limit $(d-1)/2$.
+Tian and Yang \cite{TY} show that $\B(y)^{-1/n}-y$ increases
+strictly to zero with $n$. We give a direct argument for the steps
+we need, including the coincident case $d=0$.
+
+\begin{proof}
+The logarithmic derivative of $\G$ is $B_{1,d}>0$.
+For $d>1$ the unshifted inequality cited above suffices.
+For $d=1$ the recurrences give $G_1(y)=y$ and $B_{n,1}(y)=y^{-n}$.
+
+Suppose $0\le d<1$ and write $c=(1-d)/2$. The integral formula
+for $P_n$ gives, by averaging nonnegative integrands,
+\[
+ \B(y)=\frac1{(n-1)!}\int_0^\infty t^{n-1}e^{-yt}K_d(t)\dd t,
+ \qquad
+ K_d(t)=\frac{1-e^{-dt}}{d(1-e^{-t})},
+ \quad K_0(t)=\frac{t}{1-e^{-t}},
+\]
+where the quotient defining $K_d$ is used for $d>0$.
+For $t>0$, strict concavity of $1-e^{-dt}$ in $d$ and $e^t>1+t$
+give $1<K_d(t)\le K_0(t)<1+t$. Integration yields
+\begin{equation}\label{roots}
+ y^{-n}<\B(y)<(1+n/y)y^{-n},
+ \qquad \lim_{n\to\infty}\B(y)^{-1/n}=y.
+\end{equation}
+On the other hand
+\[
+ e^{-ct} K_d(t)=\frac{\sinh(dt/2)}{d\sinh(t/2)}<1,
+\]
+where the numerator divided by $d$ means $t/2$ at $d=0$.
+This follows from strict increase of $\sinh u/u$ for $u>0$.
+Hence $(\log(\G(y+c)/y))'=B_{1,d}(y+c)-1/y<0$.
+For fixed $a$, averaging the expansion
+$\psi(y+a+u)=\log y+(a+u-1/2)/y+O(y^{-2})$ over $0\le u\le d$
+and exponentiating gives
+\begin{equation}\label{limit}
+ \G(y+a)=y+a-c+O(y^{-1})\quad(y\to\infty).
+\end{equation}
+Thus $\log(\G(y+c)/y)$ decreases to zero, giving $\G(y+c)>y$.
+Together with \eqref{roots} and monotonicity this proves strict
+inequality for $a\ge c$.
+
+Conversely, \eqref{weak} implies $\G(y+a)\ge\B(y)^{-1/n}$.
+Let $n\to\infty$ with $y$ fixed to obtain $\G(y+a)\ge y$.
+Now \eqref{limit} forces $a\ge c$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Batir}
+N.~Batir, \emph{On some properties of digamma and polygamma functions},
+\href{https://doi.org/10.1016/j.jmaa.2006.05.065}{J. Math. Anal.
+Appl. \textbf{328} (2007), 452--465}.
+
+\bibitem{EGP}
+N.~Elezovi\'c, C.~Giordano and J.~Pe\v{c}ari\'c,
+\emph{The best bounds in Gautschi's inequality},
+\href{https://doi.org/10.7153/mia-03-26}{Math. Inequal. Appl.
+\textbf{3} (2000), 239--252}.
+
+\bibitem{LZW}
+L.-C.~Liang, L.-F.~Zheng and A.~Wan,
+\emph{A class of completely monotonic functions involving the polygamma
+functions}, \href{https://doi.org/10.1186/s13660-021-02744-2}{J.
+Inequal. Appl. \textbf{2022} (2022), article 12}.
+
+\bibitem{TY}
+J.-F.~Tian and Z.-H.~Yang,
+\emph{New properties of the divided difference of psi and polygamma
+functions}, \href{https://doi.org/10.1007/s13398-021-01084-6}{Rev. R.
+Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. RACSAM \textbf{115}
+(2021), article 147}.
+\end{thebibliography}
+\end{document}

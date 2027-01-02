@@ -1,0 +1,275 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dom}{\operatorname{dom}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Second order asymptotic functions]{Diagonal tests for base point independence of second order asymptotic functions}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI GPT-6.3 Astra identified
+the question, developed the arguments and drafted the paper. Separate AI
+sessions reviewed the proofs and the scope of the scalar criterion.}
+\date{December 31, 2026}
+\begin{abstract}
+We characterize base point independence in the finite-limit case of
+Iusem and Lara's second order asymptotic function. If the restriction
+to every admissible ray is eventually measurable, it suffices to test
+equal directions. The mixed limit is then determined by the quadratic
+growth profile along individual rays. For arbitrary functions we give an
+exact additional condition on one bounded interval of scales and an
+equivalent condition using measurable majorants. Discontinuous additive
+functions separate the two settings.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Let $f:\R^n\to\R\cup\{+\infty\}$ be proper with effective domain $D$.
+Write $C=D^\infty$ for the asymptotic cone, consisting of all limits of
+$x_k/t_k$ with $x_k\in D$ and $t_k\to+\infty$. Given $x\in D$ and
+$u,v\in C$, put
+\begin{equation}\label{mixed}
+ M_h(x;u,v)=
+ \frac{f(x+h(u+v))-f(x+hu)-f(x+hv)+f(x)}{h^2}
+ \qquad(h>0).
+\end{equation}
+Iusem and Lara \cite[Definition 3.2 and Remark 3.3(a)]{IL} ask which
+functions have a limit in their equation (18) independent of $x$.
+They treat Lipschitz and quadratic examples and derive structural
+identities for the limit \cite[Propositions 3.4 and 3.6, Example 3.5]{IL}.
+
+We consider the class $\Phi_{\rm fin}$ in which, for every triple
+$x,u,v$, all four entries of \eqref{mixed} are eventually finite and
+$M_h(x;u,v)$ has a finite limit as real $h\to+\infty$ independent of $x$.
+Thresholds can depend on the triple. This leaves aside extended limits
+and conventions for differences of infinite values.
+
+The domain condition throughout the paper is
+\begin{equation}\label{domain}
+ C+C\subseteq C,\qquad x+hu\in D\ \text{for all sufficiently large }h
+ \quad(x\in D,\ u\in C).
+\end{equation}
+It is equivalent to eventual finiteness of the four entries for every
+triple. Indeed $0\in C$, and taking $v=0$ gives the ray condition.
+Dividing $x+h(u+v)\in D$ by $h$ and passing to the limit gives $u+v\in C$.
+The converse follows by using the three rays separately.
+
+Put $D_h(x,u)=M_h(x;u,u)$. Our diagonal test is
+\begin{equation}\label{diag}
+ \lim_{h\to+\infty}D_h(x,u)=2Q(u)\in\R
+ \quad\text{for all }x\in D,\ u\in C,
+\end{equation}
+where the same $Q$ works at all base points. Rescaling the step shows
+that $Q$ is positively homogeneous of degree two, with $Q(0)=0$.
+
+\begin{theorem}\label{main}
+Assume \eqref{domain}. Suppose that for each $x\in D$ and $u\in C$ the
+function $h\mapsto |f(x+hu)|$ on some tail is bounded above by a
+finite Lebesgue measurable function. Then the following are equivalent.
+\begin{enumerate}
+\item $f\in\Phi_{\rm fin}$.
+\item The diagonal test \eqref{diag} holds.
+\item There exists $Q:C\to\R$ such that for every $x\in D$ and $u\in C$,
+\begin{equation}\label{radial}
+ \lim_{h\to+\infty}\frac{f(x+hu)}{h^2}=Q(u).
+\end{equation}
+\end{enumerate}
+The profiles in \eqref{diag} and \eqref{radial} coincide and
+\begin{equation}\label{profile}
+ \lim_{h\to+\infty}M_h(x;u,v)=Q(u+v)-Q(u)-Q(v).
+\end{equation}
+\end{theorem}
+
+No growth rate is imposed on the majorants. In particular, the
+hypothesis holds for eventually measurable ray restrictions, including
+those of Borel functions. It concerns each individual ray, since a
+Lebesgue measurable function in an ambient space can have a
+nonmeasurable restriction to a line.
+
+\section{From a bounded interval to a real limit}
+
+For a fixed triple suppress $x,u,v$ in $M_h$ and set
+\[
+ W_h=D_h(x,u+v)-D_h(x,u)-D_h(x,v).
+\]
+At every sufficiently large $h$, cancellation gives
+\begin{equation}\label{double}
+ 4M_{2h}=2M_h+W_h .
+\end{equation}
+In particular, if all the mixed limits already exist and are finite,
+\eqref{diag} alone is necessary and sufficient for base point independence.
+Indeed taking limits in \eqref{double} gives \eqref{profile}.
+The difficulty is to deduce existence at all real scales.
+
+\begin{lemma}\label{annulus}
+Let real functions $m,w$ satisfy $4m(2h)=2m(h)+w(h)$ on a tail and
+$w(h)\to 2L$ for a real $L$. Then $m(h)\to L$ if and only if there are
+$T>0$ in this tail and $B\ge1$ such that
+\begin{equation}\label{seed}
+ |w(h)-2L|\le1\quad(h\ge T),\qquad
+ |m(h)-L|\le B\quad(T\le h\le 2T).
+\end{equation}
+If $R\ge T$ and $|w(h)-2L|\le\varepsilon$ for $h\ge R$, then
+\begin{equation}\label{err}
+ |m(h)-L|\le\frac{\varepsilon}{2}+\frac{2RB}{h}
+ \qquad(h\ge R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Necessity follows by taking $B=1$ and $T$ large. For sufficiency
+put $e(h)=|m(h)-L|$. The centered recursion gives
+\[
+ 4e(2h)\le 2e(h)+|w(h)-2L|.
+\]
+By \eqref{seed} the bound $e(h)\le B$ persists under doubling for
+$h\ge T$. Every real $h\ge T$ reaches $[T,2T]$ after finitely many
+halvings. Thus the bound holds on the whole tail.
+
+For $\varepsilon>0$ choose $R$ as in the statement. The estimate
+$h e(h)\le h\varepsilon/2+2RB$ holds on $[R,2R]$. It propagates
+under doubling because
+\[
+ 2h e(2h)\le h e(h)+h\varepsilon/2\le 2h\varepsilon/2+2RB.
+\]
+The same halving argument proves \eqref{err}, which gives
+$e(h)\le\varepsilon$ once $h\ge\max\{R,4RB/\varepsilon\}$.
+\end{proof}
+
+\begin{theorem}\label{exact}
+Under \eqref{domain}, $f\in\Phi_{\rm fin}$ if and only if
+\eqref{diag} holds and each triple satisfies \eqref{seed} on a tail
+of finite data with
+\[
+ m(h)=M_h,\qquad w(h)=W_h,\qquad L=Q(u+v)-Q(u)-Q(v).
+\]
+Equivalently, one may replace \eqref{seed} by the existence, for each
+triple, of a finite measurable majorant of $|M_h|$ on a tail.
+In either case \eqref{profile} holds.
+\end{theorem}
+
+The interval criterion follows at once from \eqref{double} and
+Lemma~\ref{annulus}. To prove the majorant criterion we use the
+availability of the diagonal limits at different base points.
+
+\section{A consequence of changing the base point}
+
+\begin{lemma}\label{shift}
+Suppose \eqref{domain} and \eqref{diag} hold. For every trace
+$g(t)=f(x+tu)$ and every fixed $s\in\R$,
+\begin{equation}\label{increment}
+ g(t+s)-g(t)=o(t^2)\qquad(t\to+\infty).
+\end{equation}
+The numerator of \eqref{mixed} has the same property.
+\end{lemma}
+
+\begin{proof}
+Choose a constant $a$ large enough that $x+au$ and $x+(a-s)u$ lie
+in $D$. Apply \eqref{diag} at these points with steps $t-a$ and
+$t-a+s$, respectively. On dividing the numerators by $t^2$ we obtain
+\begin{align*}
+ [g(2t-a)-2g(t)+g(a)]/t^2 &\longrightarrow 2Q(u),\\
+ [g(2t-a+s)-2g(t)+g(a-s)]/t^2 &\longrightarrow 2Q(u).
+\end{align*}
+Subtract and use $z=2t-a$, for which $z^2/t^2\to4$. This proves
+\eqref{increment}. The conclusion for the numerator follows by linearity.
+\end{proof}
+
+\begin{lemma}\label{measure}
+Let $H$ be real valued on a tail. Assume
+$H(t+s)-H(t)=o(t^2)$ for every fixed $s\in[0,1]$. If $|H|\le G$
+on a tail for some finite Lebesgue measurable $G$, then $H$ is bounded
+on each sufficiently late unit interval. The bounds can depend on
+the interval.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that $|H|$ is unbounded on $[a_j,a_j+1]$ with
+$a_j\to+\infty$. We take all $a_j$ positive and in the given tail.
+By finiteness and measurability choose $K_j$ so that
+\[
+ \big|\{t\in[a_j,a_j+2]:G(t)>K_j\}\big|<1/2
+\]
+in Lebesgue measure. Take $z_j\in[a_j,a_j+1]$ with
+$|H(z_j)|>K_j+2(a_j+2)^2$. For each fixed $s\in[0,1]$, eventually
+$|H(z_j+s)-H(z_j)|\le z_j^2$. Hence $G(z_j+s)>K_j$ eventually.
+The measurable indicators of these last inequalities converge pointwise
+to one on $[0,1]$, although their integrals are all less than $1/2$.
+This contradicts dominated convergence. Only the majorant enters
+the measurable sets.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{exact}]
+If $M_h$ has a finite limit then it is eventually bounded.
+Conversely, a measurable majorant of $|M_h|$ gives one for the absolute
+numerator by multiplication by $h^2$. By Lemmas~\ref{shift} and
+\ref{measure}, the numerator is bounded on each sufficiently late
+unit interval. A finite cover gives a bound on $[T,2T]$ for any
+sufficiently large fixed $T$. Choose such a $T$ with $|W_h-2L|\le1$
+on $h\ge T$ using \eqref{diag}. This gives \eqref{seed} with some
+$B\ge1$ and completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Membership in $\Phi_{\rm fin}$ implies \eqref{diag} by specializing
+to $u=v$. Given \eqref{diag}, fix $x,u$ and write $g(h)=f(x+hu)$.
+Lemmas~\ref{shift} and \ref{measure} give a bound on $g$ on every
+sufficiently late compact interval. Put $V(h)=(g(h)-g(0))/h^2$. Then
+\[
+ 4V(2h)=2V(h)+D_h(x,u).
+\]
+Apply Lemma~\ref{annulus} with $L=Q(u)$ and use $g(0)/h^2\to0$
+to deduce \eqref{radial}. Finally substitution of \eqref{radial}
+into \eqref{mixed} proves \eqref{profile} and membership in $\Phi_{\rm fin}$.
+\end{proof}
+
+\section{Examples and limitations}
+
+\subsection{A nonlinear profile}
+On $\R$ take $f(t)=(\max\{t,0\})^2$. The profile in \eqref{radial}
+is $Q(u)=(\max\{u,0\})^2$. At $(1,1)$ and $(1,-1)$ the mixed
+limits are respectively $2$ and $-1$, so the expression in
+\eqref{profile} need not be bilinear.
+
+\subsection{A failure of the diagonal test}
+Choose a discontinuous additive map $A:\R\to\R$. For example,
+extend $\{1,\sqrt2\}$ to a basis over $\mathbb Q$, set
+$A(\sqrt2)=1$ and set $A$ equal to zero on the other basis vectors.
+Extend by rational linearity. A continuous additive function vanishing
+at one vanishes on the rationals and hence everywhere. Also $A$ is
+unbounded in absolute value on every interval of positive length:
+a bound there would give a bound near zero by taking differences,
+and integer dilations would give continuity at zero.
+
+Let $f(t)=A(\max\{t,0\})$. For $u>0$ the numerator of $D_h(x,u)$
+eventually equals $f(x)-A(x)$, and for $u<0$ it eventually equals
+$f(x)$. For $u=0$ it vanishes. Thus \eqref{diag} holds with $Q=0$.
+But
+\[
+ M_h(0;1,-1)=-A(h)/h^2
+\]
+is unbounded on every $[T,2T]$ with $T>0$. Equal directions alone
+cannot detect this failure of convergence.
+
+\subsection{Irregular traces with well-behaved mixed differences}
+For $f=A$ every mixed difference is identically zero. Yet the trace
+$g(t)=A(t)$ has no finite measurable majorant of its absolute value
+on a tail. Indeed $g(t+s)-g(t)=A(s)$, so such a majorant would
+contradict Lemma~\ref{measure}. This separates the mixed condition in
+Theorem~\ref{exact} from the ray hypothesis of Theorem~\ref{main}.
+
+\begin{thebibliography}{1}
+\bibitem{IL} A.~N. Iusem and F.~Lara,
+\href{https://doi.org/10.68381/jca25016}{Second order asymptotic functions
+and applications to quadratic programming},
+\emph{J. Convex Anal.} \textbf{25} (2018), no.~1, 271--291.
+\end{thebibliography}
+\end{document}

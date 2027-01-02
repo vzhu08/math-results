@@ -1,6 +1,108 @@
 {
-  "revision": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+  "revision": "79892b411cb93c0c549dc6a99dcff78a2116d29b",
   "entries": [
+    {
+      "id": "3819350308d1",
+      "date": "2026-12-31",
+      "subdir": "results/occupancy/finite-disk",
+      "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+      "title": "A zero-free polydisc for finite vacancy polynomials",
+      "theorems": [
+        "Vacancy.zero_free"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/occupancy/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/3819350308d1",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "5b6a67662bc5",
+      "date": "2026-12-31",
+      "subdir": "results/monochromatic-poisson/labelled",
+      "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+      "title": "A labelled Poisson upper bound for monochromatic hyperedges",
+      "theorems": [
+        "Colour.labelled"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/monochromatic-poisson/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/5b6a67662bc5",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "686d1bfa0c88",
+      "date": "2026-12-31",
+      "subdir": "results/rare-patterns/truncation",
+      "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+      "title": "A Poisson criterion for marked counts with bounded hit mean",
+      "theorems": [
+        "SparseHits.truncation_real"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/rare-patterns/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/686d1bfa0c88",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "93da5470e9ee",
+      "date": "2026-12-31",
+      "subdir": "results/heat-boundary-impulses/lean",
+      "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+      "title": "Atomicity of minimum-time boundary controls for the heat equation",
+      "theorems": [
+        "HeatBoundary.every_minimizer_atomic"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/heat-boundary-impulses/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/93da5470e9ee",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "b086e793f8d6",
+      "date": "2026-12-31",
+      "subdir": "results/nonnegative-control-impulses/lean",
+      "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+      "title": "Sharp common-support bounds for minimum-time controls",
+      "theorems": [
+        "NonnegativeControl.impulse_bounds"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/nonnegative-control-impulses/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/b086e793f8d6",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
+    {
+      "id": "caa13e8ff46f",
+      "date": "2026-12-31",
+      "subdir": "results/eulerian-orientations/packing",
+      "commit": "7d1e84bd435bada8bcdaa666d69cb521718ac901",
+      "title": "A uniform weighted cycle-packing bound for Eulerian orientations",
+      "theorems": [
+        "PortField.uniform_packing"
+      ],
+      "type": "replay",
+      "by": "Is It Solved",
+      "targets": [
+        "results/eulerian-orientations/README.md"
+      ],
+      "source": "https://isitsolved.com/lean/receipts/caa13e8ff46f",
+      "description": "External Lean build requested by the project. The receipt covers only the named declaration at this revision."
+    },
     {
       "id": "iis-journal-ac432fa3f5f6",
       "type": "journal-review",

@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The spectrum in a Newton basis]{Classical spectra for orthogonal polynomials\\
+with a bidiagonal operator in a Newton basis}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents identified
+the question, developed the proof, checked its scope and drafted the manuscript.}
+\date{January 1, 2027}
+\begin{abstract}
+We prove the infinite case of the spectral conjecture of Vinet and Zhedanov
+for orthogonal polynomials with a bidiagonal eigenoperator in a Newton basis.
+The eigenvalues form an Askey--Wilson, quadratic or Bannai--Ito grid,
+even when the interpolation knots repeat. On the spectral grid, multiplication
+by the variable gives a tridiagonal map preserving each polynomial degree
+bound. We show that preservation through degree eight forces the sum of the
+two neighbours to be affine in the central point. The proof uses a fifth
+power identity for minors of a two-point moment sequence.
+\end{abstract}
+\maketitle
+
+\section{The spectral question}
+Let $a_0,a_1,\ldots$ be complex numbers and put
+$\phi_0=1$, $\phi_{k+1}(z)=(z-a_k)\phi_k(z)$. Consider the linear operator
+\[
+ L\phi_k=\lambda_k\phi_k+\tau_k\phi_{k-1}\qquad(k\ge0),
+ \qquad \phi_{-1}=0.
+\]
+Assume that the $\lambda_k$ are pairwise distinct and $\tau_k\ne0$ for
+$k\ge1$. We may take $a_0=\lambda_0=\tau_0=0$ as in \cite[pp.~2--3]{vz}.
+For each $n$ triangularity gives a unique monic eigenpolynomial $P_n$
+of degree $n$ with eigenvalue $\lambda_n$.
+
+Vinet and Zhedanov determined the orthogonality conditions for classical
+choices of $\lambda_n$ and asked whether other spectra were possible
+\cite[end of Section~3.4, p.~12]{vz}. Here orthogonality means that a
+linear functional $\sigma$ on $\mathbb C[z]$ satisfies
+$\sigma(P_mP_n)=0$ for $m\ne n$ and $\sigma(P_n^2)\ne0$ for every $n$.
+
+\begin{theorem}\label{main}
+If the infinite sequence $(P_n)_{n\ge0}$ is orthogonal, there are
+$u,v\in\mathbb C$ such that
+\begin{equation}\label{affine}
+ \lambda_{n+1}+\lambda_{n-1}=u\lambda_n+v\qquad(n\ge1).
+\end{equation}
+Consequently the spectrum has one of the forms
+\[
+ c_0+c_1q^n+c_2q^{-n}\quad(q\ne0,\pm1),\qquad
+ c_0+c_1n+c_2n^2,\qquad
+ c_0+(-1)^n(c_1+c_2n).
+\]
+\end{theorem}
+
+The distinction between the two sequences $(a_k)$ and $(\lambda_k)$
+matters. The former may even be constant, as for the monomial basis.
+In the dual difference equation below, the $a_k$ appear on the diagonal
+of a triangular action. Thus the distinct-eigenvalue hypothesis of the
+generalized Bochner theorem \cite[(3.2)]{gb} need not hold for this
+action. We use the neighbouring-point calculation of \cite[Sections~3--4]{gb}
+with upper bounds on degrees. The new step recovers the grid by a polynomial
+divisibility argument that tolerates all drops in degree.
+
+\section{A criterion on the spectral grid}
+Let $x_0,x_1,\ldots$ be distinct complex numbers. For each $n\ge1$ set
+\[
+ \mathcal L_n f=A_n f(x_{n+1})+B_n f(x_n)+C_n f(x_{n-1}),
+ \qquad A_n C_n\ne0 .
+\]
+\begin{lemma}\label{grid}
+Suppose that for $0\le j\le8$ there is a polynomial $Q_j$ of degree
+at most $j$ such that $\mathcal L_n(X^j)=Q_j(x_n)$ for all $n\ge1$.
+Then $x_{n+1}+x_{n-1}=u x_n+v$ for fixed $u,v$ and all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Put $T_j=Q_{j+1}-XQ_j$ for $0\le j\le7$. At a fixed $n$, abbreviate
+$x=x_n$, $y=x_{n+1}$ and $z=x_{n-1}$. The central term cancels, giving
+\[
+ T_j(x)=b y^j+c z^j,\qquad b=A_n(y-x),\qquad c=C_n(z-x).
+\]
+Both coefficients are nonzero. For $0\le i<j\le6$ define
+$H_{ij}=T_iT_{j+1}-T_{i+1}T_j$. Direct expansion gives
+\[
+ H_{ij}(x)=bc(y-z)(yz)^i(y^{j-i}-z^{j-i}),
+ \qquad \deg H_{ij}\le i+j+3.
+\]
+In particular $D=H_{01}$ satisfies $D(x)=bc(y-z)^2\ne0$.
+Dividing each minor by $D(x)$ produces $(yz)^i$ times the sum of
+all monomials of degree $j-i-1$ in $y,z$. Hence for
+\[
+ N=H_{02},\qquad W=H_{06}+4H_{15}+5H_{24}
+\]
+we have $N(x)=D(x)(y+z)$ and $W(x)=D(x)(y+z)^5$. Indeed the three
+sums in $W(x)/D(x)$ give successive coefficients $1$, $1+4$ and
+$1+4+5$ up to the middle of the binomial expansion.
+
+The infinitely many distinct values of $x$ give a polynomial identity
+\[
+ N^5=D^4 W,\qquad \deg D\le4,\qquad \deg W\le9 .
+\]
+Write $N/D=R/S$ in lowest terms. Then $DR^5=WS^5$, so $S^5$ divides
+$D$. The bound on $\deg D$ forces $S$ to be constant. Now $U=N/D$
+is a polynomial with $DU^5=W$. If $U\ne0$, then $5\deg U\le9$.
+Thus in every case $U$ is affine. Since $D(x_n)\ne0$ at every interior
+point, the conclusion follows there without exceptions.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+Write $P_n=\sum_{k=0}^n W_{nk}\phi_k$. Comparing coefficients in the
+eigenvalue equation gives
+\[
+ \tau_{k+1}W_{n,k+1}=(\lambda_n-\lambda_k)W_{nk}\qquad(0\le k<n).
+\]
+Starting from $W_{nn}=1$ we see that $w_n=W_{n0}\ne0$.
+As in \cite[(1.5)]{vz}, put
+\[
+ p_{-1}=0,\qquad p_0=1,\qquad
+ p_{k+1}(X)=\frac{X-\lambda_k}{\tau_{k+1}}p_k(X).
+\]
+The coefficient of $\phi_k$ in $F_n=P_n/w_n$ is $p_k(\lambda_n)$
+for every $k\ge0$. This includes $k>n$ because then the product defining
+$p_k$ contains the factor $X-\lambda_n$.
+
+For $n\ge1$, expand $zP_n$ in the monic eigenpolynomials. Moving $z$
+to the other factor in $\sigma(zP_nP_j)$ eliminates every $j<n-1$.
+The coefficient of $P_{n-1}$ is
+$\sigma(P_n^2)/\sigma(P_{n-1}^2)$ since $zP_{n-1}$ is monic of degree
+$n$. Rescaling therefore gives
+\[
+ zF_n=A_n F_{n+1}+B_n F_n+C_n F_{n-1},\qquad A_n C_n\ne0.
+\]
+Take $x_n=\lambda_n$ in Lemma~\ref{grid}. Using
+$z\phi_k=\phi_{k+1}+a_k\phi_k$ and comparing the coefficient of $\phi_k$
+in this recurrence yields
+\[
+ \mathcal L_n p_k=a_k p_k(x_n)+p_{k-1}(x_n).
+\]
+Since $\deg p_k=k$, the first $j+1$ polynomials $p_0,\ldots,p_j$ form
+a basis through degree $j$. Expanding $X^j$ in this basis gives exactly
+the $Q_j$ required in the lemma. This proves \eqref{affine}.
+
+For $u\ne2$ subtract the constant solution $v/(2-u)$.
+The characteristic polynomial $t^2-ut+1$ has reciprocal roots.
+Distinct roots yield the first grid, and the double root $-1$ gives
+the third. For $u=2$ the second difference is $v$, giving the quadratic
+grid. These alternatives include their degenerations subject to the
+original distinctness assumption.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{gb}
+L. Vinet and A. Zhedanov, \emph{Generalized Bochner theorem:
+characterization of the Askey--Wilson polynomials},
+\href{https://arxiv.org/abs/0712.0069}{arXiv:0712.0069} (2007).
+\bibitem{vz}
+L. Vinet and A. Zhedanov, \emph{Hypergeometric orthogonal polynomials
+with respect to Newtonian bases}, SIGMA \textbf{12} (2016), 048, 14 pp.,
+\href{https://doi.org/10.3842/SIGMA.2016.048}{doi:10.3842/SIGMA.2016.048}.
+\end{thebibliography}
+\end{document}

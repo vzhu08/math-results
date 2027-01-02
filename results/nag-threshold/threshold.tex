@@ -1,0 +1,479 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\D}{\Delta}
+\newcommand{\grad}{\nabla f}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[The half-step threshold in generalized NAG-C]{The gradient correction threshold in generalized NAG-C}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI GPT-6.3 Astra identified
+the question, developed the arguments and drafted the manuscript. Separate AI sessions checked the
+mathematical arguments and their scope.}
+\date{December 31, 2026}
+\begin{abstract}
+For the generalized accelerated gradient method of Shi, Du, Jordan and Su, we determine which
+positive gradient corrections preserve each of their two rates. At correction $1/2$ the objective
+still decays at rate $O(k^{-2})$, while the sharp uniform rate of the best squared gradient is
+$\Theta(k^{-5/2})$. A weighted cross term gives the upper bound. For the reverse bound we
+interpolate a band of oscillations on each dyadic time interval. Below $1/2$, a smooth convex
+example in three dimensions keeps both quantities away from zero for the entire run, even at an
+arbitrarily small positive step size.
+\end{abstract}
+\maketitle
+
+\section{The question and the two thresholds}
+
+Let $f$ be convex and differentiable on a finite-dimensional Euclidean space, with $L$-Lipschitz
+gradient, $L>0$, and a minimizer $x_*$. Fix $\alpha\ge3$, $\beta>0$ and $s>0$. Starting with
+$y_0=x_0$, consider
+\begin{equation}\label{alg}
+ y_{k+1}=x_k-\beta s\grad(x_k),\qquad
+ x_{k+1}=x_k-s\grad(x_k)+m_k(y_{k+1}-y_k),\qquad
+ m_k=\frac{k}{k+\alpha}.
+\end{equation}
+Write $R=\norm{x_0-x_*}$ and set
+\[
+ D_N=f(x_N)-f(x_*),\qquad
+ Q_N=\min_{0\le i\le N}\norm{\grad(x_i)}^2 .
+\]
+For $\beta>1/2$, Shi, Du, Jordan and Su \cite[Theorem~7]{SDJS} prove $D_N=O(R^2/(s(N+1)^2))$ and
+$Q_N=O(R^2/(s^2(N+1)^3))$ when $sL$ is sufficiently small. Both constants and the admissible step
+range depend only on $\alpha,\beta$. They ask directly after the theorem whether the restriction on
+$\beta$ is necessary.
+
+\begin{theorem}\label{main}
+For each $\alpha\ge3$, the following hold for \eqref{alg}.
+\begin{enumerate}
+\item At $\beta=1/2$ and $0<sL\le1$, for every $N\ge0$,
+\[
+ D_N\le\frac{(\alpha-1)^2 R^2}{s(N+1)^2},\qquad
+ Q_N\le\frac{6(\alpha-1)^2 R^2}{s^2(N+1)^{5/2}}.
+\]
+\item At $\beta=1/2$, fix any $s,L>0$. For all large $N$ there
+are examples with $R>0$, in dimension $O(N)$, for which
+\[
+ Q_N\ge c_{\alpha,sL}\frac{R^2}{s^2(N+1)^{5/2}},\qquad c_{\alpha,sL}>0 .
+\]
+\item If $0<\beta<1/2$, for any $s,L>0$ there is one example in
+$\R^3$ on which $\inf_N D_N>0$ and $\inf_N Q_N>0$.
+\end{enumerate}
+\end{theorem}
+
+Thus the objective bound includes the endpoint and the cubic squared-gradient bound requires the
+strict inequality. In part~(2) the function and dimension may depend on $N$. Fixing just one
+admissible positive $sL$ suffices to rule out every larger uniform exponent. Part~(3) concerns an
+infinite run from the required start.
+
+There is a related half-step threshold for stationary momentum methods. Pasechnyuk-Vilensky and
+Tak\'a\v{c} \cite[Proposition~4.10, Theorems~6.2 and~6.5]{PT} study constant parameters, including
+rotating orbits from rest and frequency mixtures. In their gradient-correction coordinates the two
+gradient coefficients in our iteration are $s(1+\beta m_k)$ and $s\beta m_k$. Their difference is
+$s$, but both the momentum $m_k$ and the corresponding extrapolation $\beta m_k$ vary with time. In
+particular a rotating solution for the limiting coefficients gives no initial condition for
+\eqref{alg}. We arrange entry after a long descent and control the changing coefficients thereafter.
+At the endpoint we instead prescribe a path whose amplitude increases from zero and recover its
+gradients from the actual time-dependent recurrence.
+
+\section{Normalization and interpolation}
+
+Replace $f$ by $sf$ and $L$ by $sL$. We use $s=1$ until the end, so a bound for a gap or squared
+gradient must be divided by $s$ or $s^2$, respectively. Put $g_k=\grad(x_k)$, $F_k=f(x_k)-f(x_*)$
+and $\D x_k=x_k-x_{k-1}$, with the same convention for other sequences. Eliminating $y$ gives
+\begin{equation}\label{step}
+ \D x_{k+1}=-g_k+m_k(\D x_k-\beta\D g_k).
+\end{equation}
+At $k=0$ drop the term multiplied by $m_0=0$.
+
+We use the smooth convex interpolation criterion \cite[Theorem~4 with $\mu=0$]{THG}. For data
+$(X_i,G_i,H_i)$ define
+\begin{equation}\label{slack}
+ S_{ij}=H_j-H_i-\ip{G_i}{X_j-X_i}
+                      -\frac{\norm{G_j-G_i}^2}{2L}.
+\end{equation}
+The necessary and sufficient condition for finite data is $S_{ij}\ge0$ for every ordered pair. For
+necessity apply the smooth descent inequality to $f-\ip{G_i}{\cdot}$ at $X_j$, using its minimum at
+$X_i$.
+
+For sufficiency let $V_i=X_i-G_i/L$. At $V_i$ place an affine function of slope $G_i$ and height
+$H_i-\norm{G_i}^2/(2L)$. In the maximum $H$ of these functions, branch $j$ is active at $V_j$
+because its excess over branch $i$ there is $S_{ij}$. Then
+\begin{equation}\label{env}
+ f(X)=\min_V\left\{H(V)+\frac L2\norm{X-V}^2\right\}
+\end{equation}
+interpolates the values and gradients. Indeed the minimizing argument $P(X)$ is unique and
+$L(X-P(X))\in\partial H(P(X))$, giving $P(X_i)=V_i$. Subgradient monotonicity shows that $I-P$ is
+$1$-Lipschitz. The supporting plane at $P(X)$ gives a lower tangent to $f$ of slope $L(X-P(X))$, and
+using the same minimizing argument at a nearby point gives the matching upper estimate with
+quadratic remainder. This proves convexity and the gradient formula. The same argument works for a
+finite maximum of convex quadratics whenever the specified slopes are active subgradients.
+
+\section{The endpoint upper bounds}
+
+Take $\beta=1/2$ and $L\le1$. Put $\lambda=\alpha-1$, $t_k=k+\alpha-1/2$, and
+\begin{align*}
+ z_k&=\lambda(x_k-x_*)+k(\D x_k+g_{k-1}/2),\\
+ E_k&=\tfrac12\norm{z_k}^2+
+             k t_k\big(F_{k-1}-\tfrac14\norm{g_{k-1}}^2\big).
+\end{align*}
+We again omit zero multiples at $k=0$. Equation~\eqref{step} gives $z_{k+1}=z_k-t_k g_k$. By
+\eqref{slack} at the minimizer and at successive points,
+\begin{align*}
+ \tfrac12\norm{g_k}^2&\le F_k,\qquad
+ F_k+\tfrac12\norm{g_k}^2\le\ip{g_k}{x_k-x_*},\\
+ F_k-F_{k-1}+\tfrac12\norm{\D g_k}^2&\le\ip{g_k}{\D x_k}.
+\end{align*}
+Expanding $\norm{z_{k+1}}^2$ and substituting these inequalities, use
+$2\ip{g_k}{g_{k-1}}=\norm{g_k}^2+\norm{g_{k-1}}^2-\norm{\D g_k}^2$. With $t=t_k$ this yields
+\begin{equation}\label{loss}
+ 4(E_k-E_{k+1})\ge
+ 4\big[t(k+\lambda)-(t+1)(k+1)\big]F_k
+ +(k+1)\norm{g_k}^2+kt\norm{\D g_k}^2 .
+\end{equation}
+The bracket equals $(\alpha-3)k+(\alpha-2)(\alpha-1/2)-1>0$. In particular, with $C=E_0=\lambda^2
+R^2/2$,
+\begin{equation}\label{control}
+ \norm{z_k}^2+k^2 F_{k-1}\le2E_k\le2C .
+\end{equation}
+This proves the objective assertion at $k=N+1$.
+
+To estimate the gradient, fix $n=N+1$, $r=\sqrt n$ and set
+\[
+ \mathcal V_k=4n E_k+2rk\ip{g_{k-1}}{z_k}.
+\]
+This quantity is nonnegative by \eqref{control}, since the absolute cross term is at most
+$k^2\norm{g_{k-1}}^2+n\norm{z_k}^2$. The change of the cross term, plus $2r(k+1)t_k\norm{g_k}^2$,
+equals
+\begin{align*}
+ 2r\ip{g_k}{z_k}+2rk\ip{\D g_k}{z_k}
+ &\le n\big(\norm{g_k}^2+k^2\norm{\D g_k}^2\big)+2\norm{z_k}^2\\
+ &\le4n(E_k-E_{k+1})+4C .
+\end{align*}
+Since $t_k\ge k+1$, summing and using $\mathcal V_0=4nC$ gives
+\[
+ 2r Q_N\,\frac{n^3}{3}\le
+ 2r Q_N\sum_{j=1}^n j^2 \le 8nC .
+\]
+This is the asserted squared-gradient bound. The argument uses no division by $R$.
+
+\section{A matching family at half correction}
+
+Continue with $\beta=1/2$, now with any fixed $L>0$. We first produce a block on which gradients
+have the required size over the second half of the block. Constants implicit in $\lesssim$ are
+independent of the indices and $K$, and may depend on $\alpha,L$. Write $\asymp$ for two such
+bounds.
+
+\begin{lemma}\label{block}
+There are $B,b>0$ such that for every sufficiently large integer $K$ one can choose a convex
+function with $L$-Lipschitz gradient, minimized at zero, and an initial point of norm $BK$, in
+dimension at most $2K+3$, with
+\[
+ \norm{g_i}\ge b K^{-1/4}\qquad(K\le i\le 2K).
+\]
+The gradients before time $K$ are also nonzero.
+\end{lemma}
+
+\begin{proof}[Deduction of Theorem~\ref{main}(2)]
+Take a large fixed dyadic $K_0$ and all dyadic $K$ from $K_0$ through $M$, the first power of two at
+least $N$. Sum the block functions on orthogonal coordinates. The smoothness bound stays $L$ and
+\eqref{alg} acts separately in each block. The first block covers the finite prefix before $K_0$.
+Thus $Q_N\gtrsim M^{-1/2}$, whereas $R^2=B^2\sum K^2\lesssim M^2$. The total dimension is $O(M)$ and
+$M<2N$ for large $N$.
+\end{proof}
+
+\subsection{An oscillating path and its gradients}
+
+Put $\nu=K^{-1/4}$. To specify inner products we use the real Hilbert space of square-integrable
+complex functions on $[1,2]$ with $\ip{u}{v}=\operatorname{Re}\int_1^2\overline u v\,dr$. For
+$\theta=\nu r$, $1\le r\le2$, set
+\[
+ U_j=e^{\ii j\theta},\qquad a_j=(j/K-1/4)_+^2,\qquad
+ X_j=a_j U_j/\nu\quad (0\le j\le2K+1).
+\]
+Recover $G_j$ through $2K$ by solving \eqref{step} for the gradient,
+\begin{equation}\label{recover}
+ (1+m_j/2)G_j=m_j\D X_j-\D X_{j+1}+(m_j/2)G_{j-1}.
+\end{equation}
+Unused past data may be set to zero. In particular $G_j=0$ when $j+1\le K/4$. All $X_j,G_j$ lie in
+the finite real span of the $2K+2$ prescribed positions.
+
+Define
+\[
+ A=\frac{2-2\cos\theta}{1+(1-e^{-\ii\theta})/2},\qquad
+ W_j=A U_j/\nu,\qquad B_j=a_j W_j .
+\]
+The denominator comes from the previous gradient in \eqref{recover}. We claim
+\begin{equation}\label{res}
+ \norm{G_j-B_j}\lesssim K^{-1},\qquad
+ \norm{\D(G_j-B_j)}\lesssim\nu/K .
+\end{equation}
+In fact the estimates hold pointwise. For $D_j=a_j-a_{j-1}$ and $e_j=G_j-B_j$ the residual equation
+is
+\begin{align}
+ (1+m_j/2)e_j-(m_j/2)e_{j-1}
+ &=\frac{D_jU_{j-1}-D_{j+1}U_{j+1}}{\nu}
+       -\tfrac12 D_jW_{j-1} \notag\\
+ &\quad +(m_j-1)(\D X_j-\tfrac12\D B_j). \label{residual}
+\end{align}
+This follows from $(3W_j-W_{j-1})/2=(2U_j-U_{j-1}-U_{j+1})/\nu$.
+
+Here $D_j=O(K^{-1})$ and both $\D D_j$ and $\D^2 D_j$ are $O(K^{-2})$ since the squared positive
+part has Lipschitz derivative. Split the first numerator in \eqref{residual} as
+$D_j(U_{j-1}-U_{j+1})+(D_j-D_{j+1})U_{j+1}$. Using $\D U_j=O(\nu)$ and $\D^2U_j=O(\nu^2)$ gives
+order $K^{-1}$ for the quotient and order $\nu/K+1/(\nu K^2)$ for its difference. Also
+$|A|\asymp\nu^2$, $\D X_j=O(1)$ and $\D^2 X_j=O(\nu)$. Wherever the last term or its difference can
+be nonzero, $j\ge K/4-1$, so $1-m_j=O(K^{-1})$ and $\D m_j=O(K^{-2})$. After division by $1+m_j/2$
+the right side is $O(K^{-1})$ with differences $O(\nu/K)$. The previous error has multiplier
+$m_j/(2+m_j)\le1/3$. Iterating gives the first bound in \eqref{res}, and differencing the recursion
+gives the second since the multiplier changes by $O(K^{-2})$ on the active range. Consequently
+$\norm{G_j}\gtrsim\nu$ for $K\le j\le2K$.
+
+\subsection{Bounding the interpolation errors}
+
+Assign $H_0=0$ and
+\begin{equation}\label{values}
+ H_j-H_{j-1}=\ip{G_j}{\D X_j}-\frac{\norm{\D G_j}^2}{2L}.
+\end{equation}
+This imposes exact equality in the backward consecutive inequality. We prove that for \emph{all}
+ordered pairs of these vector data,
+\begin{equation}\label{deficit}
+ S_{ij}\ge -C_{\alpha,L}\left(\frac{j-i}{K}\right)^2 .
+\end{equation}
+Such a quadratic error can be removed by adding a single scalar coordinate. The proof uses
+cancellation for nearby times and the frequency interval for separated times.
+
+For $h=j-i\ne0$, put $d=\min(\nu|h|,1)$, $y=|h|/K$ and
+\[
+ P_h=\ip{W_i}{(U_i-U_j)/\nu}
+ =\frac{1}{\nu^2}\int_1^2
+ \big[\operatorname{Re} A(1-\cos(h\theta))
+                  -\operatorname{Im} A\sin(h\theta)\big]\,dr .
+\]
+With $q=1-\cos\theta$ one has $A=2q(1+q/2-\ii\sin\theta/2)/(1+3q/2)$. Thus the integrand at $h=-1$
+is $2q^3/(1+3q/2)$ and $P_{-1}=O(\nu^4)=O(K^{-1})$. This cancellation determines our choice of
+frequency. For a small fixed $\delta>0$, whenever $|h|\nu\ge\delta$ we have $P_h\gtrsim_\delta 1$
+for large $K$. Indeed $\operatorname{Re} A\asymp\nu^2$ and $\operatorname{Im} A=O(\nu^3)$, while
+$\int_1^2(1-\cos(zr))\,dr$ is continuous and positive for $z\ne0$ and tends to $1$ at infinity.
+
+Using \eqref{res} and $\norm{U_j-U_i}\lesssim d$ gives
+\begin{align}
+ \big|-\ip{G_i}{X_j-X_i}-a_i^2P_h\big|&\lesssim a_i y+y^2,
+       \label{cross}\\
+ \norm{G_j-G_i}&\lesssim a_i\nu d+y .\label{gd}
+\end{align}
+For \eqref{cross}, varying the amplitude in the main term costs $O(a_i y)$. The error involving
+$e_i$ is bounded by a constant times $(a_i d+2\sqrt{a_i}\,y+y^2)/(K\nu)$, since
+$|a_j-a_i|\le2\sqrt{a_i}\,y+y^2$. Use $d\le\nu|h|$ and $1/(K^2\nu^2)\le1/K\le y$. For \eqref{gd} use
+$|a_j-a_i|\lesssim y$ and $\norm{e_i}\lesssim1/K$.
+
+Taking $h=-1$ in these estimates and using \eqref{values} gives $|\D H_i|\lesssim a_i/K+K^{-2}$.
+Hence $|H_j-H_i|\lesssim a_i y+y^2$ since every intermediate amplitude is at most $a_i+O(y)$. For
+$|h|\nu\ge\delta$, \eqref{slack}, \eqref{cross} and \eqref{gd} now give
+\[
+ S_{ij}\ge c_\delta a_i^2-C(a_i^2\nu^2+a_i y+y^2).
+\]
+Absorbing the first error and completing the square proves \eqref{deficit} in this range.
+
+Suppose $0<|h|\nu<\delta$. For increments indexed by $u,v$ between the two times, freeze the
+amplitude at $a_i$. By \eqref{res},
+\[
+ \D G_u=a_i A\,\D U_u/\nu+O(\nu/K),\qquad
+ \D X_v=a_i\,\D U_v/\nu+O(1/(K\nu)).
+\]
+For instance $|a_u-a_i|\lesssim1/(K\nu)$ multiplies $\D W_u=O(\nu^2)$ in the first estimate. The
+leading inner product has integrand
+\[
+ a_i^2\frac{|1-e^{-\ii\theta}|^2}{\nu^2}
+           \operatorname{Re}\big(\overline A e^{\ii(v-u)\theta}\big).
+\]
+Since $|v-u|\theta\le2\delta$, this is at least $c a_i^2\nu^2$ for small fixed $\delta$ and large
+$K$. The cross errors are $O(a_i\nu/K+K^{-2})$. Completing the square gives
+\begin{equation}\label{inc}
+ \ip{\D G_u}{\D X_v}\ge c' a_i^2\nu^2-C/K^2,\qquad
+ \norm{\D G_u}^2\lesssim a_i^2\nu^4+\nu^2/K^2 .
+\end{equation}
+Substitute \eqref{values} in \eqref{slack}. For $j>i$ the inner products in \eqref{inc} occur over
+$i<u\le v\le j$. For $j<i$ they occur over $j<v<u\le i$, since the two signs reverse. At $h=-1$ the
+slack is zero. Otherwise there are between $h^2/4$ and $h^2$ such terms. The absolute contributions
+of all gradient penalties, including the end-to-end one by Cauchy--Schwarz, are
+$O_L(h^2(a_i^2\nu^4+\nu^2/K^2))$. The positive term in \eqref{inc} absorbs the $a_i^2\nu^4$ part for
+large $K$, proving \eqref{deficit}.
+
+\subsection{A scalar coordinate}
+
+\begin{proof}[Completion of Lemma~\ref{block}]
+Take $\ell=1/(16K^2)$ and generate the scalar path $z_i$ for $\ell z^2/2$ with $z_0=BK$ and the same
+parameters. Its increments satisfy
+\[
+ w_1=\ell BK,\qquad w_{i+1}=(1-\ell/2)m_i w_i+\ell z_i,
+ \qquad w_i=z_{i-1}-z_i .
+\]
+Inductively $0\le w_i\le i\ell BK$ and $BK\ge z_i\ge BK(1-\ell i(i+1)/2)\ge BK/2$ through $2K$.
+Since $p_i=(i+\alpha)/(1+\alpha)$ satisfies $p_1=1$ and $p_{i+1}=1+m_i p_i$, comparison gives
+\[
+ w_i\ge(1-\ell/2)^{i-1}(\ell BK/2)p_i\gtrsim_\alpha B
+                  \qquad(K/8\le i\le2K).
+\]
+When $\max(i,j)\ge K/4-1$, at least a third of the intervening increments have index at least $K/8$
+for large $K$. Thus $|z_i-z_j|\gtrsim_\alpha B |i-j|$.
+
+Use the joint data
+\[
+ ((X_i,z_i),(G_i,\ell z_i),H_i+\ell z_i^2/2),\qquad
+ 0\le i\le2K,
+\]
+and adjoin the zero triple. The scalar contribution to \eqref{slack} is
+$\ell(1-\ell/L)(z_i-z_j)^2/2$. For large $K$ we have $\ell\le L/2$, so this contribution covers
+\eqref{deficit} for one sufficiently large $B=B(\alpha,L)$. Earlier pairs have $X_i=G_i=H_i=0$ at
+both times. Against the zero triple the scalar contribution in either direction is at least
+$B^2/256$. The remaining terms are bounded independently of $K,B$, since $|H_i|\lesssim1$,
+$\norm{X_i}\lesssim1/\nu$ and $\norm{G_i}\lesssim\nu$. Enlarging $B$ once therefore suffices.
+
+Interpolate the joint data by \eqref{env} in the finite real span described above with the scalar
+coordinate adjoined. The zero triple ensures an attained minimum. Equation~\eqref{recover} and the
+scalar recursion reproduce the prescribed run, with initial norm $BK$. The scalar gradient stays
+positive through $2K$, and the vector gradient supplies the lower bound on $[K,2K]$.
+\end{proof}
+
+\section{An infinite counterexample below half correction}
+
+Fix $0<\beta<1/2$ and $L>0$. We work in $\C\times\R$ with real inner product, writing $\Pi$ for
+projection onto the plane. We first make a regular polygon compatible with smooth convexity. We then
+use the height coordinate to enter two consecutive vertices late in the run, when the varying
+momentum is close to one.
+
+\subsection{The limiting orbit}
+
+For an integer $P\ge3$ put $\theta=2\pi/P$, $w=e^{\ii\theta}$, $c=\cos\theta$ and
+\[
+ A=\frac{2-2c}{1+\beta-\beta/w}.
+\]
+At every vertex $u=w^j$ prescribe planar gradient $Au$, value zero and the same height, with
+vertical gradient zero. For $m_k=1$, \eqref{step} then takes $w^{j-1},w^j$ to $w^{j+1}$. For two
+distinct vertices separated by angle $\varphi$, the ordered slack \eqref{slack} divided by
+$1-\cos\varphi$ is at least
+\begin{equation}\label{margin}
+ \operatorname{Re} A-|\operatorname{Im} A|\cot(\theta/2)-|A|^2/L
+ =\frac{(2-2c)(1-2\beta c-(2-2c)/L)}{|1+\beta-\beta/w|^2}.
+\end{equation}
+Indeed $|\sin\varphi|\le(1-\cos\varphi)\cot(\theta/2)$. Choose $P$ large enough to make
+\eqref{margin} positive. Choose $\kappa>0$ so small that subtracting $\kappa|1-A/L|^2$ preserves
+positivity and that
+\[
+ h=\frac{\kappa L}{\kappa+L}\quad\text{satisfies}\quad (1+2\beta)h<4 .
+\]
+
+\subsection{Extending the data}
+
+Let $t$ be a large integer. Write $m=m_t$, $n=m_{t+1}$, $d=(t+\alpha)/(1+\alpha)$ and set
+\begin{align*}
+ b&=\frac{1-(1+n\beta)A-w}{n(1+(m-1)\beta)},&
+ p&=1+(1+m\beta)b,\\
+ Z&=-1/2+m(-d+\beta/2), & T&=-Z/8 .
+\end{align*}
+Use the following triples, with the last row repeated for each vertex,
+\[
+\begin{array}{c|ccc}
+ &X_i&G_i&H_i\\ \hline
+ \text{descent}&(p,d)&(0,1)&d+T/2\\
+ \text{transition}&(p,0)&(b,1/2)&T\\
+ \text{vertices}&(u,Z)&(Au,0)&0
+\end{array}
+\]
+Modify the affine functions in the construction of \eqref{env} by adding
+$\kappa\norm{\Pi(V-V_i)}^2/2$ to branch $i$. At $V_j$ the excess of branch $j$ over $i$ becomes
+\[
+ S_{ij}-\tfrac\kappa2\norm{\Pi(V_i-V_j)}^2 .
+\]
+For the vertex pairs this is positive by \eqref{margin} and our choice of $\kappa$. For the other
+pairs, $b,p$ remain bounded as $t\to\infty$ and $T/d\to1/8$. Up to bounded terms the two ordered
+excesses for descent and transition are $(d-T)/2,T/2$. Between descent and a vertex they are
+$d+T/2,15T/2$, and between transition and a vertex they are $T,3T$. All go to infinity. There is
+therefore a uniform positive margin for all distinct rows once $t$ is large enough.
+
+Take $H$ to be this maximum of quadratics and $f$ its envelope \eqref{env}. The vertex branches
+alone have a maximum independent of height and minimized at planar zero, by convexity and rotation
+invariance. At planar zero and sufficiently negative height both extra branches are strictly lower.
+Hence $H$ attains a minimum, and so does $f$, at the same point.
+
+At input $X_i+(v,r)$ the minimizing argument for branch $i$ alone is $V_i+(Lv/(\kappa+L),r)$. If
+branch $i$ dominates there, this is also the minimizer for the maximum. The vertical slopes are
+$1,1/2,0$. Thus the gradient remains $(0,1)$ at $(p,z)$ for $z\ge d$. At each vertex we have
+\begin{equation}\label{tube}
+ \grad(u+v,z)=(Au+hv,0)\qquad (|v|\le\rho,\ z\le Z)
+\end{equation}
+for a common $\rho>0$ independent of large $t$. Indeed the branch differences are affine, their
+planar slopes are uniformly bounded and lowering the height preserves vertex dominance. Apply the
+positive margin at $V_i$ to the displayed minimizing argument.
+
+\subsection{Entry from the prescribed start and stability}
+
+Start at
+\[
+ x_0=y_0=\left(p,\ \sum_{k=1}^t\frac{k+\alpha}{1+\alpha}\right).
+\]
+Through time $t$ the planar position stays $p$ and the vertical increments into times $1\le k\le t$
+are $-(k+\alpha)/(1+\alpha)$. Indeed the first increment is $-1$, and each next increment is $-1$
+plus $m_k$ times the preceding one. The heights are at least $d$ through time $t-1$, and the
+transition row is reached at time $t$. The next two planar positions are exactly
+\[
+ p-(1+m\beta)b=1,\qquad
+ 1-(1+n\beta)A+n(1-p+\beta b)=w .
+\]
+The height at time $t+1$ is $Z$. The next vertical increment is $n(Z+\beta/2)<0$, and subsequent
+ones keep that sign as long as \eqref{tube} applies.
+
+Put $u_j=w^j$ and $e_j=\Pi x_{t+1+j}-u_j$, so $e_0=e_1=0$. For $j\ge1$, $k=t+1+j$, while the two
+current points satisfy \eqref{tube}, equation~\eqref{step} gives
+\begin{align*}
+ \binom{e_{j+1}}{e_j}&=B(m_k)\binom{e_j}{e_{j-1}}
+ +\binom{(m_k-1)(1-\beta A)(1-1/w)u_j}{0},\\
+ B(m)&=\begin{pmatrix}
+ 1+m-(1+m\beta)h&-m(1-\beta h)\\
+ 1&0
+ \end{pmatrix}.
+\end{align*}
+For $B=B(1)$ one has $1-\det B=\beta h>0$, and its characteristic polynomial is positive at both $1$
+and $-1$, with values $h$ and $4-(1+2\beta)h$. These three inequalities put both roots in the open
+unit disk. Indeed for a conjugate pair use the determinant, and for real roots the signs would
+otherwise force both roots beyond the same endpoint, contradicting $\det B<1$.
+
+Consequently $\norm{v}_*^2=\sum_{j\ge0}\norm{B^j v}^2$ defines an equivalent norm in which $B$ is
+strictly contractive, since $\norm{Bv}_*^2=\norm{v}_*^2-\norm v^2$. By continuity $B(m_k)$ has
+operator norm at most some fixed $q<1$ in this norm for $k\ge t+2$ once $t$ is large. The forcing
+term has norm at most $C/t$ because $1-m_k=\alpha/(k+\alpha)$. Starting from the two exact vertices,
+the errors are therefore at most $C/((1-q)t)$. All constants here were fixed independently of large
+$t$. Choose $t$ so this bound is below both $\rho$ and $|A|/(2h)$. Induction using the descending
+heights and the error estimate keeps every subsequent iterate in its designated region.
+
+The gradient norm is now at least $\min(1/2,|A|/2)$ throughout the run. The smooth descent
+inequality bounds the gap below by the squared gradient norm divided by $2L$. This proves
+Theorem~\ref{main}(3), and undoing the normalization gives the three conclusions in the original
+variables.
+
+\begin{thebibliography}{9}
+\bibitem{PT} D.~Pasechnyuk-Vilensky and M.~Tak\'a\v{c},
+Exact (non-)accelerations of heavy-ball discretizations, preprint, 2026.
+\href{https://arxiv.org/abs/2611.13584}{arXiv:2611.13584}.
+\bibitem{SDJS} B.~Shi, S.~S.~Du, M.~I.~Jordan and W.~J.~Su,
+Understanding the acceleration phenomenon via high-resolution differential equations, \emph{Math.
+Program.} \textbf{195} (2022), 79--148.
+\href{https://doi.org/10.1007/s10107-021-01681-8}{doi:10.1007/s10107-021-01681-8}.
+\bibitem{THG} A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur,
+Smooth strongly convex interpolation and exact worst-case performance of first-order methods,
+\emph{Math. Program.} \textbf{161} (2017), 307--345.
+\href{https://arxiv.org/abs/1502.05666}{arXiv:1502.05666}.
+\end{thebibliography}
+\end{document}

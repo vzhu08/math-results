@@ -1,0 +1,240 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\lip}{lip}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\xb}{\bar x}
+\newcommand{\yb}{\bar y}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Sharpness of metric regularity estimates]{Sharpness of the Lyusternik--Graves estimate\\
+for set-valued maps on Banach spaces}
+\author{Vincent Zhu}
+\thanks{Research direction by Vincent Zhu. OpenAI GPT-6.3 Astra located the question,
+developed the argument and drafted the manuscript. A separate GPT-6.3
+Astra session checked the argument against the source.}
+\date{December 31, 2026}
+\begin{abstract}
+For a set-valued map with locally closed graph between Banach spaces,
+let $\rho$ be its positive finite rate of surjection at a graph point.
+We construct a single $1$-Lipschitz map $g$ vanishing at the reference
+point such that the rate of $F+tg$ is $\rho-t$ for every $0\le t\le\rho$.
+This gives the exact Lipschitz radius of metric regularity without an
+Asplund hypothesis. The construction converts failures of covering into
+smaller failures on disjoint balls. A conical perturbation on each ball
+decreases the residual at its center while preserving the missed value.
+\end{abstract}
+\maketitle
+
+\section{The sharpness question}
+
+Let $X,Y$ be Banach spaces, let $F:X\rightrightarrows Y$ and fix
+$\yb\in F(\xb)$. Assume throughout that the graph of $F$ is closed near
+$(\xb,\yb)$. We use open balls and write $F(U)=\bigcup_{x\in U}F(x)$.
+With $d(y,\varnothing)=+\infty$, a number $a>0$ is an admissible
+rate if, for some $\delta>0$,
+\begin{equation}\label{eq:reg}
+ a\,d(x,F^{-1}(b))\le d(b,F(x))
+ \qquad (x\in B(\xb,\delta),\ b\in B(\yb,\delta)).
+\end{equation}
+Write $\rg F$ for the supremum of admissible rates, with value zero
+if there are none. This is the surjection convention of
+\cite[Definition~1.1]{GK}. The reference pair will stay fixed.
+
+For a single-valued map $f:X\to Y$ that vanishes at $\xb$, write
+$\lip f(\xb)$ for the infimum of Lipschitz constants of $f$ on
+neighborhoods of $\xb$. The extended Lyusternik--Graves theorem
+\cite[Theorem~1.2]{GK} gives
+\begin{equation}\label{eq:lower}
+ \rg(F+f)\ge \rg F-\lip f(\xb)
+\end{equation}
+whenever $f$ is Lipschitz near $\xb$. Here $(F+f)(x)=F(x)+f(x)$.
+
+Can equality in \eqref{eq:lower} be attained at each prescribed
+perturbation size between zero and $\rg F$? Ioffe \cite[Theorems~3.1
+and~4.1]{Ioffe} studied the finite-dimensional and single-valued
+cases. Gfrerer and Kruger \cite[Question~(B) and Theorem~3.1]{GK}
+proved sharpness for set-valued maps between Asplund spaces. Their
+argument uses a coderivative formula for $\rg F$. We work directly
+with \eqref{eq:reg} to treat arbitrary Banach spaces.
+
+\begin{theorem}\label{thm:main}
+Suppose $0<\rho=\rg F<\infty$. There exists a globally $1$-Lipschitz
+map $g:X\to Y$ with $g(\xb)=0$, $\lip g(\xb)=1$, and
+\begin{equation}\label{eq:sharp}
+ \rg(F+tg)=\rho-t \qquad (0\le t\le \rho).
+\end{equation}
+At every point of $X\setminus\{\xb\}$, the values of $g$ on some
+neighborhood lie in a line through zero.
+\end{theorem}
+
+For $f=tg$ we have $\lip f(\xb)=t$, so the theorem answers
+Question~(B) of \cite{GK} for $\rho>0$. When $\rho=0$, the only
+requested size is zero and $f=0$ suffices.
+
+\begin{corollary}\label{cor:radius}
+If $\rg F$ is finite, the infimum of $\lip f(\xb)$ over all
+locally Lipschitz perturbations vanishing at $\xb$ for which
+$F+f$ fails to be metrically regular there equals $\rg F$.
+This infimum is attained.
+\end{corollary}
+\begin{proof}
+The lower bound follows from \eqref{eq:lower}, as in the radius
+theorem of Dontchev, Lewis and Rockafellar \cite{DLR}.
+Take $f=\rho g$ in Theorem~\ref{thm:main} for $\rho>0$ and
+$f=0$ for $\rho=0$.
+\end{proof}
+
+\section{Moving the center of a failed covering}
+
+For fixed $x,b$ the inequality \eqref{eq:reg} at rate $a$ is equivalent
+to the following implication for all $R>0$ and $y\in F(x)$:
+\begin{equation}\label{eq:lift}
+ \norm{b-y}<aR \quad\Longrightarrow\quad b\in F(B(x,R)).
+\end{equation}
+Indeed, the inequality puts the inverse distance strictly below $R$.
+Conversely, decrease $R$ to $\norm{b-y}/a$ and take the infimum over
+$y$. The assertion is vacuous if $F(x)$ is empty. This formulation
+avoids choosing nearest points.
+
+A failure of \eqref{eq:lift} above the optimal rate might be centered
+at $\xb$. We need room to support a perturbation away from $\xb$.
+The next lemma produces that room by retaining either the first
+or the last eighth of the segment from $y$ to $b$.
+
+\begin{lemma}\label{lem:move}
+Suppose $0<\alpha<\rho<\beta$ and $\beta/\alpha<17/16$.
+Let $\delta>0$ be a neighborhood radius for rate $\alpha$.
+There are $c\in X$, $v\in F(c)$, $w\in Y$ and $D>0$ with
+$c,v,w$ arbitrarily close to $\xb,\yb,\yb$, respectively, such that
+\begin{align}
+ &2D\le \norm{c-\xb},\qquad B(c,D)\subset B(\xb,\delta),
+ \qquad w\in B(\yb,\delta),\label{eq:away}\\
+ &w\notin F(B(c,D)),\qquad
+ \alpha D\le \norm{w-v}<\frac{\alpha\beta}{8\alpha-7\beta}\,D .
+ \label{eq:miss}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For any $0<\eta<\delta$, failure at $\beta$ provides
+$x\in B(\xb,\eta)$, $b\in B(\yb,\eta)$, $y\in F(x)$ and $R>0$ with
+\[
+ \norm{b-y}<\beta R,\qquad b\notin F(B(x,R)).
+\]
+Applying \eqref{eq:lift} at $\xb,\yb$ with rate $\alpha$ lifts $b$
+within $\eta/\alpha$ of $\xb$. Thus $R<\eta+\eta/\alpha$ and
+$\norm{y-\yb}<\eta+\beta R$. Set
+\[
+ L=\frac{\beta R}{8\alpha},\qquad D=R-7L .
+\]
+Then $R/8<L<17R/128$ and $0<D<R/8$. Take $\eta$ small enough
+that $B(x,2R)\subset B(\xb,\delta)$ and the whole segment
+$[y,b]$ lies in $B(\yb,\delta)$. Both sets shrink to their respective
+reference points as $\eta\downarrow0$.
+
+If $\norm{x-\xb}\ge R/4$, put $c=x$, $v=y$ and $w=y+(b-y)/8$.
+If $w\in F(z)$ for $z\in B(c,D)$, then $\norm{b-w}<7\alpha L$.
+By \eqref{eq:lift}, $b$ lifts within $7L$ of $z$, hence within
+$D+7L=R$ of $x$, a contradiction.
+
+If $\norm{x-\xb}<R/4$, put $v=y+7(b-y)/8$ and $w=b$. Since
+$\norm{v-y}<7\alpha L$, we can choose $c\in B(x,7L)$ with $v\in F(c)$.
+Now $B(c,D)\subset B(x,R)$, so it still misses $b$ in its image.
+Also $\norm{b-v}<\alpha L$, so some $z\in B(c,L)$ has $b\in F(z)$.
+As $\norm{z-x}\ge R$, it follows that
+$\norm{c-\xb}>R-L-R/4>R/2$.
+
+In both cases \eqref{eq:away} holds. Since $w$ is missed,
+\eqref{eq:lift} implies $\norm{w-v}\ge\alpha D$. The reverse estimate
+in \eqref{eq:miss} follows from
+$\norm{w-v}=\norm{b-y}/8<\beta R/8$ and the formula for $D$.
+\end{proof}
+
+\section{One perturbation for all sizes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose positive $\alpha_n\uparrow\rho$ and $\beta_n\downarrow\rho$
+strictly on either side of $\rho$ with $\beta_n/\alpha_n<17/16$.
+Apply Lemma~\ref{lem:move} at each pair of rates, using a corresponding
+neighborhood radius $\delta_n$. We may arrange that $w_n\to\yb$
+and that $s_n=\norm{c_n-\xb}$ satisfies $s_{n+1}<s_n/4$.
+For $i<j$ we then have
+\begin{equation}\label{eq:sep}
+ \norm{c_i-c_j}\ge s_i-s_j>(s_i+s_j)/2\ge D_i+D_j .
+\end{equation}
+In particular, the closed balls are disjoint and can accumulate
+only at $\xb$.
+
+Let $e_n=(w_n-v_n)/\norm{w_n-v_n}$ and choose $0<q_n<\alpha_n/\rho$
+with $q_n\to1$. Define $g$ to vanish outside the open balls
+$B_n=B(c_n,D_n)$ and put
+\[
+ g(z)=q_n\bigl(D_n-\norm{z-c_n}\bigr)e_n\qquad(z\in B_n).
+\]
+Thus $g(\xb)=0$. The reverse triangle inequality gives the Lipschitz
+bound on a single ball. If $z\in B_i$ and $z'$ is outside all the balls,
+then $\norm{g(z)}\le D_i-\norm{z-c_i}\le\norm{z-z'}$.
+For $z\in B_i$, $z'\in B_j$, $i\ne j$, we have by \eqref{eq:sep}
+\[
+ \norm{g(z)-g(z')}
+ \le D_i+D_j-\norm{z-c_i}-\norm{z'-c_j}
+ \le\norm{z-z'} .
+\]
+This proves the global bound. Each point other than $\xb$ has a
+neighborhood meeting at most one ball, which gives the stated local
+line property.
+
+Fix $0\le t\le\rho$. We claim that $w_n$ is still missed by
+$(F+tg)(B_n)$. Indeed, a hit at $z\in B_n$ would give
+$w_n-tg(z)\in F(z)$ with
+\[
+ \norm{tg(z)}\le\rho q_n(D_n-\norm{z-c_n})
+ <\alpha_n(D_n-\norm{z-c_n}).
+\]
+By \eqref{eq:away}, rate $\alpha_n$ applies at $z,w_n$.
+It would lift $w_n$ in $F$ within $D_n-\norm{z-c_n}$ of $z$,
+contradicting \eqref{eq:miss}. The strict choice of $q_n$ makes
+this argument valid even at $t=\rho$.
+
+At the center, $tq_nD_n\le\alpha_nD_n\le\norm{w_n-v_n}$.
+Since $g(c_n)$ points toward $w_n$ from $v_n$, we get
+\[
+ \frac{\norm{w_n-v_n-tg(c_n)}}{D_n}
+ =\frac{\norm{w_n-v_n}}{D_n}-tq_n
+ <\frac{\alpha_n\beta_n}{8\alpha_n-7\beta_n}-tq_n .
+\]
+The last expression tends to $\rho-t$. For every $a>\rho-t$ the
+missed values therefore contradict \eqref{eq:lift} at rate $a$ for
+$F+tg$ arbitrarily near $(\xb,\yb)$. We conclude from \eqref{eq:lower}
+that
+\[
+ \rho-t\ \ge\ \rg(F+tg)\ \ge\ \rho-t\lip g(\xb)\ \ge\ \rho-t .
+\]
+Taking $t=\rho>0$ also gives $\lip g(\xb)=1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{DLR}
+A.~L. Dontchev, A.~S. Lewis and R.~T. Rockafellar,
+The radius of metric regularity, \emph{Trans. Amer. Math. Soc.}
+\textbf{355} (2003), 493--517.
+\bibitem{GK}
+H. Gfrerer and A.~Y. Kruger, The radius of metric regularity revisited,
+\emph{Set-Valued Var. Anal.} \textbf{31} (2023), article 20.
+\href{https://doi.org/10.1007/s11228-023-00681-4}{doi:10.1007/s11228-023-00681-4}.
+\bibitem{Ioffe}
+A.~D. Ioffe, On robustness of the regularity property of maps,
+\emph{Control Cybernet.} \textbf{32} (2003), 543--554.
+\end{thebibliography}
+\end{document}

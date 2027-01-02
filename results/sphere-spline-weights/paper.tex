@@ -1,0 +1,465 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Negative weights in spherical spline quadrature]{Persistent negative weights in thin-plate
+spline quadrature on the sphere}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents
+developed the construction and proof, checked the argument in a
+separate review, and drafted the manuscript.}
+\date{December 31, 2026}
+
+\begin{abstract}
+For every sufficiently large $R$ we construct nested quasi-uniform
+sets on the two-sphere of mesh ratio at most $R$ and vanishing fill
+distance. At every refinement an absolute positive fraction of the
+$N$ interpolatory thin-plate spline quadrature weights are at most
+$-cR/(N\log R)$, where $c>0$ is absolute. In a stereographic patch
+the nodes lie on three translates of a lattice. We find a local
+limit for individual weights on the middle translate. A periodization
+argument determines the integral of every limiting cardinal function
+from a three-by-three system.
+\end{abstract}
+\maketitle
+
+\section{The sign question}
+
+Let $\sigma$ be surface area on the unit sphere $\sph$ in $\R^3$,
+so $\sigma(\sph)=4\pi$. We study the kernel and side space
+\[
+ K(u,v)=(1-u\cdot v)\log(1-u\cdot v),\qquad
+ \Pi=\{u\mapsto b+z\cdot u:b\in\R,\ z\in\R^3\},
+\]
+where $0\log 0=0$. For a finite set $X\subset\sph$ unisolvent for
+$\Pi$, interpolate the data in the space
+\begin{equation}\label{space}
+ \left\{p+\sum_{\xi\in X}\lambda_\xi K(\xi,\cdot):
+ p\in\Pi,\quad \sum_{\xi\in X}\lambda_\xi q(\xi)=0
+ \text{ for every }q\in\Pi\right\}.
+\end{equation}
+Integrating this interpolant defines the weights $w_\xi$ of
+$Q_X f=\sum_{\xi\in X}w_\xi f(\xi)$. We use geodesic distance $d$ and set
+\[
+ H_X=\max_{u\in\sph}\min_{\xi\in X}d(u,\xi),\;
+ q_X=\tfrac12\min_{\xi\ne\zeta\in X} d(\xi,\zeta),\;
+ \rho_X=H_X/q_X,\;
+ N_-(X)=\sum_{\xi\in X}\max(0,-w_\xi).
+\]
+Fuselier, Hangelbroek, Narcowich, Ward and Wright
+\cite[\S2.2, after (2.13)]{F} ask which kernels and node restrictions
+ensure positivity. They report positive weights in earlier experiments
+with the restricted thin-plate spline. For this kernel, must the weights
+eventually be positive along every sequence with bounded $\rho_X$ and
+$H_X\to0$?
+
+\begin{theorem}\label{main}
+There are absolute constants $c,\eta>0$ and $R_0>1$ such that
+for every $R\ge R_0$ there are nested finite sets $X_j\subset\sph$,
+unisolvent for $\Pi$, with $H_{X_j}\to0$ and $\rho_{X_j}\le R$.
+At every level, writing $N=\#X_j$, we have
+\[
+ \#\left\{\xi\in X_j:w_\xi\le-\frac{c R}{N\log R}\right\}
+ \ge\eta N,\qquad N_-(X_j)\ge c\,\frac{R}{\log R}.
+\]
+\end{theorem}
+
+For each fixed $R$, the rules are stable \cite[Theorem~4.9]{F}. The theorem concerns the
+dependence on the allowed mesh ratio, since
+$\sum_{\xi\in X}|w_\xi|=4\pi+2N_-(X)$. It leaves open which stronger
+geometric conditions ensure positivity. In a related surface spline
+setting, Rowe \cite[(5.15)]{R} uses a positive lower bound of order
+$H_X^2$ as an assumption on the chosen quadrature nodes. The
+magnitude estimates for Bayesian quadrature in \cite[Theorem~5]{K}
+control the size of weights.
+The nonnegativity theorem in \cite[Theorem~4.1]{G} requires, in
+particular, nonoverlapping supports, which the kernel here does not have.
+
+\subsection*{Cardinal functions and localization}
+Conditional positive definiteness and unisolvence give a unique
+interpolant \cite[\S\S2.1, 5.1]{F}. Write $A_X$ for the kernel matrix
+and $P_X$ for the evaluation matrix of $1,u_1,u_2,u_3$. Equivalently,
+the weights are determined by
+\begin{equation}\label{rule}
+ P_X^{\mathsf T}w=(4\pi,0,0,0)^{\mathsf T},
+ \qquad A_X w\in\operatorname{range}(P_X).
+\end{equation}
+Indeed, the integral of $K(\xi,\cdot)$ is independent of $\xi$
+by rotation, so the kernel part of every element of \eqref{space}
+has integral zero. Exactness on \eqref{space} is therefore equivalent
+to \eqref{rule}.
+
+Write $\chi_{\xi,X}$ for the interpolant of data equal to one at
+$\xi$ and zero at the remaining nodes. Then
+$w_\xi=\int_{\sph}\chi_{\xi,X}\,\dd\sigma$. We will use
+\begin{equation}\label{local}
+ |\chi_{\xi,X}(u)|\le C\rho_X
+ \left(\exp\left(-\frac{\nu d(u,\xi)}{H_X}\right)+H_X^4\right)
+\end{equation}
+for sufficiently small $H_X$, with positive $C,\nu$. This is
+\cite[Proposition~4.7, (4.16)]{F}, from
+\cite[Theorem~5.5]{H}, with dimension and spline parameter both two.
+In \cite[(4.3)]{F} the corresponding surface spline has $s=1$.
+For degrees $j\ge2$ the harmonic coefficients are proportional to
+$1/[(j-1)j(j+1)(j+2)]$. The side space contains the harmonics
+of degrees zero and one, so changes to those kernel coefficients
+cancel in \eqref{space}. A truncation of distance at a fixed
+positive radius in the exponential can be absorbed by decreasing
+$\nu$, since the diameter is $\pi$.
+
+\section{Three translates in a patch}
+
+Use coordinates
+\[
+ Z(y)=\frac{(2y_1,2y_2,1-|y|^2)}{Q(y)},\qquad Q(y)=1+|y|^2
+ \qquad (y\in\R^2).
+\]
+The missing point is the south pole. Set $e=(0,1)$,
+$b=1/4$, $a=2^{-p}$ for an integer $p\ge3$, and $S=\{0,a,b\}$.
+Throughout the refinement, $a$ stays fixed. At level $j\ge1$ let
+$h=a^j$ and put the following three classes in the closed patch
+$U=Z(\{|y|\le3\})$ by taking
+\begin{equation}\label{grid}
+ X_{h,s}=\{Z(h(m+se)):m\in\Z^2,\ |h(m+se)|\le3\},
+ \qquad s\in S.
+\end{equation}
+
+Complete the grid to $X_h$ by a maximal geodesically $h$-separated
+set in $\{u:d(u,U)\ge h\}$, retaining all earlier exterior points.
+Such an extension exists by compactness. The grids themselves nest,
+since $1/a$ times each offset is an integer. The four images of
+$0,\pm h(1,0),he$ are affinely independent. The last three lie on one
+circle at a common height below the first point and are noncollinear.
+
+The chord length is $2|x-y|/\sqrt{Q(x)Q(y)}$ for $Z(x),Z(y)$.
+Thus within the patch, separation in geodesic distance is at least
+$ah/5$. To find a grid point near $y$ with $|y|\le3$, move radially
+inward by at most $h$ into the disk of radius $3-h$ and round to
+the nearest point of $h\Z^2$. The resulting displacement is less
+than $2h$. Since geodesic distance is at most $\pi/2$ times chord
+length, the fill distance in the patch is at most $2\pi h$. In its
+exterior collar add at most $h$ to this bound. Farther out, maximality
+gives distance at most $h$. Consequently,
+\begin{equation}\label{geometry}
+ H_{X_h}\le8h,\quad q_{X_h}\ge ah/10,\quad
+ \rho_{X_h}\le 80/a.
+\end{equation}
+Write $N_h=\#X_h$ and put $C_0=147+4\pi^2$. We have
+\begin{equation}\label{count}
+ h^{-2}\le \#\{l\in\Z^2: |hl|\le1\}\le N_h\le C_0 h^{-2}.
+\end{equation}
+Indeed, the square $|hl_i|\le1/2$ contains at least $h^{-2}$
+sites since $1/h$ is an even integer. Each class in \eqref{grid}
+has at most $(6/h+1)^2$ sites. Disjoint open spherical caps of
+radius $h/2$ around the exterior points each have area
+$4\pi\sin^2(h/4)\ge h^2/\pi$.
+
+\section{A local limit for the middle translate}
+
+Define the even, one-periodic function
+\begin{equation}\label{symbol}
+ D(t)=\sum_{(m,n)\in\Z^2\setminus\{0\}}
+ \frac{1-\cos(2\pi nt)}{(m^2+n^2)^2}.
+\end{equation}
+The series converges absolutely. Put
+\[
+ A=D(a),\quad B=D(b),\quad C=D(b-a),\quad
+ x=A+B-C,\quad E=B-C-A,\quad \delta=4AB-x^2.
+\]
+
+\begin{proposition}\label{pointwise}
+Assume $\delta\ne0$. For $l\in\Z^2$ with $|hl|\le1$,
+put $y_l=hl$ and $\xi_l=Z(y_l+hae)$. Then
+\[
+ \frac{w_{\xi_l}}{h^2}=\frac{4}{Q(y_l)^2}I+o(1),
+ \qquad I=-\frac{BE}{\delta}.
+\]
+The error tends to zero uniformly in these $l$ as $h=a^j\to0$
+for fixed $a$.
+\end{proposition}
+
+\begin{proof}
+Take any sequence of levels tending to infinity and any such $l$
+at each level. Pass to a subsequence with $y_l\to y_*$. Put
+$z_l=y_l+hae$ and write $\chi_h=\chi_{\xi_l,X_h}$. We rescale
+the cardinal function by setting
+\[
+ V_h(u)=\frac{Q(y_l+hu)}{Q(z_l)}\chi_h(Z(y_l+hu)),\qquad u\in\R^2.
+\]
+On any bounded disk in these coordinates, the nodes eventually
+coincide with the points of
+$\Lambda=\bigcup_{t\in S}(\Z^2+te)$. There $V_h$ is one at $ae$
+and zero at every other site.
+
+\subsection*{Localization}
+For $|y_l+hu|\le2$, the chord formula gives
+$d(Z(y_l+hu),\xi_l)\ge(2/5)h|u-ae|$. By \eqref{local} and
+\eqref{geometry} there are positive constants $C_a,\kappa$ such that
+\begin{equation}\label{bound}
+ |V_h(u)|\le C_a\bigl(e^{-\kappa|u-ae|}+h^4\bigr)
+ \qquad (|y_l+hu|\le2).
+\end{equation}
+Since $|z_l|\le9/8$, the rest of the sphere has distance from $\xi_l$
+bounded away from zero. On that region $\chi_h=O_a(h^4)$.
+
+\subsection*{The planar equation}
+Let $\Phi(y)=|y|^2\log|y|^2$ with $\Phi(0)=0$.
+Distributionally $\Delta\Phi=4\log|y|^2+8$, hence
+$\Delta^2\Phi=16\pi\delta_0$. The first identity holds across
+zero by integration by parts on punctured disks, and the second
+follows from $\Delta\log|y|=2\pi\delta_0$.
+
+We claim that $\Delta^2 V_h$ is a sum of point masses at the
+rescaled finite centers. Indeed $Q(y)p(Z(y))$ is quadratic or
+of lower degree for $p\in\Pi$. For a center $Z(z)$ the kernel gives
+\[
+ Q(y)K(Z(z),Z(y))
+ =\frac{2}{Q(z)}
+ \left[\Phi(y-z)+|y-z|^2\left(\log\frac{2}{Q(z)}-\log Q(y)\right)\right].
+\]
+For the south pole it gives $2(\log 2-\log Q(y))$. In both cases
+the coefficient of $-\log Q(y)$ for the center $v$ is
+$Q(y)(1-v\cdot Z(y))$. This is affine in $v$, so its entire
+contribution vanishes by \eqref{space}. Finally
+$\Phi(hu)=h^2\Phi(u)+h^2\log(h^2)|u|^2$.
+Thus $V_h$ is a quadratic polynomial plus translates of $\Phi$
+with real coefficients, proving the claim.
+
+\subsection*{Compactness}
+In a fixed disk the coefficients of the point masses are bounded
+uniformly for small $h$. To see this, test $\Delta^2 V_h$ against
+a smooth bump equal to one at the chosen site and supported in
+a disk of radius $a/3$ around it. Only that site contributes, and
+\eqref{bound} controls the integral against the bilaplacian of
+the bump.
+
+On a slightly larger fixed disk subtract from $V_h$ the translates
+of $\Phi/(16\pi)$ multiplied by these coefficients at all sites of
+the larger disk. The remainder is smooth, biharmonic and uniformly
+bounded there. On the smaller disk its gradient is bounded uniformly
+as well. Indeed, for a biharmonic $v$, the circular mean at radius
+$r$ about $u$ equals $v(u)+r^2\Delta v(u)/4$. This follows from
+the radial equation for the mean and the mean value property of
+$\Delta v$. Hence a smooth radial averaging kernel of integral one
+and second moment zero reproduces $v$ in the interior. One can take
+$(4\psi_{1/2}-\psi)/3$ with $\psi$ a smooth radial bump of integral
+one and sufficiently small support, $\psi_{1/2}(u)=4\psi(2u)$.
+Differentiating the kernel proves the gradient bound.
+
+The finitely many subtracted translates are equicontinuous with
+their bounded multipliers. By Arzel\`a--Ascoli and diagonal extraction,
+$V_h$ converges locally uniformly along a further subsequence to a
+continuous $V$. It retains the cardinal values on $\Lambda$ and
+decays exponentially by \eqref{bound}. Taking distributional limits
+and using the same translated bumps, we obtain
+\begin{equation}\label{atoms}
+ \Delta^2V=\sum_{t\in S}\sum_{m\in\Z^2}\alpha_{m,t}\delta_{m+te},
+ \qquad |\alpha_{m,t}|\le C_a' e^{-\kappa|m|}.
+\end{equation}
+
+\subsection*{The integral of the limit}
+Use Fourier phase $-2\pi\ii\,\omega\cdot u$. The Fourier transform
+of \eqref{atoms} holds pointwise since $V$ is integrable and the
+right side is a finite signed measure. At frequency zero this gives
+$\sum_{m,t}\alpha_{m,t}=0$. Set
+$\lambda_t=(2\pi)^{-4}\sum_m\alpha_{m,t}$. At $k\in\Z^2\setminus\{0\}$
+we have
+\[
+ \widehat V(k)=|k|^{-4}\sum_{t\in S}\lambda_t e^{-2\pi\ii k_2t},
+ \qquad \sum_{t\in S}\lambda_t=0 .
+\]
+The periodization $\sum_{m\in\Z^2}V(u-m)$ converges uniformly on a
+period cell and has Fourier coefficients $\widehat V(k)$. Their
+absolute summability gives the Fourier series pointwise by uniqueness.
+Write $I=\widehat V(0)=\int_{\R^2} V$. Evaluate at $se$ for $s\in S$.
+The cardinal data, pairing of opposite frequencies and the zero sum
+of the $\lambda_t$ give
+\begin{equation}\label{system}
+ \mathbf 1_{\{s=a\}}=I-\sum_{t\in S}D(s-t)\lambda_t .
+\end{equation}
+The equations for $s=0,b$ imply $x\lambda_a+2B\lambda_b=0$.
+Since $B>0$, the ordered vector of coefficients is proportional to
+$(x-2B,2B,-x)$. Multiplication by the matrix $(-D(s-t))_{s,t\in S}$
+takes this last vector to $(BE,BE+\delta,BE)$. The proportionality
+factor is therefore $1/\delta$, so $I=-BE/\delta$.
+
+\subsection*{Return to the weights}
+The area element in the chart is $4\,\dd y/Q(y)^2$. Using the
+exterior bound on $\chi_h$ gives
+\[
+ \frac{w_{\xi_l}}{h^2}=
+ \int_{|y_l+hu|\le2}
+ \frac{4Q(z_l)V_h(u)}{Q(y_l+hu)^3}\,\dd u+O_a(h^2).
+\]
+On the growing domain the $h^4$ term of \eqref{bound} contributes
+$O_a(h^2)$, and the exponential term has uniformly small tails.
+Thus the expression tends to $4I/Q(y_*)^2$. Every subsequential
+limit function has the same integral by \eqref{system}. A sequence
+violating uniformity would therefore give a contradiction.
+\end{proof}
+
+\section{Sign and size of the weights}
+
+\begin{lemma}\label{size}
+For $b=1/4$ and $a\downarrow0$, both $E$ and $\delta$ are eventually
+positive, and
+\[
+ \frac{BE}{\delta}\sim
+ \frac{D'(1/4)}{8\pi^3 a\log(1/a)},\qquad D'(1/4)>0.
+\]
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$ set $g_n=\sum_{m\in\Z}(m^2+n^2)^{-2}$. Comparing
+the decreasing summand on the positive half-line to its integral
+$\pi/(4n^3)$ gives
+\[
+ \left|g_n-\frac{\pi}{2n^3}\right|\le\frac1{n^4},\qquad
+ D(t)=2\sum_{n=1}^\infty(1-\cos(2\pi nt))g_n .
+\]
+The differentiated series converges absolutely and uniformly.
+In $D'(1/4)/(4\pi)$ the first summand is $g_1\ge1$, the second
+vanishes, and the remaining terms have absolute sum at most
+\[
+ \sum_{n\ge3}n g_n\le
+ \int_2^\infty\left(\frac{\pi}{2u^2}+\frac1{u^3}\right)\dd u
+ =\frac\pi4+\frac18<1.
+\]
+This proves the derivative assertion.
+
+For $n\le1/a$ use
+$1-\cos(2\pi na)=2\pi^2 n^2a^2+O(n^4a^4)$. The remainder
+contributes $O(a^4\sum_{n\le1/a}n)=O(a^2)$, and replacing $g_n$
+by its leading term in the quadratic part costs $O(a^2)$ as well.
+The tail with $n>1/a$ is $O(a^2)$. It follows that
+\[
+ A=2\pi^3a^2\log(1/a)+O(a^2).
+\]
+Since $B>0$ and $B-C=aD'(b)+o(a)$, we have $E\sim aD'(b)$ and
+$x=O(a)$. Thus $\delta\sim8\pi^3 B a^2\log(1/a)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $1/a$ to be the largest power of two at most $R/80$, so
+$R/160<1/a\le R/80$. Put $d_0=D'(1/4)/(8\pi^3)$. For all
+sufficiently large $R$, Lemma~\ref{size} gives $\delta,E>0$ and
+\[
+ -I\ge\frac{d_0}{2a\log(1/a)}\ge\frac{d_0 R}{320\log R}.
+\]
+With this $a$ fixed, Proposition~\ref{pointwise} and $Q(y_l)\le2$
+give $-w_{\xi_l}\ge h^2(-I)/2$ for every $|hl|\le1$ at all
+sufficiently fine levels. By \eqref{count} there are at least
+$h^{-2}\ge N_h/C_0$ such sites. Consequently both $-N_hw_{\xi_l}$
+at each of them and the total negative mass are at least $(-I)/2$.
+Discarding the earlier levels preserves nesting, and \eqref{geometry}
+ensures $\rho_{X_h}\le R$. This proves the theorem with
+$c=d_0/640$ and $\eta=1/C_0$.
+\end{proof}
+\subsection*{An explicit spacing}
+One may already take $a=1/8$ to obtain a positive fraction of
+negative weights with mesh ratio at most $640$. Here $C=A$,
+$E=B-2A$ and $\delta=B(4A-B)$. The coefficient of $2g_n$ in
+$4A-B$ is $2(1-\cos(\pi n/4))^2$, so $\delta>0$. In $E$ the
+coefficient is $\sqrt{2}-1$ at $n=1$, zero at $n=2$, and at least
+$-4$ everywhere. Since $g_1\ge3/2$,
+\[
+ E\ge 3(\sqrt{2}-1)-8\sum_{n\ge3}g_n>0.
+\]
+Indeed, the convex majorant for $g_n$ is at most its average on
+$[n-1/2,n+1/2]$. Thus
+\[
+ \sum_{n\ge3}g_n\le
+ \int_{5/2}^{\infty}\left(\frac{\pi}{2u^3}+\frac1{u^4}\right)\dd u
+ =\frac{\pi}{25}+\frac{8}{375}<\frac3{20}.
+\]
+Proposition~\ref{pointwise} now gives the sign at all sufficiently
+fine levels. We have made no attempt to minimize the mesh ratio.
+
+\subsection*{Individual weights}
+Integration of \eqref{local} in polar coordinates gives
+$|w_\xi|\le C\rho_X H_X^2$ for sufficiently dense sets, as in
+\cite[(4.17)]{F}. The constant is independent of the mesh ratio.
+On our sets, \eqref{geometry} and \eqref{count} give
+$N_h H_{X_h}^2\le64 C_0$. Thus the absolute value of an individual
+weight divided by $H_{X_h}^2$ can grow at least as fast as
+$R/\log R$ under the restriction $\rho_{X_h}\le R$. There is a
+logarithmic gap between this example and the linear upper bound.
+
+\subsection*{A small numerical example}
+To illustrate Proposition~\ref{pointwise}, we solved \eqref{rule}
+in double precision for $a=1/8$. We used \eqref{grid} independently
+at three spacings, adding the south pole and, for $h=1/4$, six
+equally spaced points on the circle of geodesic radius $0.33$ about
+that pole. We summed \eqref{symbol} over
+$0<\max(|m|,|n|)\le256$, obtaining $I\approx-0.29526$.
+The last column gives the largest absolute difference between
+$w_{\xi_l}/h^2$ and $4I/Q(hl)^2$ for $|hl|\le1$.
+\[
+\begin{array}{c|r|r|r|c}
+ h & N_h & \#\{w_\xi<0\} & \#\{l:|hl|\le1\} & \text{difference} \\
+ \hline
+ 1/2 & 336  & 132 & 13 & 0.272\\
+ 1/3 & 752  & 293 & 29 & 0.125\\
+ 1/4 & 1344 & 499 & 49 & 0.070
+\end{array}
+\]
+All the indicated middle weights were negative. The theorem uses
+neither a finite-grid sign test nor a numerical estimate of $I$.
+
+\begin{thebibliography}{9}
+
+\bibitem{F}
+E.~Fuselier, T.~Hangelbroek, F.~J.~Narcowich, J.~D.~Ward and G.~B.~Wright,
+\emph{Kernel based quadrature on spheres and other homogeneous spaces},
+Numer. Math. \textbf{127} (2014), 57--92.
+\href{https://doi.org/10.1007/s00211-013-0581-1}{doi:10.1007/s00211-013-0581-1}.
+Numbering from
+\href{https://arxiv.org/abs/1211.5171v1}{arXiv:1211.5171v1}.
+
+\bibitem{G}
+J.~Glaubitz and J.~A.~Reeger,
+\emph{Towards stability results for global radial basis function
+based quadrature formulas},
+BIT Numer. Math. \textbf{63} (2023), article 6.
+\href{https://doi.org/10.1007/s10543-023-00956-0}{doi:10.1007/s10543-023-00956-0}.
+Numbering from
+\href{https://arxiv.org/abs/2301.12998}{arXiv:2301.12998}.
+
+\bibitem{H}
+T.~Hangelbroek, F.~J.~Narcowich and J.~D.~Ward,
+\emph{Polyharmonic and related kernels on manifolds:
+interpolation and approximation},
+Found. Comput. Math. \textbf{12} (2012), 625--670.
+\href{https://doi.org/10.1007/s10208-011-9113-5}{doi:10.1007/s10208-011-9113-5}.
+Numbering from
+\href{https://arxiv.org/abs/1012.4852}{arXiv:1012.4852}.
+
+\bibitem{K}
+T.~Karvonen, M.~Kanagawa and S.~S\"arkk\"a,
+\emph{On the positivity and magnitudes of Bayesian quadrature weights},
+Stat. Comput. \textbf{29} (2019), 1317--1333.
+\href{https://doi.org/10.1007/s11222-019-09901-0}{doi:10.1007/s11222-019-09901-0}.
+Numbering from
+\href{https://arxiv.org/abs/1812.08509}{arXiv:1812.08509}.
+
+\bibitem{R}
+S.~T.~Rowe, \emph{Meshfree Methods Using Localized Kernel Bases},
+Ph.D. dissertation, Texas A\&M University, 2015.
+\href{https://hdl.handle.net/1969.1/155219}{hdl:1969.1/155219}.
+
+\end{thebibliography}
+\end{document}

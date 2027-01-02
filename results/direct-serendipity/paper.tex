@@ -1,0 +1,507 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bd}{\partial T}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Direct elements on convex polyhedra]{Direct elements on convex polyhedra\\
+and the cost of nearly coplanar facets}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI Codex agents developed
+the construction and proofs, carried out exact arithmetic checks, drafted
+the paper and separately reviewed the mathematical arguments.}
+\date{December 31, 2026}
+\begin{abstract}
+We construct continuous nodal elements of every order on convex
+polyhedra. The shape functions are piecewise polynomials of the prescribed
+degree on a fan of simplices. For a fixed boundary space, we attain the
+minimum dimension compatible with full trace extension and polynomial
+reproduction. We also determine, up to constants, the best stability
+obtainable from the boundary trace and a given number of interior linear
+measurements. A greedy ordering of the facets gives the upper bound.
+The same facets supply a polynomial that forces the lower bound.
+On a family of six-face cells, fifth-order interpolation with boundary
+data alone loses stability at a rate inverse to the angle between the planes.
+One additional value restores uniform stability.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+At what point does a facet still contribute independent polynomial data,
+yet cease to contribute \emph{stable} data? Consider a triangular
+bipyramid whose two adjacent triangles are approaching a common plane.
+A polynomial of degree five can vanish on five of the six faces.
+Its trace on the sixth can then be very small compared with its value
+inside the cell. The obstruction persists even if one knows the entire
+boundary trace. We give a rule for choosing the number of interior nodes
+and for reconstructing the function at a cost that matches this
+obstruction.
+
+Arbogast, Tao and Wang \cite[after (135)]{ATW} asked for direct finite
+elements on cuboidal hexahedra and suggested an extension to convex
+polytopes. Here \emph{direct} means that shape functions are defined on the
+physical cell. We treat the scalar $H^1$ problem in dimensions two and
+three. Arbogast and Wang give all-order constructions on convex
+polygons \cite{AWpoly} and cuboidal hexahedra \cite{AW}. Sinu,
+Natarajan and Shankar \cite{SNS} construct quadratic serendipity
+elements on convex polyhedra. We allow arbitrary degree and any number
+of maximal facets meeting at a vertex. The mixed problem is separate.
+
+The dimension count and the role of the supporting planes have
+precedents. Christiansen and
+Gillette \cite[Section 3]{CG} give abstract extensions for minimal
+compatible finite element systems. In serendipity nodal virtual elements,
+Beir\~ao da Veiga et al.\ \cite[Sections 3.7 and 4]{VEM} count distinct
+supporting lines or planes and discuss nearly aligned sides. Berrone and
+Teora \cite[Sections 4 and 5]{BT} construct continuous high-order
+functions on a subdivision of a polyhedron. Their QR construction
+suggests using just the missing rank after (21), while the scheme
+analysed there uses $\dim\PP_{r-4}$ interior values in three dimensions.
+An algebraic correction for polygonal shape functions is developed
+in \cite{RePAlg}.
+
+We use the classical recursion for interpolation on hyperplanes
+\cite[Theorems 2.6 and 2.7]{Newton}. Our facet samples in that recursion
+are computed from already prescribed traces. A correction by homogeneous
+extension preserves the resulting polynomial reproduction and fits all
+the boundary data. The choice of facet order matters for the estimates.
+It gives a computable measure of stability at each admissible number
+of interior samples, including the dimension minimum.
+
+\section{A facet product and the main result}
+
+Let $T$ be a compact convex polytope with interior in its $d$-dimensional
+affine hull, $d=2$ or $3$. Write $h=\operatorname{diam}T$ and let $n$
+be the number of facets. Fix $r\ge1$. We write $\PP_k$ for polynomials
+of total degree at most $k$ on the indicated set and put
+\[
+ N_d(k)=\begin{cases}\binom{k+d}{d},& k\ge0,\\0,&k<0.\end{cases}
+\]
+A negative degree means the zero space.
+
+On edges we use $\PP_r$ with its $r+1$ equidistant nodes. Recursively,
+$\mathcal B_T$ consists of all continuous boundary functions whose
+restriction to each facet belongs to the element already chosen there.
+We require \emph{full trace extension}, meaning that every member of
+$\mathcal B_T$ extends to a member of the local space. All choices on
+a common entity are shared. We triangulate each polygon from an interior
+centre and each polyhedron by joining its centre to the face triangles.
+An edge itself is one simplex. This specifies the fan used below.
+
+Write $\ell_F$ for the affine form zero on a facet $F$, nonnegative
+on $T$ and normalized by $\max_T\ell_F=1$. Select facets successively.
+At step $j$, starting at $j=0$, set
+\begin{equation}\label{eq:greedy}
+ W_j(F)=\prod_{i<j}\max_F\ell_{F_i},\qquad
+ G_j=\max_F W_j(F),\qquad W_j(F_j)=G_j .
+\end{equation}
+The empty product is one. Fix ties independently of the data.
+The score is zero on every previously chosen facet and positive on
+each remaining one. Thus $1=G_0\ge\cdots\ge G_{n-1}>0$.
+All maxima of single forms can be taken over vertices.
+
+For uniform estimates assume that $T$ and every positive-dimensional
+proper face contain relative balls of radius $\rho h$ for a fixed
+$\rho>0$. Choose centres of largest such balls as fan centres on each entity. This condition imposes no
+lower bound on the angle between the supporting planes of distinct
+facets. In estimates $c,C>0$ may depend on $r,d,\rho$ and may vary
+between occurrences. A single nondegenerate polytope admits some such
+$\rho$.
+
+\begin{theorem}\label{thm:main}
+Choose $1\le s\le\min(n,r+1)$ and let $m_s=N_d(r-s)$.
+There is a linear map $I_T$ of a trace $g\in\mathcal B_T$ and $m_s$
+interior values $y$ into continuous piecewise $\PP_r$ on the fan.
+It realizes these data, is determined by them, and reproduces $\PP_r(T)$.
+For $s=\min(n,r+1)$ its range has the least dimension for the
+prescribed trace space, full trace extension and polynomial inclusion.
+
+With $D=\max\{\norm{g}_{L^\infty(\bd)},\norm{y}_{\infty}\}$, interpreting
+an empty vector norm as zero, the map satisfies
+\begin{equation}\label{eq:upper}
+ \norm{I_T(g,y)}_{L^\infty(T)}
+  + h\norm{\nabla I_T(g,y)}_{L^\infty(T)}
+ \le C G_{s-1}^{-1} D .
+\end{equation}
+Conversely, suppose $L$ consists of $m<N_d(r-s+1)$ scalar linear
+measurements of $\PP_r(T)$. If $K\ge0$ satisfies
+\begin{equation}\label{eq:lowerhyp}
+ \norm{p}_{L^\infty(T)}
+ \le K \norm{p}_{L^\infty(\bd)}
+ \quad\text{for every }p\in\PP_r(T)\text{ with }Lp=0,
+\end{equation}
+then $K\ge c G_{s-1}^{-1}$.
+\end{theorem}
+
+In particular any polynomial-reproducing reconstruction stable in
+the boundary supremum and the size of its additional linear data
+must satisfy \eqref{eq:lowerhyp}. The lower bound also applies if it
+uses only point samples of the boundary. For a budget of at most
+$m$ additional measurements with
+\[
+ N_d(r-s)\le m<N_d(r-s+1),
+\]
+the optimal cost with the actual boundary supremum is therefore
+comparable to $G_{s-1}^{-1}$. The norm of the map from boundary
+\emph{nodes} to the trace itself is addressed separately below.
+
+\section{Reconstructing the polynomial and extending the trace}
+
+\subsection{Sampling conventions}
+In each entity $U$ of dimension $e\ge1$ inscribe a regular $e$-simplex
+in the concentric half of its chosen largest ball.
+Denote by $X_k(U)$ its barycentric lattice of degree
+$k>0$, by $X_0(U)$ the centre alone and by $X_{-1}(U)$ the empty set.
+The same rule on an edge uses a centred inner segment. These are
+\emph{auxiliary} lattices unless explicitly declared to be nodes.
+Only the usual edge nodes are prescribed on an edge.
+
+Let $J_k^U$ mean polynomial interpolation at $X_k(U)$ in the affine
+hull of $U$. For $k=0$ use the constant interpolant. For $k>0$, if
+$\lambda$ are simplex barycentric coordinates, the basis at the
+lattice point $\alpha/k$, $|\alpha|=k$, is
+\[
+ \prod_{a=0}^e\prod_{b=0}^{\alpha_a-1}
+             \frac{k\lambda_a-b}{\alpha_a-b}.
+\]
+At another lattice point at least one coordinate index is smaller
+than the corresponding $\alpha_a$, so this formula is cardinal.
+The count is $N_e(k)$ and hence the interpolation is exact on $\PP_k$.
+For an interpolant on a facet we extend constantly in the normal
+direction inside the affine hull of $T$. Denote this extension by $E_F$.
+
+\subsection{The polynomial}
+Put $B_j=\prod_{i<j}\ell_{F_i}$, so $B_0=1$. Start with $p_0=0$.
+Using the order in \eqref{eq:greedy}, form for $0\le j<s$
+\begin{equation}\label{eq:newton}
+ q_j=E_{F_j}J_{r-j}^{F_j}\left(\frac{g-p_j}{B_j}\right),
+ \qquad p_{j+1}=p_j+B_jq_j .
+\end{equation}
+Each quotient is evaluated only at the indicated lattice. These
+points belong to the relative interior of $F_j$, where every previous
+factor is strictly positive. The samples of $g$ come from the whole
+facet function already constructed at the previous dimension.
+
+The interior nodes are $X_{r-s}(T)$. For $s\le r$ define
+\begin{equation}\label{eq:bulk}
+ Q=p_s+B_sJ_{r-s}^{T}\left(\frac{y-p_s}{B_s}\right),
+\end{equation}
+where again the quotient is taken at nodes. Otherwise set $Q=p_s$.
+This polynomial of degree at most $r$ has the prescribed interior values.
+
+\begin{lemma}\label{lem:exact}
+For the trace and samples of any $u\in\PP_r(T)$ one has $Q=u$.
+\end{lemma}
+\begin{proof}
+Inductively $u-p_j=B_jv_j$ with $v_j\in\PP_{r-j}$.
+At step $j$, formula \eqref{eq:newton} extends the restriction of
+$v_j$ to the entire facet plane. The polynomial $v_j-q_j$ vanishes
+on that plane, so it has the affine factor $\ell_{F_j}$. This follows
+by taking the form as one coordinate. The induction continues, with
+zero remainder if $s=r+1$. For $s\le r$ the final interpolation in
+\eqref{eq:bulk} recovers $v_s$ exactly.
+\end{proof}
+
+\subsection{The trace correction}
+Write $c_T$ for the chosen fan centre. Every $x\ne c_T$ in $T$ is
+uniquely $x=c_T+t(z-c_T)$ with $z\in\bd$ and $0<t\le1$. Define
+\[
+ Hf(x)=t^r f(z),\qquad \beta(x)=1-t,
+ \qquad Hf(c_T)=0,\quad \beta(c_T)=1 .
+\]
+On each cone $t$ is affine. For $f$ piecewise $\PP_r$ on the boundary
+triangulation, multiplying by $t^r$ clears the denominators of
+$f(c_T+(x-c_T)/t)$. The resulting polynomial on each fan simplex
+has degree at most $r$. The pieces agree on common rays, and $r\ge1$
+gives continuity at the centre. The hat function $\beta$ is continuous,
+piecewise affine and zero on $\bd$.
+
+Write $R$ for restriction to the interior nodes. For a vector $e$ there set
+\[
+ Se=\beta J_{r-s}^T(e/\beta)\quad(s\le r),\qquad Se=0\quad(s=r+1).
+\]
+The degree bound is $1+r-s\le r$ when the term is present.
+This function has zero trace and $RSe=e$. Finally set
+\begin{equation}\label{eq:correct}
+ v=H(g-Q|_{\bd}),\qquad I_T(g,y)=Q+v-S(Rv).
+\end{equation}
+The first correction restores the trace. The second removes exactly
+the change of interior data. Both vanish on polynomial input by
+Lemma~\ref{lem:exact}. With geometric choices fixed, all operations
+are linear in the prescribed data.
+
+\subsection{Dimension and assembly}
+The data map is a bijection from the range of \eqref{eq:correct} onto
+$\mathcal B_T\times\RR^{m_s}$. Every polynomial with zero trace
+contains each of the $n$ distinct affine facet factors. Indeed it
+vanishes on a relatively open subset of each supporting plane.
+These factors are pairwise nonassociate irreducibles, so the
+polynomial trace kernel has dimension $N_d(r-n)$. Any space containing
+$\PP_r$ and mapping onto $\mathcal B_T$ has dimension at least
+$\dim\mathcal B_T+N_d(r-n)$. At maximal $s$ we attain this bound.
+
+On a polygon with $b$ edges the minimal choice gives $br+N_2(r-b)$
+nodes. On a polyhedron with $v_0$ vertices, $e_0$ edges and $n$ facets
+of edge counts $b_F$, the fully minimal choice gives
+\[
+ v_0+(r-1)e_0+\sum_F N_2(r-b_F)+N_3(r-n).
+\]
+Every assignment of the shared boundary nodes gives compatible
+facet functions by induction. Hence assembly on a face-to-face mesh
+gives a continuous, $H^1$-conforming space. Full trace extension is
+part of the dimension comparison throughout.
+
+\section{Stability and its converse}
+
+\subsection{Two estimates for the sampling lattices}
+For the proof rescale $T$ to diameter one. Affine forms, ratios and
+the scores \eqref{eq:greedy} are unchanged by this similarity.
+On any inner simplex of the construction, polynomial interpolation
+and constant normal extension give
+\begin{equation}\label{eq:extrap}
+ \norm{E_F J_k^F f}_{L^\infty(T)}
+ \le C\max_{\xi\in X_k(F)}|f(\xi)|,\qquad 0\le k\le r .
+\end{equation}
+Indeed the barycentric coordinates of every projected point are
+bounded by a constant depending only on $d,\rho$, since the inner
+simplex is regular with circumradius bounded below. Apply the
+cardinal formula. The same argument works on $T$ without extension.
+
+If $a$ is affine and nonnegative on $U$ and $x$ lies in its concentric
+half ball, then
+\begin{equation}\label{eq:form}
+ a(x)\ge c_0\max_U a,\qquad c_0=\frac{\rho}{2+\rho}.
+\end{equation}
+Take a maximizer $z$ and observe that $x+(\rho/2)(x-z)$ is in the
+ball. Applying nonnegativity there gives the inequality. In particular
+$B_j\ge c_0^jG_j$ on the auxiliary lattice on $F_j$, and
+$B_s\ge c_0^s$ on the interior nodes. Also $\beta\ge1/2$ there.
+
+\subsection{Summing the divided corrections}
+Use $a_j=\norm{q_j}_{L^\infty(T)}$. By \eqref{eq:extrap} and
+\eqref{eq:form}, with a single constant $A$ depending only on
+$d,r,\rho$,
+\begin{align}
+ G_j a_j
+ &\le A\left(D+\sum_{k<j}W_k(F_j)a_k\right)
+ \le A\left(D+\sum_{k<j}G_k a_k\right). \label{eq:step}
+\end{align}
+Here $B_k$ on $F_j$ is bounded by the product of the separate
+maxima $W_k(F_j)$. It is essential to use these partial products
+when estimating $p_j$ on the next facet. Estimating every $p_j$
+on all of $T$ before division would compound the losses.
+
+Set $H_j=D+\sum_{k<j}G_k a_k$. Then $H_{j+1}\le(1+A)H_j$,
+and monotonicity of the pivots gives
+\begin{equation}\label{eq:sum}
+ D+G_{s-1}\sum_{j<s}a_j\le H_s\le D(1+A)^s .
+\end{equation}
+Since $0\le B_j\le1$ and $s\le r+1$, we obtain
+$\norm{p_s}_{L^\infty(T)}\le C D/G_{s-1}$. The bulk formula
+\eqref{eq:bulk} satisfies the same bound by \eqref{eq:extrap} and
+\eqref{eq:form}. Homogeneous extension has supremum norm at most
+one as an operator, and $S$ is bounded uniformly by the lattice
+estimate and the lower bound for $\beta$. Equation \eqref{eq:correct}
+now gives the value estimate in \eqref{eq:upper}.
+
+All fan simplices have volume bounded below in the scaled coordinates.
+Indeed their volumes are products of an edge length and successive
+heights divided by $d!$, with each factor bounded below by $\rho$.
+The inverse affine maps from these simplices to a fixed standard
+simplex have bounded linear parts. The fixed-degree polynomial inverse
+inequality there follows from equivalence of norms in finite dimension.
+Transporting it back proves the gradient estimate, with $h^{-1}$ on
+returning to the original cell.
+
+\subsection{A polynomial obstruction}
+The same order of facets gives the converse. Put $B=B_{s-1}$.
+Since $m<N_d(r-s+1)$ there exists a nonzero
+$q\in\PP_{r-s+1}(T)$ such that $L(Bq)=0$. On any facet $F$,
+\[
+ 0\le B|_F\le W_{s-1}(F)\le G_{s-1}.
+\]
+On the concentric half ball $B\ge c_0^{s-1}$ by \eqref{eq:form}.
+The supremum of $q$ on that ball controls its supremum on $T$
+by fixed-degree norm equivalence on two balls of radii $\rho/2$
+and $1$ centred at $c_T$. Consequently
+\[
+ c\norm{q}_{L^\infty(T)}
+ \le\norm{Bq}_{L^\infty(T)}
+ \le K\norm{Bq}_{L^\infty(\bd)}
+ \le K G_{s-1}\norm{q}_{L^\infty(T)} .
+\]
+Cancellation finishes the proof of Theorem~\ref{thm:main}.
+In particular the scale of the final product is independent of the
+tie choices up to the constants in that theorem.
+
+\section{Choosing the number of interior values}
+
+\begin{corollary}\label{cor:threshold}
+Consider a sequence of diameter-one cells with the stated uniform
+ball condition and a fixed number of labelled facets. Suppose the
+cells and their labelled facets converge in Hausdorff distance
+and the supporting planes converge. Let $q$ be the number of distinct
+limiting supporting planes. For a fixed $s$ the extensions of
+Theorem~\ref{thm:main} are uniformly bounded in the boundary
+supremum and the interior values if and only if $s\le q$.
+The smallest uniform budget of interior measurements for the
+extension problem is
+\[
+ N_d(r-\min\{q,r+1\}).
+\]
+\end{corollary}
+\begin{proof}
+The limiting cell has interior and every limiting facet contains a
+relative ball in its plane. These assertions follow by taking limits
+of the centres and, for facets, of orthonormal frames. The normalized
+forms converge. Indeed the positive side is fixed by an interior ball,
+and the maximum distance to a supporting plane is bounded below by
+$2\rho$. The limiting maximum of one form on another labelled facet
+vanishes exactly when the two limiting planes agree.
+
+Take any subsequence with fixed greedy order. While there is an
+unrepresented limiting plane, one candidate has strictly positive
+limiting product. A repeated plane has limiting product zero, so cannot
+be selected at that step. Thus the first $q$ choices have distinct
+limits as planes. Every later choice has a pivot tending to zero.
+There are finitely many orders, so the criterion follows from
+Theorem~\ref{thm:main}. When $q\le r$, apply the lower bound with
+$s=q+1$ to exclude every budget below $N_d(r-q)$. For $q>r$
+the construction already uses no interior values.
+\end{proof}
+
+The criterion concerns exact trace input. For the fully nodal space,
+the following observation explains how to apply it at successive
+dimensions. Let $\Lambda_T$ be the operator norm from all the nodal
+values with the maximum norm to the supremum on $T$. Write $G(T)$
+for the last pivot for the chosen $s$ on $T$. Then
+\begin{equation}\label{eq:recursive}
+ \max\left\{\frac{c}{G(T)},\ \max_{F}\Lambda_F\right\}
+ \le \Lambda_T
+ \le \frac{C}{G(T)}\max\{1,\max_{F}\Lambda_F\}.
+\end{equation}
+For the first lower bound apply \eqref{eq:lowerhyp} with the actual
+interior nodes, using that the boundary samples of a polynomial are
+bounded by its trace supremum. For the second, prescribe arbitrary
+nodal data on one facet and set all remaining nodes to zero.
+The upper bound follows by constructing the boundary functions first.
+Thus fully nodal stability is equivalent to a positive uniform bound
+from below on the last pivots at all polygonal and polyhedral levels.
+The product in the upper bound need not give a matching rate if
+several levels degenerate simultaneously.
+
+\begin{corollary}\label{cor:approx}
+On a face-to-face mesh with the uniform ball condition and the
+positive pivot bounds just described, let $\mathcal I_h$ interpolate
+at all the nodes. For $u\in H^{r+1}(T)$ and $j=0,1$,
+\[
+ |u-\mathcal I_hu|_{H^j(T)}
+ \le C_* h^{r+1-j}|u|_{H^{r+1}(T)},
+\]
+where $H^0$ uses the $L^2$ norm and $C_*$ also depends on the
+pivot bounds. Here $h$ denotes the individual cell diameter.
+\end{corollary}
+\begin{proof}
+Scale to diameter one. Choose $p\in\PP_r$ so every derivative of
+$u-p$ through order $r$, including order zero, has mean zero.
+This is achieved in descending degree by adjusting the monomial
+coefficients of each degree. Repeated use of the Poincar\'e inequality
+on convex domains of bounded diameter gives
+$\norm{u-p}_{H^{r+1}(T)}\le C|u|_{H^{r+1}(T)}$ in scaled coordinates.
+The Sobolev embedding on each uniformly regular fan simplex bounds
+the supremum by this same right-hand side, since $r+1>d/2$.
+Apply \eqref{eq:recursive} and the gradient estimate to the interpolant
+of $u-p$. Polynomial reproduction and rescaling give the result.
+\end{proof}
+
+\section{A six-face example}
+
+Fix $0<\varepsilon<1/32$ and $a=1-\varepsilon$.
+Take the convex hull of
+\[
+ (0,0,0),\quad(2,0,0),\quad(0,2,0),\quad(a,a,1),\quad(a,a,-1).
+\]
+The segment between the last two vertices pierces the interior of
+the base triangle. Thus we have a triangular bipyramid. Its triangular
+facets stay nondegenerate as $\varepsilon\to0$, and the cells contain
+balls of uniformly positive radius, for instance inside the upper
+tetrahedron. The normalized forms are
+\[
+ \frac{x\pm az}{2},\qquad\frac{y\pm az}{2},\qquad
+ 1-\frac{x+y}{2}\pm\varepsilon z .
+\]
+The last two planes make angle $2\arctan(\sqrt2\,\varepsilon)$,
+by their normals. The two facets have mutual maxima $2\varepsilon$. For every
+other ordered pair of distinct facets the maximum is at least $1/2$,
+by evaluating at the vertices. Before five distinct plane classes
+have been selected, a choice from a fresh class has score at least
+$1/16$. Repeating the last class has score at most $2\varepsilon$.
+Consequently
+\[
+ G_4\ge1/16,\qquad \varepsilon/8\le G_5\le 2\varepsilon .
+\]
+At $r=5$ the minimal choice $s=6$ uses no interior values.
+The triangular facet spaces at minimal dimension are simply $\PP_5$
+by inclusion and dimension. They are uniformly stable here. Thus the
+nodal norm grows as $\varepsilon^{-1}$, by \eqref{eq:recursive}.
+Taking $s=5$ requires just one interior value and gives a uniform bound.
+
+The loss with zero interior values can also be seen directly.
+The polynomial
+\[
+ (x^2-a^2z^2)(y^2-a^2z^2)(2-x-y)
+\]
+vanishes on the first four facets. On the last two, $|2-x-y|\le
+2\varepsilon$. Its value at $(1/2,1/2,0)$ is $1/16$ for every
+$\varepsilon$. The estimate concerns the interpolation operator even
+in exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{ATW} T. Arbogast, Z. Tao and C. Wang,
+\emph{Direct serendipity and mixed finite elements on convex quadrilaterals},
+Numer. Math. \textbf{150} (2022), 929--974.
+\href{https://doi.org/10.1007/s00211-022-01274-3}{doi:10.1007/s00211-022-01274-3}.
+\bibitem{AWpoly} T. Arbogast and C. Wang,
+\emph{Direct serendipity and mixed finite elements on convex polygons},
+Numer. Algorithms \textbf{92} (2023), 1451--1483.
+\href{https://doi.org/10.1007/s11075-022-01348-1}{doi:10.1007/s11075-022-01348-1}.
+\bibitem{AW} T. Arbogast and C. Wang,
+\emph{Direct serendipity finite elements on cuboidal hexahedra},
+Comput. Methods Appl. Mech. Engrg. \textbf{433} (2025), 117500.
+\href{https://doi.org/10.1016/j.cma.2024.117500}{doi:10.1016/j.cma.2024.117500}.
+\bibitem{SNS} A. Sinu, S. Natarajan and K. Shankar,
+\emph{Quadratic serendipity finite elements over convex polyhedra},
+Int. J. Numer. Methods Eng. \textbf{113} (2018), 109--129.
+\href{https://doi.org/10.1002/nme.5605}{doi:10.1002/nme.5605}.
+\bibitem{VEM} L. Beir\~ao da Veiga, F. Brezzi, L. D. Marini and A. Russo,
+\emph{Serendipity nodal VEM spaces} (2015).
+\href{https://arxiv.org/abs/1510.08477}{arXiv:1510.08477}.
+\bibitem{RePAlg} S. Berrone, C. Canuto, M. Pintore and G. Teora,
+\emph{RePAlg: REcover Polynomial completeness ALGorithm for arbitrary
+polytopal basis functions} (2026).
+\href{https://arxiv.org/abs/2611.40835}{arXiv:2611.40835}.
+\bibitem{BT} S. Berrone and G. Teora,
+\emph{The Zipped Finite Element Method on polyhedral meshes},
+preprint, September 2026.
+\href{https://arxiv.org/abs/2609.22955}{arXiv:2609.22955}.
+\bibitem{CG} S. H. Christiansen and A. Gillette,
+\emph{Constructions of some minimal finite element systems} (2015).
+\href{https://arxiv.org/abs/1504.04670v2}{arXiv:1504.04670v2}.
+\bibitem{Newton} M. Hecht, K. Gonciarz, J. Michelfeit, V. Sivkin and I. F. Sbalzarini,
+\emph{Multivariate interpolation in unisolvent nodes---lifting the
+curse of dimensionality} (2024).
+\href{https://arxiv.org/abs/2010.10824v3}{arXiv:2010.10824v3}.
+\end{thebibliography}
+\end{document}

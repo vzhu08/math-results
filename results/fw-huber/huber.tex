@@ -1,0 +1,447 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Frank--Wolfe on a nuclear norm ball]{Sharp open-loop Frank--Wolfe rates for Huber loss on a nuclear norm ball}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed this research. OpenAI GPT-6.3 Astra identified the question,
+developed the proofs and drafted the manuscript. Separate AI sessions checked the arguments
+and the scope of the scalar recurrence.}
+\date{December 31, 2026}
+\begin{abstract}
+For Huber loss on observed matrix entries, suppose a minimizer lies in the relative interior
+of the face exposed by its gradient. With step $\ell/(t+\ell)$, the sharp primal error
+orders are $t^{-\ell}$ for $0<\ell<2$, $t^{-2}\log t$ for $\ell=2$ and $t^{-2}$ for
+$\ell>2$. The Frank--Wolfe gap and the running primal-dual bound can both decay as slowly
+as $1/t$ when $\ell>1$. We split the loss by minimizing along the image of the exposed
+face. This gives a quadratic estimate for the part controlled by motion within that face,
+even at Huber breakpoints. A two-row example forces the logarithm at the critical step.
+\end{abstract}
+\maketitle
+
+\section{The problem and the rates}
+
+Let $\cI$ be a nonempty set of $m$ positions in a real rectangular matrix. For a radius $R>0$
+and a parameter $\rho>0$, consider
+\begin{equation}\label{problem}
+ \min_{X\in\cC} f(X),\qquad f(X)=\frac1m\sum_{(i,j)\in\cI} H_\rho(A_{ij}-X_{ij}),
+ \qquad \cC=\{X:\norm X_*\le R\},
+\end{equation}
+where $\norm{\cdot}_*$ is the sum of the singular values and
+\[
+ H_\rho(s)=
+ \begin{cases}
+ s^2/2 & |s|\le\rho,\\
+ \rho |s|-\rho^2/2 & |s|>\rho .
+ \end{cases}
+\]
+We use the Frobenius inner product and its norm on matrices. For a fixed real
+$\ell>0$ and any $X_0\in\cC$, set
+\begin{equation}\label{update}
+ S_t\in\argmin_{S\in\cC}\ip{\nabla f(X_t)}S,\qquad
+ X_{t+1}=(1-a_t)X_t+a_t S_t,\qquad a_t=\frac{\ell}{t+\ell}.
+\end{equation}
+The three errors are
+\begin{align*}
+ E_t&=f(X_t)-\min_{\cC} f,\qquad
+ \gap_t=\ip{\nabla f(X_t)}{X_t-S_t},\\
+ \pd_t&=E_t+\min_{0\le j\le t}(\gap_j-E_j).
+\end{align*}
+Convexity gives $E_t\le\pd_t\le\gap_t$.
+
+Wirth, Pe\~na and Pokutta \cite[Section~6.5, (53) and Figure~10]{WPP} ask for a
+characterization of acceleration on the nuclear norm ball after observing different
+decay rates for these errors at $\ell=4$. See also \cite[Remark~5.1]{adaptive}.
+Our condition on a minimizer $X_*$ uses the face exposed by its gradient. We require
+\begin{equation}\label{face}
+ G=\nabla f(X_*),\qquad F=\argmin_{X\in\cC}\ip GX,\qquad X_*\in\ri F .
+\end{equation}
+
+\begin{theorem}\label{main}
+Suppose some minimizer of \eqref{problem} satisfies \eqref{face}. Then every
+choice of the linear minimizers in \eqref{update} satisfies
+\begin{equation}\label{table}
+ E_t=
+ \begin{cases}
+ O(t^{-\ell}) & 0<\ell<2,\\
+ O(t^{-2}\log t) & \ell=2,\\
+ O(t^{-2}) & \ell>2,
+ \end{cases}
+ \qquad
+ \pd_t\le\gap_t=O(t^{-\min\{\ell,1\}}).
+\end{equation}
+For each $\ell$ all three orders are sharp over this class, allowing separate examples.
+If $F$ is a singleton, all three errors are $O(t^{-\ell})$, sharply, even when one
+allows an arbitrary convex objective with Lipschitz gradient in place of \eqref{problem}.
+\end{theorem}
+
+All constants can depend on the instance, the starting point and $\ell$.
+For $G\ne0$ the relative interior hypothesis is strict complementarity. If $G=0$
+it asks for an interior minimizer. The theorem allows missing entries, nonunique
+solutions and residuals exactly at the breakpoints. It does not identify which
+regime holds in any particular data set. The case where the optimal set misses
+the relative interior of the exposed face remains outside the theorem.
+
+The singleton estimate follows the strong growth argument of
+\cite[Section~3]{WPP}. In the other cases the oracle can keep moving between
+distant points of $F$. The local dual sharpness approach of \cite[pp.~21--22]{LDS}
+also encounters this obstruction. Methods using several singular directions or
+additional projections \cite[Section~2.2.2]{kfw}, \cite[Definitions~1--2]{garber}
+change the oracle. Here a single linear minimization suffices.
+
+A logarithm in the primal error at $\ell=2$ already occurs on the planar
+$\ell_4$ ball \cite[Theorem~1 and the quartic example]{sharp}.
+The geometric hypothesis there requires a ball about the midpoint of the
+minimizer and every other feasible point, with positive radius for distinct
+points. In our logarithmic example a whole segment through $X_*$ lies in the
+exposed face. The normal error comes from switching between two rows
+whose oracle directions depend on their observed entries.
+
+\section{The upper estimates}
+
+Put $D(X)=\ip G{X-X_*}$ and $d(X)=\dist(X,F)$. First we record a
+quadratic bound on the distance to the entire face.
+
+\begin{lemma}\label{expose}
+There is $c>0$ such that $D(X)\ge c\,d(X)^2$ on $\cC$.
+\end{lemma}
+\begin{proof}
+If $G=0$ both sides vanish. Otherwise the symmetric dilation
+\[
+ M=\begin{pmatrix}0&-G\\-G^\top&0\end{pmatrix}
+\]
+has largest eigenvalue $\sigma=\norm G_{\mathrm{op}}>0$. Write $U$ for
+its top eigenspace and $\delta$ for the gap to the next distinct eigenvalue.
+For an atom $X=Ruv^\top$ with unit factors, set $z=(u,v)/\sqrt2$. Then
+\[
+ D(X)=R(\sigma-z^\top Mz)\ge R\delta\,\dist(z,U)^2 .
+\]
+Indeed the minimum of the linear form on the ball is $-R\sigma$ by the
+singular value decomposition. There is a unit $z'\in U$ at distance at most
+$\sqrt2\dist(z,U)$ from $z$, obtained by normalizing the orthogonal
+projection when nonzero. The two blocks of $z'$ have equal norm by the
+eigenvector equations. Thus $z'=(u',v')/\sqrt2$ yields an atom of $F$.
+Its distance from $X$ is at most $R(\norm{u-u'}+\norm{v-v'})\le 2R\norm{z-z'}$.
+This proves the bound with $c=\delta/(8R)$ on atoms. They generate the
+ball by convex combination, and squared distance to $F$ is convex.
+\end{proof}
+
+In the estimates below $C,c$ denote positive constants which may change between
+lines. Suppress $t$ in one update, using $X,S,a$ and a prime for the next iterate.
+Smoothness and convexity give
+\begin{equation}\label{basic}
+ 0\le D(X)\le E,\qquad
+ E'\le E-a\gap+C a^2\norm{S-X}^2\le(1-a)E+C a^2 .
+\end{equation}
+For $1\le i\le t$,
+\begin{equation}\label{product}
+ \prod_{j=i}^{t-1}(1-a_j)\asymp(i/t)^\ell .
+\end{equation}
+This follows by summing $-\log(1+\ell/j)=-\ell/j+O(j^{-2})$.
+The same comparison holds with $1-a_j+C a_j^2$ in place of $1-a_j$.
+Iterating \eqref{basic} yields $E_t=O(H_t)$, where for $t\ge2$
+\[
+ H_t=\begin{cases}
+ t^{-\ell}&\ell<1,\\
+ t^{-1}\log t&\ell=1,\\
+ t^{-1}&\ell>1.
+ \end{cases}
+\]
+
+If $F=\{X_*\}$, compare the oracle with $X_*$ to get
+$D(S)\le C d(X)d(S)$, by Lipschitz continuity of the gradient.
+Lemma~\ref{expose} gives $d(S)\le C d(X)$. Expanding the gap around $G$
+yields $\gap\le D(X)+C d(X)^2\le C E$. Since $\norm{S-X}^2\le C E$,
+\eqref{basic} and \eqref{product} give all three singleton estimates.
+
+\subsection{Splitting the Huber remainder}
+
+Let $B$ extract the observed entries and divide them by $\sqrt m$. Put
+$w=B(X-X_*)$, $W=B(S-X_*)$, so $w'=(1-a)w+aW$.
+We can write $E=D(X)+h_0(w)$ with $h_0\ge0$. The zero set $K$ of $h_0$ is
+a product of singletons and half-lines containing zero. On a neighborhood of $K$,
+\begin{equation}\label{hub}
+ h_0(w)=h(w):=\tfrac12\dist(w,K)^2,\qquad
+ \nabla f(X)=G+B^\top g,\qquad g=\nabla h(w)=w-\Pi_K w ,
+\end{equation}
+where $\Pi$ denotes Euclidean projection. Indeed, in each coordinate we subtract
+the tangent line to the Huber loss at the reference residual. The zero set is a
+singleton for a residual strictly inside the quadratic interval. At and beyond
+an endpoint it is the half-line on which the tangent line agrees with the loss.
+Just outside this zero set the remainder is half the squared displacement back
+to it in the scaled coordinate. Since $w$ stays bounded and $h_0(w)\le E\to0$,
+\eqref{hub} holds along the entire tail of the sequence.
+
+Let $T=\operatorname{span}B(F-X_*)$ with orthogonal projector $P$, and put
+$Q=I-P$. By \eqref{face}, $B(F-X_*)$ contains a ball in $T$ of radius $r>0$
+centered at zero. Let $V$ be a nearest point of $F$ to $S$. Comparing the
+oracle first with points mapping to this ball and then with $V$ gives
+\begin{align}
+ D(S)+\ip gW&\le-r\norm{Pg},\label{ball}\\
+ D(S)+\ip g{B(S-V)}&\le0.\label{near}
+\end{align}
+In particular, \eqref{near} and Lemma~\ref{expose} give
+\begin{equation}\label{small}
+ d(S)\le C\norm g,\qquad D(S)\le C\norm g^2\le C E .
+\end{equation}
+Subtracting the image of a nearest point in $F$ gives $\norm{Qw}\le C d(X)$
+and $\norm{QW}\le C d(S)$.
+
+Consider the best value of $h$ under arbitrary shifts parallel to $T$,
+\[
+ b(w)=\min_{\xi\in T}h(w+\xi)=\tfrac12\dist(Qw,QK)^2,\qquad
+ u(w)=h(w)-b(w).
+\]
+The formula follows by first minimizing $\norm{w+\xi-k}$ over $\xi$ at
+fixed $k\in K$, then using closedness of the polyhedron $QK$.
+Write $q=\nabla b(w)=Qw-\Pi_{QK}(Qw)$ and $p=\nabla u(w)=g-q$.
+
+\begin{lemma}\label{split}
+On the bounded set of observed displacements,
+\[
+ \tfrac14\norm p^2\le u(w)\le C\norm{Pg}^2 .
+\]
+\end{lemma}
+\begin{proof}
+The two half-squared distances have $1$-Lipschitz gradients,
+by the projection inequality. Thus $u$ is nonnegative with $2$-Lipschitz
+gradient. Testing it at $w-p/2$ proves the lower bound.
+
+Coordinatewise projection onto $K$ makes $Pg$ affine on each of finitely
+many closed polyhedral cells. A zero of $Pg$ minimizes $h$ on its translate
+of $T$ by convexity, so both $u$ and $p$ vanish there. On a cell containing
+a zero, Hoffman's bound \cite{hoffman} on the cell inequalities together
+with the affine equations $Pg=0$ gives a zero in the cell at distance at
+most $C\norm{Pg}$. Smoothness from that zero gives the upper estimate.
+On any remaining cell intersected with a closed ball containing all the
+displacements, $\norm{Pg}$ has positive minimum if the intersection is
+nonempty. Boundedness of $u$ there completes the proof.
+\end{proof}
+
+\subsection{Two recursions}
+
+We abbreviate $u(w)$ and $b(w)$ by $u,b$. Since $0\in K$,
+$\ip gw\ge\norm g^2$ and $\ip qw\le\norm{Qw}^2\le C E$.
+Also $|\ip qW|\le C\norm q\,d(S)\le C E$ by \eqref{small} and $b\le E$.
+Using \eqref{ball} and Lemma~\ref{split} we obtain
+\begin{equation}\label{drift}
+ u'\le u+a\ip p{W-w}+C a^2
+     \le u-c a\sqrt u+C a E+C a^2 .
+\end{equation}
+This implies $\sqrt{u_t}=O(H_t)$. To see it, put $x_t=\sqrt{u_t}$.
+For a sufficiently large constant $K_0$, if $x_t\ge K_0 H_t$ then
+\eqref{drift} gives $x_{t+1}^2\le x_t^2-(c/2)a_t x_t$, hence
+$x_{t+1}\le x_t-(c/4)a_t$. Always $x_{t+1}\le x_t+C a_t$ by smoothness
+and $\norm p\le2\sqrt u$. Since $a_t=O(H_t)$ and $H_t-H_{t+1}=o(a_t)$,
+the bound $x_t\le M H_t$ is preserved on a tail for large fixed $M>K_0$.
+Indeed the decrease suffices above $K_0 H_t$ and the one-step growth bound
+suffices below it. The bound must be reached since $\sum a_t$ diverges.
+
+For the second recursion use $q\perp T$ in \eqref{near} to get
+\[
+ \ip qW\le-D(S)+C\norm p\,d(S)\le-\tfrac34D(S)+C u .
+\]
+As $\ip qw\ge 2b$, applying smoothness in the projected coordinates gives
+\[
+ b'\le(1-2a)b-\tfrac34aD(S)+C a u+C a^2\big(D(X)+D(S)\big).
+\]
+Adding twice this estimate to $D(X')=(1-a)D(X)+aD(S)$ leaves a
+nonpositive coefficient of $D(S)$ for small $a$. Thus $L_t=D(X_t)+2b_t$
+satisfies
+\begin{equation}\label{recover}
+ L_{t+1}\le(1-a_t+C a_t^2)L_t+C a_t u_t,\qquad
+ L_t\le C t^{-\ell}\Big(1+\sum_{i=2}^{t-1} i^{\ell-1}H_i^2\Big)
+\end{equation}
+by \eqref{product}. The sum is bounded for $\ell<2$, including $\ell=1$,
+grows logarithmically at $2$ and is $O(t^{\ell-2})$ above $2$.
+Since $E_t\le L_t+u_t$ on the tail, this proves the primal bounds.
+
+When $\ell=1$ we can now apply \eqref{drift} again with $H_t=1/t$.
+Finally
+\[
+ \gap=D(X)-D(S)+\ip p{w-W}+\ip q{Qw-QW}\le C(E+\sqrt u),
+\]
+since $\norm q^2+D(X)+D(S)\le C E$. This proves both remaining upper bounds.
+
+\section{Matching examples}
+
+All examples have radius one. A lower bound needs only one permitted choice
+when there is a tie. The same instance will work for every horizon in each example.
+
+\subsection{The singleton rate}
+
+On a $1\times 2$ row ball, observe both entries with target $(2,0)$,
+$\rho=4$ and initial point $(0,1)$. The objective is a quarter of the
+squared Euclidean distance to the target. The minimizer $(1,0)$ is the
+only point in $F$. Since $X_1=(2,-1)/\sqrt5$, we have $D(X_1)>0$ and
+\[
+ E_t\ge D(X_t)\ge D(X_1)\prod_{j=1}^{t-1}(1-a_j)\gtrsim t^{-\ell}.
+\]
+This also gives the lower bounds in \eqref{table} for the primal error
+below $2$ and for both gaps when $\ell\le1$.
+
+\subsection{Slow gaps on a diagonal}
+
+In a $2\times2$ matrix observe just the diagonal, with targets $2,2$,
+$\rho=4$ and $X_0=0$. At $X_*=I/2$ the gradient is $-3I/4$. Its exposed
+face is the set of positive semidefinite matrices of trace one, by equality
+in the trace bound. Thus \eqref{face} holds. Choose the first diagonal
+vertex at time zero and subsequently use the vertex for the smaller entry.
+This minimizes the linear objective since the gradient is diagonal.
+
+For $t\ge1$ the diagonal entries are $(1+d_t)/2,(1-d_t)/2$, where
+$d_1=1$. As long as $d_t\ne0$,
+\[
+ d_{t+1}=\frac{t d_t-\ell\operatorname{sign}(d_t)}{t+\ell},
+ \qquad E_t=\frac{d_t^2}{8},\qquad \gap_t=\frac{|d_t|+d_t^2}{4}.
+\]
+For $\ell>1$, $Y_t=(-1)^{t-1}t d_t$ lies in $(0,\ell)$ by induction
+using $Y_{t+1}=r_t(\ell-Y_t)$ with $r_t=(t+1)/(t+\ell)$.
+Moreover $Y_{t+2}$ is a convex combination of $Y_t$ and
+$\ell(t+2)/(2t+\ell+2)$, with weight $r_t r_{t+1}$ on $Y_t$.
+It follows that
+\[
+ Y_t\ge c_0=\min\{1,\ell/2,2(\ell-1)/(\ell+1)\}>0.
+\]
+Thus $E_t\ge c_0^2/(8t^2)$ and $\gap_t-E_t\ge c_0/(4t)$.
+At time zero $\gap_0-E_0=1/8$. Consequently
+$\pd_t\ge E_t+\min\{1/8,c_0/4\}/t$ for $t\ge1$.
+Taking the best dual value over the history still gives order $1/t$.
+
+\subsection{Why the critical logarithm is necessary}
+
+Set $\ell=2$. In a $2\times4$ matrix observe positions $(1,1),(1,2)$
+in the first row and $(2,3),(2,4)$ in the second. Call each observed pair a
+block. Use $\rho=1$, $X_0=0$ and targets $(2,b)$ in each block, with
+\[
+ U(s)=\frac{(1,s)}{\sqrt{1+s^2}},\qquad
+ \psi(s)=\frac{s}{\sqrt{1+s^2}},\qquad
+ s_0=\tfrac12,\quad \lambda=\psi(s_0)=1/\sqrt5,\quad
+ b=\tfrac12+\lambda/2 .
+\]
+Let $V$ have $U(s_0)$ in both blocks and zeros elsewhere. Then $VV^\top=I$.
+At $X_*=V/2$ the gradient is $G=-\sqrt{1+s_0^2}\,V/4$. Its exposed face
+is $\{HV:H\succeq0,\ \operatorname{tr}H=1\}$. Indeed a maximizing atom
+$uv^\top$ for $V$ satisfies $v=V^\top u$ by equality in Cauchy--Schwarz.
+Taking convex combinations gives precisely this face. Thus $X_*$ satisfies
+\eqref{face} and is optimal by convexity.
+
+Let $p$ be the sum of the two first entries of the blocks and $x,y$ their
+respective second entries. At each step choose a block with smaller second
+entry, breaking ties either way. In that block put
+\[
+ (w,v)=U(s),\qquad s=b-\min\{x,y\},
+\]
+and put zeros elsewhere in $S$. Inductively $x,y\ge0$ and $x+y\le b$.
+In fact $b/2\le s\le b<1$ implies $0<v=\psi(s)\le b$, which preserves
+these inequalities by the update. Both first residuals are at least one
+and the second residuals lie in $[0,1]$. Thus the rows of $-4\nabla f$
+have disjoint supports and their nonzero blocks are $(1,b-x)$ and $(1,b-y)$.
+The larger row norm equals the operator norm, so this choice is an exact
+linear minimizer. The objective and its minimum are
+\begin{equation}\label{scalar}
+ f(X)=\frac{3-p+((b-x)^2+(b-y)^2)/2}{4},\qquad
+ f(X_*)=\frac{3-2\lambda+1/4}{4}.
+\end{equation}
+
+Write $A_t=|\min\{x,y\}-\lambda/2|=|s-s_0|$, $d_t=|x-y|$,
+$Z_t=|x+y-\lambda|$ and $R_t=t(t+1)D(X_t)$ in this example.
+We will use four estimates for the cost of switching rows.
+\begin{align}
+ d_t+d_{t+1}&\ge\frac{1}{2(t+2)},&
+ d_t&\le Z_t+2A_t,\label{delta}\\
+ (t+2)Z_{t+1}&\le tZ_t+2A_t,&
+ (t+1)A_t^2&\le16(R_{t+1}-R_t).\label{cost}
+\end{align}
+Indeed $(t+2)(x'-y')=t(x-y)\pm2v$ and $v\ge \psi(1/3)>1/4$
+since $b/2>1/3$. Also $d_t=x+y-2\min\{x,y\}$. For the sum of the
+entries use $|v-\lambda|\le |s-s_0|$ since $\psi$ is $1$-Lipschitz.
+For the last inequality observe that
+\[
+ D(S)=\frac{\sqrt{1+s_0^2}}4\big(1-U(s_0)\cdot U(s)\big)
+ \ge\frac{(s-s_0)^2}{8\sqrt{1+s_0^2}(1+s^2)}
+ \ge\frac{A_t^2}{32}.
+\]
+The first inequality uses $1-c\ge (1-c^2)/2$ for the inner product $c$
+of the two unit vectors. Since $D(X)=(5\lambda/2-p-(x+y)/2)/4$, the update gives
+$R_{t+1}-R_t=2(t+1)D(S)$.
+
+To sum these estimates put $P_t=d_t+2t Z_t$ and write
+$\Delta P_t=P_{t+1}-P_t$, with the same convention for $R_t$.
+From \eqref{delta}--\eqref{cost},
+\[
+ \Delta P_t
+ \le 2d_{t+1}-\frac1{2(t+2)}+4A_t-2Z_{t+1}
+ \le 4(A_t+A_{t+1})-\frac1{2(t+2)} .
+\]
+Apply $4A_i\le32(t+2)A_i^2+1/(8(t+2))$ at $i=t,t+1$ and
+use \eqref{cost} again to obtain
+\[
+ 4\Delta P_t+\frac1{t+2}\le4096\Delta R_t+2048\Delta R_{t+1}.
+\]
+Since $P_0=R_0=0$, $P_t\ge0$ and $R_t$ is nondecreasing, summing over
+$0\le t<N-1$ yields, for every $N\ge1$,
+\begin{equation}\label{lower}
+ E_N\ge D(X_N)\ge
+ \frac{1}{6144N(N+1)}\sum_{j=2}^N\frac1j .
+\end{equation}
+This completes the proof of Theorem~\ref{main}.
+
+In particular the relaxed gaps condition of \cite[Definition~2.2 and
+Theorem~5.2]{WPP} with exponent $1/2$ cannot give a quadratic rate on this
+trajectory. It would require either $E_t$ below a constant multiple of
+$a_t^2$ or $\gap_t$ above a positive constant times $\sqrt{E_t}$.
+Both alternatives fail eventually by \eqref{lower} and \eqref{table}.
+At the value $\ell=4$ of the original experiments, the theorem instead
+gives quadratic primal decay under \eqref{face} and quartic decay of all
+three errors when the exposed face is a single point.
+
+\begin{thebibliography}{9}
+\bibitem{kfw} L.~Ding, J.~Fan and M.~Udell,
+$k$FW: A Frank--Wolfe style algorithm with stronger subproblem oracles,
+\href{https://arxiv.org/abs/2006.16142v2}{arXiv:2006.16142v2}, 2021.
+
+\bibitem{garber} D.~Garber, Accelerated Frank--Wolfe algorithms:
+Complementarity conditions and sparsity, preprint,
+\href{https://arxiv.org/abs/2511.02821}{arXiv:2511.02821}, 2025.
+
+\bibitem{hoffman} A.~J.~Hoffman, On approximate solutions of systems of linear inequalities,
+\emph{J. Res. Nat. Bur. Standards} \textbf{49} (1952), 263--265.
+
+\bibitem{LDS} S.~Pokutta, Frank--Wolfe beyond $1/t$ convergence,
+\href{https://arxiv.org/abs/2604.28006v3}{arXiv:2604.28006v3}, 2026.
+
+\bibitem{sharp} S.~Pokutta,
+\href{https://lemmata.iol.berlin/nonstationary-open-loop-frank-wolfe}{Sharp open-loop
+Frank--Wolfe rates at a nonstationary optimum}, Lemmata, 7 December 2026.
+
+\bibitem{WPP} E.~Wirth, J.~Pe\~na and S.~Pokutta,
+\href{https://doi.org/10.1007/s10107-024-02180-2}{Accelerated affine-invariant
+convergence rates of the Frank--Wolfe algorithm with open-loop step-sizes},
+\emph{Math. Program.} \textbf{214} (2025), 201--245.
+\href{https://doi.org/10.1007/s10107-025-02214-3}{Correction}, 941--942.
+
+\bibitem{adaptive} E.~Wirth, J.~Pe\~na and S.~Pokutta,
+\href{https://doi.org/10.1007/s10589-026-00817-w}{Adaptive open-loop step-sizes
+for accelerated convergence rates of the Frank--Wolfe algorithm},
+\emph{Comput. Optim. Appl.} \textbf{95} (2026), 679--698.
+\end{thebibliography}
+\end{document}

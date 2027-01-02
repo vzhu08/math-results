@@ -1,0 +1,257 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\title[Single-square certificates for gradient descent]{An obstruction to single-square certificates\\
+for constant-step gradient descent}
+\author{Vincent Zhu}
+\thanks{Vincent Zhu directed the research. OpenAI GPT-6.3 Astra identified
+the question, developed the proof and drafted the manuscript. An independent
+session checked the argument and its scope against the original sources.}
+\date{December 31, 2026}
+
+\begin{abstract}
+A performance estimation certificate for gradient descent can leave
+a single squared norm as its quadratic remainder. We show that, away
+from the balance of the quadratic and Huber bounds, no fixed positive
+step admits the certificate of Bok and Altschuler at arbitrarily large
+horizons. In fact, for $n\ge 32$ steps the normalized step size $h$ must
+satisfy $0<2-h<16n^{-3/4}$. The argument allows a free positive rate
+and arbitrary nonnegative multipliers with no edges into the optimum.
+It bounds the mass sent by the terminal iterate to each initial segment
+and tests that mass against a geometric sequence.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+
+Consider gradient descent $x_{i+1}=x_i-hg_i$ for a convex function
+with $1$-Lipschitz gradient, where $g_i=\nabla f(x_i)$ and $h>0$.
+Write $f_i=f(x_i)$, and let $*$ denote a minimizer with $g_*=0$.
+For an integer $n\ge1$ put $I=\{0,\ldots,n\}$ and
+\[
+ Q_{ij}=f_i-f_j-\langle g_j,x_i-x_j\rangle
+             -\tfrac12\norm{g_i-g_j}^2 .
+\]
+These expressions are nonnegative on smooth convex data.
+Bok and Altschuler \cite[Theorem 3.4]{BA} use the identity
+\begin{equation}\label{eq:id}
+ \sum_{\substack{i\in I\cup\{*\}\\j\in I}}\lambda_{ij} Q_{ij}
+ +\frac12\left\|x_0-x_*-\sum_{i\in I}\gamma_i g_i\right\|^2
+ =R(f_*-f_n)+\frac12\norm{x_0-x_*}^2
+\end{equation}
+to transfer a guarantee to composite optimization. A certificate consists
+of $R>0$, $\lambda_{ij}\ge0$ and real $\gamma_i$ making \eqref{eq:id}
+a formal identity after the updates are substituted. In particular, it
+must hold for arbitrary function values and gradients, even when they
+do not come from any interpolating function. The second index never
+equals $*$. We impose no sparsity conditions.
+
+The discussion in \cite[Section 7]{BA} singles out constant-step
+gradient descent as an example for which this structure is in question.
+We restrict attention to pairs $(n,h)$ off the balance curve
+\begin{equation}\label{eq:bal}
+             (1+2nh)(1-h)^{2n}=1 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Suppose $n\ge1$, $h>0$ and \eqref{eq:bal} fails. If \eqref{eq:id}
+has a certificate, then $R=1+2nh$, $1\le h<2$ and
+$(1+2nh)(1-h)^{2n}<1$. For $n\ge32$ one also has
+\[
+                           2-h<16n^{-3/4}.
+\]
+Consequently, for each fixed $h>0$ the identity is impossible at all
+sufficiently large non-balanced horizons, even when all the coefficients
+may depend on $n$.
+\end{theorem}
+
+The balance restriction separates the question from the structured
+certificate in \cite[Conjecture 2]{GSW} and its treatment for $n\ge3$
+in \cite{Z}. Balance also enters the composition criterion in
+\cite[Proposition 4]{Comp} for a constant schedule. A proof of a
+function-value bound may use a higher-rank positive semidefinite
+remainder, as allowed in \cite[Theorem 4.1 and Appendix B]{K}.
+Theorem~\ref{thm:main} concerns only the particular identity
+\eqref{eq:id}. It leaves open which non-balanced steps in the
+necessary window admit that identity.
+
+\section{Three tests of the identity}
+
+Use scalar variables and normalize $x_*=f_*=0$. This specialization is
+necessary also in higher dimension by restricting the data to a line.
+Put $c_i=\lambda_{*i}$, $w_{ij}=\lambda_{ij}$ for $i,j\in I$ and
+discard the zero self-edges. Write
+\[
+ S_i(g)=\sum_{\ell<i}g_\ell,\qquad A_i(g)=g_i+hS_i(g),\qquad
+ M(g)=\sum_i c_i g_i.
+\]
+Unqualified sums run over $I$. Matching the terms in $x_0g_i$ and $f_i$
+in \eqref{eq:id} gives
+\begin{equation}\label{eq:flow}
+  \gamma_i=c_i,\qquad \sum_j(w_{ij}-w_{ji})=c_i-R\ind_{\{i=n\}},
+  \qquad \sum_i c_i=R.
+\end{equation}
+The vector of coefficients of the square is thus nonnegative.
+
+Set $x_0=0$ and $f_i=x_i g_i-g_i^2/2$ in \eqref{eq:id}.
+Then $Q_{*i}=0$ and $Q_{ij}=-(g_i-g_j)A_i(g)$ for $i,j\in I$. Hence
+\begin{equation}\label{eq:energy}
+ M(g)^2=R g_n\big(2A_n(g)-g_n\big)
+                  +2\sum_{i,j}w_{ij}(g_i-g_j)A_i(g).
+\end{equation}
+With $g=\ind$ the all-ones vector, this says $R^2=R(1+2nh)$,
+so $R=1+2nh$. We use the polarization of \eqref{eq:energy} at $g,v$,
+obtained by subtracting their two identities from that of $g+v$ and
+dividing by two.
+
+\begin{lemma}\label{lem:terminal}
+Let $r=1-h$, $q_i=r^i$, $m=M(q)$ and $t=c_n$. Then
+\begin{align}
+ (1-m)^2+Rr^{2n}&=1,\label{eq:quad}\\
+ t^2&=R+2\sum_{j<n} w_{nj},\label{eq:term}\\
+ t(1-m)&=\sum_{j<n}w_{nj}(r^j-r^n).\label{eq:pair}
+\end{align}
+In particular $\sqrt R\le t\le R$.
+\end{lemma}
+
+\begin{proof}
+Since $A_i(q)=1$ for all $i$, the sum without the factor $2$ in
+\eqref{eq:energy} equals $m-Rr^n$ by \eqref{eq:flow}. This proves
+\eqref{eq:quad}. The last coordinate vector $e_n$ has
+$A_i(e_n)=\ind_{\{i=n\}}$ on $I$, giving \eqref{eq:term}.
+Polarizing at $q,e_n$ gives
+\[
+  mt= R+\sum_{j<n}w_{nj}(r^n-r^j)+\sum_{i,j}w_{ij}
+              \big((e_n)_i-(e_n)_j\big).
+\]
+The last sum is $t-R$ by \eqref{eq:flow}. The bounds follow from
+\eqref{eq:term} and nonnegativity in \eqref{eq:flow}.
+\end{proof}
+
+\section{Mass crossing an initial segment}
+
+For $1\le k\le n$ write $z_i=\ind_{\{i<k\}}$, $C_k=M(z)$ and
+\[
+        \beta_j=\frac{w_{nj}}{t}\quad (0\le j<n),
+        \qquad b_k=\sum_{j<k}\beta_j .
+\]
+The endpoint test \eqref{eq:pair} expresses $1-m$ through the $\beta_j$.
+To use it at a geometric sequence we need an upper bound on $b_k$ for
+early cuts. This is where the sign of every multiplier matters.
+
+\begin{lemma}\label{lem:cut}
+For $1\le k\le n$,
+\begin{equation}\label{eq:cut}
+ kR-(2n-k+1)C_k
+ =\sum_{i<k\le j}\big((j-k+1)w_{ji}+(k-1-i)w_{ij}\big).
+\end{equation}
+If $h\ge1$, then $C_k\ge hk-b_k$ and consequently
+\begin{equation}\label{eq:bound}
+ \big((n-k+1)t-(2n-k+1)\big)b_k\le k\big(1+h(k-1)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As $A_n(z)=hk$, polarization of \eqref{eq:energy} at $\ind,z$ gives
+\[
+ R C_k=Rhk+
+ \sum_{i<k\le j}\big((1+hi)w_{ij}-(1+hj)w_{ji}\big).
+\]
+By \eqref{eq:flow}, the net outward mass across this cut is $C_k$.
+Subtract $(1+h(k-1))C_k$ from both sides, use $R=1+2nh$ and
+divide by $h$ to obtain \eqref{eq:cut}.
+
+Now polarize at $z,e_n$. The two edge sums are
+$-\sum_{j<k}w_{nj}$ and $\sum_{i,j}w_{ij}((e_n)_i-(e_n)_j)A_i(z)$.
+In the latter replace $A_i(z)$ by $hk$ plus its deviation from $hk$,
+using \eqref{eq:flow} for the constant part. This gives
+\[
+ t C_k=hk t - t b_k+\sum_{i<k}\big(h(k-i)-1\big)w_{in}.
+\]
+When $h\ge1$ the remaining sum is nonnegative, giving the lower bound
+on $C_k$. On the right of \eqref{eq:cut}, the terms $w_{ni}$ alone
+contribute $(n-k+1)t b_k$. Combining these facts gives \eqref{eq:bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Equation~\eqref{eq:quad} and the exclusion of \eqref{eq:bal} imply
+$Rr^{2n}<1$, which rules out $h\ge2$.
+If $0<h<1$, then $0\le c_0\le m<2$. Testing \eqref{eq:energy}
+at $e_0$ and using \eqref{eq:flow} yields
+\[
+                  c_0^2=2c_0+2(1-h)\sum_{i>0}w_{i0}.
+\]
+It follows that $c_0=0$ and all $w_{i0}=0$ for $i>0$. The case $k=1$
+of \eqref{eq:cut} now forces $R=0$, a contradiction.
+
+It remains to treat $1\le h<2$ and $n\ge32$. Put $d=h-1$,
+$\delta=1-d=2-h$ and $K=\lfloor n/2\rfloor$.
+Since $t\ge\sqrt{1+2n}>8$, the coefficient on the left of
+\eqref{eq:bound} is at least $nt/4$ for $1\le k\le K$. Thus
+\begin{equation}\label{eq:early}
+ b_k\le\frac{8k^2}{nt}\quad(1\le k\le K),\qquad
+ b_n=\frac{t^2-R}{2t}\le\frac R2.
+\end{equation}
+By \eqref{eq:pair}, the triangle inequality and partial summation,
+\begin{align*}
+ |1-m|
+ &\le\sum_{j<K}\beta_j d^j+2b_n d^K\\
+ &= b_K d^{K-1}+\delta\sum_{k=1}^{K-1}b_k d^{k-1}+2b_n d^K\\
+ &\le\frac{8}{nt}\sum_{k=1}^K(2k-1)d^{k-1}+R d^K
+ \le\frac{16}{nt\delta^2}+R d^K.
+\end{align*}
+Here the infinite series is $(1+d)/(1-d)^2$. The calculation includes
+$d=0$ with $d^0=1$.
+
+If $\delta\ge16n^{-3/4}$, the first term is at most $1/16$ since
+$t\ge\sqrt n$. For the second, $K\ge n/3$, $R\le5n$ and
+$e^y\ge y^4/24$ for $y\ge0$ give
+\[
+ R d^K\le5n e^{-K\delta}\le\frac{120 n}{(K\delta)^4}
+ \le \frac{120\cdot3^4}{16^4}<\frac3{16}.
+\]
+This gives $|1-m|<1/4$, while \eqref{eq:quad} gives
+$(1-m)^2=1-R d^{2n}>13/16$. The contradiction proves the bound.
+For a fixed step $h<2$ the positive number $2-h$ cannot obey the bound
+for arbitrarily large $n$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BA}
+J.~Bok and J.~M. Altschuler,
+Optimized methods for composite optimization: a reduction perspective,
+\emph{Math. Program.} (2026), published online 13 June 2026.
+\href{https://doi.org/10.1007/s10107-026-02377-7}{doi:10.1007/s10107-026-02377-7}.
+\bibitem{GSW}
+B.~Grimmer, K.~Shu and A.~L. Wang,
+A strengthened conjecture on the minimax optimal constant stepsize for
+gradient descent, preprint (2024).
+\href{https://arxiv.org/abs/2407.11739v1}{arXiv:2407.11739v1}.
+\bibitem{Comp}
+B.~Grimmer, K.~Shu and A.~L. Wang,
+Composing optimized stepsize schedules for gradient descent,
+preprint (2025).
+\href{https://arxiv.org/abs/2410.16249v2}{arXiv:2410.16249v2}.
+\bibitem{K}
+J.~Kim, A proof of the exact convergence rate of gradient descent,
+preprint (2025).
+\href{https://arxiv.org/abs/2412.04427v2}{arXiv:2412.04427v2}.
+\bibitem{Z}
+L.~Zhang, The Grimmer--Shu--Wang certificate and the Drori--Teboulle
+minimax constant-stepsize bound for $N\ge3$, preprint (2026).
+\href{https://arxiv.org/abs/2605.11421v2}{arXiv:2605.11421v2}.
+\end{thebibliography}
+\end{document}
